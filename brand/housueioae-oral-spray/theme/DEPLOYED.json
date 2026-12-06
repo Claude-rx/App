@@ -1,7 +1,7 @@
 {
   "store": "1trtar-qv.myshopify.com",
   "theme": "gid://shopify/OnlineStoreTheme/169094512856",
-  "theme_name": "Shrine 1.6.1 -clean",
+  "theme_name": "Shrine 1.6.1 -clean (now unpublished; holds the same page as saved commit)",
   "theme_commit": "8699d4eda9d10e983d2f0719f73f8e70c5d3a541",
   "published": false,
   "note": "md5 of each file as uploaded to the live theme (theme_bash workspace). The template is uploaded minified: json.dumps(ensure_ascii=False, separators=(',', ':')). Shopify re-serialises templates when it saves them, so its own checksumMd5 for the template differs (see preview_theme).",
@@ -36,10 +36,12 @@
   "preview_theme": {
     "theme": "gid://shopify/OnlineStoreTheme/169191014616",
     "theme_name": "Shrine + Housueioae sales page (preview)",
-    "role": "UNPUBLISHED",
+    "role": "MAIN (published by the owner, 2026-12-06)",
     "made_with": "themeDuplicate of the live theme, then stagedUploadsCreate (PUT) + themeFilesUpsert (URL) for every file above; the template goes in through themeFilesCopy from a staged asset, because only themeFilesCopy reports validation errors",
     "verified": "2026-12-06: every file's checksumMd5 matches 'files' above; storefront renders all 18 template sections, 0 Liquid errors",
     "shopify_checksum_template": "914de79f4f783eb3f1a740464e372d87",
-    "leftover": "assets/hsx-template-staging.txt (unused staging copy; themeFilesDelete is blocked for this connection, delete it in Code editor)"
-  }
+    "leftover": "assets/hsx-template-staging.txt (unused staging copy; themeFilesDelete is blocked for this connection, delete it in Code editor)",
+    "product_template_assigned": "Product 10453459697880 templateSuffix = oral-care-spray (2026-12-06); public URL verified: 18 sections, 0 Liquid errors, add to cart $59.98 one-time"
+  },
+  "live_theme_now": "gid://shopify/OnlineStoreTheme/169191014616"
 }

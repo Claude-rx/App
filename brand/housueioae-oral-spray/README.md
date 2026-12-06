@@ -6,17 +6,14 @@ A long-form, 20-section sales page for **Housueioae Pet Tooth Cleaning Spray**. 
 |---|---|
 | Store | `1trtar-qv.myshopify.com` |
 | Product | `/products/clean-pet-oral-care-spray` (product 10453459697880) |
-| Live theme | Shrine 1.6.1 -clean, `gid://shopify/OnlineStoreTheme/169094512856`. The page is saved there as commit `8699d4eda9d10e983d2f0719f73f8e70c5d3a541`, **not published** (see Launch below) |
-| Preview theme | **Shrine + Housueioae sales page (preview)**, `gid://shopify/OnlineStoreTheme/169191014616`, unpublished. A full copy of the live theme with the page installed, visible in Shopify admin now |
-| Template | `product.oral-care-spray`. Open it with `?view=oral-care-spray`, or assign it to the product. |
+| **Live theme** | **Shrine + Housueioae sales page (preview)**, `gid://shopify/OnlineStoreTheme/169191014616`. Published by the owner on 2026-12-06 |
+| Template | `product.oral-care-spray`, **assigned to the product** (templateSuffix `oral-care-spray`), so the page is live at the product URL |
+| Previous theme | Shrine 1.6.1 -clean, `gid://shopify/OnlineStoreTheme/169094512856`, now unpublished. It holds the same page as saved commit `8699d4eda9d10e983d2f0719f73f8e70c5d3a541` |
 
 ## Find it in Shopify
 
-1. **Online Store → Themes.** Under *Theme library*, find **Shrine + Housueioae sales page (preview)**.
-2. Click **Customize**. In the top page selector choose **Products → oral-care-spray**. Every section and block is editable there.
-3. Or open the storefront preview: theme's **⋯ → Preview**, then go to `/products/clean-pet-oral-care-spray?view=oral-care-spray`.
-
-The edits on the live theme are saved but not published, so Shopify admin doesn't list them anywhere until `theme_publish` runs.
+- **Live page:** https://1trtar-qv.myshopify.com/products/clean-pet-oral-care-spray
+- **Edit:** Online Store → Themes → current theme → **Customize**, then **Products → oral-care-spray** in the top page selector. Every section and block is editable there.
 
 ## What's here
 
@@ -129,8 +126,8 @@ See ART-DIRECTION.md for how to generate the image first.
 
    `theme_publish` would push those live too. Strip or revert them first (CLAIMS-CHECKLIST B1).
 2. **Legal review of the category reviews** (CLAIMS-CHECKLIST B2).
-3. **Publish a theme:** either the live theme's saved version (`theme_publish`), or the preview theme from Online Store → Themes → **Publish**. Both hold the same sales page.
-4. **Assign the template:** set the product's `templateSuffix` to `oral-care-spray`, so the page shows without `?view=`.
+3. ~~Publish a theme~~ **Done 2026-12-06** (the owner published the preview theme).
+4. ~~Assign the template~~ **Done 2026-12-06** (`templateSuffix` = `oral-care-spray`).
 5. **Fix the selling plan:**
    - restrict it to the 1-bottle variant (today a 5-bottle subscription ships 5 bottles every 30 days);
    - add `defaultOpen:false` to its description so other pages stop pre-ticking it;
