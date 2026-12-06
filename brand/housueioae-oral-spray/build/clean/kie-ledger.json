@@ -1,0 +1,1290 @@
+[
+ {
+  "slug": "bakeoff",
+  "key": "drain-sink",
+  "take": 1,
+  "task_id": "45afe565e06c2689dc8fe542c1c7b8f2",
+  "model": "nano-banana-2",
+  "result_url": "https://tempfile.aiquickdraw.com/as/45afe565e06c2689dc8fe542c1c7b8f2_1796576486645.jpeg"
+ },
+ {
+  "slug": "bakeoff",
+  "key": "drain-sink",
+  "take": 2,
+  "task_id": "e95fc83ec2d6f6711c2dfce6f9d68cce",
+  "model": "gpt-image-2.5-sunburst",
+  "result_url": "https://tempfile.aiquickdraw.com/gpt-image-2-5/1796576552220-ozrc9p697w.png"
+ },
+ {
+  "slug": "bakeoff",
+  "key": "drain-sink",
+  "take": 3,
+  "task_id": "1d39f8d37e7d0e15103dd0c002458f33",
+  "model": "gpt-image-2.5-flare",
+  "result_url": "https://tempfile.aiquickdraw.com/models/gpt-image-2.5/630f7551-373e-4257-9e1c-2896c24c3eb6.png"
+ },
+ {
+  "slug": "bakeoff",
+  "key": "drain-sink",
+  "take": 4,
+  "task_id": "e2f07b18710bbb491bd7256601e8a4a1",
+  "model": "seedream-5-pro",
+  "result_url": "https://tempfile.aiquickdraw.com/seedream5pro/1796576601887-imxdew0lvjf.png"
+ },
+ {
+  "slug": "bakeoff",
+  "key": "paste-stove",
+  "take": 1,
+  "task_id": "c489685710336d4e2ce74d6e50f118a4",
+  "model": "nano-banana-2",
+  "result_url": "https://tempfile.aiquickdraw.com/models/nano-banana-2/126db4d9-6c87-4a37-991a-c39bd0c85445.jpg"
+ },
+ {
+  "slug": "bakeoff",
+  "key": "paste-stove",
+  "take": 2,
+  "task_id": "70f76d8d2ce63aa282a7f3eb5ebda7e4",
+  "model": "gpt-image-2.5-sunburst",
+  "result_url": "https://tempfile.aiquickdraw.com/gpt-image-2-5/1796576735731-qs2mxkgl7yo.png"
+ },
+ {
+  "slug": "bakeoff",
+  "key": "paste-stove",
+  "take": 3,
+  "task_id": "a5ad696b132a93de879bb3544dd44ec6",
+  "model": "seedream-5-pro",
+  "result_url": "https://tempfile.aiquickdraw.com/seedream5pro/1796576790325-tg0oto48do.png"
+ },
+ {
+  "slug": "lint-filter",
+  "key": "hero",
+  "take": 1,
+  "task_id": "3e5ea49ec14a6d2c9f2b6ae09fb45109",
+  "model": "gpt-image-2.5-sunburst",
+  "result_url": "https://tempfile.aiquickdraw.com/gpt-image-2-5/1796577042067-yhbzc0nbp89.png",
+  "prompt": "Use the product in the reference image exactly as it is: a floating laundry lint filter: a pale-pink bumpy ball on a short pink stem at the top, a white plastic ring with a pink carrying bar, and a white fine-mesh cone-shaped bag hanging below the ring. Reproduce its shape, colors, proportions exactly as in the reference; do not redesign, restyle, translate or misspell anything, and do not add any other filter, brand or product.\n\nScene: the filter rests on top of a neat stack of freshly washed, folded dark-grey and navy T-shirts in a woven seagrass laundry basket on a white laundry-room counter. Beside the basket: the open lid of a white top-loading washer, a glass jar of wooden clothespins. Morning light from a window on the left. Camera slightly above counter height, the filter in sharp focus in the front third of the frame.\n\nShot on a full-frame camera, 50mm lens, f/2.8, soft window daylight from the left, physically correct soft shadows falling to the right and a dark contact shadow where the product meets the surface. Photorealistic editorial still-life photography, true-to-life materials and colors, subtle film grain, no CGI look. No added text, no watermark.",
+  "aspect_ratio": "1:1",
+  "reference_images": [
+   "https://cdn.shopify.com/s/files/1/0849/3832/6232/files/clean-02-white.png"
+  ],
+  "verdict": "rejected",
+  "reason": "cone balanced on its point: physically impossible"
+ },
+ {
+  "slug": "lint-filter",
+  "key": "inuse",
+  "take": 1,
+  "task_id": "f6738ce1dd74c0f05bab5d8b24642d73",
+  "model": "gpt-image-2.5-sunburst",
+  "result_url": "https://tempfile.aiquickdraw.com/models/gpt-image-2.5/2cbf0956-bea4-484a-803a-5e070ca6497e.png",
+  "prompt": "Use the product in the reference image exactly as it is: a floating laundry lint filter: a pale-pink bumpy ball on a short pink stem at the top, a white plastic ring with a pink carrying bar, and a white fine-mesh cone-shaped bag hanging below the ring. Reproduce its shape, colors, proportions exactly as in the reference; do not redesign, restyle, translate or misspell anything, and do not add any other filter, brand or product.\n\nScene: a candid photo in a small, real home laundry room. A Black woman in her mid-50s with short natural grey-streaked hair, reading glasses pushed up on her head and a soft oatmeal cardigan leans over an open top-loading washer that is filled with water and dark clothes, and gently sets the filter onto the water surface with one hand, looking down at it with a small satisfied smile. A detergent cup on the washer lid, a basket of dark laundry on the floor, a small window on the left.\n\nShot on an iPhone 15 Pro main camera (24mm), handheld at eye level, natural available light, slightly imperfect everyday framing. Natural skin texture with pores and fine lines, realistic hands with five fingers and natural nails, real fabric wrinkles and lived-in surroundings. True-to-life colors, no beauty retouching, no CGI, no studio look. No added text, no watermark.",
+  "aspect_ratio": "3:4",
+  "reference_images": [
+   "https://cdn.shopify.com/s/files/1/0849/3832/6232/files/clean-02-white.png"
+  ],
+  "verdict": "approved"
+ },
+ {
+  "slug": "lint-filter",
+  "key": "problem",
+  "take": 1,
+  "task_id": "ed897d010a31480ecab30690ddb7aab4",
+  "model": "gpt-image-2.5-sunburst",
+  "result_url": "https://tempfile.aiquickdraw.com/gpt-image-2-5/1796577089139-2qcxs62p08g.png",
+  "prompt": "Scene: a candid photo in a real apartment laundry nook. A Latino man in his early 30s in a plain white T-shirt holds up a freshly washed navy hoodie at arm's length, frowning in disbelief at the white and grey lint specks and fuzz all over it. Behind him an open front-loading washer and a laundry basket of dark clothes. No lint filter anywhere in the photo.\n\nShot on an iPhone 15 Pro main camera (24mm), handheld at eye level, natural available light, slightly imperfect everyday framing. Natural skin texture with pores and fine lines, realistic hands with five fingers and natural nails, real fabric wrinkles and lived-in surroundings. True-to-life colors, no beauty retouching, no CGI, no studio look. No added text, no watermark.",
+  "aspect_ratio": "3:4",
+  "reference_images": [],
+  "verdict": "approved"
+ },
+ {
+  "slug": "lint-filter",
+  "key": "macro",
+  "take": 1,
+  "task_id": "51de9b5297b6aaf38a8cf6e5a4c2d9e2",
+  "model": "gpt-image-2.5-sunburst",
+  "result_url": "https://tempfile.aiquickdraw.com/gpt-image-2-5/1796577093906-djzkyaunq25.png",
+  "prompt": "Scene: an extreme close-up of a freshly washed black cotton T-shirt lying flat, covered in tiny white lint specks, loose fibres and a few small fuzz balls, the knit texture of the fabric clearly visible. No product in the photo.\n\nShot on a full-frame camera with a 100mm macro lens, f/4, soft natural window light, crisp focus on the detail with a gentle falloff. Photorealistic, true-to-life textures and colors, subtle grain, no CGI look. No added text, no watermark.",
+  "aspect_ratio": "3:4",
+  "reference_images": [],
+  "verdict": "approved"
+ },
+ {
+  "slug": "lint-filter",
+  "key": "before",
+  "take": 1,
+  "task_id": "4885201ad1c89afddcc93090f70815a0",
+  "model": "gpt-image-2.5-sunburst",
+  "result_url": "https://tempfile.aiquickdraw.com/models/gpt-image-2.5/c66948ac-8c49-4e5a-b49b-f336ba398510.png",
+  "prompt": "Scene: a pair of freshly washed black leggings and a black long-sleeve top laid flat side by side on a white duvet, photographed straight down, covered in many white lint specks, loose fibres and fuzz. Soft daylight. No product in the photo.\n\nShot on an iPhone 15 Pro main camera (24mm), handheld at eye level, natural available light, slightly imperfect everyday framing. Natural skin texture with pores and fine lines, realistic hands with five fingers and natural nails, real fabric wrinkles and lived-in surroundings. True-to-life colors, no beauty retouching, no CGI, no studio look. No added text, no watermark.",
+  "aspect_ratio": "3:4",
+  "reference_images": [],
+  "verdict": "approved"
+ },
+ {
+  "slug": "lint-filter",
+  "key": "step1",
+  "take": 1,
+  "task_id": "a317b2aba34a9d74cd6c81ce68915f25",
+  "model": "gpt-image-2.5-sunburst",
+  "result_url": "https://tempfile.aiquickdraw.com/models/gpt-image-2.5/39b00940-75e3-4bcd-b2ca-aaa795c5f319.png",
+  "prompt": "Use the product in the reference image exactly as it is: a floating laundry lint filter: a pale-pink bumpy ball on a short pink stem at the top, a white plastic ring with a pink carrying bar, and a white fine-mesh cone-shaped bag hanging below the ring. Reproduce its shape, colors, proportions exactly as in the reference; do not redesign, restyle, translate or misspell anything, and do not add any other filter, brand or product.\n\nScene: close-up of two hands holding the filter just above an open top-loading washer drum filled with water and dark clothes, about to place it on the water surface; the open washer lid and its printed instruction label softly out of focus at the top of the frame.\n\nTight candid close-up shot on an iPhone 15 Pro 2x telephoto, only the hands and the task in frame, natural daylight, realistic hands with five fingers, natural skin texture and nails, real materials and small real-life imperfections. True-to-life colors, no CGI, no studio look. No added text, no watermark.",
+  "aspect_ratio": "3:4",
+  "reference_images": [
+   "https://cdn.shopify.com/s/files/1/0849/3832/6232/files/clean-02-white.png"
+  ],
+  "verdict": "approved"
+ },
+ {
+  "slug": "lint-filter",
+  "key": "step2",
+  "take": 1,
+  "task_id": "dc765d7cbbac727ee6a68261a4e57cbb",
+  "model": "gpt-image-2.5-sunburst",
+  "result_url": "https://tempfile.aiquickdraw.com/models/gpt-image-2.5/e11fe72d-732f-4dd6-840a-ea41436fd351.png",
+  "prompt": "Use the product in the reference image exactly as it is: a floating laundry lint filter: a pale-pink bumpy ball on a short pink stem at the top, a white plastic ring with a pink carrying bar, and a white fine-mesh cone-shaped bag hanging below the ring. Reproduce its shape, colors, proportions exactly as in the reference; do not redesign, restyle, translate or misspell anything, and do not add any other filter, brand or product.\n\nScene: looking straight down into an open top-loading washer during a cycle: the filter floats on the water among swirling dark clothes and a few soap bubbles, the pink ball on top, the mesh cone under the water line.\n\nTight candid close-up shot on an iPhone 15 Pro 2x telephoto, only the hands and the task in frame, natural daylight, realistic hands with five fingers, natural skin texture and nails, real materials and small real-life imperfections. True-to-life colors, no CGI, no studio look. No added text, no watermark.",
+  "aspect_ratio": "3:4",
+  "reference_images": [
+   "https://cdn.shopify.com/s/files/1/0849/3832/6232/files/clean-02-white.png"
+  ],
+  "verdict": "approved"
+ },
+ {
+  "slug": "lint-filter",
+  "key": "step3",
+  "take": 1,
+  "task_id": "bc5e9826dbc1bd5f17a0288a3615a1bd",
+  "model": "gpt-image-2.5-sunburst",
+  "result_url": "https://tempfile.aiquickdraw.com/gpt-image-2-5/1796577087450-80imihxfyhc.png",
+  "prompt": "Use the product in the reference image exactly as it is: a floating laundry lint filter: a pale-pink bumpy ball on a short pink stem at the top, a white plastic ring with a pink carrying bar, and a white fine-mesh cone-shaped bag hanging below the ring. Reproduce its shape, colors, proportions exactly as in the reference; do not redesign, restyle, translate or misspell anything, and do not add any other filter, brand or product.\n\nScene: close-up over a kitchen trash can with the lid open: one hand holds the white ring of the filter while the other pinches out a soft grey clump of collected lint from inside the mesh cone; a few strands of grey lint on the fingers. A laundry room softly out of focus behind.\n\nTight candid close-up shot on an iPhone 15 Pro 2x telephoto, only the hands and the task in frame, natural daylight, realistic hands with five fingers, natural skin texture and nails, real materials and small real-life imperfections. True-to-life colors, no CGI, no studio look. No added text, no watermark.",
+  "aspect_ratio": "3:4",
+  "reference_images": [
+   "https://cdn.shopify.com/s/files/1/0849/3832/6232/files/clean-02-white.png"
+  ],
+  "verdict": "approved"
+ },
+ {
+  "slug": "lint-filter",
+  "key": "dream",
+  "take": 1,
+  "task_id": "cbd9d1f36f596844adc0159d52099cac",
+  "model": "gpt-image-2.5-sunburst",
+  "result_url": "https://tempfile.aiquickdraw.com/gpt-image-2-5/1796577081995-nek4782vqwi.png",
+  "prompt": "Scene: a candid photo in a sunlit bedroom. An East Asian man in his early 40s in a grey sweatshirt sits on the edge of a neatly made bed folding a clean, fuzz-free black sweater, a small stack of folded dark clothes beside him, relaxed half-smile. Afternoon light through sheer curtains on the left. No product in the photo.\n\nShot on an iPhone 15 Pro main camera (24mm), handheld at eye level, natural available light, slightly imperfect everyday framing. Natural skin texture with pores and fine lines, realistic hands with five fingers and natural nails, real fabric wrinkles and lived-in surroundings. True-to-life colors, no beauty retouching, no CGI, no studio look. No added text, no watermark.",
+  "aspect_ratio": "3:4",
+  "reference_images": [],
+  "verdict": "approved"
+ },
+ {
+  "slug": "lint-filter",
+  "key": "plinth",
+  "take": 1,
+  "task_id": "556ee2c0c1ba284db737d2b7e92f5a48",
+  "model": "gpt-image-2.5-sunburst",
+  "result_url": "https://tempfile.aiquickdraw.com/gpt-image-2-5/1796577089069-gzrazlypbb7.png",
+  "prompt": "Use the product in the reference image exactly as it is: a floating laundry lint filter: a pale-pink bumpy ball on a short pink stem at the top, a white plastic ring with a pink carrying bar, and a white fine-mesh cone-shaped bag hanging below the ring. Reproduce its shape, colors, proportions exactly as in the reference; do not redesign, restyle, translate or misspell anything, and do not add any other filter, brand or product.\n\nScene: the product stands alone, facing the camera, on a round travertine stone plinth in front of a seamless warm cream paper backdrop. A soft shadow of a window frame falls diagonally across the backdrop from the upper left. Out of focus behind it, a small stoneware vase with a sprig of dried pampas grass. Camera at plinth height, the product filling about half the frame height.\n\nShot on a full-frame camera, 50mm lens, f/2.8, soft window daylight from the left, physically correct soft shadows falling to the right and a dark contact shadow where the product meets the surface. Photorealistic editorial still-life photography, true-to-life materials and colors, subtle film grain, no CGI look. No added text, no watermark.",
+  "aspect_ratio": "1:1",
+  "reference_images": [
+   "https://cdn.shopify.com/s/files/1/0849/3832/6232/files/clean-02-white.png"
+  ],
+  "verdict": "rejected",
+  "reason": "cone balanced on its point: physically impossible"
+ },
+ {
+  "slug": "lint-filter",
+  "key": "detail",
+  "take": 1,
+  "task_id": "3b765e45b8df51f3396c0a39fb1bceb2",
+  "model": "gpt-image-2.5-sunburst",
+  "result_url": "https://tempfile.aiquickdraw.com/gpt-image-2-5/1796577090128-qn4kdzq0wze.png",
+  "prompt": "Use the product in the reference image exactly as it is: a floating laundry lint filter: a pale-pink bumpy ball on a short pink stem at the top, a white plastic ring with a pink carrying bar, and a white fine-mesh cone-shaped bag hanging below the ring. Reproduce its shape, colors, proportions exactly as in the reference; do not redesign, restyle, translate or misspell anything, and do not add any other filter, brand or product.\n\nScene: a close-up of the filter's white mesh cone held up against soft window light, with a soft grey clump of collected lint and fibres visible inside the fine mesh; the white ring and pink ball at the top edge of the frame.\n\nShot on a full-frame camera with a 100mm macro lens, f/4, soft natural window light, crisp focus on the detail with a gentle falloff. Photorealistic, true-to-life textures and colors, subtle grain, no CGI look. No added text, no watermark.",
+  "aspect_ratio": "3:4",
+  "reference_images": [
+   "https://cdn.shopify.com/s/files/1/0849/3832/6232/files/clean-02-white.png"
+  ],
+  "verdict": "rejected",
+  "reason": "filter floats in mid-air with nothing holding it"
+ },
+ {
+  "slug": "frog-roller",
+  "key": "hero",
+  "take": 1,
+  "task_id": "ec2a564b05d461a6ed8ec4b227bfe0f4",
+  "model": "gpt-image-2.5-sunburst",
+  "result_url": "https://tempfile.aiquickdraw.com/models/gpt-image-2.5/f723483c-e220-4186-885d-3f2d45f500a1.png",
+  "prompt": "Use the product in the reference image exactly as it is: a frog-shaped manual lint roller: a pale-green cylindrical roller body on a darker green base, two small rounded frog-eye bumps with grey centres on top, small clips on the sides, and a dark-green angled handle. Reproduce its shape, colors, proportions exactly as in the reference; do not redesign, restyle, translate or misspell anything, and do not add any other roller, brand or product.\n\nScene: the roller lies on the seat cushion of a charcoal-grey fabric sofa, next to a folded oatmeal knit throw and a small dog toy, in a warm, lived-in living room. Afternoon light from a window on the left, the sofa's woven fabric texture visible. Camera low and close, at cushion height, the roller in sharp focus in the front third.\n\nShot on a full-frame camera, 50mm lens, f/2.8, soft window daylight from the left, physically correct soft shadows falling to the right and a dark contact shadow where the product meets the surface. Photorealistic editorial still-life photography, true-to-life materials and colors, subtle film grain, no CGI look. No added text, no watermark.",
+  "aspect_ratio": "1:1",
+  "reference_images": [
+   "https://cdn.shopify.com/s/files/1/0849/3832/6232/files/clean-04-white.png"
+  ],
+  "verdict": "approved"
+ },
+ {
+  "slug": "frog-roller",
+  "key": "inuse",
+  "take": 1,
+  "task_id": "52631144afaf0ee49eacd95957c0bf0a",
+  "model": "gpt-image-2.5-sunburst",
+  "result_url": "https://tempfile.aiquickdraw.com/models/gpt-image-2.5/cbdba5e3-1e0d-47be-998c-06a42983b15a.png",
+  "prompt": "Use the product in the reference image exactly as it is: a frog-shaped manual lint roller: a pale-green cylindrical roller body on a darker green base, two small rounded frog-eye bumps with grey centres on top, small clips on the sides, and a dark-green angled handle. Reproduce its shape, colors, proportions exactly as in the reference; do not redesign, restyle, translate or misspell anything, and do not add any other roller, brand or product.\n\nScene: a candid photo in a real living room. A white woman in her early 30s with freckles and a messy bun, in leggings and an old college sweatshirt, kneels on the floor and rolls the roller across a charcoal-grey sofa cushion covered in light golden dog hair; behind the roller a clean stripe shows on the fabric. A golden retriever lies on the rug beside the sofa watching her. She rolls only the sofa, not the dog.\n\nShot on an iPhone 15 Pro main camera (24mm), handheld at eye level, natural available light, slightly imperfect everyday framing. Natural skin texture with pores and fine lines, realistic hands with five fingers and natural nails, real fabric wrinkles and lived-in surroundings. True-to-life colors, no beauty retouching, no CGI, no studio look. No added text, no watermark.",
+  "aspect_ratio": "3:4",
+  "reference_images": [
+   "https://cdn.shopify.com/s/files/1/0849/3832/6232/files/clean-04-white.png"
+  ],
+  "verdict": "rejected",
+  "reason": "sweatshirt prints a real university's name (prompt asked for a college sweatshirt)"
+ },
+ {
+  "slug": "frog-roller",
+  "key": "problem",
+  "take": 1,
+  "task_id": "fdcbe18afd8bac4f742ad1ca6cfa1588",
+  "model": "gpt-image-2.5-sunburst",
+  "result_url": "https://tempfile.aiquickdraw.com/models/gpt-image-2.5/69f5aa79-1a92-486e-bf06-7264e9e919c1.png",
+  "prompt": "Scene: a candid photo at the front door of a real home. A South Asian man in his early 40s in a charcoal wool overcoat, car keys in hand, stops and looks down in dismay at his sleeve and the front of the coat, which are covered in light cat hair; a fluffy cream cat sits on the hallway floor by his feet. No lint roller anywhere in the photo.\n\nShot on an iPhone 15 Pro main camera (24mm), handheld at eye level, natural available light, slightly imperfect everyday framing. Natural skin texture with pores and fine lines, realistic hands with five fingers and natural nails, real fabric wrinkles and lived-in surroundings. True-to-life colors, no beauty retouching, no CGI, no studio look. No added text, no watermark.",
+  "aspect_ratio": "3:4",
+  "reference_images": [],
+  "verdict": "approved"
+ },
+ {
+  "slug": "frog-roller",
+  "key": "macro",
+  "take": 1,
+  "task_id": "8d2c07f2d5eed837480a1bb792f52c0e",
+  "model": "gpt-image-2.5-sunburst",
+  "result_url": "https://tempfile.aiquickdraw.com/gpt-image-2-5/1796577090305-25r7t7vfu8i.png",
+  "prompt": "Scene: an extreme close-up of a charcoal-grey woven sofa cushion covered in light golden pet hair and a few bits of fluff, the weave of the fabric visible between the hairs. No product in the photo.\n\nShot on a full-frame camera with a 100mm macro lens, f/4, soft natural window light, crisp focus on the detail with a gentle falloff. Photorealistic, true-to-life textures and colors, subtle grain, no CGI look. No added text, no watermark.",
+  "aspect_ratio": "3:4",
+  "reference_images": [],
+  "verdict": "approved"
+ },
+ {
+  "slug": "frog-roller",
+  "key": "before",
+  "take": 1,
+  "task_id": "5954bfbe045e13d251b3b1b3557899ca",
+  "model": "gpt-image-2.5-sunburst",
+  "result_url": "https://tempfile.aiquickdraw.com/models/gpt-image-2.5/81c88361-8d49-4049-9fe8-edde264eddda.png",
+  "prompt": "Scene: a straight-on photo of the seat cushion of a charcoal-grey fabric sofa covered in light golden dog hair and fluff, a folded throw at the far end, soft afternoon light. No product in the photo.\n\nShot on an iPhone 15 Pro main camera (24mm), handheld at eye level, natural available light, slightly imperfect everyday framing. Natural skin texture with pores and fine lines, realistic hands with five fingers and natural nails, real fabric wrinkles and lived-in surroundings. True-to-life colors, no beauty retouching, no CGI, no studio look. No added text, no watermark.",
+  "aspect_ratio": "3:4",
+  "reference_images": [],
+  "verdict": "approved"
+ },
+ {
+  "slug": "frog-roller",
+  "key": "step1",
+  "take": 1,
+  "task_id": "9dd555e83a2effcc8f9b3f770f7e9a99",
+  "model": "gpt-image-2.5-sunburst",
+  "result_url": "https://tempfile.aiquickdraw.com/gpt-image-2-5/1796577103702-m4mfbz0ltai.png",
+  "prompt": "Use the product in the reference image exactly as it is: a frog-shaped manual lint roller: a pale-green cylindrical roller body on a darker green base, two small rounded frog-eye bumps with grey centres on top, small clips on the sides, and a dark-green angled handle. Reproduce its shape, colors, proportions exactly as in the reference; do not redesign, restyle, translate or misspell anything, and do not add any other roller, brand or product.\n\nScene: close-up of hands lifting the front edge of a charcoal-grey sofa cushion and gently testing the roller on the hidden underside of the cushion fabric.\n\nTight candid close-up shot on an iPhone 15 Pro 2x telephoto, only the hands and the task in frame, natural daylight, realistic hands with five fingers, natural skin texture and nails, real materials and small real-life imperfections. True-to-life colors, no CGI, no studio look. No added text, no watermark.",
+  "aspect_ratio": "3:4",
+  "reference_images": [
+   "https://cdn.shopify.com/s/files/1/0849/3832/6232/files/clean-04-white.png"
+  ],
+  "verdict": "approved"
+ },
+ {
+  "slug": "frog-roller",
+  "key": "step2",
+  "take": 1,
+  "task_id": "5263b4f4398be8293add55c484837ac0",
+  "model": "gpt-image-2.5-sunburst",
+  "result_url": "https://tempfile.aiquickdraw.com/gpt-image-2-5/1796577102221-uodafwof3qg.png",
+  "prompt": "Use the product in the reference image exactly as it is: a frog-shaped manual lint roller: a pale-green cylindrical roller body on a darker green base, two small rounded frog-eye bumps with grey centres on top, small clips on the sides, and a dark-green angled handle. Reproduce its shape, colors, proportions exactly as in the reference; do not redesign, restyle, translate or misspell anything, and do not add any other roller, brand or product.\n\nScene: close-up of one hand rolling the roller lightly across a charcoal-grey sofa cushion covered in light golden dog hair, leaving a clean stripe behind it; motion is gentle, no pressing.\n\nTight candid close-up shot on an iPhone 15 Pro 2x telephoto, only the hands and the task in frame, natural daylight, realistic hands with five fingers, natural skin texture and nails, real materials and small real-life imperfections. True-to-life colors, no CGI, no studio look. No added text, no watermark.",
+  "aspect_ratio": "3:4",
+  "reference_images": [
+   "https://cdn.shopify.com/s/files/1/0849/3832/6232/files/clean-04-white.png"
+  ],
+  "verdict": "approved"
+ },
+ {
+  "slug": "frog-roller",
+  "key": "step3",
+  "take": 1,
+  "task_id": "f854a7e19590ddcff36e9b25d136699c",
+  "model": "gpt-image-2.5-sunburst",
+  "result_url": "https://tempfile.aiquickdraw.com/gpt-image-2-5/1796577152532-hcmgeckok4e.png",
+  "prompt": "Use the product in the reference image exactly as it is: a frog-shaped manual lint roller: a pale-green cylindrical roller body on a darker green base, two small rounded frog-eye bumps with grey centres on top, small clips on the sides, and a dark-green angled handle. Reproduce its shape, colors, proportions exactly as in the reference; do not redesign, restyle, translate or misspell anything, and do not add any other roller, brand or product.\n\nScene: close-up over a small kitchen trash can: hands hold the roller with its collection compartment opened and tip a soft wad of light golden pet hair and fluff out into the bin.\n\nTight candid close-up shot on an iPhone 15 Pro 2x telephoto, only the hands and the task in frame, natural daylight, realistic hands with five fingers, natural skin texture and nails, real materials and small real-life imperfections. True-to-life colors, no CGI, no studio look. No added text, no watermark.",
+  "aspect_ratio": "3:4",
+  "reference_images": [
+   "https://cdn.shopify.com/s/files/1/0849/3832/6232/files/clean-04-white.png"
+  ],
+  "verdict": "approved"
+ },
+ {
+  "slug": "frog-roller",
+  "key": "dream",
+  "take": 1,
+  "task_id": "04d57bcd63e74a6e2c159fb8d277a1ef",
+  "model": "gpt-image-2.5-sunburst",
+  "result_url": "https://tempfile.aiquickdraw.com/gpt-image-2-5/1796577157515-c0m32wl50us.png",
+  "prompt": "Scene: a candid photo in a warm living room in the evening. A couple in their 60s, a grey-haired white man in a flannel shirt and a Black woman with silver locs in a soft sweater, sit close on a clean charcoal-grey sofa sharing a laugh over mugs of tea, their golden retriever asleep on a dog bed on the rug. No product in the photo.\n\nShot on an iPhone 15 Pro main camera (24mm), handheld at eye level, natural available light, slightly imperfect everyday framing. Natural skin texture with pores and fine lines, realistic hands with five fingers and natural nails, real fabric wrinkles and lived-in surroundings. True-to-life colors, no beauty retouching, no CGI, no studio look. No added text, no watermark.",
+  "aspect_ratio": "3:4",
+  "reference_images": [],
+  "verdict": "approved"
+ },
+ {
+  "slug": "frog-roller",
+  "key": "plinth",
+  "take": 1,
+  "task_id": "0ad54e9b3f5a22d3e9af7e7a9adc1fed",
+  "model": "gpt-image-2.5-sunburst",
+  "result_url": "https://tempfile.aiquickdraw.com/gpt-image-2-5/1796577146814-3btujjbflp6.png",
+  "prompt": "Use the product in the reference image exactly as it is: a frog-shaped manual lint roller: a pale-green cylindrical roller body on a darker green base, two small rounded frog-eye bumps with grey centres on top, small clips on the sides, and a dark-green angled handle. Reproduce its shape, colors, proportions exactly as in the reference; do not redesign, restyle, translate or misspell anything, and do not add any other roller, brand or product.\n\nScene: the product stands alone, facing the camera, on a round travertine stone plinth in front of a seamless warm cream paper backdrop. A soft shadow of a window frame falls diagonally across the backdrop from the upper left. Out of focus behind it, a small stoneware vase with a sprig of dried pampas grass. Camera at plinth height, the product filling about half the frame height.\n\nShot on a full-frame camera, 50mm lens, f/2.8, soft window daylight from the left, physically correct soft shadows falling to the right and a dark contact shadow where the product meets the surface. Photorealistic editorial still-life photography, true-to-life materials and colors, subtle film grain, no CGI look. No added text, no watermark.",
+  "aspect_ratio": "1:1",
+  "reference_images": [
+   "https://cdn.shopify.com/s/files/1/0849/3832/6232/files/clean-04-white.png"
+  ],
+  "verdict": "approved"
+ },
+ {
+  "slug": "frog-roller",
+  "key": "detail",
+  "take": 1,
+  "task_id": "eb72f931d7f755be0a1b13f523cb1787",
+  "model": "gpt-image-2.5-sunburst",
+  "result_url": "https://tempfile.aiquickdraw.com/models/gpt-image-2.5/a9b4d7a0-4569-4f8b-b8dc-df088b8fb389.png",
+  "prompt": "Use the product in the reference image exactly as it is: a frog-shaped manual lint roller: a pale-green cylindrical roller body on a darker green base, two small rounded frog-eye bumps with grey centres on top, small clips on the sides, and a dark-green angled handle. Reproduce its shape, colors, proportions exactly as in the reference; do not redesign, restyle, translate or misspell anything, and do not add any other roller, brand or product.\n\nScene: a close-up of the roller resting on a wooden side table with its collection compartment opened, a neat wad of collected light golden pet hair and fluff visible inside, the green frog-eye bumps in soft focus.\n\nShot on a full-frame camera with a 100mm macro lens, f/4, soft natural window light, crisp focus on the detail with a gentle falloff. Photorealistic, true-to-life textures and colors, subtle grain, no CGI look. No added text, no watermark.",
+  "aspect_ratio": "3:4",
+  "reference_images": [
+   "https://cdn.shopify.com/s/files/1/0849/3832/6232/files/clean-04-white.png"
+  ],
+  "verdict": "approved"
+ },
+ {
+  "slug": "drain-cleaner",
+  "key": "inuse",
+  "take": 1,
+  "task_id": "7bcd1f0f99bb914bb217dd46ea60a065",
+  "model": "gpt-image-2.5-sunburst",
+  "result_url": "https://tempfile.aiquickdraw.com/gpt-image-2-5/1796577155037-r9euj5532t.png",
+  "prompt": "Use the product in the reference image exactly as it is: a white cylindrical bottle with a bright blue cap and a wide blue foaming nozzle, and the label reading \"FOAMING DRAIN CLEANER\" with a small sink-and-pipe illustration. Reproduce its shape, colors, proportions, illustration and every word of label text exactly as in the reference; do not redesign, restyle, translate or misspell anything, and do not add any other bottle, brand or product.\n\nScene: a candid photo at a real kitchen sink. A Black man in his early 40s with a short beard, in a navy T-shirt and yellow rubber gloves, holds the bottle upside down with the blue nozzle pressed into the sink drain, and a small collar of thick white foam rises around the drain opening. A dish rack, a window above the sink on the left, a few plants on the sill.\n\nShot on an iPhone 15 Pro main camera (24mm), handheld at eye level, natural available light, slightly imperfect everyday framing. Natural skin texture with pores and fine lines, realistic hands with five fingers and natural nails, real fabric wrinkles and lived-in surroundings. True-to-life colors, no beauty retouching, no CGI, no studio look. No added text, no watermark.",
+  "aspect_ratio": "3:4",
+  "reference_images": [
+   "https://cdn.shopify.com/s/files/1/0849/3832/6232/files/clean-05-white.png"
+  ],
+  "verdict": "approved"
+ },
+ {
+  "slug": "drain-cleaner",
+  "key": "problem",
+  "take": 1,
+  "task_id": "dc7381f4a1ccc98408abbf310ec068b9",
+  "model": "gpt-image-2.5-sunburst",
+  "result_url": "https://tempfile.aiquickdraw.com/gpt-image-2-5/1796577160893-furuc4cpq3.png",
+  "prompt": "Scene: a candid photo in a real bathroom in the morning. A white woman in her early 30s in a waffle bathrobe, toothbrush in hand, looks down with a grimace at grey standing water that is still sitting in the white bathroom sink basin around the drain. No cleaning products anywhere in the photo.\n\nShot on an iPhone 15 Pro main camera (24mm), handheld at eye level, natural available light, slightly imperfect everyday framing. Natural skin texture with pores and fine lines, realistic hands with five fingers and natural nails, real fabric wrinkles and lived-in surroundings. True-to-life colors, no beauty retouching, no CGI, no studio look. No added text, no watermark.",
+  "aspect_ratio": "3:4",
+  "reference_images": [],
+  "verdict": "rejected",
+  "reason": "standing water implies an unclogging claim the product does not make"
+ },
+ {
+  "slug": "drain-cleaner",
+  "key": "macro",
+  "take": 1,
+  "task_id": "39c34ce3111518b85b9defba0d160559",
+  "model": "gpt-image-2.5-sunburst",
+  "result_url": "https://tempfile.aiquickdraw.com/gpt-image-2-5/1796577146548-8y83nqeu0no.png",
+  "prompt": "Scene: an extreme close-up of a chrome bathroom sink drain with a dull grey film of soap scum, a few hairs and dark grime around the drain opening and the stopper. Realistic but not disgusting. No product in the photo.\n\nShot on a full-frame camera with a 100mm macro lens, f/4, soft natural window light, crisp focus on the detail with a gentle falloff. Photorealistic, true-to-life textures and colors, subtle grain, no CGI look. No added text, no watermark.",
+  "aspect_ratio": "3:4",
+  "reference_images": [],
+  "verdict": "approved"
+ },
+ {
+  "slug": "drain-cleaner",
+  "key": "before",
+  "take": 1,
+  "task_id": "76797c4b4e0ef2779b8e913ddfe38c1e",
+  "model": "gpt-image-2.5-sunburst",
+  "result_url": "https://tempfile.aiquickdraw.com/gpt-image-2-5/1796577141900-r2f52g4am8.png",
+  "prompt": "Scene: a straight-down photo of a white ceramic bathroom sink basin around the drain: the chrome drain ring is dull and spotted, with a grey ring of soap scum, toothpaste spots and dark grime around the opening. Soft daylight. No product in the photo.\n\nShot on an iPhone 15 Pro main camera (24mm), handheld at eye level, natural available light, slightly imperfect everyday framing. Natural skin texture with pores and fine lines, realistic hands with five fingers and natural nails, real fabric wrinkles and lived-in surroundings. True-to-life colors, no beauty retouching, no CGI, no studio look. No added text, no watermark.",
+  "aspect_ratio": "3:4",
+  "reference_images": [],
+  "verdict": "approved"
+ },
+ {
+  "slug": "drain-cleaner",
+  "key": "step1",
+  "take": 1,
+  "task_id": "3f264daa5b2e0372d8c1ba0c426309a3",
+  "model": "gpt-image-2.5-sunburst",
+  "result_url": "https://tempfile.aiquickdraw.com/models/gpt-image-2.5/abd5d9e0-44d4-4a7e-a538-21472eff2535.png",
+  "prompt": "Use the product in the reference image exactly as it is: a white cylindrical bottle with a bright blue cap and a wide blue foaming nozzle, and the label reading \"FOAMING DRAIN CLEANER\" with a small sink-and-pipe illustration. Reproduce its shape, colors, proportions, illustration and every word of label text exactly as in the reference; do not redesign, restyle, translate or misspell anything, and do not add any other bottle, brand or product.\n\nScene: close-up of two hands holding the bottle beside a kitchen sink, the bottle turned so the back label faces the person, a finger following the directions on the label.\n\nTight candid close-up shot on an iPhone 15 Pro 2x telephoto, only the hands and the task in frame, natural daylight, realistic hands with five fingers, natural skin texture and nails, real materials and small real-life imperfections. True-to-life colors, no CGI, no studio look. No added text, no watermark.",
+  "aspect_ratio": "3:4",
+  "reference_images": [
+   "https://cdn.shopify.com/s/files/1/0849/3832/6232/files/clean-05-white.png"
+  ],
+  "verdict": "rejected",
+  "reason": "invented back-label text and hazard pictogram"
+ },
+ {
+  "slug": "drain-cleaner",
+  "key": "step2",
+  "take": 1,
+  "task_id": "caee7e5eec0976c47eb81eb251ce969a",
+  "model": "gpt-image-2.5-sunburst",
+  "result_url": "https://tempfile.aiquickdraw.com/models/gpt-image-2.5/2777a118-ccf2-462c-b190-e98e37b4120e.png",
+  "prompt": "Use the product in the reference image exactly as it is: a white cylindrical bottle with a bright blue cap and a wide blue foaming nozzle, and the label reading \"FOAMING DRAIN CLEANER\" with a small sink-and-pipe illustration. Reproduce its shape, colors, proportions, illustration and every word of label text exactly as in the reference; do not redesign, restyle, translate or misspell anything, and do not add any other bottle, brand or product.\n\nScene: close-up of a hand in a yellow rubber glove pressing the bottle's blue nozzle into a kitchen sink drain, thick white foam spreading around the drain opening.\n\nTight candid close-up shot on an iPhone 15 Pro 2x telephoto, only the hands and the task in frame, natural daylight, realistic hands with five fingers, natural skin texture and nails, real materials and small real-life imperfections. True-to-life colors, no CGI, no studio look. No added text, no watermark.",
+  "aspect_ratio": "3:4",
+  "reference_images": [
+   "https://cdn.shopify.com/s/files/1/0849/3832/6232/files/clean-05-white.png"
+  ],
+  "verdict": "rejected",
+  "reason": "bottle upright with its base in the drain: nozzle points the wrong way"
+ },
+ {
+  "slug": "drain-cleaner",
+  "key": "step3",
+  "take": 1,
+  "task_id": "be223f09d77c8cae7975f356fa23e27a",
+  "model": "gpt-image-2.5-sunburst",
+  "result_url": "https://tempfile.aiquickdraw.com/gpt-image-2-5/1796577150861-b2g91rrli35.png",
+  "prompt": "Use the product in the reference image exactly as it is: a white cylindrical bottle with a bright blue cap and a wide blue foaming nozzle, and the label reading \"FOAMING DRAIN CLEANER\" with a small sink-and-pipe illustration. Reproduce its shape, colors, proportions, illustration and every word of label text exactly as in the reference; do not redesign, restyle, translate or misspell anything, and do not add any other bottle, brand or product.\n\nScene: close-up of a kitchen sink: one hand turns on the faucet and clear water runs into the clean drain, while a phone with a timer is propped against the backsplash, slightly out of focus.\n\nTight candid close-up shot on an iPhone 15 Pro 2x telephoto, only the hands and the task in frame, natural daylight, realistic hands with five fingers, natural skin texture and nails, real materials and small real-life imperfections. True-to-life colors, no CGI, no studio look. No added text, no watermark.",
+  "aspect_ratio": "3:4",
+  "reference_images": [
+   "https://cdn.shopify.com/s/files/1/0849/3832/6232/files/clean-05-white.png"
+  ],
+  "verdict": "rejected",
+  "reason": "phone timer shows a contact time the product never states"
+ },
+ {
+  "slug": "drain-cleaner",
+  "key": "dream",
+  "take": 1,
+  "task_id": "aaa3c62b6f3f3851689b40d4bcf1ee91",
+  "model": "gpt-image-2.5-sunburst",
+  "result_url": "https://tempfile.aiquickdraw.com/gpt-image-2-5/1796577144822-c8zuvr0sv0q.png",
+  "prompt": "Scene: a candid photo in a warm family kitchen in the evening. A Latina mom in her 40s and her teenage son dry the last dishes together at a clean, empty sink, laughing at something he said, a dish towel over his shoulder. No product in the photo.\n\nShot on an iPhone 15 Pro main camera (24mm), handheld at eye level, natural available light, slightly imperfect everyday framing. Natural skin texture with pores and fine lines, realistic hands with five fingers and natural nails, real fabric wrinkles and lived-in surroundings. True-to-life colors, no beauty retouching, no CGI, no studio look. No added text, no watermark.",
+  "aspect_ratio": "3:4",
+  "reference_images": [],
+  "verdict": "approved"
+ },
+ {
+  "slug": "drain-cleaner",
+  "key": "plinth",
+  "take": 1,
+  "task_id": "58af9cd19e12dcad3db6c3a5e5f3f89f",
+  "model": "gpt-image-2.5-sunburst",
+  "result_url": "https://tempfile.aiquickdraw.com/models/gpt-image-2.5/7dbf0dfa-15f0-434d-b7de-12cb31a1f3f9.png",
+  "prompt": "Use the product in the reference image exactly as it is: a white cylindrical bottle with a bright blue cap and a wide blue foaming nozzle, and the label reading \"FOAMING DRAIN CLEANER\" with a small sink-and-pipe illustration. Reproduce its shape, colors, proportions, illustration and every word of label text exactly as in the reference; do not redesign, restyle, translate or misspell anything, and do not add any other bottle, brand or product.\n\nScene: the product stands alone, facing the camera, on a round travertine stone plinth in front of a seamless warm cream paper backdrop. A soft shadow of a window frame falls diagonally across the backdrop from the upper left. Out of focus behind it, a small stoneware vase with a sprig of dried pampas grass. Camera at plinth height, the product filling about half the frame height.\n\nShot on a full-frame camera, 50mm lens, f/2.8, soft window daylight from the left, physically correct soft shadows falling to the right and a dark contact shadow where the product meets the surface. Photorealistic editorial still-life photography, true-to-life materials and colors, subtle film grain, no CGI look. No added text, no watermark.",
+  "aspect_ratio": "1:1",
+  "reference_images": [
+   "https://cdn.shopify.com/s/files/1/0849/3832/6232/files/clean-05-white.png"
+  ],
+  "verdict": "approved"
+ },
+ {
+  "slug": "drain-cleaner",
+  "key": "detail",
+  "take": 1,
+  "task_id": "8b73342369923023d71c2aeec2667bb1",
+  "model": "gpt-image-2.5-sunburst",
+  "result_url": "https://tempfile.aiquickdraw.com/gpt-image-2-5/1796577154858-dg47sqge2q9.png",
+  "prompt": "Use the product in the reference image exactly as it is: a white cylindrical bottle with a bright blue cap and a wide blue foaming nozzle, and the label reading \"FOAMING DRAIN CLEANER\" with a small sink-and-pipe illustration. Reproduce its shape, colors, proportions, illustration and every word of label text exactly as in the reference; do not redesign, restyle, translate or misspell anything, and do not add any other bottle, brand or product.\n\nScene: a close-up of thick, fine white foam filling and bubbling around a chrome kitchen sink drain, small bubbles catching the window light; the blue nozzle of the bottle at the top edge of the frame.\n\nShot on a full-frame camera with a 100mm macro lens, f/4, soft natural window light, crisp focus on the detail with a gentle falloff. Photorealistic, true-to-life textures and colors, subtle grain, no CGI look. No added text, no watermark.",
+  "aspect_ratio": "3:4",
+  "reference_images": [
+   "https://cdn.shopify.com/s/files/1/0849/3832/6232/files/clean-05-white.png"
+  ],
+  "verdict": "approved"
+ },
+ {
+  "slug": "pink-paste",
+  "key": "hero",
+  "take": 1,
+  "task_id": "6e3c6de503f3657a792256dd09515758",
+  "model": "gpt-image-2.5-sunburst",
+  "result_url": "https://tempfile.aiquickdraw.com/gpt-image-2-5/1796577211141-m68nnog3ef.png",
+  "prompt": "Use the product in the reference image exactly as it is: a white round tub with a hot-pink lid and pink band, the lid reading \"PINK CLEANING PASTE 100 g\". Reproduce its shape, colors, proportions and every word of label text exactly as in the reference; do not redesign, restyle, translate or misspell anything, and do not add any other tub, brand or product.\n\nScene: the tub stands open on a white quartz kitchen counter, its pink lid leaning against it, the pale-pink paste visible inside; beside it a yellow-and-green kitchen sponge and a folded grey microfiber cloth. A stainless-steel range and a window softly out of focus behind. Camera at counter height, slightly above.\n\nShot on a full-frame camera, 50mm lens, f/2.8, soft window daylight from the left, physically correct soft shadows falling to the right and a dark contact shadow where the product meets the surface. Photorealistic editorial still-life photography, true-to-life materials and colors, subtle film grain, no CGI look. No added text, no watermark.",
+  "aspect_ratio": "1:1",
+  "reference_images": [
+   "https://cdn.shopify.com/s/files/1/0849/3832/6232/files/clean-12-white.png"
+  ],
+  "verdict": "approved"
+ },
+ {
+  "slug": "pink-paste",
+  "key": "problem",
+  "take": 1,
+  "task_id": "524040a53b53163d228265b511c4727a",
+  "model": "gpt-image-2.5-sunburst",
+  "result_url": "https://tempfile.aiquickdraw.com/models/gpt-image-2.5/be561766-d311-4acf-acad-060b37ec9fc8.png",
+  "prompt": "Scene: a candid photo in a real kitchen. An Asian-American woman in her early 50s with a short bob and a striped apron holds up a stainless-steel saucepan upside down and frowns at its bottom, which is covered in burnt-on brown rings and dark stains. No cleaning products anywhere in the photo.\n\nShot on an iPhone 15 Pro main camera (24mm), handheld at eye level, natural available light, slightly imperfect everyday framing. Natural skin texture with pores and fine lines, realistic hands with five fingers and natural nails, real fabric wrinkles and lived-in surroundings. True-to-life colors, no beauty retouching, no CGI, no studio look. No added text, no watermark.",
+  "aspect_ratio": "3:4",
+  "reference_images": [],
+  "verdict": "approved"
+ },
+ {
+  "slug": "pink-paste",
+  "key": "macro",
+  "take": 1,
+  "task_id": "f4344ac40cfd7a9b36c0058fb4ea9879",
+  "model": "gpt-image-2.5-sunburst",
+  "result_url": "https://tempfile.aiquickdraw.com/gpt-image-2-5/1796577203700-8u7behzxpjd.png",
+  "prompt": "Scene: an extreme close-up of the bottom of a stainless-steel saucepan with burnt-on brown and black rings, rainbow heat marks and baked-on spots. No product in the photo.\n\nShot on a full-frame camera with a 100mm macro lens, f/4, soft natural window light, crisp focus on the detail with a gentle falloff. Photorealistic, true-to-life textures and colors, subtle grain, no CGI look. No added text, no watermark.",
+  "aspect_ratio": "3:4",
+  "reference_images": [],
+  "verdict": "approved"
+ },
+ {
+  "slug": "pink-paste",
+  "key": "before",
+  "take": 1,
+  "task_id": "dd5ca8de30e648ee58cb5057ec4e1a1f",
+  "model": "gpt-image-2.5-sunburst",
+  "result_url": "https://tempfile.aiquickdraw.com/gpt-image-2-5/1796577214082-f8kwv1yeiz5.png",
+  "prompt": "Scene: a straight-on close photo of one burner area of a stainless-steel gas stovetop with a ring of burnt-on brown grease and dark baked-on spots around the burner base, the black grate lifted off. Soft daylight. No product in the photo.\n\nShot on an iPhone 15 Pro main camera (24mm), handheld at eye level, natural available light, slightly imperfect everyday framing. Natural skin texture with pores and fine lines, realistic hands with five fingers and natural nails, real fabric wrinkles and lived-in surroundings. True-to-life colors, no beauty retouching, no CGI, no studio look. No added text, no watermark.",
+  "aspect_ratio": "3:4",
+  "reference_images": [],
+  "verdict": "approved"
+ },
+ {
+  "slug": "pink-paste",
+  "key": "step1",
+  "take": 1,
+  "task_id": "7aff0d4e43dd9b826a25534063e84b42",
+  "model": "gpt-image-2.5-sunburst",
+  "result_url": "https://tempfile.aiquickdraw.com/gpt-image-2-5/1796577210360-azxv1zh7k3.png",
+  "prompt": "Use the product in the reference image exactly as it is: a white round tub with a hot-pink lid and pink band, the lid reading \"PINK CLEANING PASTE 100 g\". Reproduce its shape, colors, proportions and every word of label text exactly as in the reference; do not redesign, restyle, translate or misspell anything, and do not add any other tub, brand or product.\n\nScene: close-up of a hand dabbing a small amount of pale-pink paste with the corner of a damp sponge onto a small hidden spot on the inside rim of a stainless-steel pan, to patch-test it.\n\nTight candid close-up shot on an iPhone 15 Pro 2x telephoto, only the hands and the task in frame, natural daylight, realistic hands with five fingers, natural skin texture and nails, real materials and small real-life imperfections. True-to-life colors, no CGI, no studio look. No added text, no watermark.",
+  "aspect_ratio": "3:4",
+  "reference_images": [
+   "https://cdn.shopify.com/s/files/1/0849/3832/6232/files/clean-12-white.png"
+  ],
+  "verdict": "approved"
+ },
+ {
+  "slug": "pink-paste",
+  "key": "step2",
+  "take": 1,
+  "task_id": "4b24c9aefbe45e15bc53c603793714f7",
+  "model": "gpt-image-2.5-sunburst",
+  "result_url": "https://tempfile.aiquickdraw.com/gpt-image-2-5/1796577214213-m51jga4o2x.png",
+  "prompt": "Use the product in the reference image exactly as it is: a white round tub with a hot-pink lid and pink band, the lid reading \"PINK CLEANING PASTE 100 g\". Reproduce its shape, colors, proportions and every word of label text exactly as in the reference; do not redesign, restyle, translate or misspell anything, and do not add any other tub, brand or product.\n\nScene: close-up of a damp yellow-and-green sponge scooping a small amount of pale-pink paste from the open tub held in the other hand.\n\nTight candid close-up shot on an iPhone 15 Pro 2x telephoto, only the hands and the task in frame, natural daylight, realistic hands with five fingers, natural skin texture and nails, real materials and small real-life imperfections. True-to-life colors, no CGI, no studio look. No added text, no watermark.",
+  "aspect_ratio": "3:4",
+  "reference_images": [
+   "https://cdn.shopify.com/s/files/1/0849/3832/6232/files/clean-12-white.png"
+  ],
+  "verdict": "approved"
+ },
+ {
+  "slug": "pink-paste",
+  "key": "step3",
+  "take": 1,
+  "task_id": "fb61cd9ea45566d8f5c989bc2b088be5",
+  "model": "gpt-image-2.5-sunburst",
+  "result_url": "https://tempfile.aiquickdraw.com/models/gpt-image-2.5/75773fd5-7e22-4d0b-8d4c-dcca8e12d721.png",
+  "prompt": "Use the product in the reference image exactly as it is: a white round tub with a hot-pink lid and pink band, the lid reading \"PINK CLEANING PASTE 100 g\". Reproduce its shape, colors, proportions and every word of label text exactly as in the reference; do not redesign, restyle, translate or misspell anything, and do not add any other tub, brand or product.\n\nScene: close-up of a hand wiping a stainless-steel stovetop with a damp grey microfiber cloth, lifting away the last pale-pink residue and leaving a clean, shiny surface.\n\nTight candid close-up shot on an iPhone 15 Pro 2x telephoto, only the hands and the task in frame, natural daylight, realistic hands with five fingers, natural skin texture and nails, real materials and small real-life imperfections. True-to-life colors, no CGI, no studio look. No added text, no watermark.",
+  "aspect_ratio": "3:4",
+  "reference_images": [
+   "https://cdn.shopify.com/s/files/1/0849/3832/6232/files/clean-12-white.png"
+  ],
+  "verdict": "approved"
+ },
+ {
+  "slug": "pink-paste",
+  "key": "dream",
+  "take": 1,
+  "task_id": "7e00d2588520ab3f2d040cad3a2675d9",
+  "model": "gpt-image-2.5-sunburst",
+  "result_url": "https://tempfile.aiquickdraw.com/gpt-image-2-5/1796577214173-q8ysk9yd9tc.png",
+  "prompt": "Scene: a candid photo in a bright, tidy kitchen on a Sunday morning. A man in his 30s with curly hair in a white T-shirt pours coffee from a pour-over into a mug, relaxed, the clean stainless stovetop and counters behind him. No product in the photo.\n\nShot on an iPhone 15 Pro main camera (24mm), handheld at eye level, natural available light, slightly imperfect everyday framing. Natural skin texture with pores and fine lines, realistic hands with five fingers and natural nails, real fabric wrinkles and lived-in surroundings. True-to-life colors, no beauty retouching, no CGI, no studio look. No added text, no watermark.",
+  "aspect_ratio": "3:4",
+  "reference_images": [],
+  "verdict": "approved"
+ },
+ {
+  "slug": "pink-paste",
+  "key": "plinth",
+  "take": 1,
+  "task_id": "0a3401431d11a481f3033de6f121879a",
+  "model": "gpt-image-2.5-sunburst",
+  "result_url": "https://tempfile.aiquickdraw.com/gpt-image-2-5/1796577211703-9wxdon601s.png",
+  "prompt": "Use the product in the reference image exactly as it is: a white round tub with a hot-pink lid and pink band, the lid reading \"PINK CLEANING PASTE 100 g\". Reproduce its shape, colors, proportions and every word of label text exactly as in the reference; do not redesign, restyle, translate or misspell anything, and do not add any other tub, brand or product.\n\nScene: the product stands alone, facing the camera, on a round travertine stone plinth in front of a seamless warm cream paper backdrop. A soft shadow of a window frame falls diagonally across the backdrop from the upper left. Out of focus behind it, a small stoneware vase with a sprig of dried pampas grass. Camera at plinth height, the product filling about half the frame height.\n\nShot on a full-frame camera, 50mm lens, f/2.8, soft window daylight from the left, physically correct soft shadows falling to the right and a dark contact shadow where the product meets the surface. Photorealistic editorial still-life photography, true-to-life materials and colors, subtle film grain, no CGI look. No added text, no watermark.",
+  "aspect_ratio": "1:1",
+  "reference_images": [
+   "https://cdn.shopify.com/s/files/1/0849/3832/6232/files/clean-12-white.png"
+  ],
+  "verdict": "approved"
+ },
+ {
+  "slug": "pink-paste",
+  "key": "detail",
+  "take": 1,
+  "task_id": "a9c24f2d0ee4b40e75841109f0aad9d9",
+  "model": "gpt-image-2.5-sunburst",
+  "result_url": "https://tempfile.aiquickdraw.com/gpt-image-2-5/1796577205422-py7uq36q7il.png",
+  "prompt": "Use the product in the reference image exactly as it is: a white round tub with a hot-pink lid and pink band, the lid reading \"PINK CLEANING PASTE 100 g\". Reproduce its shape, colors, proportions and every word of label text exactly as in the reference; do not redesign, restyle, translate or misspell anything, and do not add any other tub, brand or product.\n\nScene: a macro close-up of a damp yellow sponge corner loaded with smooth pale-pink paste, a few tiny bubbles in the paste, the open tub out of focus behind.\n\nShot on a full-frame camera with a 100mm macro lens, f/4, soft natural window light, crisp focus on the detail with a gentle falloff. Photorealistic, true-to-life textures and colors, subtle grain, no CGI look. No added text, no watermark.",
+  "aspect_ratio": "3:4",
+  "reference_images": [
+   "https://cdn.shopify.com/s/files/1/0849/3832/6232/files/clean-12-white.png"
+  ],
+  "verdict": "approved"
+ },
+ {
+  "slug": "dino-freshener",
+  "key": "hero",
+  "take": 1,
+  "task_id": "718ebd41f6a5b3cd0e687b4ab4499185",
+  "model": "gpt-image-2.5-sunburst",
+  "result_url": "https://tempfile.aiquickdraw.com/gpt-image-2-5/1796577212426-anhmutjk9g.png",
+  "prompt": "Use the product in the reference image exactly as it is: a pink dinosaur-shaped container: a glossy pink dome-shaped body with a smiling closed-eye cartoon face and blush marks, a small spike on top of the head, a hot-pink cord loop on top, a lighter pink belly and two little clawed feet printed on the front. Reproduce its shape, colors, proportions and its printed face and feet exactly as in the reference; do not redesign, restyle, translate or misspell anything, and do not add any other container, brand or product.\n\nScene: the dinosaur container stands on a white floating shelf above a toilet in a bright, clean small bathroom, next to a stack of rolled peach and white hand towels and a small trailing pothos plant; white tile, soft morning light from a window on the left. Camera at shelf height.\n\nShot on a full-frame camera, 50mm lens, f/2.8, soft window daylight from the left, physically correct soft shadows falling to the right and a dark contact shadow where the product meets the surface. Photorealistic editorial still-life photography, true-to-life materials and colors, subtle film grain, no CGI look. No added text, no watermark.",
+  "aspect_ratio": "1:1",
+  "reference_images": [
+   "https://cdn.shopify.com/s/files/1/0849/3832/6232/files/clean-18-white.png"
+  ],
+  "verdict": "approved"
+ },
+ {
+  "slug": "dino-freshener",
+  "key": "inuse",
+  "take": 1,
+  "task_id": "6bc65c7da2b051664fabbf1d081f38fb",
+  "model": "gpt-image-2.5-sunburst",
+  "result_url": "https://tempfile.aiquickdraw.com/gpt-image-2-5/1796577212670-ycle6wqzin.png",
+  "prompt": "Use the product in the reference image exactly as it is: a pink dinosaur-shaped container: a glossy pink dome-shaped body with a smiling closed-eye cartoon face and blush marks, a small spike on top of the head, a hot-pink cord loop on top, a lighter pink belly and two little clawed feet printed on the front. Reproduce its shape, colors, proportions and its printed face and feet exactly as in the reference; do not redesign, restyle, translate or misspell anything, and do not add any other container, brand or product.\n\nScene: a candid photo in a real home bathroom. A Latina woman in her mid-30s with long dark hair in a claw clip, in a sage-green T-shirt, has lifted the white ceramic lid off the toilet tank and leans it against the wall, and holds the dinosaur container by its pink cord loop, lowering it into the tank, reading the placement directions on the small card in her other hand.\n\nShot on an iPhone 15 Pro main camera (24mm), handheld at eye level, natural available light, slightly imperfect everyday framing. Natural skin texture with pores and fine lines, realistic hands with five fingers and natural nails, real fabric wrinkles and lived-in surroundings. True-to-life colors, no beauty retouching, no CGI, no studio look. No added text, no watermark.",
+  "aspect_ratio": "3:4",
+  "reference_images": [
+   "https://cdn.shopify.com/s/files/1/0849/3832/6232/files/clean-18-white.png"
+  ],
+  "verdict": "rejected",
+  "reason": "invented instruction card with garbled text"
+ },
+ {
+  "slug": "dino-freshener",
+  "key": "problem",
+  "take": 1,
+  "task_id": "8d490c616c7fff62ffe2666364c97c24",
+  "model": "gpt-image-2.5-sunburst",
+  "result_url": "https://tempfile.aiquickdraw.com/gpt-image-2-5/1796577202848-dmcdtbpijt.png",
+  "prompt": "Scene: a candid photo in a small home bathroom just before guests arrive. A white man in his early 50s in a button-down shirt, the doorbell clearly just rung, opens the bathroom window with one hand and waves the air with the other, wrinkling his nose. No cleaning products anywhere in the photo.\n\nShot on an iPhone 15 Pro main camera (24mm), handheld at eye level, natural available light, slightly imperfect everyday framing. Natural skin texture with pores and fine lines, realistic hands with five fingers and natural nails, real fabric wrinkles and lived-in surroundings. True-to-life colors, no beauty retouching, no CGI, no studio look. No added text, no watermark.",
+  "aspect_ratio": "3:4",
+  "reference_images": [],
+  "verdict": "approved"
+ },
+ {
+  "slug": "dino-freshener",
+  "key": "macro",
+  "take": 1,
+  "task_id": "90feb48c75c4c8a11792122ec4d0870b",
+  "model": "gpt-image-2.5-sunburst",
+  "result_url": "https://tempfile.aiquickdraw.com/models/gpt-image-2.5/71372505-bf1a-4166-b843-138af21d799c.png",
+  "prompt": "Scene: a close-up looking down into an open, clean white toilet tank: clear water, the flush valve, the fill valve and the float, with the tank lid set aside. No product in the photo.\n\nShot on a full-frame camera with a 100mm macro lens, f/4, soft natural window light, crisp focus on the detail with a gentle falloff. Photorealistic, true-to-life textures and colors, subtle grain, no CGI look. No added text, no watermark.",
+  "aspect_ratio": "3:4",
+  "reference_images": [],
+  "verdict": "approved"
+ },
+ {
+  "slug": "dino-freshener",
+  "key": "before",
+  "take": 1,
+  "task_id": "8e3fdc8627f326930f0e829f3c4b6c15",
+  "model": "gpt-image-2.5-sunburst",
+  "result_url": "https://tempfile.aiquickdraw.com/gpt-image-2-5/1796577202976-d0d1bgjbuu6.png",
+  "prompt": "Scene: a candid photo of a small home bathroom on a busy evening: a crumpled towel on the floor, the window closed and fogged, a woman's hand hurriedly pressing an aerosol can toward the toilet. No dinosaur in the photo.\n\nShot on an iPhone 15 Pro main camera (24mm), handheld at eye level, natural available light, slightly imperfect everyday framing. Natural skin texture with pores and fine lines, realistic hands with five fingers and natural nails, real fabric wrinkles and lived-in surroundings. True-to-life colors, no beauty retouching, no CGI, no studio look. No added text, no watermark.",
+  "aspect_ratio": "3:4",
+  "reference_images": [],
+  "verdict": "approved"
+ },
+ {
+  "slug": "dino-freshener",
+  "key": "step1",
+  "take": 1,
+  "task_id": "dad4d3ba1190dd9542c3a282bb51f874",
+  "model": "gpt-image-2.5-sunburst",
+  "result_url": "https://tempfile.aiquickdraw.com/gpt-image-2-5/1796577215866-jc3wjts5kj.png",
+  "prompt": "Use the product in the reference image exactly as it is: a pink dinosaur-shaped container: a glossy pink dome-shaped body with a smiling closed-eye cartoon face and blush marks, a small spike on top of the head, a hot-pink cord loop on top, a lighter pink belly and two little clawed feet printed on the front. Reproduce its shape, colors, proportions and its printed face and feet exactly as in the reference; do not redesign, restyle, translate or misspell anything, and do not add any other container, brand or product.\n\nScene: close-up of two hands holding the dinosaur container and its small printed instruction card beside an open toilet tank, checking the placement directions.\n\nTight candid close-up shot on an iPhone 15 Pro 2x telephoto, only the hands and the task in frame, natural daylight, realistic hands with five fingers, natural skin texture and nails, real materials and small real-life imperfections. True-to-life colors, no CGI, no studio look. No added text, no watermark.",
+  "aspect_ratio": "3:4",
+  "reference_images": [
+   "https://cdn.shopify.com/s/files/1/0849/3832/6232/files/clean-18-white.png"
+  ],
+  "verdict": "rejected",
+  "reason": "invented printed instruction card"
+ },
+ {
+  "slug": "dino-freshener",
+  "key": "step2",
+  "take": 1,
+  "task_id": "f1e0172245b8b5e995d1d37aa9dc075e",
+  "model": "gpt-image-2.5-sunburst",
+  "result_url": "https://tempfile.aiquickdraw.com/gpt-image-2-5/1796577208076-zptblsv1dw.png",
+  "prompt": "Use the product in the reference image exactly as it is: a pink dinosaur-shaped container: a glossy pink dome-shaped body with a smiling closed-eye cartoon face and blush marks, a small spike on top of the head, a hot-pink cord loop on top, a lighter pink belly and two little clawed feet printed on the front. Reproduce its shape, colors, proportions and its printed face and feet exactly as in the reference; do not redesign, restyle, translate or misspell anything, and do not add any other container, brand or product.\n\nScene: close-up of a hand lowering the dinosaur container by its pink cord loop into the clear water of an open white toilet tank, clear of the flush valve and the float.\n\nTight candid close-up shot on an iPhone 15 Pro 2x telephoto, only the hands and the task in frame, natural daylight, realistic hands with five fingers, natural skin texture and nails, real materials and small real-life imperfections. True-to-life colors, no CGI, no studio look. No added text, no watermark.",
+  "aspect_ratio": "3:4",
+  "reference_images": [
+   "https://cdn.shopify.com/s/files/1/0849/3832/6232/files/clean-18-white.png"
+  ],
+  "verdict": "approved"
+ },
+ {
+  "slug": "dino-freshener",
+  "key": "step3",
+  "take": 1,
+  "task_id": "8c52257eb67a39f8832eb78055a1fea0",
+  "model": "gpt-image-2.5-sunburst",
+  "result_url": "https://tempfile.aiquickdraw.com/models/gpt-image-2.5/c4077ae0-6d34-4bff-8302-5b6e81e10df2.png",
+  "prompt": "Use the product in the reference image exactly as it is: a pink dinosaur-shaped container: a glossy pink dome-shaped body with a smiling closed-eye cartoon face and blush marks, a small spike on top of the head, a hot-pink cord loop on top, a lighter pink belly and two little clawed feet printed on the front. Reproduce its shape, colors, proportions and its printed face and feet exactly as in the reference; do not redesign, restyle, translate or misspell anything, and do not add any other container, brand or product.\n\nScene: close-up of two hands setting the white ceramic lid back onto the toilet tank, the bathroom tidy, a soap dispenser and a hand towel at the edge of the frame.\n\nTight candid close-up shot on an iPhone 15 Pro 2x telephoto, only the hands and the task in frame, natural daylight, realistic hands with five fingers, natural skin texture and nails, real materials and small real-life imperfections. True-to-life colors, no CGI, no studio look. No added text, no watermark.",
+  "aspect_ratio": "3:4",
+  "reference_images": [
+   "https://cdn.shopify.com/s/files/1/0849/3832/6232/files/clean-18-white.png"
+  ],
+  "verdict": "rejected",
+  "reason": "a second container on the counter"
+ },
+ {
+  "slug": "dino-freshener",
+  "key": "dream",
+  "take": 1,
+  "task_id": "48c85ba6c60d6a58f12b9e9de926bb0a",
+  "model": "gpt-image-2.5-sunburst",
+  "result_url": "https://tempfile.aiquickdraw.com/gpt-image-2-5/1796577214534-4o4218p8id.png",
+  "prompt": "Scene: a candid photo at a relaxed dinner at home: four friends in their 30s and 40s laugh around a wooden table with pasta and wine glasses, warm evening light, one guest getting up from the table, everyone at ease. No product in the photo.\n\nShot on an iPhone 15 Pro main camera (24mm), handheld at eye level, natural available light, slightly imperfect everyday framing. Natural skin texture with pores and fine lines, realistic hands with five fingers and natural nails, real fabric wrinkles and lived-in surroundings. True-to-life colors, no beauty retouching, no CGI, no studio look. No added text, no watermark.",
+  "aspect_ratio": "3:4",
+  "reference_images": [],
+  "verdict": "approved"
+ },
+ {
+  "slug": "dino-freshener",
+  "key": "plinth",
+  "take": 1,
+  "task_id": "614765e71af710af52fa5ea0783e3517",
+  "model": "gpt-image-2.5-sunburst",
+  "result_url": "https://tempfile.aiquickdraw.com/gpt-image-2-5/1796577268664-dgyuiorwmjp.png",
+  "prompt": "Use the product in the reference image exactly as it is: a pink dinosaur-shaped container: a glossy pink dome-shaped body with a smiling closed-eye cartoon face and blush marks, a small spike on top of the head, a hot-pink cord loop on top, a lighter pink belly and two little clawed feet printed on the front. Reproduce its shape, colors, proportions and its printed face and feet exactly as in the reference; do not redesign, restyle, translate or misspell anything, and do not add any other container, brand or product.\n\nScene: the product stands alone, facing the camera, on a round travertine stone plinth in front of a seamless warm cream paper backdrop. A soft shadow of a window frame falls diagonally across the backdrop from the upper left. Out of focus behind it, a small stoneware vase with a sprig of dried pampas grass. Camera at plinth height, the product filling about half the frame height.\n\nShot on a full-frame camera, 50mm lens, f/2.8, soft window daylight from the left, physically correct soft shadows falling to the right and a dark contact shadow where the product meets the surface. Photorealistic editorial still-life photography, true-to-life materials and colors, subtle film grain, no CGI look. No added text, no watermark.",
+  "aspect_ratio": "1:1",
+  "reference_images": [
+   "https://cdn.shopify.com/s/files/1/0849/3832/6232/files/clean-18-white.png"
+  ],
+  "verdict": "approved"
+ },
+ {
+  "slug": "dino-freshener",
+  "key": "detail",
+  "take": 1,
+  "task_id": "f1c7d389bd9adec582d35047b09d376c",
+  "model": "gpt-image-2.5-sunburst",
+  "result_url": "https://tempfile.aiquickdraw.com/gpt-image-2-5/1796577271671-0fbl0dn7qmzi.png",
+  "prompt": "Use the product in the reference image exactly as it is: a pink dinosaur-shaped container: a glossy pink dome-shaped body with a smiling closed-eye cartoon face and blush marks, a small spike on top of the head, a hot-pink cord loop on top, a lighter pink belly and two little clawed feet printed on the front. Reproduce its shape, colors, proportions and its printed face and feet exactly as in the reference; do not redesign, restyle, translate or misspell anything, and do not add any other container, brand or product.\n\nScene: a close-up of the dinosaur container's smiling face and pink cord loop on a white tiled shelf, soft window light, a peach rolled towel out of focus behind.\n\nShot on a full-frame camera with a 100mm macro lens, f/4, soft natural window light, crisp focus on the detail with a gentle falloff. Photorealistic, true-to-life textures and colors, subtle grain, no CGI look. No added text, no watermark.",
+  "aspect_ratio": "3:4",
+  "reference_images": [
+   "https://cdn.shopify.com/s/files/1/0849/3832/6232/files/clean-18-white.png"
+  ],
+  "verdict": "approved"
+ },
+ {
+  "slug": "wall-mold",
+  "key": "hero",
+  "take": 1,
+  "task_id": "eaa60ad42f9395462aaeeb0872971146",
+  "model": "gpt-image-2.5-sunburst",
+  "result_url": "https://tempfile.aiquickdraw.com/gpt-image-2-5/1796577278063-fdcpba5paht.png",
+  "prompt": "Use the product in the reference image exactly as it is: a white plastic trigger spray bottle with a white trigger sprayer and a white label reading \"WALL MOLD\" and \"STAIN REMOVER\" in dark-blue and blue letters, a small photo of a stained wall corner, a blue band and \"500 ml\". Reproduce its shape, colors, proportions, label photo and every word of label text exactly as in the reference; do not redesign, restyle, translate or misspell anything, and do not add any other bottle, brand or product.\n\nScene: the bottle stands on a white-painted bathroom windowsill beside a small potted fern and a folded white hand towel, the window slightly open behind it, soft morning light from the left, a white-tiled wall. Camera at sill height.\n\nShot on a full-frame camera, 50mm lens, f/2.8, soft window daylight from the left, physically correct soft shadows falling to the right and a dark contact shadow where the product meets the surface. Photorealistic editorial still-life photography, true-to-life materials and colors, subtle film grain, no CGI look. No added text, no watermark.",
+  "aspect_ratio": "1:1",
+  "reference_images": [
+   "https://cdn.shopify.com/s/files/1/0849/3832/6232/files/clean-20-white.png"
+  ],
+  "verdict": "approved"
+ },
+ {
+  "slug": "wall-mold",
+  "key": "inuse",
+  "take": 1,
+  "task_id": "7c902e5119994bf0641f057fdcf9df13",
+  "model": "gpt-image-2.5-sunburst",
+  "result_url": "https://tempfile.aiquickdraw.com/gpt-image-2-5/1796577271047-qy7nimzr7fb.png",
+  "prompt": "Use the product in the reference image exactly as it is: a white plastic trigger spray bottle with a white trigger sprayer and a white label reading \"WALL MOLD\" and \"STAIN REMOVER\" in dark-blue and blue letters, a small photo of a stained wall corner, a blue band and \"500 ml\". Reproduce its shape, colors, proportions, label photo and every word of label text exactly as in the reference; do not redesign, restyle, translate or misspell anything, and do not add any other bottle, brand or product.\n\nScene: a candid photo in a real bathroom with the window wide open. A Black woman in her early 40s with her hair wrapped in a scarf, wearing clear safety glasses and long yellow rubber gloves, holds the bottle about 20 cm from a patch of black mold staining in the upper corner of a white-painted wall beside the window, spraying a light mist; an old cotton cloth in her other hand.\n\nShot on an iPhone 15 Pro main camera (24mm), handheld at eye level, natural available light, slightly imperfect everyday framing. Natural skin texture with pores and fine lines, realistic hands with five fingers and natural nails, real fabric wrinkles and lived-in surroundings. True-to-life colors, no beauty retouching, no CGI, no studio look. No added text, no watermark.",
+  "aspect_ratio": "3:4",
+  "reference_images": [
+   "https://cdn.shopify.com/s/files/1/0849/3832/6232/files/clean-20-white.png"
+  ],
+  "verdict": "rejected",
+  "reason": "no mask, while the page cites CDC: gloves, mask, goggles"
+ },
+ {
+  "slug": "wall-mold",
+  "key": "problem",
+  "take": 1,
+  "task_id": "a0b510a926e1b373f56bfca70839f212",
+  "model": "gpt-image-2.5-sunburst",
+  "result_url": "https://tempfile.aiquickdraw.com/models/gpt-image-2.5/bd1e935b-50fa-4125-b137-3c28d81035da.png",
+  "prompt": "Scene: a candid photo in a real bathroom. An East Asian man in his early 30s in a hoodie stands under the shower light, looking up with concern at black mold spots spreading across the white-painted ceiling corner above the shower, water droplets on the tile. No cleaning products anywhere in the photo.\n\nShot on an iPhone 15 Pro main camera (24mm), handheld at eye level, natural available light, slightly imperfect everyday framing. Natural skin texture with pores and fine lines, realistic hands with five fingers and natural nails, real fabric wrinkles and lived-in surroundings. True-to-life colors, no beauty retouching, no CGI, no studio look. No added text, no watermark.",
+  "aspect_ratio": "3:4",
+  "reference_images": [],
+  "verdict": "approved"
+ },
+ {
+  "slug": "wall-mold",
+  "key": "macro",
+  "take": 1,
+  "task_id": "25bfdab1bc0ab3ac41c70c617028ef01",
+  "model": "gpt-image-2.5-sunburst",
+  "result_url": "https://tempfile.aiquickdraw.com/gpt-image-2-5/1796577270565-7k90oq8qjzx.png",
+  "prompt": "Scene: an extreme close-up of black and grey mold spots on a white-painted wall beside a window frame, with tiny condensation droplets on the frame and a slightly bubbled patch of paint. No product in the photo.\n\nShot on a full-frame camera with a 100mm macro lens, f/4, soft natural window light, crisp focus on the detail with a gentle falloff. Photorealistic, true-to-life textures and colors, subtle grain, no CGI look. No added text, no watermark.",
+  "aspect_ratio": "3:4",
+  "reference_images": [],
+  "verdict": "approved"
+ },
+ {
+  "slug": "wall-mold",
+  "key": "before",
+  "take": 1,
+  "task_id": "9d404c159f239b8aa3dd745d2a1d7fc8",
+  "model": "gpt-image-2.5-sunburst",
+  "result_url": "https://tempfile.aiquickdraw.com/gpt-image-2-5/1796577326487-y5judrs59oj.png",
+  "prompt": "Scene: a straight-on photo of the upper corner of a white-painted bathroom wall beside a window frame, with clusters of black mold staining spreading from the corner, soft daylight. No product in the photo.\n\nShot on an iPhone 15 Pro main camera (24mm), handheld at eye level, natural available light, slightly imperfect everyday framing. Natural skin texture with pores and fine lines, realistic hands with five fingers and natural nails, real fabric wrinkles and lived-in surroundings. True-to-life colors, no beauty retouching, no CGI, no studio look. No added text, no watermark.",
+  "aspect_ratio": "3:4",
+  "reference_images": [],
+  "verdict": "approved"
+ },
+ {
+  "slug": "wall-mold",
+  "key": "step1",
+  "take": 1,
+  "task_id": "08df45ffe8ccba62a979153ddf242113",
+  "model": "gpt-image-2.5-sunburst",
+  "result_url": "https://tempfile.aiquickdraw.com/models/gpt-image-2.5/11673057-2b02-48b9-a03a-02ba7ce0f007.png",
+  "prompt": "Use the product in the reference image exactly as it is: a white plastic trigger spray bottle with a white trigger sprayer and a white label reading \"WALL MOLD\" and \"STAIN REMOVER\" in dark-blue and blue letters, a small photo of a stained wall corner, a blue band and \"500 ml\". Reproduce its shape, colors, proportions, label photo and every word of label text exactly as in the reference; do not redesign, restyle, translate or misspell anything, and do not add any other bottle, brand or product.\n\nScene: close-up of a hand in a yellow rubber glove testing a single light spray from the bottle on a small hidden spot low on a white-painted wall behind a door, the bathroom window open in the background.\n\nTight candid close-up shot on an iPhone 15 Pro 2x telephoto, only the hands and the task in frame, natural daylight, realistic hands with five fingers, natural skin texture and nails, real materials and small real-life imperfections. True-to-life colors, no CGI, no studio look. No added text, no watermark.",
+  "aspect_ratio": "3:4",
+  "reference_images": [
+   "https://cdn.shopify.com/s/files/1/0849/3832/6232/files/clean-20-white.png"
+  ],
+  "verdict": "approved"
+ },
+ {
+  "slug": "wall-mold",
+  "key": "step2",
+  "take": 1,
+  "task_id": "b391e44c80760aa74902f2c9a7962974",
+  "model": "gpt-image-2.5-sunburst",
+  "result_url": "https://tempfile.aiquickdraw.com/gpt-image-2-5/1796577326393-272g2crh7s8.png",
+  "prompt": "Use the product in the reference image exactly as it is: a white plastic trigger spray bottle with a white trigger sprayer and a white label reading \"WALL MOLD\" and \"STAIN REMOVER\" in dark-blue and blue letters, a small photo of a stained wall corner, a blue band and \"500 ml\". Reproduce its shape, colors, proportions, label photo and every word of label text exactly as in the reference; do not redesign, restyle, translate or misspell anything, and do not add any other bottle, brand or product.\n\nScene: close-up of a hand in a yellow rubber glove holding the bottle about 20 cm from black mold staining in the corner of a white-painted wall, a fine mist leaving the nozzle.\n\nTight candid close-up shot on an iPhone 15 Pro 2x telephoto, only the hands and the task in frame, natural daylight, realistic hands with five fingers, natural skin texture and nails, real materials and small real-life imperfections. True-to-life colors, no CGI, no studio look. No added text, no watermark.",
+  "aspect_ratio": "3:4",
+  "reference_images": [
+   "https://cdn.shopify.com/s/files/1/0849/3832/6232/files/clean-20-white.png"
+  ],
+  "verdict": "approved"
+ },
+ {
+  "slug": "wall-mold",
+  "key": "step3",
+  "take": 1,
+  "task_id": "87cd2af6f23d7ec20ab473627cd90525",
+  "model": "gpt-image-2.5-sunburst",
+  "result_url": "https://tempfile.aiquickdraw.com/gpt-image-2-5/1796577323595-n4uajc3bi8o.png",
+  "prompt": "Use the product in the reference image exactly as it is: a white plastic trigger spray bottle with a white trigger sprayer and a white label reading \"WALL MOLD\" and \"STAIN REMOVER\" in dark-blue and blue letters, a small photo of a stained wall corner, a blue band and \"500 ml\". Reproduce its shape, colors, proportions, label photo and every word of label text exactly as in the reference; do not redesign, restyle, translate or misspell anything, and do not add any other bottle, brand or product.\n\nScene: close-up of a hand in a yellow rubber glove wiping a white-painted wall corner with a damp white cloth, the stain area now much lighter, and the window beside it propped open.\n\nTight candid close-up shot on an iPhone 15 Pro 2x telephoto, only the hands and the task in frame, natural daylight, realistic hands with five fingers, natural skin texture and nails, real materials and small real-life imperfections. True-to-life colors, no CGI, no studio look. No added text, no watermark.",
+  "aspect_ratio": "3:4",
+  "reference_images": [
+   "https://cdn.shopify.com/s/files/1/0849/3832/6232/files/clean-20-white.png"
+  ],
+  "verdict": "approved"
+ },
+ {
+  "slug": "wall-mold",
+  "key": "dream",
+  "take": 1,
+  "task_id": "6ddeb91721fb514caf96472436cec06d",
+  "model": "gpt-image-2.5-sunburst",
+  "result_url": "https://tempfile.aiquickdraw.com/models/gpt-image-2.5/3748f697-56c4-4ec5-9e3f-772d09c8f73f.png",
+  "prompt": "Scene: a candid photo in a bright, airy bedroom in the morning: a woman in her 60s with short silver hair reads in an armchair by an open window, a mug of tea beside her, clean white walls, a light breeze in the curtain. No product in the photo.\n\nShot on an iPhone 15 Pro main camera (24mm), handheld at eye level, natural available light, slightly imperfect everyday framing. Natural skin texture with pores and fine lines, realistic hands with five fingers and natural nails, real fabric wrinkles and lived-in surroundings. True-to-life colors, no beauty retouching, no CGI, no studio look. No added text, no watermark.",
+  "aspect_ratio": "3:4",
+  "reference_images": [],
+  "verdict": "approved"
+ },
+ {
+  "slug": "wall-mold",
+  "key": "plinth",
+  "take": 1,
+  "task_id": "971ab8a5e5939611487098736e8eebbc",
+  "model": "gpt-image-2.5-sunburst",
+  "result_url": "https://tempfile.aiquickdraw.com/models/gpt-image-2.5/766c80e1-d21a-4fcb-9b1c-d9d1a7d947f4.png",
+  "prompt": "Use the product in the reference image exactly as it is: a white plastic trigger spray bottle with a white trigger sprayer and a white label reading \"WALL MOLD\" and \"STAIN REMOVER\" in dark-blue and blue letters, a small photo of a stained wall corner, a blue band and \"500 ml\". Reproduce its shape, colors, proportions, label photo and every word of label text exactly as in the reference; do not redesign, restyle, translate or misspell anything, and do not add any other bottle, brand or product.\n\nScene: the product stands alone, facing the camera, on a round travertine stone plinth in front of a seamless warm cream paper backdrop. A soft shadow of a window frame falls diagonally across the backdrop from the upper left. Out of focus behind it, a small stoneware vase with a sprig of dried pampas grass. Camera at plinth height, the product filling about half the frame height.\n\nShot on a full-frame camera, 50mm lens, f/2.8, soft window daylight from the left, physically correct soft shadows falling to the right and a dark contact shadow where the product meets the surface. Photorealistic editorial still-life photography, true-to-life materials and colors, subtle film grain, no CGI look. No added text, no watermark.",
+  "aspect_ratio": "1:1",
+  "reference_images": [
+   "https://cdn.shopify.com/s/files/1/0849/3832/6232/files/clean-20-white.png"
+  ],
+  "verdict": "approved"
+ },
+ {
+  "slug": "wall-mold",
+  "key": "detail",
+  "take": 1,
+  "task_id": "18792f01e016e2f3a9885453cc473934",
+  "model": "gpt-image-2.5-sunburst",
+  "result_url": "https://tempfile.aiquickdraw.com/gpt-image-2-5/1796577332137-5vn78sudd66.png",
+  "prompt": "Use the product in the reference image exactly as it is: a white plastic trigger spray bottle with a white trigger sprayer and a white label reading \"WALL MOLD\" and \"STAIN REMOVER\" in dark-blue and blue letters, a small photo of a stained wall corner, a blue band and \"500 ml\". Reproduce its shape, colors, proportions, label photo and every word of label text exactly as in the reference; do not redesign, restyle, translate or misspell anything, and do not add any other bottle, brand or product.\n\nScene: a close-up of the bottle's white trigger sprayer and nozzle releasing a fine mist into soft side light, the top of the label visible below.\n\nShot on a full-frame camera with a 100mm macro lens, f/4, soft natural window light, crisp focus on the detail with a gentle falloff. Photorealistic, true-to-life textures and colors, subtle grain, no CGI look. No added text, no watermark.",
+  "aspect_ratio": "3:4",
+  "reference_images": [
+   "https://cdn.shopify.com/s/files/1/0849/3832/6232/files/clean-20-white.png"
+  ],
+  "verdict": "approved"
+ },
+ {
+  "slug": "fabric-mildew",
+  "key": "hero",
+  "take": 1,
+  "task_id": "1288c341e6712a8a75ad5015151f9e39",
+  "model": "gpt-image-2.5-sunburst",
+  "result_url": "https://tempfile.aiquickdraw.com/gpt-image-2-5/1796577330062-ilqbckv8vy.png",
+  "prompt": "Use the product in the reference image exactly as it is: a white spray bottle with a white trigger and an orange-and-blue sprayer head, and a label with a blue wave band reading \"WHITE FABRIC MILDEW STAIN SPRAY\", an illustration of two white shirts in water splashes, and \"300 ml\". Reproduce its shape, colors, proportions, label illustration and every word of label text exactly as in the reference; do not redesign, restyle, translate or misspell anything, and do not add any other bottle, brand or product.\n\nScene: the bottle stands on a light-oak laundry-room shelf beside a neat stack of folded white towels and a glass jar of wooden clothespins, a white front-loading washer softly out of focus below, morning light from the left.\n\nShot on a full-frame camera, 50mm lens, f/2.8, soft window daylight from the left, physically correct soft shadows falling to the right and a dark contact shadow where the product meets the surface. Photorealistic editorial still-life photography, true-to-life materials and colors, subtle film grain, no CGI look. No added text, no watermark.",
+  "aspect_ratio": "1:1",
+  "reference_images": [
+   "https://cdn.shopify.com/s/files/1/0849/3832/6232/files/clean-22-white.png"
+  ],
+  "verdict": "approved"
+ },
+ {
+  "slug": "fabric-mildew",
+  "key": "inuse",
+  "take": 1,
+  "task_id": "de7fce7f501c9e667f4a33c152b9e57a",
+  "model": "gpt-image-2.5-sunburst",
+  "result_url": "https://tempfile.aiquickdraw.com/models/gpt-image-2.5/0c6bdd87-d942-47c0-af62-f06904fce546.png",
+  "prompt": "Use the product in the reference image exactly as it is: a white spray bottle with a white trigger and an orange-and-blue sprayer head, and a label with a blue wave band reading \"WHITE FABRIC MILDEW STAIN SPRAY\", an illustration of two white shirts in water splashes, and \"300 ml\". Reproduce its shape, colors, proportions, label illustration and every word of label text exactly as in the reference; do not redesign, restyle, translate or misspell anything, and do not add any other bottle, brand or product.\n\nScene: a candid photo in a real home laundry room. A white man in his early 30s with a short beard, in a grey T-shirt and blue nitrile gloves, sprays a light mist onto grey-black mildew spots on the collar of a white cotton button-down shirt laid flat on top of the washer, concentrating.\n\nShot on an iPhone 15 Pro main camera (24mm), handheld at eye level, natural available light, slightly imperfect everyday framing. Natural skin texture with pores and fine lines, realistic hands with five fingers and natural nails, real fabric wrinkles and lived-in surroundings. True-to-life colors, no beauty retouching, no CGI, no studio look. No added text, no watermark.",
+  "aspect_ratio": "3:4",
+  "reference_images": [
+   "https://cdn.shopify.com/s/files/1/0849/3832/6232/files/clean-22-white.png"
+  ],
+  "verdict": "approved"
+ },
+ {
+  "slug": "fabric-mildew",
+  "key": "problem",
+  "take": 1,
+  "task_id": "296536ea80fc8b29127caaa1a619e6cd",
+  "model": "gpt-image-2.5-sunburst",
+  "result_url": "https://tempfile.aiquickdraw.com/models/gpt-image-2.5/b5f3550e-a630-44c1-8ae3-47a7f3ee0076.png",
+  "prompt": "Scene: a candid photo in a real laundry room. A South Asian woman in her early 40s in a mustard cardigan pulls a damp, forgotten white bath towel out of a front-loading washer and holds it up, grimacing at a patch of small grey-black mildew spots on it. No cleaning products anywhere in the photo.\n\nShot on an iPhone 15 Pro main camera (24mm), handheld at eye level, natural available light, slightly imperfect everyday framing. Natural skin texture with pores and fine lines, realistic hands with five fingers and natural nails, real fabric wrinkles and lived-in surroundings. True-to-life colors, no beauty retouching, no CGI, no studio look. No added text, no watermark.",
+  "aspect_ratio": "3:4",
+  "reference_images": [],
+  "verdict": "approved"
+ },
+ {
+  "slug": "fabric-mildew",
+  "key": "macro",
+  "take": 1,
+  "task_id": "658bb3ba8543100f99ab3ab48265e7b2",
+  "model": "gpt-image-2.5-sunburst",
+  "result_url": "https://tempfile.aiquickdraw.com/gpt-image-2-5/1796577332134-s5hsmvqk3uj.png",
+  "prompt": "Scene: an extreme close-up of white cotton fabric with clusters of small grey-black mildew spots, the cotton weave visible. No product in the photo.\n\nShot on a full-frame camera with a 100mm macro lens, f/4, soft natural window light, crisp focus on the detail with a gentle falloff. Photorealistic, true-to-life textures and colors, subtle grain, no CGI look. No added text, no watermark.",
+  "aspect_ratio": "3:4",
+  "reference_images": [],
+  "verdict": "approved"
+ },
+ {
+  "slug": "fabric-mildew",
+  "key": "before",
+  "take": 1,
+  "task_id": "9d8ea22cdfbd804cb7e103a06b3e5ccb",
+  "model": "gpt-image-2.5-sunburst",
+  "result_url": "https://tempfile.aiquickdraw.com/gpt-image-2-5/1796577327398-lfteif39upp.png",
+  "prompt": "Scene: a straight-down photo of the collar and shoulder of a white cotton button-down shirt laid flat on a white laundry counter, with clusters of small grey-black mildew spots on the collar and shoulder, soft daylight. No product in the photo.\n\nShot on an iPhone 15 Pro main camera (24mm), handheld at eye level, natural available light, slightly imperfect everyday framing. Natural skin texture with pores and fine lines, realistic hands with five fingers and natural nails, real fabric wrinkles and lived-in surroundings. True-to-life colors, no beauty retouching, no CGI, no studio look. No added text, no watermark.",
+  "aspect_ratio": "3:4",
+  "reference_images": [],
+  "verdict": "approved"
+ },
+ {
+  "slug": "fabric-mildew",
+  "key": "step1",
+  "take": 1,
+  "task_id": "66db2896ce571ff9eddd502203a4a9d1",
+  "model": "gpt-image-2.5-sunburst",
+  "result_url": "https://tempfile.aiquickdraw.com/gpt-image-2-5/1796577327912-2k50wi3qyih.png",
+  "prompt": "Use the product in the reference image exactly as it is: a white spray bottle with a white trigger and an orange-and-blue sprayer head, and a label with a blue wave band reading \"WHITE FABRIC MILDEW STAIN SPRAY\", an illustration of two white shirts in water splashes, and \"300 ml\". Reproduce its shape, colors, proportions, label illustration and every word of label text exactly as in the reference; do not redesign, restyle, translate or misspell anything, and do not add any other bottle, brand or product.\n\nScene: close-up of hands turning out the inside care label of a white cotton shirt to read the care symbols, the white shirt filling the frame.\n\nTight candid close-up shot on an iPhone 15 Pro 2x telephoto, only the hands and the task in frame, natural daylight, realistic hands with five fingers, natural skin texture and nails, real materials and small real-life imperfections. True-to-life colors, no CGI, no studio look. No added text, no watermark.",
+  "aspect_ratio": "3:4",
+  "reference_images": [
+   "https://cdn.shopify.com/s/files/1/0849/3832/6232/files/clean-22-white.png"
+  ],
+  "verdict": "approved"
+ },
+ {
+  "slug": "fabric-mildew",
+  "key": "step2",
+  "take": 1,
+  "task_id": "39dbc39596649a77a183b5fa179b3e91",
+  "model": "gpt-image-2.5-sunburst",
+  "result_url": "https://tempfile.aiquickdraw.com/models/gpt-image-2.5/43709a31-f707-4329-bc21-c7065e8a302f.png",
+  "prompt": "Use the product in the reference image exactly as it is: a white spray bottle with a white trigger and an orange-and-blue sprayer head, and a label with a blue wave band reading \"WHITE FABRIC MILDEW STAIN SPRAY\", an illustration of two white shirts in water splashes, and \"300 ml\". Reproduce its shape, colors, proportions, label illustration and every word of label text exactly as in the reference; do not redesign, restyle, translate or misspell anything, and do not add any other bottle, brand or product.\n\nScene: close-up of a gloved hand spraying a light mist from the bottle onto small grey-black mildew spots on the collar of a white cotton shirt laid flat.\n\nTight candid close-up shot on an iPhone 15 Pro 2x telephoto, only the hands and the task in frame, natural daylight, realistic hands with five fingers, natural skin texture and nails, real materials and small real-life imperfections. True-to-life colors, no CGI, no studio look. No added text, no watermark.",
+  "aspect_ratio": "3:4",
+  "reference_images": [
+   "https://cdn.shopify.com/s/files/1/0849/3832/6232/files/clean-22-white.png"
+  ],
+  "verdict": "approved"
+ },
+ {
+  "slug": "fabric-mildew",
+  "key": "step3",
+  "take": 1,
+  "task_id": "803189bf5c69df4c609ef2e44acbc7b1",
+  "model": "gpt-image-2.5-sunburst",
+  "result_url": "https://tempfile.aiquickdraw.com/models/gpt-image-2.5/a060f017-def8-461d-b5a6-38a0ab09612c.png",
+  "prompt": "Use the product in the reference image exactly as it is: a white spray bottle with a white trigger and an orange-and-blue sprayer head, and a label with a blue wave band reading \"WHITE FABRIC MILDEW STAIN SPRAY\", an illustration of two white shirts in water splashes, and \"300 ml\". Reproduce its shape, colors, proportions, label illustration and every word of label text exactly as in the reference; do not redesign, restyle, translate or misspell anything, and do not add any other bottle, brand or product.\n\nScene: close-up of two hands placing a white cotton shirt into the drum of an open front-loading washer.\n\nTight candid close-up shot on an iPhone 15 Pro 2x telephoto, only the hands and the task in frame, natural daylight, realistic hands with five fingers, natural skin texture and nails, real materials and small real-life imperfections. True-to-life colors, no CGI, no studio look. No added text, no watermark.",
+  "aspect_ratio": "3:4",
+  "reference_images": [
+   "https://cdn.shopify.com/s/files/1/0849/3832/6232/files/clean-22-white.png"
+  ],
+  "verdict": "approved"
+ },
+ {
+  "slug": "fabric-mildew",
+  "key": "dream",
+  "take": 1,
+  "task_id": "8794beddaaea5ba818b34a0871c317ff",
+  "model": "gpt-image-2.5-sunburst",
+  "result_url": "https://tempfile.aiquickdraw.com/models/gpt-image-2.5/a4d40680-c81e-4409-992c-a95cedb835f5.png",
+  "prompt": "Scene: a candid photo in a sunny backyard: a mother in her 30s and her young daughter hang crisp white sheets and white shirts on a clothesline, the sheets glowing in the sun, both laughing. No product in the photo.\n\nShot on an iPhone 15 Pro main camera (24mm), handheld at eye level, natural available light, slightly imperfect everyday framing. Natural skin texture with pores and fine lines, realistic hands with five fingers and natural nails, real fabric wrinkles and lived-in surroundings. True-to-life colors, no beauty retouching, no CGI, no studio look. No added text, no watermark.",
+  "aspect_ratio": "3:4",
+  "reference_images": [],
+  "verdict": "approved"
+ },
+ {
+  "slug": "fabric-mildew",
+  "key": "plinth",
+  "take": 1,
+  "task_id": "2dff0a5da3655d3b29dedbf74dfd53e4",
+  "model": "gpt-image-2.5-sunburst",
+  "result_url": "https://tempfile.aiquickdraw.com/models/gpt-image-2.5/36be415f-9436-4c0c-b4cf-4881de2c5cb9.png",
+  "prompt": "Use the product in the reference image exactly as it is: a white spray bottle with a white trigger and an orange-and-blue sprayer head, and a label with a blue wave band reading \"WHITE FABRIC MILDEW STAIN SPRAY\", an illustration of two white shirts in water splashes, and \"300 ml\". Reproduce its shape, colors, proportions, label illustration and every word of label text exactly as in the reference; do not redesign, restyle, translate or misspell anything, and do not add any other bottle, brand or product.\n\nScene: the product stands alone, facing the camera, on a round travertine stone plinth in front of a seamless warm cream paper backdrop. A soft shadow of a window frame falls diagonally across the backdrop from the upper left. Out of focus behind it, a small stoneware vase with a sprig of dried pampas grass. Camera at plinth height, the product filling about half the frame height.\n\nShot on a full-frame camera, 50mm lens, f/2.8, soft window daylight from the left, physically correct soft shadows falling to the right and a dark contact shadow where the product meets the surface. Photorealistic editorial still-life photography, true-to-life materials and colors, subtle film grain, no CGI look. No added text, no watermark.",
+  "aspect_ratio": "1:1",
+  "reference_images": [
+   "https://cdn.shopify.com/s/files/1/0849/3832/6232/files/clean-22-white.png"
+  ],
+  "verdict": "approved"
+ },
+ {
+  "slug": "fabric-mildew",
+  "key": "detail",
+  "take": 1,
+  "task_id": "1c2b48549d7b4267e6fb3e9d3c39c81b",
+  "model": "gpt-image-2.5-sunburst",
+  "result_url": "https://tempfile.aiquickdraw.com/gpt-image-2-5/1796577341195-7hvgi8elqr.png",
+  "prompt": "Use the product in the reference image exactly as it is: a white spray bottle with a white trigger and an orange-and-blue sprayer head, and a label with a blue wave band reading \"WHITE FABRIC MILDEW STAIN SPRAY\", an illustration of two white shirts in water splashes, and \"300 ml\". Reproduce its shape, colors, proportions, label illustration and every word of label text exactly as in the reference; do not redesign, restyle, translate or misspell anything, and do not add any other bottle, brand or product.\n\nScene: a close-up of the bottle's orange-and-blue sprayer head and the top of the label, a fine mist leaving the nozzle in soft side light, a white shirt out of focus behind.\n\nShot on a full-frame camera with a 100mm macro lens, f/4, soft natural window light, crisp focus on the detail with a gentle falloff. Photorealistic, true-to-life textures and colors, subtle grain, no CGI look. No added text, no watermark.",
+  "aspect_ratio": "3:4",
+  "reference_images": [
+   "https://cdn.shopify.com/s/files/1/0849/3832/6232/files/clean-22-white.png"
+  ],
+  "verdict": "approved"
+ },
+ {
+  "slug": "lint-filter",
+  "key": "hero",
+  "take": 2,
+  "task_id": "1730e000daf3d53fcfdb303bddaf82cb",
+  "model": "gpt-image-2.5-sunburst",
+  "prompt": "Use the product in the reference image exactly as it is: a floating laundry lint filter: a pale-pink bumpy ball on a short pink stem at the top, a white plastic ring with a pink carrying bar, and a white fine-mesh cone-shaped bag hanging below the ring. Reproduce its shape, colors, proportions exactly as in the reference; do not redesign, restyle, translate or misspell anything, and do not add any other filter, brand or product.\n\nScene: the filter lies on its side on top of a neat stack of freshly washed, folded dark-grey and navy T-shirts in a woven seagrass laundry basket on a white laundry-room counter: the white ring and pink ball rest on the fabric at the left, the mesh cone points to the right and its whole length lies on the folded shirts, which dip slightly under its weight. It is lying down, never standing upright on the point of the cone. Beside the basket: the open lid of a white top-loading washer, a glass jar of wooden clothespins. Morning light from a window on the left. Camera slightly above counter height, the filter in sharp focus in the front third of the frame.\n\nShot on a full-frame camera, 50mm lens, f/2.8, soft window daylight from the left, physically correct soft shadows falling to the right and a dark contact shadow where the product meets the surface. Photorealistic editorial still-life photography, true-to-life materials and colors, subtle film grain, no CGI look. No added text, no watermark.",
+  "aspect_ratio": "1:1",
+  "reference_images": [
+   "https://cdn.shopify.com/s/files/1/0849/3832/6232/files/clean-02-white.png"
+  ]
+ },
+ {
+  "slug": "lint-filter",
+  "key": "plinth",
+  "take": 2,
+  "task_id": "1a148c1ef2461edd9c974a206726a74f",
+  "model": "gpt-image-2.5-sunburst",
+  "prompt": "Use the product in the reference image exactly as it is: a floating laundry lint filter: a pale-pink bumpy ball on a short pink stem at the top, a white plastic ring with a pink carrying bar, and a white fine-mesh cone-shaped bag hanging below the ring. Reproduce its shape, colors, proportions exactly as in the reference; do not redesign, restyle, translate or misspell anything, and do not add any other filter, brand or product.\n\nScene: the filter lies on its side on a round travertine stone plinth in front of a seamless warm cream paper backdrop: the white ring and pink ball rest on the stone at the left, the white mesh cone points to the right and lies along the plinth top with a soft contact shadow under its whole length. It is lying down, never balanced upright on the point of the cone. A soft shadow of a window frame falls diagonally across the backdrop from the upper left. Out of focus behind it, a small stoneware vase with a sprig of dried pampas grass. Camera slightly above plinth height, the filter filling about two thirds of the frame width.\n\nShot on a full-frame camera, 50mm lens, f/2.8, soft window daylight from the left, physically correct soft shadows falling to the right and a dark contact shadow where the product meets the surface. Photorealistic editorial still-life photography, true-to-life materials and colors, subtle film grain, no CGI look. No added text, no watermark.",
+  "aspect_ratio": "1:1",
+  "reference_images": [
+   "https://cdn.shopify.com/s/files/1/0849/3832/6232/files/clean-02-white.png"
+  ]
+ },
+ {
+  "slug": "lint-filter",
+  "key": "detail",
+  "take": 2,
+  "task_id": "133a9427f64cc601126a1f2d9bb7703d",
+  "model": "gpt-image-2.5-sunburst",
+  "prompt": "Use the product in the reference image exactly as it is: a floating laundry lint filter: a pale-pink bumpy ball on a short pink stem at the top, a white plastic ring with a pink carrying bar, and a white fine-mesh cone-shaped bag hanging below the ring. Reproduce its shape, colors, proportions exactly as in the reference; do not redesign, restyle, translate or misspell anything, and do not add any other filter, brand or product.\n\nScene: a close-up of one hand holding the filter up by its pink carrying bar against soft window light, the fingers wrapped around the bar, with a soft grey clump of collected lint and fibres visible inside the fine white mesh cone; the pink ball beside the fingers at the top of the frame.\n\nShot on a full-frame camera with a 100mm macro lens, f/4, soft natural window light, crisp focus on the detail with a gentle falloff. Photorealistic, true-to-life textures and colors, subtle grain, no CGI look. No added text, no watermark.",
+  "aspect_ratio": "3:4",
+  "reference_images": [
+   "https://cdn.shopify.com/s/files/1/0849/3832/6232/files/clean-02-white.png"
+  ]
+ },
+ {
+  "slug": "frog-roller",
+  "key": "inuse",
+  "take": 2,
+  "task_id": "e675c5196bc8cfb2081f8c9d35c23a29",
+  "model": "gpt-image-2.5-sunburst",
+  "prompt": "Use the product in the reference image exactly as it is: a frog-shaped manual lint roller: a pale-green cylindrical roller body on a darker green base, two small rounded frog-eye bumps with grey centres on top, small clips on the sides, and a dark-green angled handle. Reproduce its shape, colors, proportions exactly as in the reference; do not redesign, restyle, translate or misspell anything, and do not add any other roller, brand or product.\n\nScene: a candid photo in a real living room. A white woman in her early 30s with freckles and a messy bun, in leggings and a plain heather-grey crewneck sweatshirt with no print, logo or lettering, kneels on the floor and rolls the roller across a charcoal-grey sofa cushion covered in light golden dog hair; behind the roller a clean stripe shows on the fabric. A golden retriever lies on the rug beside the sofa watching her. She rolls only the sofa, not the dog.\n\nShot on an iPhone 15 Pro main camera (24mm), handheld at eye level, natural available light, slightly imperfect everyday framing. Natural skin texture with pores and fine lines, realistic hands with five fingers and natural nails, real fabric wrinkles and lived-in surroundings. True-to-life colors, no beauty retouching, no CGI, no studio look. No added text, no watermark.",
+  "aspect_ratio": "3:4",
+  "reference_images": [
+   "https://cdn.shopify.com/s/files/1/0849/3832/6232/files/clean-04-white.png"
+  ]
+ },
+ {
+  "slug": "drain-cleaner",
+  "key": "problem",
+  "take": 2,
+  "task_id": "d7a1b2452c63a7288d168ad1c8a19c79",
+  "model": "gpt-image-2.5-sunburst",
+  "prompt": "Scene: a candid photo in a real bathroom in the morning. A white woman in her early 30s in a waffle bathrobe, toothbrush in hand, leans over the white bathroom sink and wrinkles her nose at a stale smell rising from the drain. The basin is empty and dry, with a grey ring of soap scum and toothpaste spots around the dull chrome drain. No standing water. No cleaning products anywhere in the photo.\n\nShot on an iPhone 15 Pro main camera (24mm), handheld at eye level, natural available light, slightly imperfect everyday framing. Natural skin texture with pores and fine lines, realistic hands with five fingers and natural nails, real fabric wrinkles and lived-in surroundings. True-to-life colors, no beauty retouching, no CGI, no studio look. No added text, no watermark.",
+  "aspect_ratio": "3:4",
+  "reference_images": []
+ },
+ {
+  "slug": "drain-cleaner",
+  "key": "step1",
+  "take": 2,
+  "task_id": "e4d20193251848e990070e1775dfb5de",
+  "model": "gpt-image-2.5-sunburst",
+  "prompt": "Use the product in the reference image exactly as it is: a white cylindrical bottle with a bright blue cap and a wide blue foaming nozzle, and the label reading \"FOAMING DRAIN CLEANER\" with a small sink-and-pipe illustration. Reproduce its shape, colors, proportions, illustration and every word of label text exactly as in the reference; do not redesign, restyle, translate or misspell anything, and do not add any other bottle, brand or product.\n\nScene: close-up of two hands pulling on a pair of yellow rubber gloves at a granite kitchen counter beside a stainless-steel sink; the bottle stands upright on the counter next to the sink with its front label facing the camera, slightly out of focus.\n\nTight candid close-up shot on an iPhone 15 Pro 2x telephoto, only the hands and the task in frame, natural daylight, realistic hands with five fingers, natural skin texture and nails, real materials and small real-life imperfections. True-to-life colors, no CGI, no studio look. No added text, no watermark.",
+  "aspect_ratio": "3:4",
+  "reference_images": [
+   "https://cdn.shopify.com/s/files/1/0849/3832/6232/files/clean-05-white.png"
+  ]
+ },
+ {
+  "slug": "drain-cleaner",
+  "key": "step2",
+  "take": 2,
+  "task_id": "d8b3c52d45264752553197ee82d08c6a",
+  "model": "gpt-image-2.5-sunburst",
+  "prompt": "Use the product in the reference image exactly as it is: a white cylindrical bottle with a bright blue cap and a wide blue foaming nozzle, and the label reading \"FOAMING DRAIN CLEANER\" with a small sink-and-pipe illustration. Reproduce its shape, colors, proportions, illustration and every word of label text exactly as in the reference; do not redesign, restyle, translate or misspell anything, and do not add any other bottle, brand or product.\n\nScene: close-up of a hand in a yellow rubber glove holding the bottle completely upside down: the blue cap and wide blue foaming nozzle point straight down and press onto a stainless-steel kitchen sink drain, the white bottom of the bottle points up, and the label reads upside down because the bottle is inverted. Thick white foam spreads out around the drain opening from under the nozzle.\n\nTight candid close-up shot on an iPhone 15 Pro 2x telephoto, only the hands and the task in frame, natural daylight, realistic hands with five fingers, natural skin texture and nails, real materials and small real-life imperfections. True-to-life colors, no CGI, no studio look. No added text, no watermark.",
+  "aspect_ratio": "3:4",
+  "reference_images": [
+   "https://cdn.shopify.com/s/files/1/0849/3832/6232/files/clean-05-white.png"
+  ]
+ },
+ {
+  "slug": "drain-cleaner",
+  "key": "step3",
+  "take": 2,
+  "task_id": "2c4d501e3fd79f57920fccd9b67c3911",
+  "model": "gpt-image-2.5-sunburst",
+  "prompt": "Use the product in the reference image exactly as it is: a white cylindrical bottle with a bright blue cap and a wide blue foaming nozzle, and the label reading \"FOAMING DRAIN CLEANER\" with a small sink-and-pipe illustration. Reproduce its shape, colors, proportions, illustration and every word of label text exactly as in the reference; do not redesign, restyle, translate or misspell anything, and do not add any other bottle, brand or product.\n\nScene: close-up of a stainless-steel kitchen sink: one hand lifts the faucet lever and clear water runs straight into the clean chrome drain, the last traces of white foam rinsing away; the bottle stands capped on the granite counter at the edge of the frame. No phone, no timer, no clock.\n\nTight candid close-up shot on an iPhone 15 Pro 2x telephoto, only the hands and the task in frame, natural daylight, realistic hands with five fingers, natural skin texture and nails, real materials and small real-life imperfections. True-to-life colors, no CGI, no studio look. No added text, no watermark.",
+  "aspect_ratio": "3:4",
+  "reference_images": [
+   "https://cdn.shopify.com/s/files/1/0849/3832/6232/files/clean-05-white.png"
+  ]
+ },
+ {
+  "slug": "dino-freshener",
+  "key": "inuse",
+  "take": 2,
+  "task_id": "308761c453f27281d485c7cd4adf5131",
+  "model": "gpt-image-2.5-sunburst",
+  "prompt": "Use the product in the reference image exactly as it is: a pink dinosaur-shaped container: a glossy pink dome-shaped body with a smiling closed-eye cartoon face and blush marks, a small spike on top of the head, a hot-pink cord loop on top, a lighter pink belly and two little clawed feet printed on the front. Reproduce its shape, colors, proportions and its printed face and feet exactly as in the reference; do not redesign, restyle, translate or misspell anything, and do not add any other container, brand or product.\n\nScene: a candid photo in a real home bathroom. A Latina woman in her mid-30s with long dark hair in a claw clip, in a sage-green T-shirt, has lifted the white ceramic lid off the toilet tank and leans it against the wall, and holds the dinosaur container by its pink cord loop, lowering it into the clear water of the tank and looking down to set it clear of the flush valve and the float; her other hand rests on the edge of the tank. No paper, card or leaflet in the photo.\n\nShot on an iPhone 15 Pro main camera (24mm), handheld at eye level, natural available light, slightly imperfect everyday framing. Natural skin texture with pores and fine lines, realistic hands with five fingers and natural nails, real fabric wrinkles and lived-in surroundings. True-to-life colors, no beauty retouching, no CGI, no studio look. No added text, no watermark.",
+  "aspect_ratio": "3:4",
+  "reference_images": [
+   "https://cdn.shopify.com/s/files/1/0849/3832/6232/files/clean-18-white.png"
+  ]
+ },
+ {
+  "slug": "dino-freshener",
+  "key": "step1",
+  "take": 2,
+  "task_id": "4b4a91977a50e1a92b10e53f477198b1",
+  "model": "gpt-image-2.5-sunburst",
+  "prompt": "Use the product in the reference image exactly as it is: a pink dinosaur-shaped container: a glossy pink dome-shaped body with a smiling closed-eye cartoon face and blush marks, a small spike on top of the head, a hot-pink cord loop on top, a lighter pink belly and two little clawed feet printed on the front. Reproduce its shape, colors, proportions and its printed face and feet exactly as in the reference; do not redesign, restyle, translate or misspell anything, and do not add any other container, brand or product.\n\nScene: close-up of two hands lifting the white ceramic lid off a toilet tank and setting it down on a folded towel on the bathroom floor; the dinosaur container waits on the closed toilet seat lid beside the tank. Only one dinosaur container in the photo. No paper, card or leaflet.\n\nTight candid close-up shot on an iPhone 15 Pro 2x telephoto, only the hands and the task in frame, natural daylight, realistic hands with five fingers, natural skin texture and nails, real materials and small real-life imperfections. True-to-life colors, no CGI, no studio look. No added text, no watermark.",
+  "aspect_ratio": "3:4",
+  "reference_images": [
+   "https://cdn.shopify.com/s/files/1/0849/3832/6232/files/clean-18-white.png"
+  ]
+ },
+ {
+  "slug": "dino-freshener",
+  "key": "step3",
+  "take": 2,
+  "task_id": "b086d985c31b862c752258d1764db4e3",
+  "model": "gpt-image-2.5-sunburst",
+  "prompt": "Use the product in the reference image exactly as it is: a pink dinosaur-shaped container: a glossy pink dome-shaped body with a smiling closed-eye cartoon face and blush marks, a small spike on top of the head, a hot-pink cord loop on top, a lighter pink belly and two little clawed feet printed on the front. Reproduce its shape, colors, proportions and its printed face and feet exactly as in the reference; do not redesign, restyle, translate or misspell anything, and do not add any other container, brand or product.\n\nScene: close-up looking down into an open white toilet tank: the dinosaur container rests upright in the clear water in a back corner, clear of the flush valve and the float, while two hands bring the white ceramic lid down to close the tank. Only one dinosaur container in the photo, and it is inside the tank.\n\nTight candid close-up shot on an iPhone 15 Pro 2x telephoto, only the hands and the task in frame, natural daylight, realistic hands with five fingers, natural skin texture and nails, real materials and small real-life imperfections. True-to-life colors, no CGI, no studio look. No added text, no watermark.",
+  "aspect_ratio": "3:4",
+  "reference_images": [
+   "https://cdn.shopify.com/s/files/1/0849/3832/6232/files/clean-18-white.png"
+  ]
+ },
+ {
+  "slug": "wall-mold",
+  "key": "inuse",
+  "take": 2,
+  "task_id": "9a4da68d73423f9897ccdadcf91257f4",
+  "model": "gpt-image-2.5-sunburst",
+  "prompt": "Use the product in the reference image exactly as it is: a white plastic trigger spray bottle with a white trigger sprayer and a white label reading \"WALL MOLD\" and \"STAIN REMOVER\" in dark-blue and blue letters, a small photo of a stained wall corner, a blue band and \"500 ml\". Reproduce its shape, colors, proportions, label photo and every word of label text exactly as in the reference; do not redesign, restyle, translate or misspell anything, and do not add any other bottle, brand or product.\n\nScene: a candid photo in a real bathroom with the window wide open. A Black woman in her early 40s with her hair wrapped in a scarf, wearing clear safety goggles, a white disposable N95-style mask over her nose and mouth and long yellow rubber gloves, holds the bottle about 20 cm from a patch of black mold staining in the upper corner of a white-painted wall beside the window, spraying a light mist; an old cotton cloth in her other hand.\n\nShot on an iPhone 15 Pro main camera (24mm), handheld at eye level, natural available light, slightly imperfect everyday framing. Natural skin texture with pores and fine lines, realistic hands with five fingers and natural nails, real fabric wrinkles and lived-in surroundings. True-to-life colors, no beauty retouching, no CGI, no studio look. No added text, no watermark.",
+  "aspect_ratio": "3:4",
+  "reference_images": [
+   "https://cdn.shopify.com/s/files/1/0849/3832/6232/files/clean-20-white.png"
+  ]
+ },
+ {
+  "slug": "lint-filter",
+  "key": "after",
+  "take": 1,
+  "task_id": "f2629d5f1ffed2101bdece636d72928b",
+  "model": "gpt-image-2.5-sunburst",
+  "prompt": "Edit the reference photo. Keep everything exactly the same: the same framing, camera angle, light, surface, surroundings and objects. Change only one thing: the black leggings and the black top now have far fewer lint specks and loose fibres: just a couple of tiny specks remain, the black fabric looks clean and dark. Keep it realistic, not retouched or brand new. No added text, no watermark.",
+  "aspect_ratio": "3:4",
+  "reference_images": [
+   "https://tempfile.aiquickdraw.com/models/gpt-image-2.5/c66948ac-8c49-4e5a-b49b-f336ba398510.png"
+  ]
+ },
+ {
+  "slug": "frog-roller",
+  "key": "after",
+  "take": 1,
+  "task_id": "2062b9ae8a128e0a18981c802e8988ff",
+  "model": "gpt-image-2.5-sunburst",
+  "prompt": "Edit the reference photo. Keep everything exactly the same: the same framing, camera angle, light, surface, surroundings and objects. Change only one thing: the sofa cushion is now clean: the dog hair and fluff are gone and the charcoal weave looks even, with only a stray hair or two left near the seam. Keep it realistic, not retouched or brand new. No added text, no watermark.",
+  "aspect_ratio": "3:4",
+  "reference_images": [
+   "https://tempfile.aiquickdraw.com/models/gpt-image-2.5/81c88361-8d49-4049-9fe8-edde264eddda.png"
+  ]
+ },
+ {
+  "slug": "drain-cleaner",
+  "key": "after",
+  "take": 1,
+  "task_id": "d7f0615de63201a8857c1cfeee0b91ac",
+  "model": "gpt-image-2.5-sunburst",
+  "prompt": "Edit the reference photo. Keep everything exactly the same: the same framing, camera angle, light, surface, surroundings and objects. Change only one thing: the drain area is now clean: the grey scum ring and grime are gone and the chrome drain ring is brighter, with a few clear water droplets. Keep it realistic, not retouched or brand new. No added text, no watermark.",
+  "aspect_ratio": "3:4",
+  "reference_images": [
+   "https://tempfile.aiquickdraw.com/gpt-image-2-5/1796577141900-r2f52g4am8.png"
+  ]
+ },
+ {
+  "slug": "pink-paste",
+  "key": "after",
+  "take": 1,
+  "task_id": "e4ddf891164eadbac671d01ba53a37ff",
+  "model": "gpt-image-2.5-sunburst",
+  "prompt": "Edit the reference photo. Keep everything exactly the same: the same framing, camera angle, light, surface, surroundings and objects. Change only one thing: the burnt-on grease ring is now gone and the steel around the burner is clean and shiny, with faint realistic micro-scratches and a little water streaking. Keep it realistic, not retouched or brand new. No added text, no watermark.",
+  "aspect_ratio": "3:4",
+  "reference_images": [
+   "https://tempfile.aiquickdraw.com/gpt-image-2-5/1796577214082-f8kwv1yeiz5.png"
+  ]
+ },
+ {
+  "slug": "dino-freshener",
+  "key": "after",
+  "take": 1,
+  "task_id": "daf32d23b9fb7065232d39c41d0a7749",
+  "model": "gpt-image-2.5-sunburst",
+  "prompt": "Edit the reference photo. Keep everything exactly the same: the same framing, camera angle, light, surface, surroundings and objects. Change only one thing: the hand and the aerosol can are gone, the crumpled towel is picked up off the floor and hangs folded on the towel rail, the window is open a crack and no longer fogged, and calm morning light comes in. Keep it realistic, not retouched or brand new. No added text, no watermark.",
+  "aspect_ratio": "3:4",
+  "reference_images": [
+   "https://tempfile.aiquickdraw.com/gpt-image-2-5/1796577202976-d0d1bgjbuu6.png"
+  ]
+ },
+ {
+  "slug": "wall-mold",
+  "key": "after",
+  "take": 1,
+  "task_id": "4ab9d8083aa369eff95955e292ad273f",
+  "model": "gpt-image-2.5-sunburst",
+  "prompt": "Edit the reference photo. Keep everything exactly the same: the same framing, camera angle, light, surface, surroundings and objects. Change only one thing: the black mold staining is now much lighter, only a faint grey shadow left in the very corner, the paint looks clean. Keep it realistic, not retouched or brand new. No added text, no watermark.",
+  "aspect_ratio": "3:4",
+  "reference_images": [
+   "https://tempfile.aiquickdraw.com/gpt-image-2-5/1796577326487-y5judrs59oj.png"
+  ]
+ },
+ {
+  "slug": "fabric-mildew",
+  "key": "after",
+  "take": 1,
+  "task_id": "fec8c0a5e52b11603f17e6c6a7ef2299",
+  "model": "gpt-image-2.5-sunburst",
+  "prompt": "Edit the reference photo. Keep everything exactly the same: the same framing, camera angle, light, surface, surroundings and objects. Change only one thing: the grey-black mildew spots are now gone from the collar and shoulder, the cotton looks clean and white, still with natural creases. Keep it realistic, not retouched or brand new. No added text, no watermark.",
+  "aspect_ratio": "3:4",
+  "reference_images": [
+   "https://tempfile.aiquickdraw.com/gpt-image-2-5/1796577327398-lfteif39upp.png"
+  ]
+ }
+]
