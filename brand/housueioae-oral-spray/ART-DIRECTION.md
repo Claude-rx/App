@@ -1,6 +1,6 @@
 # Art direction: Housueioae Pet Tooth Cleaning Spray
 
-Every image on the page was generated with **Kie.ai (nano-banana)** or composited from the **real pack photo**. All 41 generations (30 for the first build, 11 for the carousel version of 2026-12-06), with their exact prompts, settings, Kie task ids, reference images and final file names, are in [`art/kie-prompts.json`](art/kie-prompts.json). The table and prompts below are the ones that carry the page.
+Every image on the page was generated with **Kie.ai (nano-banana)** or composited from the **real pack photo**. All 48 generations (30 for the first build, 11 for the carousel version and 7 for v4, both 2026-12-06, rejected ones included), with their exact prompts, settings, Kie task ids, reference images and final file names, are in [`art/kie-prompts.json`](art/kie-prompts.json). The table and prompts below are the ones that carry the page.
 
 ## Look
 
@@ -9,8 +9,10 @@ Every image on the page was generated with **Kie.ai (nano-banana)** or composite
 - **Lens:** 35–85 mm full-frame look with shallow depth of field and subtle film grain.
 - **People:** a real US dog parent in their 30s to 60s, at home. No models posing at the camera, and no teens.
 - **Dogs:** calm and happy. Never snarling. The mouth is shown gently, and nothing gross.
-- **Review photos:** casual phone-camera framing, deliberately imperfect, one dog matched to each review. Every one is labelled **Illustrative photo**, and the page says they do not show the reviewers' pets.
-- **Vet:** unnamed, with no name tag or logo, and labelled **Illustrative photo**. She is shown for education. She does not endorse the product.
+- **Real, not staged (v4):** smartphone realism for people scenes: everyday clothes, lived-in rooms, imperfect framing, natural expressions. A before/after pair changes clothes, place and camera angle, like two moments weeks apart, never one photo edited twice.
+- **Close-ups that teach (v4):** how-to images are tight, hands-in-frame shots from different angles, one action each.
+- **Drawn, not generated, for explanations (v4):** ingredients, the root problem, benefits and experts are illustrated in code in the carousel style (`build/art.py`): ink outlines, carton yellow, cream discs, hard shadows. No AI still lifes.
+- **No labels on images (v4, owner's request):** no "Illustrative photo" stickers. Review cards carry no photos at all, and no person is shown as an expert.
 
 ## Real-pack pipeline (the label must be the real label)
 
@@ -38,6 +40,7 @@ Prompts 29 and 30 (the three- and five-pack scenes) failed rule 5 even after lab
 
 | # | File | Where | Real pack? | Pipeline |
 |---|---|---|---|---|
+| | *v1–v3 table, kept for history. Since v4 the review photos, the vet photo, the Daily Film macro, the beagle before/after, the doodle how-to and the AI ingredient photos are no longer on the page (see "v4" below).* | | | |
 | 1 | hsx-hero-kitchen.jpg | Hero, gallery 1 | **Yes** | AI scene + label restore |
 | 23 | hsx-spray-in-hand.jpg | Gallery 2, step 2 | **Yes** | AI scene + label restore (bottle) |
 | 2 | hsx-pack-plinth.jpg | Gallery 4 | **Yes** | AI scene + label restore |
@@ -89,7 +92,7 @@ Prompts 29 and 30 (the three- and five-pack scenes) failed rule 5 even after lab
 >
 > **26** Edit this photograph. Keep the exact same man, the same tricolor beagle mix, the same sofa, room, lamp, framing, camera angle and warm lighting. Change only the moment: the man is now relaxed and laughing, eyes crinkled, leaning his face toward the dog with their noses almost touching … No text, no watermark.
 
-The page labels the pair "Illustrative scenes, not customer results."
+v3 only. v4 replaced this pair (the owner found it too staged: same shirt, same frame) with a new one; see "v4" below.
 
 ### 6: The brushing fight (real-pack composite: NO)
 `4:5 · 2K`
@@ -101,7 +104,7 @@ The page labels the pair "Illustrative scenes, not customer results."
 
 > Documentary-style photograph in a bright, modern veterinary clinic. A friendly female veterinarian in her 40s with dark hair tied back, wearing plain navy scrubs and a stethoscope, no name tag, no logos, gently lifts the upper lip of a calm beagle sitting on a stainless-steel exam table to look at its teeth and gums. She is smiling softly and focused on the dog. Soft daylight from a large window, clean white and pale wood interior, calm and trustworthy mood. Full-frame camera, 50mm lens, f/2.8, shallow depth of field, true-to-life skin and fur texture, subtle grain. No text, no logos, no watermark.
 
-She holds no product, has no name or credentials, and appears beside cited AVMA/AAHA guidance with the note "not reviews or endorsements of Housueioae."
+v3 only. v4 removed her: the experts section is now a designed card with the AAHA, AVMA and VCA statements and a stethoscope illustration, so no person can be read as endorsing the product.
 
 ### 22: The Daily Film Gap (real-pack composite: NO)
 `4:5 · 2K`
@@ -113,7 +116,7 @@ She holds no product, has no name or credentials, and appears beside cited AVMA/
 
 > Casual smartphone photo taken by a pet owner: two fluffy six-month-old Maltipoo puppies, one apricot and one cream, sitting side by side on a living-room rug and looking up at the camera. Natural window light, ordinary home background with a toy on the floor, slightly imperfect framing, phone-camera look, realistic, not professional. No text, no watermark.
 
-These photos never show the product. A photo of a product the reviewer did not use would misrepresent the review. Each one is labelled **Illustrative photo**.
+These photos never showed the product. v4 removed them: review cards are text only, with platform and product named on every card.
 
 ## Carousel, ingredients, logo and kit (2026-12-06)
 
@@ -136,6 +139,30 @@ n1 and n2 were not used. n1b was regenerated as a wider frame with empty space f
 **Logo and header.** `tools/make_logo.py` builds the logo as outlined SVG (no font needed to display it): a "kiss-close" badge (sunflower disc, dog's nose, happy mouth, little red tongue, a sparkle of fresh mist) beside the Housueioae wordmark in Poppins ExtraBold with a tagline. `logo/` has the lockup, a reverse lockup for ink backgrounds, the wordmark alone and the badge alone. The sales header (`hsx-header`) uses it on an ink announcement bar and a cream logo row, to match the page, not the store's default header.
 
 **Kit covers.** The four bonus covers come straight from the PDFs (`build/bonuses.py`). The mystery bonus has its own sealed cover (a red gift box with question marks) so the surprise stays hidden on the page.
+
+## v4: realistic before/after, real how-to close-ups, brand illustrations (2026-12-06)
+
+The owner's notes on v3: the before/after looked staged (same man, same shirt, same frame), the how-to was "almost the same image three times", and the ingredient photos looked AI. The fixes:
+
+**Before / after.** A new pair, two different moments: an evening couch in a lived-in room, then a sunny back porch, with new clothes and a new camera angle, same woman and same scruffy terrier mix. The after image is generated with the before as a reference, so the people and the dog match while everything else changes.
+
+> **v4_before** (4:5 · 2K) An unposed, real-life smartphone photo, the kind a friend snaps without warning. Evening at home in an ordinary lived-in living room: a woman in her late 30s with shoulder-length light brown hair loosely tied back, wearing a faded burgundy hoodie and grey sweatpants, sits sideways on a worn tan fabric couch with a crumpled throw blanket. Her medium-size scruffy wheaten …
+>
+> **v4_after** (4:5 · 2K, reference: v4_before) Use the woman and the dog from the reference photo: the same woman (same face, same light brown hair, same age) and the same scruffy wheaten terrier mix with the shaggy beard. This is a different day and a completely different photo: a bright Saturday morning on the wooden back-porch steps of her house, green garden softly behind. She now …
+
+**How to use: three different close-ups** of one yellow Labrador in one kitchen: the lip lift from the side, the spray from above and behind the dog's head (the real label restored with `tools/restore_label.py`), and the treat from over the owner's shoulder. Two were rejected: v4_lift, because the lifted lip read as a snarl (redone gentler as v4_lift2), and v4_spray, because it repeated the lift photo's framing, the very problem the owner flagged (redone from above and behind as v4_spray2).
+
+> **v4_lift2** A close-up real-life photograph in a bright home kitchen with soft daylight from a window. Side-profile framing of a calm, happy adult yellow Labrador retriever sitting, its head filling most of the frame, mouth relaxed and CLOSED. A woman's hand with short natural nails rests …
+>
+> **v4_spray2** (references: v4_lift2 and the pack photo) Photorealistic candid smartphone macro photo, a completely NEW camera angle: shot from above and slightly behind the head of the SAME yellow labrador from the first reference image, looking down along the side of its muzzle (we see the top of the head, one ear, …
+>
+> **v4_reward** (reference: v4_lift2) Photorealistic candid smartphone photo of the SAME yellow labrador from the reference image, now photographed from above and slightly behind the owner's shoulder on a wooden kitchen floor, close-up of the dog's head as it gently takes a small brown biscuit treat from an open …
+
+**Ingredients and explanations, drawn.** `build/art.py` draws the four ingredients (green-tea leaf, ferment flask, mint sprig, glycerin drop), the four root-cause steps (bowl, tooth film, bacteria gas, the skipped brush), the benefit icons and the experts' stethoscope as SVG in the carousel's style. `build/visuals.py` sets them on carton-yellow cards, along with the root-cause, solution, experts and formula-facts images, the picker tier images (real pack ×1/×3/×5 with a gift badge) and the offer kit images. The product is always the real pack cutout.
+
+**Carousel: 12 slides** in the page's story order (README, "Hero carousel"), built by `build/slides.py` with the same pieces. Every photo is used once.
+
+Full prompts, settings and task ids, rejected ones included: `art/kie-prompts.json` → `generations_v4`, `composites_v4`.
 
 ## Adding a new image
 

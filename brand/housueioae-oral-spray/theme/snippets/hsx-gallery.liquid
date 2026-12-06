@@ -1,7 +1,7 @@
 {%- comment -%} Product hero gallery for the Housueioae product hero section. Images come from the section's gallery settings. {%- endcomment -%}
 {%- liquid
   assign hsx_count = 0
-  for i in (1..10)
+  for i in (1..12)
     assign hsx_key = 'gallery_' | append: i
     if section.settings[hsx_key] != blank
       assign hsx_count = hsx_count | plus: 1
@@ -12,7 +12,7 @@
   <div class="hsx-gal" data-hsx-gal aria-roledescription="carousel" aria-label="{{ product.title | escape }} images">
     <div class="hsx-gal__track" data-hsx-track tabindex="0">
       {%- assign hsx_n = 0 -%}
-      {%- for i in (1..10) -%}
+      {%- for i in (1..12) -%}
         {%- assign hsx_key = 'gallery_' | append: i -%}
         {%- assign hsx_img = section.settings[hsx_key] -%}
         {%- if hsx_img != blank -%}
@@ -33,7 +33,7 @@
       <button type="button" class="hsx-gal__nav hsx-gal__nav--next" data-hsx-next aria-label="Next image"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7.5 4.5L13 10l-5.5 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <div class="hsx-gal__thumbs">
         {%- assign hsx_n = 0 -%}
-        {%- for i in (1..10) -%}
+        {%- for i in (1..12) -%}
           {%- assign hsx_key = 'gallery_' | append: i -%}
           {%- assign hsx_img = section.settings[hsx_key] -%}
           {%- if hsx_img != blank -%}

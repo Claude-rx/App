@@ -52,7 +52,7 @@ Not live. The store's refund policy currently says it does not offer change-of-m
 - Never run out between transits: the second bottle ships before the first is empty.
 - Same promises as Offer 1.
 
-Not built as a separate page element; the existing Subscribe and save option already carries it. The page does not promise subscribers the full kit, so the email snippet treats a subscription like any other order of that size. To add the kit to first subscription orders, extend the snippet with a `line.selling_plan_allocation` check and say so on the page.
+Not built as a separate page element; the store's Subscribe and save option carries it, and **since v4 the hero opens on it** (owner's brief). The hero spells out the terms next to the buy buttons ("3 bottles every 30 days for $47.98 (about $0.53 a day). Skip or cancel anytime.") and shows per-day prices at the subscription price. The page does not promise subscribers more than the tier's gifts, so the email snippet treats a subscription like any other order of that size; each renewal order gets the same links again, which does no harm. To add the kit to first subscription orders, extend the snippet with a `line.selling_plan_allocation` check and say so on the page.
 
 ## What was built (Offer 1)
 
@@ -61,6 +61,8 @@ Not built as a separate page element; the existing Subscribe and save option alr
 | 1 bottle | $29.99 | 0 | No-Fight Spray Method |
 | 3 bottles | $59.98 | 1 | No-Fight Spray Method, 30-Day Kiss Test Tracker, Vet-Visit Ready Card |
 | 5 bottles | $89.97 | 2 | All of the above, plus the mystery bonus |
+
+Where the offer shows (v4): the hero picker (tier images with free-bottle ribbons, per-day captions, and the **free-gifts strip**, where the four covers lock and unlock with the bottle count: 1 → 1 gift, 3 → 3, 5 → 4), carousel slide 12, the Free gifts section and the offer cards.
 
 Bonus files (in `bonuses/`, built by `build/bonuses.py`, uploaded to Shopify Files):
 

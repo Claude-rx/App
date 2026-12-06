@@ -30,11 +30,12 @@
 
 | Proof type | How it's used | Why |
 |---|---|---|
-| **Authority** | A vet-informed section that quotes AVMA and AAHA guidance with links, beside an unnamed, illustrative vet photo | Borrows the vets' agreement on *daily care* without faking an endorsement |
-| **Category social proof** | 10 verbatim Amazon and Chewy reviews of *other* daily sprays, each labelled with its product, platform, real stars and date, including the 3- and 4-star reviews | Shows that sprays help dogs who refuse a brush, without claiming Housueioae reviews that don't exist. **Pending legal review** (see CLAIMS-CHECKLIST B2). |
+| **Authority** | "What the experts say": AAHA, AVMA and VCA guidance quoted with links, on a designed card (no person, so no implied endorsement); the why-it-works steps cite AAHA, VCA and the Lodhia green-tea study | Borrows the experts' agreement on *daily care* without faking an endorsement |
+| **Category social proof** | 20 verbatim Amazon and Chewy reviews of *other* daily sprays, each labelled with its product, platform, real stars and date, including the 3- and 4-star reviews | Shows that sprays help dogs who refuse a brush, without claiming Housueioae reviews that don't exist. **Pending legal review** (see CLAIMS-CHECKLIST B2). |
 | **Transparency** | The full INCI list, a fact table, the company name and address, the support phone and email, and real shipping times | Answers the "is this a dropship scam?" objection head-on |
 | **Honesty as proof** | "It can't remove hard tartar", "brushing is the gold standard", "not this one" in the FAQ | Earns trust with a skeptical audience in a stage-4 market |
-| **Visual proof** | The real pack shown in every product image (label restored to the original), and illustrative scenes clearly marked | Looks like a premium brand without any fake UGC |
+| **Visual proof** | The real pack shown in every product image (label restored to the original); ingredients and the root problem drawn in the brand's own illustration style; no photos on review cards | Looks like a premium brand without any fake UGC |
+| **Formula facts** | Xylitol-free (with the FDA warning linked), no ethanol, paraben-free, 100 ml, no rinse, straight from the label | Certifications without inventing any: the page claims none it doesn't hold |
 
 **Never used:** 4.8/5, "2,700+ sold", "vet recommended", a named DVM, a money-back guarantee, countdowns, stock or viewer counters, Trustpilot, "Made in USA", "as seen in".
 
@@ -44,32 +45,36 @@
 - The page leads with **price per day** ($1.00 → $0.60) to answer "Amazon sprays cost $6–$15".
 - **Honest urgency:** transit is 10–20 business days, so the 3-month routine means the next bottle is already home and there is no gap in the routine.
 - **Honest scarcity:** what's scarce is the years of close-up cuddles, not the stock.
-- The hero starts on **one-time purchase**, because the store pre-ticks the subscription. Subscribing is an opt-in, never a default.
+- **v4: the hero opens on Subscribe & save** (owner's brief), which leads with the lowest per-day prices ($0.80 / $0.53 / $0.48). One line next to the buy buttons spells out exactly what renews ("3 bottles every 30 days for $47.98 … Skip or cancel anytime"), and one tap switches to a one-time order. The free gifts show in the hero too and unlock with the bottle count (1 → 1, 3 → 3, 5 → 4).
 
-## Page flow (the brief's 20 sections)
+## Page flow (v4 story order)
+
+The owner's v4 brief: problem → root problem → solution → why it works → benefits → how it works → us vs them → authority → facts → reviews. COPY.md follows the same numbering.
 
 | # | Section | Job |
 |---|---|---|
-| 0 | Sales header | Logo, two-line announcement (free guide, buy 2 get 1), section nav, cart, Buy now |
-| 1–5 | Hero: 10-slide carousel, headline, summary, benefits plus promise and free-bonus line, offer picker and payment buttons (card, Apple Pay, PayPal) | The carousel alone tells the whole story (problem, cause, ingredients, how-to, us vs them, reviews, vets, expectations, offer); price per day, shipping truth above the fold |
-| 6 | Problem | The kiss-distance flinch and the brushing fight |
-| 7 | Problem mechanism | The Daily Film Gap |
-| 8 | Solution mechanism | The Tea + Ferment Daily Coat: 5 numbered steps from dinner to kiss distance, then ingredient cards with photos and the full ingredient list |
-| 9 | Why others fall short | Brush, chews, water additives and spray, with "removes hard tartar: no" for all |
-| 10 | Why it works | Vet-informed, AVMA/AAHA cited |
-| 11 | Before / after | Illustrative flinch → lean-in |
-| 12 | Proof | Label facts, company, support |
-| 13 | Dream outcome | Face-to-fur, every single day |
-| 14 | Usage | Lift. Spray. Praise. |
-| 15 | Promise | The real damaged-or-wrong-order policy, plus the No-Fight Help Promise |
-| 15b | The kit | The No-Fight Fresh Breath Kit: four digital bonuses by tier, each answering a named objection (OFFER.md) |
-| 16 | Offer | Three cards, each naming its free bonuses; subscription line, honest timing |
-| 17 | Scarcity | The years, not the stock (senior-dog angle) |
-| 18 | Reviews | Category reviews, labelled |
-| 19 | FAQ | 10 objections from the persona (tartar, brushing, fussy dogs, cats, swallowing, price, duration, shipping, damage, subscription) |
-| 20 | Support | Real people, contact details, legal entity |
+| 0 | Sales header | Logo, announcement (free gifts, Subscribe & save), section nav, cart, Buy now |
+| 1–5 | Hero: 12-slide carousel, headline, summary, benefits, promise, routine picker with tier images, **free-gifts strip**, Subscribe & save line, payment buttons | The carousel alone tells the whole story in the same order as the page; price per day and the gifts above the fold |
+| 6 | The problem | The kiss-distance flinch and the brushing fight |
+| 7 | The root problem | The film after every meal, in four illustrated steps; the Daily Film Gap |
+| 8 | The solution | Meet the spray: what it is and why a mist fits the gap |
+| 9 | Why the solution works | The Tea + Ferment Daily Coat: 5 sourced steps, 4 illustrated ingredient cards, the full ingredient list |
+| 10 | Benefits | Six icon cards |
+| 11 | Before and after | The grimace → the lean-in (new clothes, place and angle) |
+| 12 | How to use | Lift. Spray. Praise. Three different close-ups |
+| 13 | Us vs them | Brush, chews, water additives and the spray; "removes hard tartar: no" for all |
+| 14 | The authority | What AAHA, AVMA and VCA say about daily care |
+| 15 | Formula facts | Label facts, xylitol-free with the FDA link |
+| 16 | Reviews | 20 verbatim category reviews, each naming platform and product |
+| 17 | The dream outcome | Face-to-fur, every single day |
+| 18 | Free gifts | The No-Fight Fresh Breath Kit by tier (OFFER.md) |
+| 19 | The offer | Three cards with the kit for each tier |
+| 20 | Our promise | The real damaged-or-wrong-order policy, plus the No-Fight Help Promise |
+| 21 | Why today | The years, not the stock (senior-dog angle) |
+| 22 | FAQ | 13 objections (tartar, brushing, fussy dogs, xylitol, cats, swallowing, subscription, price, duration, shipping, gifts, refusals, damage) |
+| 23 | Customer service | Real people, contact details, legal entity |
 
-Calls to action run through sections 1, 8, 11, 13, 14, 16 (three buttons), 17, 18 and 20, plus the sticky **Buy now** bar. Every buy path ends at the hero's payment buttons, which go straight to checkout with no cart step.
+Calls to action run through the hero, the solution, why it works, benefits, before/after, how to use, reviews, the offer (three buttons) and customer service, plus the sticky **Buy now** bar. Every buy path ends at the hero's payment buttons, which go straight to checkout with no cart step.
 
 ## Design language
 
@@ -77,7 +82,8 @@ Shrine Pro, with brand sections built in the theme editor. The palette is a sunf
 
 ## What to measure after launch
 
-- Checkout-start rate (payment-button clicks) by section reached, especially the effect of section 18 if legal clears it.
+- Checkout-start rate (payment-button clicks) by section reached, especially the effect of the reviews section if legal clears it.
+- Subscribe & save take rate now that it is the default, and early cancellations per tier.
 - The bundle mix, with a target of 40% or more on the 3-month routine.
 - Refund and support reasons: breath not changed, pet refused, GI upset, late delivery.
 - **Replace the category reviews with Housueioae's own photo reviews** as soon as about 10 real ones exist.

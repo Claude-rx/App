@@ -1,9 +1,11 @@
-# Housueioae Pet Tooth Cleaning Spray: sales page copy (20 sections)
+# Housueioae Pet Tooth Cleaning Spray: sales page copy (v4, 23 sections)
 
 Live product (CTA URL): https://1trtar-qv.myshopify.com/products/clean-pet-oral-care-spray
 
+Story order: problem → root problem → solution → why it works → benefits → proof you can see → how to use → us vs them → what experts say → formula facts → reviews → dream → gifts → offer → promise → FAQ → support.
+
 ## 1. Hero image
-Gallery, in order: hsx-slide-01-kissable-breath.jpg, hsx-slide-02-kiss-distance.jpg, hsx-slide-03-film-gap.jpg, hsx-slide-04-whats-inside.jpg, hsx-slide-05-lift-spray-praise.jpg, hsx-slide-06-compare.jpg, hsx-slide-07-reviews.jpg, hsx-slide-08-vets-agree.jpg, hsx-slide-09-what-to-expect.jpg, hsx-slide-10-kit.jpg. Lead image: the real pack on linen in a sunlit kitchen.
+Gallery, in order: hsx-v4-slide-01-kissable-breath.jpg, hsx-v4-slide-02-kiss-distance.jpg, hsx-v4-slide-03-root-problem.jpg, hsx-v4-slide-04-meet-the-spray.jpg, hsx-v4-slide-05-why-it-works.jpg, hsx-v4-slide-06-benefits.jpg, hsx-v4-slide-07-how-to-use.jpg, hsx-v4-slide-08-before-after.jpg, hsx-v4-slide-09-compare.jpg, hsx-v4-slide-10-experts.jpg, hsx-v4-slide-11-reviews.jpg, hsx-v4-slide-12-offer.jpg.
 
 ## 2. Headline
 **Kissable breath in 10 seconds a day. Without the brushing fight.**
@@ -13,46 +15,54 @@ Eyebrow: Housueioae · Pet Tooth Cleaning Spray · 100 ml
 ## 3. Summary
 A mint-fresh daily spray made with green-tea polyphenols and a Lactobacillus ferment. Lift the lip, spray, praise. Then stop holding your breath when your dog leans in for a kiss.
 
-## 4. Key benefits with guarantee
+## 4. Key benefits
 - **Helps freshen stinky breath** in about 10 seconds a day
 - **No brush, no rinse, no wrestling match.** Just lift, spray, praise
-- **Tea polyphenols + Lactobacillus ferment** for daily oral care
+- **Tea polyphenols + Lactobacillus ferment**, xylitol-free
 - **One 100 ml bottle ≈ one month** of once-daily use
-- **Free with every order:** the No-Fight Spray Method, a 14-day plan for fussy dogs
+- **Free gifts with every order:** up to 3 guides and a mystery gift
 
 **Our promise:** damaged, leaking or wrong? Send a photo within 7 days of delivery and we'll make it right.
 
-_Made for daily breath care between brushing and vet visits. It can't remove hard tartar, and we'll always tell you so._
-
-## 5. Call to action with offer
+## 5. Offer picker, free gifts and Subscribe & save (default)
 Picker title: CHOOSE YOUR ROUTINE
 
-- **1 Bottle**: $29.99 (was $37.49) · $1.00/day · free guide
-- **3 Bottles**: $59.98 (was $112.47) · $0.67/day · 3 free guides
-- **5 Bottles**: $89.97 (was $187.45) · $0.60/day · guides + mystery bonus
-- **Subscribe & save 20%**: delivered every 30 days · cancel anytime
+- **1 Bottle** (thumbnail hsx-tier-1-bottle.jpg): $29.99 one-time (was $37.49) · $23.99 with Subscribe & save · $0.80/day · 1 free gift
+- **3 Bottles** (thumbnail hsx-tier-3-bottles.jpg): $59.98 one-time (was $112.47) · $47.98 with Subscribe & save · $0.53/day · 3 free gifts
+- **5 Bottles** (thumbnail hsx-tier-5-bottles.jpg): $89.97 one-time (was $187.45) · $71.98 with Subscribe & save · $0.48/day · 4 free gifts
+
+Subscribe & save is ticked when the page opens.
+
+Gifts strip, "Free gifts with your order" (Digital, sent by email):
+- **No-Fight Spray Method**: free from 1 bottle (cover hsx-bonus-no-fight-method.jpg)
+- **Kiss Test Tracker**: free from 3 bottles (cover hsx-bonus-kiss-test-tracker.jpg)
+- **Vet-Visit Ready Card**: free from 3 bottles (cover hsx-bonus-vet-visit-card.jpg)
+- **Mystery gift**: free from 5 bottles (cover hsx-bonus-mystery.jpg)
+
+Subscription line (live): Subscribe & save 20%: [bottles] every 30 days for [price] (about [per_day] a day). Skip or cancel anytime.
+One-time line: One-time order. Tick Subscribe & save to take 20% off every delivery.
 
 CTA: **Add to cart**
 
 Under the button:
 - Ships in 1–3 business days, then an estimated 10–20 business days in transit
-- Free digital guides by email with every order
+- Free digital gifts by email with every order
 - Arrived damaged, leaking or wrong? We'll make it right
 - Questions before you buy? support@housueioae.com
 
 Accordions:
-- **Free guides with your order**: **Every order:** The No-Fight Spray Method, a 14-day plan from first sniff to the 10-second ritual. **3 bottles:** also the 30-Day Kiss Test Tracker and the Vet-Visit Ready Card. **5 bottles:** everything, plus a mystery bonus. All are digital PDFs, sent by email after you order.
+- **Free gifts with your order**: **Every order:** The No-Fight Spray Method, a 14-day plan from first sniff to the 10-second ritual. **3 bottles:** also the 30-Day Kiss Test Tracker and the Vet-Visit Ready Card. **5 bottles:** everything, plus a mystery gift. All are digital PDFs, sent by email after you order.
+- **Subscribe & save**: Subscribe & save is selected for you: 20% off, and the same order arrives every 30 days. Skip or cancel anytime by emailing support@housueioae.com. Prefer a one-time order? Untick Subscribe & save before you pay.
 - **What's inside**: Camellia Sinensis Leaf Extract (tea polyphenols), Lactobacillus Ferment Lysate, menthol, water, glycerin, sorbitol, PEG-40 Hydrogenated Castor Oil, erythritol, sodium benzoate, flavor, sodium saccharin, disodium EDTA.
 
-100 ml / 3.38 fl oz. Fragrance of mint.
+100 ml / 3.38 fl oz. Fragrance of mint. Xylitol-free, no ethanol, paraben-free.
 - **How to use**: Once a day: gently lift your pet's lip and give 1–2 sprays along the teeth and gumline. Praise or reward. About 10 seconds. One bottle lasts about a month of typical once-daily use.
 - **Shipping & delivery**: Orders are processed in 1–3 business days, then take an estimated 10–20 business days in transit. We'll email you when your order ships.
 - **Returns & order issues**: If your order arrives damaged, leaking or incorrect, email support@housueioae.com within 7 days of delivery with your order number and a photo and we'll make it right with a replacement or a refund. Change-of-mind returns are not generally accepted, subject to your rights under applicable law.
-- **Need help?**: Email support@housueioae.com or call +1 (507) 650-6299.
 
-Ticker: Once a day | About 10 seconds | Tea polyphenols | Lactobacillus ferment | Mint fresh | 100 ml ≈ 1 month | No brush, no rinse
+Ticker: Once a day | About 10 seconds | Tea polyphenols | Lactobacillus ferment | Xylitol-free | Mint fresh | 100 ml ≈ 1 month | No brush, no rinse
 
-## 6. State the problem clearly
+## 6. The problem
 _The moment you know too well_
 
 ### You love that face. You just can't breathe near it.
@@ -67,53 +77,109 @@ Meanwhile the vet mentions a dental cleaning under anesthesia, and the estimate 
 - **The brush fight**: The toothbrush comes out. Your dog disappears.
 - **The dental worry**: Anesthesia, the bill, and the fear of what comes next.
 
-Image: hsx-brushing-fight.jpg
+Image: hsx-brushing-fight.jpg (sticker "The nightly brush fight")
 
-## 7. Explain the problem mechanism (the Daily Film Gap)
-_Why the breath keeps coming back_
+## 7. The root problem
+_The root problem_
 
-### Meet the Daily Film Gap.
+### It's not your dog. It's the film on their teeth.
 
-Every day, a soft, sticky film builds up along your dog's teeth and gumline. Mouth bacteria live in that film, and as it sits, it's a big part of what makes breath smell.
+Every time your dog eats, a soft, sticky film called plaque starts building on the teeth and along the gumline. You can't see much of it. But you can smell it.
 
-Brushing wipes it away, which is why daily brushing is the gold standard of home care. But if your dog won't let a brush near their face, nothing touches that film on most days. That's the gap: the film builds every day, and the care happens once a week, or never.
+Mouth bacteria live in that film. As they feed on what's left of the last meal, they give off smelly sulfur compounds: the rotten-egg note you catch at kiss distance.
 
-Left alone, soft film can harden into tartar. Hard tartar is a job for your vet, not for any spray.
+Brushing wipes the film away, which is why daily brushing is the gold standard. But when your dog fights the brush, the film sits there day after day, and so does the smell. Left long enough, it can harden into tartar. We call that space between the film that builds every day and the brushing that doesn't happen the **Daily Film Gap**.
 
-- **It builds every day**: Plaque starts forming again soon after eating.
-- **It holds the smell**: That film is a big part of the breath you notice up close.
-- **It can harden**: Over time, film can turn into tartar, and only your vet can remove that.
+- **It starts after every meal**: Plaque starts forming on teeth soon after eating. (AAHA: https://www.aaha.org/resources/healthy-mouth-healthy-pet-why-dental-care-matters/)
+- **Bacteria make the smell**: Bad breath comes from bacteria in the mouth that create smelly sulfur compounds. (VCA Animal Hospitals: https://vcahospitals.com/know-your-pet/halitosis-in-dogs)
+- **Skipped days add up**: Film nobody touches keeps building, and over time it can harden into tartar.
 
-Image: hsx-daily-film.jpg (labelled "Illustrative photo")
+Image: hsx-v4-root-cause.jpg
 
-## 8. Detail the solution mechanism
-_How the daily spray works_
+## 8. The solution
+_The solution_
 
-### The Tea + Ferment Daily Coat.
+### A 10-second daily spray that goes where the film builds.
 
-Here's exactly what happens in those 10 seconds, step by step, and why it has to happen every day.
+Housueioae Pet Tooth Cleaning Spray puts daily care exactly where it's missing: on the teeth and gumline, every single day, without a brush in your dog's mouth.
 
-1. **Spray where the film builds**: 1–2 sprays along the teeth and gumline, from the side of the mouth. That's where the daily film collects, and where a brush would have to go.
-2. **Tea polyphenols join the coat**: Green-tea leaf extract (Camellia sinensis) is a natural source of tea polyphenols, plant compounds that are a familiar part of oral-care formulas.
-3. **The ferment completes it**: Lactobacillus ferment lysate is made by fermenting Lactobacillus, a probiotic family of bacteria. The bottle holds the ferment, not live bacteria.
-4. **Fresh at kiss distance**: Menthol and mint flavor give the clean, fresh feel you notice the next time they lean in.
-5. **Again tomorrow**: Film starts forming again soon after every meal, so the coat goes on every day. Tie it to dinner and it takes about 10 seconds.
+Lift the lip, give 1–2 sprays from the side, praise. A fine mint mist with green-tea polyphenols and a Lactobacillus ferment coats the teeth and gumline, and your dog gets on with dinner.
+
+- **Made for the daily part**: The film comes back after every meal. A 10-second spray is a routine you'll actually keep, every day.
+- **Built for dogs who fight the brush**: No brush, no paste, no rinse. Just a quick mist from the side of the mouth.
+- **Mint fresh at kiss distance**: Menthol and mint give the clean, fresh feel you notice the next time they lean in.
+
+Image: hsx-v4-meet-the-spray.jpg
+CTA: **Start the daily spray**
+
+## 9. Why the solution works
+_Why it works_
+
+### The science behind every spray.
+
+We call it the Tea + Ferment Daily Coat. Bad breath is a sulfur problem that starts in the film. Each ingredient has a job against it, and the 10-second routine makes sure that job gets done every day.
+
+1. **The mist reaches the film**: Sprayed from the side, the fine mist lands on the back teeth and gumline: where plaque collects, and where a brush would have to go.
+2. **Tea polyphenols take on the smell**: Green-tea leaf extract is rich in tea polyphenols. In a published study of human breath, green tea gave the largest immediate drop in smelly sulfur compounds of the products tested. (Lodhia et al., 2008: https://pubmed.ncbi.nlm.nih.gov/18388413/)
+3. **The ferment joins the coat**: Lactobacillus ferment lysate, made by fermenting a probiotic family of bacteria, supports a cleaner-feeling mouth as part of the daily coat. The bottle holds the ferment, not live bacteria.
+4. **It stays, then it freshens**: Glycerin and sorbitol give the mist body, so it coats the teeth instead of running straight off. Menthol and mint add the cool, clean feel you notice at kiss distance.
+5. **Again tomorrow**: Plaque starts forming again soon after eating, so the spray works as a daily habit. Tie it to dinner and it sticks. (AAHA: https://www.aaha.org/resources/healthy-mouth-healthy-pet-why-dental-care-matters/)
 
 What's in every spray:
 
-- **Camellia Sinensis Leaf Extract** (Key ingredient): Green-tea leaf extract, a source of tea polyphenols. The tea half of the daily coat. (photo: hsx-ing-green-tea.jpg)
-- **Lactobacillus Ferment Lysate** (Key ingredient): A ferment made from Lactobacillus, a probiotic family of bacteria. The ferment half of the daily coat. (photo: hsx-ing-lactobacillus-ferment.jpg)
-- **Menthol + flavor** (Freshness): The fresh-mint note behind the Fragrance of Mint on the carton. You'll notice it at the next kiss. (photo: hsx-ing-mint-menthol.jpg)
-- **Glycerin, sorbitol + erythritol** (Texture): Help the fine mist feel smooth and taste lightly sweet, so the daily spray is easier to accept.
+- **Camellia Sinensis Leaf Extract** (Key ingredient): Green-tea leaf extract, rich in tea polyphenols: the compounds studied for their effect on the sulfur smell in breath. (illustration: hsx-ill-green-tea.jpg)
+- **Lactobacillus Ferment Lysate** (Key ingredient): A ferment of Lactobacillus, a probiotic family of bacteria. The other half of the daily coat. No live bacteria. (illustration: hsx-ill-lactobacillus-ferment.jpg)
+- **Menthol + mint flavor** (Freshness): The cool, clean note behind the Fragrance of Mint on the carton. You'll notice it at the next kiss. (illustration: hsx-ill-mint-menthol.jpg)
+- **Glycerin + sorbitol** (Texture): Give the mist body so it coats the teeth, with a light sweetness that makes the daily spray easier to accept. (illustration: hsx-ill-glycerin-coat.jpg)
 
 Full ingredient list: Camellia Sinensis Leaf Extract (tea polyphenols), Lactobacillus Ferment Lysate, menthol, water, glycerin, sorbitol, PEG-40 Hydrogenated Castor Oil, erythritol, sodium benzoate, flavor, sodium saccharin, disodium EDTA.
 
-**What it can't do:** remove hard tartar, replace brushing, or replace your vet. **What it does:** helps freshen breath and keeps daily oral care going on the days a brush never happens.
+**Why it has to be daily:** the film starts again after every meal. One spray won't undo last month. A 10-second habit keeps up with today, and tomorrow, and the day after.
 
-CTA: **Start the daily coat** · From about $0.60 a day
+CTA: **Start the daily coat** · From about $0.48 a day with Subscribe & save
 
-## 9. Why other solutions fall short
-_Why the usual fixes fade_
+## 10. Benefits
+_What you get_
+
+### Fresh breath, minus the fight.
+
+What changes when 10 seconds a day replaces the nightly wrestling match.
+
+- [breath] **Kissable breath**: A mint-fresh mouth right after the spray, right at kiss distance.
+- [clock] **10 seconds a day**: Lift, spray, praise. Done before the food bowl hits the floor.
+- [mist] **Reaches teeth + gumline**: The fine mist gets to the back teeth, where film builds and brushes struggle.
+- [heart] **No more wrestling match**: No brush, no paste, no rinse. A routine your dog will actually allow.
+- [bone] **Not another chew**: Nothing new for the food bowl. Just a quick mist after dinner.
+- [shield] **Xylitol-free formula**: No xylitol, no ethanol, no parabens. Every ingredient is listed on this page.
+
+CTA: **Get kissable breath back**
+
+## 11. Before and after
+_Picture the difference_
+
+### From turning away… to leaning in.
+
+- **Before the routine · The grimace**: She leans in for a kiss and you flinch, hold your breath and hope it's over fast. (image: hsx-v4-before-couch.jpg)
+- **With the daily spray · The lean-in**: Sunshine, a sloppy cheek kiss, and you're laughing instead of pulling away. (image: hsx-v4-after-porch.jpg)
+
+CTA: **Get kissable breath back**
+
+## 12. How to use
+_How to use_
+
+### Lift. Spray. Praise. 10 seconds.
+
+Once a day, at the same time. Right after dinner works best.
+
+1. **Lift the lip** (2 seconds): Calmly lift the side of the upper lip with your thumb. No need to open the mouth. (close-up: hsx-v4-step-1-lift.jpg)
+2. **1–2 sprays** (5 seconds): Hold the bottle about 3 cm from the side of the mouth and mist the back teeth and gumline. (close-up: hsx-v4-step-2-spray.jpg)
+3. **Praise & reward** (3 seconds): A kind word or a small treat from your palm, and spray time becomes a good thing. (close-up: hsx-v4-step-3-reward.jpg)
+
+Tips: Let them sniff the bottle first · Spray from the side, not straight in · Same time every day builds the habit · One bottle ≈ one month
+CTA: **Start the 10-second ritual**
+
+## 13. Us vs them
+_Us vs. the usual fixes_
 
 ### You've tried the fixes. Here's why they don't stick.
 
@@ -124,57 +190,77 @@ Every option has a place. The best routine is the one your dog actually lets you
 | No wrestling match | no | yes | yes | yes |
 | Reaches teeth and gumline | yes | Partly | Partly | yes |
 | Done in about 10 seconds | no | yes | yes | yes |
-| No extra calories | yes | no | yes | yes |
+| Not another chew or treat | yes | no | yes | yes |
 | Works for picky drinkers | yes | yes | no | yes |
-| Removes hard tartar | no | no | no | no |
+| Mint fresh right away | Partly | Partly | no | yes |
 
-**Brushing still wins when your dog allows it.** If you can brush, keep brushing, and use the spray on the nights you can't. Hard tartar is a job for a professional cleaning at your vet.
+**Already brushing?** Keep it up, and use the spray on the nights you can't. **Can't brush at all?** This is the daily care your dog will actually allow.
 
-## 10. Why our solution is effective (vet-informed)
-_Vet-informed daily care_
+## 14. The authority: what experts say
+_What the experts say_
 
-### What vets agree on: every day counts.
+### Vet associations agree: daily care counts.
 
-Veterinary dental guidance keeps coming back to one idea: home care works when it happens daily. That's why our spray is built around a habit, not a miracle.
+Veterinary dental guidance keeps coming back to one idea: home care works when it happens every day. That's the gap a 10-second spray is built to close.
 
-A routine your dog will actually allow (10 seconds, no brush in the mouth) is a routine you'll actually keep. And the routine you keep is the one that shows up as fresher breath, day after day.
-
-We still want you at the vet. Checkups and professional cleanings are how hard tartar and gum problems get found and treated. The spray is for the days in between.
+A routine your dog will actually allow is a routine you'll actually keep. Pair it with regular checkups, and the spray takes care of the days in between.
 
 - **Daily is the key word**: The American Animal Hospital Association says daily toothbrushing is the best way to help prevent plaque and tartar buildup, and that plaque starts forming soon after eating. (AAHA: https://www.aaha.org/resources/healthy-mouth-healthy-pet-why-dental-care-matters/)
 - **It starts early**: The American Veterinary Medical Association notes that by age 3, most pets will very likely show some early evidence of periodontal disease. (AVMA: https://www.avma.org/resources-tools/pet-owners/petcare/pet-dental-care)
-- **Some jobs need a vet**: AAHA's 2019 Dental Care Guidelines pair daily home care with regular veterinary oral exams and professional dental cleanings. (AAHA 2019 guidelines: https://www.aaha.org/wp-content/uploads/globalassets/02-guidelines/dental/aaha_dental_guidelines.pdf)
+- **Bad breath has a cause**: VCA Animal Hospitals explains that bad breath comes from bacteria in the mouth that create smelly sulfur compounds. (VCA: https://vcahospitals.com/know-your-pet/halitosis-in-dogs)
+- **Home care plus checkups**: AAHA's 2019 Dental Care Guidelines pair daily home care with regular veterinary oral exams and professional dental cleanings. (AAHA 2019 guidelines: https://www.aaha.org/wp-content/uploads/globalassets/02-guidelines/dental/aaha_dental_guidelines.pdf)
 
-Image: hsx-vet-exam.jpg (labelled "Illustrative photo")
-Small print: Sources are general veterinary education about pet dental care. They are not reviews or endorsements of Housueioae.
+Image: hsx-v4-what-experts-say.jpg
 
-## 11. Before and after scenarios (illustrative)
-_Picture the difference_
+## 15. Formula facts
+_Formula facts_
 
-### From holding your breath… to leaning in.
+### Nothing hidden. Read the label with us.
 
-- **Before the routine · The flinch**: He jumps up for a kiss. You turn away and hold your breath, and you both feel it. (image: hsx-before-turning-away.jpg)
-- **With the daily routine · The lean-in**: Nose to nose on the floor, laughing. No flinch, no turning away. (image: hsx-after-nose-to-nose.jpg)
-
-CTA: **Get kissable breath back**
-Small print: Illustrative scenes, not customer results. Every pet is different, and breath care works best as a daily habit.
-
-## 12. Proof elements
-_Read the label with us_
-
-### Everything you need to trust a bottle, on the page.
-
-No mystery formula, no vague promises. Here's exactly what you're getting, and who you're buying from.
+Everything you'd want to check before a daily spray goes near your dog's mouth, and who you're buying from.
 
 - **What it is**: Pet tooth cleaning spray · 100 ml / 3.38 fl oz
-- **Key ingredients**: Camellia Sinensis Leaf Extract (tea polyphenols) + Lactobacillus Ferment Lysate
+- **Key ingredients**: Green-tea leaf extract (tea polyphenols) + Lactobacillus ferment lysate
+- **Xylitol**: None. The FDA warns xylitol is dangerous for dogs, so it isn't in our formula
+- **Ethanol and parabens**: None. Preserved with sodium benzoate
 - **Flavor**: Fragrance of mint (menthol + flavor)
-- **How long it lasts**: About one month of typical once-daily use
-- **Made for**: Daily breath freshening and oral-care routines at home
+- **How long it lasts**: About 30 days of once-daily use
 - **Shipping**: 1–3 business days to process + an estimated 10–20 business days in transit
 - **Who we are**: HONGKONG CLOUDSAIL TECHNOLOGY CO., LIMITED · support@housueioae.com · +1 (507) 650-6299
 
-## 13. Big promise and dream outcome
+Image: hsx-v4-formula-facts.jpg
+
+## 16. Reviews (verbatim, each card names its platform and product)
+_Real reviews of daily dental sprays_
+
+### What dog parents say about a daily spray.
+
+Word-for-word Amazon and Chewy reviews of the daily dental sprays dog parents already use. Every card names the product it reviews.
+
+- ★★★★★ [Close-up snuggles] "This spray works wonders! It must taste good because my dog actually lets me spray it directly into his mouth without a fuss. The bad breath is completely gone… I can finally enjoy close-up snuggles again without holding my breath!": Amazon review of **Dental Fresh Oral Spray**, Aug 12, 2026. Source: https://www.amazon.com/gp/customer-reviews/RK7VTSB365I17
+- ★★★★★ [Puppies] "I've been using this product on my two 6 month old Maltipoo's for 4 days now and I can say that is is working!!! Their breath used to be downright horrendous! After 4 days of use I don't gag when they open their little mouths!!! Getting them to let me spray it in their mouths was surprisingly easy!": Amazon review of **Dental Fresh Oral Spray**, Aug 29, 2025. Source: https://www.amazon.com/gp/customer-reviews/RVKI3VOYBSURE
+- ★★★★★ [No fight] "We LOVE this product! Easy to use… little fit baby doesn't… put up a fight when we spray it in her mouth. It's a win for us.": Amazon review of **Dental Fresh Oral Spray**, Aug 11, 2026. Source: https://www.amazon.com/gp/customer-reviews/R33O7FXECDN8NE
+- ★★★★★ [3 days to adjust] "Took my dog about 3 days to get used to this spray. Now she let's me spray her teeth no problem. She likes the taste and it helps her bad breath.": Amazon review of **Arm & Hammer Complete Care Dog Dental Spray**, Nov 3, 2026. Source: https://www.amazon.com/gp/customer-reviews/R39SO2O0PW9JHN
+- ★★★★★ [Small dogs] "Easy to use and effective for a temporary breath freshener. This will freshen up a mouth but it is not a substitute for good dental hygiene… For our small dogs they will not allow a tooth brush anywhere near their face so this is better than nothing.": Chewy review of **TropiClean Fresh Breath Oral Care**, Mar 16, 2025. Source: https://www.chewy.com/tropiclean-fresh-breath-oral-care-dog/product-reviews/184898
+- ★★★★★ [Daily use] "No More Bad Breath. It works, if used daily. Love my labradoodle’s fresh breath!!!": Chewy review of **TropiClean Fresh Breath Oral Care**, Jun 29, 2024. Source: https://www.chewy.com/tropiclean-fresh-breath-oral-care-dog/product-reviews/184898
+- ★★★★★ [Mint-chew skeptic] "My adult dog has occasional horrible breath. He is not a fan of the mint-flavored chews… A quick spray… and his breath is immediately improved.": Chewy review of **TropiClean Fresh Breath Oral Care**, Aug 31, 2024. Source: https://www.chewy.com/tropiclean-fresh-breath-oral-care-dog/product-reviews/184898
+- ★★★★☆ [Yorkie] "Minty Fresh. This product works great, one spray a day and my yorkie has the freshest breath all day!": Amazon review of **TropiClean Fresh Breath Oral Care Spray**, Jan 26, 2025. Source: https://www.amazon.com/gp/customer-reviews/R2FY758AUYZ2EV
+- ★★★★☆ [Between dentals] "Great support between dentals. I use it right before their dinner so they associate it with happiness… breath fresh a year after her last dental.": Chewy review of **TropiClean Fresh Breath Oral Care**, Jun 8, 2026. Source: https://www.chewy.com/tropiclean-fresh-breath-oral-care-dog/product-reviews/184898
+- ★★★★★ [Small dogs] "Easy to use & dogs don’t hate it. Mint flavored, incredibly easy to use, and my 10-lb dogs don’t mind it at all—which is honestly a win by itself! It definitely freshens their breath…": Amazon review of **Arm & Hammer Complete Care Dog Dental Spray**, Oct 7, 2026. Source: https://www.amazon.com/gp/customer-reviews/RWWSIKE58WD8Y
+- ★★★★☆ [Senior dog] "My geriatric dog hates having his teeth brushed now… I use this spray nightly and he allows me to do this. It is not as good as brushing, but I do think it helps some.": Amazon review of **Arm & Hammer Tartar Control Dental Spray**, Feb 18, 2024. Source: https://www.amazon.com/gp/customer-reviews/R2EOAPURVYX79V
+- ★★★★★ [Maltese] "Stinky mouth. This works wonders for her breath Maltese are known for bad breath really helps": Chewy review of **TropiClean Fresh Breath Oral Care**, Sep 11, 2025. Source: https://www.chewy.com/tropiclean-fresh-breath-oral-care-dog/product-reviews/184898
+- ★★★★☆ [Palm trick] "Sometimes my chihuahua gets a gross odor in her mouth so spray a small bit into the palm of my hand and she slurps it right up. And the odor instantly goes away.": Amazon review of **Arm & Hammer Tartar Control Dental Spray**, May 15, 2023. Source: https://www.amazon.com/gp/customer-reviews/RZM8HNYWKSW4T
+- ★★★★★ [Nasty breath] "Dental fresh for dogs and cats. This products works great for my dog. Really gets rid of the nasty doggie bad breath.": Amazon review of **Dental Fresh Oral Spray**, Apr 18, 2026. Source: https://www.amazon.com/gp/customer-reviews/R1URC3H8MGO2E9
+- ★★★★★ [With chews or paste] "Breath. This is a great product and really helps as a supplement to dental chews or toothpaste.": Chewy review of **TropiClean Fresh Breath Oral Care**, May 30, 2026. Source: https://www.chewy.com/tropiclean-fresh-breath-oral-care-dog/product-reviews/184898
+- ★★★★☆ [Honest limit] "Smells nice but doesn't last long. I like this product for a quick freshen up when I have guest over. My dogs don't seem to like it much but they tolerate it. No stinky breath for my guest when they kiss my pups.": Amazon review of **TropiClean Fresh Breath Oral Care Spray**, Jul 1, 2024. Source: https://www.amazon.com/gp/customer-reviews/R5RZMUO1WBASM
+- ★★★★★ [Easy to use] "Stinky breath no more.. Ease of use. Really freshens breath.": Chewy review of **TropiClean Fresh Breath Oral Care**, Jul 6, 2025. Source: https://www.chewy.com/tropiclean-fresh-breath-oral-care-dog/product-reviews/184898
+- ★★★★★ [Likes the taste] "Like that is easy to use.. Can use with or without toothbrush. She likes the taste and makes breath fresh.": Chewy review of **TropiClean Fresh Breath Oral Care**, Sep 10, 2024. Source: https://www.chewy.com/tropiclean-fresh-breath-oral-care-dog/product-reviews/184898
+- ★★★★★ [Between brushings] "Good breath freshner in-between brushings!": Chewy review of **TropiClean Fresh Breath Oral Care**, Nov 13, 2026. Source: https://www.chewy.com/tropiclean-fresh-breath-oral-care-dog/product-reviews/184898
+- ★★★☆☆ [Taste] "Good breath for the moment. It's great to help but doesn't last long. Dog doesn't like the taste but anything helps after eating": Chewy review of **TropiClean Fresh Breath Oral Care**, Apr 23, 2022. Source: https://www.chewy.com/tropiclean-fresh-breath-oral-care-dog/product-reviews/184898
+
+CTA: **Try the daily spray**
+
+## 17. The dream outcome
 _The dream is simple_
 
 ### Face-to-fur, every single day.
@@ -183,24 +269,42 @@ Morning kisses before coffee. A nose tucked under your chin on movie night. Your
 
 That's what fresh breath gives back. Not a perfect mouth. A closer life with the dog you love.
 
-Image: hsx-couple-labradoodle.jpg (labelled "Illustrative photo")
+Image: hsx-couple-labradoodle.jpg (sticker "Face-to-fur")
 CTA: **Get kissable breath back**
 
-## 14. Usage instructions
-_The 10-second ritual_
+## 18. Free gifts (see OFFER.md)
+_Free with your order_
 
-### Lift. Spray. Praise. That's it.
+### The No-Fight Fresh Breath Kit.
 
-Once a day, about 10 seconds. After a meal or before bed works well.
+The spray takes 10 seconds. These guides make sure those 10 seconds actually happen, every day, without a fight.
 
-1. **Lift the lip** (2 seconds): Calmly lift one side of your dog's upper lip. No need to open the mouth.
-2. **1–2 sprays** (5 seconds): Give 1–2 sprays along the teeth and gumline. That's the whole job.
-3. **Praise & reward** (3 seconds): A kind word or a small treat turns the spray into a moment they look forward to.
+- **The No-Fight Spray Method** [Every order] For “my dog will never let me”: A 14-day plan from first sniff to a calm 10-second ritual, with a fix for every reaction: sneezing, running off, clamped mouths. (cover: hsx-bonus-no-fight-method.jpg)
+- **The 30-Day Kiss Test Tracker** [3 & 5 bottles] For “I'll forget” and “is it working?”: A printable fridge chart. Tick the spray at dinner, score the kiss test, and watch the habit stick. (cover: hsx-bonus-kiss-test-tracker.jpg)
+- **The Vet-Visit Ready Card** [3 & 5 bottles] For “am I missing something?”: A 30-second lip-lift check, the signs that mean call your vet (from the AVMA), and what to ask at your next dental exam. (cover: hsx-bonus-vet-visit-card.jpg)
+- **The mystery gift** [5 bottles] Sealed until you order: A digital surprise that makes spray time the best part of dinner. Revealed in your order email. (cover: hsx-bonus-mystery.jpg)
 
-Tips: Let them sniff the bottle first · Spray from the side, not straight in · Same time every day builds the habit · One bottle ≈ one month
-CTA: **Start the 10-second ritual**
+All gifts are digital PDFs and arrive by email with your order.
+CTA: **Choose your routine**
 
-## 15. Our promise (real policy)
+## 19. The offer
+_Choose your routine_
+
+### Start tonight's kiss test.
+
+One bottle covers about a month of once-daily use. Bundles bring the daily cost down, and Subscribe & save takes 20% off on top.
+
+- **1 Bottle** · Try the ritual · $29.99 (was $37.49) · about $1.00/day · 100 ml bottle; About 30 days of once-daily use · Free: The No-Fight Spray Method (PDF) · button: Get 1 bottle
+- **3 Bottles** [3-month routine] · Buy 2, get 1 free · $59.98 (was $112.47) · about $0.67/day · Covers about 3 months; Your next bottle is home before the last runs out · Free: Method + Kiss Test Tracker + Vet-Visit Ready Card · button: Get the 3-month routine
+- **5 Bottles** [Best value] · Buy 3, get 2 free · $89.97 (was $187.45) · about $0.60/day · Covers about 5 months, or two dogs for about 10 weeks; Lowest price per bottle · Free: all 3 guides + the mystery gift (digital) · button: Get 5 bottles
+
+**Subscribe & save 20%** is selected at the top of the page: the same order every 30 days, skip or cancel anytime. Prefer a one-time order? Untick it above.
+
+Timeline: Order today → Ships in 1–3 business days → Arrives in about 10–20 business days (the page shows the estimated dates).
+
+**Plan ahead:** delivery takes a few weeks, so the 3-month routine means your next bottle is already home before the first one runs out. No gap in the routine, no week of stinky kisses.
+
+## 20. Our promise (real policy)
 Seal: Promises we keep
 _Our promise_
 
@@ -214,41 +318,7 @@ Not sure it's right for your pet? Ask us before you order. We'll give you an hon
 - **The No-Fight Help Promise** Dog won't take the spray? Email support@housueioae.com and tell us what happens at spray time. We'll coach you through the No-Fight Method, one-on-one.
 - **Questions first?** Real answers at support@housueioae.com or +1 (507) 650-6299.
 
-Small print: Change-of-mind returns are not generally accepted. This doesn't affect any rights you have under applicable law.
-
-## 15b. The bonus kit (Hormozi value stack, see OFFER.md)
-_Free with your order_
-
-### The No-Fight Fresh Breath Kit.
-
-The spray takes 10 seconds. These guides make sure those 10 seconds actually happen, every day, without a fight.
-
-- **The No-Fight Spray Method** [Every order] For “my dog will never let me”: A 14-day plan from first sniff to a calm 10-second ritual, with a fix for every reaction: sneezing, running off, clamped mouths. (cover: hsx-bonus-no-fight-method.jpg)
-- **The 30-Day Kiss Test Tracker** [3 & 5 bottles] For “I'll forget” and “is it working?”: A printable fridge chart. Tick the spray at dinner, score the kiss test, and watch the habit stick. (cover: hsx-bonus-kiss-test-tracker.jpg)
-- **The Vet-Visit Ready Card** [3 & 5 bottles] For “am I missing something?”: A 30-second lip-lift check, the signs that mean call your vet (from the AVMA), and what to ask at your next dental exam. (cover: hsx-bonus-vet-visit-card.jpg)
-- **The mystery bonus** [5 bottles] Sealed until you order: A digital surprise that makes spray time the best part of dinner. Revealed in your order email. (cover: hsx-bonus-mystery.jpg)
-
-Small print: Every bonus is a digital PDF, sent by email after you order. There's no physical gift in the box.
-CTA: **Choose your routine**
-
-## 16. Irresistible offer with real timing
-_Choose your routine_
-
-### Start tonight's kiss test.
-
-One bottle covers about a month of once-daily use. Bundles bring the daily cost down.
-
-- **1 Bottle** · Try the ritual · $29.99 (was $37.49) · about $1.00/day · 100 ml bottle; About 30 days of once-daily use · Free: The No-Fight Spray Method (PDF) · button: Get 1 bottle
-- **3 Bottles** [3-month routine] · Buy 2, get 1 free · $59.98 (was $112.47) · about $0.67/day · Covers about 3 months; Your next bottle is home before the last runs out · Free: Method + Kiss Test Tracker + Vet-Visit Ready Card · button: Get the 3-month routine
-- **5 Bottles** [Best value] · Buy 3, get 2 free · $89.97 (was $187.45) · about $0.60/day · Covers about 5 months, or two dogs for about 10 weeks; Lowest price per bottle · Free: all 3 guides + the mystery bonus (digital) · button: Get 5 bottles
-
-Prefer it on autopilot? **Subscribe & save 20%**: delivered every 30 days, cancel anytime. Choose Subscribe & save above.
-
-Timeline: Order today → Ships in 1–3 business days → Arrives in about 10–20 business days (the page shows the estimated dates).
-
-**Plan ahead:** delivery takes a few weeks, so the 3-month routine means your next bottle is already home before the first one runs out. No gap in the routine, no week of stinky kisses.
-
-## 17. Scarcity (the honest kind)
+## 21. Why today
 _What's actually scarce_
 
 ### Not the spray. The years of close-up cuddles.
@@ -257,31 +327,10 @@ A dog's life goes by fast. Every night you spend turning your face away is a nig
 
 For senior dogs especially, when a dental under anesthesia feels like too big a step, a gentle daily routine is something you can still do together, starting tonight. Talk to your vet about what's right for your dog's mouth, and let the spray take care of the daily part.
 
-Image: hsx-senior-golden.jpg (labelled "Illustrative photo")
+Image: hsx-senior-golden.jpg (sticker "Every day counts")
 CTA: **Start tonight**
 
-## 18. Customer reviews with images (category reviews, labelled)
-_Dog parents on daily dental sprays_
-
-### Why parents switch to a daily spray.
-
-Word-for-word reviews from Amazon and Chewy shoppers of other daily dental sprays. Each one names the product it reviews, and includes the good and the honest limits.
-
-- ★★★★★ [Close-up snuggles] "This spray works wonders! It must taste good because my dog actually lets me spray it directly into his mouth without a fuss. The bad breath is completely gone… I can finally enjoy close-up snuggles again without holding my breath!": review of **Dental Fresh Oral Spray** on Amazon, Aug 12, 2026. Photo: hsx-review-01.jpg (illustrative). Source: https://www.amazon.com/gp/customer-reviews/RK7VTSB365I17
-- ★★★★★ [Puppies] "I've been using this product on my two 6 month old Maltipoo's for 4 days now and I can say that is is working!!! Their breath used to be downright horrendous! After 4 days of use I don't gag when they open their little mouths!!! Getting them to let me spray it in their mouths was surprisingly easy!": review of **Dental Fresh Oral Spray** on Amazon, Aug 29, 2025. Photo: hsx-review-02.jpg (illustrative). Source: https://www.amazon.com/gp/customer-reviews/RVKI3VOYBSURE
-- ★★★★★ [No fight] "We LOVE this product! Easy to use… little fit baby doesn't… put up a fight when we spray it in her mouth. It's a win for us.": review of **Dental Fresh Oral Spray** on Amazon, Aug 11, 2026. Photo: hsx-review-03.jpg (illustrative). Source: https://www.amazon.com/gp/customer-reviews/R33O7FXECDN8NE
-- ★★★★★ [Small dogs] "Easy to use and effective for a temporary breath freshener. This will freshen up a mouth but it is not a substitute for good dental hygiene… For our small dogs they will not allow a tooth brush anywhere near their face so this is better than nothing.": review of **TropiClean Fresh Breath Oral Care** on Chewy, Mar 16, 2025. Photo: hsx-review-04.jpg (illustrative). Source: https://www.chewy.com/tropiclean-fresh-breath-oral-care-dog/product-reviews/184898
-- ★★★★★ [Mint-chew skeptic] "My adult dog has occasional horrible breath. He is not a fan of the mint-flavored chews… A quick spray… and his breath is immediately improved.": review of **TropiClean Fresh Breath Oral Care** on Chewy, Aug 31, 2024. Photo: hsx-review-05.jpg (illustrative). Source: https://www.chewy.com/tropiclean-fresh-breath-oral-care-dog/product-reviews/184898
-- ★★★★☆ [Between dentals] "Great support between dentals. I use it right before their dinner so they associate it with happiness… breath fresh a year after her last dental.": review of **TropiClean Fresh Breath Oral Care** on Chewy, Jun 8, 2026. Photo: hsx-review-06.jpg (illustrative). Source: https://www.chewy.com/tropiclean-fresh-breath-oral-care-dog/product-reviews/184898
-- ★★★★☆ [Senior dog] "My geriatric dog hates having his teeth brushed now… I use this spray nightly and he allows me to do this. It is not as good as brushing, but I do think it helps some.": review of **Arm & Hammer Tartar Control Dental Spray** on Amazon, Feb 18, 2024. Photo: hsx-review-07.jpg (illustrative). Source: https://www.amazon.com/gp/customer-reviews/R2EOAPURVYX79V
-- ★★★★☆ [Palm trick] "Sometimes my chihuahua gets a gross odor in her mouth so spray a small bit into the palm of my hand and she slurps it right up. And the odor instantly goes away.": review of **Arm & Hammer Tartar Control Dental Spray** on Amazon, May 15, 2023. Photo: hsx-review-08.jpg (illustrative). Source: https://www.amazon.com/gp/customer-reviews/RZM8HNYWKSW4T
-- ★★★★☆ [Honest limit] "Smells nice but doesn't last long. I like this product for a quick freshen up when I have guest over. My dogs don't seem to like it much but they tolerate it. No stinky breath for my guest when they kiss my pups.": review of **TropiClean Fresh Breath Oral Care Spray** on Amazon, Jul 1, 2024. Photo: hsx-review-09.jpg (illustrative). Source: https://www.amazon.com/gp/customer-reviews/R5RZMUO1WBASM
-- ★★★☆☆ [Taste] "Good breath for the moment. It's great to help but doesn't last long. Dog doesn't like the taste but anything helps after eating": review of **TropiClean Fresh Breath Oral Care** on Chewy, Apr 23, 2022. Photo: hsx-review-10.jpg (illustrative). Source: https://www.chewy.com/tropiclean-fresh-breath-oral-care-dog/product-reviews/184898
-
-Note: Reviews are from other brands' daily dental sprays and are not reviews of Housueioae. Photos are illustrative and do not show the reviewers' pets.
-CTA: **Try the daily spray**
-
-## 19. FAQs
+## 22. FAQs
 _Honest answers_
 
 ### Questions dog parents ask us first.
@@ -289,13 +338,16 @@ _Honest answers_
 Still unsure? Email support@housueioae.com. We'd rather answer honestly than sell you the wrong thing.
 
 **Will it remove my dog's tartar?**
-No, and we won't pretend otherwise. Once soft film hardens into tartar, only a professional cleaning at your vet can remove it. Our spray is a daily oral-care routine that helps freshen breath and supports a cleaner-feeling mouth between brushing and vet visits.
+No, and we won't pretend otherwise: a spray can't remove hard tartar. Once soft film hardens into tartar, only a professional cleaning at your vet can remove it. Our spray is a daily oral-care routine that helps freshen breath and supports a cleaner-feeling mouth between brushing and vet visits.
 
 **Does it replace brushing or a vet dental cleaning?**
-No. Brushing is still the gold standard when your dog allows it, and regular vet checkups matter. If you can brush, keep brushing and use the spray too. If brushing is a daily battle, the spray gives you a routine you can actually keep.
+No. Brushing is still the gold standard when your dog allows it, and regular vet checkups matter. If you can brush, keep brushing and use the spray too. If brushing is a daily battle, the spray gives you a routine you can actually keep. It's not a replacement for brushing, it's the daily part that actually happens.
 
 **My dog is fussy. Will they accept a minty spray?**
 Many dogs accept a quick mist more easily than a brush, but every dog is different. Let them sniff the bottle first, spray from the side of the mouth rather than straight in, and follow with praise or a small treat. If your dog clearly dislikes it, stop and contact us.
+
+**Is it xylitol-free?**
+Yes. There's no xylitol in the formula. The FDA warns that xylitol is dangerous for dogs, so we left it out. The light sweetness comes from sorbitol, erythritol and sodium saccharin. The full ingredient list is on this page.
 
 **Can I use it on my cat?**
 The carton shows dogs and a cat, but our launch routine is made with dogs in mind. Cats can be more sensitive to strong scents like mint, and many cats dislike sprays near their face. Please ask your vet before using it on your cat, start with a tiny amount, and stop if your cat shows any discomfort.
@@ -303,8 +355,11 @@ The carton shows dogs and a cat, but our launch routine is made with dogs in min
 **Is it okay if my dog swallows it?**
 It's a no-rinse spray, so a small amount is swallowed in normal use. Use as directed: 1–2 sprays, once a day. If your pet has a health condition or shows any upset stomach, stop and ask your vet.
 
+**How does Subscribe & save work?**
+It's selected for you at the top of the page: 20% off, and the same order (1, 3 or 5 bottles) arrives every 30 days. Skip or cancel anytime by emailing support@housueioae.com. Want a single order instead? Untick Subscribe & save before you pay.
+
 **Why $29.99 when some sprays cost $6–$15?**
-Fair question. You're paying for a named daily formula (tea polyphenols plus a Lactobacillus ferment) with every ingredient listed on this page, a 100 ml bottle sized for a month of daily use, and a real team behind it. With bundles or Subscribe & save, it comes to about 60–80 cents a day.
+Fair question. You're paying for a named daily formula (tea polyphenols plus a Lactobacillus ferment) with every ingredient listed on this page, a 100 ml bottle sized for a month of daily use, free guides, and a real team behind it. With bundles and Subscribe & save, it comes to about 48–80 cents a day.
 
 **How long does one bottle last?**
 About one month of typical once-daily use for one dog. Bigger dogs or two-dog homes will go through it faster, which is what the 3- and 5-bottle routines are for.
@@ -312,8 +367,8 @@ About one month of typical once-daily use for one dog. Bigger dogs or two-dog ho
 **How long does shipping take?**
 Orders are processed in 1–3 business days, then take an estimated 10–20 business days in transit. We'll email you when your order ships. If you don't want a gap in the routine, the 3-month routine keeps a bottle ready.
 
-**What are the free guides and the mystery bonus?**
-Every order includes The No-Fight Spray Method, a 14-day plan for dogs who resist. The 3-bottle routine adds the 30-Day Kiss Test Tracker and the Vet-Visit Ready Card. The 5-bottle routine adds a mystery bonus too. They're all digital PDFs, sent by email after you order, so there's no physical gift in the box.
+**What are the free gifts and the mystery gift?**
+Every order includes The No-Fight Spray Method, a 14-day plan for dogs who resist. The 3-bottle routine adds the 30-Day Kiss Test Tracker and the Vet-Visit Ready Card. The 5-bottle routine adds a mystery gift too. They're all digital PDFs, sent by email after you order.
 
 **My dog won't take the spray. Now what?**
 Start with the No-Fight Spray Method that comes with your order: it goes from sniffing the bottle to the full ritual in small, rewarded steps. Still stuck? Email support@housueioae.com with your dog's age and what happens at spray time, and we'll help you one-on-one. If your dog seems unwell after a spray, stop and call your vet.
@@ -321,10 +376,7 @@ Start with the No-Fight Spray Method that comes with your order: it goes from sn
 **What if my order arrives damaged or wrong?**
 Email support@housueioae.com within 7 days of delivery with your order number and a photo and we'll make it right. Change-of-mind returns are not generally accepted, subject to your rights under applicable law.
 
-**How does Subscribe & save work?**
-Choose Subscribe & save at the top of the page for 20% off. A new delivery is sent every 30 days, and you can cancel anytime: just email support@housueioae.com.
-
-## 20. Customer service
+## 23. Customer service
 _Real people, real answers_
 
 ### Questions about your order or your dog's routine? Talk to us.
@@ -336,6 +388,3 @@ Email or call and a real person on our team will help: before you order, while i
 - HONGKONG CLOUDSAIL TECHNOLOGY CO., LIMITED, ROOM22, 11/F, CHINA UNITED PLAZA, 1008 TAI NAN WEST STREET, LAI CHI KOK, HONG KONG
 
 CTA: **Back to the offer**
-
-## Footer disclaimer
-Housueioae Pet Tooth Cleaning Spray is a daily oral care product for pets. It is not a veterinary medicine and is not intended to diagnose, treat, cure, or prevent any disease. It is not a replacement for brushing, professional dental cleaning, or veterinary advice. Reviews shown from other daily dental sprays name their source product and are not reviews of Housueioae. Photos marked illustrative are for illustration only.

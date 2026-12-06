@@ -1,5 +1,5 @@
 {
- "_source": "Shrine 1.6.1 schemas on gid://shopify/OnlineStoreTheme/169094512856, extracted 2026-12-06 with jq; used by tests to validate template values (ids, range min/max/step, select options); hsx-main-product re-checked 2026-12-06 on gid://shopify/OnlineStoreTheme/169194127576 after the 10-slot recipe (69 settings, gallery_1..10)",
+ "_source": "Shrine 1.6.1 schemas on gid://shopify/OnlineStoreTheme/169094512856, extracted 2026-12-06 with jq; used by tests to validate template values (ids, range min/max/step, select options); hsx-main-product re-extracted 2026-12-06 on gid://shopify/OnlineStoreTheme/169196323032 after the 12-slot recipe with the hsx-pdp-gifts block (71 settings, gallery_1..12, 52 block types)",
  "blocks": {
   "product_product-variant-picker-block": {
    "blocks": [
@@ -806,6 +806,14 @@
      "type": "image_picker"
     },
     {
+     "id": "gallery_11",
+     "type": "image_picker"
+    },
+    {
+     "id": "gallery_12",
+     "type": "image_picker"
+    },
+    {
      "id": "hsx_one_time_default",
      "type": "checkbox"
     },
@@ -1242,6 +1250,9 @@
     },
     {
      "type": "hsx-pdp-assurance"
+    },
+    {
+     "type": "hsx-pdp-gifts"
     },
     {
      "type": "@app"

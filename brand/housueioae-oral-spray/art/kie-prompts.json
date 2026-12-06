@@ -1,5 +1,5 @@
 {
- "note": "Every Kie.ai generation behind the page, with its exact prompt and settings, plus the non-AI composites. generations_v2 and composites_v2 are the carousel, ingredient and kit images added on 2026-12-06 (10-slide carousel); none of them reuses an earlier image.",
+ "note": "Every Kie.ai generation behind the page, with its exact prompt and settings, plus the non-AI composites. generations_v2 and composites_v2 are the 10-slide carousel, ingredient and kit images added on 2026-12-06. generations_v4 and composites_v4 are the v4 rebuild (2026-12-06): a new before/after pair (new clothes, place and angle), three different how-to close-ups, brand illustrations instead of AI ingredient photos, and the 12-slide carousel. Entries with used=false were generated and rejected.",
  "generations": [
   {
    "n": 1,
@@ -641,6 +641,160 @@
    "file": "hsx-bonus-*.jpg",
    "used_in": "Kit section (15b) covers",
    "pipeline": "build/bonuses.py: each PDF's cover rendered at 1200 x 1553; the mystery bonus uses a sealed cover so the surprise stays hidden",
+   "prompt": null
+  }
+ ],
+ "generations_v4": [
+  {
+   "n": "v4_before",
+   "file": "v4_before.jpg",
+   "shopify_file": "hsx-v4-before-couch.jpg",
+   "kie_task_id": "e3313f1db6328d261df58152a6065bde",
+   "used_in": "Before/after section (before) and slide 8",
+   "used": true,
+   "real_pack": false,
+   "pipeline": "AI scene",
+   "model": "Kie.ai nano-banana (nano_banana_image)",
+   "aspect_ratio": "4:5",
+   "resolution": "2K",
+   "reference_images": [],
+   "prompt": "An unposed, real-life smartphone photo, the kind a friend snaps without warning. Evening at home in an ordinary lived-in living room: a woman in her late 30s with shoulder-length light brown hair loosely tied back, wearing a faded burgundy hoodie and grey sweatpants, sits sideways on a worn tan fabric couch with a crumpled throw blanket. Her medium-size scruffy wheaten terrier mix with a shaggy beard climbs onto her lap, front paws on her shoulder, and pushes its open mouth toward her face to give her a kiss. She leans back and turns her face away, eyes squeezed shut, nose wrinkled, lips pressed tight, holding her breath, one palm half-raised toward the dog, a reluctant awkward smile. Warm yellow light from a single floor lamp, a TV glow on one side, a coffee table with a mug and a remote in the foreground slightly out of focus. Shot on an iPhone at arm's length from a slightly high angle, natural available light, mild digital noise, slightly imperfect framing with the couch arm cut off at the edge, a touch of motion blur on the dog's wagging tail. Real skin texture with pores and fine lines, natural flyaway hairs, no makeup glam, no retouching, no studio lighting, not a stock photo, not cinematic. No text, no watermark, no logos."
+  },
+  {
+   "n": "v4_after",
+   "file": "v4_after.jpg",
+   "shopify_file": "hsx-v4-after-porch.jpg",
+   "kie_task_id": "387fc8e669a28430c353ea4cb21c2174",
+   "used_in": "Before/after section (after) and slide 8; same woman and dog as v4_before, new clothes, place and camera angle",
+   "used": true,
+   "real_pack": false,
+   "pipeline": "AI scene, edited from v4_before as reference",
+   "model": "Kie.ai nano-banana (nano_banana_image)",
+   "aspect_ratio": "4:5",
+   "resolution": "2K",
+   "reference_images": [
+    "Kie output of an earlier generation (temporary URL)"
+   ],
+   "prompt": "Use the woman and the dog from the reference photo: the same woman (same face, same light brown hair, same age) and the same scruffy wheaten terrier mix with the shaggy beard. This is a different day and a completely different photo: a bright Saturday morning on the wooden back-porch steps of her house, green garden softly behind. She now wears a light-wash denim shirt over a plain white t-shirt and blue jeans, hair down and a little messy, no makeup. She sits on the top step; the dog stands between her knees and licks her cheek right next to her nose, and she leans IN toward the dog, laughing for real with her eyes crinkled and mouth open, one hand scratching the dog's chest. Candid smartphone photo taken by someone crouching a few steps below, a lower angle than before and a tighter, horizontal-leaning crop, natural morning sunlight with soft shadows, a little lens flare, mild phone-camera noise, slightly imperfect framing, real skin texture with pores, fine lines and freckles, natural flyaway hairs, real wet dog fur. Not retouched, not studio, not a stock photo, not cinematic. No text, no watermark, no logos."
+  },
+  {
+   "n": "v4_lift",
+   "file": "v4_lift.jpg",
+   "shopify_file": null,
+   "kie_task_id": "722981724c4bfc9b1fde819bd74f4234",
+   "used_in": "Not used: the lifted lip read as a snarl; redone gentler as v4_lift2",
+   "used": false,
+   "real_pack": false,
+   "pipeline": "AI scene",
+   "model": "Kie.ai nano-banana (nano_banana_image)",
+   "aspect_ratio": "4:5",
+   "resolution": "2K",
+   "reference_images": [],
+   "prompt": "A close-up real-life photograph taken in a bright home kitchen with daylight from a window. Tight side-profile framing of a calm adult yellow Labrador retriever's muzzle, filling most of the frame. A woman's hand with short natural unpainted nails gently lifts the dog's upper lip at the side with two fingers, exposing the side teeth: the large canine and the premolars along the gumline, healthy pink gums, natural slightly off-white teeth, a tiny bit of drool, real whiskers and wet black nose. The dog stays relaxed with soft eyes looking ahead. Shot on a modern phone in portrait mode at close range, 1:1 natural colours, shallow depth of field with the kitchen cabinets softly blurred behind, real fur texture, true-to-life detail, not glossy, not retouched, not cinematic. Educational and gentle, nothing gross, no blood. No product in the frame. No text, no watermark, no logos."
+  },
+  {
+   "n": "v4_lift2",
+   "file": "v4_lift2.jpg",
+   "shopify_file": "hsx-v4-step-1-lift.jpg",
+   "kie_task_id": "53991352d155cd782ec455f677f0e233",
+   "used_in": "How to use, step 1 (lift the lip), and slide 7",
+   "used": true,
+   "real_pack": false,
+   "pipeline": "AI scene",
+   "model": "Kie.ai nano-banana (nano_banana_image)",
+   "aspect_ratio": "4:5",
+   "resolution": "2K",
+   "reference_images": [],
+   "prompt": "A close-up real-life photograph in a bright home kitchen with soft daylight from a window. Side-profile framing of a calm, happy adult yellow Labrador retriever sitting, its head filling most of the frame, mouth relaxed and CLOSED. A woman's hand with short natural nails rests gently under the dog's chin while her thumb lifts just the side of the upper lip a little, near the corner of the mouth, uncovering only the back teeth along the gumline: a few premolars and a molar, healthy pink gum line, natural slightly off-white teeth. Only the side lip is lifted; the front of the mouth stays closed and relaxed, no bared front teeth, no snarl. The dog looks calm and content with soft eyes and slightly relaxed ears. Shot on a modern phone at close range, natural colours, shallow depth of field, kitchen cabinets softly blurred behind, real fur texture and whiskers, true-to-life detail, not glossy, not retouched. Gentle and educational, nothing gross. No product in frame. No text, no watermark, no logos."
+  },
+  {
+   "n": "v4_spray",
+   "file": "v4_spray.jpg",
+   "shopify_file": null,
+   "kie_task_id": "0f48241d003fd5a3a0762774c3adb195",
+   "used_in": "Not used: it repeated the lift photo's framing; redone from above and behind as v4_spray2",
+   "used": false,
+   "real_pack": false,
+   "pipeline": "AI scene + pack reference",
+   "model": "Kie.ai nano-banana (nano_banana_image)",
+   "aspect_ratio": "4:5",
+   "resolution": "2K",
+   "reference_images": [
+    "Kie output of an earlier generation (temporary URL)",
+    "https://cdn.shopify.com/s/files/1/0849/3832/6232/files/hsx-pack-white.jpg?v=1796529188"
+   ],
+   "prompt": "Photorealistic candid smartphone photo, extreme close-up macro of the SAME yellow labrador from the first reference image, in the same warm home kitchen, but the camera is now at a lower angle from the dog's left side, very close to the muzzle. One hand gently lifts the side of the dog's upper lip with a thumb (calm, relaxed dog, mouth mostly closed, only the side back teeth visible). The other hand holds the small white spray bottle from the second reference image (white bottle with black and yellow label, white spray pump, exactly as in the reference) about 3 cm from the side of the mouth, finger pressing the pump, a fine soft visible mist landing on the back teeth and gumline. Natural window light, shallow depth of field, slight motion softness, real fur texture and whiskers, no text overlays, no watermark. The dog looks calm and relaxed, eyes soft, not snarling, not showing aggression. Vertical framing."
+  },
+  {
+   "n": "v4_spray2",
+   "file": "v4_spray2.jpg",
+   "shopify_file": "hsx-v4-step-2-spray.jpg",
+   "kie_task_id": "b8b6444a7b95ab58b9e0bf115553a0e9",
+   "used_in": "How to use, step 2 (spray), and slide 7, after tools/restore_label.py pasted the real label back onto the bottle (v4_spray2_fix.jpg)",
+   "used": true,
+   "real_pack": true,
+   "pipeline": "AI scene + pack reference, then the real label restored",
+   "model": "Kie.ai nano-banana (nano_banana_image)",
+   "aspect_ratio": "4:5",
+   "resolution": "2K",
+   "reference_images": [
+    "Kie output of an earlier generation (temporary URL)",
+    "https://cdn.shopify.com/s/files/1/0849/3832/6232/files/hsx-pack-white.jpg?v=1796529188"
+   ],
+   "prompt": "Photorealistic candid smartphone macro photo, a completely NEW camera angle: shot from above and slightly behind the head of the SAME yellow labrador from the first reference image, looking down along the side of its muzzle (we see the top of the head, one ear, and the side of the mouth in the foreground). The owner's left thumb gently lifts the side of the upper lip just enough to show the side back teeth and pink gumline; the dog is calm, mouth closed. The owner's right hand holds the small spray bottle from the second reference image (white pump cap, yellow-and-white label reading HOUSUEIOAE PET TOOTH CLEANING SPRAY, exactly as the reference) with the nozzle 3 cm from the side of the mouth, index finger pressing the pump, and a fine soft white mist visibly spraying onto the side teeth and gumline. Wooden kitchen floor blurred in the background, warm daylight, shallow depth of field, real fur texture and whiskers. The bottle label faces the camera and is sharp. No text overlays, no watermark. Vertical framing."
+  },
+  {
+   "n": "v4_reward",
+   "file": "v4_reward.jpg",
+   "shopify_file": "hsx-v4-step-3-reward.jpg",
+   "kie_task_id": "52c4eddb4b5bc65970861fcf7f0afea7",
+   "used_in": "How to use, step 3 (praise and a treat), and slide 7",
+   "used": true,
+   "real_pack": false,
+   "pipeline": "AI scene, v4_lift2 as reference",
+   "model": "Kie.ai nano-banana (nano_banana_image)",
+   "aspect_ratio": "4:5",
+   "resolution": "2K",
+   "reference_images": [
+    "Kie output of an earlier generation (temporary URL)"
+   ],
+   "prompt": "Photorealistic candid smartphone photo of the SAME yellow labrador from the reference image, now photographed from above and slightly behind the owner's shoulder on a wooden kitchen floor, close-up of the dog's head as it gently takes a small brown biscuit treat from an open flat palm. The owner wears a soft oatmeal knit sweater sleeve. Happy relaxed dog, tail visible blurred in background, warm late-afternoon window light, shallow depth of field, real fur detail. Completely different camera angle and composition from the reference. No bottle in the frame, no text, no watermark. Vertical framing."
+  }
+ ],
+ "composites_v4": [
+  {
+   "n": "ingredients",
+   "file": "hsx-ill-{green-tea,lactobacillus-ferment,mint-menthol,glycerin-coat}.jpg",
+   "used_in": "Why it works: ingredient cards; slide 5",
+   "pipeline": "build/art.py hand-drawn SVG illustrations (ink outline, carton yellow, cream disc) rendered by build/visuals.py; replaces the AI ingredient photos",
+   "prompt": null
+  },
+  {
+   "n": "story visuals",
+   "file": "hsx-v4-{root-cause,meet-the-spray,what-experts-say,formula-facts}.jpg",
+   "used_in": "Root problem, solution, authority and formula-facts sections",
+   "pipeline": "build/visuals.py: 1080 px HTML canvas in the carousel style, art.py icons, the real pack cutout; Chromium render",
+   "prompt": null
+  },
+  {
+   "n": "picker tiers",
+   "file": "hsx-tier-{1-bottle,3-bottles,5-bottles}.jpg",
+   "used_in": "Hero picker (quantity-break images)",
+   "pipeline": "build/visuals.py: real pack cutout x1/x3/x5 with a gift badge",
+   "prompt": null
+  },
+  {
+   "n": "offer kits",
+   "file": "hsx-offer-kit-{1-bottle,3-bottles,5-bottles}.jpg",
+   "used_in": "Offer cards",
+   "pipeline": "build/visuals.py: real pack cutout plus the bonus covers unlocked at that tier",
+   "prompt": null
+  },
+  {
+   "n": "carousel",
+   "file": "hsx-v4-slide-01..12-*.jpg",
+   "used_in": "Hero carousel, 12 slides",
+   "pipeline": "build/slides.py (12 slides): 1080 px HTML canvas, Poppins, brand colours, art.py icons, v4 photos, the real pack cutout; rendered by Chromium to 1620 px JPG",
    "prompt": null
   }
  ]
