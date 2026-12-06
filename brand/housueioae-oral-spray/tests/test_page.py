@@ -131,6 +131,56 @@ class HeroAndBuyBox(unittest.TestCase):
         self.assertRegex(PAGE, r'class="[^"]*sticky')
 
 
+CSS = read(os.path.join(ROOT, "theme", "assets", "hsx-pdp.css"))
+OFFER_LIQUID = read(os.path.join(ROOT, "theme", "sections", "hsx-offer.liquid"))
+
+
+class BuyNowFlow(unittest.TestCase):
+    """The store's payment buttons (card, Apple Pay, PayPal from the yx app) are the buy buttons; no add-to-cart step."""
+
+    def test_add_to_cart_hidden_only_when_payment_buttons_exist(self):
+        # If the app's panel fails to load, Add to cart must still be there, or nobody can buy.
+        self.assertIn(".hsx-pdp:has(#yx_checkout) .product-form__quantity-and-btn{display:none", CSS)
+        for rule in re.findall(r"([^{}]*)\{[^}]*display:none", CSS):
+            if "product-form__quantity-and-btn" in rule or "product-form__submit" in rule:
+                self.assertIn(":has(#yx_checkout)", rule, rule)
+
+    def test_card_button_is_the_branded_primary(self):
+        card = re.search(r"\.hsx-pdp #yx_checkout\{([^}]*)\}", CSS).group(1)
+        self.assertIn("background:var(--hsx-y)", card)
+        self.assertIn("color:var(--hsx-ink)", card)
+        self.assertIn("border:2px solid var(--hsx-ink)", card)
+
+    def test_wallet_buttons_keep_their_brand_rules(self):
+        # Apple Pay stays black (Apple's rules): only its corner radius changes.
+        apple = re.findall(r"#btn-apple-pay\{([^}]*)\}", CSS)
+        self.assertTrue(apple)
+        for a in apple:
+            self.assertNotIn("background", a)
+        # PayPal uses its white style (allowed by PayPal), not gold next to our sunflower yellow; display stays the app's.
+        paypal = re.search(r"\.hsx-pdp #yx_paypal_checkout\{([^}]*)\}", CSS).group(1)
+        self.assertIn("background:#fff", paypal)
+        self.assertNotIn("display", paypal)
+
+    def test_sticky_bar_is_buy_now(self):
+        s = MAIN["blocks"]["hsx_sticky_atc"]["settings"]
+        self.assertEqual(s["button_label"], "Buy now")
+        # The routine picker renders inside #variant-selects-<section>; Shrine's quantity-breaks div has no id,
+        # so "scroll_#quantity-breaks-id" silently scrolls nowhere (found in the browser test, 2026-12-06).
+        self.assertEqual(s["function"], "scroll_#variant-selects-id")
+
+    def test_offer_cards_pick_the_routine_in_the_buy_box(self):
+        offer = SECTIONS["s16_offer"]
+        self.assertEqual(offer["settings"]["checkout_mode"], "pick")
+        for b in offer["blocks"].values():
+            self.assertFalse(b["settings"]["button_label"].lower().startswith("add"), b["settings"]["button_label"])
+        self.assertIn("data-hsx-pick: v.option1", OFFER_LIQUID)
+        # Progressive enhancement: no buy box, no payment buttons or no match means a normal add to cart.
+        self.assertIn("if (!box || !pay || !pick) return;", OFFER_LIQUID)
+        self.assertIn("if (!radio) return;", OFFER_LIQUID)
+        self.assertLess(OFFER_LIQUID.index("if (!radio) return;"), OFFER_LIQUID.index("e.preventDefault();"))
+
+
 class OfferMaths(unittest.TestCase):
     def test_variant_prices(self):
         self.assertEqual({n: (v["price"], v["compare"]) for n, v in C.VARIANTS.items()},
@@ -534,6 +584,18 @@ class ThemeTemplate(unittest.TestCase):
                 defaults = {k: s["default"] for k, s in settings.items() if "default" in s}
                 with self.subTest(file=os.path.basename(path), group=g.get("type", "section")):
                     self.assertEqual(value_problems(settings, defaults), [])
+
+    def test_schema_option_labels_fit_shopify_limit(self):
+        """Shopify refuses a section whose select/radio option label is over 50 characters."""
+        for folder in ("sections", "blocks"):
+            for name in sorted(os.listdir(os.path.join(ROOT, "theme", folder))):
+                schema = _liquid_schema(os.path.join(ROOT, "theme", folder, name))
+                groups = [schema] + [b for b in schema.get("blocks", []) if "settings" in b]
+                for g in groups:
+                    for st in g.get("settings", []):
+                        for opt in st.get("options", []):
+                            with self.subTest(file=name, setting=st.get("id"), option=opt.get("value")):
+                                self.assertLessEqual(len(opt.get("label", "")), 50, opt.get("label"))
 
     def test_validator_catches_what_shopify_refused(self):
         """The exact values Shopify refused on 2026-12-06 must fail here."""

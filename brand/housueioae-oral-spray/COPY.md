@@ -212,9 +212,9 @@ _Choose your routine_
 
 One bottle covers about a month of once-daily use. Bundles bring the daily cost down.
 
-- **1 Bottle** · Try the ritual · $29.99 (was $37.49) · about $1.00/day · 100 ml bottle; About 30 days of once-daily use · button: Add 1 bottle
-- **3 Bottles** [3-month routine] · Buy 2, get 1 free · $59.98 (was $112.47) · about $0.67/day · Covers about 3 months; Your next bottle is home before the last runs out · button: Add the 3-month routine
-- **5 Bottles** [Best value] · Buy 3, get 2 free · $89.97 (was $187.45) · about $0.60/day · Covers about 5 months, or two dogs for about 10 weeks; Lowest price per bottle · button: Add 5 bottles
+- **1 Bottle** · Try the ritual · $29.99 (was $37.49) · about $1.00/day · 100 ml bottle; About 30 days of once-daily use · button: Get 1 bottle
+- **3 Bottles** [3-month routine] · Buy 2, get 1 free · $59.98 (was $112.47) · about $0.67/day · Covers about 3 months; Your next bottle is home before the last runs out · button: Get the 3-month routine
+- **5 Bottles** [Best value] · Buy 3, get 2 free · $89.97 (was $187.45) · about $0.60/day · Covers about 5 months, or two dogs for about 10 weeks; Lowest price per bottle · button: Get 5 bottles
 
 Prefer it on autopilot? **Subscribe & save 20%**: delivered every 30 days, cancel anytime. Choose Subscribe & save above.
 

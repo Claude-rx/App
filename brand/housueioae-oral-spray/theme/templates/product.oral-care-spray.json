@@ -141,7 +141,8 @@
         "hsx_sticky_atc": {
           "type": "product_sticky-atc",
           "settings": {
-            "button_label": "Add to cart",
+            "function": "scroll_#variant-selects-id",
+            "button_label": "Buy now",
             "enable_custom_btn_color": true,
             "custom_btn_color": "#1A1A1A",
             "desktop_show_image": true,
@@ -679,7 +680,7 @@
             "title": "1 Bottle",
             "subtitle": "Try the ritual",
             "points": "100 ml bottle | About 30 days of once-daily use",
-            "button_label": "Add 1 bottle",
+            "button_label": "Get 1 bottle",
             "featured": false
           }
         },
@@ -693,7 +694,7 @@
             "title": "3 Bottles",
             "subtitle": "Buy 2, get 1 free",
             "points": "Covers about 3 months | Your next bottle is home before the last runs out",
-            "button_label": "Add the 3-month routine",
+            "button_label": "Get the 3-month routine",
             "featured": true
           }
         },
@@ -707,7 +708,7 @@
             "title": "5 Bottles",
             "subtitle": "Buy 3, get 2 free",
             "points": "Covers about 5 months, or two dogs for about 10 weeks | Lowest price per bottle",
-            "button_label": "Add 5 bottles",
+            "button_label": "Get 5 bottles",
             "featured": false
           }
         }
@@ -719,6 +720,7 @@
       ],
       "settings": {
         "scheme": "cream",
+        "checkout_mode": "pick",
         "eyebrow": "Choose your routine",
         "heading": "Start tonight's <em>kiss test.</em>",
         "lead": "One bottle covers about a month of once-daily use. Bundles bring the daily cost down.",

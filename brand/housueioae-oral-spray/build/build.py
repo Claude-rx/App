@@ -132,7 +132,8 @@ def main_section():
                                                "heading_size": "medium", "border_type": "bottom", "collapse_icon": "carret"})
 
     add("hsx_sticky_atc", "product_sticky-atc", {
-        "button_label": "Add to cart",
+        "function": "scroll_#variant-selects-id",  # buy-now flow: jump to the routine picker (inside variant-selects; the quantity-breaks div has no id) and payment buttons
+        "button_label": "Buy now",
         "enable_custom_btn_color": True,
         "custom_btn_color": "#1A1A1A",
         "desktop_show_image": True,
@@ -238,7 +239,7 @@ def template():
             "button_label": card["button"], "featured": card["featured"]}}
         oo.append(f"offer_{i}")
     secs["s16_offer"] = {"type": "hsx-offer", "blocks": ob, "block_order": oo, "settings": {
-        "scheme": "cream", "eyebrow": o["eyebrow"], "heading": o["heading"], "lead": o["lead"],
+        "scheme": "cream", "checkout_mode": "pick", "eyebrow": o["eyebrow"], "heading": o["heading"], "lead": o["lead"],
         "subscription_line": o["subscription_line"], "processing_min": 1, "processing_max": 3,
         "transit_min": 10, "transit_max": 20, "step_1_title": "Order today", "step_1_text": o["step_1_text"],
         "step_2_text": o["step_2_text"], "step_3_text": o["step_3_text"], "urgency": o["urgency"]}}

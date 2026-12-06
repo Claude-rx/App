@@ -58,7 +58,7 @@
                 {%- for pt in points -%}<li>{{ pt | strip }}</li>{%- endfor -%}
               </ul>
             {%- endif -%}
-            {%- form 'product', p, class: 'hsx-offer__form' -%}
+            {%- form 'product', p, class: 'hsx-offer__form', data-hsx-pick: v.option1 -%}
               <input type="hidden" name="id" value="{{ v.id }}">
               <input type="hidden" name="quantity" value="1">
               <button type="submit" name="add" class="hsx-btn hsx-btn--block{% unless b.featured %} hsx-btn--y{% endunless %}"{% unless v.available %} disabled{% endunless %}>
@@ -100,6 +100,34 @@
         if (out) out.textContent = 'Order today for an estimated arrival between ' + a + ' and ' + b + '.';
       } catch (e) {}
     })();
+    {%- if s.checkout_mode == 'pick' %}
+    (function () {
+      // Buy-now flow: pick this routine in the buy box at the top and bring the payment buttons into view.
+      // Falls back to a normal add to cart when the buy box or the payment buttons are not on the page.
+      var root = document.getElementById('hsx-{{ section.id }}');
+      if (!root) return;
+      root.addEventListener('submit', function (e) {
+        var form = e.target.closest('.hsx-offer__form');
+        if (!form) return;
+        var pick = form.getAttribute('data-hsx-pick');
+        var box = document.querySelector('.hsx-pdp .quantity-breaks');
+        var pay = document.querySelector('.hsx-pdp #yx_checkout');
+        if (!box || !pay || !pick) return;
+        var radio = Array.prototype.find.call(box.querySelectorAll('input[type=radio]'), function (r) { return r.value === pick; });
+        if (!radio) return;
+        e.preventDefault();
+        if (!radio.checked) radio.click();
+        var panel = pay.closest('.xy-custom-button-pannel') || pay;
+        var top = box.getBoundingClientRect().top + window.scrollY - 90;
+        var bottom = panel.getBoundingClientRect().bottom + window.scrollY + 24 - window.innerHeight;
+        window.scrollTo({ top: Math.max(top, bottom), behavior: 'smooth' });
+        panel.classList.remove('hsx-pay--flash');
+        void panel.offsetWidth;
+        panel.classList.add('hsx-pay--flash');
+        setTimeout(function () { try { pay.focus({ preventScroll: true }); } catch (err) {} }, 700);
+      });
+    })();
+    {%- endif %}
   </script>
 </section>
 {% schema %}
@@ -110,6 +138,7 @@
     { "type": "select", "id": "scheme", "label": "Background", "default": "cream", "options": [
       { "value": "paper", "label": "Paper white" }, { "value": "cream", "label": "Cream" }
     ] },
+    { "type": "select", "id": "checkout_mode", "label": "Card buttons", "default": "pick", "options": [ { "value": "pick", "label": "Pick the routine above, then pay" }, { "value": "cart", "label": "Add to cart" } ], "info": "With the first option, shoppers pay through the card, Apple Pay and PayPal buttons at the top. If those buttons are missing, the cards add to cart instead." },
     { "type": "inline_richtext", "id": "eyebrow", "label": "Eyebrow" },
     { "type": "inline_richtext", "id": "heading", "label": "Heading" },
     { "type": "inline_richtext", "id": "lead", "label": "Lead line" },
@@ -134,7 +163,7 @@
       { "type": "text", "id": "title", "label": "Title", "default": "1 Bottle" },
       { "type": "text", "id": "subtitle", "label": "Subtitle" },
       { "type": "textarea", "id": "points", "label": "Points", "info": "Separate points with |" },
-      { "type": "text", "id": "button_label", "label": "Button label", "default": "Add to cart" },
+      { "type": "text", "id": "button_label", "label": "Button label", "default": "Get it now" },
       { "type": "checkbox", "id": "featured", "label": "Highlight this card", "default": false }
     ] }
   ],

@@ -8,6 +8,7 @@ A long-form, 20-section sales page for **Housueioae Pet Tooth Cleaning Spray**. 
 | Product | `/products/clean-pet-oral-care-spray` (product 10453459697880) |
 | **Live theme** | **Shrine + Housueioae sales page (preview)**, `gid://shopify/OnlineStoreTheme/169191014616`. Published by the owner on 2026-12-06 |
 | Template | `product.oral-care-spray`, **assigned to the product** (templateSuffix `oral-care-spray`), so the page is live at the product URL |
+| **Ready to publish** | **Housueioae – buy-now buttons**, `gid://shopify/OnlineStoreTheme/169192325336`, unpublished. A copy of the live theme with the buy-now buy box (below). Preview: https://1trtar-qv.myshopify.com/products/clean-pet-oral-care-spray?preview_theme_id=169192325336 |
 | Previous theme | Shrine 1.6.1 -clean, `gid://shopify/OnlineStoreTheme/169094512856`, now unpublished. It holds the same page as saved commit `8699d4eda9d10e983d2f0719f73f8e70c5d3a541` |
 
 ## Find it in Shopify
@@ -32,7 +33,7 @@ art/kie-prompts.json  all 30 Kie.ai generations: exact prompt, settings, file, r
 CLAIMS-CHECKLIST.md   every claim with evidence; launch blockers; reviews flagged for legal
 research/review-sources.csv   original text of the 10 category reviews
 tools/                theme recipe + image tools
-tests/test_page.py    48 checks (structure, prices, compliance, verbatim reviews, Shopify validation, drift)
+tests/test_page.py    54 checks (structure, prices, compliance, verbatim reviews, buy-now flow, Shopify validation, drift)
 ```
 
 ## Edit, build, test
@@ -80,12 +81,18 @@ Edit copy only in `build/content.py`, then rebuild. The tests fail in each of th
 All copy is in editable settings and blocks.
 
 **Hero: `sections/hsx-main-product.liquid`.** It is generated *on the theme* from Shrine's `main-product.liquid` by `tools/make_main_product.sh`. The recipe reproduces the deployed file byte for byte (verified with md5).
-- **Native Shrine blocks kept:** quantity-break picker, buy buttons, collapsible rows, sticky add-to-cart.
+- **Native Shrine blocks kept:** quantity-break picker, buy buttons, collapsible rows, sticky bar.
 - **Added:** `hsx-pdp-intro` and `hsx-pdp-assurance` blocks, an 8-image gallery (`hsx-gallery`), and `hsx-one-time-default`.
 
 **Store integrations to know about.** `snippets/buy-buttons.liquid` renders the store's own widgets:
 - **`yx-sub-14dkw9`** is the subscription checkbox. It is pre-ticked by default and updates the quantity-break prices.
-- **`itcs-pay-buttons`** renders the PayPal and card buttons.
+- The **yx app** also injects the payment panel (`.xy-custom-button-pannel`): **Pay with debit/credit card** (`#yx_checkout`), **Apple Pay** (`#btn-apple-pay`, Safari only) and **PayPal** (`#yx_paypal_checkout`). Each reads the routine selected in the hero form at click time and goes straight to checkout (`/a/s/checkout/…`). (`itcs-pay-buttons` is also rendered, but its container stays empty on this store.)
+
+**Buy-now flow (no add-to-cart step).**
+- The payment panel is the buy box: `hsx-pdp.css` hides Add to cart **only when `#yx_checkout` exists** (`:has()`), so if the app ever fails to load, Add to cart comes back.
+- Brand styling: card button sunflower yellow with an ink border and lock icon (primary); Apple Pay stays black as Apple requires, with pill corners; PayPal uses its white style with an ink border, so it doesn't clash with the yellow.
+- Sticky bar: **Buy now** scrolls to the routine picker (`scroll_#variant-selects-id`; Shrine's quantity-breaks div has no id, so `scroll_#quantity-breaks-id` does nothing).
+- Offer cards (section 16): **Get …** selects that routine in the hero picker and brings the payment buttons into view (section setting *Card buttons*). Without the picker or the payment panel they fall back to a normal add to cart.
 
 The hero therefore has no separate subscription block. `hsx-one-time-default` (section setting "Start with one-time purchase selected", on by default) unticks the yx box once on load, through its own change event.
 

@@ -50,7 +50,7 @@
 
 | # | Section | Job |
 |---|---|---|
-| 1–5 | Hero: gallery, headline, summary, benefits plus promise, offer picker and add to cart | Promise, mechanism tease, price per day, shipping truth above the fold |
+| 1–5 | Hero: gallery, headline, summary, benefits plus promise, offer picker and payment buttons (card, Apple Pay, PayPal) | Promise, mechanism tease, price per day, shipping truth above the fold |
 | 6 | Problem | The kiss-distance flinch and the brushing fight |
 | 7 | Problem mechanism | The Daily Film Gap |
 | 8 | Solution mechanism | The Tea-Polyphenol + Oral-Probiotic Coat, with the full ingredient list |
@@ -67,7 +67,7 @@
 | 19 | FAQ | 10 objections from the persona (tartar, brushing, fussy dogs, cats, swallowing, price, duration, shipping, damage, subscription) |
 | 20 | Support | Real people, contact details, legal entity |
 
-Calls to action run through sections 1, 8, 11, 13, 14, 16 (three buttons), 17, 18 and 20, plus the sticky add-to-cart bar.
+Calls to action run through sections 1, 8, 11, 13, 14, 16 (three buttons), 17, 18 and 20, plus the sticky **Buy now** bar. Every buy path ends at the hero's payment buttons, which go straight to checkout with no cart step.
 
 ## Design language
 
@@ -75,7 +75,7 @@ Shrine Pro, with brand sections built in the theme editor. The palette is a sunf
 
 ## What to measure after launch
 
-- Add-to-cart rate by section reached, especially the effect of section 18 if legal clears it.
+- Checkout-start rate (payment-button clicks) by section reached, especially the effect of section 18 if legal clears it.
 - The bundle mix, with a target of 40% or more on the 3-month routine.
 - Refund and support reasons: breath not changed, pet refused, GI upset, late delivery.
 - **Replace the category reviews with Housueioae's own photo reviews** as soon as about 10 real ones exist.
