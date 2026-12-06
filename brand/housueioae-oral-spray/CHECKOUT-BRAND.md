@@ -5,6 +5,10 @@ https://admin.shopify.com/store/1trtar-qv/apps/ouyify-12/app/funnel-checkout-lay
 
 No API or theme file reaches that editor, so these settings are entered by hand (or by Claude in Chrome in the owner's logged-in browser; brief at the end). The app's own field names may differ: match each one by meaning.
 
+**Fix first:** the checkout's current logo image says "Served 10,000+ customers" with customer faces. The store has 0 orders, so that claim is invented; replace the image with the logo below (CLAIMS-CHECKLIST B3).
+
+The editor (seen 2026-12-06): Components list on the left (Mobile Order Summary, Checkout Header, Countdown, Express Checkout, Contact, Delivery, Shipping Method, Tip, Payment > Credit Card Form …), Live Preview in the middle, **Base** (page title, favicon URL, logo, width) and **Theme** tabs on the right. Countdown and Tip were already off.
+
 ## Logo and icon (already in Shopify Files)
 
 | Use | File | Size |
