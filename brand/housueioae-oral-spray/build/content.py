@@ -51,21 +51,35 @@ IMG = {
     "senior": "hsx-senior-golden.jpg",
     "morning": "hsx-morning-kisses.jpg",
     "cat": "hsx-cat-lap.jpg",
+    "faq_dog": "hsx-v5-faq-dog-lap.jpg",
+    "vet": "hsx-vet-exam.jpg",
+    "pack": "hsx-pack-white.jpg",
     "cover_method": "hsx-bonus-no-fight-method.jpg",
     "cover_tracker": "hsx-bonus-kiss-test-tracker.jpg",
     "cover_vet": "hsx-bonus-vet-visit-card.jpg",
     "cover_mystery": "hsx-bonus-mystery.jpg",
     # v4 photos (Kie.ai, art/kie-prompts.json generations_v4); the bottle label is the real one (tools/restore_label.py)
-    "before": "hsx-v4-before-couch.jpg",
+    "before": "hsx-v5-before-pinch.jpg",
     "after": "hsx-v4-after-porch.jpg",
     "step1": "hsx-v4-step-1-lift.jpg",
     "step2": "hsx-v4-step-2-spray.jpg",
     "step3": "hsx-v4-step-3-reward.jpg",
     # v4 brand art (build/art.py + build/visuals.py)
-    "ing_tea": "hsx-ill-green-tea.jpg",
-    "ing_ferment": "hsx-ill-lactobacillus-ferment.jpg",
-    "ing_mint": "hsx-ill-mint-menthol.jpg",
-    "ing_glycerin": "hsx-ill-glycerin-coat.jpg",
+    "ing_tea": "hsx-v5-ing-green-tea.jpg",
+    "ing_ferment": "hsx-v5-ing-ferment.jpg",
+    "ing_mint": "hsx-v5-ing-mint-menthol.jpg",
+    "ing_glycerin": "hsx-v5-ing-glycerin-sorbitol.jpg",
+    "mstep1": "hsx-v5-step-1-mist.jpg",
+    "mstep2": "hsx-v5-step-2-green-tea.jpg",
+    "mstep3": "hsx-v5-step-3-ferment.jpg",
+    "mstep4": "hsx-v5-step-4-fresh.jpg",
+    "mstep5": "hsx-v5-step-5-dinner.jpg",
+    # Review-card photos (illustrative; each card says so on the photo). 01-10 from v1, the rest v5.
+    **{f"rev{i:02d}": f for i, f in enumerate([
+        "hsx-review-01.jpg", "hsx-review-02.jpg", "hsx-review-03.jpg", "hsx-rev-04-beagle.jpg", "hsx-review-09.jpg",
+        "hsx-rev-06-labradoodle.jpg", "hsx-review-05.jpg", "hsx-review-04.jpg", "hsx-review-06.jpg", "hsx-rev-10-poodle-shih-tzu.jpg",
+        "hsx-review-07.jpg", "hsx-rev-12-maltese.jpg", "hsx-review-08.jpg", "hsx-rev-14-boxer.jpg", "hsx-rev-15-corgi.jpg",
+        "hsx-rev-16-french-bulldogs.jpg", "hsx-rev-17-pit-bull.jpg", "hsx-rev-18-aussie.jpg", "hsx-rev-19-havanese.jpg", "hsx-review-10.jpg"], start=1)},
     "root_cause": "hsx-v4-root-cause.jpg",
     "solution": "hsx-v4-meet-the-spray.jpg",
     "experts": "hsx-v4-what-experts-say.jpg",
@@ -77,18 +91,18 @@ IMG = {
     "offer3": "hsx-offer-kit-3-bottles.jpg",
     "offer5": "hsx-offer-kit-5-bottles.jpg",
     # v4 hero carousel (build/slides.py)
-    "slide1": "hsx-v4-slide-01-kissable-breath.jpg",
-    "slide2": "hsx-v4-slide-02-kiss-distance.jpg",
-    "slide3": "hsx-v4-slide-03-root-problem.jpg",
-    "slide4": "hsx-v4-slide-04-meet-the-spray.jpg",
-    "slide5": "hsx-v4-slide-05-why-it-works.jpg",
-    "slide6": "hsx-v4-slide-06-benefits.jpg",
-    "slide7": "hsx-v4-slide-07-how-to-use.jpg",
-    "slide8": "hsx-v4-slide-08-before-after.jpg",
-    "slide9": "hsx-v4-slide-09-compare.jpg",
-    "slide10": "hsx-v4-slide-10-experts.jpg",
-    "slide11": "hsx-v4-slide-11-reviews.jpg",
-    "slide12": "hsx-v4-slide-12-offer.jpg",
+    "slide1": "hsx-v5-slide-01-kissable-breath.jpg",
+    "slide2": "hsx-v5-slide-02-kiss-distance.jpg",
+    "slide3": "hsx-v5-slide-03-root-problem.jpg",
+    "slide4": "hsx-v5-slide-04-meet-the-spray.jpg",
+    "slide5": "hsx-v5-slide-05-why-it-works.jpg",
+    "slide6": "hsx-v5-slide-06-benefits.jpg",
+    "slide7": "hsx-v5-slide-07-how-to-use.jpg",
+    "slide8": "hsx-v5-slide-08-before-after.jpg",
+    "slide9": "hsx-v5-slide-09-compare.jpg",
+    "slide10": "hsx-v5-slide-10-experts.jpg",
+    "slide11": "hsx-v5-slide-11-reviews.jpg",
+    "slide12": "hsx-v5-slide-12-offer.jpg",
 }
 ALT = {
     "hero": "Housueioae Pet Tooth Cleaning Spray bottle and yellow carton on a linen towel in a sunlit kitchen, with fresh mint and green tea leaves",
@@ -98,19 +112,35 @@ ALT = {
     "senior": "Woman with silver hair leaning close to her grey-muzzled golden retriever by a sunny window",
     "morning": "Woman laughing in bed as her corgi licks her chin",
     "cat": "Grey tabby cat resting on a woman's lap",
+    "faq_dog": "Woman reading her phone on the sofa at night with her cavapoo asleep on her lap",
+    "vet": "Veterinarian gently checking a beagle's teeth and gums in a bright clinic",
+    "pack": "Housueioae Pet Tooth Cleaning Spray bottle and yellow carton",
     "cover_method": "Cover of The No-Fight Spray Method, a 14-day plan PDF from Housueioae",
     "cover_tracker": "Cover of The 30-Day Kiss Test Tracker, a printable PDF from Housueioae",
     "cover_vet": "Cover of The Vet-Visit Ready Card, a printable PDF from Housueioae",
     "cover_mystery": "A red gift box with a question mark: the digital mystery bonus",
-    "before": "Woman in a burgundy hoodie on a couch at night, grimacing as her wheaten terrier mix licks her face",
+    "before": "Woman in a burgundy hoodie on a couch at night, pinching her nose shut as her wheaten terrier mix leans in for a kiss",
     "after": "The same woman in a denim shirt on sunny porch steps, laughing as her dog kisses her cheek",
     "step1": "Close-up of a thumb gently lifting the side of a calm yellow labrador's lip",
     "step2": "Over-the-head close-up of a hand misting the Housueioae spray onto a labrador's side teeth while the other hand lifts the lip",
     "step3": "A yellow labrador taking a small treat from an open palm on a wooden kitchen floor",
-    "ing_tea": "Illustration of green tea leaves with tea polyphenol dots, in the Housueioae cartoon style",
-    "ing_ferment": "Illustration of a flask of milky Lactobacillus ferment, in the Housueioae cartoon style",
-    "ing_mint": "Illustration of fresh mint leaves with a cool sparkle, in the Housueioae cartoon style",
-    "ing_glycerin": "Illustration of a smooth droplet over a wave, standing for glycerin and sorbitol, in the Housueioae cartoon style",
+    "ing_tea": "A fresh green tea sprig and dry rolled green tea leaves on a sunflower-yellow background",
+    "ing_ferment": "A small glass flask of pale, milky ferment on a sunflower-yellow background",
+    "ing_mint": "Fresh peppermint sprigs and a dish of menthol crystals on a sunflower-yellow background",
+    "ing_glycerin": "A glass dropper releasing a slow drop of clear glycerin beside fine white sorbitol crystals on a sunflower-yellow background",
+    "mstep1": "Close-up of a fine mist reaching a calm golden retriever's back teeth while a thumb lifts the side of the lip",
+    "mstep2": "A glass cup of steeped green tea with fresh and dry tea leaves on a linen cloth",
+    "mstep3": "A gloved hand with a pipette over a small flask of milky ferment in a formulation lab",
+    "mstep4": "A woman crouching cheek to cheek with her wheaten terrier mix in the kitchen as the dog licks its lips",
+    "mstep5": "A border collie mix eating dinner from a steel bowl while a hand sets a white spray bottle beside it",
+    **{f"rev{i:02d}": "Illustrative photo: " + a for i, a in enumerate([
+        "man taking a selfie with his mixed-breed dog", "two Maltipoo puppies on a rug", "Jack Russell terrier sitting on a bed",
+        "beagle mix sitting on a kitchen floor", "two Cavalier King Charles spaniels by a front door", "apricot labradoodle on a backyard lawn",
+        "black Labrador lying on a kitchen floor", "a Yorkie and a Pomeranian on a sofa blanket", "two dogs waiting beside their dinner bowls",
+        "a toy poodle and a Shih Tzu on a couch", "senior dachshund on a plaid dog bed", "white Maltese on a pink blanket",
+        "chihuahua licking the palm of a hand", "boxer resting its head on its owner's knee", "corgi chewing a dental chew on a wooden floor",
+        "two French bulldogs on a grey sofa", "smiling pit bull mix on a front porch", "Australian shepherd lying in the grass",
+        "Havanese on a bathroom mat beside a dog toothbrush", "silky terrier pulling a funny face on a couch"], start=1)},
     "root_cause": "The root problem in four steps: every meal leaves bits behind, a sticky film forms, bacteria in the film give off smelly sulfur gases, and when brushing gets skipped the smell stays. Sources: AAHA and VCA Animal Hospitals.",
     "solution": "The Housueioae spray bottle with six callouts: green-tea polyphenols, Lactobacillus ferment, menthol and mint, a fine mist for teeth and gumline, no brush and no rinse, 100 ml lasts about 30 days.",
     "experts": "What the experts say: AAHA on plaque and daily care, AVMA on early periodontal disease, VCA Animal Hospitals on the sulfur compounds behind bad breath, and a published study of green tea and breath.",
@@ -128,11 +158,11 @@ ALT = {
     "slide5": "What's in every spray: green-tea polyphenols, Lactobacillus ferment, menthol and mint, glycerin and sorbitol, each with its job. Xylitol-free, no ethanol, paraben-free, no rinse.",
     "slide6": "Six benefits: kissable breath, 10 seconds a day, reaches teeth and gumline, no wrestling match, not another chew, xylitol-free formula.",
     "slide7": "How to use in three close-ups: lift the lip, give 1 to 2 sprays along the back teeth and gumline, then praise and reward.",
-    "slide8": "Before and after: turning away from a dog's kiss on the couch at night, then laughing as the dog kisses her cheek on a sunny porch.",
+    "slide8": "Before and after: pinching her nose as her dog leans in for a kiss on the couch at night, then laughing as the dog kisses her cheek on a sunny porch.",
     "slide9": "Comparison of the Housueioae spray with a toothbrush, dental chews and water additives on fighting, reach, time, chews and picky drinkers.",
     "slide10": "What the experts say about daily dental care: AAHA, AVMA, VCA Animal Hospitals and the AAHA 2019 dental care guidelines.",
     "slide11": "Word-for-word Amazon and Chewy reviews of daily dental sprays, each labelled with the product it reviews.",
-    "slide12": "Pick your routine: 1, 3 or 5 bottles at Subscribe and save prices with the cost per day, and 1, 3 or 4 free digital gifts, including a mystery gift at 5 bottles. Skip or cancel anytime.",
+    "slide12": "Pick your routine: buy 1, buy 2 get 1 free, or buy 3 get 2 free, at Subscribe and save prices with the cost per day, and 1, 3 or 4 free digital gifts, including a mystery gift at 5 bottles. Skip or cancel anytime.",
 }
 GALLERY = [f"slide{i}" for i in range(1, 13)]  # 12 slides; alt text for each lives in ALT
 
@@ -150,14 +180,20 @@ HERO = {
         "<strong>Free gifts with every order:</strong> up to 3 guides and a mystery gift",
     ],
     "promise": "<strong>Our promise:</strong> damaged, leaking or wrong? Send a photo within 7 days of delivery and we'll make it right.",
+    # The laurel names a fact about the formula: never an award, a ranking or an endorsement.
+    "laurel_badge": "Xylitol-free|formula",
+    "laurel_text": "Vet associations agree: daily care counts. Here's the 10-second habit for no-brush days.",
+    "laurel_link": "See what the experts say",
+    "laurel_target": "s14_experts",
 }
 OFFER_PICKER = {
     "headline": "CHOOSE YOUR ROUTINE",
-    "labels": "1 Bottle, 3 Bottles, 5 Bottles",
-    "badges": "[empty], 1 FREE BOTTLE, 2 FREE BOTTLES",
+    # Shrine splits these lists on commas, so a label can't contain one.
+    "labels": "Buy 1, Buy 2 + Get 1 Free, Buy 3 + Get 2 Free",
+    "badges": "[empty], 3-MONTH ROUTINE, BEST VALUE",
     # The per-day figure is rewritten live by the gifts block (one-time or Subscribe & save price / 30 days per bottle).
     # These defaults are the Subscribe & save figures, which is how the page opens.
-    "captions": "$0.80/day · 1 free gift, $0.53/day · 3 free gifts, $0.48/day · 4 free gifts",
+    "captions": "1 bottle · $0.80/day · 1 free gift, 3 bottles · $0.53/day · 3 free gifts, 5 bottles · $0.48/day · 4 free gifts",
 }
 # The gifts strip under the picker (theme block hsx-pdp-gifts). Unlocks follow the selected bottle count.
 GIFTS = {
@@ -169,8 +205,6 @@ GIFTS = {
         ("cover_mystery", "Mystery gift", 5),
     ],
     "digital": "Digital, sent by email",
-    "sub_on": "Subscribe & save 20%: [bottles] every 30 days for [price] (about [per_day] a day). Skip or cancel anytime.",
-    "sub_off": "One-time order. Tick Subscribe & save to take 20% off every delivery.",
 }
 ASSURANCE = [
     "Ships in 1–3 business days, then an estimated 10–20 business days in transit",
@@ -193,7 +227,7 @@ ACCORDIONS = [
                                "within 7 days of delivery with your order number and a photo and we'll make it right with a replacement or a refund. Change-of-mind returns are not generally "
                                "accepted, subject to your rights under applicable law.</p>"),
 ]
-TICKER = "Once a day | About 10 seconds | Tea polyphenols | Lactobacillus ferment | Xylitol-free | Mint fresh | 100 ml ≈ 1 month | No brush, no rinse"
+TICKER = "Once a day | About 10 seconds | Vet associations: daily care counts | Tea polyphenols | Lactobacillus ferment | Xylitol-free | Mint fresh | No brush, no rinse"
 
 # ---------------------------------------------------------------- Sales-page header (layout hsx, header group hsx-header-group)
 HEADER = {
@@ -276,6 +310,7 @@ MECHANISM = {
         ("Freshness", "Menthol + mint flavor", "The cool, clean note behind the Fragrance of Mint on the carton. You'll notice it at the next kiss.", True, "ing_mint"),
         ("Texture", "Glycerin + sorbitol", "Give the mist body so it coats the teeth, with a light sweetness that makes the daily spray easier to accept.", False, "ing_glycerin"),
     ],
+    "step_images": ["mstep1", "mstep2", "mstep3", "mstep4", "mstep5"],
     "inci": f"<p>{INGREDIENTS}</p>",
     "callout": ("<p><strong>Why it has to be daily:</strong> the film starts again after every meal. One spray won't undo last month. "
                 "A 10-second habit keeps up with today, and tomorrow, and the day after.</p>"),
@@ -328,6 +363,9 @@ COMPARE = {
     "heading": "You've tried the fixes. <em>Here's why they don't stick.</em>",
     "lead": "Every option has a place. The best routine is the one your dog actually lets you do every day.",
     "cols": ["Toothbrush & paste", "Chews & treats", "Water additives", "Housueioae spray"],
+    "us_first": True,  # the Housueioae column renders first, and stays in view on phones while the rest scroll
+    "us_image": "pack",
+    "swipe_hint": "Swipe to compare →",
     "rows": [
         ("No wrestling match", "no", "yes", "yes", "yes"),
         ("Reaches teeth and gumline", "yes", "Partly", "Partly", "yes"),
@@ -354,7 +392,8 @@ EXPERTS = {
         ("Bad breath has a cause", "VCA Animal Hospitals explains that bad breath comes from bacteria in the mouth that create smelly sulfur compounds.", "VCA", SRC_VCA),
         ("Home care plus checkups", "AAHA's 2019 Dental Care Guidelines pair daily home care with regular veterinary oral exams and professional dental cleanings.", "AAHA 2019 guidelines", SRC_AAHA_2019),
     ],
-    "image": "experts",
+    "image": "vet",
+    "image_tag": "Checkups + daily care",
 }
 
 # ---------------------------------------------------------------- 15 Formula facts (what's in it, what's not)
@@ -382,6 +421,10 @@ REVIEWS_HEAD = {
     "lead": ("Word-for-word Amazon and Chewy reviews of the daily dental sprays dog parents already use. "
              "Every card names the product it reviews."),
     "cta": "Try the daily spray",
+    # The average of the cards below, labelled as theirs. The product's own rating comes from the reviews app.
+    "average_label": "average across these [count] Amazon & Chewy reviews",
+    # Review-card photos are not the reviewers' own, so each says so on the photo.
+    "photo_note": "Illustrative photo",
 }
 REVIEWS = [
     {"stars": 5, "chip": "Close-up snuggles", "platform": "Amazon", "product": "Dental Fresh Oral Spray", "date": "Aug 12, 2026",
@@ -484,11 +527,11 @@ OFFER = {
     "heading": "Start tonight's <em>kiss test.</em>",
     "lead": "One bottle covers about a month of once-daily use. Bundles bring the daily cost down, and Subscribe & save takes 20% off on top.",
     "cards": [
-        {"n": 1, "image": "offer1", "badge": "", "title": "1 Bottle", "subtitle": "Try the ritual",
+        {"n": 1, "image": "offer1", "badge": "", "title": "Buy 1", "subtitle": "1 bottle · try the ritual",
          "points": "100 ml bottle | About 30 days of once-daily use", "bonus": "Free: The No-Fight Spray Method (PDF)", "button": "Get 1 bottle", "featured": False},
-        {"n": 3, "image": "offer3", "badge": "3-month routine", "title": "3 Bottles", "subtitle": "Buy 2, get 1 free",
+        {"n": 3, "image": "offer3", "badge": "3-month routine", "title": "Buy 2, get 1 free", "subtitle": "3 bottles · about 3 months",
          "points": "Covers about 3 months | Your next bottle is home before the last runs out", "bonus": "Free: Method + Kiss Test Tracker + Vet-Visit Ready Card", "button": "Get the 3-month routine", "featured": True},
-        {"n": 5, "image": "offer5", "badge": "Best value", "title": "5 Bottles", "subtitle": "Buy 3, get 2 free",
+        {"n": 5, "image": "offer5", "badge": "Best value", "title": "Buy 3, get 2 free", "subtitle": "5 bottles · about 5 months",
          "points": "Covers about 5 months, or two dogs for about 10 weeks | Lowest price per bottle", "bonus": "Free: all 3 guides + the mystery gift (digital)", "button": "Get 5 bottles", "featured": False},
     ],
     "subscription_line": ("<p><strong>Subscribe & save 20%</strong> is selected at the top of the page: the same order every 30 days, "
@@ -540,7 +583,7 @@ FAQ_HEAD = {
     "eyebrow": "Honest answers",
     "heading": "Questions dog parents <em>ask us first.</em>",
     "lead": f"Still unsure? Email {SUPPORT_EMAIL}. We'd rather answer honestly than sell you the wrong thing.",
-    "image": "cat",
+    "image": "faq_dog",
     "image_tag": "Ask us anything",
 }
 FAQS = [
@@ -597,4 +640,25 @@ SUPPORT = {
     "image": "morning",
     "image_tag": "Real people",
     "legal": f"<p>{COMPANY}<br>{ADDRESS}</p>",
+}
+
+# ---------------------------------------------------------------- Footer (sections/hsx-footer-group.json, sales page only)
+FOOTER = {
+    "cta_heading": "Kissable breath in 10 seconds a day. <em>Without the brushing fight.</em>",
+    "cta": "Start the daily habit",
+    "tagline": ("A mint-fresh daily spray for the dogs who won't sit still for a brush, "
+                "and the people who want to be close to them again."),
+    "badges": "Xylitol-free | No brush, no rinse | About 10 seconds a day",
+    "page_links": [("Why it works", "s09_why"), ("How to use", "s12_how_to"), ("Us vs. the usual fixes", "s13_compare"),
+                   ("Reviews", "s16_reviews"), ("Free gifts", "s18_kit"), ("FAQ", "s22_faq")],
+    "help_menu": "footer",  # the store's Customer Care menu (it already links the policy pages)
+    # Customer Care, as it stands on the store (menus > footer, read 2026-12-06). The standalone page mirrors it.
+    "help_links": [("About Us", "/pages/about-us"), ("Contact Us", "/pages/contact"), ("FAQ", "/pages/faq"),
+                   ("Privacy Notice", "/pages/privacy-notice"), ("Return Policy", "/pages/return-policy"),
+                   ("Shipping Policy", "/pages/shipping-policy"), ("Terms of Purchase", "/pages/terms-of-purchase"),
+                   ("Terms of Use", "/pages/terms-of-use")],
+    # Off: the menu above already holds the policy pages, so Shopify's own policy list would repeat them.
+    "show_policies": False,
+    "contact_heading": "Talk to a real person",
+    "contact_note": "Before you order, while it's on the way, or once the spray is part of your routine.",
 }

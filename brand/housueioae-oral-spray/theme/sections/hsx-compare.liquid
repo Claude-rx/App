@@ -9,26 +9,39 @@
       {%- if s.heading != blank -%}<h2 class="hsx-h2">{{ s.heading }}</h2>{%- endif -%}
       {%- if s.lead != blank -%}<p class="hsx-lead">{{ s.lead }}</p>{%- endif -%}
     </div>
-    <div class="hsx-cmp" role="region" aria-label="{{ s.heading | strip_html | escape }}" tabindex="0">
+    {%- liquid
+      assign cols = '1,2,3,4' | split: ','
+      if s.us_first
+        assign cols = '4,1,2,3' | split: ','
+      endif
+    -%}
+    <div class="hsx-cmp{% if s.us_first %} hsx-cmp--us-first{% endif %}" role="region" aria-label="{{ s.heading | strip_html | escape }}" tabindex="0">
       <table>
         <thead>
           <tr>
             <th scope="col"><span class="visually-hidden">Feature</span></th>
-            <th scope="col">{{ s.col_1 }}</th>
-            <th scope="col">{{ s.col_2 }}</th>
-            <th scope="col">{{ s.col_3 }}</th>
-            <th scope="col" class="is-us">{{ s.col_4 }}</th>
+            {%- for c in cols -%}
+              {%- assign kc = 'col_' | append: c -%}
+              {%- if c == '4' -%}
+                <th scope="col" class="is-us">
+                  {%- if s.col_4_image != blank -%}<span class="hsx-cmp__us-img">{{ s.col_4_image | image_url: width: 160 | image_tag: loading: 'lazy', widths: '80, 160', sizes: '56px', alt: '' }}</span>{%- endif -%}
+                  <span class="hsx-cmp__us-name">{{ s[kc] }}</span>
+                </th>
+              {%- else -%}
+                <th scope="col">{{ s[kc] }}</th>
+              {%- endif -%}
+            {%- endfor -%}
           </tr>
         </thead>
         <tbody>
           {%- for block in section.blocks -%}
             <tr {{ block.shopify_attributes }}>
               <th scope="row">{{ block.settings.label }}</th>
-              {%- for c in (1..4) -%}
+              {%- for c in cols -%}
                 {%- assign k = 'v' | append: c -%}
                 {%- assign v = block.settings[k] | strip -%}
                 {%- assign vd = v | downcase -%}
-                <td{% if c == 4 %} class="is-us"{% endif %}>
+                <td{% if c == '4' %} class="is-us"{% endif %}>
                   {%- if vd == 'yes' -%}{{ yes }}{%- elsif vd == 'no' -%}{{ no }}{%- else -%}<span class="hsx-cmp__txt">{{ v }}</span>{%- endif -%}
                 </td>
               {%- endfor -%}
@@ -37,6 +50,7 @@
         </tbody>
       </table>
     </div>
+    {%- if s.swipe_hint != blank -%}<p class="hsx-cmp__hint" aria-hidden="true">{{ s.swipe_hint }}</p>{%- endif -%}
     {%- if s.footnote != blank -%}<div class="hsx-callout" style="max-width:860px;margin-left:auto;margin-right:auto">{{ s.footnote }}</div>{%- endif -%}
   </div>
 </section>
@@ -54,6 +68,9 @@
     { "type": "text", "id": "col_2", "label": "Column 2", "default": "Chews & treats" },
     { "type": "text", "id": "col_3", "label": "Column 3", "default": "Water additives" },
     { "type": "text", "id": "col_4", "label": "Column 4 (highlighted)", "default": "Housueioae spray" },
+    { "type": "image_picker", "id": "col_4_image", "label": "Column 4 image", "info": "A small product shot above the highlighted column's name." },
+    { "type": "checkbox", "id": "us_first", "label": "Show the highlighted column first", "default": true, "info": "On phones it also stays in view while the other columns scroll." },
+    { "type": "text", "id": "swipe_hint", "label": "Swipe hint on phones", "default": "Swipe to compare →" },
     { "type": "richtext", "id": "footnote", "label": "Note under the table" }
   ],
   "blocks": [

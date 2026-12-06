@@ -6,6 +6,22 @@
       {%- if s.eyebrow != blank -%}<p class="hsx-eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
       {%- if s.heading != blank -%}<h2 class="hsx-h2">{{ s.heading }}</h2>{%- endif -%}
       {%- if s.lead != blank -%}<p class="hsx-lead">{{ s.lead }}</p>{%- endif -%}
+      {%- if s.show_average and section.blocks.size > 0 -%}
+        {%- liquid
+          assign hsx_sum = 0
+          for block in section.blocks
+            assign hsx_sum = hsx_sum | plus: block.settings.stars
+          endfor
+          assign hsx_avg = hsx_sum | times: 1.0 | divided_by: section.blocks.size
+          assign hsx_pct = hsx_avg | divided_by: 5 | times: 100 | round: 1
+          assign hsx_label = s.average_label | replace: '[count]', section.blocks.size
+        -%}
+        <p class="hsx-revs-avg">
+          <span class="hsx-starbar" style="--hsx-pct: {{ hsx_pct }}%" aria-hidden="true">★★★★★</span>
+          <strong>{{ hsx_avg | round: 1 }}</strong>
+          <span>{{ hsx_label }}</span>
+        </p>
+      {%- endif -%}
     </div>
     <div class="hsx-revs" role="list">
       {%- for block in section.blocks -%}
@@ -14,6 +30,7 @@
           {%- if b.image != blank -%}
             <div class="hsx-media">
               {{ b.image | image_url: width: 800 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 380px, 84vw', widths: '400, 600, 800', alt: b.image.alt }}
+              {%- if b.photo_note != blank -%}<span class="hsx-rev__pnote">{{ b.photo_note }}</span>{%- endif -%}
             </div>
           {%- endif -%}
           <div class="hsx-rev__body">
@@ -47,6 +64,8 @@
     { "type": "inline_richtext", "id": "eyebrow", "label": "Eyebrow" },
     { "type": "inline_richtext", "id": "heading", "label": "Heading" },
     { "type": "inline_richtext", "id": "lead", "label": "Lead line" },
+    { "type": "checkbox", "id": "show_average", "label": "Show the average star rating of these reviews", "default": true },
+    { "type": "text", "id": "average_label", "label": "Label after the average", "default": "average across these [count] reviews", "info": "[count] is filled in. Say whose reviews these are: the average is of the cards below, not of your product." },
     { "type": "inline_richtext", "id": "note", "label": "Note under the reviews" },
     { "type": "text", "id": "cta_label", "label": "Button label" },
     { "type": "text", "id": "cta_link", "label": "Button link", "default": "#hsx-buy" }
@@ -54,6 +73,7 @@
   "blocks": [
     { "type": "review", "name": "Review", "settings": [
       { "type": "image_picker", "id": "image", "label": "Photo" },
+      { "type": "text", "id": "photo_note", "label": "Photo label", "info": "Shown on the photo. If the photo isn't the reviewer's own, say so, e.g. Illustrative photo." },
       { "type": "range", "id": "stars", "label": "Stars given by the reviewer", "min": 1, "max": 5, "step": 1, "default": 5 },
       { "type": "text", "id": "chip", "label": "Topic tag" },
       { "type": "textarea", "id": "quote", "label": "Quote (word for word)" },

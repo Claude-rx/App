@@ -9,20 +9,29 @@
     </div>
 
     {%- assign step_n = 0 -%}
+    {%- assign step_imgs = 0 -%}
     {%- capture steps -%}
       {%- for block in section.blocks -%}
         {%- if block.type == 'step' -%}
           {%- assign step_n = step_n | plus: 1 -%}
-          <li class="hsx-mstep" {{ block.shopify_attributes }}>
+          <li class="hsx-mstep{% if block.settings.image != blank %} hsx-mstep--img{% endif %}" {{ block.shopify_attributes }}>
+            {%- if block.settings.image != blank -%}
+              {%- assign step_imgs = step_imgs | plus: 1 -%}
+              <div class="hsx-mstep__img">
+                {{ block.settings.image | image_url: width: 720 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 230px, 120px', widths: '240, 360, 480, 720', alt: block.settings.image.alt }}
+              </div>
+            {%- endif -%}
             <span class="hsx-mstep__n" aria-hidden="true">{{ step_n }}</span>
-            <h3 class="hsx-mstep__t">{{ block.settings.title }}</h3>
-            <p class="hsx-mstep__d">{{ block.settings.text }}{% if block.settings.source_url != blank %} <a class="hsx-src" href="{{ block.settings.source_url }}" target="_blank" rel="noopener">{{ block.settings.source_label | default: 'Source' }}</a>{% endif %}</p>
+            <div class="hsx-mstep__body">
+              <h3 class="hsx-mstep__t">{{ block.settings.title }}</h3>
+              <p class="hsx-mstep__d">{{ block.settings.text }}{% if block.settings.source_url != blank %} <a class="hsx-src" href="{{ block.settings.source_url }}" target="_blank" rel="noopener">{{ block.settings.source_label | default: 'Source' }}</a>{% endif %}</p>
+            </div>
           </li>
         {%- endif -%}
       {%- endfor -%}
     {%- endcapture -%}
     {%- if step_n > 0 -%}
-      <ol class="hsx-msteps" role="list" style="--hsx-steps: {{ step_n }}">{{ steps }}</ol>
+      <ol class="hsx-msteps{% if step_imgs > 0 %} hsx-msteps--img{% endif %}" role="list" style="--hsx-steps: {{ step_n }}">{{ steps }}</ol>
     {%- endif -%}
 
     {%- if s.ingredients_title != blank -%}<h3 class="hsx-h3 hsx-center hsx-mech__sub">{{ s.ingredients_title }}</h3>{%- endif -%}
@@ -90,6 +99,7 @@
   ],
   "blocks": [
     { "type": "step", "name": "Step", "settings": [
+      { "type": "image_picker", "id": "image", "label": "Photo" },
       { "type": "text", "id": "title", "label": "Title", "default": "Step" },
       { "type": "textarea", "id": "text", "label": "Text" },
       { "type": "text", "id": "source_label", "label": "Source link label" },

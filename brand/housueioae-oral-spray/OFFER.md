@@ -52,17 +52,17 @@ Not live. The store's refund policy currently says it does not offer change-of-m
 - Never run out between transits: the second bottle ships before the first is empty.
 - Same promises as Offer 1.
 
-Not built as a separate page element; the store's Subscribe and save option carries it, and **since v4 the hero opens on it** (owner's brief). The hero spells out the terms next to the buy buttons ("3 bottles every 30 days for $47.98 (about $0.53 a day). Skip or cancel anytime.") and shows per-day prices at the subscription price. The page does not promise subscribers more than the tier's gifts, so the email snippet treats a subscription like any other order of that size; each renewal order gets the same links again, which does no harm. To add the kit to first subscription orders, extend the snippet with a `line.selling_plan_allocation` check and say so on the page.
+Not built as a separate page element; the store's Subscribe and save option carries it, and **since v4 the hero opens on it** (owner's brief). The hero shows per-day prices at the subscription price. v4 also spelled out the terms in a line next to the buy buttons; **v5 removed that line** (owner's brief), so the terms now come from the store's widget above the buttons ("Subscribe & save, SAVE 20%, Delivered every 30 Days or cancel anytime"), the Subscribe & save accordion, the FAQ and checkout (CLAIMS-CHECKLIST, Subscribe & save row). The page does not promise subscribers more than the tier's gifts, so the email snippet treats a subscription like any other order of that size; each renewal order gets the same links again, which does no harm. To add the kit to first subscription orders, extend the snippet with a `line.selling_plan_allocation` check and say so on the page.
 
 ## What was built (Offer 1)
 
-| Tier | Price | Free bottles | Bonuses (digital, sent by email) |
-|---|---|---|---|
-| 1 bottle | $29.99 | 0 | No-Fight Spray Method |
-| 3 bottles | $59.98 | 1 | No-Fight Spray Method, 30-Day Kiss Test Tracker, Vet-Visit Ready Card |
-| 5 bottles | $89.97 | 2 | All of the above, plus the mystery bonus |
+| Tier (label since v5) | Bottles | Price | Free bottles | Bonuses (digital, sent by email) |
+|---|---|---|---|---|
+| **Buy 1** | 1 | $29.99 | 0 | No-Fight Spray Method |
+| **Buy 2 + Get 1 Free** | 3 | $59.98 | 1 | No-Fight Spray Method, 30-Day Kiss Test Tracker, Vet-Visit Ready Card |
+| **Buy 3 + Get 2 Free** | 5 | $89.97 | 2 | All of the above, plus the mystery bonus |
 
-Where the offer shows (v4): the hero picker (tier images with free-bottle ribbons, per-day captions, and the **free-gifts strip**, where the four covers lock and unlock with the bottle count: 1 → 1 gift, 3 → 3, 5 → 4), carousel slide 12, the Free gifts section and the offer cards.
+Where the offer shows (v4, labels from v5): the hero picker (Buy 1 / Buy 2 + Get 1 Free / Buy 3 + Get 2 Free, the owner's wording) (tier images with free-bottle ribbons, per-day captions, and the **free-gifts strip**, where the four covers lock and unlock with the bottle count: 1 → 1 gift, 3 → 3, 5 → 4), carousel slide 12, the Free gifts section and the offer cards.
 
 Bonus files (in `bonuses/`, built by `build/bonuses.py`, uploaded to Shopify Files):
 

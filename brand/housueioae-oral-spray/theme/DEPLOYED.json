@@ -1,38 +1,42 @@
 {
   "store": "1trtar-qv.myshopify.com",
-  "note": "md5 of each file as uploaded to the target theme. JSON files (the template and the section group) are uploaded minified: json.dumps(ensure_ascii=False, separators=(',', ':')). Shopify re-serialises templates when it saves them, so its own checksumMd5 for the template differs (see target.shopify_checksum_template).",
+  "note": "md5 of each file as uploaded to the target theme. JSON files (the template and the section groups) are uploaded minified: json.dumps(ensure_ascii=False, separators=(',', ':')). Shopify re-serialises templates when it saves them, so its own checksumMd5 for the template differs (see target.shopify_checksum_template); the section groups keep the uploaded bytes.",
   "files": {
-    "assets/hsx-pdp.css": "b766d68ba756fada4614ed196f7305b6",
+    "assets/hsx-pdp.css": "670667d9d45f53f2849a1f5f04d7ff63",
     "blocks/hsx-pdp-assurance.liquid": "b1a08210283558a0946c8e2c391f9afc",
-    "blocks/hsx-pdp-gifts.liquid": "304060ea050aa6c3abc9d10a7aa9192d",
-    "blocks/hsx-pdp-intro.liquid": "a91148a4e95cdde6504659844484b7a6",
+    "blocks/hsx-pdp-gifts.liquid": "25d7abda924eced0ef3ab5ffb1ed7f0c",
+    "blocks/hsx-pdp-intro.liquid": "5119fa242e06753579ba8cbdd3f04801",
     "sections/hsx-before-after.liquid": "05d2f005ba93b29f7f0e9137308bdac3",
     "sections/hsx-benefits.liquid": "2805283589142d60d3adb387227b272a",
-    "sections/hsx-compare.liquid": "d8f1fdbeb23dd88aaaa97bede017a234",
+    "sections/hsx-compare.liquid": "9bdd80f12288b089cb63d906014fe3e1",
     "sections/hsx-faq.liquid": "3ce8cc9ac33a43817637ade287b38b15",
+    "sections/hsx-footer-group.json": "09d4755bc874446e7890ec5abbabee18",
+    "sections/hsx-footer.liquid": "740b1514fd53746186cd879b07cdcf32",
     "sections/hsx-guarantee.liquid": "873df1accd9cf1115509a3887f43f166",
     "sections/hsx-header-group.json": "f66054d7eb5ac2367c8b6ece73d43b1a",
     "sections/hsx-header.liquid": "55f0e90dd1603751ec22232a04f1c4af",
     "sections/hsx-kit.liquid": "b5ab41821cb33e6ce23291d1d2047feb",
-    "sections/hsx-mechanism.liquid": "3d7a704531fdb7bd60ff9f2e4fc3c8be",
+    "sections/hsx-mechanism.liquid": "5e57fcd8f2b0c1f8e476e0c96c01a502",
     "sections/hsx-offer.liquid": "d886c29d5336090adf1698b075c2d69f",
     "sections/hsx-proof.liquid": "dde1573878c661a61e1c9e4c9ff184f7",
-    "sections/hsx-reviews.liquid": "d3c00fbe1f2f0b7cb36a3925d03ee51d",
+    "sections/hsx-reviews.liquid": "9f9f58066994811c82e9581250f6405b",
     "sections/hsx-steps.liquid": "67c8ae62937b3cc20e9d07ec3463821c",
     "sections/hsx-story.liquid": "1bf26658e8cc96a65dfc66be45b78db4",
     "sections/hsx-support.liquid": "f976bf028254b909f95fc6100e2831d3",
-    "sections/hsx-ticker.liquid": "95f184f452badd00966ba5ebd049bf2f",
+    "sections/hsx-ticker.liquid": "be9f319e93884ee24131d836ef70ff51",
     "snippets/hsx-gallery.liquid": "c5ce3245191183690f5847c8205996c0",
     "snippets/hsx-icon.liquid": "86a1f4ed52db25761105dd49bca485ad",
+    "snippets/hsx-laurel.liquid": "483d385435f170f1230f282690109cfc",
     "snippets/hsx-logo.liquid": "addd4580584f5e9ca55d9c46f93003d2",
     "snippets/hsx-one-time-default.liquid": "5c791d00ed2ebff7cac53f7e5c8e123d",
-    "templates/product.oral-care-spray.json": "8a09284b2bd6b0ffc5dc9ffaffd8f497"
+    "snippets/hsx-rating.liquid": "1b006b0bc362b3208a45c2d70b5236dd",
+    "templates/product.oral-care-spray.json": "b7d7e5538fe915ab3a2d176cafb4b0f0"
   },
   "generated_on_theme": {
     "layout/hsx.liquid": {
-      "md5": "ab0ae16541df0a91251b1e7c0ce7c8fb",
+      "md5": "3c269a377c496bcf1d5dd0727743ccdd",
       "from": "layout/theme.liquid (md5 0ae364fe3c3b1ed5f5f1303bc4526404)",
-      "recipe": "tools/make_hsx_layout.sh (swaps the store header group for sections/hsx-header-group.json; everything else, footer and cart drawer included, is the theme's own)"
+      "recipe": "tools/make_hsx_layout.sh (swaps the store header group for sections/hsx-header-group.json and the store footer group for sections/hsx-footer-group.json; cart drawer, yx scripts and app embeds kept)"
     },
     "sections/hsx-main-product.liquid": {
       "md5": "b940c064fd3fb1964d46d190ffa69a50",
@@ -41,20 +45,20 @@
     }
   },
   "live_theme_now": {
-    "theme": "gid://shopify/OnlineStoreTheme/169194127576",
-    "theme_name": "Housueioae – carousel, kit + header",
-    "role": "MAIN (published by the owner, 2026-12-06)",
-    "note": "Holds v3 (10 gallery slides, story order problem > film gap > mechanism, disclaimer footer). Untouched by v4: v4 went onto a duplicate."
-  },
-  "target": {
     "theme": "gid://shopify/OnlineStoreTheme/169196323032",
     "theme_name": "Housueioae – v4 story, gifts + subscribe",
+    "role": "MAIN (v4, published by the owner, 2026-12-06)",
+    "note": "Untouched by v5: its files were checked against the v4 manifest (all equal) and v5 went onto a duplicate of it."
+  },
+  "target": {
+    "theme": "gid://shopify/OnlineStoreTheme/169197207768",
+    "theme_name": "Housueioae – v5 footer, laurel + real photos",
     "role": "UNPUBLISHED (ready to publish; publish only on the owner's yes)",
-    "preview": "https://1trtar-qv.myshopify.com/products/clean-pet-oral-care-spray?preview_theme_id=169196323032",
-    "made_with": "themeDuplicate of the live theme 169194127576 (its files checked unchanged since v3 first); stagedUploadsCreate (PUT) + themeFilesUpsert (URL) for liquid and CSS; the template and the header group as staged assets + themeFilesCopy; tools/make_main_product.sh run in theme_bash; staging copies and the unused hsx-disclaimer section removed with theme_bash + theme_commit. Note: theme_bash keeps the snapshot it took on its first call, so files written through the Admin API afterwards look stale there; only pending files are committed.",
-    "verified": "2026-12-06: every file's checksumMd5 matches 'files' above (the template as noted). Chromium at 390 and 1440 wide: 20 template sections, 0 Liquid errors, 0 JS errors, no broken images, no horizontal scroll; 12 gallery slides; picker opens on Subscribe & save with tier images and per-day captions $0.80/$0.53/$0.48 ($1.00/$0.67/$0.60 one-time); gifts unlock 1 > 3 > 4 across 1/3/5 bottles; buy form sends selling_plan 8841035992; 3-bottle subscription checkout -> /a/s/checkout with 'Pet Oral Care Spray - 3 bottles' at $47.98 on 'Delivered every 30 Days or cancel anytime'; none of the removed disclaimer phrases on the page",
-    "shopify_checksum_template": "8da80b929fb33e5e41735029698f9929",
+    "preview": "https://1trtar-qv.myshopify.com/products/clean-pet-oral-care-spray?preview_theme_id=169197207768",
+    "made_with": "themeDuplicate of the live v4 theme 169196323032; stagedUploadsCreate (PUT) + themeFilesUpsert (URL) for liquid and CSS; the template and sections/hsx-footer-group.json as staged assets + themeFilesCopy; layout/hsx.liquid regenerated in theme_bash with tools/make_hsx_layout.sh (now swaps the footer group too); staging copies removed with theme_bash + theme_commit (blank them first: the theme_bash snapshot can't see files the Admin API wrote after its first call).",
+    "verified": "2026-12-06, Chromium at 390 and 1440 wide: 20 template sections, 0 Liquid errors, 0 JS errors, no broken images, no horizontal scroll; 12 v5 slides (laurel badge, no logo); star rating hidden (product has 0 reviews); laurel strip links to s14_experts; picker labels Buy 1 / Buy 2 + Get 1 Free / Buy 3 + Get 2 Free, opens on Subscribe & save with $0.80/$0.53/$0.48 a day ($1.00/$0.67/$0.60 one-time); gifts unlock 1 > 3 > 4; no dashed subscription line, the store widget shows 'Subscribe & save SAVE 20% Delivered every 30 Days or cancel anytime'; buy form sends selling_plan 8841035992; ticker large (64px desktop, 55px mobile), 0 images; 5 science-step photos and 4 ingredient photos; before photo hsx-v5-before-pinch; compare shows Housueioae first and stays sticky while the table scrolls on mobile; experts photo hsx-vet-exam; FAQ photo hsx-v5-faq-dog-lap; 20 review photos, each with an 'Illustrative photo' chip, average 4.7 labelled as the 20 Amazon & Chewy reviews; brand footer replaces the store footer, 6 page links all resolve, Help = the store's Customer Care menu (no duplicate policies), 9 payment icons; no banned phrase on the page.",
+    "shopify_checksum_template": "d44c663238f0e98c9d3751d3da872d68",
     "shopify_template_note": "Shopify drops empty 'blocks' and 'block_order' from s17_dream and s21_scarcity when it saves; otherwise identical to the local template",
-    "shopify_files": "31 v4 images (hsx-v4-*, hsx-ill-*, hsx-tier-*, hsx-offer-kit-*) added to Content > Files, all READY under their own names; earlier hsx-bonus-*, hsx-brushing-fight, hsx-cat-lap, hsx-couple-labradoodle, hsx-morning-kisses, hsx-senior-golden reused"
+    "shopify_files": "33 v5 images added to Content > Files, all READY under their own names: hsx-v5-slide-01..12, hsx-v5-before-pinch, hsx-v5-faq-dog-lap, hsx-v5-step-1..5, hsx-v5-ing-* (4), hsx-rev-* (10). Reused: hsx-review-01..10, hsx-vet-exam, hsx-pack-white, all v4 images."
   }
 }

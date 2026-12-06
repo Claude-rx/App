@@ -1,0 +1,82 @@
+{
+  "type": "footer",
+  "name": "Housueioae footer",
+  "sections": {
+    "hsx_footer": {
+      "type": "hsx-footer",
+      "blocks": {
+        "link_1": {
+          "type": "link",
+          "settings": {
+            "label": "Why it works",
+            "target": "s09_why"
+          }
+        },
+        "link_2": {
+          "type": "link",
+          "settings": {
+            "label": "How to use",
+            "target": "s12_how_to"
+          }
+        },
+        "link_3": {
+          "type": "link",
+          "settings": {
+            "label": "Us vs. the usual fixes",
+            "target": "s13_compare"
+          }
+        },
+        "link_4": {
+          "type": "link",
+          "settings": {
+            "label": "Reviews",
+            "target": "s16_reviews"
+          }
+        },
+        "link_5": {
+          "type": "link",
+          "settings": {
+            "label": "Free gifts",
+            "target": "s18_kit"
+          }
+        },
+        "link_6": {
+          "type": "link",
+          "settings": {
+            "label": "FAQ",
+            "target": "s22_faq"
+          }
+        }
+      },
+      "block_order": [
+        "link_1",
+        "link_2",
+        "link_3",
+        "link_4",
+        "link_5",
+        "link_6"
+      ],
+      "settings": {
+        "cta_heading": "Kissable breath in 10 seconds a day. <em>Without the brushing fight.</em>",
+        "cta_label": "Start the daily habit",
+        "cta_link": "#hsx-buy",
+        "tagline": "A mint-fresh daily spray for the dogs who won't sit still for a brush, and the people who want to be close to them again.",
+        "badges": "Xylitol-free | No brush, no rinse | About 10 seconds a day",
+        "page_heading": "On this page",
+        "help_heading": "Help",
+        "menu": "footer",
+        "show_policies": false,
+        "contact_heading": "Talk to a real person",
+        "email": "support@housueioae.com",
+        "phone": "+1 (507) 650-6299",
+        "contact_note": "Before you order, while it's on the way, or once the spray is part of your routine.",
+        "company": "<p>HONGKONG CLOUDSAIL TECHNOLOGY CO., LIMITED<br>ROOM22, 11/F, CHINA UNITED PLAZA, 1008 TAI NAN WEST STREET, LAI CHI KOK, HONG KONG</p>",
+        "copyright_note": "",
+        "show_payment": true
+      }
+    }
+  },
+  "order": [
+    "hsx_footer"
+  ]
+}

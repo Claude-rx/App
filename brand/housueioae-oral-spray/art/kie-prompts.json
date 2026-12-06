@@ -1,801 +1,1166 @@
 {
- "note": "Every Kie.ai generation behind the page, with its exact prompt and settings, plus the non-AI composites. generations_v2 and composites_v2 are the 10-slide carousel, ingredient and kit images added on 2026-12-06. generations_v4 and composites_v4 are the v4 rebuild (2026-12-06): a new before/after pair (new clothes, place and angle), three different how-to close-ups, brand illustrations instead of AI ingredient photos, and the 12-slide carousel. Entries with used=false were generated and rejected.",
- "generations": [
-  {
-   "n": 1,
-   "file": "hsx-hero-kitchen.jpg",
-   "used_in": "Hero, gallery 1",
-   "real_pack": true,
-   "pipeline": "AI scene from the real pack photo, then tools/restore_label.py warps the real label faces back on",
-   "model": "Kie.ai nano-banana (nano_banana_image)",
-   "aspect_ratio": "1:1",
-   "resolution": "2K",
-   "reference_images": [
-    "https://cdn.shopify.com/s/files/1/0849/3832/6232/files/hsx-pack-white.jpg?v=1796529188"
-   ],
-   "prompt": "Use the product in the reference image exactly as it is: a white pump-spray bottle with a sunflower-yellow label and its matching sunflower-yellow carton box. Reproduce the product's shape, colors, proportions, cartoon dog illustrations and every word of label text exactly as in the reference; do not redesign, restyle, translate or misspell anything, and do not add any other bottle or box.\n\nScene: the bottle and the carton stand upright side by side on a folded cream linen tea towel on a warm natural-oak kitchen counter. The bottle stands front-left, the carton just behind and to the right, both facing the camera straight on. Morning sunlight from a window on the left casts soft, long, physically correct shadows to the right, with a gentle dark contact shadow where each item touches the linen, and a faint warm bounce of yellow light onto the linen next to the carton. Beside them: a small matte cream ceramic water bowl, a loose sprig of fresh mint and a few dry green tea leaves. Background softly out of focus: a bright cream kitchen, sunlit window, a hint of green plant.\n\nCamera at counter height, looking very slightly down, 50mm lens, f/4, the product group centered and filling about 45 percent of the frame height. Photorealistic premium editorial still-life photography, true-to-life materials, subtle film grain. No added text, no watermark."
-  },
-  {
-   "n": 2,
-   "file": "hsx-pack-plinth.jpg",
-   "used_in": "Gallery 4",
-   "real_pack": true,
-   "pipeline": "AI scene from the real pack photo, then tools/restore_label.py warps the real label faces back on",
-   "model": "Kie.ai nano-banana (nano_banana_image)",
-   "aspect_ratio": "1:1",
-   "resolution": "2K",
-   "reference_images": [
-    "https://cdn.shopify.com/s/files/1/0849/3832/6232/files/hsx-pack-white.jpg?v=1796529188"
-   ],
-   "prompt": "Use the product in the reference image exactly as it is: a white pump-spray bottle with a sunflower-yellow label and its matching sunflower-yellow carton box. Reproduce the product's shape, colors, proportions, cartoon dog illustrations and every word of label text exactly as in the reference; do not redesign, restyle, translate or misspell anything, and do not add any other bottle or box.\n\nScene: a premium studio still-life. The bottle and carton stand upright side by side on a round pale travertine stone plinth against a warm cream seamless paper backdrop. Soft directional daylight from the upper left with a gentle dappled shadow of leaves across the backdrop. Physically correct soft shadows fall to the right of the products, with a dark crisp contact shadow at the base of each item. A few fresh mint leaves and loose green tea leaves rest on the plinth in front. Camera straight on at product height, 85mm lens, products centered and filling about 55 percent of the frame height. Photorealistic high-end packshot, true-to-life materials, subtle grain. No added text, no watermark."
-  },
-  {
-   "n": 3,
-   "file": "hsx-ingredients.jpg",
-   "used_in": "Gallery 5, section 8",
-   "real_pack": true,
-   "pipeline": "AI scene from the real pack photo, then tools/restore_label.py warps the real label faces back on",
-   "model": "Kie.ai nano-banana (nano_banana_image)",
-   "aspect_ratio": "1:1",
-   "resolution": "2K",
-   "reference_images": [
-    "https://cdn.shopify.com/s/files/1/0849/3832/6232/files/hsx-pack-white.jpg?v=1796529188"
-   ],
-   "prompt": "Use the product in the reference image exactly as it is: a white pump-spray bottle with a sunflower-yellow label and its matching sunflower-yellow carton box. Reproduce the product's shape, colors, proportions, cartoon dog illustrations and every word of label text exactly as in the reference; do not redesign, restyle, translate or misspell anything, and do not add any other bottle or box.\n\nScene: an ingredient still-life for a premium pet-care brand. The bottle and carton stand upright, facing the camera, at the back center of a warm oak tabletop. In front of them, arranged loosely and naturally: a small handmade ceramic dish of loose green tea leaves, a small dish of fresh mint sprigs, a brewed cup of pale green tea in a clear glass, and a few scattered tea leaves and mint leaves on a cream linen napkin. Soft window daylight from the left, physically correct soft shadows to the right, crisp contact shadows under every object. Background a warm cream plaster wall, softly lit. Camera slightly above, 50mm lens, f/5.6. Photorealistic editorial food-style photography, subtle grain. No added text, no watermark."
-  },
-  {
-   "n": 4,
-   "file": "hsx-kiss-sofa.jpg",
-   "used_in": "Gallery 3",
-   "real_pack": false,
-   "pipeline": "AI lifestyle, no product",
-   "model": "Kie.ai nano-banana (nano_banana_image)",
-   "aspect_ratio": "4:5",
-   "resolution": "2K",
-   "reference_images": [],
-   "prompt": "Candid lifestyle photograph for a premium pet-care brand. A woman in her late 30s wearing a cream knit sweater sits on a linen sofa in a bright, sunlit living room. Eyes closed and smiling, she rests her nose against the snout of her happy medium-sized wheaten terrier mix, who leans in to lick her cheek. Intimate, joyful, relaxed, a real moment of closeness. Soft morning window light from the left, warm cream, oat and natural-oak palette with a small sunflower-yellow cushion. Full-frame camera, 50mm lens, f/2.2, shallow depth of field, true-to-life skin and fur texture, natural film grain. No text, no logos, no watermark."
-  },
-  {
-   "n": 5,
-   "file": "hsx-before-turning-away.jpg",
-   "used_in": "Section 11 before",
-   "real_pack": false,
-   "pipeline": "AI lifestyle, no product",
-   "model": "Kie.ai nano-banana (nano_banana_image)",
-   "aspect_ratio": "4:5",
-   "resolution": "2K",
-   "reference_images": [],
-   "prompt": "Candid, relatable lifestyle photograph. Evening on a cream linen sofa in a cozy living room lit by a warm table lamp. A man in his mid-30s in a grey t-shirt leans back and turns his face away, scrunching his nose and holding his breath with a pained, half-laughing expression, while his affectionate tricolor beagle mix climbs onto his chest, tail wagging, trying to lick his face. Slightly humorous, warm, true to life, nothing gross. Full-frame camera, 35mm lens, f/2.5, shallow depth of field, natural skin and fur texture, subtle film grain, warm cream and oak palette. No text, no logos, no watermark."
-  },
-  {
-   "n": 6,
-   "file": "hsx-brushing-fight.jpg",
-   "used_in": "Section 6",
-   "real_pack": false,
-   "pipeline": "AI lifestyle, no product",
-   "model": "Kie.ai nano-banana (nano_banana_image)",
-   "aspect_ratio": "4:5",
-   "resolution": "2K",
-   "reference_images": [],
-   "prompt": "Candid, humorous lifestyle photograph. In a bright white bathroom, a woman in her 30s kneels on the tiled floor holding a small dog toothbrush, while her fluffy shih tzu twists its head away with its paws pushing against her arm, clearly refusing. Her expression is tired, patient and a little exasperated. Natural daylight from a frosted window, cream towels, true-to-life textures, full-frame camera, 35mm lens, f/2.8, subtle film grain. No text, no logos, no watermark."
-  },
-  {
-   "n": 7,
-   "file": "hsx-vet-exam.jpg",
-   "used_in": "Section 10, labelled Illustrative photo",
-   "real_pack": false,
-   "pipeline": "AI lifestyle, unnamed vet, no product",
-   "model": "Kie.ai nano-banana (nano_banana_image)",
-   "aspect_ratio": "4:5",
-   "resolution": "2K",
-   "reference_images": [],
-   "prompt": "Documentary-style photograph in a bright, modern veterinary clinic. A friendly female veterinarian in her 40s with dark hair tied back, wearing plain navy scrubs and a stethoscope, no name tag, no logos, gently lifts the upper lip of a calm beagle sitting on a stainless-steel exam table to look at its teeth and gums. She is smiling softly and focused on the dog. Soft daylight from a large window, clean white and pale wood interior, calm and trustworthy mood. Full-frame camera, 50mm lens, f/2.8, shallow depth of field, true-to-life skin and fur texture, subtle grain. No text, no logos, no watermark."
-  },
-  {
-   "n": 8,
-   "file": "hsx-senior-golden.jpg",
-   "used_in": "Section 17, labelled Illustrative photo",
-   "real_pack": false,
-   "pipeline": "AI lifestyle, no product",
-   "model": "Kie.ai nano-banana (nano_banana_image)",
-   "aspect_ratio": "16:9",
-   "resolution": "2K",
-   "reference_images": [],
-   "prompt": "Tender lifestyle photograph. A woman in her 60s with short silver hair, wearing a soft oatmeal cardigan, sits on a wooden floor beside a sunny window. Her senior golden retriever with a grey muzzle rests its head in her lap, and she leans down close to its face, smiling gently, nose almost touching. Peaceful, loving, late-afternoon golden light, warm cream and oak palette. Full-frame camera, 85mm lens, f/2, shallow depth of field, true-to-life skin and fur, subtle film grain. No text, no logos, no watermark."
-  },
-  {
-   "n": 9,
-   "file": "hsx-morning-kisses.jpg",
-   "used_in": "Section 20, labelled Illustrative photo",
-   "real_pack": false,
-   "pipeline": "AI lifestyle, no product",
-   "model": "Kie.ai nano-banana (nano_banana_image)",
-   "aspect_ratio": "16:9",
-   "resolution": "2K",
-   "reference_images": [],
-   "prompt": "Joyful lifestyle photograph. Morning in a bright bedroom with crumpled white linen sheets. A young woman in her early 30s lies on her side laughing with her eyes squeezed shut, as her happy corgi leans in and licks her chin, both faces very close. Soft golden sunlight through sheer curtains, cream and oat palette with a mustard-yellow throw at the edge of the bed. Candid, warm, intimate. Full-frame camera, 35mm lens, f/2, shallow depth of field, true-to-life skin and fur, subtle film grain. No text, no logos, no watermark."
-  },
-  {
-   "n": 10,
-   "file": null,
-   "used_in": "Not used: first draft of step 1, replaced by #28 so all three steps show the same dog",
-   "real_pack": false,
-   "pipeline": "AI lifestyle",
-   "model": "Kie.ai nano-banana (nano_banana_image)",
-   "aspect_ratio": "1:1",
-   "resolution": "2K",
-   "reference_images": [],
-   "prompt": "Close-up photograph of a daily pet-care moment in a bright kitchen. A woman's hand gently lifts the upper lip of a calm, relaxed golden doodle, showing its clean white canine tooth and pink gums. The dog sits patiently and looks content. Soft window daylight, cream and oak tones, shallow depth of field focused on the mouth area, clean and friendly, not clinical, not gross. Full-frame camera, 85mm lens, f/2.8, true-to-life fur and skin texture, subtle grain. No text, no logos, no watermark."
-  },
-  {
-   "n": 11,
-   "file": "hsx-review-01.jpg",
-   "used_in": "Review 1 (Illustrative photo)",
-   "real_pack": false,
-   "pipeline": "AI phone-style photo",
-   "model": "Kie.ai nano-banana (nano_banana_image)",
-   "aspect_ratio": "1:1",
-   "resolution": "1K",
-   "reference_images": [],
-   "prompt": "Casual smartphone photo taken by a pet owner at home: a man in his 40s takes a close selfie on his couch, cheek pressed against his smiling brown-and-white mixed-breed dog, both looking at the camera. Natural indoor afternoon light, ordinary living room in the background, slightly imperfect framing, phone-camera look, realistic, not professional. No text, no watermark."
-  },
-  {
-   "n": 12,
-   "file": "hsx-review-02.jpg",
-   "used_in": "Review 2 (Illustrative photo)",
-   "real_pack": false,
-   "pipeline": "AI phone-style photo",
-   "model": "Kie.ai nano-banana (nano_banana_image)",
-   "aspect_ratio": "1:1",
-   "resolution": "1K",
-   "reference_images": [],
-   "prompt": "Casual smartphone photo taken by a pet owner: two fluffy six-month-old Maltipoo puppies, one apricot and one cream, sitting side by side on a living-room rug and looking up at the camera. Natural window light, ordinary home background with a toy on the floor, slightly imperfect framing, phone-camera look, realistic, not professional. No text, no watermark."
-  },
-  {
-   "n": 13,
-   "file": "hsx-review-03.jpg",
-   "used_in": "Review 3 (Illustrative photo)",
-   "real_pack": false,
-   "pipeline": "AI phone-style photo",
-   "model": "Kie.ai nano-banana (nano_banana_image)",
-   "aspect_ratio": "1:1",
-   "resolution": "1K",
-   "reference_images": [],
-   "prompt": "Casual smartphone photo taken by a pet owner: a small, lean, athletic Jack Russell terrier sitting on an unmade bed with grey sheets, alert and happy, looking straight at the camera. Natural morning window light, ordinary bedroom, slightly imperfect framing, phone-camera look, realistic, not professional. No text, no watermark."
-  },
-  {
-   "n": 14,
-   "file": "hsx-review-04.jpg",
-   "used_in": "Review 4 (Illustrative photo)",
-   "real_pack": false,
-   "pipeline": "AI phone-style photo",
-   "model": "Kie.ai nano-banana (nano_banana_image)",
-   "aspect_ratio": "1:1",
-   "resolution": "1K",
-   "reference_images": [],
-   "prompt": "Casual smartphone photo taken by a pet owner: two small dogs, a Yorkshire terrier and a cream Pomeranian, cuddled together on a knitted blanket on a sofa, looking at the camera. Warm lamp light in the evening, ordinary living room, slightly imperfect framing, phone-camera look, realistic, not professional. No text, no watermark."
-  },
-  {
-   "n": 15,
-   "file": "hsx-review-05.jpg",
-   "used_in": "Review 5 (Illustrative photo)",
-   "real_pack": false,
-   "pipeline": "AI phone-style photo",
-   "model": "Kie.ai nano-banana (nano_banana_image)",
-   "aspect_ratio": "1:1",
-   "resolution": "1K",
-   "reference_images": [],
-   "prompt": "Casual smartphone photo taken by a pet owner: an adult black Labrador lying on a light wooden kitchen floor, head up, relaxed, looking at the camera. Natural daylight, ordinary kitchen cabinets behind, slightly imperfect framing, phone-camera look, realistic, not professional. No text, no watermark."
-  },
-  {
-   "n": 16,
-   "file": "hsx-review-06.jpg",
-   "used_in": "Review 6 (Illustrative photo)",
-   "real_pack": false,
-   "pipeline": "AI phone-style photo",
-   "model": "Kie.ai nano-banana (nano_banana_image)",
-   "aspect_ratio": "1:1",
-   "resolution": "1K",
-   "reference_images": [],
-   "prompt": "Casual smartphone photo taken by a pet owner: two medium-sized mixed-breed dogs, one brindle and one black-and-white, sitting politely side by side in a kitchen next to their stainless food bowls, waiting for dinner and looking up at the camera. Warm evening light, ordinary kitchen, slightly imperfect framing, phone-camera look, realistic, not professional. No text, no watermark."
-  },
-  {
-   "n": 17,
-   "file": "hsx-review-07.jpg",
-   "used_in": "Review 7 (Illustrative photo)",
-   "real_pack": false,
-   "pipeline": "AI phone-style photo",
-   "model": "Kie.ai nano-banana (nano_banana_image)",
-   "aspect_ratio": "1:1",
-   "resolution": "1K",
-   "reference_images": [],
-   "prompt": "Casual smartphone photo taken by a pet owner at night: an elderly geriatric dachshund with a grey muzzle and cloudy eyes curled on a plaid dog bed, head resting, looking calmly at the camera. Warm table-lamp light, ordinary bedroom corner, slightly grainy low-light phone-camera look, realistic, not professional. No text, no watermark."
-  },
-  {
-   "n": 18,
-   "file": "hsx-review-08.jpg",
-   "used_in": "Review 8 (Illustrative photo)",
-   "real_pack": false,
-   "pipeline": "AI phone-style photo",
-   "model": "Kie.ai nano-banana (nano_banana_image)",
-   "aspect_ratio": "1:1",
-   "resolution": "1K",
-   "reference_images": [],
-   "prompt": "Casual smartphone photo taken by a pet owner: close-up of a small tan chihuahua happily licking the open palm of a woman's hand, at home on a sofa. Natural indoor light, slightly imperfect framing and focus, phone-camera look, realistic, not professional. No text, no watermark."
-  },
-  {
-   "n": 19,
-   "file": "hsx-review-09.jpg",
-   "used_in": "Review 9 (Illustrative photo)",
-   "real_pack": false,
-   "pipeline": "AI phone-style photo",
-   "model": "Kie.ai nano-banana (nano_banana_image)",
-   "aspect_ratio": "1:1",
-   "resolution": "1K",
-   "reference_images": [],
-   "prompt": "Casual smartphone photo taken by a pet owner: two Cavalier King Charles spaniels, one blenheim and one tricolor, sitting side by side on a doormat inside a front entryway, tails wagging, waiting for guests. Natural daylight from the door, ordinary home entry with shoes and a coat rack, slightly imperfect framing, phone-camera look, realistic, not professional. No text, no watermark."
-  },
-  {
-   "n": 20,
-   "file": "hsx-review-10.jpg",
-   "used_in": "Review 10 (Illustrative photo)",
-   "real_pack": false,
-   "pipeline": "AI phone-style photo",
-   "model": "Kie.ai nano-banana (nano_banana_image)",
-   "aspect_ratio": "1:1",
-   "resolution": "1K",
-   "reference_images": [],
-   "prompt": "Casual smartphone photo taken by a pet owner: a small silky terrier sitting on a couch making a funny face, lips pulled back showing its little front teeth in a goofy grimace. Natural indoor light, ordinary living room, slightly imperfect framing, phone-camera look, realistic, humorous, not professional. No text, no watermark."
-  },
-  {
-   "n": 21,
-   "file": "(backdrop only)",
-   "used_in": "Empty plinth used by tools/bundle_composite.py for the three offer images",
-   "real_pack": false,
-   "pipeline": "AI backdrop, no product",
-   "model": "Kie.ai nano-banana (nano_banana_image)",
-   "aspect_ratio": "1:1",
-   "resolution": "2K",
-   "reference_images": [],
-   "prompt": "Empty premium studio set for a product packshot, with nothing on it: a long, low, pale travertine stone plinth placed horizontally across the frame against a warm cream seamless paper backdrop. Soft directional daylight from the upper left with a gentle dappled leaf shadow on the backdrop. The top surface of the plinth is completely empty and clearly visible. A single sprig of fresh mint lies at the far right edge of the plinth. Camera straight on at plinth-top height, slightly above, 85mm lens. Photorealistic, true-to-life stone texture, subtle grain. No products, no text, no watermark."
-  },
-  {
-   "n": 22,
-   "file": "hsx-daily-film.jpg",
-   "used_in": "Section 7, labelled Illustrative photo",
-   "real_pack": false,
-   "pipeline": "AI macro, no product",
-   "model": "Kie.ai nano-banana (nano_banana_image)",
-   "aspect_ratio": "4:5",
-   "resolution": "2K",
-   "reference_images": [],
-   "prompt": "Macro close-up photograph of a calm adult dog's mouth: a person's finger gently lifts the dog's upper lip, showing the canine tooth and premolars with a faint, natural soft yellowish film along the gumline, the kind that builds up between brushings. Healthy pink gums, clean and educational, not gross, no blood, no severe tartar. Soft daylight, shallow depth of field, warm neutral tones, true-to-life textures. Full-frame camera, 100mm macro lens. No text, no watermark."
-  },
-  {
-   "n": 23,
-   "file": "hsx-spray-in-hand.jpg",
-   "used_in": "Gallery 2, step 2",
-   "real_pack": true,
-   "pipeline": "AI scene from the real pack photo, then tools/restore_label.py warps the real label faces back on (bottle only)",
-   "model": "Kie.ai nano-banana (nano_banana_image)",
-   "aspect_ratio": "1:1",
-   "resolution": "2K",
-   "reference_images": [
-    "https://cdn.shopify.com/s/files/1/0849/3832/6232/files/hsx-pack-white.jpg?v=1796529188"
-   ],
-   "prompt": "Use the spray bottle from the reference image exactly as it is: a white pump-spray bottle with a sunflower-yellow label. Reproduce its shape, colors, proportions, cartoon dog illustrations and every word of label text exactly; do not redesign, restyle or misspell anything, and do not show the carton.\n\nScene: a close, candid photograph in a bright kitchen. A woman's left hand gently lifts the upper lip of a calm, relaxed golden doodle sitting on the floor, while her right hand holds the white spray bottle upright about 10 centimeters from the side of the dog's mouth, the label facing the camera, index finger resting on the pump. The dog looks content and patient. Soft window daylight from the left, natural hand anatomy with five fingers on each hand, realistic grip, cream and oak tones. Full-frame camera, 50mm lens, f/3.2, shallow depth of field focused on the bottle and mouth. Photorealistic, true-to-life fur, skin and plastic, subtle grain. No added text, no watermark."
-  },
-  {
-   "n": 24,
-   "file": "hsx-cat-lap.jpg",
-   "used_in": "Section 19, labelled Illustrative photo",
-   "real_pack": false,
-   "pipeline": "AI lifestyle, no product",
-   "model": "Kie.ai nano-banana (nano_banana_image)",
-   "aspect_ratio": "1:1",
-   "resolution": "1K",
-   "reference_images": [],
-   "prompt": "Calm lifestyle photograph. A relaxed grey tabby cat rests on the lap of a woman in a cream sweater on a linen sofa, the cat looking up at her as she smiles down and strokes its cheek. Soft window light, warm cream and oak palette, cozy and quiet. Full-frame camera, 50mm lens, f/2.2, shallow depth of field, true-to-life fur and skin, subtle film grain. No text, no logos, no watermark."
-  },
-  {
-   "n": 25,
-   "file": "hsx-couple-labradoodle.jpg",
-   "used_in": "Section 13, labelled Illustrative photo",
-   "real_pack": false,
-   "pipeline": "AI lifestyle, no product",
-   "model": "Kie.ai nano-banana (nano_banana_image)",
-   "aspect_ratio": "16:9",
-   "resolution": "2K",
-   "reference_images": [],
-   "prompt": "Joyful lifestyle photograph. A couple in their 30s sits on the floor of a bright, minimal living room with cream walls and a natural-oak floor, both kissing the top of the head of their happy cream-colored labradoodle from each side, the dog grinning with its tongue out. Soft morning light, warm cream and oat palette with a mustard-yellow cushion. Candid, warm, full of love. Full-frame camera, 35mm lens, f/2.5, shallow depth of field, true-to-life skin and fur, subtle film grain. No text, no logos, no watermark."
-  },
-  {
-   "n": 26,
-   "file": "hsx-after-nose-to-nose.jpg",
-   "used_in": "Section 11 after (edit of #5, same man and dog)",
-   "real_pack": false,
-   "pipeline": "AI edit, no product",
-   "model": "Kie.ai nano-banana (nano_banana_image)",
-   "aspect_ratio": "4:5",
-   "resolution": "2K",
-   "reference_images": [
-    "https://tempfile.aiquickdraw.com/models/nano-banana-2/9be61bf6-2b79-46ab-bc73-79e65b3ebdd0.jpg"
-   ],
-   "prompt": "Edit this photograph. Keep the exact same man, the same tricolor beagle mix, the same sofa, room, lamp, framing, camera angle and warm lighting. Change only the moment: the man is now relaxed and laughing, eyes crinkled, leaning his face toward the dog with their noses almost touching, one hand stroking the dog's neck, clearly comfortable being close. The beagle is calm and happy, tail relaxed. Candid, warm, true to life. Photorealistic, same film grain. No text, no watermark."
-  },
-  {
-   "n": 27,
-   "file": "hsx-step-3-reward.jpg",
-   "used_in": "Step 3 (edit of #23, bottle removed)",
-   "real_pack": false,
-   "pipeline": "AI edit, no product",
-   "model": "Kie.ai nano-banana (nano_banana_image)",
-   "aspect_ratio": "1:1",
-   "resolution": "2K",
-   "reference_images": [
-    "https://tempfile.aiquickdraw.com/as/43ea16f8cc157fb630b63b80ffc3a6b7_1796529326163.jpeg"
-   ],
-   "prompt": "Edit this photograph. Keep the exact same golden doodle, the same kitchen, lighting, framing and camera angle. Remove the spray bottle and the hand holding it entirely. Change the moment: the woman's open hand now offers the dog a small bone-shaped biscuit treat on her flat palm, and the dog, happy and relaxed with a soft open-mouthed smile, leans toward it. Warm, rewarding, candid. Photorealistic, same film grain. No text, no watermark."
-  },
-  {
-   "n": 28,
-   "file": "hsx-step-1-lift.jpg",
-   "used_in": "Gallery 6, step 1 (edit of #23, bottle removed)",
-   "real_pack": false,
-   "pipeline": "AI edit, no product",
-   "model": "Kie.ai nano-banana (nano_banana_image)",
-   "aspect_ratio": "1:1",
-   "resolution": "2K",
-   "reference_images": [
-    "https://tempfile.aiquickdraw.com/as/43ea16f8cc157fb630b63b80ffc3a6b7_1796529326163.jpeg"
-   ],
-   "prompt": "Edit this photograph. Keep the exact same golden doodle, the same kitchen, lighting, framing and camera angle. Remove the spray bottle and the right hand holding it entirely. Keep only the woman's left hand, which now gently lifts the side of the dog's upper lip with two fingers to show the side teeth, the dog calm, relaxed and patient, eyes soft, not snarling. Friendly, gentle, candid. Photorealistic, same film grain. No text, no watermark."
-  },
-  {
-   "n": 29,
-   "file": null,
-   "used_in": "Rejected: AI re-drew the three-pack labels; replaced by a bundle_composite.py composite",
-   "real_pack": true,
-   "pipeline": "AI scene from the real pack photo",
-   "model": "Kie.ai nano-banana (nano_banana_image)",
-   "aspect_ratio": "1:1",
-   "resolution": "2K",
-   "reference_images": [
-    "https://cdn.shopify.com/s/files/1/0849/3832/6232/files/hsx-pack-white.jpg?v=1796529188"
-   ],
-   "prompt": "Use the product in the reference image exactly as it is: a white pump-spray bottle with a sunflower-yellow label and its matching sunflower-yellow carton box. Reproduce the product's shape, colors, proportions, cartoon dog illustrations and every word of label text exactly as in the reference; do not redesign, restyle, translate or misspell anything.\n\nScene: a premium studio packshot of a three-bottle set. Three identical cartons stand upright in a neat row on a long pale travertine stone plinth, all facing the camera straight on, and three identical bottles stand in a row directly in front of them, each bottle slightly offset to the left of its carton so every label stays readable. Warm cream seamless paper backdrop with a soft dappled leaf shadow. Soft directional daylight from the upper left, physically correct soft shadows falling to the right, crisp dark contact shadows under every item. A sprig of fresh mint on the plinth at the far right. Camera straight on at product height, 85mm lens, the group centered and filling about 70 percent of the frame width. Photorealistic high-end packshot, subtle grain. No added text, no watermark."
-  },
-  {
-   "n": 30,
-   "file": null,
-   "used_in": "Rejected: AI re-drew the five-pack labels; replaced by a bundle_composite.py composite",
-   "real_pack": true,
-   "pipeline": "AI scene from the real pack photo",
-   "model": "Kie.ai nano-banana (nano_banana_image)",
-   "aspect_ratio": "1:1",
-   "resolution": "2K",
-   "reference_images": [
-    "https://cdn.shopify.com/s/files/1/0849/3832/6232/files/hsx-pack-white.jpg?v=1796529188"
-   ],
-   "prompt": "Use the product in the reference image exactly as it is: a white pump-spray bottle with a sunflower-yellow label and its matching sunflower-yellow carton box. Reproduce the product's shape, colors, proportions, cartoon dog illustrations and every word of label text exactly as in the reference; do not redesign, restyle, translate or misspell anything.\n\nScene: a premium studio packshot of a five-bottle set. Five identical cartons stand upright in a neat row on a long pale travertine stone plinth, all facing the camera straight on, and five identical bottles stand in a row directly in front of them, each bottle slightly offset to the left of its carton so every label stays readable. Warm cream seamless paper backdrop with a soft dappled leaf shadow. Soft directional daylight from the upper left, physically correct soft shadows falling to the right, crisp dark contact shadows under every item. Camera straight on at product height, 85mm lens, the group centered and filling about 85 percent of the frame width. Photorealistic high-end packshot, subtle grain. No added text, no watermark."
-  }
- ],
- "composites": [
-  {
-   "n": "C1",
-   "file": "hsx-offer-1-bottle.jpg",
-   "used_in": "Offer card 1, quantity-break image",
-   "real_pack": true,
-   "pipeline": "tools/bundle_composite.py: real pack cutouts on the #21 plinth, layout single",
-   "prompt": null
-  },
-  {
-   "n": "C2",
-   "file": "hsx-offer-3-bottles.jpg",
-   "used_in": "Offer card 2, gallery 7",
-   "real_pack": true,
-   "pipeline": "tools/bundle_composite.py, layout three",
-   "prompt": null
-  },
-  {
-   "n": "C3",
-   "file": "hsx-offer-5-bottles.jpg",
-   "used_in": "Offer card 3",
-   "real_pack": true,
-   "pipeline": "tools/bundle_composite.py, layout five",
-   "prompt": null
-  },
-  {
-   "n": "R1",
-   "file": "hsx-pack-white.jpg",
-   "used_in": "Gallery 8, section 12, reference image for every product prompt",
-   "real_pack": true,
-   "pipeline": "The supplied real pack photo, flattened on white. No AI.",
-   "prompt": null
-  }
- ],
- "generations_v2": [
-  {
-   "n": "n1_hero_sun",
-   "file": "n1_hero_sun.jpg",
-   "kie_task_id": "7373ebdbf9645f8c2b730500856c1aa6",
-   "used_in": "Not used (superseded by n1b)",
-   "real_pack": true,
-   "pipeline": "AI scene from the real pack photo",
-   "model": "Kie.ai nano-banana (nano_banana_image)",
-   "aspect_ratio": "1:1",
-   "resolution": "2K",
-   "reference_images": [
-    "https://cdn.shopify.com/s/files/1/0849/3832/6232/files/hsx-pack-white.jpg?v=1796529188"
-   ],
-   "prompt": "Use the product in the reference image exactly as it is: a white pump-spray bottle with a sunflower-yellow label and its matching sunflower-yellow carton box. Reproduce the product's shape, colors, proportions, cartoon dog illustrations and every word of label text exactly as in the reference; do not redesign, restyle, translate or misspell anything, and do not add any other bottle or box.\n\nScene: a premium e-commerce studio product photograph. The bottle stands upright in front, slightly left of center, and the carton stands just behind it to the right, both facing the camera straight on, placed on a low round cream-colored stone pedestal. The background is a smooth seamless warm sunflower-yellow paper sweep (#F5B400 tone), slightly lighter at the top. A few fresh green mint sprigs and a small scatter of loose green tea leaves lie on the pedestal at the front edge. Soft large key light from the upper left, gentle fill, crisp realistic contact shadows on the pedestal, subtle reflection on the bottle. The product group occupies the lower 60 percent of the frame, leaving clean empty yellow space across the top third for a headline. Camera at product height, 85mm lens, f/8, everything sharp. Photorealistic, high-end beauty-brand look. No added text, no logos other than the product's own, no watermark."
-  },
-  {
-   "n": "n2_flinch",
-   "file": "n2_flinch.jpg",
-   "kie_task_id": "7edd0c291427e6a6e7abb630f5de30ba",
-   "used_in": "Not used (superseded by n2b)",
-   "real_pack": false,
-   "pipeline": "AI scene",
-   "model": "Kie.ai nano-banana (nano_banana_image)",
-   "aspect_ratio": "1:1",
-   "resolution": "2K",
-   "reference_images": [],
-   "prompt": "A candid, warm lifestyle photograph in a bright, modern apartment living room in the morning. A woman in her early 30s with dark curly hair, wearing a soft oatmeal knit sweater, sits on a light sofa. Her smooth-coated miniature dachshund (red coat) stands on her lap with its front paws on her chest, stretching up eagerly to lick her face. She leans her head back and away, eyes squeezed half shut, nose scrunched, lips pressed together, holding her breath, one hand raised halfway as if to say \"not now\", but she is still affectionate and not angry. The dog looks happy and loving. Natural window light from the right, soft shadows, cream, sage and oak tones. Full-frame camera, 35mm lens, f/2.8, focus on both faces. Photorealistic, true-to-life fur and skin, natural hands with five fingers, subtle grain. No text, no watermark."
-  },
-  {
-   "n": "n3_tea",
-   "file": "n3_tea.jpg",
-   "kie_task_id": "14a2483831864b7bee049de2b17641a1",
-   "used_in": "Slide 4 and the mechanism ingredient card (hsx-ing-green-tea.jpg)",
-   "real_pack": false,
-   "pipeline": "AI scene",
-   "model": "Kie.ai nano-banana (nano_banana_image)",
-   "aspect_ratio": "1:1",
-   "resolution": "2K",
-   "reference_images": [],
-   "prompt": "Premium ingredient still-life photograph for a natural oral-care brand: a small, loose heap of fresh, vivid green Camellia sinensis tea leaves (young two-leaf-and-a-bud tips, glossy, with tiny water droplets) resting on a smooth pale cream surface, with a few dried rolled green tea leaves scattered in front. Plain warm cream background (#FFF8E8 tone), soft daylight from the upper left, gentle natural shadow, macro detail of leaf veins. The subject is centered with generous empty space around it. Overhead three-quarter angle, 100mm macro lens, f/5.6. Photorealistic, clean, editorial. No text, no props other than leaves, no watermark."
-  },
-  {
-   "n": "n4_ferment",
-   "file": "n4_ferment.jpg",
-   "kie_task_id": "164ae05e6657f0e288a2b907cb8d3875",
-   "used_in": "Slide 4 and the mechanism ingredient card (hsx-ing-lactobacillus-ferment.jpg)",
-   "real_pack": false,
-   "pipeline": "AI scene",
-   "model": "Kie.ai nano-banana (nano_banana_image)",
-   "aspect_ratio": "1:1",
-   "resolution": "2K",
-   "reference_images": [],
-   "prompt": "Premium ingredient still-life photograph for a natural oral-care brand, representing a Lactobacillus ferment: a small clear borosilicate glass dish (like a shallow laboratory dish) holding a milky, slightly translucent, creamy-white fermented liquid, with a slim glass dropper pipette resting across the rim and one drop falling. Beside it, a tiny glass vial of the same milky ferment. Everything sits on a smooth pale cream surface against a plain warm cream background (#FFF8E8 tone). Soft daylight from the upper left, delicate caustic light through the glass, gentle shadows. Centered subject with generous empty space around it. Three-quarter angle, 100mm macro lens, f/5.6. Photorealistic, clean, scientific yet natural, editorial. No text, no labels, no watermark."
-  },
-  {
-   "n": "n5_mint",
-   "file": "n5_mint.jpg",
-   "kie_task_id": "f7c8837669b5c69d6507fc2e696efe0b",
-   "used_in": "Slide 4 and the mechanism ingredient card (hsx-ing-mint-menthol.jpg)",
-   "real_pack": false,
-   "pipeline": "AI scene",
-   "model": "Kie.ai nano-banana (nano_banana_image)",
-   "aspect_ratio": "1:1",
-   "resolution": "2K",
-   "reference_images": [],
-   "prompt": "Premium ingredient still-life photograph for a natural oral-care brand: a few fresh, bright green peppermint sprigs with crisp leaves, next to a small cream ceramic dish holding clear, colorless, needle-like menthol crystals that sparkle in the light. A couple of crystals and one mint leaf lie loose in front. Smooth pale cream surface and plain warm cream background (#FFF8E8 tone). Soft daylight from the upper left, gentle shadows, a cool fresh feeling. Centered subject with generous empty space around it. Three-quarter angle, 100mm macro lens, f/5.6. Photorealistic, clean, editorial. No text, no watermark."
-  },
-  {
-   "n": "n6_lift",
-   "file": "n6_lift.jpg",
-   "kie_task_id": "a3123588685e7e0de72f42276045f816",
-   "used_in": "Slide 5, step 1 (lift the lip)",
-   "real_pack": false,
-   "pipeline": "AI scene",
-   "model": "Kie.ai nano-banana (nano_banana_image)",
-   "aspect_ratio": "3:4",
-   "resolution": "2K",
-   "reference_images": [],
-   "prompt": "A close, candid photograph in a bright, airy living room with a cream rug. A calm, happy brindle French bulldog sits facing slightly left. A person's hand (only the hand and forearm visible, light skin, short clean nails, a thin silver ring) gently lifts one side of the dog's upper lip with the thumb, showing the side teeth and pink gumline. The dog is relaxed and patient, eyes soft, not stressed. Soft window daylight from the left, cream and oak tones, shallow depth of field focused on the dog's mouth and the hand. Full-frame camera, 50mm lens, f/2.8. Photorealistic, true-to-life fur, natural hand anatomy with five fingers, subtle grain. No text, no watermark."
-  },
-  {
-   "n": "n7_spray",
-   "file": "n7_spray.jpg",
-   "kie_task_id": "edf9f34e7b007edfb908878f737651e2",
-   "used_in": "Slide 5, step 2 (1–2 sprays), as n7_spray_fix.jpg",
-   "real_pack": true,
-   "pipeline": "AI scene from the real pack photo, then tools/restore_label.py <real pack> n7_spray.jpg n7_spray_fix.jpg bottle",
-   "model": "Kie.ai nano-banana (nano_banana_image)",
-   "aspect_ratio": "3:4",
-   "resolution": "2K",
-   "reference_images": [
-    "https://cdn.shopify.com/s/files/1/0849/3832/6232/files/hsx-pack-white.jpg?v=1796529188"
-   ],
-   "prompt": "Use the spray bottle from the reference image exactly as it is: a white pump-spray bottle with a sunflower-yellow label. Reproduce its shape, colors, proportions, cartoon dog illustrations and every word of label text exactly; do not redesign, restyle or misspell anything, and do not show the carton.\n\nScene: a close, candid photograph in a bright, airy living room with a cream rug. A calm, happy brindle French bulldog sits facing slightly left. A person's left hand gently lifts one side of the dog's upper lip, while the right hand holds the white spray bottle upright about 10 centimeters from the side of the dog's mouth, label facing the camera, index finger on the pump, a fine, soft mist just leaving the nozzle toward the side teeth. The dog is relaxed and patient. Only hands and forearms of the person are visible (light skin, a thin silver ring). Soft window daylight from the left, cream and oak tones, shallow depth of field focused on the bottle and mouth. Full-frame camera, 50mm lens, f/3.2. Photorealistic, true-to-life fur and plastic, natural hand anatomy with five fingers on each hand, subtle grain. No added text, no watermark."
-  },
-  {
-   "n": "n8_reward",
-   "file": "n8_reward.jpg",
-   "kie_task_id": "32c817baa3c5ea164836f625492a9cf1",
-   "used_in": "Slide 5, step 3 (praise and reward)",
-   "real_pack": false,
-   "pipeline": "AI scene",
-   "model": "Kie.ai nano-banana (nano_banana_image)",
-   "aspect_ratio": "3:4",
-   "resolution": "2K",
-   "reference_images": [],
-   "prompt": "A close, candid photograph in a bright, airy living room with a cream rug. A happy brindle French bulldog sits, looking up adoringly, gently taking a small round treat from a person's open flat palm. The person's other hand rests softly on the dog's chest in praise. Only hands and forearms of the person are visible (light skin, a thin silver ring). The dog looks delighted, ears relaxed, tongue just visible. Soft window daylight from the left, cream and oak tones, shallow depth of field focused on the dog's face and the treat. Full-frame camera, 50mm lens, f/2.8. Photorealistic, true-to-life fur, natural hand anatomy with five fingers, subtle grain. No text, no watermark."
-  },
-  {
-   "n": "n9_porch",
-   "file": "n9_porch.jpg",
-   "kie_task_id": "013ebe2413e76c22b787b201249dd4a9",
-   "used_in": "Slide 9 (what to expect), labelled Illustrative photo",
-   "real_pack": false,
-   "pipeline": "AI scene",
-   "model": "Kie.ai nano-banana (nano_banana_image)",
-   "aspect_ratio": "1:1",
-   "resolution": "2K",
-   "reference_images": [],
-   "prompt": "A joyful, candid lifestyle photograph on a sunny wooden back porch in late-afternoon golden light. A man in his mid 30s with a short beard, wearing a faded denim shirt, sits on the porch steps laughing with his eyes closed as his black Labrador retriever mix leans in and gives him a big lick on the cheek. He hugs the dog with one arm, leaning into the kiss, completely relaxed and happy. Warm backlight rim on the fur, soft green garden bokeh behind. Full-frame camera, 50mm lens, f/2.2, focus on both faces. Photorealistic, true-to-life fur and skin, natural hands with five fingers, subtle grain. No text, no watermark."
-  },
-  {
-   "n": "n1b_hero_sun",
-   "file": "n1b_hero_sun.jpg",
-   "kie_task_id": "a277e1426c29285b4e1c48fd66a0b484",
-   "used_in": "Slide 1 (hero), as n1b_hero_sun_fix.jpg",
-   "real_pack": true,
-   "pipeline": "AI scene from the real pack photo, then tools/restore_label.py <real pack> n1b_hero_sun.jpg n1b_hero_sun_fix.jpg bottle,carton",
-   "model": "Kie.ai nano-banana (nano_banana_image)",
-   "aspect_ratio": "1:1",
-   "resolution": "2K",
-   "reference_images": [
-    "https://cdn.shopify.com/s/files/1/0849/3832/6232/files/hsx-pack-white.jpg?v=1796529188"
-   ],
-   "prompt": "Use the product in the reference image exactly as it is: a white pump-spray bottle with a sunflower-yellow label and its matching sunflower-yellow carton box. Reproduce the product's shape, colors, proportions, cartoon dog illustrations and every word of label text exactly as in the reference; do not redesign, restyle, translate or misspell anything, and do not add any other bottle or box.\n\nScene: a wide premium e-commerce studio product photograph with lots of empty space. The bottle stands upright in front, slightly left of center, and the carton stands just behind it to the right, both facing the camera straight on, on a low round cream travertine pedestal. The product group is SMALL in the frame: it occupies only the bottom-center area, its top edge no higher than the vertical middle of the image, and the pedestal sits near the bottom edge. The entire upper half of the image is clean, empty, evenly lit, smooth seamless sunflower-yellow paper (#F5B400 tone), slightly lighter near the top, with no objects, shadows or texture, ready for a headline. A few fresh mint sprigs and loose green tea leaves lie on the pedestal at the front. Soft large key light from the upper left, crisp realistic contact shadows on the pedestal. Camera at product height, 70mm lens, f/8, everything sharp. Photorealistic, high-end beauty-brand look. No added text, no watermark."
-  },
-  {
-   "n": "n2b_flinch",
-   "file": "n2b_flinch.jpg",
-   "kie_task_id": "77b9968fd6beb8d45a5607fe5f3d2b61",
-   "used_in": "Slide 2 (problem: kiss distance), labelled Illustrative photo",
-   "real_pack": false,
-   "pipeline": "AI scene",
-   "model": "Kie.ai nano-banana (nano_banana_image)",
-   "aspect_ratio": "1:1",
-   "resolution": "2K",
-   "reference_images": [],
-   "prompt": "A candid, slightly humorous lifestyle photograph in a bright modern apartment living room. A woman in her early 30s with dark curly hair, wearing a soft oatmeal knit sweater, sits on a light sofa. Her red smooth-coated miniature dachshund stands on her lap, front paws on her chest, stretching its open mouth toward her face to lick her. She recoils: her head is turned sharply away to the side, her face grimacing with eyes squeezed shut and lips clamped tight, and with one hand she pinches her own nose shut because of the dog's bad breath, while her other arm still holds the dog lovingly. Her expression clearly says \"your breath is too much\", playful, not angry. The dog looks happy and oblivious. Natural window light from the right, cream, sage and oak tones. Full-frame camera, 35mm lens, f/2.8, focus on both faces. Photorealistic, true-to-life fur and skin, natural hands with five fingers, subtle grain. No text, no watermark."
-  }
- ],
- "composites_v2": [
-  {
-   "n": "S1",
-   "file": "hsx-slide-01-*.jpg",
-   "used_in": "Hero carousel slide 1",
-   "pipeline": "build/slides.py: 1080 px HTML canvas (Poppins, brand colours, the logo SVGs), Kie photos above and the real pack cutout, rendered by Chromium at 1.5x to 1620 px JPG",
-   "prompt": null
-  },
-  {
-   "n": "S2",
-   "file": "hsx-slide-02-*.jpg",
-   "used_in": "Hero carousel slide 2",
-   "pipeline": "build/slides.py: 1080 px HTML canvas (Poppins, brand colours, the logo SVGs), Kie photos above and the real pack cutout, rendered by Chromium at 1.5x to 1620 px JPG",
-   "prompt": null
-  },
-  {
-   "n": "S3",
-   "file": "hsx-slide-03-*.jpg",
-   "used_in": "Hero carousel slide 3",
-   "pipeline": "build/slides.py: 1080 px HTML canvas (Poppins, brand colours, the logo SVGs), Kie photos above and the real pack cutout, rendered by Chromium at 1.5x to 1620 px JPG",
-   "prompt": null
-  },
-  {
-   "n": "S4",
-   "file": "hsx-slide-04-*.jpg",
-   "used_in": "Hero carousel slide 4",
-   "pipeline": "build/slides.py: 1080 px HTML canvas (Poppins, brand colours, the logo SVGs), Kie photos above and the real pack cutout, rendered by Chromium at 1.5x to 1620 px JPG",
-   "prompt": null
-  },
-  {
-   "n": "S5",
-   "file": "hsx-slide-05-*.jpg",
-   "used_in": "Hero carousel slide 5",
-   "pipeline": "build/slides.py: 1080 px HTML canvas (Poppins, brand colours, the logo SVGs), Kie photos above and the real pack cutout, rendered by Chromium at 1.5x to 1620 px JPG",
-   "prompt": null
-  },
-  {
-   "n": "S6",
-   "file": "hsx-slide-06-*.jpg",
-   "used_in": "Hero carousel slide 6",
-   "pipeline": "build/slides.py: 1080 px HTML canvas (Poppins, brand colours, the logo SVGs), Kie photos above and the real pack cutout, rendered by Chromium at 1.5x to 1620 px JPG",
-   "prompt": null
-  },
-  {
-   "n": "S7",
-   "file": "hsx-slide-07-*.jpg",
-   "used_in": "Hero carousel slide 7",
-   "pipeline": "build/slides.py: 1080 px HTML canvas (Poppins, brand colours, the logo SVGs), Kie photos above and the real pack cutout, rendered by Chromium at 1.5x to 1620 px JPG",
-   "prompt": null
-  },
-  {
-   "n": "S8",
-   "file": "hsx-slide-08-*.jpg",
-   "used_in": "Hero carousel slide 8",
-   "pipeline": "build/slides.py: 1080 px HTML canvas (Poppins, brand colours, the logo SVGs), Kie photos above and the real pack cutout, rendered by Chromium at 1.5x to 1620 px JPG",
-   "prompt": null
-  },
-  {
-   "n": "S9",
-   "file": "hsx-slide-09-*.jpg",
-   "used_in": "Hero carousel slide 9",
-   "pipeline": "build/slides.py: 1080 px HTML canvas (Poppins, brand colours, the logo SVGs), Kie photos above and the real pack cutout, rendered by Chromium at 1.5x to 1620 px JPG",
-   "prompt": null
-  },
-  {
-   "n": "S10",
-   "file": "hsx-slide-10-*.jpg",
-   "used_in": "Hero carousel slide 10",
-   "pipeline": "build/slides.py: 1080 px HTML canvas (Poppins, brand colours, the logo SVGs), Kie photos above and the real pack cutout, rendered by Chromium at 1.5x to 1620 px JPG",
-   "prompt": null
-  },
-  {
-   "n": "B1-B4",
-   "file": "hsx-bonus-*.jpg",
-   "used_in": "Kit section (15b) covers",
-   "pipeline": "build/bonuses.py: each PDF's cover rendered at 1200 x 1553; the mystery bonus uses a sealed cover so the surprise stays hidden",
-   "prompt": null
-  }
- ],
- "generations_v4": [
-  {
-   "n": "v4_before",
-   "file": "v4_before.jpg",
-   "shopify_file": "hsx-v4-before-couch.jpg",
-   "kie_task_id": "e3313f1db6328d261df58152a6065bde",
-   "used_in": "Before/after section (before) and slide 8",
-   "used": true,
-   "real_pack": false,
-   "pipeline": "AI scene",
-   "model": "Kie.ai nano-banana (nano_banana_image)",
-   "aspect_ratio": "4:5",
-   "resolution": "2K",
-   "reference_images": [],
-   "prompt": "An unposed, real-life smartphone photo, the kind a friend snaps without warning. Evening at home in an ordinary lived-in living room: a woman in her late 30s with shoulder-length light brown hair loosely tied back, wearing a faded burgundy hoodie and grey sweatpants, sits sideways on a worn tan fabric couch with a crumpled throw blanket. Her medium-size scruffy wheaten terrier mix with a shaggy beard climbs onto her lap, front paws on her shoulder, and pushes its open mouth toward her face to give her a kiss. She leans back and turns her face away, eyes squeezed shut, nose wrinkled, lips pressed tight, holding her breath, one palm half-raised toward the dog, a reluctant awkward smile. Warm yellow light from a single floor lamp, a TV glow on one side, a coffee table with a mug and a remote in the foreground slightly out of focus. Shot on an iPhone at arm's length from a slightly high angle, natural available light, mild digital noise, slightly imperfect framing with the couch arm cut off at the edge, a touch of motion blur on the dog's wagging tail. Real skin texture with pores and fine lines, natural flyaway hairs, no makeup glam, no retouching, no studio lighting, not a stock photo, not cinematic. No text, no watermark, no logos."
-  },
-  {
-   "n": "v4_after",
-   "file": "v4_after.jpg",
-   "shopify_file": "hsx-v4-after-porch.jpg",
-   "kie_task_id": "387fc8e669a28430c353ea4cb21c2174",
-   "used_in": "Before/after section (after) and slide 8; same woman and dog as v4_before, new clothes, place and camera angle",
-   "used": true,
-   "real_pack": false,
-   "pipeline": "AI scene, edited from v4_before as reference",
-   "model": "Kie.ai nano-banana (nano_banana_image)",
-   "aspect_ratio": "4:5",
-   "resolution": "2K",
-   "reference_images": [
-    "Kie output of an earlier generation (temporary URL)"
-   ],
-   "prompt": "Use the woman and the dog from the reference photo: the same woman (same face, same light brown hair, same age) and the same scruffy wheaten terrier mix with the shaggy beard. This is a different day and a completely different photo: a bright Saturday morning on the wooden back-porch steps of her house, green garden softly behind. She now wears a light-wash denim shirt over a plain white t-shirt and blue jeans, hair down and a little messy, no makeup. She sits on the top step; the dog stands between her knees and licks her cheek right next to her nose, and she leans IN toward the dog, laughing for real with her eyes crinkled and mouth open, one hand scratching the dog's chest. Candid smartphone photo taken by someone crouching a few steps below, a lower angle than before and a tighter, horizontal-leaning crop, natural morning sunlight with soft shadows, a little lens flare, mild phone-camera noise, slightly imperfect framing, real skin texture with pores, fine lines and freckles, natural flyaway hairs, real wet dog fur. Not retouched, not studio, not a stock photo, not cinematic. No text, no watermark, no logos."
-  },
-  {
-   "n": "v4_lift",
-   "file": "v4_lift.jpg",
-   "shopify_file": null,
-   "kie_task_id": "722981724c4bfc9b1fde819bd74f4234",
-   "used_in": "Not used: the lifted lip read as a snarl; redone gentler as v4_lift2",
-   "used": false,
-   "real_pack": false,
-   "pipeline": "AI scene",
-   "model": "Kie.ai nano-banana (nano_banana_image)",
-   "aspect_ratio": "4:5",
-   "resolution": "2K",
-   "reference_images": [],
-   "prompt": "A close-up real-life photograph taken in a bright home kitchen with daylight from a window. Tight side-profile framing of a calm adult yellow Labrador retriever's muzzle, filling most of the frame. A woman's hand with short natural unpainted nails gently lifts the dog's upper lip at the side with two fingers, exposing the side teeth: the large canine and the premolars along the gumline, healthy pink gums, natural slightly off-white teeth, a tiny bit of drool, real whiskers and wet black nose. The dog stays relaxed with soft eyes looking ahead. Shot on a modern phone in portrait mode at close range, 1:1 natural colours, shallow depth of field with the kitchen cabinets softly blurred behind, real fur texture, true-to-life detail, not glossy, not retouched, not cinematic. Educational and gentle, nothing gross, no blood. No product in the frame. No text, no watermark, no logos."
-  },
-  {
-   "n": "v4_lift2",
-   "file": "v4_lift2.jpg",
-   "shopify_file": "hsx-v4-step-1-lift.jpg",
-   "kie_task_id": "53991352d155cd782ec455f677f0e233",
-   "used_in": "How to use, step 1 (lift the lip), and slide 7",
-   "used": true,
-   "real_pack": false,
-   "pipeline": "AI scene",
-   "model": "Kie.ai nano-banana (nano_banana_image)",
-   "aspect_ratio": "4:5",
-   "resolution": "2K",
-   "reference_images": [],
-   "prompt": "A close-up real-life photograph in a bright home kitchen with soft daylight from a window. Side-profile framing of a calm, happy adult yellow Labrador retriever sitting, its head filling most of the frame, mouth relaxed and CLOSED. A woman's hand with short natural nails rests gently under the dog's chin while her thumb lifts just the side of the upper lip a little, near the corner of the mouth, uncovering only the back teeth along the gumline: a few premolars and a molar, healthy pink gum line, natural slightly off-white teeth. Only the side lip is lifted; the front of the mouth stays closed and relaxed, no bared front teeth, no snarl. The dog looks calm and content with soft eyes and slightly relaxed ears. Shot on a modern phone at close range, natural colours, shallow depth of field, kitchen cabinets softly blurred behind, real fur texture and whiskers, true-to-life detail, not glossy, not retouched. Gentle and educational, nothing gross. No product in frame. No text, no watermark, no logos."
-  },
-  {
-   "n": "v4_spray",
-   "file": "v4_spray.jpg",
-   "shopify_file": null,
-   "kie_task_id": "0f48241d003fd5a3a0762774c3adb195",
-   "used_in": "Not used: it repeated the lift photo's framing; redone from above and behind as v4_spray2",
-   "used": false,
-   "real_pack": false,
-   "pipeline": "AI scene + pack reference",
-   "model": "Kie.ai nano-banana (nano_banana_image)",
-   "aspect_ratio": "4:5",
-   "resolution": "2K",
-   "reference_images": [
-    "Kie output of an earlier generation (temporary URL)",
-    "https://cdn.shopify.com/s/files/1/0849/3832/6232/files/hsx-pack-white.jpg?v=1796529188"
-   ],
-   "prompt": "Photorealistic candid smartphone photo, extreme close-up macro of the SAME yellow labrador from the first reference image, in the same warm home kitchen, but the camera is now at a lower angle from the dog's left side, very close to the muzzle. One hand gently lifts the side of the dog's upper lip with a thumb (calm, relaxed dog, mouth mostly closed, only the side back teeth visible). The other hand holds the small white spray bottle from the second reference image (white bottle with black and yellow label, white spray pump, exactly as in the reference) about 3 cm from the side of the mouth, finger pressing the pump, a fine soft visible mist landing on the back teeth and gumline. Natural window light, shallow depth of field, slight motion softness, real fur texture and whiskers, no text overlays, no watermark. The dog looks calm and relaxed, eyes soft, not snarling, not showing aggression. Vertical framing."
-  },
-  {
-   "n": "v4_spray2",
-   "file": "v4_spray2.jpg",
-   "shopify_file": "hsx-v4-step-2-spray.jpg",
-   "kie_task_id": "b8b6444a7b95ab58b9e0bf115553a0e9",
-   "used_in": "How to use, step 2 (spray), and slide 7, after tools/restore_label.py pasted the real label back onto the bottle (v4_spray2_fix.jpg)",
-   "used": true,
-   "real_pack": true,
-   "pipeline": "AI scene + pack reference, then the real label restored",
-   "model": "Kie.ai nano-banana (nano_banana_image)",
-   "aspect_ratio": "4:5",
-   "resolution": "2K",
-   "reference_images": [
-    "Kie output of an earlier generation (temporary URL)",
-    "https://cdn.shopify.com/s/files/1/0849/3832/6232/files/hsx-pack-white.jpg?v=1796529188"
-   ],
-   "prompt": "Photorealistic candid smartphone macro photo, a completely NEW camera angle: shot from above and slightly behind the head of the SAME yellow labrador from the first reference image, looking down along the side of its muzzle (we see the top of the head, one ear, and the side of the mouth in the foreground). The owner's left thumb gently lifts the side of the upper lip just enough to show the side back teeth and pink gumline; the dog is calm, mouth closed. The owner's right hand holds the small spray bottle from the second reference image (white pump cap, yellow-and-white label reading HOUSUEIOAE PET TOOTH CLEANING SPRAY, exactly as the reference) with the nozzle 3 cm from the side of the mouth, index finger pressing the pump, and a fine soft white mist visibly spraying onto the side teeth and gumline. Wooden kitchen floor blurred in the background, warm daylight, shallow depth of field, real fur texture and whiskers. The bottle label faces the camera and is sharp. No text overlays, no watermark. Vertical framing."
-  },
-  {
-   "n": "v4_reward",
-   "file": "v4_reward.jpg",
-   "shopify_file": "hsx-v4-step-3-reward.jpg",
-   "kie_task_id": "52c4eddb4b5bc65970861fcf7f0afea7",
-   "used_in": "How to use, step 3 (praise and a treat), and slide 7",
-   "used": true,
-   "real_pack": false,
-   "pipeline": "AI scene, v4_lift2 as reference",
-   "model": "Kie.ai nano-banana (nano_banana_image)",
-   "aspect_ratio": "4:5",
-   "resolution": "2K",
-   "reference_images": [
-    "Kie output of an earlier generation (temporary URL)"
-   ],
-   "prompt": "Photorealistic candid smartphone photo of the SAME yellow labrador from the reference image, now photographed from above and slightly behind the owner's shoulder on a wooden kitchen floor, close-up of the dog's head as it gently takes a small brown biscuit treat from an open flat palm. The owner wears a soft oatmeal knit sweater sleeve. Happy relaxed dog, tail visible blurred in background, warm late-afternoon window light, shallow depth of field, real fur detail. Completely different camera angle and composition from the reference. No bottle in the frame, no text, no watermark. Vertical framing."
-  }
- ],
- "composites_v4": [
-  {
-   "n": "ingredients",
-   "file": "hsx-ill-{green-tea,lactobacillus-ferment,mint-menthol,glycerin-coat}.jpg",
-   "used_in": "Why it works: ingredient cards; slide 5",
-   "pipeline": "build/art.py hand-drawn SVG illustrations (ink outline, carton yellow, cream disc) rendered by build/visuals.py; replaces the AI ingredient photos",
-   "prompt": null
-  },
-  {
-   "n": "story visuals",
-   "file": "hsx-v4-{root-cause,meet-the-spray,what-experts-say,formula-facts}.jpg",
-   "used_in": "Root problem, solution, authority and formula-facts sections",
-   "pipeline": "build/visuals.py: 1080 px HTML canvas in the carousel style, art.py icons, the real pack cutout; Chromium render",
-   "prompt": null
-  },
-  {
-   "n": "picker tiers",
-   "file": "hsx-tier-{1-bottle,3-bottles,5-bottles}.jpg",
-   "used_in": "Hero picker (quantity-break images)",
-   "pipeline": "build/visuals.py: real pack cutout x1/x3/x5 with a gift badge",
-   "prompt": null
-  },
-  {
-   "n": "offer kits",
-   "file": "hsx-offer-kit-{1-bottle,3-bottles,5-bottles}.jpg",
-   "used_in": "Offer cards",
-   "pipeline": "build/visuals.py: real pack cutout plus the bonus covers unlocked at that tier",
-   "prompt": null
-  },
-  {
-   "n": "carousel",
-   "file": "hsx-v4-slide-01..12-*.jpg",
-   "used_in": "Hero carousel, 12 slides",
-   "pipeline": "build/slides.py (12 slides): 1080 px HTML canvas, Poppins, brand colours, art.py icons, v4 photos, the real pack cutout; rendered by Chromium to 1620 px JPG",
-   "prompt": null
-  }
- ]
+  "note": "Every Kie.ai generation behind the page, with its exact prompt and settings, plus the non-AI composites. generations_v2 and composites_v2 are the 10-slide carousel, ingredient and kit images added on 2026-12-06. generations_v4 and composites_v4 are the v4 rebuild (2026-12-06): a new before/after pair (new clothes, place and angle), three different how-to close-ups, brand illustrations instead of AI ingredient photos, and the 12-slide carousel. Entries with used=false were generated and rejected. generations_v5 and composites_v5 are the v5 brief (2026-12-06): the nose-pinch before photo, real-looking photos for the 5 why-it-works steps and the 4 ingredients, a dog for the FAQ, and 10 new review-card photos so all 20 cards have one (each card marks its photo 'Illustrative photo').",
+  "generations": [
+    {
+      "n": 1,
+      "file": "hsx-hero-kitchen.jpg",
+      "used_in": "Hero, gallery 1",
+      "real_pack": true,
+      "pipeline": "AI scene from the real pack photo, then tools/restore_label.py warps the real label faces back on",
+      "model": "Kie.ai nano-banana (nano_banana_image)",
+      "aspect_ratio": "1:1",
+      "resolution": "2K",
+      "reference_images": [
+        "https://cdn.shopify.com/s/files/1/0849/3832/6232/files/hsx-pack-white.jpg?v=1796529188"
+      ],
+      "prompt": "Use the product in the reference image exactly as it is: a white pump-spray bottle with a sunflower-yellow label and its matching sunflower-yellow carton box. Reproduce the product's shape, colors, proportions, cartoon dog illustrations and every word of label text exactly as in the reference; do not redesign, restyle, translate or misspell anything, and do not add any other bottle or box.\n\nScene: the bottle and the carton stand upright side by side on a folded cream linen tea towel on a warm natural-oak kitchen counter. The bottle stands front-left, the carton just behind and to the right, both facing the camera straight on. Morning sunlight from a window on the left casts soft, long, physically correct shadows to the right, with a gentle dark contact shadow where each item touches the linen, and a faint warm bounce of yellow light onto the linen next to the carton. Beside them: a small matte cream ceramic water bowl, a loose sprig of fresh mint and a few dry green tea leaves. Background softly out of focus: a bright cream kitchen, sunlit window, a hint of green plant.\n\nCamera at counter height, looking very slightly down, 50mm lens, f/4, the product group centered and filling about 45 percent of the frame height. Photorealistic premium editorial still-life photography, true-to-life materials, subtle film grain. No added text, no watermark."
+    },
+    {
+      "n": 2,
+      "file": "hsx-pack-plinth.jpg",
+      "used_in": "Gallery 4",
+      "real_pack": true,
+      "pipeline": "AI scene from the real pack photo, then tools/restore_label.py warps the real label faces back on",
+      "model": "Kie.ai nano-banana (nano_banana_image)",
+      "aspect_ratio": "1:1",
+      "resolution": "2K",
+      "reference_images": [
+        "https://cdn.shopify.com/s/files/1/0849/3832/6232/files/hsx-pack-white.jpg?v=1796529188"
+      ],
+      "prompt": "Use the product in the reference image exactly as it is: a white pump-spray bottle with a sunflower-yellow label and its matching sunflower-yellow carton box. Reproduce the product's shape, colors, proportions, cartoon dog illustrations and every word of label text exactly as in the reference; do not redesign, restyle, translate or misspell anything, and do not add any other bottle or box.\n\nScene: a premium studio still-life. The bottle and carton stand upright side by side on a round pale travertine stone plinth against a warm cream seamless paper backdrop. Soft directional daylight from the upper left with a gentle dappled shadow of leaves across the backdrop. Physically correct soft shadows fall to the right of the products, with a dark crisp contact shadow at the base of each item. A few fresh mint leaves and loose green tea leaves rest on the plinth in front. Camera straight on at product height, 85mm lens, products centered and filling about 55 percent of the frame height. Photorealistic high-end packshot, true-to-life materials, subtle grain. No added text, no watermark."
+    },
+    {
+      "n": 3,
+      "file": "hsx-ingredients.jpg",
+      "used_in": "Gallery 5, section 8",
+      "real_pack": true,
+      "pipeline": "AI scene from the real pack photo, then tools/restore_label.py warps the real label faces back on",
+      "model": "Kie.ai nano-banana (nano_banana_image)",
+      "aspect_ratio": "1:1",
+      "resolution": "2K",
+      "reference_images": [
+        "https://cdn.shopify.com/s/files/1/0849/3832/6232/files/hsx-pack-white.jpg?v=1796529188"
+      ],
+      "prompt": "Use the product in the reference image exactly as it is: a white pump-spray bottle with a sunflower-yellow label and its matching sunflower-yellow carton box. Reproduce the product's shape, colors, proportions, cartoon dog illustrations and every word of label text exactly as in the reference; do not redesign, restyle, translate or misspell anything, and do not add any other bottle or box.\n\nScene: an ingredient still-life for a premium pet-care brand. The bottle and carton stand upright, facing the camera, at the back center of a warm oak tabletop. In front of them, arranged loosely and naturally: a small handmade ceramic dish of loose green tea leaves, a small dish of fresh mint sprigs, a brewed cup of pale green tea in a clear glass, and a few scattered tea leaves and mint leaves on a cream linen napkin. Soft window daylight from the left, physically correct soft shadows to the right, crisp contact shadows under every object. Background a warm cream plaster wall, softly lit. Camera slightly above, 50mm lens, f/5.6. Photorealistic editorial food-style photography, subtle grain. No added text, no watermark."
+    },
+    {
+      "n": 4,
+      "file": "hsx-kiss-sofa.jpg",
+      "used_in": "Gallery 3",
+      "real_pack": false,
+      "pipeline": "AI lifestyle, no product",
+      "model": "Kie.ai nano-banana (nano_banana_image)",
+      "aspect_ratio": "4:5",
+      "resolution": "2K",
+      "reference_images": [],
+      "prompt": "Candid lifestyle photograph for a premium pet-care brand. A woman in her late 30s wearing a cream knit sweater sits on a linen sofa in a bright, sunlit living room. Eyes closed and smiling, she rests her nose against the snout of her happy medium-sized wheaten terrier mix, who leans in to lick her cheek. Intimate, joyful, relaxed, a real moment of closeness. Soft morning window light from the left, warm cream, oat and natural-oak palette with a small sunflower-yellow cushion. Full-frame camera, 50mm lens, f/2.2, shallow depth of field, true-to-life skin and fur texture, natural film grain. No text, no logos, no watermark."
+    },
+    {
+      "n": 5,
+      "file": "hsx-before-turning-away.jpg",
+      "used_in": "Section 11 before",
+      "real_pack": false,
+      "pipeline": "AI lifestyle, no product",
+      "model": "Kie.ai nano-banana (nano_banana_image)",
+      "aspect_ratio": "4:5",
+      "resolution": "2K",
+      "reference_images": [],
+      "prompt": "Candid, relatable lifestyle photograph. Evening on a cream linen sofa in a cozy living room lit by a warm table lamp. A man in his mid-30s in a grey t-shirt leans back and turns his face away, scrunching his nose and holding his breath with a pained, half-laughing expression, while his affectionate tricolor beagle mix climbs onto his chest, tail wagging, trying to lick his face. Slightly humorous, warm, true to life, nothing gross. Full-frame camera, 35mm lens, f/2.5, shallow depth of field, natural skin and fur texture, subtle film grain, warm cream and oak palette. No text, no logos, no watermark."
+    },
+    {
+      "n": 6,
+      "file": "hsx-brushing-fight.jpg",
+      "used_in": "Section 6",
+      "real_pack": false,
+      "pipeline": "AI lifestyle, no product",
+      "model": "Kie.ai nano-banana (nano_banana_image)",
+      "aspect_ratio": "4:5",
+      "resolution": "2K",
+      "reference_images": [],
+      "prompt": "Candid, humorous lifestyle photograph. In a bright white bathroom, a woman in her 30s kneels on the tiled floor holding a small dog toothbrush, while her fluffy shih tzu twists its head away with its paws pushing against her arm, clearly refusing. Her expression is tired, patient and a little exasperated. Natural daylight from a frosted window, cream towels, true-to-life textures, full-frame camera, 35mm lens, f/2.8, subtle film grain. No text, no logos, no watermark."
+    },
+    {
+      "n": 7,
+      "file": "hsx-vet-exam.jpg",
+      "used_in": "Section 10, labelled Illustrative photo",
+      "real_pack": false,
+      "pipeline": "AI lifestyle, unnamed vet, no product",
+      "model": "Kie.ai nano-banana (nano_banana_image)",
+      "aspect_ratio": "4:5",
+      "resolution": "2K",
+      "reference_images": [],
+      "prompt": "Documentary-style photograph in a bright, modern veterinary clinic. A friendly female veterinarian in her 40s with dark hair tied back, wearing plain navy scrubs and a stethoscope, no name tag, no logos, gently lifts the upper lip of a calm beagle sitting on a stainless-steel exam table to look at its teeth and gums. She is smiling softly and focused on the dog. Soft daylight from a large window, clean white and pale wood interior, calm and trustworthy mood. Full-frame camera, 50mm lens, f/2.8, shallow depth of field, true-to-life skin and fur texture, subtle grain. No text, no logos, no watermark."
+    },
+    {
+      "n": 8,
+      "file": "hsx-senior-golden.jpg",
+      "used_in": "Section 17, labelled Illustrative photo",
+      "real_pack": false,
+      "pipeline": "AI lifestyle, no product",
+      "model": "Kie.ai nano-banana (nano_banana_image)",
+      "aspect_ratio": "16:9",
+      "resolution": "2K",
+      "reference_images": [],
+      "prompt": "Tender lifestyle photograph. A woman in her 60s with short silver hair, wearing a soft oatmeal cardigan, sits on a wooden floor beside a sunny window. Her senior golden retriever with a grey muzzle rests its head in her lap, and she leans down close to its face, smiling gently, nose almost touching. Peaceful, loving, late-afternoon golden light, warm cream and oak palette. Full-frame camera, 85mm lens, f/2, shallow depth of field, true-to-life skin and fur, subtle film grain. No text, no logos, no watermark."
+    },
+    {
+      "n": 9,
+      "file": "hsx-morning-kisses.jpg",
+      "used_in": "Section 20, labelled Illustrative photo",
+      "real_pack": false,
+      "pipeline": "AI lifestyle, no product",
+      "model": "Kie.ai nano-banana (nano_banana_image)",
+      "aspect_ratio": "16:9",
+      "resolution": "2K",
+      "reference_images": [],
+      "prompt": "Joyful lifestyle photograph. Morning in a bright bedroom with crumpled white linen sheets. A young woman in her early 30s lies on her side laughing with her eyes squeezed shut, as her happy corgi leans in and licks her chin, both faces very close. Soft golden sunlight through sheer curtains, cream and oat palette with a mustard-yellow throw at the edge of the bed. Candid, warm, intimate. Full-frame camera, 35mm lens, f/2, shallow depth of field, true-to-life skin and fur, subtle film grain. No text, no logos, no watermark."
+    },
+    {
+      "n": 10,
+      "file": null,
+      "used_in": "Not used: first draft of step 1, replaced by #28 so all three steps show the same dog",
+      "real_pack": false,
+      "pipeline": "AI lifestyle",
+      "model": "Kie.ai nano-banana (nano_banana_image)",
+      "aspect_ratio": "1:1",
+      "resolution": "2K",
+      "reference_images": [],
+      "prompt": "Close-up photograph of a daily pet-care moment in a bright kitchen. A woman's hand gently lifts the upper lip of a calm, relaxed golden doodle, showing its clean white canine tooth and pink gums. The dog sits patiently and looks content. Soft window daylight, cream and oak tones, shallow depth of field focused on the mouth area, clean and friendly, not clinical, not gross. Full-frame camera, 85mm lens, f/2.8, true-to-life fur and skin texture, subtle grain. No text, no logos, no watermark."
+    },
+    {
+      "n": 11,
+      "file": "hsx-review-01.jpg",
+      "used_in": "Review 1 (Illustrative photo)",
+      "real_pack": false,
+      "pipeline": "AI phone-style photo",
+      "model": "Kie.ai nano-banana (nano_banana_image)",
+      "aspect_ratio": "1:1",
+      "resolution": "1K",
+      "reference_images": [],
+      "prompt": "Casual smartphone photo taken by a pet owner at home: a man in his 40s takes a close selfie on his couch, cheek pressed against his smiling brown-and-white mixed-breed dog, both looking at the camera. Natural indoor afternoon light, ordinary living room in the background, slightly imperfect framing, phone-camera look, realistic, not professional. No text, no watermark."
+    },
+    {
+      "n": 12,
+      "file": "hsx-review-02.jpg",
+      "used_in": "Review 2 (Illustrative photo)",
+      "real_pack": false,
+      "pipeline": "AI phone-style photo",
+      "model": "Kie.ai nano-banana (nano_banana_image)",
+      "aspect_ratio": "1:1",
+      "resolution": "1K",
+      "reference_images": [],
+      "prompt": "Casual smartphone photo taken by a pet owner: two fluffy six-month-old Maltipoo puppies, one apricot and one cream, sitting side by side on a living-room rug and looking up at the camera. Natural window light, ordinary home background with a toy on the floor, slightly imperfect framing, phone-camera look, realistic, not professional. No text, no watermark."
+    },
+    {
+      "n": 13,
+      "file": "hsx-review-03.jpg",
+      "used_in": "Review 3 (Illustrative photo)",
+      "real_pack": false,
+      "pipeline": "AI phone-style photo",
+      "model": "Kie.ai nano-banana (nano_banana_image)",
+      "aspect_ratio": "1:1",
+      "resolution": "1K",
+      "reference_images": [],
+      "prompt": "Casual smartphone photo taken by a pet owner: a small, lean, athletic Jack Russell terrier sitting on an unmade bed with grey sheets, alert and happy, looking straight at the camera. Natural morning window light, ordinary bedroom, slightly imperfect framing, phone-camera look, realistic, not professional. No text, no watermark."
+    },
+    {
+      "n": 14,
+      "file": "hsx-review-04.jpg",
+      "used_in": "Review 4 (Illustrative photo)",
+      "real_pack": false,
+      "pipeline": "AI phone-style photo",
+      "model": "Kie.ai nano-banana (nano_banana_image)",
+      "aspect_ratio": "1:1",
+      "resolution": "1K",
+      "reference_images": [],
+      "prompt": "Casual smartphone photo taken by a pet owner: two small dogs, a Yorkshire terrier and a cream Pomeranian, cuddled together on a knitted blanket on a sofa, looking at the camera. Warm lamp light in the evening, ordinary living room, slightly imperfect framing, phone-camera look, realistic, not professional. No text, no watermark."
+    },
+    {
+      "n": 15,
+      "file": "hsx-review-05.jpg",
+      "used_in": "Review 5 (Illustrative photo)",
+      "real_pack": false,
+      "pipeline": "AI phone-style photo",
+      "model": "Kie.ai nano-banana (nano_banana_image)",
+      "aspect_ratio": "1:1",
+      "resolution": "1K",
+      "reference_images": [],
+      "prompt": "Casual smartphone photo taken by a pet owner: an adult black Labrador lying on a light wooden kitchen floor, head up, relaxed, looking at the camera. Natural daylight, ordinary kitchen cabinets behind, slightly imperfect framing, phone-camera look, realistic, not professional. No text, no watermark."
+    },
+    {
+      "n": 16,
+      "file": "hsx-review-06.jpg",
+      "used_in": "Review 6 (Illustrative photo)",
+      "real_pack": false,
+      "pipeline": "AI phone-style photo",
+      "model": "Kie.ai nano-banana (nano_banana_image)",
+      "aspect_ratio": "1:1",
+      "resolution": "1K",
+      "reference_images": [],
+      "prompt": "Casual smartphone photo taken by a pet owner: two medium-sized mixed-breed dogs, one brindle and one black-and-white, sitting politely side by side in a kitchen next to their stainless food bowls, waiting for dinner and looking up at the camera. Warm evening light, ordinary kitchen, slightly imperfect framing, phone-camera look, realistic, not professional. No text, no watermark."
+    },
+    {
+      "n": 17,
+      "file": "hsx-review-07.jpg",
+      "used_in": "Review 7 (Illustrative photo)",
+      "real_pack": false,
+      "pipeline": "AI phone-style photo",
+      "model": "Kie.ai nano-banana (nano_banana_image)",
+      "aspect_ratio": "1:1",
+      "resolution": "1K",
+      "reference_images": [],
+      "prompt": "Casual smartphone photo taken by a pet owner at night: an elderly geriatric dachshund with a grey muzzle and cloudy eyes curled on a plaid dog bed, head resting, looking calmly at the camera. Warm table-lamp light, ordinary bedroom corner, slightly grainy low-light phone-camera look, realistic, not professional. No text, no watermark."
+    },
+    {
+      "n": 18,
+      "file": "hsx-review-08.jpg",
+      "used_in": "Review 8 (Illustrative photo)",
+      "real_pack": false,
+      "pipeline": "AI phone-style photo",
+      "model": "Kie.ai nano-banana (nano_banana_image)",
+      "aspect_ratio": "1:1",
+      "resolution": "1K",
+      "reference_images": [],
+      "prompt": "Casual smartphone photo taken by a pet owner: close-up of a small tan chihuahua happily licking the open palm of a woman's hand, at home on a sofa. Natural indoor light, slightly imperfect framing and focus, phone-camera look, realistic, not professional. No text, no watermark."
+    },
+    {
+      "n": 19,
+      "file": "hsx-review-09.jpg",
+      "used_in": "Review 9 (Illustrative photo)",
+      "real_pack": false,
+      "pipeline": "AI phone-style photo",
+      "model": "Kie.ai nano-banana (nano_banana_image)",
+      "aspect_ratio": "1:1",
+      "resolution": "1K",
+      "reference_images": [],
+      "prompt": "Casual smartphone photo taken by a pet owner: two Cavalier King Charles spaniels, one blenheim and one tricolor, sitting side by side on a doormat inside a front entryway, tails wagging, waiting for guests. Natural daylight from the door, ordinary home entry with shoes and a coat rack, slightly imperfect framing, phone-camera look, realistic, not professional. No text, no watermark."
+    },
+    {
+      "n": 20,
+      "file": "hsx-review-10.jpg",
+      "used_in": "Review 10 (Illustrative photo)",
+      "real_pack": false,
+      "pipeline": "AI phone-style photo",
+      "model": "Kie.ai nano-banana (nano_banana_image)",
+      "aspect_ratio": "1:1",
+      "resolution": "1K",
+      "reference_images": [],
+      "prompt": "Casual smartphone photo taken by a pet owner: a small silky terrier sitting on a couch making a funny face, lips pulled back showing its little front teeth in a goofy grimace. Natural indoor light, ordinary living room, slightly imperfect framing, phone-camera look, realistic, humorous, not professional. No text, no watermark."
+    },
+    {
+      "n": 21,
+      "file": "(backdrop only)",
+      "used_in": "Empty plinth used by tools/bundle_composite.py for the three offer images",
+      "real_pack": false,
+      "pipeline": "AI backdrop, no product",
+      "model": "Kie.ai nano-banana (nano_banana_image)",
+      "aspect_ratio": "1:1",
+      "resolution": "2K",
+      "reference_images": [],
+      "prompt": "Empty premium studio set for a product packshot, with nothing on it: a long, low, pale travertine stone plinth placed horizontally across the frame against a warm cream seamless paper backdrop. Soft directional daylight from the upper left with a gentle dappled leaf shadow on the backdrop. The top surface of the plinth is completely empty and clearly visible. A single sprig of fresh mint lies at the far right edge of the plinth. Camera straight on at plinth-top height, slightly above, 85mm lens. Photorealistic, true-to-life stone texture, subtle grain. No products, no text, no watermark."
+    },
+    {
+      "n": 22,
+      "file": "hsx-daily-film.jpg",
+      "used_in": "Section 7, labelled Illustrative photo",
+      "real_pack": false,
+      "pipeline": "AI macro, no product",
+      "model": "Kie.ai nano-banana (nano_banana_image)",
+      "aspect_ratio": "4:5",
+      "resolution": "2K",
+      "reference_images": [],
+      "prompt": "Macro close-up photograph of a calm adult dog's mouth: a person's finger gently lifts the dog's upper lip, showing the canine tooth and premolars with a faint, natural soft yellowish film along the gumline, the kind that builds up between brushings. Healthy pink gums, clean and educational, not gross, no blood, no severe tartar. Soft daylight, shallow depth of field, warm neutral tones, true-to-life textures. Full-frame camera, 100mm macro lens. No text, no watermark."
+    },
+    {
+      "n": 23,
+      "file": "hsx-spray-in-hand.jpg",
+      "used_in": "Gallery 2, step 2",
+      "real_pack": true,
+      "pipeline": "AI scene from the real pack photo, then tools/restore_label.py warps the real label faces back on (bottle only)",
+      "model": "Kie.ai nano-banana (nano_banana_image)",
+      "aspect_ratio": "1:1",
+      "resolution": "2K",
+      "reference_images": [
+        "https://cdn.shopify.com/s/files/1/0849/3832/6232/files/hsx-pack-white.jpg?v=1796529188"
+      ],
+      "prompt": "Use the spray bottle from the reference image exactly as it is: a white pump-spray bottle with a sunflower-yellow label. Reproduce its shape, colors, proportions, cartoon dog illustrations and every word of label text exactly; do not redesign, restyle or misspell anything, and do not show the carton.\n\nScene: a close, candid photograph in a bright kitchen. A woman's left hand gently lifts the upper lip of a calm, relaxed golden doodle sitting on the floor, while her right hand holds the white spray bottle upright about 10 centimeters from the side of the dog's mouth, the label facing the camera, index finger resting on the pump. The dog looks content and patient. Soft window daylight from the left, natural hand anatomy with five fingers on each hand, realistic grip, cream and oak tones. Full-frame camera, 50mm lens, f/3.2, shallow depth of field focused on the bottle and mouth. Photorealistic, true-to-life fur, skin and plastic, subtle grain. No added text, no watermark."
+    },
+    {
+      "n": 24,
+      "file": "hsx-cat-lap.jpg",
+      "used_in": "Section 19, labelled Illustrative photo",
+      "real_pack": false,
+      "pipeline": "AI lifestyle, no product",
+      "model": "Kie.ai nano-banana (nano_banana_image)",
+      "aspect_ratio": "1:1",
+      "resolution": "1K",
+      "reference_images": [],
+      "prompt": "Calm lifestyle photograph. A relaxed grey tabby cat rests on the lap of a woman in a cream sweater on a linen sofa, the cat looking up at her as she smiles down and strokes its cheek. Soft window light, warm cream and oak palette, cozy and quiet. Full-frame camera, 50mm lens, f/2.2, shallow depth of field, true-to-life fur and skin, subtle film grain. No text, no logos, no watermark."
+    },
+    {
+      "n": 25,
+      "file": "hsx-couple-labradoodle.jpg",
+      "used_in": "Section 13, labelled Illustrative photo",
+      "real_pack": false,
+      "pipeline": "AI lifestyle, no product",
+      "model": "Kie.ai nano-banana (nano_banana_image)",
+      "aspect_ratio": "16:9",
+      "resolution": "2K",
+      "reference_images": [],
+      "prompt": "Joyful lifestyle photograph. A couple in their 30s sits on the floor of a bright, minimal living room with cream walls and a natural-oak floor, both kissing the top of the head of their happy cream-colored labradoodle from each side, the dog grinning with its tongue out. Soft morning light, warm cream and oat palette with a mustard-yellow cushion. Candid, warm, full of love. Full-frame camera, 35mm lens, f/2.5, shallow depth of field, true-to-life skin and fur, subtle film grain. No text, no logos, no watermark."
+    },
+    {
+      "n": 26,
+      "file": "hsx-after-nose-to-nose.jpg",
+      "used_in": "Section 11 after (edit of #5, same man and dog)",
+      "real_pack": false,
+      "pipeline": "AI edit, no product",
+      "model": "Kie.ai nano-banana (nano_banana_image)",
+      "aspect_ratio": "4:5",
+      "resolution": "2K",
+      "reference_images": [
+        "https://tempfile.aiquickdraw.com/models/nano-banana-2/9be61bf6-2b79-46ab-bc73-79e65b3ebdd0.jpg"
+      ],
+      "prompt": "Edit this photograph. Keep the exact same man, the same tricolor beagle mix, the same sofa, room, lamp, framing, camera angle and warm lighting. Change only the moment: the man is now relaxed and laughing, eyes crinkled, leaning his face toward the dog with their noses almost touching, one hand stroking the dog's neck, clearly comfortable being close. The beagle is calm and happy, tail relaxed. Candid, warm, true to life. Photorealistic, same film grain. No text, no watermark."
+    },
+    {
+      "n": 27,
+      "file": "hsx-step-3-reward.jpg",
+      "used_in": "Step 3 (edit of #23, bottle removed)",
+      "real_pack": false,
+      "pipeline": "AI edit, no product",
+      "model": "Kie.ai nano-banana (nano_banana_image)",
+      "aspect_ratio": "1:1",
+      "resolution": "2K",
+      "reference_images": [
+        "https://tempfile.aiquickdraw.com/as/43ea16f8cc157fb630b63b80ffc3a6b7_1796529326163.jpeg"
+      ],
+      "prompt": "Edit this photograph. Keep the exact same golden doodle, the same kitchen, lighting, framing and camera angle. Remove the spray bottle and the hand holding it entirely. Change the moment: the woman's open hand now offers the dog a small bone-shaped biscuit treat on her flat palm, and the dog, happy and relaxed with a soft open-mouthed smile, leans toward it. Warm, rewarding, candid. Photorealistic, same film grain. No text, no watermark."
+    },
+    {
+      "n": 28,
+      "file": "hsx-step-1-lift.jpg",
+      "used_in": "Gallery 6, step 1 (edit of #23, bottle removed)",
+      "real_pack": false,
+      "pipeline": "AI edit, no product",
+      "model": "Kie.ai nano-banana (nano_banana_image)",
+      "aspect_ratio": "1:1",
+      "resolution": "2K",
+      "reference_images": [
+        "https://tempfile.aiquickdraw.com/as/43ea16f8cc157fb630b63b80ffc3a6b7_1796529326163.jpeg"
+      ],
+      "prompt": "Edit this photograph. Keep the exact same golden doodle, the same kitchen, lighting, framing and camera angle. Remove the spray bottle and the right hand holding it entirely. Keep only the woman's left hand, which now gently lifts the side of the dog's upper lip with two fingers to show the side teeth, the dog calm, relaxed and patient, eyes soft, not snarling. Friendly, gentle, candid. Photorealistic, same film grain. No text, no watermark."
+    },
+    {
+      "n": 29,
+      "file": null,
+      "used_in": "Rejected: AI re-drew the three-pack labels; replaced by a bundle_composite.py composite",
+      "real_pack": true,
+      "pipeline": "AI scene from the real pack photo",
+      "model": "Kie.ai nano-banana (nano_banana_image)",
+      "aspect_ratio": "1:1",
+      "resolution": "2K",
+      "reference_images": [
+        "https://cdn.shopify.com/s/files/1/0849/3832/6232/files/hsx-pack-white.jpg?v=1796529188"
+      ],
+      "prompt": "Use the product in the reference image exactly as it is: a white pump-spray bottle with a sunflower-yellow label and its matching sunflower-yellow carton box. Reproduce the product's shape, colors, proportions, cartoon dog illustrations and every word of label text exactly as in the reference; do not redesign, restyle, translate or misspell anything.\n\nScene: a premium studio packshot of a three-bottle set. Three identical cartons stand upright in a neat row on a long pale travertine stone plinth, all facing the camera straight on, and three identical bottles stand in a row directly in front of them, each bottle slightly offset to the left of its carton so every label stays readable. Warm cream seamless paper backdrop with a soft dappled leaf shadow. Soft directional daylight from the upper left, physically correct soft shadows falling to the right, crisp dark contact shadows under every item. A sprig of fresh mint on the plinth at the far right. Camera straight on at product height, 85mm lens, the group centered and filling about 70 percent of the frame width. Photorealistic high-end packshot, subtle grain. No added text, no watermark."
+    },
+    {
+      "n": 30,
+      "file": null,
+      "used_in": "Rejected: AI re-drew the five-pack labels; replaced by a bundle_composite.py composite",
+      "real_pack": true,
+      "pipeline": "AI scene from the real pack photo",
+      "model": "Kie.ai nano-banana (nano_banana_image)",
+      "aspect_ratio": "1:1",
+      "resolution": "2K",
+      "reference_images": [
+        "https://cdn.shopify.com/s/files/1/0849/3832/6232/files/hsx-pack-white.jpg?v=1796529188"
+      ],
+      "prompt": "Use the product in the reference image exactly as it is: a white pump-spray bottle with a sunflower-yellow label and its matching sunflower-yellow carton box. Reproduce the product's shape, colors, proportions, cartoon dog illustrations and every word of label text exactly as in the reference; do not redesign, restyle, translate or misspell anything.\n\nScene: a premium studio packshot of a five-bottle set. Five identical cartons stand upright in a neat row on a long pale travertine stone plinth, all facing the camera straight on, and five identical bottles stand in a row directly in front of them, each bottle slightly offset to the left of its carton so every label stays readable. Warm cream seamless paper backdrop with a soft dappled leaf shadow. Soft directional daylight from the upper left, physically correct soft shadows falling to the right, crisp dark contact shadows under every item. Camera straight on at product height, 85mm lens, the group centered and filling about 85 percent of the frame width. Photorealistic high-end packshot, subtle grain. No added text, no watermark."
+    }
+  ],
+  "composites": [
+    {
+      "n": "C1",
+      "file": "hsx-offer-1-bottle.jpg",
+      "used_in": "Offer card 1, quantity-break image",
+      "real_pack": true,
+      "pipeline": "tools/bundle_composite.py: real pack cutouts on the #21 plinth, layout single",
+      "prompt": null
+    },
+    {
+      "n": "C2",
+      "file": "hsx-offer-3-bottles.jpg",
+      "used_in": "Offer card 2, gallery 7",
+      "real_pack": true,
+      "pipeline": "tools/bundle_composite.py, layout three",
+      "prompt": null
+    },
+    {
+      "n": "C3",
+      "file": "hsx-offer-5-bottles.jpg",
+      "used_in": "Offer card 3",
+      "real_pack": true,
+      "pipeline": "tools/bundle_composite.py, layout five",
+      "prompt": null
+    },
+    {
+      "n": "R1",
+      "file": "hsx-pack-white.jpg",
+      "used_in": "Gallery 8, section 12, reference image for every product prompt",
+      "real_pack": true,
+      "pipeline": "The supplied real pack photo, flattened on white. No AI.",
+      "prompt": null
+    }
+  ],
+  "generations_v2": [
+    {
+      "n": "n1_hero_sun",
+      "file": "n1_hero_sun.jpg",
+      "kie_task_id": "7373ebdbf9645f8c2b730500856c1aa6",
+      "used_in": "Not used (superseded by n1b)",
+      "real_pack": true,
+      "pipeline": "AI scene from the real pack photo",
+      "model": "Kie.ai nano-banana (nano_banana_image)",
+      "aspect_ratio": "1:1",
+      "resolution": "2K",
+      "reference_images": [
+        "https://cdn.shopify.com/s/files/1/0849/3832/6232/files/hsx-pack-white.jpg?v=1796529188"
+      ],
+      "prompt": "Use the product in the reference image exactly as it is: a white pump-spray bottle with a sunflower-yellow label and its matching sunflower-yellow carton box. Reproduce the product's shape, colors, proportions, cartoon dog illustrations and every word of label text exactly as in the reference; do not redesign, restyle, translate or misspell anything, and do not add any other bottle or box.\n\nScene: a premium e-commerce studio product photograph. The bottle stands upright in front, slightly left of center, and the carton stands just behind it to the right, both facing the camera straight on, placed on a low round cream-colored stone pedestal. The background is a smooth seamless warm sunflower-yellow paper sweep (#F5B400 tone), slightly lighter at the top. A few fresh green mint sprigs and a small scatter of loose green tea leaves lie on the pedestal at the front edge. Soft large key light from the upper left, gentle fill, crisp realistic contact shadows on the pedestal, subtle reflection on the bottle. The product group occupies the lower 60 percent of the frame, leaving clean empty yellow space across the top third for a headline. Camera at product height, 85mm lens, f/8, everything sharp. Photorealistic, high-end beauty-brand look. No added text, no logos other than the product's own, no watermark."
+    },
+    {
+      "n": "n2_flinch",
+      "file": "n2_flinch.jpg",
+      "kie_task_id": "7edd0c291427e6a6e7abb630f5de30ba",
+      "used_in": "Not used (superseded by n2b)",
+      "real_pack": false,
+      "pipeline": "AI scene",
+      "model": "Kie.ai nano-banana (nano_banana_image)",
+      "aspect_ratio": "1:1",
+      "resolution": "2K",
+      "reference_images": [],
+      "prompt": "A candid, warm lifestyle photograph in a bright, modern apartment living room in the morning. A woman in her early 30s with dark curly hair, wearing a soft oatmeal knit sweater, sits on a light sofa. Her smooth-coated miniature dachshund (red coat) stands on her lap with its front paws on her chest, stretching up eagerly to lick her face. She leans her head back and away, eyes squeezed half shut, nose scrunched, lips pressed together, holding her breath, one hand raised halfway as if to say \"not now\", but she is still affectionate and not angry. The dog looks happy and loving. Natural window light from the right, soft shadows, cream, sage and oak tones. Full-frame camera, 35mm lens, f/2.8, focus on both faces. Photorealistic, true-to-life fur and skin, natural hands with five fingers, subtle grain. No text, no watermark."
+    },
+    {
+      "n": "n3_tea",
+      "file": "n3_tea.jpg",
+      "kie_task_id": "14a2483831864b7bee049de2b17641a1",
+      "used_in": "Slide 4 and the mechanism ingredient card (hsx-ing-green-tea.jpg)",
+      "real_pack": false,
+      "pipeline": "AI scene",
+      "model": "Kie.ai nano-banana (nano_banana_image)",
+      "aspect_ratio": "1:1",
+      "resolution": "2K",
+      "reference_images": [],
+      "prompt": "Premium ingredient still-life photograph for a natural oral-care brand: a small, loose heap of fresh, vivid green Camellia sinensis tea leaves (young two-leaf-and-a-bud tips, glossy, with tiny water droplets) resting on a smooth pale cream surface, with a few dried rolled green tea leaves scattered in front. Plain warm cream background (#FFF8E8 tone), soft daylight from the upper left, gentle natural shadow, macro detail of leaf veins. The subject is centered with generous empty space around it. Overhead three-quarter angle, 100mm macro lens, f/5.6. Photorealistic, clean, editorial. No text, no props other than leaves, no watermark."
+    },
+    {
+      "n": "n4_ferment",
+      "file": "n4_ferment.jpg",
+      "kie_task_id": "164ae05e6657f0e288a2b907cb8d3875",
+      "used_in": "Slide 4 and the mechanism ingredient card (hsx-ing-lactobacillus-ferment.jpg)",
+      "real_pack": false,
+      "pipeline": "AI scene",
+      "model": "Kie.ai nano-banana (nano_banana_image)",
+      "aspect_ratio": "1:1",
+      "resolution": "2K",
+      "reference_images": [],
+      "prompt": "Premium ingredient still-life photograph for a natural oral-care brand, representing a Lactobacillus ferment: a small clear borosilicate glass dish (like a shallow laboratory dish) holding a milky, slightly translucent, creamy-white fermented liquid, with a slim glass dropper pipette resting across the rim and one drop falling. Beside it, a tiny glass vial of the same milky ferment. Everything sits on a smooth pale cream surface against a plain warm cream background (#FFF8E8 tone). Soft daylight from the upper left, delicate caustic light through the glass, gentle shadows. Centered subject with generous empty space around it. Three-quarter angle, 100mm macro lens, f/5.6. Photorealistic, clean, scientific yet natural, editorial. No text, no labels, no watermark."
+    },
+    {
+      "n": "n5_mint",
+      "file": "n5_mint.jpg",
+      "kie_task_id": "f7c8837669b5c69d6507fc2e696efe0b",
+      "used_in": "Slide 4 and the mechanism ingredient card (hsx-ing-mint-menthol.jpg)",
+      "real_pack": false,
+      "pipeline": "AI scene",
+      "model": "Kie.ai nano-banana (nano_banana_image)",
+      "aspect_ratio": "1:1",
+      "resolution": "2K",
+      "reference_images": [],
+      "prompt": "Premium ingredient still-life photograph for a natural oral-care brand: a few fresh, bright green peppermint sprigs with crisp leaves, next to a small cream ceramic dish holding clear, colorless, needle-like menthol crystals that sparkle in the light. A couple of crystals and one mint leaf lie loose in front. Smooth pale cream surface and plain warm cream background (#FFF8E8 tone). Soft daylight from the upper left, gentle shadows, a cool fresh feeling. Centered subject with generous empty space around it. Three-quarter angle, 100mm macro lens, f/5.6. Photorealistic, clean, editorial. No text, no watermark."
+    },
+    {
+      "n": "n6_lift",
+      "file": "n6_lift.jpg",
+      "kie_task_id": "a3123588685e7e0de72f42276045f816",
+      "used_in": "Slide 5, step 1 (lift the lip)",
+      "real_pack": false,
+      "pipeline": "AI scene",
+      "model": "Kie.ai nano-banana (nano_banana_image)",
+      "aspect_ratio": "3:4",
+      "resolution": "2K",
+      "reference_images": [],
+      "prompt": "A close, candid photograph in a bright, airy living room with a cream rug. A calm, happy brindle French bulldog sits facing slightly left. A person's hand (only the hand and forearm visible, light skin, short clean nails, a thin silver ring) gently lifts one side of the dog's upper lip with the thumb, showing the side teeth and pink gumline. The dog is relaxed and patient, eyes soft, not stressed. Soft window daylight from the left, cream and oak tones, shallow depth of field focused on the dog's mouth and the hand. Full-frame camera, 50mm lens, f/2.8. Photorealistic, true-to-life fur, natural hand anatomy with five fingers, subtle grain. No text, no watermark."
+    },
+    {
+      "n": "n7_spray",
+      "file": "n7_spray.jpg",
+      "kie_task_id": "edf9f34e7b007edfb908878f737651e2",
+      "used_in": "Slide 5, step 2 (1–2 sprays), as n7_spray_fix.jpg",
+      "real_pack": true,
+      "pipeline": "AI scene from the real pack photo, then tools/restore_label.py <real pack> n7_spray.jpg n7_spray_fix.jpg bottle",
+      "model": "Kie.ai nano-banana (nano_banana_image)",
+      "aspect_ratio": "3:4",
+      "resolution": "2K",
+      "reference_images": [
+        "https://cdn.shopify.com/s/files/1/0849/3832/6232/files/hsx-pack-white.jpg?v=1796529188"
+      ],
+      "prompt": "Use the spray bottle from the reference image exactly as it is: a white pump-spray bottle with a sunflower-yellow label. Reproduce its shape, colors, proportions, cartoon dog illustrations and every word of label text exactly; do not redesign, restyle or misspell anything, and do not show the carton.\n\nScene: a close, candid photograph in a bright, airy living room with a cream rug. A calm, happy brindle French bulldog sits facing slightly left. A person's left hand gently lifts one side of the dog's upper lip, while the right hand holds the white spray bottle upright about 10 centimeters from the side of the dog's mouth, label facing the camera, index finger on the pump, a fine, soft mist just leaving the nozzle toward the side teeth. The dog is relaxed and patient. Only hands and forearms of the person are visible (light skin, a thin silver ring). Soft window daylight from the left, cream and oak tones, shallow depth of field focused on the bottle and mouth. Full-frame camera, 50mm lens, f/3.2. Photorealistic, true-to-life fur and plastic, natural hand anatomy with five fingers on each hand, subtle grain. No added text, no watermark."
+    },
+    {
+      "n": "n8_reward",
+      "file": "n8_reward.jpg",
+      "kie_task_id": "32c817baa3c5ea164836f625492a9cf1",
+      "used_in": "Slide 5, step 3 (praise and reward)",
+      "real_pack": false,
+      "pipeline": "AI scene",
+      "model": "Kie.ai nano-banana (nano_banana_image)",
+      "aspect_ratio": "3:4",
+      "resolution": "2K",
+      "reference_images": [],
+      "prompt": "A close, candid photograph in a bright, airy living room with a cream rug. A happy brindle French bulldog sits, looking up adoringly, gently taking a small round treat from a person's open flat palm. The person's other hand rests softly on the dog's chest in praise. Only hands and forearms of the person are visible (light skin, a thin silver ring). The dog looks delighted, ears relaxed, tongue just visible. Soft window daylight from the left, cream and oak tones, shallow depth of field focused on the dog's face and the treat. Full-frame camera, 50mm lens, f/2.8. Photorealistic, true-to-life fur, natural hand anatomy with five fingers, subtle grain. No text, no watermark."
+    },
+    {
+      "n": "n9_porch",
+      "file": "n9_porch.jpg",
+      "kie_task_id": "013ebe2413e76c22b787b201249dd4a9",
+      "used_in": "Slide 9 (what to expect), labelled Illustrative photo",
+      "real_pack": false,
+      "pipeline": "AI scene",
+      "model": "Kie.ai nano-banana (nano_banana_image)",
+      "aspect_ratio": "1:1",
+      "resolution": "2K",
+      "reference_images": [],
+      "prompt": "A joyful, candid lifestyle photograph on a sunny wooden back porch in late-afternoon golden light. A man in his mid 30s with a short beard, wearing a faded denim shirt, sits on the porch steps laughing with his eyes closed as his black Labrador retriever mix leans in and gives him a big lick on the cheek. He hugs the dog with one arm, leaning into the kiss, completely relaxed and happy. Warm backlight rim on the fur, soft green garden bokeh behind. Full-frame camera, 50mm lens, f/2.2, focus on both faces. Photorealistic, true-to-life fur and skin, natural hands with five fingers, subtle grain. No text, no watermark."
+    },
+    {
+      "n": "n1b_hero_sun",
+      "file": "n1b_hero_sun.jpg",
+      "kie_task_id": "a277e1426c29285b4e1c48fd66a0b484",
+      "used_in": "Slide 1 (hero), as n1b_hero_sun_fix.jpg",
+      "real_pack": true,
+      "pipeline": "AI scene from the real pack photo, then tools/restore_label.py <real pack> n1b_hero_sun.jpg n1b_hero_sun_fix.jpg bottle,carton",
+      "model": "Kie.ai nano-banana (nano_banana_image)",
+      "aspect_ratio": "1:1",
+      "resolution": "2K",
+      "reference_images": [
+        "https://cdn.shopify.com/s/files/1/0849/3832/6232/files/hsx-pack-white.jpg?v=1796529188"
+      ],
+      "prompt": "Use the product in the reference image exactly as it is: a white pump-spray bottle with a sunflower-yellow label and its matching sunflower-yellow carton box. Reproduce the product's shape, colors, proportions, cartoon dog illustrations and every word of label text exactly as in the reference; do not redesign, restyle, translate or misspell anything, and do not add any other bottle or box.\n\nScene: a wide premium e-commerce studio product photograph with lots of empty space. The bottle stands upright in front, slightly left of center, and the carton stands just behind it to the right, both facing the camera straight on, on a low round cream travertine pedestal. The product group is SMALL in the frame: it occupies only the bottom-center area, its top edge no higher than the vertical middle of the image, and the pedestal sits near the bottom edge. The entire upper half of the image is clean, empty, evenly lit, smooth seamless sunflower-yellow paper (#F5B400 tone), slightly lighter near the top, with no objects, shadows or texture, ready for a headline. A few fresh mint sprigs and loose green tea leaves lie on the pedestal at the front. Soft large key light from the upper left, crisp realistic contact shadows on the pedestal. Camera at product height, 70mm lens, f/8, everything sharp. Photorealistic, high-end beauty-brand look. No added text, no watermark."
+    },
+    {
+      "n": "n2b_flinch",
+      "file": "n2b_flinch.jpg",
+      "kie_task_id": "77b9968fd6beb8d45a5607fe5f3d2b61",
+      "used_in": "Slide 2 (problem: kiss distance), labelled Illustrative photo",
+      "real_pack": false,
+      "pipeline": "AI scene",
+      "model": "Kie.ai nano-banana (nano_banana_image)",
+      "aspect_ratio": "1:1",
+      "resolution": "2K",
+      "reference_images": [],
+      "prompt": "A candid, slightly humorous lifestyle photograph in a bright modern apartment living room. A woman in her early 30s with dark curly hair, wearing a soft oatmeal knit sweater, sits on a light sofa. Her red smooth-coated miniature dachshund stands on her lap, front paws on her chest, stretching its open mouth toward her face to lick her. She recoils: her head is turned sharply away to the side, her face grimacing with eyes squeezed shut and lips clamped tight, and with one hand she pinches her own nose shut because of the dog's bad breath, while her other arm still holds the dog lovingly. Her expression clearly says \"your breath is too much\", playful, not angry. The dog looks happy and oblivious. Natural window light from the right, cream, sage and oak tones. Full-frame camera, 35mm lens, f/2.8, focus on both faces. Photorealistic, true-to-life fur and skin, natural hands with five fingers, subtle grain. No text, no watermark."
+    }
+  ],
+  "composites_v2": [
+    {
+      "n": "S1",
+      "file": "hsx-slide-01-*.jpg",
+      "used_in": "Hero carousel slide 1",
+      "pipeline": "build/slides.py: 1080 px HTML canvas (Poppins, brand colours, the logo SVGs), Kie photos above and the real pack cutout, rendered by Chromium at 1.5x to 1620 px JPG",
+      "prompt": null
+    },
+    {
+      "n": "S2",
+      "file": "hsx-slide-02-*.jpg",
+      "used_in": "Hero carousel slide 2",
+      "pipeline": "build/slides.py: 1080 px HTML canvas (Poppins, brand colours, the logo SVGs), Kie photos above and the real pack cutout, rendered by Chromium at 1.5x to 1620 px JPG",
+      "prompt": null
+    },
+    {
+      "n": "S3",
+      "file": "hsx-slide-03-*.jpg",
+      "used_in": "Hero carousel slide 3",
+      "pipeline": "build/slides.py: 1080 px HTML canvas (Poppins, brand colours, the logo SVGs), Kie photos above and the real pack cutout, rendered by Chromium at 1.5x to 1620 px JPG",
+      "prompt": null
+    },
+    {
+      "n": "S4",
+      "file": "hsx-slide-04-*.jpg",
+      "used_in": "Hero carousel slide 4",
+      "pipeline": "build/slides.py: 1080 px HTML canvas (Poppins, brand colours, the logo SVGs), Kie photos above and the real pack cutout, rendered by Chromium at 1.5x to 1620 px JPG",
+      "prompt": null
+    },
+    {
+      "n": "S5",
+      "file": "hsx-slide-05-*.jpg",
+      "used_in": "Hero carousel slide 5",
+      "pipeline": "build/slides.py: 1080 px HTML canvas (Poppins, brand colours, the logo SVGs), Kie photos above and the real pack cutout, rendered by Chromium at 1.5x to 1620 px JPG",
+      "prompt": null
+    },
+    {
+      "n": "S6",
+      "file": "hsx-slide-06-*.jpg",
+      "used_in": "Hero carousel slide 6",
+      "pipeline": "build/slides.py: 1080 px HTML canvas (Poppins, brand colours, the logo SVGs), Kie photos above and the real pack cutout, rendered by Chromium at 1.5x to 1620 px JPG",
+      "prompt": null
+    },
+    {
+      "n": "S7",
+      "file": "hsx-slide-07-*.jpg",
+      "used_in": "Hero carousel slide 7",
+      "pipeline": "build/slides.py: 1080 px HTML canvas (Poppins, brand colours, the logo SVGs), Kie photos above and the real pack cutout, rendered by Chromium at 1.5x to 1620 px JPG",
+      "prompt": null
+    },
+    {
+      "n": "S8",
+      "file": "hsx-slide-08-*.jpg",
+      "used_in": "Hero carousel slide 8",
+      "pipeline": "build/slides.py: 1080 px HTML canvas (Poppins, brand colours, the logo SVGs), Kie photos above and the real pack cutout, rendered by Chromium at 1.5x to 1620 px JPG",
+      "prompt": null
+    },
+    {
+      "n": "S9",
+      "file": "hsx-slide-09-*.jpg",
+      "used_in": "Hero carousel slide 9",
+      "pipeline": "build/slides.py: 1080 px HTML canvas (Poppins, brand colours, the logo SVGs), Kie photos above and the real pack cutout, rendered by Chromium at 1.5x to 1620 px JPG",
+      "prompt": null
+    },
+    {
+      "n": "S10",
+      "file": "hsx-slide-10-*.jpg",
+      "used_in": "Hero carousel slide 10",
+      "pipeline": "build/slides.py: 1080 px HTML canvas (Poppins, brand colours, the logo SVGs), Kie photos above and the real pack cutout, rendered by Chromium at 1.5x to 1620 px JPG",
+      "prompt": null
+    },
+    {
+      "n": "B1-B4",
+      "file": "hsx-bonus-*.jpg",
+      "used_in": "Kit section (15b) covers",
+      "pipeline": "build/bonuses.py: each PDF's cover rendered at 1200 x 1553; the mystery bonus uses a sealed cover so the surprise stays hidden",
+      "prompt": null
+    }
+  ],
+  "generations_v4": [
+    {
+      "n": "v4_before",
+      "file": "v4_before.jpg",
+      "shopify_file": "hsx-v4-before-couch.jpg",
+      "kie_task_id": "e3313f1db6328d261df58152a6065bde",
+      "used_in": "Before/after section (before) and slide 8",
+      "used": true,
+      "real_pack": false,
+      "pipeline": "AI scene",
+      "model": "Kie.ai nano-banana (nano_banana_image)",
+      "aspect_ratio": "4:5",
+      "resolution": "2K",
+      "reference_images": [],
+      "prompt": "An unposed, real-life smartphone photo, the kind a friend snaps without warning. Evening at home in an ordinary lived-in living room: a woman in her late 30s with shoulder-length light brown hair loosely tied back, wearing a faded burgundy hoodie and grey sweatpants, sits sideways on a worn tan fabric couch with a crumpled throw blanket. Her medium-size scruffy wheaten terrier mix with a shaggy beard climbs onto her lap, front paws on her shoulder, and pushes its open mouth toward her face to give her a kiss. She leans back and turns her face away, eyes squeezed shut, nose wrinkled, lips pressed tight, holding her breath, one palm half-raised toward the dog, a reluctant awkward smile. Warm yellow light from a single floor lamp, a TV glow on one side, a coffee table with a mug and a remote in the foreground slightly out of focus. Shot on an iPhone at arm's length from a slightly high angle, natural available light, mild digital noise, slightly imperfect framing with the couch arm cut off at the edge, a touch of motion blur on the dog's wagging tail. Real skin texture with pores and fine lines, natural flyaway hairs, no makeup glam, no retouching, no studio lighting, not a stock photo, not cinematic. No text, no watermark, no logos."
+    },
+    {
+      "n": "v4_after",
+      "file": "v4_after.jpg",
+      "shopify_file": "hsx-v4-after-porch.jpg",
+      "kie_task_id": "387fc8e669a28430c353ea4cb21c2174",
+      "used_in": "Before/after section (after) and slide 8; same woman and dog as v4_before, new clothes, place and camera angle",
+      "used": true,
+      "real_pack": false,
+      "pipeline": "AI scene, edited from v4_before as reference",
+      "model": "Kie.ai nano-banana (nano_banana_image)",
+      "aspect_ratio": "4:5",
+      "resolution": "2K",
+      "reference_images": [
+        "Kie output of an earlier generation (temporary URL)"
+      ],
+      "prompt": "Use the woman and the dog from the reference photo: the same woman (same face, same light brown hair, same age) and the same scruffy wheaten terrier mix with the shaggy beard. This is a different day and a completely different photo: a bright Saturday morning on the wooden back-porch steps of her house, green garden softly behind. She now wears a light-wash denim shirt over a plain white t-shirt and blue jeans, hair down and a little messy, no makeup. She sits on the top step; the dog stands between her knees and licks her cheek right next to her nose, and she leans IN toward the dog, laughing for real with her eyes crinkled and mouth open, one hand scratching the dog's chest. Candid smartphone photo taken by someone crouching a few steps below, a lower angle than before and a tighter, horizontal-leaning crop, natural morning sunlight with soft shadows, a little lens flare, mild phone-camera noise, slightly imperfect framing, real skin texture with pores, fine lines and freckles, natural flyaway hairs, real wet dog fur. Not retouched, not studio, not a stock photo, not cinematic. No text, no watermark, no logos."
+    },
+    {
+      "n": "v4_lift",
+      "file": "v4_lift.jpg",
+      "shopify_file": null,
+      "kie_task_id": "722981724c4bfc9b1fde819bd74f4234",
+      "used_in": "Not used: the lifted lip read as a snarl; redone gentler as v4_lift2",
+      "used": false,
+      "real_pack": false,
+      "pipeline": "AI scene",
+      "model": "Kie.ai nano-banana (nano_banana_image)",
+      "aspect_ratio": "4:5",
+      "resolution": "2K",
+      "reference_images": [],
+      "prompt": "A close-up real-life photograph taken in a bright home kitchen with daylight from a window. Tight side-profile framing of a calm adult yellow Labrador retriever's muzzle, filling most of the frame. A woman's hand with short natural unpainted nails gently lifts the dog's upper lip at the side with two fingers, exposing the side teeth: the large canine and the premolars along the gumline, healthy pink gums, natural slightly off-white teeth, a tiny bit of drool, real whiskers and wet black nose. The dog stays relaxed with soft eyes looking ahead. Shot on a modern phone in portrait mode at close range, 1:1 natural colours, shallow depth of field with the kitchen cabinets softly blurred behind, real fur texture, true-to-life detail, not glossy, not retouched, not cinematic. Educational and gentle, nothing gross, no blood. No product in the frame. No text, no watermark, no logos."
+    },
+    {
+      "n": "v4_lift2",
+      "file": "v4_lift2.jpg",
+      "shopify_file": "hsx-v4-step-1-lift.jpg",
+      "kie_task_id": "53991352d155cd782ec455f677f0e233",
+      "used_in": "How to use, step 1 (lift the lip), and slide 7",
+      "used": true,
+      "real_pack": false,
+      "pipeline": "AI scene",
+      "model": "Kie.ai nano-banana (nano_banana_image)",
+      "aspect_ratio": "4:5",
+      "resolution": "2K",
+      "reference_images": [],
+      "prompt": "A close-up real-life photograph in a bright home kitchen with soft daylight from a window. Side-profile framing of a calm, happy adult yellow Labrador retriever sitting, its head filling most of the frame, mouth relaxed and CLOSED. A woman's hand with short natural nails rests gently under the dog's chin while her thumb lifts just the side of the upper lip a little, near the corner of the mouth, uncovering only the back teeth along the gumline: a few premolars and a molar, healthy pink gum line, natural slightly off-white teeth. Only the side lip is lifted; the front of the mouth stays closed and relaxed, no bared front teeth, no snarl. The dog looks calm and content with soft eyes and slightly relaxed ears. Shot on a modern phone at close range, natural colours, shallow depth of field, kitchen cabinets softly blurred behind, real fur texture and whiskers, true-to-life detail, not glossy, not retouched. Gentle and educational, nothing gross. No product in frame. No text, no watermark, no logos."
+    },
+    {
+      "n": "v4_spray",
+      "file": "v4_spray.jpg",
+      "shopify_file": null,
+      "kie_task_id": "0f48241d003fd5a3a0762774c3adb195",
+      "used_in": "Not used: it repeated the lift photo's framing; redone from above and behind as v4_spray2",
+      "used": false,
+      "real_pack": false,
+      "pipeline": "AI scene + pack reference",
+      "model": "Kie.ai nano-banana (nano_banana_image)",
+      "aspect_ratio": "4:5",
+      "resolution": "2K",
+      "reference_images": [
+        "Kie output of an earlier generation (temporary URL)",
+        "https://cdn.shopify.com/s/files/1/0849/3832/6232/files/hsx-pack-white.jpg?v=1796529188"
+      ],
+      "prompt": "Photorealistic candid smartphone photo, extreme close-up macro of the SAME yellow labrador from the first reference image, in the same warm home kitchen, but the camera is now at a lower angle from the dog's left side, very close to the muzzle. One hand gently lifts the side of the dog's upper lip with a thumb (calm, relaxed dog, mouth mostly closed, only the side back teeth visible). The other hand holds the small white spray bottle from the second reference image (white bottle with black and yellow label, white spray pump, exactly as in the reference) about 3 cm from the side of the mouth, finger pressing the pump, a fine soft visible mist landing on the back teeth and gumline. Natural window light, shallow depth of field, slight motion softness, real fur texture and whiskers, no text overlays, no watermark. The dog looks calm and relaxed, eyes soft, not snarling, not showing aggression. Vertical framing."
+    },
+    {
+      "n": "v4_spray2",
+      "file": "v4_spray2.jpg",
+      "shopify_file": "hsx-v4-step-2-spray.jpg",
+      "kie_task_id": "b8b6444a7b95ab58b9e0bf115553a0e9",
+      "used_in": "How to use, step 2 (spray), and slide 7, after tools/restore_label.py pasted the real label back onto the bottle (v4_spray2_fix.jpg)",
+      "used": true,
+      "real_pack": true,
+      "pipeline": "AI scene + pack reference, then the real label restored",
+      "model": "Kie.ai nano-banana (nano_banana_image)",
+      "aspect_ratio": "4:5",
+      "resolution": "2K",
+      "reference_images": [
+        "Kie output of an earlier generation (temporary URL)",
+        "https://cdn.shopify.com/s/files/1/0849/3832/6232/files/hsx-pack-white.jpg?v=1796529188"
+      ],
+      "prompt": "Photorealistic candid smartphone macro photo, a completely NEW camera angle: shot from above and slightly behind the head of the SAME yellow labrador from the first reference image, looking down along the side of its muzzle (we see the top of the head, one ear, and the side of the mouth in the foreground). The owner's left thumb gently lifts the side of the upper lip just enough to show the side back teeth and pink gumline; the dog is calm, mouth closed. The owner's right hand holds the small spray bottle from the second reference image (white pump cap, yellow-and-white label reading HOUSUEIOAE PET TOOTH CLEANING SPRAY, exactly as the reference) with the nozzle 3 cm from the side of the mouth, index finger pressing the pump, and a fine soft white mist visibly spraying onto the side teeth and gumline. Wooden kitchen floor blurred in the background, warm daylight, shallow depth of field, real fur texture and whiskers. The bottle label faces the camera and is sharp. No text overlays, no watermark. Vertical framing."
+    },
+    {
+      "n": "v4_reward",
+      "file": "v4_reward.jpg",
+      "shopify_file": "hsx-v4-step-3-reward.jpg",
+      "kie_task_id": "52c4eddb4b5bc65970861fcf7f0afea7",
+      "used_in": "How to use, step 3 (praise and a treat), and slide 7",
+      "used": true,
+      "real_pack": false,
+      "pipeline": "AI scene, v4_lift2 as reference",
+      "model": "Kie.ai nano-banana (nano_banana_image)",
+      "aspect_ratio": "4:5",
+      "resolution": "2K",
+      "reference_images": [
+        "Kie output of an earlier generation (temporary URL)"
+      ],
+      "prompt": "Photorealistic candid smartphone photo of the SAME yellow labrador from the reference image, now photographed from above and slightly behind the owner's shoulder on a wooden kitchen floor, close-up of the dog's head as it gently takes a small brown biscuit treat from an open flat palm. The owner wears a soft oatmeal knit sweater sleeve. Happy relaxed dog, tail visible blurred in background, warm late-afternoon window light, shallow depth of field, real fur detail. Completely different camera angle and composition from the reference. No bottle in the frame, no text, no watermark. Vertical framing."
+    }
+  ],
+  "composites_v4": [
+    {
+      "n": "ingredients",
+      "file": "hsx-ill-{green-tea,lactobacillus-ferment,mint-menthol,glycerin-coat}.jpg",
+      "used_in": "Why it works: ingredient cards; slide 5",
+      "pipeline": "build/art.py hand-drawn SVG illustrations (ink outline, carton yellow, cream disc) rendered by build/visuals.py; replaces the AI ingredient photos",
+      "prompt": null
+    },
+    {
+      "n": "story visuals",
+      "file": "hsx-v4-{root-cause,meet-the-spray,what-experts-say,formula-facts}.jpg",
+      "used_in": "Root problem, solution, authority and formula-facts sections",
+      "pipeline": "build/visuals.py: 1080 px HTML canvas in the carousel style, art.py icons, the real pack cutout; Chromium render",
+      "prompt": null
+    },
+    {
+      "n": "picker tiers",
+      "file": "hsx-tier-{1-bottle,3-bottles,5-bottles}.jpg",
+      "used_in": "Hero picker (quantity-break images)",
+      "pipeline": "build/visuals.py: real pack cutout x1/x3/x5 with a gift badge",
+      "prompt": null
+    },
+    {
+      "n": "offer kits",
+      "file": "hsx-offer-kit-{1-bottle,3-bottles,5-bottles}.jpg",
+      "used_in": "Offer cards",
+      "pipeline": "build/visuals.py: real pack cutout plus the bonus covers unlocked at that tier",
+      "prompt": null
+    },
+    {
+      "n": "carousel",
+      "file": "hsx-v4-slide-01..12-*.jpg",
+      "used_in": "Hero carousel, 12 slides",
+      "pipeline": "build/slides.py (12 slides): 1080 px HTML canvas, Poppins, brand colours, art.py icons, v4 photos, the real pack cutout; rendered by Chromium to 1620 px JPG",
+      "prompt": null
+    }
+  ],
+  "generations_v5": [
+    {
+      "n": "v5_before_pinch",
+      "file": "v5_before_pinch.jpg",
+      "shopify_file": "hsx-v5-before-pinch.jpg",
+      "kie_task_id": "e5fc4dfa5236dd7d18ebb3c18cfb030b",
+      "used_in": "Before/after section (before) and slide 8: the v4 before photo edited so she pinches her nose (owner's brief)",
+      "used": true,
+      "real_pack": false,
+      "pipeline": "AI edit of v4_before (reference)",
+      "model": "Kie.ai nano-banana (nano_banana_image)",
+      "aspect_ratio": "4:5",
+      "resolution": "2K",
+      "reference_images": [
+        "https://cdn.shopify.com/s/files/1/0849/3832/6232/files/hsx-v4-before-couch.jpg?v=1796550401"
+      ],
+      "prompt": "Edit the reference photo. Keep everything exactly the same: the same woman (same face, same light brown hair loosely tied back, same faded burgundy hoodie and grey sweatpants), the same scruffy wheaten terrier mix with the shaggy beard climbing onto her lap with its mouth open toward her face, the same worn tan couch, crumpled throw blanket, living room, evening lamp light, camera angle, framing and phone-photo look. The ONLY change: she now pinches her nose shut with the thumb and index finger of one hand, eyes squeezed, face turned slightly away from the dog's breath, a grimace of disgust, while her other arm still loosely holds the dog. Natural hand anatomy with five fingers, realistic skin. No text, no watermark."
+    },
+    {
+      "n": "v5_step1_mist",
+      "file": "v5_step1_mist.jpg",
+      "shopify_file": null,
+      "kie_task_id": "a854069ef79325a550d4d8937ace36d3",
+      "used_in": "Not used: the lifted lip read as a snarl and the teeth showed heavy tartar the spray can't remove; redone as v5_step1_mist_b",
+      "used": false,
+      "real_pack": false,
+      "pipeline": "AI scene",
+      "model": "Kie.ai nano-banana (nano_banana_image)",
+      "aspect_ratio": "4:3",
+      "resolution": "1K",
+      "reference_images": [],
+      "prompt": "Real macro photograph, not CGI. Extreme close-up from the side of a calm adult golden retriever's mouth in a bright home kitchen: one hand's thumb gently lifts the side of the upper lip, showing the back premolars and gumline, natural off-white teeth with a little real-life discoloration near the gums, pink gums, real whiskers and fur texture. A very fine white mist cloud drifts onto the back teeth from the left edge of the frame, where only the tip of a white spray nozzle is visible, out of focus. Soft window daylight, shallow depth of field, 100mm macro lens, f/4, natural colors, slight film grain, nothing glossy or plastic. No text, no logos, no watermark."
+    },
+    {
+      "n": "v5_step1_mist_b",
+      "file": "v5_step1_mist_b.jpg",
+      "shopify_file": "hsx-v5-step-1-mist.jpg",
+      "kie_task_id": "edf38a0ed1f161e13ad51622715868e6",
+      "used_in": "Why it works, step 1 (a fine mist reaches the gumline)",
+      "used": true,
+      "real_pack": false,
+      "pipeline": "AI scene",
+      "model": "Kie.ai nano-banana (nano_banana_image)",
+      "aspect_ratio": "4:3",
+      "resolution": "1K",
+      "reference_images": [],
+      "prompt": "Real macro photograph, not CGI. Side-profile close-up of a calm, happy adult golden retriever sitting in a bright home kitchen, its mouth relaxed and CLOSED, eyes soft. A woman's thumb gently raises just the corner of the upper lip near the back of the mouth, uncovering only a few back teeth along the gumline: natural off-white teeth with a faint creamy film near the gum, healthy pink gums. A very fine, soft white mist drifts onto those back teeth from the left, from the tip of a plain white spray nozzle just entering the frame, out of focus. Gentle and friendly, nothing aggressive. Soft window daylight, 100mm macro lens, f/4, shallow depth of field, natural colors, real fur texture and whiskers, slight film grain. No text, no logos, no watermark."
+    },
+    {
+      "n": "v5_step2_tea",
+      "file": "v5_step2_tea.jpg",
+      "shopify_file": "hsx-v5-step-2-green-tea.jpg",
+      "kie_task_id": "b63be449910d6cd90e04b336842ed008",
+      "used_in": "Why it works, step 2 (green-tea polyphenols)",
+      "used": true,
+      "real_pack": false,
+      "pipeline": "AI scene",
+      "model": "Kie.ai nano-banana (nano_banana_image)",
+      "aspect_ratio": "4:3",
+      "resolution": "1K",
+      "reference_images": [],
+      "prompt": "Real photograph, not CGI. A clear glass teacup of freshly steeped green tea on a cream linen cloth, a few whole unfurled green tea leaves floating in the pale golden-green liquid, more fresh green tea leaves and a small pile of dry rolled green tea beside the cup, warm morning window light from the left, soft natural shadows, a sunflower-yellow ceramic saucer under the cup. Shot from 45 degrees above, 85mm lens, f/3.5, shallow depth of field, true-to-life colors, subtle film grain, a little natural imperfection (a drop of tea on the linen). No text, no logos, no watermark."
+    },
+    {
+      "n": "v5_step3_ferment",
+      "file": "v5_step3_ferment.jpg",
+      "shopify_file": "hsx-v5-step-3-ferment.jpg",
+      "kie_task_id": "64876db57e5b3ef479c53702f1cdda12",
+      "used_in": "Why it works, step 3 (the Lactobacillus ferment)",
+      "used": true,
+      "real_pack": false,
+      "pipeline": "AI scene",
+      "model": "Kie.ai nano-banana (nano_banana_image)",
+      "aspect_ratio": "4:3",
+      "resolution": "1K",
+      "reference_images": [],
+      "prompt": "Real documentary photograph in a small, clean cosmetics-formulation lab, not CGI. Close-up of a gloved hand (blue nitrile glove) holding a glass pipette over a small clear glass laboratory flask of pale, slightly cloudy cream-colored ferment liquid on a white lab bench; a second sealed glass bottle of the same liquid and a few clean glass beakers soft in the background, warm daylight from a window. 50mm lens, f/2.8, shallow depth of field, true-to-life colors, subtle film grain, realistic small reflections on the glass. No labels with text, no logos, no watermark."
+    },
+    {
+      "n": "v5_step4_fresh",
+      "file": "v5_step4_fresh.jpg",
+      "shopify_file": "hsx-v5-step-4-fresh.jpg",
+      "kie_task_id": "9801ac6b2fc51d51e3e8625407cdbea9",
+      "used_in": "Why it works, step 4 (mint-fresh breath)",
+      "used": true,
+      "real_pack": false,
+      "pipeline": "AI scene",
+      "model": "Kie.ai nano-banana (nano_banana_image)",
+      "aspect_ratio": "4:3",
+      "resolution": "1K",
+      "reference_images": [],
+      "prompt": "Candid real-life smartphone photo, not CGI. A happy medium-size scruffy wheaten terrier mix sits on a kitchen floor and licks its lips with the tip of its pink tongue, a relaxed content expression, while a woman crouched beside it leans her face close to the dog's muzzle, smiling with her eyes closed, cheek almost touching the dog. Warm afternoon window light, ordinary cream kitchen cabinets blurred behind, natural colors, slight phone-camera grain, true-to-life fur and skin texture. No text, no logos, no watermark."
+    },
+    {
+      "n": "v5_step5_dinner",
+      "file": "v5_step5_dinner.jpg",
+      "shopify_file": "hsx-v5-step-5-dinner.jpg",
+      "kie_task_id": "77d9b79e909fde23dcf3d6067011bb91",
+      "used_in": "Why it works, step 5 (repeat after dinner, daily)",
+      "used": true,
+      "real_pack": false,
+      "pipeline": "AI scene",
+      "model": "Kie.ai nano-banana (nano_banana_image)",
+      "aspect_ratio": "4:3",
+      "resolution": "1K",
+      "reference_images": [],
+      "prompt": "Candid real-life photo at dinner time in an ordinary home kitchen, not CGI. A black-and-white border collie mix eats from a stainless-steel bowl on the tiled floor; just behind the bowl a person's hand in a grey sweater sleeve sets down a small plain white pump-spray bottle on the floor beside the bowl (no label visible, the bottle is turned so only its white back shows). Warm evening pendant light, a dish towel and the lower kitchen cabinets in the background, natural colors, shallow depth of field, slight phone-camera grain. No text, no logos, no watermark."
+    },
+    {
+      "n": "v5_ing_tea",
+      "file": "v5_ing_tea.jpg",
+      "shopify_file": "hsx-v5-ing-green-tea.jpg",
+      "kie_task_id": "dba30491e786b31c4f33b6405e93119a",
+      "used_in": "Why it works: green-tea leaf extract card",
+      "used": true,
+      "real_pack": false,
+      "pipeline": "AI scene",
+      "model": "Kie.ai nano-banana (nano_banana_image)",
+      "aspect_ratio": "1:1",
+      "resolution": "1K",
+      "reference_images": [],
+      "prompt": "Real studio still-life photograph, not CGI. A fresh sprig of green tea plant (Camellia sinensis) with a bud and three glossy serrated leaves, plus a small scatter of dry rolled green tea leaves, lying on a seamless sunflower-yellow (#F5B400) paper backdrop. Hard warm sunlight from the upper left casting a crisp natural shadow, a few tiny water droplets on the leaves, true-to-life leaf veins and texture. Shot from above at a slight angle, 100mm macro lens, f/5.6, natural colors, subtle film grain, generous empty yellow space around the subject. No text, no logos, no watermark."
+    },
+    {
+      "n": "v5_ing_ferment",
+      "file": "v5_ing_ferment.jpg",
+      "shopify_file": null,
+      "kie_task_id": "1c48f02df867d0c8caaf1ab95e53f470",
+      "used_in": "Not used: pill-like tablets appeared beside the flask (the formula has no tablets); redone as v5_ing_ferment_b",
+      "used": false,
+      "real_pack": false,
+      "pipeline": "AI scene",
+      "model": "Kie.ai nano-banana (nano_banana_image)",
+      "aspect_ratio": "1:1",
+      "resolution": "1K",
+      "reference_images": [],
+      "prompt": "Real studio still-life photograph, not CGI. A small clear glass laboratory Erlenmeyer flask half-filled with a pale, slightly cloudy cream-colored ferment liquid, a short glass stirring rod resting beside it and a small glass dish with a few drops of the same liquid, standing on a seamless sunflower-yellow (#F5B400) paper backdrop. Hard warm sunlight from the upper left casting crisp natural shadows and a soft golden caustic through the glass, realistic reflections. Eye-level, 100mm lens, f/5.6, true-to-life colors, subtle film grain, generous empty yellow space around the subject. No labels, no text, no logos, no watermark."
+    },
+    {
+      "n": "v5_ing_ferment_b",
+      "file": "v5_ing_ferment_b.jpg",
+      "shopify_file": "hsx-v5-ing-ferment.jpg",
+      "kie_task_id": "0a7d4f97008b6c46e257770c9b6bad47",
+      "used_in": "Why it works: Lactobacillus ferment card",
+      "used": true,
+      "real_pack": false,
+      "pipeline": "AI scene",
+      "model": "Kie.ai nano-banana (nano_banana_image)",
+      "aspect_ratio": "1:1",
+      "resolution": "1K",
+      "reference_images": [],
+      "prompt": "Real studio still-life photograph, not CGI. A small clear glass laboratory Erlenmeyer flask half-filled with a pale, slightly cloudy cream-colored ferment liquid and a glass stirring rod resting against it, standing alone on a seamless sunflower-yellow (#F5B400) paper backdrop. Hard warm sunlight from the upper left casting a crisp natural shadow and a soft golden light pattern through the glass, realistic reflections and a few fine bubbles at the liquid surface. Eye-level, 100mm lens, f/5.6, true-to-life colors, subtle film grain, generous empty yellow space around the flask. Nothing else in the frame: no tablets, no pills, no dish, no labels, no text, no logos, no watermark."
+    },
+    {
+      "n": "v5_ing_mint",
+      "file": "v5_ing_mint.jpg",
+      "shopify_file": "hsx-v5-ing-mint-menthol.jpg",
+      "kie_task_id": "301ea590f2cd30ce168f57d0138ac22f",
+      "used_in": "Why it works: mint and menthol card",
+      "used": true,
+      "real_pack": false,
+      "pipeline": "AI scene",
+      "model": "Kie.ai nano-banana (nano_banana_image)",
+      "aspect_ratio": "1:1",
+      "resolution": "1K",
+      "reference_images": [],
+      "prompt": "Real studio still-life photograph, not CGI. Two fresh sprigs of bright green peppermint with textured leaves and a few tiny water droplets, next to a small pile of clear needle-like menthol crystals in a tiny white ceramic dish, on a seamless sunflower-yellow (#F5B400) paper backdrop. Hard warm sunlight from the upper left casting crisp natural shadows, true-to-life leaf texture and crystal sparkle. Shot from above at a slight angle, 100mm macro lens, f/5.6, natural colors, subtle film grain, generous empty yellow space around the subject. No text, no logos, no watermark."
+    },
+    {
+      "n": "v5_ing_glycerin",
+      "file": "v5_ing_glycerin.jpg",
+      "shopify_file": "hsx-v5-ing-glycerin-sorbitol.jpg",
+      "kie_task_id": "3a397be039fd89ae02bb82b36bcd15e8",
+      "used_in": "Why it works: glycerin and sorbitol card",
+      "used": true,
+      "real_pack": false,
+      "pipeline": "AI scene",
+      "model": "Kie.ai nano-banana (nano_banana_image)",
+      "aspect_ratio": "1:1",
+      "resolution": "1K",
+      "reference_images": [],
+      "prompt": "Real studio still-life photograph, not CGI. A glass dropper releasing a thick, clear, slow drop of viscous glycerin into a small shallow glass dish that already holds a glossy clear pool, beside a tiny heap of fine white sorbitol powder crystals, on a seamless sunflower-yellow (#F5B400) paper backdrop. Hard warm sunlight from the upper left casting crisp natural shadows and bright realistic highlights on the liquid. Eye-level slight angle, 100mm macro lens, f/5.6, true-to-life colors, subtle film grain, generous empty yellow space around the subject. No text, no labels, no logos, no watermark."
+    },
+    {
+      "n": "v5_faq_dog",
+      "file": "v5_faq_dog.jpg",
+      "shopify_file": "hsx-v5-faq-dog-lap.jpg",
+      "kie_task_id": "a281840ebc23b3067d6c98e5cb90d136",
+      "used_in": "FAQ photo (the owner asked for a dog there instead of the cat)",
+      "used": true,
+      "real_pack": false,
+      "pipeline": "AI scene",
+      "model": "Kie.ai nano-banana (nano_banana_image)",
+      "aspect_ratio": "4:5",
+      "resolution": "2K",
+      "reference_images": [],
+      "prompt": "Candid real-life smartphone photo, not CGI. Evening at home: a woman in her 30s in a soft oatmeal knit sweater sits curled on a light grey sofa reading her phone, a relaxed cream-and-tan cavapoo dog curled asleep on her lap with its chin on her knee, a mug of tea on the side table, warm lamp light, cozy ordinary living room softly blurred behind. Natural colors, slight phone-camera grain, true-to-life fur and skin texture. Portrait orientation. No text on the phone screen, no logos, no watermark."
+    },
+    {
+      "n": "v5_rev04",
+      "file": "v5_rev04.jpg",
+      "shopify_file": "hsx-rev-04-beagle.jpg",
+      "kie_task_id": "e904da5ef273307528bfc9c876245a19",
+      "used_in": "Review card 4: photo marked 'Illustrative photo' on the card",
+      "used": true,
+      "real_pack": false,
+      "pipeline": "AI scene",
+      "model": "Kie.ai nano-banana (nano_banana_image)",
+      "aspect_ratio": "1:1",
+      "resolution": "1K",
+      "reference_images": [],
+      "prompt": "Casual smartphone photo taken by a pet owner at home: a female beagle mix sits patiently on a kitchen floor looking up at the camera with soft eyes, ears relaxed, a water bowl at the edge of the frame. Natural indoor afternoon light, ordinary kitchen in the background, slightly imperfect framing, phone-camera look, realistic, not professional. No text, no watermark."
+    },
+    {
+      "n": "v5_rev06",
+      "file": "v5_rev06.jpg",
+      "shopify_file": "hsx-rev-06-labradoodle.jpg",
+      "kie_task_id": "59df87255dba8f16d4bd9c7d84ffcc30",
+      "used_in": "Review card 6: photo marked 'Illustrative photo' on the card",
+      "used": true,
+      "real_pack": false,
+      "pipeline": "AI scene",
+      "model": "Kie.ai nano-banana (nano_banana_image)",
+      "aspect_ratio": "1:1",
+      "resolution": "1K",
+      "reference_images": [],
+      "prompt": "Casual smartphone photo taken by a pet owner: a fluffy apricot labradoodle with its tongue out and a big happy face sits on a backyard lawn on a sunny day, a wooden fence and a tennis ball behind it. Natural daylight, slightly imperfect framing, phone-camera look, realistic, not professional. No text, no watermark."
+    },
+    {
+      "n": "v5_rev10",
+      "file": "v5_rev10.jpg",
+      "shopify_file": "hsx-rev-10-poodle-shih-tzu.jpg",
+      "kie_task_id": "91c44b00dfa67eb728563a01638e43b7",
+      "used_in": "Review card 10: photo marked 'Illustrative photo' on the card",
+      "used": true,
+      "real_pack": false,
+      "pipeline": "AI scene",
+      "model": "Kie.ai nano-banana (nano_banana_image)",
+      "aspect_ratio": "1:1",
+      "resolution": "1K",
+      "reference_images": [],
+      "prompt": "Casual smartphone photo taken by a pet owner at home: two small 10-pound dogs, a black toy poodle and a gold-and-white Shih Tzu, sit side by side on a beige couch cushion looking at the camera. Natural indoor window light, ordinary living room behind, slightly imperfect framing, phone-camera look, realistic, not professional. No text, no watermark."
+    },
+    {
+      "n": "v5_rev12",
+      "file": "v5_rev12.jpg",
+      "shopify_file": "hsx-rev-12-maltese.jpg",
+      "kie_task_id": "34eeb973dc1a9eb6998fc4f6dae332be",
+      "used_in": "Review card 12: photo marked 'Illustrative photo' on the card",
+      "used": true,
+      "real_pack": false,
+      "pipeline": "AI scene",
+      "model": "Kie.ai nano-banana (nano_banana_image)",
+      "aspect_ratio": "1:1",
+      "resolution": "1K",
+      "reference_images": [],
+      "prompt": "Casual smartphone photo taken by a pet owner at home: a small white Maltese dog with a little topknot lies on an unmade bed with a soft pink blanket, looking at the camera. Natural morning window light, ordinary bedroom, slightly imperfect framing, phone-camera look, realistic, not professional. No text, no watermark."
+    },
+    {
+      "n": "v5_rev14",
+      "file": "v5_rev14.jpg",
+      "shopify_file": "hsx-rev-14-boxer.jpg",
+      "kie_task_id": "107a3b5d65b44d4742ba7e9cde85eb7f",
+      "used_in": "Review card 14: photo marked 'Illustrative photo' on the card",
+      "used": true,
+      "real_pack": false,
+      "pipeline": "AI scene",
+      "model": "Kie.ai nano-banana (nano_banana_image)",
+      "aspect_ratio": "1:1",
+      "resolution": "1K",
+      "reference_images": [],
+      "prompt": "Casual smartphone photo taken by a pet owner at home: a fawn boxer rests its head on its owner's knee (jeans) on a living-room rug, looking up with big eyes. Natural evening lamp light, ordinary room behind, slightly imperfect framing, phone-camera look, realistic, not professional. No text, no watermark."
+    },
+    {
+      "n": "v5_rev15",
+      "file": "v5_rev15.jpg",
+      "shopify_file": "hsx-rev-15-corgi.jpg",
+      "kie_task_id": "183894723f40160a50035a2727284b90",
+      "used_in": "Review card 15: photo marked 'Illustrative photo' on the card",
+      "used": true,
+      "real_pack": false,
+      "pipeline": "AI scene",
+      "model": "Kie.ai nano-banana (nano_banana_image)",
+      "aspect_ratio": "1:1",
+      "resolution": "1K",
+      "reference_images": [],
+      "prompt": "Casual smartphone photo taken by a pet owner at home: a red-and-white Pembroke Welsh corgi lies on a hardwood floor happily chewing a green dental chew held between its front paws. Natural afternoon light, ordinary living room, slightly imperfect framing, phone-camera look, realistic, not professional. No text, no watermark."
+    },
+    {
+      "n": "v5_rev16",
+      "file": "v5_rev16.jpg",
+      "shopify_file": "hsx-rev-16-french-bulldogs.jpg",
+      "kie_task_id": "eaa6e1046a467eaf70faccff1bce705a",
+      "used_in": "Review card 16: photo marked 'Illustrative photo' on the card",
+      "used": true,
+      "real_pack": false,
+      "pipeline": "AI scene",
+      "model": "Kie.ai nano-banana (nano_banana_image)",
+      "aspect_ratio": "1:1",
+      "resolution": "1K",
+      "reference_images": [],
+      "prompt": "Casual smartphone photo taken by a pet owner at home: two French bulldogs, one fawn and one brindle, sit together on a grey sofa with a slightly unimpressed, tolerant look, a party snack bowl blurred on the coffee table in front. Warm evening lamp light, ordinary living room, slightly imperfect framing, phone-camera look, realistic, not professional. No text, no watermark."
+    },
+    {
+      "n": "v5_rev17",
+      "file": "v5_rev17.jpg",
+      "shopify_file": "hsx-rev-17-pit-bull.jpg",
+      "kie_task_id": "16e9eea1f0c76c36d2eb8d70f258791c",
+      "used_in": "Review card 17: photo marked 'Illustrative photo' on the card",
+      "used": true,
+      "real_pack": false,
+      "pipeline": "AI scene",
+      "model": "Kie.ai nano-banana (nano_banana_image)",
+      "aspect_ratio": "1:1",
+      "resolution": "1K",
+      "reference_images": [],
+      "prompt": "Casual smartphone photo taken by a pet owner: a blue-grey pit bull mix with a wide happy open-mouth smile sits on a wooden front porch, a potted plant beside it. Natural late-afternoon daylight, slightly imperfect framing, phone-camera look, realistic, not professional. No text, no watermark."
+    },
+    {
+      "n": "v5_rev18",
+      "file": "v5_rev18.jpg",
+      "shopify_file": "hsx-rev-18-aussie.jpg",
+      "kie_task_id": "a90f267f1a83161dff14111b8160e1c5",
+      "used_in": "Review card 18: photo marked 'Illustrative photo' on the card",
+      "used": true,
+      "real_pack": false,
+      "pipeline": "AI scene",
+      "model": "Kie.ai nano-banana (nano_banana_image)",
+      "aspect_ratio": "1:1",
+      "resolution": "1K",
+      "reference_images": [],
+      "prompt": "Casual smartphone photo taken by a pet owner: a female blue merle Australian shepherd lies in green grass in a park licking her nose, relaxed and happy. Natural soft daylight, slightly imperfect framing, phone-camera look, realistic, not professional. No text, no watermark."
+    },
+    {
+      "n": "v5_rev19",
+      "file": "v5_rev19.jpg",
+      "shopify_file": "hsx-rev-19-havanese.jpg",
+      "kie_task_id": "3404363c6f5b7d1f79075d55dca5d985",
+      "used_in": "Review card 19: photo marked 'Illustrative photo' on the card",
+      "used": true,
+      "real_pack": false,
+      "pipeline": "AI scene",
+      "model": "Kie.ai nano-banana (nano_banana_image)",
+      "aspect_ratio": "1:1",
+      "resolution": "1K",
+      "reference_images": [],
+      "prompt": "Casual smartphone photo taken by a pet owner at home: a small cream Havanese dog sits on a bathroom mat looking at the camera, a plain small dog toothbrush resting on the edge of the bathtub beside it. Natural window light, ordinary bathroom, slightly imperfect framing, phone-camera look, realistic, not professional. No text, no logos, no watermark."
+    }
+  ],
+  "composites_v5": [
+    {
+      "n": "slides",
+      "file": "hsx-v5-slide-01..12-*.jpg",
+      "used_in": "Hero carousel (12 slides)",
+      "pipeline": "build/slides.py: 1080 px HTML canvas rendered by Chromium at 1.5x; the corner logo replaced by a laurel badge ('Xylitol-free formula', build/laurel.py); slide 8 uses v5_before_pinch; slide 12 uses the picker labels Buy 1 / Buy 2 + Get 1 Free / Buy 3 + Get 2 Free",
+      "prompt": null
+    },
+    {
+      "n": "reused",
+      "file": "hsx-review-01..10.jpg, hsx-vet-exam.jpg",
+      "used_in": "Review cards 1-3, 5, 7-9, 11, 13, 20 (v1 photos, now marked 'Illustrative photo'); the experts section photo (v1 vet, no name, no badge, no product)",
+      "pipeline": "v1 generations, see 'generations'",
+      "prompt": null
+    }
+  ]
 }

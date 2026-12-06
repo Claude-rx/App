@@ -1,9 +1,9 @@
 {%- comment -%}
   Free-gifts strip for the Housueioae product hero, under the quantity-breaks picker.
   - Shows the four digital gifts; each unlocks at a bottle count (1, 3, 3, 5) and follows the selected tier.
-  - Rewrites the "$x.xx/day" at the start of each picker caption from the live price: the Subscribe & save
+  - Rewrites the "$x.xx/day" in each picker caption from the live price: the Subscribe & save
     price when the store's yx subscription box is ticked, the one-time price when it isn't.
-  - Spells out the subscription in one line next to the buy buttons: what arrives, how often, the price, cancel anytime.
+  - The subscription terms themselves are shown by the store's Subscribe & save widget next to the buy buttons.
   Prices come from Shopify (variant.price and the selling plan allocation), never from this file.
 {%- endcomment -%}
 {%- liquid
@@ -42,7 +42,6 @@
     {%- endfor -%}
   </ul>
   {%- if s.digital != blank -%}<p class="hsx-gifts__digital">{{ s.digital }}</p>{%- endif -%}
-  <p class="hsx-gifts__sub" data-hsx-subline data-on="{{ s.sub_on | escape }}" data-off="{{ s.sub_off | escape }}" aria-live="polite"></p>
   {%- if product -%}
     <script type="application/json" data-hsx-prices>[
       {%- for v in product.variants -%}
@@ -105,12 +104,6 @@
             }
           }
         });
-        var line = box.querySelector('[data-hsx-subline]'), cents = on ? v.s : v.p;
-        // Function replacements: a "$1.00" string would otherwise be read as a capture-group reference.
-        var fill = { '[bottles]': v.b + (v.b > 1 ? ' bottles' : ' bottle'), '[price]': money(cents), '[per_day]': money(cents / (30 * v.b)) };
-        line.textContent = (on ? line.dataset.on : line.dataset.off)
-          .replace(/\[(bottles|price|per_day)\]/g, function (k) { return fill[k]; });
-        line.classList.toggle('is-sub', on);
       }
       function soon() { update(); setTimeout(update, 80); setTimeout(update, 400); }
       document.addEventListener('change', soon, true);
@@ -147,9 +140,7 @@
     { "type": "image_picker", "id": "gift_4_image", "label": "Cover" },
     { "type": "text", "id": "gift_4_name", "label": "Name" },
     { "type": "number", "id": "gift_4_min", "label": "Unlocks at bottles", "default": 5 },
-    { "type": "text", "id": "digital", "label": "Delivery note", "default": "Digital, sent by email" },
-    { "type": "text", "id": "sub_on", "label": "Line when Subscribe & save is ticked", "info": "[bottles], [price] and [per_day] are filled in live." },
-    { "type": "text", "id": "sub_off", "label": "Line for a one-time order" }
+    { "type": "text", "id": "digital", "label": "Delivery note", "default": "Digital, sent by email" }
   ]
 }
 {% endschema %}

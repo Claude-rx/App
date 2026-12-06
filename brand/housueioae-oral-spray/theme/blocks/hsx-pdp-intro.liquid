@@ -6,6 +6,9 @@
   endif
 -%}
 <div class="hsx hsx-intro" {{ block.shopify_attributes }}>
+  {%- if s.show_rating and product -%}
+    {%- render 'hsx-rating', product: product, link: s.rating_link, class: 'hsx-rating--intro' -%}
+  {%- endif -%}
   {%- if s.eyebrow != blank -%}
     <p class="hsx-intro__eyebrow">{{ s.eyebrow }}</p>
   {%- endif -%}
@@ -33,6 +36,22 @@
   {%- if s.honest_note != blank -%}
     <p class="hsx-honest">{{ s.honest_note }}</p>
   {%- endif -%}
+  {%- if s.laurel_text != blank -%}
+    {%- liquid
+      assign hsx_tpl = section.id | split: '__' | first
+      assign hsx_href = '#hsx-buy'
+      if s.laurel_target != blank
+        assign hsx_href = '#shopify-section-' | append: hsx_tpl | append: '__' | append: s.laurel_target
+      endif
+    -%}
+    <div class="hsx-proofstrip">
+      {%- render 'hsx-laurel', text: s.laurel_badge -%}
+      <div class="hsx-proofstrip__body">
+        <p class="hsx-proofstrip__text">{{ s.laurel_text }}</p>
+        {%- if s.laurel_link_label != blank -%}<a class="hsx-proofstrip__link" href="{{ hsx_href }}">{{ s.laurel_link_label }}<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4.5-5L15 10l-4.5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>{%- endif -%}
+      </div>
+    </div>
+  {%- endif -%}
 </div>
 
 {% schema %}
@@ -40,6 +59,8 @@
   "name": "Housueioae intro",
   "tag": null,
   "settings": [
+    { "type": "checkbox", "id": "show_rating", "label": "Show the star rating above the headline", "default": true, "info": "Comes from your reviews app (the reviews.rating metafield). Nothing shows until the product has real reviews." },
+    { "type": "text", "id": "rating_link", "label": "Rating link", "default": "#hsx-buy", "info": "Where a tap on the stars goes, e.g. the anchor of your reviews app widget." },
     { "type": "inline_richtext", "id": "eyebrow", "label": "Eyebrow", "default": "Housueioae <span>·</span> Pet Tooth Cleaning Spray" },
     { "type": "inline_richtext", "id": "headline", "label": "Headline", "info": "Wrap words in italics to highlight them in yellow.", "default": "Kissable breath in 10 seconds a day. <em>Without the brushing fight.</em>" },
     { "type": "checkbox", "id": "as_h1", "label": "Use as the page's main heading (H1)", "default": true },
@@ -50,7 +71,12 @@
     { "type": "inline_richtext", "id": "benefit_4", "label": "Benefit 4" },
     { "type": "inline_richtext", "id": "benefit_5", "label": "Benefit 5" },
     { "type": "inline_richtext", "id": "promise", "label": "Promise line" },
-    { "type": "inline_richtext", "id": "honest_note", "label": "Small print under the promise" }
+    { "type": "inline_richtext", "id": "honest_note", "label": "Small print under the promise" },
+    { "type": "header", "content": "Laurel strip" },
+    { "type": "text", "id": "laurel_badge", "label": "Laurel label", "info": "A fact about the product, e.g. Xylitol-free|formula (| starts a second line). Never an award, a ranking or an endorsement." },
+    { "type": "inline_richtext", "id": "laurel_text", "label": "Text" },
+    { "type": "text", "id": "laurel_link_label", "label": "Link label" },
+    { "type": "text", "id": "laurel_target", "label": "Link to section", "info": "The section's key in the template, e.g. s14_experts." }
   ],
   "presets": [{ "name": "Housueioae intro" }]
 }

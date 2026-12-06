@@ -1,6 +1,6 @@
 # Art direction: Housueioae Pet Tooth Cleaning Spray
 
-Every image on the page was generated with **Kie.ai (nano-banana)** or composited from the **real pack photo**. All 48 generations (30 for the first build, 11 for the carousel version and 7 for v4, both 2026-12-06, rejected ones included), with their exact prompts, settings, Kie task ids, reference images and final file names, are in [`art/kie-prompts.json`](art/kie-prompts.json). The table and prompts below are the ones that carry the page.
+Every image on the page was generated with **Kie.ai (nano-banana)** or composited from the **real pack photo**. All 71 generations (30 for the first build, 11 for the carousel version, 7 for v4 and 23 for v5, all three 2026-12-06, rejected ones included), with their exact prompts, settings, Kie task ids, reference images and final file names, are in [`art/kie-prompts.json`](art/kie-prompts.json). The table and prompts below are the ones that carry the page.
 
 ## Look
 
@@ -11,8 +11,8 @@ Every image on the page was generated with **Kie.ai (nano-banana)** or composite
 - **Dogs:** calm and happy. Never snarling. The mouth is shown gently, and nothing gross.
 - **Real, not staged (v4):** smartphone realism for people scenes: everyday clothes, lived-in rooms, imperfect framing, natural expressions. A before/after pair changes clothes, place and camera angle, like two moments weeks apart, never one photo edited twice.
 - **Close-ups that teach (v4):** how-to images are tight, hands-in-frame shots from different angles, one action each.
-- **Drawn, not generated, for explanations (v4):** ingredients, the root problem, benefits and experts are illustrated in code in the carousel style (`build/art.py`): ink outlines, carton yellow, cream discs, hard shadows. No AI still lifes.
-- **No labels on images (v4, owner's request):** no "Illustrative photo" stickers. Review cards carry no photos at all, and no person is shown as an expert.
+- **Drawn, not generated, for explanations (v4):** the root problem and benefits are illustrated in code in the carousel style (`build/art.py`): ink outlines, carton yellow, cream discs, hard shadows. **v5 (owner's brief):** the 5 why-it-works steps and the 4 ingredients are photos again, shot as real studio still lifes on carton yellow with hard sun from the upper left, so they sit with the illustrations.
+- **Labels on images:** scene-setting photos carry none (owner's request). **Review-card photos are the exception (v5):** they are back, one per card, and each carries an "Illustrative photo" chip, because a photo on a review reads as the reviewer's own. The v1 vet photo is back in the experts section, unnamed and without the product.
 
 ## Real-pack pipeline (the label must be the real label)
 
@@ -104,7 +104,7 @@ v3 only. v4 replaced this pair (the owner found it too staged: same shirt, same 
 
 > Documentary-style photograph in a bright, modern veterinary clinic. A friendly female veterinarian in her 40s with dark hair tied back, wearing plain navy scrubs and a stethoscope, no name tag, no logos, gently lifts the upper lip of a calm beagle sitting on a stainless-steel exam table to look at its teeth and gums. She is smiling softly and focused on the dog. Soft daylight from a large window, clean white and pale wood interior, calm and trustworthy mood. Full-frame camera, 50mm lens, f/2.8, shallow depth of field, true-to-life skin and fur texture, subtle grain. No text, no logos, no watermark.
 
-v3 only. v4 removed her: the experts section is now a designed card with the AAHA, AVMA and VCA statements and a stethoscope illustration, so no person can be read as endorsing the product.
+v4 removed her for a designed card. **v5 brought her back** (owner's brief) in the experts section, with the AAHA, AVMA and VCA statements beside her. She stays unnamed and never holds the product, and her alt text describes the exam only (CLAIMS-CHECKLIST, Vet authority).
 
 ### 22: The Daily Film Gap (real-pack composite: NO)
 `4:5 · 2K`
@@ -116,7 +116,7 @@ v3 only. v4 removed her: the experts section is now a designed card with the AAH
 
 > Casual smartphone photo taken by a pet owner: two fluffy six-month-old Maltipoo puppies, one apricot and one cream, sitting side by side on a living-room rug and looking up at the camera. Natural window light, ordinary home background with a toy on the floor, slightly imperfect framing, phone-camera look, realistic, not professional. No text, no watermark.
 
-These photos never showed the product. v4 removed them: review cards are text only, with platform and product named on every card.
+These photos never showed the product. v4 removed them; **v5 brought them back** (owner's brief) and added 10 more in the same template (a beagle mix, a labradoodle, a toy poodle and shih tzu, a Maltese, a boxer, a corgi, two French bulldogs, a pit bull mix, an Aussie, a Havanese), so all 20 cards have a photo of the dog their review describes. Every card marks its photo "Illustrative photo".
 
 ## Carousel, ingredients, logo and kit (2026-12-06)
 
@@ -163,6 +163,28 @@ The owner's notes on v3: the before/after looked staged (same man, same shirt, s
 **Carousel: 12 slides** in the page's story order (README, "Hero carousel"), built by `build/slides.py` with the same pieces. Every photo is used once.
 
 Full prompts, settings and task ids, rejected ones included: `art/kie-prompts.json` → `generations_v4`, `composites_v4`.
+
+## v5: nose-pinch before, real step and ingredient photos, review photos back (2026-12-06)
+
+The owner's v5 notes: she should close her nose in the before photo, the 5 science steps and the ingredients should be real images, the review photos and the vet should come back, and the FAQ photo should be a dog.
+
+**Before.** The v4 before photo, edited rather than regenerated, so nothing else changes:
+
+> **v5_before_pinch** (4:5 · 2K, reference: hsx-v4-before-couch) Edit the reference photo. Keep everything exactly the same: the same woman (same face, same light brown hair loosely tied back, same faded burgundy hoodie and grey sweatpants), the same scruffy wheaten terrier mix … The ONLY change: she now pinches her nose shut with the thumb and index finger of one hand, eyes squeezed, face turned slightly away from the dog's breath …
+
+**The 5 steps** (4:3 · 1K), one photo per step, each a different subject and angle: a fine mist on a golden retriever's back teeth, a cup of green tea with fresh leaves, a ferment being pipetted in a formulation lab, a scruffy terrier licking its lips as its owner leans in face to face, a border collie at its dinner bowl with a plain unlabelled spray bottle set down beside it. **The 4 ingredients** (1:1 · 1K): a green-tea sprig, the ferment flask, peppermint with menthol crystals, a glycerin drop with sorbitol, all on seamless carton yellow under hard sun.
+
+> **v5_step1_mist_b** Real macro photograph, not CGI. Side-profile close-up of a calm, happy adult golden retriever sitting in a bright home kitchen, its mouth relaxed and CLOSED, eyes soft. A woman's thumb gently raises just the corner of the upper lip near the back of the mouth, uncovering only a few back teeth along the gumline … A very fine, soft white mist drifts onto those back teeth from the left, from the tip of a plain white spray nozzle just entering the frame, out of focus …
+
+> **v5_ing_ferment_b** Real studio still-life photograph, not CGI. A small clear glass laboratory Erlenmeyer flask half-filled with a pale, slightly cloudy cream-colored ferment liquid and a glass stirring rod resting against it, standing alone on a seamless sunflower-yellow (#F5B400) paper backdrop … Nothing else in the frame: no tablets, no pills, no dish, no labels, no text, no logos, no watermark.
+
+Two were rejected and redone: **v5_step1_mist** (the lifted lip read as a snarl, and the teeth showed heavy tartar, which the spray can't remove) and **v5_ing_ferment** (pill-like tablets appeared next to the flask; the formula has none).
+
+**FAQ.** A woman reading her phone on the sofa at night with her cavapoo asleep on her lap, replacing the cat.
+
+**Carousel.** The corner logo became a **laurel badge** (`build/laurel.py`) that says "Xylitol-free formula": the look of an award, carrying only a fact from the label. Slide 8 uses the nose-pinch photo and slide 12 the Buy 1 / Buy 2 + Get 1 Free / Buy 3 + Get 2 Free labels.
+
+Full prompts, settings and task ids: `art/kie-prompts.json` → `generations_v5`, `composites_v5`.
 
 ## Adding a new image
 

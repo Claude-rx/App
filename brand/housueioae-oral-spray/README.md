@@ -6,21 +6,24 @@ A long-form sales page (hero plus 19 story sections) for **Housueioae Pet Tooth 
 |---|---|
 | Store | `1trtar-qv.myshopify.com` |
 | Product | `/products/clean-pet-oral-care-spray` (product 10453459697880) |
-| **Live theme** | **Housueioae – carousel, kit + header**, `gid://shopify/OnlineStoreTheme/169194127576`. Published by the owner on 2026-12-06. Holds v3 (10-slide carousel, kit, sales header) |
+| **Live theme** | **Housueioae – v4 story, gifts + subscribe**, `gid://shopify/OnlineStoreTheme/169196323032`. Published by the owner on 2026-12-06. Holds v4 (story order, gifts and Subscribe & save in the hero, 12-slide carousel) |
 | Template | `product.oral-care-spray`, **assigned to the product** (templateSuffix `oral-care-spray`), so the page is live at the product URL |
-| **Ready to publish (v4)** | **Housueioae – v4 story, gifts + subscribe**, `gid://shopify/OnlineStoreTheme/169196323032`, unpublished. A copy of the live theme with v4: the full story order (problem → root problem → solution → why it works → benefits → before/after → how to use → us vs them → authority → facts → 20 reviews), free gifts and Subscribe & save in the hero picker, a 12-slide carousel, brand illustrations, no disclaimers. Preview: https://1trtar-qv.myshopify.com/products/clean-pet-oral-care-spray?preview_theme_id=169196323032 |
-| Older themes | Housueioae – buy-now buttons `169192325336`, Shrine + Housueioae sales page (preview) `169191014616` and Shrine 1.6.1 -clean `169094512856`, all unpublished |
+| **Ready to publish (v5)** | **Housueioae – v5 footer, laurel + real photos**, `gid://shopify/OnlineStoreTheme/169197207768`, unpublished. A copy of the live v4 theme with v5: the brand footer, a laurel strip and laurel slide badge ("Xylitol-free formula"), a star rating that appears only once real reviews exist, a bigger ticker, Buy 1 / Buy 2 + Get 1 Free / Buy 3 + Get 2 Free in the picker, real photos for the 5 science steps and the 4 ingredients, the vet photo back in the experts section, a dog in the FAQ photo, review photos back (each marked "Illustrative photo"), the nose-pinch before photo, and Housueioae first in the comparison on every screen. Preview: https://1trtar-qv.myshopify.com/products/clean-pet-oral-care-spray?preview_theme_id=169197207768 |
+| Older themes | Housueioae – carousel, kit + header `169194127576` (v3, live until v4), Housueioae – buy-now buttons `169192325336`, Shrine + Housueioae sales page (preview) `169191014616` and Shrine 1.6.1 -clean `169094512856`, all unpublished |
 
 ## Find it in Shopify
 
-- **Live page:** https://1trtar-qv.myshopify.com/products/clean-pet-oral-care-spray
+- **Live page:** https://1trtar-qv.myshopify.com/products/clean-pet-oral-care-spray (v4)
+- **v5 preview:** https://1trtar-qv.myshopify.com/products/clean-pet-oral-care-spray?preview_theme_id=169197207768
 - **Edit:** Online Store → Themes → current theme → **Customize**, then **Products → oral-care-spray** in the top page selector. Every section and block is editable there.
 
 ## What's here
 
 ```
 build/content.py      single source of truth: every word, price, review, bonus and image
-build/build.py        turns content.py into the three outputs below, plus the header group, logo and icon snippets
+build/build.py        turns content.py into the three outputs below, plus the header and footer groups and the
+                      logo, icon and laurel snippets
+build/laurel.py       the laurel branch (SVG) used by the laurel strip, the footer badges and the slide badge
 build/art.py          hand-drawn brand illustrations and icons (SVG): ingredients, root-cause steps, benefit icons
 build/slides.py       composes and renders the 12 hero-carousel slides (1080 canvas -> 1620 px JPG)
 build/visuals.py      renders the page images in the carousel style: ingredients, root cause, solution,
@@ -28,9 +31,10 @@ build/visuals.py      renders the page images in the carousel style: ingredients
 build/bonuses.py      writes and renders the 4 bonus PDFs and their covers (see bonuses/README.md)
 bonuses/              the 4 PDFs, covers, sources, and order-confirmation-snippet.liquid (bonus delivery)
 logo/                 Housueioae logo, reverse logo and mark (SVG + PNG), made by tools/make_logo.py
-theme/                every theme file we add (sections, blocks, snippets, CSS, template, header group)
+theme/                every theme file we add (sections, blocks, snippets, CSS, template, header and footer groups)
   templates/product.oral-care-spray.json   pretty-printed here, minified on Shopify
   sections/hsx-header-group.json           the sales header group, used only by layout/hsx.liquid
+  sections/hsx-footer-group.json           the brand footer group, used only by layout/hsx.liquid
   DEPLOYED.json       md5 of each file as it sits on the target theme (drift check)
   schemas/shrine.json snapshot of the Shrine schemas the hero uses (ids, range min/max/step, select options)
 page/index.html       standalone mobile-first page with sticky add-to-cart (CTA → product URL)
@@ -38,14 +42,15 @@ COPY.md               the copy in reading order, 23 numbered parts (hero image t
 OFFER.md              the Hormozi offer: three offers, the one built, bonus delivery, Kiss Test option
 STRATEGY.md           avatar, promise, mechanism, proof plan, offer logic
 ART-DIRECTION.md      look, real-pack pipeline, sticker-look reject rules, key prompts
-art/kie-prompts.json  every Kie.ai generation (v1, v2, v4): exact prompt, settings, task id, file, used or rejected
+art/kie-prompts.json  every Kie.ai generation (v1, v2, v4, v5): exact prompt, settings, task id, file, used or rejected
 CLAIMS-CHECKLIST.md   every claim with evidence; launch blockers; reviews flagged for legal
 research/review-sources.csv   original text of the 20 category reviews (product, platform, stars, date, link)
 tools/                theme recipe + image tools
-tests/test_page.py    105 tests, 1,142 sub-checks: story order, prices, compliance (page, slides, PDFs, email),
-                      no disclaimers, verbatim reviews, carousel, gifts strip, kit, email tiers, header, Shopify
-                      validation, drift, and a Chromium run of page/index.html (Subscribe & save default, gifts per
-                      tier, live per-day captions, mobile layout)
+tests/test_page.py    122 tests, 1,174 sub-checks: story order, prices, compliance (page, slides, PDFs, email),
+                      verbatim reviews, carousel, gifts strip, kit, email tiers, header, footer, laurel and rating
+                      rules, Shopify validation, drift, and a Chromium run of page/index.html (Subscribe & save
+                      default, gifts per tier, live per-day captions, ours-first sticky compare, mobile layout)
+screens/              screenshots of each version on Shopify (v5-mobile-*, v5-desktop-*, v5-carousel-12-slides)
 ```
 
 ## Edit, build, test
@@ -96,47 +101,50 @@ Edit copy only in `build/content.py`, then rebuild. The tests fail in each of th
 |---|---|
 | `hsx-header` | Sales-page header (logo, two-line announcement, section nav, cart, Buy now), in `hsx-header-group.json` |
 | `hsx-story` | Problem, root problem, solution, what the experts say, dream, why today |
-| `hsx-ticker` | Ticker strip |
-| `hsx-mechanism` | Why it works (the Tea + Ferment Daily Coat): 5 sourced steps, then 4 ingredient cards with brand illustrations |
+| `hsx-ticker` | Ticker strip: large type (64 px desktop, 55 px mobile), paw separators, text only (no third-party logos) |
+| `hsx-mechanism` | Why it works (the Tea + Ferment Daily Coat): 5 sourced steps, each with its own photo, then 4 ingredient cards with real ingredient photos |
 | `hsx-benefits` | Benefits: 6 icon cards (icons from `snippets/hsx-icon.liquid`) |
-| `hsx-compare` | Comparison table |
+| `hsx-compare` | Comparison table: Housueioae is the first column on every screen, and on mobile it stays pinned while the other columns scroll |
 | `hsx-before-after` | Before / after |
 | `hsx-proof` | Formula facts (true to the label: xylitol-free, no ethanol, paraben-free, 100 ml) |
 | `hsx-steps` | How to use: lift, spray, praise, three different close-ups |
 | `hsx-guarantee` | Our promise |
 | `hsx-kit` | Free gifts: the No-Fight Fresh Breath Kit, 4 bonus covers by tier (one sealed mystery bonus) |
 | `hsx-offer` | Offer cards |
-| `hsx-reviews` | 20 verbatim category reviews; each card names the platform and the product reviewed |
+| `hsx-reviews` | 20 verbatim category reviews; each card names the platform and the product reviewed and carries a photo marked "Illustrative photo". The header shows the real average of these 20 reviews (4.7), labelled as Amazon and Chewy reviews of other sprays |
 | `hsx-faq` | FAQ, with FAQPage schema |
 | `hsx-support` | Customer service |
+| `hsx-footer` | The brand footer (yellow CTA band, ink panel with logo, label-fact badges, page links, the store's Customer Care menu, contact details, legal entity, payment icons), in `hsx-footer-group.json` |
+
+**Snippets added:** `hsx-logo`, `hsx-icon`, **`hsx-laurel`** (a laurel badge for a fact about the product itself; never an award, ranking or endorsement) and **`hsx-rating`** (stars from the product's `reviews.rating` / `reviews.rating_count` metafields, which review apps write; it renders nothing while the product has no reviews, so the page never shows a rating the store doesn't have). The hero puts `hsx-rating` above the title. The reviews section shows stars with the average of its own 20 category reviews (4.7), labelled as such.
 
 All copy is in editable settings and blocks.
 
 **Hero: `sections/hsx-main-product.liquid`.** It is generated *on the theme* from Shrine's `main-product.liquid` by `tools/make_main_product.sh`. The recipe reproduces the deployed file byte for byte (verified with md5).
 - **Native Shrine blocks kept:** quantity-break picker, buy buttons, collapsible rows, sticky bar.
 - **Added:** `hsx-pdp-intro`, `hsx-pdp-assurance` and **`hsx-pdp-gifts`** blocks, a 12-image gallery (`hsx-gallery`), and `hsx-one-time-default` (off, so the page opens on Subscribe & save).
-- **`hsx-pdp-gifts`** sits under the routine picker: the 4 gift covers lock and unlock with the selected bottle count (1 → 1 gift, 3 → 3, 5 → 4), each picker caption's "$x.xx/day" is rewritten from the live price (Subscribe & save when ticked, one-time when not), and one line spells out the subscription ("3 bottles every 30 days for $47.98 … Skip or cancel anytime"). Prices come from Shopify (variant price and the selling-plan allocation), never from the block.
+- **`hsx-pdp-gifts`** sits under the routine picker: the 4 gift covers lock and unlock with the selected bottle count (1 → 1 gift, 3 → 3, 5 → 4), and each picker caption's "$x.xx/day" is rewritten from the live price (Subscribe & save when ticked, one-time when not). v5 removed the dashed subscription line (owner's brief): the store's yx widget right above the buy buttons already states "Subscribe & save, SAVE 20%, Delivered every 30 Days or cancel anytime". The picker reads **Buy 1 / Buy 2 + Get 1 Free / Buy 3 + Get 2 Free** (1, 3 and 5 bottles). Prices come from Shopify (variant price and the selling-plan allocation), never from the block.
 
-**Layout and header: `layout/hsx.liquid`.** Generated on the theme from `layout/theme.liquid` by `tools/make_hsx_layout.sh`: the only change is `{% sections 'header-group' %}` becoming `{% sections 'hsx-header-group' %}`. The template sets `"layout": "hsx"`, so only this page gets the sales header; the rest of the store keeps its own. The header is sticky (the announcement bar scrolls away, the logo row stays), its nav links scroll to the template sections, and it carries the hooks Shrine's cart drawer expects (`#cart-icon-bubble` inside `.header__icons`, with a `form[data-modal]`). That also fixes a JavaScript error the store's own header throws on every page.
+**Layout, header and footer: `layout/hsx.liquid`.** Generated on the theme from `layout/theme.liquid` by `tools/make_hsx_layout.sh`: the only changes are `{% sections 'header-group' %}` becoming `{% sections 'hsx-header-group' %}` and (v5) `{% sections 'footer-group' %}` becoming `{% sections 'hsx-footer-group' %}`. The template sets `"layout": "hsx"`, so only this page gets the sales header and brand footer; the rest of the store keeps its own. The header is sticky (the announcement bar scrolls away, the logo row stays), its nav links scroll to the template sections, and it carries the hooks Shrine's cart drawer expects (`#cart-icon-bubble` inside `.header__icons`, with a `form[data-modal]`). That also fixes a JavaScript error the store's own header throws on every page.
 
 ## Hero carousel (12 slides)
 
-Built to sell on its own: a shopper who only swipes the gallery sees the whole argument. Every slide is a new image; none repeats another or an older one.
+Built to sell on its own: a shopper who only swipes the gallery sees the whole argument. Every slide is a new image; none repeats another or an older one. **v5:** the logo in the top-left corner became a laurel badge ("Xylitol-free formula", a label fact), slide 8 uses the nose-pinch before photo, and slide 12 uses the picker's Buy 1 / Buy 2 + Get 1 Free / Buy 3 + Get 2 Free labels.
 
 | # | File | Job |
 |---|---|---|
-| 1 | `hsx-v4-slide-01-kissable-breath` | Promise: kissable breath in 10 seconds a day; the three key ingredients; no brush, no rinse, no fight |
-| 2 | `hsx-v4-slide-02-kiss-distance` | Problem: holding your breath when they lean in |
-| 3 | `hsx-v4-slide-03-root-problem` | Root problem: the film that forms after every meal, in four illustrated steps (AAHA, VCA) |
-| 4 | `hsx-v4-slide-04-meet-the-spray` | Solution: the real pack and what it is |
-| 5 | `hsx-v4-slide-05-why-it-works` | Why it works: the four ingredients as brand illustrations, formula facts, the Lodhia study |
-| 6 | `hsx-v4-slide-06-benefits` | Six benefits |
-| 7 | `hsx-v4-slide-07-how-to-use` | Lift. Spray. Praise. Three different close-ups |
-| 8 | `hsx-v4-slide-08-before-after` | From flinch to lean-in |
-| 9 | `hsx-v4-slide-09-compare` | Us vs them, our column first |
-| 10 | `hsx-v4-slide-10-experts` | What AAHA, AVMA and VCA say about daily care |
-| 11 | `hsx-v4-slide-11-reviews` | Three verbatim category reviews, each naming platform and product |
-| 12 | `hsx-v4-slide-12-offer` | The offer: Subscribe & save prices per day, free bottles, gifts per tier |
+| 1 | `hsx-v5-slide-01-kissable-breath` | Promise: kissable breath in 10 seconds a day; the three key ingredients; no brush, no rinse, no fight |
+| 2 | `hsx-v5-slide-02-kiss-distance` | Problem: holding your breath when they lean in |
+| 3 | `hsx-v5-slide-03-root-problem` | Root problem: the film that forms after every meal, in four illustrated steps (AAHA, VCA) |
+| 4 | `hsx-v5-slide-04-meet-the-spray` | Solution: the real pack and what it is |
+| 5 | `hsx-v5-slide-05-why-it-works` | Why it works: the four ingredients as brand illustrations, formula facts, the Lodhia study |
+| 6 | `hsx-v5-slide-06-benefits` | Six benefits |
+| 7 | `hsx-v5-slide-07-how-to-use` | Lift. Spray. Praise. Three different close-ups |
+| 8 | `hsx-v5-slide-08-before-after` | From nose-pinch to lean-in |
+| 9 | `hsx-v5-slide-09-compare` | Us vs them, our column first |
+| 10 | `hsx-v5-slide-10-experts` | What AAHA, AVMA and VCA say about daily care |
+| 11 | `hsx-v5-slide-11-reviews` | Three verbatim category reviews, each naming platform and product |
+| 12 | `hsx-v5-slide-12-offer` | The offer: Buy 1 / Buy 2 + Get 1 Free / Buy 3 + Get 2 Free, Subscribe & save prices per day, gifts per tier |
 
 Photos are Kie.ai scenes (art/kie-prompts.json); the product is always the real pack cutout. Alt text lives in `build/content.py` (`ALT["slide1"]`…).
 
@@ -170,9 +178,9 @@ The only write path to the theme is the Shopify MCP `theme_bash`. Edits stay pen
 1. `stagedUploadsCreate` (`httpMethod: PUT`), then `curl -X PUT -H 'Content-Type: text/plain' --data-binary @file <signed url>`.
 2. `themeFilesUpsert` with a `URL` body. Sections, snippets and CSS can go straight to their path.
 3. **Templates:** upsert to `assets/<name>.txt` first, then `themeFilesCopy` into `templates/`. A URL upsert that fails validation finishes silently with no file and no error; `themeFilesCopy` returns the real validation messages.
-4. Section groups (`sections/*.json`) go the same way as templates: staged asset, then `themeFilesCopy`.
+4. Section groups (`sections/*.json`, the header and footer groups) go the same way as templates: staged asset, then `themeFilesCopy`.
 5. Check `checksumMd5` on every file. Shopify re-serialises templates on save, so the template's checksum there differs from the uploaded bytes (both are in DEPLOYED.json).
-6. Remove the staging assets afterwards with `theme_bash` `rm` and `theme_commit` (`themeFilesDelete` is blocked for this connection).
+6. Remove the staging assets afterwards with `theme_bash` `rm` and `theme_commit` (`themeFilesDelete` is blocked for this connection). If `theme_bash` took its snapshot before the staging files existed, `rm` fails with "no such file": write a blank copy of each in `theme_bash`, `theme_commit`, then `rm` and `theme_commit` again (v5).
 7. **`theme_bash` works on the snapshot it took on its first call.** Files written over GraphQL after that look stale inside it (v4: the template still showed v3 there while Shopify had v4). Only pending files are committed, so a stale copy is never pushed, but read the real file with `graphql_query` before relying on what `theme_bash` shows.
 
 **Sandbox notes**
@@ -190,7 +198,7 @@ See ART-DIRECTION.md for how to generate the image first.
 
 ## Launch: owner decisions needed
 
-0. **This version (v4):** check the preview link above, then publish **Housueioae – v4 story, gifts + subscribe** (or ask Claude to, with a clear yes). Paste the bonus email snippet first (OFFER.md, "Delivery"), so the first buyers get their guides.
+0. **This version (v5):** check the preview link above, then publish **Housueioae – v5 footer, laurel + real photos** (or ask Claude to, with a clear yes). Paste the bonus email snippet first if it isn't in yet (OFFER.md, "Delivery"), so the first buyers get their guides. To show stars, install a review app (Shopify Product Reviews, Judge.me, Loox, Okendo); `hsx-rating` picks up its rating as soon as the first real review exists.
 
 1. **Clean the default template.** The store's current product page already shows invented "4.8/5" and "2,700+ sold" figures, and the preview theme inherited them. The live theme also has saved, unpublished edits from before this work:
    - `templates/product.json` hardcodes invented star ratings and "sold" counts on about 20 products;

@@ -1,0 +1,22 @@
+{%- comment -%}
+  The product's own star rating, from the reviews.rating and reviews.rating_count metafields that review apps
+  (Shopify Product Reviews, Judge.me, Loox, Okendo and others) write. It renders nothing until real reviews
+  exist, so the page never shows a rating the store doesn't have.
+  Params: product (required), link (optional anchor for the reviews widget), class (optional).
+{%- endcomment -%}
+{%- liquid
+  assign hsx_r = product.metafields.reviews.rating.value
+  assign hsx_c = product.metafields.reviews.rating_count.value | plus: 0
+-%}
+{%- if hsx_r != blank and hsx_c > 0 -%}
+  {%- liquid
+    assign hsx_v = hsx_r.rating | times: 1.0
+    assign hsx_max = hsx_r.scale_max | default: 5 | times: 1.0
+    assign hsx_pct = hsx_v | divided_by: hsx_max | times: 100 | round: 1
+  -%}
+  <a class="hsx-rating {{ class }}" href="{{ link | default: '#hsx-buy' }}" aria-label="Rated {{ hsx_v | round: 1 }} out of {{ hsx_max | round }} from {{ hsx_c }} reviews">
+    <span class="hsx-starbar" style="--hsx-pct: {{ hsx_pct }}%" aria-hidden="true">★★★★★</span>
+    <span class="hsx-rating__num" aria-hidden="true">{{ hsx_v | round: 1 }}</span>
+    <span class="hsx-rating__count" aria-hidden="true">({{ hsx_c }} {% if hsx_c == 1 %}review{% else %}reviews{% endif %})</span>
+  </a>
+{%- endif -%}

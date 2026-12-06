@@ -143,7 +143,7 @@ class HeroAndBuyBox(unittest.TestCase):
 
     def test_gallery_has_twelve_new_slides(self):
         for i in range(1, 13):
-            self.assertTrue(MAIN["settings"]["gallery_%d" % i].startswith("shopify://shop_images/hsx-v4-slide-%02d-" % i))
+            self.assertTrue(MAIN["settings"]["gallery_%d" % i].startswith("shopify://shop_images/hsx-v5-slide-%02d-" % i))
         self.assertRegex(read(os.path.join(ROOT, "theme", "snippets", "hsx-gallery.liquid")), r"\(1\.\.12\)")
 
     def test_picker_uses_tier_images(self):
@@ -194,13 +194,18 @@ class GiftsStrip(unittest.TestCase):
         kit = [b["settings"]["image"] for b in SECTIONS["s18_kit"]["blocks"].values()]
         self.assertEqual([self.s["gift_%d_image" % i] for i in range(1, 5)], kit)
 
-    def test_subscription_line_and_plan(self):
+    def test_plan_and_no_duplicate_subscription_line(self):
+        """v5: the dashed "Subscribe & save 20%: ..." line under the gifts is gone (owner's brief). The store's own
+        Subscribe & save widget next to the buy buttons states the terms, so the block no longer repeats them."""
         self.assertEqual(self.s["selling_plan_id"], str(C.SELLING_PLAN_ID))
         self.assertEqual(self.s["bottles"], ",".join(str(v["bottles"]) for _n, v in sorted(C.VARIANTS.items())))
-        for token in ("[bottles]", "[price]", "[per_day]"):
-            self.assertIn(token, self.s["sub_on"])
-        self.assertIn("cancel anytime", self.s["sub_on"].lower())
-        self.assertIn("every 30 days", self.s["sub_on"])
+        self.assertNotIn("sub_on", self.s)
+        self.assertNotIn("sub_off", self.s)
+        gifts = read(os.path.join(ROOT, "theme", "blocks", "hsx-pdp-gifts.liquid"))
+        for gone in ("data-hsx-subline", "hsx-gifts__sub", '"sub_on"', '"sub_off"'):
+            self.assertNotIn(gone, gifts)
+        self.assertNotIn("data-hsx-subline", PAGE)
+        self.assertNotIn("hsx-gifts__sub", read(os.path.join(ROOT, "theme", "assets", "hsx-pdp.css")))
 
     def test_prices_come_from_shopify(self):
         # The liquid reads variant.price and the selling-plan allocation; no price is typed into the block.
@@ -288,7 +293,17 @@ class OfferMaths(unittest.TestCase):
         for (n, v), cap in zip(sorted(C.VARIANTS.items()), captions):
             per_day = v["price"] * (1 - C.SUB_DISCOUNT) / (30 * n)
             self.assertIn("$%.2f/day" % per_day, cap)
-        self.assertEqual([c.split(" ·")[0] for c in captions], ["$0.80/day", "$0.53/day", "$0.48/day"])
+        self.assertEqual([c.split(" · ")[1] for c in captions], ["$0.80/day", "$0.53/day", "$0.48/day"])
+        self.assertEqual([c.split(" · ")[0] for c in captions], ["1 bottle", "3 bottles", "5 bottles"])
+
+    def test_tier_labels_are_buy_x_get_y(self):
+        """v5 brief: the hero picker reads Buy 1 / Buy 2 + Get 1 Free / Buy 3 + Get 2 Free (gifts kept)."""
+        self.assertEqual(C.OFFER_PICKER["labels"].split(", "), ["Buy 1", "Buy 2 + Get 1 Free", "Buy 3 + Get 2 Free"])
+        self.assertNotIn(",", "".join(C.OFFER_PICKER["labels"].split(", ")))  # Shrine splits on commas
+        self.assertEqual([c.split(" · ")[2] for c in C.OFFER_PICKER["captions"].split(", ")],
+                         ["1 free gift", "3 free gifts", "4 free gifts"])
+        self.assertIn("Buy 2 + Get 1 Free", PAGE)
+        self.assertIn("Buy 3 + Get 2 Free", PAGE)
 
     def test_offer_cards(self):
         cards = [SECTIONS["s19_offer"]["blocks"][k]["settings"] for k in SECTIONS["s19_offer"]["block_order"]]
@@ -297,8 +312,8 @@ class OfferMaths(unittest.TestCase):
         self.assertEqual(cards[1]["badge"], "3-month routine")
         self.assertTrue(cards[1]["featured"])
         self.assertEqual(cards[2]["badge"], "Best value")
-        self.assertIn("Buy 2, get 1 free", cards[1]["subtitle"])
-        self.assertIn("Buy 3, get 2 free", cards[2]["subtitle"])
+        self.assertEqual([c["title"] for c in cards], ["Buy 1", "Buy 2, get 1 free", "Buy 3, get 2 free"])
+        self.assertEqual([c["subtitle"].split(" · ")[0] for c in cards], ["1 bottle", "3 bottles", "5 bottles"])
 
     def test_prices_on_page_and_copy(self):
         for text in (PAGE, COPY):
@@ -390,15 +405,38 @@ class Reviews(unittest.TestCase):
                 self.assertIn("%s review of <strong>%s</strong>" % (r["platform"], build.e(r["product"])), PAGE)
                 self.assertIn("%s review of **%s**" % (r["platform"], r["product"]), COPY)
 
-    def test_no_stock_photos_on_review_cards(self):
-        """Review cards show no photos: a photo next to a quote would read as the reviewer's pet."""
-        for b in self.BLOCKS:
-            self.assertNotIn("image", b)
-        self.assertNotIn("photo_label", SECTIONS["s16_reviews"]["settings"])
+    def test_review_photos_are_back_and_marked_illustrative(self):
+        """v5 brief: the photos are back on the review cards. They are not the reviewers' own pets, so every
+        card carries an "Illustrative photo" chip and an alt text that starts the same way."""
+        imgs = [b["image"] for b in self.BLOCKS]
+        self.assertEqual(len(imgs), len(C.REVIEWS))
+        self.assertEqual(len(set(imgs)), len(imgs))  # 20 different photos
+        for i, (b, img) in enumerate(zip(self.BLOCKS, imgs), 1):
+            with self.subTest(review=i):
+                self.assertEqual(img, "shopify://shop_images/" + C.IMG["rev%02d" % i])
+                self.assertEqual(b["photo_note"], "Illustrative photo")
+                self.assertTrue(C.ALT["rev%02d" % i].startswith("Illustrative photo: "))
         cards = re.findall(r'<article class="hsx-rev".*?</article>', PAGE, flags=re.S)
         self.assertEqual(len(cards), len(C.REVIEWS))
         for c in cards:
-            self.assertNotIn("<img", c)
+            self.assertEqual(c.count("<img"), 1)
+            self.assertIn('<span class="hsx-rev__pnote">Illustrative photo</span>', c)
+        liquid = read(os.path.join(ROOT, "theme", "sections", "hsx-reviews.liquid"))
+        self.assertIn("hsx-rev__pnote", liquid)
+        self.assertIn('"id": "photo_note"', liquid)
+
+    def test_average_is_the_real_mean_of_these_reviews(self):
+        """The head shows the mean of the 20 category reviews, labelled as theirs, never as a product rating."""
+        mean = sum(r["stars"] for r in C.REVIEWS) / len(C.REVIEWS)
+        shown = build.round_half_up(mean, 1)
+        self.assertEqual(shown, 4.7)
+        s = SECTIONS["s16_reviews"]["settings"]
+        self.assertTrue(s["show_average"])
+        self.assertIn("[count]", s["average_label"])
+        self.assertIn("Amazon & Chewy", s["average_label"])
+        self.assertRegex(PAGE, r'class="hsx-revs-avg".*?<strong>4\.7</strong>.*?average across these 20 Amazon &amp; Chewy reviews')
+        liquid = read(os.path.join(ROOT, "theme", "sections", "hsx-reviews.liquid"))
+        self.assertIn("hsx_avg | round: 1", liquid)
 
     def test_quotes_verbatim_in_outputs(self):
         for r in C.REVIEWS:
@@ -409,7 +447,8 @@ class Reviews(unittest.TestCase):
 class NoDisclaimers(unittest.TestCase):
     """v4 brief: remove every disclaimer. Honest facts stay as content (FAQ, policies, sources)."""
 
-    GONE = ["Illustrative photo", "Illustrative scenes", "not reviews of Housueioae", "not Housueioae",
+    # "Illustrative photo" left this list in v5: it is now the chip on each review photo (see Reviews).
+    GONE = ["Illustrative scenes", "not reviews of Housueioae", "not Housueioae",
             "not an endorsement", "not reviews or endorsements", "Small print:", "not customer results"]
 
     def test_disclaimer_phrases_are_gone(self):
@@ -472,7 +511,11 @@ class BusinessFacts(unittest.TestCase):
         s = SECTIONS["s14_experts"]
         links = [b["settings"].get("source_url", "") for b in s["blocks"].values()]
         self.assertEqual(sorted(links), sorted([C.SRC_AAHA_HOME, C.SRC_AVMA, C.SRC_VCA, C.SRC_AAHA_2019]))
-        self.assertEqual(s["settings"]["image"], "shopify://shop_images/" + C.IMG["experts"])
+        # v5 brief: the vet photo is back. It shows a checkup (the "keep your vet checkups" message), no named
+        # person and no quote, so it reads as context, not an endorsement.
+        self.assertEqual(s["settings"]["image"], "shopify://shop_images/" + C.IMG["vet"])
+        self.assertEqual(C.IMG["vet"], "hsx-vet-exam.jpg")
+        self.assertNotRegex(C.ALT["vet"].lower(), r"recommend|approv|endors|dr\.|dvm")
         for url in links:
             self.assertIn(url, PAGE)
 
@@ -834,12 +877,12 @@ class Carousel(unittest.TestCase):
         self.assertNotIn("review of Housueioae", t)
 
     def test_every_photo_used_once(self):
-        """No repeated photo: the how-to close-ups and the before/after are all different v4 scenes."""
+        """No repeated photo: the how-to close-ups and the before/after are all different scenes."""
         pages = slides.compose("/photos", {"bottle": "/nonexistent/b.png", "carton": "/nonexistent/c.png"})
         used = re.findall(r'src="file:///photos/([^"]+)"', "".join(pages))
         self.assertEqual(sorted(used), sorted(slides.REQUIRED_PHOTOS))
         self.assertEqual(len(set(used)), len(used))
-        for p in ("v4_lift2.jpg", "v4_spray2_fix.jpg", "v4_reward.jpg", "v4_before.jpg", "v4_after.jpg"):
+        for p in ("v4_lift2.jpg", "v4_spray2_fix.jpg", "v4_reward.jpg", "v5_before_pinch.jpg", "v4_after.jpg"):
             self.assertIn(p, used)
 
     def test_offer_slide(self):
@@ -1022,8 +1065,15 @@ class MechanismSection(unittest.TestCase):
         ingredients = [b for b in blocks if b["type"] == "ingredient"]
         self.assertEqual(len(steps), 5)
         self.assertEqual(len(ingredients), 4)
-        for b in ingredients:
-            self.assertTrue(b["settings"]["image"].startswith("shopify://shop_images/hsx-ill-"))
+        for b in ingredients:  # v5 brief: real photos, not illustrations
+            self.assertTrue(b["settings"]["image"].startswith("shopify://shop_images/hsx-v5-ing-"))
+        for i, b in enumerate(steps, 1):  # v5 brief: a photo on each of the 5 science steps
+            self.assertEqual(b["settings"]["image"], "shopify://shop_images/" + C.IMG["mstep%d" % i])
+        self.assertEqual(len({b["settings"]["image"] for b in steps}), 5)
+        liquid = read(os.path.join(ROOT, "theme", "sections", "hsx-mechanism.liquid"))
+        self.assertIn("hsx-mstep__img", liquid)
+        self.assertIn('"type": "image_picker", "id": "image"', liquid)
+        self.assertEqual(PAGE.count('class="hsx-mstep__img"'), 5)
 
     def test_named_mechanism(self):
         for text in (PAGE, COPY):
@@ -1059,6 +1109,156 @@ class BenefitsAndIcons(unittest.TestCase):
             self.assertIn(art.INK, svg)
 
 
+class V5Brief(unittest.TestCase):
+    """The owner's v5 brief, implemented honestly (see CLAIMS-CHECKLIST "v5 brief: what was asked, what shipped")."""
+
+    FOOTER_GROUP = json.loads(read(os.path.join(ROOT, "theme", "sections", "hsx-footer-group.json")))
+    FOOTER_LIQUID = read(os.path.join(ROOT, "theme", "sections", "hsx-footer.liquid"))
+    INTRO_LIQUID = read(os.path.join(ROOT, "theme", "blocks", "hsx-pdp-intro.liquid"))
+    RATING = read(os.path.join(ROOT, "theme", "snippets", "hsx-rating.liquid"))
+    LAUREL = read(os.path.join(ROOT, "theme", "snippets", "hsx-laurel.liquid"))
+    COMPARE = read(os.path.join(ROOT, "theme", "sections", "hsx-compare.liquid"))
+    TICKER_LIQUID = read(os.path.join(ROOT, "theme", "sections", "hsx-ticker.liquid"))
+    CSS = read(os.path.join(ROOT, "theme", "assets", "hsx-pdp.css"))
+    # words a laurel or badge must never carry: the brand holds no endorsement, award or certification
+    ENDORSEMENT = r"recommend|approv|endors|certif|clinic|award|#\s*1|number one|doctor|\bdvm\b|trusted|as seen|choice"
+
+    def intro(self):
+        return next(b for b in MAIN["blocks"].values() if b["type"] == "hsx-pdp-intro")["settings"]
+
+    # ---- footer that matches the brand
+    def test_footer_group_is_the_brand_footer(self):
+        g = self.FOOTER_GROUP
+        self.assertEqual(g["type"], "footer")
+        self.assertEqual(g["order"], ["hsx_footer"])
+        sec = g["sections"]["hsx_footer"]
+        self.assertEqual(sec["type"], "hsx-footer")
+        schema = _liquid_schema(os.path.join(ROOT, "theme", "sections", "hsx-footer.liquid"))
+        self.assertEqual(value_problems(_settings_by_id(schema), sec["settings"]), [])
+        self.assertEqual(schema["enabled_on"], {"groups": ["footer"]})
+        self.assertEqual((sec["settings"]["email"], sec["settings"]["phone"]), (C.SUPPORT_EMAIL, C.SUPPORT_PHONE))
+        self.assertIn(C.COMPANY, sec["settings"]["company"])
+        self.assertEqual(sec["settings"]["cta_link"], "#hsx-buy")
+
+    def test_footer_links_jump_to_real_sections(self):
+        sec = self.FOOTER_GROUP["sections"]["hsx_footer"]
+        targets = [sec["blocks"][k]["settings"]["target"] for k in sec["block_order"]]
+        self.assertEqual(targets, [t for _, t in C.FOOTER["page_links"]])
+        for t in targets:
+            self.assertIn(t, SECTIONS)
+        self.assertIn("data-hsx-jump", self.FOOTER_LIQUID)
+        # a link whose section was removed in the editor is hidden instead of scrolling nowhere
+        self.assertIn("a.parentNode.hidden = true", self.FOOTER_LIQUID)
+
+    def test_footer_uses_the_stores_real_menu_policies_and_payments(self):
+        for hook in ("linklists[s.menu].links", "shop.policies", "shop.enabled_payment_types", "payment_type_svg_tag",
+                     "render 'hsx-logo'"):
+            self.assertIn(hook, self.FOOTER_LIQUID)
+        self.assertNotRegex(self.FOOTER_LIQUID.lower(), r"trustpilot|made in usa|money-back|guarantee")
+        # The store's Customer Care menu already links its policy pages; adding shop.policies listed them twice
+        # (found in the live check, 2026-12-06), so this footer turns that list off.
+        self.assertFalse(self.FOOTER_GROUP["sections"]["hsx_footer"]["settings"]["show_policies"])
+        self.assertEqual(C.FOOTER["help_menu"], "footer")
+        nav = re.search(r'<nav class="hsx-ftr__col" aria-label="Help">(.*?)</nav>', PAGE, flags=re.S).group(1)
+        titles = [strip_html(x) for x in re.findall(r"<a [^>]*>(.*?)</a>", nav)]
+        self.assertEqual(titles, [t for t, _ in C.FOOTER["help_links"]])
+        self.assertEqual(len(set(titles)), len(titles))
+
+    def test_layout_recipe_swaps_both_groups(self):
+        recipe = read(os.path.join(ROOT, "tools", "make_hsx_layout.sh"))
+        self.assertIn("{% sections 'hsx-footer-group' %}", recipe)
+        self.assertIn("{% sections 'hsx-header-group' %}", recipe)
+
+    def test_footer_on_the_mobile_sticky_bar_page_is_padded(self):
+        self.assertRegex(self.CSS, r"\.hsx-ftr[^{]*\{[^}]*padding-bottom:\s*96px")
+
+    def test_standalone_footer(self):
+        self.assertIn('<footer class="hsx hsx-ftr">', PAGE)
+        self.assertNotIn('class="hx-foot"', PAGE)
+        nav = re.search(r'<nav class="hsx-ftr__col" aria-label="On this page">(.*?)</nav>', PAGE, flags=re.S).group(1)
+        hrefs = re.findall(r'href="#([^"]+)"', nav)
+        self.assertEqual(len(hrefs), len(C.FOOTER["page_links"]))
+        for h in hrefs:
+            self.assertIn('id="%s"' % h, PAGE)
+
+    # ---- stars before the title, only from real ratings
+    def test_rating_shows_only_real_store_ratings(self):
+        self.assertIn("product.metafields.reviews.rating.value", self.RATING)
+        self.assertIn("product.metafields.reviews.rating_count.value", self.RATING)
+        self.assertRegex(self.RATING, r"if hsx_r != blank and hsx_c > 0")
+        self.assertEqual(set(re.findall(r"\d\.\d", self.RATING)), {"1.0"})  # only the float cast, no hardcoded score
+        self.assertTrue(self.intro()["show_rating"])
+        i_rating, i_eyebrow = self.INTRO_LIQUID.index("render 'hsx-rating'"), self.INTRO_LIQUID.index("s.eyebrow")
+        self.assertLess(i_rating, i_eyebrow)  # stars sit before the title
+        visible = strip_html(re.sub(r"<svg.*?</svg>", " ", PAGE, flags=re.S))
+        self.assertNotRegex(visible, r"\b4\.8\b|2,700|\d,\d{3}\+ (sold|happy|customers)")
+
+    # ---- laurel instead of a clinical badge
+    def test_laurel_states_a_label_fact_not_an_endorsement(self):
+        it = self.intro()
+        for text in (it["laurel_badge"], it["laurel_text"], it["laurel_link_label"], slides.BADGE, C.TICKER):
+            with self.subTest(text=text):
+                self.assertNotRegex(text.lower(), self.ENDORSEMENT)
+        self.assertEqual(it["laurel_badge"], "Xylitol-free|formula")
+        self.assertIn("xylitol", " ".join(C.FACTS_TEXT).lower() if hasattr(C, "FACTS_TEXT") else COPY.lower())
+        self.assertEqual(it["laurel_target"], "s14_experts")
+        self.assertIn(it["laurel_target"], SECTIONS)
+        self.assertIn("never for an award, a ranking or an endorsement", self.LAUREL)
+        self.assertIn('href="#hsx-experts"', PAGE)
+        self.assertIn('id="hsx-experts"', PAGE)
+
+    def test_slides_carry_the_laurel_not_the_logo(self):
+        pages = slides.compose("/x", {"bottle": "/b.png", "carton": "/c.png"})
+        with_badge = [i for i, d in enumerate(pages, 1) if 'class="laurel"' in d]
+        self.assertEqual(with_badge, [i for i in range(1, 13) if i != 2])  # slide 2 never had a logo
+        for d in pages:
+            self.assertNotIn('class="logo"', d)
+            self.assertNotIn('class="mark"', d)
+            self.assertNotIn("housueioae-logo", d)
+
+    def test_offer_slide_uses_the_picker_labels(self):
+        t = slide_texts()[11]
+        for label in ("Buy 1", "Buy 2", "+ Get 1 Free", "Buy 3", "+ Get 2 Free", "3-MONTH ROUTINE", "BEST VALUE"):
+            self.assertIn(label, t)
+        self.assertNotIn("FREE BOTTLE", t)
+
+    # ---- us vs them: ours first, also on mobile
+    def test_compare_puts_ours_first(self):
+        s = SECTIONS["s13_compare"]["settings"]
+        self.assertTrue(s["us_first"])
+        self.assertEqual(s["col_4_image"], "shopify://shop_images/" + C.IMG["pack"])
+        self.assertIn("'4,1,2,3'", self.COMPARE)
+        # mobile: our column sticks next to the row labels while the others scroll
+        self.assertRegex(self.CSS, r"\.hsx-cmp--us-first \.is-us\{[^}]*position:sticky[^}]*left:116px")
+        head = re.search(r'<section[^>]*id="hsx-compare".*?<thead>(.*?)</thead>', PAGE, flags=re.S).group(1)
+        ths = re.findall(r"<th[^>]*>(.*?)</th>", head, flags=re.S)
+        self.assertIn("Housueioae", strip_html(ths[1]))
+
+    # ---- ticker: bigger, no association or magazine logos
+    def test_ticker_is_large_and_logo_free(self):
+        self.assertEqual(SECTIONS["ticker"]["settings"]["size"], "large")
+        self.assertIn("Vet associations: daily care counts", C.TICKER)
+        self.assertNotIn("<img", self.TICKER_LIQUID)
+        self.assertNotIn("image_picker", self.TICKER_LIQUID)
+        self.assertNotRegex(C.TICKER.lower(), r"as seen|featured in|magazine|award")
+
+    # ---- photos
+    def test_before_photo_pinches_her_nose(self):
+        self.assertEqual(C.IMG["before"], "hsx-v5-before-pinch.jpg")
+        self.assertIn("pinching her nose", C.ALT["before"])
+
+    def test_faq_photo_is_a_dog(self):
+        self.assertEqual(SECTIONS["s22_faq"]["settings"]["image"], "shopify://shop_images/" + C.IMG["faq_dog"])
+        self.assertNotRegex(C.ALT["faq_dog"].lower(), r"\bcats?\b|kitten")
+        self.assertRegex(C.ALT["faq_dog"].lower(), r"cavapoo|dog|puppy")
+
+    def test_every_new_photo_has_alt_text(self):
+        for k in ("before", "faq_dog", "vet", "pack", "ing_tea", "ing_ferment", "ing_mint", "ing_glycerin",
+                  "mstep1", "mstep2", "mstep3", "mstep4", "mstep5"):
+            with self.subTest(key=k):
+                self.assertGreater(len(C.ALT[k]), 20)
+
+
 class StandaloneBehaviour(unittest.TestCase):
     """Drive page/index.html in Chromium: subscription default, gifts unlock per tier, live per-day captions."""
 
@@ -1074,7 +1274,7 @@ const { chromium } = require('playwright');
   const snap = () => p.evaluate(() => ({
     sub: document.querySelector('input[name=hx-type][value=sub]').checked,
     gifts: document.querySelector('[data-hsx-gift-count]').textContent,
-    line: document.querySelector('[data-hsx-subline]').textContent,
+    subline: !!document.querySelector('[data-hsx-subline]'),
     caps: [...document.querySelectorAll('.hx-opt__cap')].map(c => c.textContent),
     href: document.querySelector('[data-hx-atc]').getAttribute('href'),
   }));
@@ -1121,14 +1321,14 @@ const { chromium } = require('playwright');
         st = self.r["start"]
         self.assertTrue(st["sub"])
         self.assertIn("selling_plan=%s" % C.SELLING_PLAN_ID, st["href"])
-        self.assertIn("Subscribe & save 20%", st["line"])
-        self.assertEqual([c.split(" ·")[0] for c in st["caps"]], ["$0.80/day", "$0.53/day", "$0.48/day"])
+        self.assertFalse(st["subline"])  # v5: no duplicate subscription line under the gifts
+        self.assertEqual([c.split(" · ")[1] for c in st["caps"]], ["$0.80/day", "$0.53/day", "$0.48/day"])
 
     def test_gifts_unlock_by_tier(self):
         self.assertEqual(self.r["one"]["gifts"], "1")
-        self.assertIn("1 bottle every 30 days for $23.99", self.r["one"]["line"])
+        self.assertIn("selling_plan=%s" % C.SELLING_PLAN_ID, self.r["one"]["href"])
         self.assertEqual(self.r["five"]["gifts"], "4")
-        self.assertIn("5 bottles every 30 days for $71.98", self.r["five"]["line"])
+        self.assertEqual(self.r["five"]["caps"][2].split(" · ")[1], "$0.48/day")
 
     def test_mobile_ingredient_cards_keep_text_visible(self):
         # Regression: at 390px the square illustration used to grow over the card and clip the text.
@@ -1144,8 +1344,7 @@ const { chromium } = require('playwright');
         o = self.r["once"]
         self.assertFalse(o["sub"])
         self.assertNotIn("selling_plan", o["href"])
-        self.assertTrue(o["line"].startswith("One-time order"))
-        self.assertEqual([c.split(" ·")[0] for c in o["caps"]], ["$1.00/day", "$0.67/day", "$0.60/day"])
+        self.assertEqual([c.split(" · ")[1] for c in o["caps"]], ["$1.00/day", "$0.67/day", "$0.60/day"])
 
 
 class DeployDrift(unittest.TestCase):

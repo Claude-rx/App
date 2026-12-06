@@ -1,9 +1,12 @@
-"""Compose the 12 hero-carousel slides for the Housueioae sales page (v4).
+"""Compose the 12 hero-carousel slides for the Housueioae sales page (v5).
 
 The carousel sells on its own, in the page's story order: hook, the problem, the root problem,
 the solution, why it works, the benefits, how to use (three different close-ups), before and
 after, us vs them, what the experts say, verbatim reviews, and the offer with Subscribe & save
 and the free gifts.
+
+v5: no logo on the slides. The top-left corner carries a laurel badge with a true formula fact
+("Xylitol-free formula", from the label), never a clinical or vet endorsement the brand doesn't hold.
 
 Each slide is a 1080x1080 HTML canvas (Poppins, brand colours, hand-drawn art from build/art.py)
 rendered by Chromium at 1.5x to a 1620x1620 JPG. Photos are the Kie.ai scenes logged in
@@ -12,9 +15,9 @@ art/kie-prompts.json; the product is always the real pack cutout, never an AI re
 usage: python3 build/slides.py PHOTO_DIRS PACK_RGBA OUT_DIR
   PHOTO_DIRS  one or more folders joined by ':' holding the photos: n1b_hero_sun_fix.jpg and
               n2b_flinch.jpg (slides v2), v4_lift2.jpg, v4_spray2_fix.jpg, v4_reward.jpg,
-              v4_before.jpg, v4_after.jpg (v4)
+              v4_after.jpg (v4), v5_before_pinch.jpg (v5)
   PACK_RGBA   the official transparent pack photo (1312x1312, bottle left, carton right)
-  OUT_DIR     where hsx-v4-slide-01..12 *.jpg and the HTML sources go
+  OUT_DIR     where hsx-v5-slide-01..12 *.jpg and the HTML sources go
 """
 import html
 import json
@@ -29,10 +32,12 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import art  # noqa: E402
 import content as C  # noqa: E402
+import laurel  # noqa: E402
 
 INK, SUN, RED, CREAM = "#1A1A1A", "#F5B400", "#E31C23", "#FFF8E8"
 
 SLIDES = [(C.IMG[f"slide{i}"], C.ALT[f"slide{i}"]) for i in range(1, 13)]
+EYEBROW_LEFT = 340  # the eyebrow sits to the right of the laurel badge
 
 CSS = f"""
 @font-face{{font-family:P;src:local('Poppins')}}
@@ -40,10 +45,11 @@ CSS = f"""
 html,body{{width:1080px;height:1080px}}
 body{{font-family:Poppins,sans-serif;color:{INK};-webkit-font-smoothing:antialiased;overflow:hidden}}
 .s{{position:relative;width:1080px;height:1080px;overflow:hidden}}
-.logo{{position:absolute;left:56px;top:50px;height:74px}}
-.logo svg{{height:74px;width:auto;display:block}}
-.mark{{position:absolute;left:56px;top:48px;width:84px;height:84px}}
-.mark svg{{width:84px;height:84px;display:block}}
+.laurel{{position:absolute;left:44px;top:38px;display:flex;align-items:center;gap:4px;color:{INK}}}
+.laurel .b{{display:block;flex:none;width:36px}}
+.laurel .b svg{{display:block;width:100%;height:auto}}
+.laurel .r{{transform:scaleX(-1)}}
+.laurel .t{{font-weight:800;font-size:21px;line-height:1.12;letter-spacing:.07em;text-transform:uppercase;text-align:center}}
 h1,h2{{font-weight:800;letter-spacing:-.025em;line-height:1.02}}
 h1{{font-size:92px}} h2{{font-size:78px}}
 .hl{{background:linear-gradient(transparent 58%,{SUN} 58%,{SUN} 92%,transparent 92%);padding:0 .06em}}
@@ -65,13 +71,18 @@ h1{{font-size:92px}} h2{{font-size:78px}}
 
 TICK = f'<span class="tick"><svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="{SUN}" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>'
 CROSS = '<span class="cross"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="#9b9384" stroke-width="3.4" stroke-linecap="round"/></svg></span>'
+BADGE = "Xylitol-free|formula"  # a label fact (xylitol-free), not an endorsement: see CLAIMS-CHECKLIST
+
+
+def badge(color=INK, style=""):
+    """The laurel badge that replaced the logo on every slide (top-left unless `style` moves it)."""
+    t = "<br>".join(html.escape(x) for x in BADGE.split("|"))
+    b = laurel.svg()
+    return (f'<div class="laurel" style="color:{color};{style}"><span class="b">{b}</span>'
+            f'<span class="t">{t}</span><span class="b r">{b}</span></div>')
+
+
 ARROW = '<svg width="34" height="34" viewBox="0 0 24 24" fill="none"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>'
-
-
-def svg_file(name):
-    with open(os.path.join(ROOT, "logo", name), encoding="utf-8") as fh:
-        s = fh.read()
-    return s[s.index("<svg"):]
 
 
 def url(path):
@@ -118,9 +129,9 @@ def photo_finder(photos):
     return find
 
 
-# every photo the carousel uses, once each (the how-to and before/after are the v4 scenes)
+# every photo the carousel uses, once each (how-to and after: v4 scenes; before: the v5 nose-pinch)
 REQUIRED_PHOTOS = ["n1b_hero_sun_fix.jpg", "n2b_flinch.jpg", "v4_lift2.jpg", "v4_spray2_fix.jpg", "v4_reward.jpg",
-                   "v4_before.jpg", "v4_after.jpg"]
+                   "v5_before_pinch.jpg", "v4_after.jpg"]
 
 
 def ink_bar(text, h=112, size=31):
@@ -140,15 +151,13 @@ def compose(photos, cut):
     benefits, how to use, before/after, us vs them, what experts say, reviews, offer.
     """
     P = photo_finder(photos)
-    logo = svg_file("housueioae-logo.svg")
-    logo_rev = svg_file("housueioae-logo-reverse.svg")
-    mark = f'<div class="mark">{svg_file("housueioae-mark.svg")}</div>'
+    mark = badge()
     covers = os.path.join(ROOT, "bonuses", "covers")
     cv = lambda n: url(os.path.join(covers, n))  # noqa: E731
     pages = []
 
-    def eyebrow(text, color=INK):
-        return f'<div class="eyebrow" style="position:absolute;left:160px;top:76px;color:{color}">{text}</div>'
+    def eyebrow(text, color=INK, left=EYEBROW_LEFT, extra=""):
+        return f'<div class="eyebrow" style="position:absolute;left:{left}px;top:70px;color:{color};{extra}">{text}</div>'
 
     def ichip(ic, a, b, width=290):
         return (f'<span class="chip2" style="width:{width}px"><span style="flex:0 0 54px;display:grid">{art.icon(ic, 54)}</span>'
@@ -157,7 +166,7 @@ def compose(photos, cut):
     # 1 Hook: kissable breath in 10 seconds
     pages.append(page(f"""
 <img src="{P('n1b_hero_sun_fix.jpg')}" style="position:absolute;inset:0;width:1080px;height:1080px;object-fit:cover">
-<div class="logo">{logo}</div>
+{mark}
 <h1 style="position:absolute;left:56px;top:158px;width:980px;font-size:86px">Kissable breath in<br><span style="color:#fff;background:{INK};padding:0 18px;border-radius:14px;display:inline-block;margin-top:10px">10 seconds a day.</span></h1>
 <div style="position:absolute;left:40px;top:430px;display:flex;flex-direction:column;gap:16px">
   {ichip('leaf', 'Green tea', 'polyphenols')}
@@ -211,8 +220,8 @@ def compose(photos, cut):
     ]
     chips4 = "".join(f'<div style="position:absolute;left:{x}px;top:{y}px">{ichip(ic, a, b)}</div>' for x, y, ic, a, b in calls)
     pages.append(page(f"""
-<div class="logo">{logo}</div>
-<div class="eyebrow" style="position:absolute;right:56px;top:76px;color:{INK}">The solution</div>
+{mark}
+<div class="eyebrow" style="position:absolute;right:56px;top:70px;color:{INK}">The solution</div>
 <h2 style="position:absolute;left:56px;top:150px;width:980px;font-size:70px;line-height:1.06">Meet the 10-second {boxed('daily spray.')}</h2>
 <div style="position:absolute;left:400px;top:330px;width:280px;height:620px;border-radius:140px;background:{CREAM};border:4px solid {INK}"></div>
 <img src="{url(cut['bottle'])}" style="position:absolute;left:432px;top:356px;height:560px">
@@ -269,7 +278,7 @@ def compose(photos, cut):
     <div style="font-weight:800;font-size:36px;margin-top:16px;color:#fff;text-align:center">{t}</div>
   </div>""" for f, n, t, s, pos in st)
     pages.append(page(f"""
-<div class="logo" style="height:62px">{logo_rev}</div>
+{badge(SUN)}
 <h2 style="position:absolute;left:56px;top:150px;color:#fff;font-size:84px">Lift. Spray. <span style="color:{SUN}">Praise.</span></h2>
 <p style="position:absolute;left:56px;top:250px;color:{CREAM};font-size:32px;font-weight:600">About 10 seconds, once a day. Do it at dinner and it sticks.</p>
 <div style="position:absolute;left:46px;top:318px;width:988px;display:flex;justify-content:space-between">{cols7}</div>
@@ -289,7 +298,7 @@ def compose(photos, cut):
     pages.append(page(f"""
 {mark}{eyebrow('Before and after', RED)}
 <h2 style="position:absolute;left:56px;top:146px;width:980px;font-size:66px">From flinch <span class="hl">to lean-in.</span></h2>
-{half('v4_before.jpg', 18, 'BEFORE', '#fff', INK, ba['before'][1], '50% 40%')}
+{half('v5_before_pinch.jpg', 18, 'BEFORE', '#fff', INK, ba['before'][1], '50% 30%')}
 {half('v4_after.jpg', 542, 'AFTER', SUN, INK, ba['after'][1], '50% 35%')}
 <div style="position:absolute;left:458px;top:560px;width:164px;height:164px;border-radius:50%;background:{RED};color:#fff;border:5px solid {INK};display:grid;place-items:center;text-align:center;font-weight:800;font-size:26px;line-height:1.05;transform:rotate(-6deg);box-shadow:5px 5px 0 {INK}">10 sec<br><span style="font-size:20px;font-weight:600">a day</span></div>""", CREAM))
 
@@ -337,7 +346,7 @@ def compose(photos, cut):
     pages.append(page(f"""
 {mark}{eyebrow('What the experts say', RED)}
 <h2 style="position:absolute;left:56px;top:150px;width:700px;font-size:68px;line-height:1.05">Daily care is<br><span class="hl">what counts.</span></h2>
-<div style="position:absolute;right:46px;top:60px;width:224px;height:224px;border-radius:50%;border:5px solid {INK};background:{SUN};overflow:hidden;box-shadow:6px 6px 0 {INK}">{sized(art.stethoscope(), 214)}</div>
+<div style="position:absolute;right:46px;top:104px;width:196px;height:196px;border-radius:50%;border:5px solid {INK};background:{SUN};overflow:hidden;box-shadow:6px 6px 0 {INK}">{sized(art.stethoscope(), 186)}</div>
 <div style="position:absolute;left:56px;top:318px;width:968px;display:flex;flex-direction:column;gap:16px">{f10}</div>
 {ink_bar(f'Where the spray fits: <span style="color:{SUN}">the daily part,</span> on the days a<br>brush never happens. Keep your vet checkups.', 112, 28)}""", CREAM))
 
@@ -357,7 +366,7 @@ def compose(photos, cut):
     <div style="font-size:20px;margin-top:6px;font-weight:700;opacity:.7">{r['platform']} review of {html.escape(r['product'])}</div>
   </div>""" for r, q in picks)
     pages.append(page(f"""
-{mark}{eyebrow('Real reviews of daily dental sprays')}
+{badge(style='left:auto;right:44px')}{eyebrow('Real reviews of daily dental sprays', left=56, extra='letter-spacing:.09em')}
 <h2 style="position:absolute;left:56px;top:142px;width:980px;font-size:62px;line-height:1.08">Why dog parents switch<br>to <span class="hl">a daily spray.</span></h2>
 <div style="position:absolute;left:56px;top:300px;width:956px;display:flex;flex-direction:column;gap:20px">{cards11}</div>""", SUN))
 
@@ -365,7 +374,6 @@ def compose(photos, cut):
     gifts = {1: ["housueioae-no-fight-spray-method.png"],
              3: ["housueioae-no-fight-spray-method.png", "housueioae-30-day-kiss-test-tracker.png", "housueioae-vet-visit-ready-card.png"],
              5: ["housueioae-no-fight-spray-method.png", "housueioae-30-day-kiss-test-tracker.png", "housueioae-vet-visit-ready-card.png", "mystery"]}
-    free = {1: "", 3: "+1 FREE BOTTLE", 5: "+2 FREE BOTTLES"}
 
     def thumbs(n):
         out = []
@@ -376,23 +384,29 @@ def compose(photos, cut):
                 out.append(f'<img src="{cv(g)}" style="height:92px;border-radius:5px;border:2px solid {INK};margin-left:{0 if i == 0 else -22}px;transform:rotate({(-6, 3, 8)[i % 3]}deg);box-shadow:0 6px 12px rgba(0,0,0,.2)">')
         return "".join(out)
 
+    # the same tier names and badges as the hero picker: Buy 1 / Buy 2 + Get 1 Free / Buy 3 + Get 2 Free
+    labels = C.OFFER_PICKER["labels"].split(", ")
+    tags = [("" if b == "[empty]" else b) for b in C.OFFER_PICKER["badges"].split(", ")]
     rows12 = ""
-    for n in (1, 3, 5):
+    for k, n in enumerate((1, 3, 5)):
         v = C.VARIANTS[n]
         sub = round(v["price"] * (1 - C.SUB_DISCOUNT), 2)
         per = sub / (30 * n)
         hot = n == 3
-        badge = (f'<span style="position:absolute;right:20px;top:-16px;background:{RED};color:#fff;border:3px solid {INK};border-radius:999px;'
-                 f'padding:4px 14px;font-weight:800;font-size:18px;letter-spacing:.08em">{free[n]}</span>') if free[n] else ""
+        main, _, extra = labels[k].partition(" + ")
+        tag12 = (f'<span style="position:absolute;right:20px;top:-16px;background:{RED};color:#fff;border:3px solid {INK};border-radius:999px;'
+                 f'padding:4px 14px;font-weight:800;font-size:18px;letter-spacing:.08em">{html.escape(tags[k])}</span>') if tags[k] else ""
+        more = (f'<div style="font-weight:800;font-size:27px;line-height:1.05;margin-top:4px;color:{SUN if hot else RED}">+ {html.escape(extra)}</div>'
+                if extra else "")
         rows12 += f"""
-  <div style="position:relative;display:flex;align-items:center;gap:18px;background:{INK if hot else '#fff'};color:{'#fff' if hot else INK};border:4px solid {INK};border-radius:24px;padding:14px 22px;height:142px;box-shadow:6px 6px 0 {INK}">{badge}
-    <div style="flex:0 0 178px"><div style="font-weight:800;font-size:36px;line-height:1">{n} bottle{'s' if n > 1 else ''}</div>
-      <div style="font-weight:700;font-size:21px;margin-top:6px;color:{SUN if hot else RED}">${per:.2f}/day</div></div>
-    <div style="flex:0 0 250px"><div style="font-weight:800;font-size:38px;line-height:1">${sub:.2f}</div>
-      <div style="font-size:19px;font-weight:600;opacity:.7;margin-top:6px;white-space:nowrap"><s>${v['compare']:.2f}</s> · every 30 days</div></div>
+  <div style="position:relative;display:flex;align-items:center;gap:18px;background:{INK if hot else '#fff'};color:{'#fff' if hot else INK};border:4px solid {INK};border-radius:24px;padding:14px 22px;height:142px;box-shadow:6px 6px 0 {INK}">{tag12}
+    <div style="flex:0 0 286px"><div style="font-weight:800;font-size:36px;line-height:1">{html.escape(main)}</div>{more}
+      <div style="font-weight:600;font-size:19px;margin-top:6px;opacity:.8;white-space:nowrap">{n} bottle{'s' if n > 1 else ''} · ${per:.2f}/day</div></div>
+    <div style="flex:0 0 214px"><div style="font-weight:800;font-size:36px;line-height:1">${sub:.2f}</div>
+      <div style="font-size:18px;font-weight:600;opacity:.7;margin-top:6px;white-space:nowrap"><s>${v['compare']:.2f}</s> · every 30 days</div></div>
     <div style="flex:1;display:flex;align-items:center;justify-content:flex-end;gap:12px">
       <div style="display:flex;align-items:center">{thumbs(n)}</div>
-      <div style="font-weight:800;font-size:22px;line-height:1.1;width:96px">{len(gifts[n])} free gift{'s' if len(gifts[n]) > 1 else ''}</div>
+      <div style="font-weight:800;font-size:21px;line-height:1.1;width:88px">{len(gifts[n])} free gift{'s' if len(gifts[n]) > 1 else ''}</div>
     </div>
   </div>"""
     pages.append(page(f"""

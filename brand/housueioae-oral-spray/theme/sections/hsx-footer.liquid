@@ -1,0 +1,135 @@
+{%- comment -%}
+  Housueioae footer, in the brand's sales-page style: a yellow call-to-action band, then an ink panel with the
+  logo, page links, help and policy links, real contact details, the legal entity and payment icons.
+  Used by layout/hsx.liquid through sections/hsx-footer-group.json, so it shows only on the sales page.
+{%- endcomment -%}
+{{ 'hsx-pdp.css' | asset_url | stylesheet_tag }}
+{%- assign s = section.settings -%}
+<footer class="hsx hsx-ftr" id="hsx-{{ section.id }}">
+  {%- if s.cta_heading != blank -%}
+    <div class="hsx-ftr__cta">
+      <div class="hsx-wrap hsx-ftr__cta-in">
+        <p class="hsx-ftr__cta-h">{{ s.cta_heading }}</p>
+        {%- if s.cta_label != blank -%}
+          <a class="hsx-btn" href="{{ s.cta_link | default: '#hsx-buy' }}">{{ s.cta_label }}<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4.5-5L15 10l-4.5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        {%- endif -%}
+      </div>
+    </div>
+  {%- endif -%}
+  <div class="hsx-ftr__main">
+    <div class="hsx-wrap">
+      <div class="hsx-ftr__grid">
+        <div class="hsx-ftr__brand">
+          <a class="hsx-ftr__logo" href="{{ routes.root_url }}" aria-label="{{ shop.name | escape }}, home">{% render 'hsx-logo' %}</a>
+          {%- if s.tagline != blank -%}<p class="hsx-ftr__tagline">{{ s.tagline }}</p>{%- endif -%}
+          {%- if s.badges != blank -%}
+            <ul class="hsx-ftr__badges" role="list">
+              {%- assign badges = s.badges | split: '|' -%}
+              {%- for b in badges -%}{%- assign bt = b | strip -%}{%- if bt != blank -%}<li>{{ bt }}</li>{%- endif -%}{%- endfor -%}
+            </ul>
+          {%- endif -%}
+        </div>
+
+        {%- if section.blocks.size > 0 -%}
+          <nav class="hsx-ftr__col" aria-label="{{ s.page_heading | escape }}">
+            <p class="hsx-ftr__h">{{ s.page_heading }}</p>
+            <ul role="list">
+              {%- for block in section.blocks -%}
+                <li {{ block.shopify_attributes }}><a href="#hsx-buy" data-hsx-jump="{{ block.settings.target | escape }}">{{ block.settings.label }}</a></li>
+              {%- endfor -%}
+            </ul>
+          </nav>
+        {%- endif -%}
+
+        <nav class="hsx-ftr__col" aria-label="{{ s.help_heading | escape }}">
+          <p class="hsx-ftr__h">{{ s.help_heading }}</p>
+          <ul role="list">
+            {%- if s.menu != blank -%}
+              {%- for link in linklists[s.menu].links -%}<li><a href="{{ link.url }}">{{ link.title }}</a></li>{%- endfor -%}
+            {%- endif -%}
+            {%- if s.show_policies -%}
+              {%- for policy in shop.policies -%}
+                {%- if policy != blank -%}<li><a href="{{ policy.url }}">{{ policy.title }}</a></li>{%- endif -%}
+              {%- endfor -%}
+            {%- endif -%}
+          </ul>
+        </nav>
+
+        <div class="hsx-ftr__col hsx-ftr__contact">
+          <p class="hsx-ftr__h">{{ s.contact_heading }}</p>
+          <ul role="list">
+            {%- if s.email != blank -%}
+              <li><a href="mailto:{{ s.email }}"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M4 7.5l8 6 8-6" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>{{ s.email }}</a></li>
+            {%- endif -%}
+            {%- if s.phone != blank -%}
+              <li><a href="tel:{{ s.phone | remove: ' ' | remove: '(' | remove: ')' | remove: '-' }}"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.6 3.8l2.6-.6 1.9 4.4-2 1.5a11 11 0 0 0 5.8 5.8l1.5-2 4.4 1.9-.6 2.6a2 2 0 0 1-2 1.6A15.6 15.6 0 0 1 5 5.8a2 2 0 0 1 1.6-2z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>{{ s.phone }}</a></li>
+            {%- endif -%}
+          </ul>
+          {%- if s.contact_note != blank -%}<p class="hsx-ftr__note">{{ s.contact_note }}</p>{%- endif -%}
+          {%- if s.company != blank -%}<div class="hsx-ftr__legal">{{ s.company }}</div>{%- endif -%}
+        </div>
+      </div>
+
+      <div class="hsx-ftr__bottom">
+        <p class="hsx-ftr__copy">© {{ 'now' | date: '%Y' }} {{ shop.name }}{% if s.copyright_note != blank %}. {{ s.copyright_note }}{% endif %}</p>
+        {%- if s.show_payment and shop.enabled_payment_types.size > 0 -%}
+          <ul class="hsx-ftr__pay" role="list" aria-label="Payment methods">
+            {%- for type in shop.enabled_payment_types -%}<li>{{ type | payment_type_svg_tag: class: 'hsx-ftr__payicon' }}</li>{%- endfor -%}
+          </ul>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</footer>
+<script>
+  (function () {
+    // Page links name a section of the template (e.g. s09_why), like the sales header; hide any that aren't on the page.
+    function wire() {
+      var root = document.getElementById('hsx-{{ section.id }}');
+      if (!root) return;
+      root.querySelectorAll('[data-hsx-jump]').forEach(function (a) {
+        var key = a.getAttribute('data-hsx-jump');
+        var el = key && document.querySelector('[id$="__' + key + '"]');
+        if (el) { a.setAttribute('href', '#' + el.id); a.parentNode.hidden = false; } else { a.parentNode.hidden = true; }
+      });
+    }
+    if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', wire); } else { wire(); }
+  })();
+</script>
+{% schema %}
+{
+  "name": "Housueioae footer",
+  "class": "hsx-ftr-section",
+  "settings": [
+    { "type": "header", "content": "Call to action" },
+    { "type": "inline_richtext", "id": "cta_heading", "label": "Heading" },
+    { "type": "text", "id": "cta_label", "label": "Button label" },
+    { "type": "text", "id": "cta_link", "label": "Button link", "default": "#hsx-buy" },
+    { "type": "header", "content": "Brand" },
+    { "type": "inline_richtext", "id": "tagline", "label": "Tagline" },
+    { "type": "text", "id": "badges", "label": "Fact badges", "info": "Facts about the product only. Separate with |" },
+    { "type": "header", "content": "Links" },
+    { "type": "text", "id": "page_heading", "label": "Page links heading", "default": "On this page" },
+    { "type": "text", "id": "help_heading", "label": "Help heading", "default": "Help" },
+    { "type": "link_list", "id": "menu", "label": "Help menu" },
+    { "type": "checkbox", "id": "show_policies", "label": "Add the store's policy pages", "default": true, "info": "Turn off when the menu above already links your policy pages, so they don't show twice." },
+    { "type": "header", "content": "Contact" },
+    { "type": "text", "id": "contact_heading", "label": "Heading", "default": "Talk to a real person" },
+    { "type": "text", "id": "email", "label": "Email" },
+    { "type": "text", "id": "phone", "label": "Phone" },
+    { "type": "inline_richtext", "id": "contact_note", "label": "Note" },
+    { "type": "richtext", "id": "company", "label": "Company name and address" },
+    { "type": "header", "content": "Bottom row" },
+    { "type": "inline_richtext", "id": "copyright_note", "label": "After the copyright" },
+    { "type": "checkbox", "id": "show_payment", "label": "Show payment icons", "default": true }
+  ],
+  "blocks": [
+    { "type": "link", "name": "Page link", "settings": [
+      { "type": "text", "id": "label", "label": "Label" },
+      { "type": "text", "id": "target", "label": "Section key", "info": "The section's key in the template, e.g. s09_why. The link is hidden if that section isn't on the page." }
+    ] }
+  ],
+  "enabled_on": { "groups": ["footer"] },
+  "presets": [{ "name": "Housueioae footer" }]
+}
+{% endschema %}
