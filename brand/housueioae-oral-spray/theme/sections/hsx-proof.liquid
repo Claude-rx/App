@@ -1,0 +1,53 @@
+{{ 'hsx-pdp.css' | asset_url | stylesheet_tag }}
+{%- assign s = section.settings -%}
+<section id="hsx-{{ section.id }}" class="hsx hsx--{{ s.scheme }} hsx-pad">
+  <div class="hsx-wrap">
+    <div class="hsx-split hsx-split--right">
+      <div class="hsx-split__media">
+        <div class="hsx-media" style="aspect-ratio: 1 / 1; background:#fff">
+          {%- if s.image != blank -%}
+            {{ s.image | image_url: width: 1400 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 46vw, 100vw', widths: '500, 750, 1000, 1400', alt: s.image.alt }}
+          {%- else -%}
+            {{ 'product-2' | placeholder_svg_tag: 'placeholder-svg' }}
+          {%- endif -%}
+        </div>
+      </div>
+      <div class="hsx-split__text">
+        {%- if s.eyebrow != blank -%}<p class="hsx-eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
+        {%- if s.heading != blank -%}<h2 class="hsx-h2">{{ s.heading }}</h2>{%- endif -%}
+        {%- if s.lead != blank -%}<p class="hsx-lead" style="margin-bottom:24px">{{ s.lead }}</p>{%- endif -%}
+        <dl class="hsx-facts">
+          {%- for block in section.blocks -%}
+            <div class="hsx-fact" {{ block.shopify_attributes }}>
+              <dt>{{ block.settings.label }}</dt>
+              <dd>{{ block.settings.value }}</dd>
+            </div>
+          {%- endfor -%}
+        </dl>
+        {%- if s.note != blank -%}<p class="hsx-note">{{ s.note }}</p>{%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Housueioae label facts",
+  "settings": [
+    { "type": "select", "id": "scheme", "label": "Background", "default": "paper", "options": [
+      { "value": "paper", "label": "Paper white" }, { "value": "cream", "label": "Cream" }
+    ] },
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "inline_richtext", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading" },
+    { "type": "inline_richtext", "id": "lead", "label": "Lead line" },
+    { "type": "inline_richtext", "id": "note", "label": "Small print" }
+  ],
+  "blocks": [
+    { "type": "fact", "name": "Fact", "settings": [
+      { "type": "text", "id": "label", "label": "Label", "default": "Label" },
+      { "type": "inline_richtext", "id": "value", "label": "Value", "default": "Value" }
+    ] }
+  ],
+  "presets": [{ "name": "Housueioae label facts" }]
+}
+{% endschema %}

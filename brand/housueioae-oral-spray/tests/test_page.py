@@ -1,0 +1,463 @@
+"""Checks for the Housueioae sales page: structure, offer maths, compliance and deploy drift.
+
+Run from the project folder:  python3 -m unittest discover -s tests -v
+(stdlib only; pytest also collects these.)
+"""
+import hashlib
+import html.parser
+import json
+import os
+import re
+import sys
+import unittest
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "build"))
+
+import build  # noqa: E402
+import content as C  # noqa: E402
+
+TEMPLATE_PATH = os.path.join(ROOT, "theme", "templates", "product.oral-care-spray.json")
+PAGE_PATH = os.path.join(ROOT, "page", "index.html")
+COPY_PATH = os.path.join(ROOT, "COPY.md")
+MANIFEST_PATH = os.path.join(ROOT, "theme", "DEPLOYED.json")
+
+
+def read(path):
+    with open(path, encoding="utf-8") as fh:
+        return fh.read()
+
+
+TEMPLATE = json.loads(read(TEMPLATE_PATH))
+PAGE = read(PAGE_PATH)
+COPY = read(COPY_PATH)
+SECTIONS = TEMPLATE["sections"]
+MAIN = SECTIONS["main"]
+
+
+def theme_text():
+    """Every shopper-facing theme file we ship, as one string."""
+    parts = [read(TEMPLATE_PATH)]
+    for folder in ("sections", "blocks", "snippets"):
+        d = os.path.join(ROOT, "theme", folder)
+        for name in sorted(os.listdir(d)):
+            parts.append(read(os.path.join(d, name)))
+    return "\n".join(parts)
+
+
+def all_outputs():
+    return {"template+liquid": theme_text(), "page/index.html": PAGE, "COPY.md": COPY}
+
+
+def strip_html(s):
+    return re.sub(r"<[^>]+>", " ", s)
+
+
+class BuildIsReproducible(unittest.TestCase):
+    """The committed outputs must be exactly what build.py produces from content.py."""
+
+    def test_template_matches_build(self):
+        self.assertEqual(TEMPLATE, build.template())
+
+    def test_page_matches_build(self):
+        self.assertEqual(PAGE, build.page_html())
+
+    def test_copy_matches_build(self):
+        self.assertEqual(COPY, build.copy_md())
+
+
+class TwentySectionStructure(unittest.TestCase):
+    EXPECTED_ORDER = [
+        "main", "ticker", "s06_problem", "s07_film_gap", "s08_mechanism", "s09_compare", "s10_vet",
+        "s11_before_after", "s12_proof", "s13_dream", "s14_how_to", "s15_guarantee", "s16_offer",
+        "s17_scarcity", "s18_reviews", "s19_faq", "s20_support", "disclaimer",
+    ]
+
+    def test_section_order(self):
+        self.assertEqual(TEMPLATE["order"], self.EXPECTED_ORDER)
+
+    def test_every_section_in_order_exists_and_none_orphaned(self):
+        self.assertEqual(set(TEMPLATE["order"]), set(SECTIONS))
+
+    def test_block_order_matches_blocks(self):
+        for key, sec in SECTIONS.items():
+            with self.subTest(section=key):
+                self.assertEqual(set(sec.get("block_order", [])), set(sec.get("blocks", {})))
+
+    def test_copy_has_all_twenty_sections_in_order(self):
+        nums = [int(n) for n in re.findall(r"^## (\d+)\. ", COPY, flags=re.M)]
+        self.assertEqual(nums, list(range(1, 21)))
+
+    def test_section_types_have_liquid_files(self):
+        sec_dir = os.path.join(ROOT, "theme", "sections")
+        for key, sec in SECTIONS.items():
+            if sec["type"] == "hsx-main-product":
+                continue  # generated on the theme by tools/make_main_product.sh
+            with self.subTest(section=key):
+                self.assertTrue(os.path.exists(os.path.join(sec_dir, sec["type"] + ".liquid")))
+
+
+class HeroAndBuyBox(unittest.TestCase):
+    def test_hero_blocks(self):
+        self.assertEqual(MAIN["type"], "hsx-main-product")
+        order = MAIN["block_order"]
+        for needed in ("hsx_intro", "hsx_offer_picker", "hsx_buy_buttons", "hsx_assurance", "hsx_sticky_atc"):
+            self.assertIn(needed, order)
+        self.assertLess(order.index("hsx_offer_picker"), order.index("hsx_buy_buttons"))
+
+    def test_no_duplicate_subscription_block(self):
+        # The store's yx subscription widget renders inside buy buttons; a second native block duplicated it.
+        self.assertNotIn("hsx_subscription", MAIN["blocks"])
+        for b in MAIN["blocks"].values():
+            self.assertNotIn("subscription", b["type"])
+
+    def test_starts_on_one_time_purchase(self):
+        self.assertIs(MAIN["settings"]["hsx_one_time_default"], True)
+        snippet = read(os.path.join(ROOT, "theme", "snippets", "hsx-one-time-default.liquid"))
+        self.assertIn("section.settings.hsx_one_time_default", snippet)
+        self.assertIn("dispatchEvent(new Event('change'", snippet)
+
+    def test_gallery_has_eight_images(self):
+        for i in range(1, 9):
+            self.assertTrue(MAIN["settings"]["gallery_%d" % i].startswith("shopify://shop_images/hsx-"))
+
+    def test_sticky_atc_without_fake_stars(self):
+        s = MAIN["blocks"]["hsx_sticky_atc"]["settings"]
+        self.assertFalse(s["desktop_rating_stars"])
+        self.assertFalse(s["mobile_rating_stars"])
+
+    def test_standalone_page_has_sticky_bar_and_viewport(self):
+        self.assertIn('name="viewport"', PAGE)
+        self.assertRegex(PAGE, r'class="[^"]*sticky')
+
+
+class OfferMaths(unittest.TestCase):
+    def test_variant_prices(self):
+        self.assertEqual({n: (v["price"], v["compare"]) for n, v in C.VARIANTS.items()},
+                         {1: (29.99, 37.49), 3: (59.98, 112.47), 5: (89.97, 187.45)})
+
+    def test_bundle_prices_are_buy_x_get_y(self):
+        unit = C.VARIANTS[1]["price"]
+        self.assertAlmostEqual(C.VARIANTS[3]["price"], round(unit * 2, 2))  # buy 2 get 1
+        self.assertAlmostEqual(C.VARIANTS[5]["price"], round(unit * 3, 2))  # buy 3 get 2
+        compare = C.VARIANTS[1]["compare"]
+        self.assertAlmostEqual(C.VARIANTS[3]["compare"], round(compare * 3, 2))
+        self.assertAlmostEqual(C.VARIANTS[5]["compare"], round(compare * 5, 2))
+
+    def test_per_day_captions(self):
+        captions = [c.strip() for c in C.OFFER_PICKER["captions"].split(",")]
+        for (n, v), cap in zip(sorted(C.VARIANTS.items()), captions):
+            per_day = v["price"] / (30 * n)
+            self.assertIn("$%.2f/day" % per_day, cap)
+
+    def test_offer_cards(self):
+        cards = [SECTIONS["s16_offer"]["blocks"][k]["settings"] for k in SECTIONS["s16_offer"]["block_order"]]
+        self.assertEqual([c["bottles"] for c in cards], [1, 3, 5])
+        self.assertEqual([c["variant_position"] for c in cards], [1, 2, 3])
+        self.assertEqual(cards[1]["badge"], "3-month routine")
+        self.assertTrue(cards[1]["featured"])
+        self.assertEqual(cards[2]["badge"], "Best value")
+        self.assertIn("Buy 2, get 1 free", cards[1]["subtitle"])
+        self.assertIn("Buy 3, get 2 free", cards[2]["subtitle"])
+
+    def test_prices_on_page_and_copy(self):
+        for text in (PAGE, COPY):
+            for amount in ("$29.99", "$59.98", "$89.97", "$37.49", "$112.47", "$187.45"):
+                self.assertIn(amount, text)
+
+    def test_subscription_terms(self):
+        self.assertEqual(C.SUB_DISCOUNT, 0.20)
+        for text in (PAGE, COPY):
+            self.assertIn("20%", text)
+            self.assertIn("every 30 days", text)
+            self.assertIn("cancel anytime", text.lower())
+
+
+class CallsToAction(unittest.TestCase):
+    def test_at_least_four_ctas_in_theme(self):
+        labels = []
+        for sec in SECTIONS.values():
+            if sec["settings"].get("cta_label"):
+                labels.append(sec["settings"]["cta_label"])
+            for b in sec.get("blocks", {}).values():
+                if b["settings"].get("button_label"):
+                    labels.append(b["settings"]["button_label"])
+        self.assertGreaterEqual(len(labels), 4, labels)
+
+    def test_standalone_ctas_point_to_the_product(self):
+        self.assertGreaterEqual(PAGE.count(C.PRODUCT_URL), 1)
+        self.assertEqual(C.PRODUCT_URL, "https://1trtar-qv.myshopify.com/products/clean-pet-oral-care-spray")
+        ctas = re.findall(r'<a [^>]*class="[^"]*hsx-btn[^"]*"', PAGE)
+        self.assertGreaterEqual(len(ctas), 4)
+
+
+class Reviews(unittest.TestCase):
+    BLOCKS = [SECTIONS["s18_reviews"]["blocks"][k]["settings"] for k in SECTIONS["s18_reviews"]["block_order"]]
+
+    def test_count(self):
+        self.assertGreaterEqual(len(C.REVIEWS), 8)
+        self.assertEqual(len(self.BLOCKS), len(C.REVIEWS))
+
+    def test_every_review_is_labelled_with_its_real_source(self):
+        for r, b in zip(C.REVIEWS, self.BLOCKS):
+            with self.subTest(review=r["source"]):
+                self.assertIn(r["platform"], ("Amazon", "Chewy"))
+                host = "amazon.com" if r["platform"] == "Amazon" else "chewy.com"
+                self.assertIn("://www." + host + "/", r["source"])
+                self.assertNotIn("housueioae", r["product"].lower())
+                self.assertIn(r["stars"], (1, 2, 3, 4, 5))
+                self.assertEqual((b["product_name"], b["platform"], b["stars"], b["quote"]),
+                                 (r["product"], r["platform"], r["stars"], r["quote"]))
+
+    def test_quotes_are_word_for_word(self):
+        """Each quote must be the original text, with omissions marked by an ellipsis and nothing else changed.
+
+        Originals: research/review-sources.csv (exported from the persona VOC bank, accessed 2026-12-05).
+        """
+        import csv
+
+        def norm(t):
+            return re.sub(r"\s+", " ", t.replace("\u2019", "'").replace("\u201c", '"').replace("\u201d", '"')).strip()
+
+        with open(os.path.join(ROOT, "research", "review-sources.csv"), encoding="utf-8") as fh:
+            sources = {int(r["page_review"]): r for r in csv.DictReader(fh)}
+        self.assertEqual(len(sources), len(C.REVIEWS))
+        for i, r in enumerate(C.REVIEWS, 1):
+            src = sources[i]
+            with self.subTest(review=i):
+                self.assertEqual(src["source_link"], r["source"])
+                self.assertEqual(int(src["stars"]), r["stars"])
+                self.assertEqual(src["platform"], r["platform"])
+                self.assertTrue(src["product"].startswith(r["product"]))
+                original, pos = norm(src["original_text"]), 0
+                for frag in (norm(f).strip(" .") for f in r["quote"].split("\u2026")):
+                    if not frag:
+                        continue
+                    found = original.find(frag, pos)
+                    self.assertGreaterEqual(found, 0, "not verbatim: %r" % frag)
+                    pos = found + len(frag)
+
+    def test_not_all_five_stars(self):
+        # Real category reviews include the honest 3- and 4-star ones.
+        self.assertLess(min(r["stars"] for r in C.REVIEWS), 5)
+
+    def test_disclosures(self):
+        s = SECTIONS["s18_reviews"]["settings"]
+        self.assertEqual(s["photo_label"], "Illustrative photo")
+        self.assertIn("not reviews of Housueioae", s["note"])
+        self.assertIn("do not show the reviewers' pets", s["note"])
+        liquid = read(os.path.join(ROOT, "theme", "sections", "hsx-reviews.liquid"))
+        self.assertIn("Review of <strong>{{ b.product_name }}</strong> on {{ b.platform }}", liquid)
+        for text in (PAGE, COPY):
+            self.assertIn("not reviews of Housueioae", text)
+
+    def test_quotes_verbatim_in_outputs(self):
+        for r in C.REVIEWS:
+            self.assertIn(r["quote"], COPY)
+            self.assertIn(build.e(r["quote"]), PAGE)
+
+
+class ImageLabels(unittest.TestCase):
+    def test_ai_scenes_that_could_read_as_evidence_are_labelled(self):
+        for key in ("s07_film_gap", "s10_vet", "s13_dream", "s17_scarcity", "s19_faq", "s20_support"):
+            with self.subTest(section=key):
+                self.assertEqual(SECTIONS[key]["settings"]["image_tag"], "Illustrative photo")
+        self.assertIn("Illustrative scenes, not customer results", SECTIONS["s11_before_after"]["settings"]["note"])
+
+    def test_every_page_image_has_alt(self):
+        for tag in re.findall(r"<img\b[^>]*>", PAGE):
+            self.assertRegex(tag, r'\balt="', tag[:120])
+
+
+class FAQ(unittest.TestCase):
+    def test_count(self):
+        self.assertTrue(8 <= len(C.FAQS) <= 10, len(C.FAQS))
+        self.assertEqual(len(SECTIONS["s19_faq"]["blocks"]), len(C.FAQS))
+
+    def test_honest_tartar_and_brushing_answers(self):
+        answers = dict(C.FAQS)
+        self.assertTrue(answers["Will it remove my dog's tartar?"].startswith("<p>No"))
+        self.assertTrue(answers["Does it replace brushing or a vet dental cleaning?"].startswith("<p>No"))
+
+
+class BusinessFacts(unittest.TestCase):
+    def test_contact_entity_and_policies(self):
+        for text in (PAGE, COPY):
+            self.assertIn("support@housueioae.com", text)
+            self.assertIn("+1 (507) 650-6299", text)
+            self.assertIn("HONGKONG CLOUDSAIL TECHNOLOGY CO., LIMITED", text)
+            self.assertIn("1–3 business days", text)
+            self.assertIn("10–20 business days", text)
+            self.assertIn("Change-of-mind returns are not generally accepted", text)
+
+    def test_vet_section_is_education_not_endorsement(self):
+        s = SECTIONS["s10_vet"]
+        self.assertIn("not reviews or endorsements of Housueioae", s["settings"]["note"])
+        links = [b["settings"].get("source_url", "") for b in s["blocks"].values()]
+        self.assertEqual(sorted(links), sorted([C.SRC_AAHA_HOME, C.SRC_AVMA, C.SRC_AAHA_2019]))
+
+
+class Compliance(unittest.TestCase):
+    """Phrases that must never appear in anything a shopper can see."""
+
+    BANNED = [
+        (r"4\.\d\s*/\s*5|4\.\d (out of 5|stars)", "invented star rating"),
+        (r"\b\d{1,3}(,\d{3})+\+?\s*(sold|customers|happy|reviews|orders)", "invented sales or review count"),
+        (r"\b2,700\b", "brief's fake sold count"),
+        (r"(vet|veterinarian)s?[- ]recommended|recommended by (vets|veterinarians)", "vet endorsement"),
+        (r"\bDVM\b|\bDr\.\s", "named vet"),
+        (r"\b(TODO|FIXME|TBD|lorem ipsum)\b", "builder note"),
+        (r"\bZed\b", "builder name"),
+        (r"\b0 orders\b", "store meta"),
+        (r"trustpilot", "fake trust badge"),
+        (r"made in (the )?(usa|us|uk|united)", "false origin"),
+        (r"money[- ]?back|risk[- ]?free|\d+[- ]day guarantee", "money-back guarantee"),
+        (r"million (customers|dogs|pets)|as seen (on|in)", "fake scale or press"),
+        (r"\bonly \d+ left\b|\blow stock\b|selling out|people (are )?(viewing|watching)|\bhurry\b", "fake scarcity"),
+        (r"countdown|offer ends|ends (tonight|today|in)", "fake countdown"),
+        (r"verified (buyer|purchase|customer)", "implies Housueioae customers"),
+        (r"clinically (proven|tested)|clinical (study|results|trial)", "unsupported clinical claim"),
+        (r"\bdissolv", "dissolves tartar"),
+        (r"\bdiagnos", "diagnose"),
+        (r"\bcur(e|es|ed|ing)\b", "cure"),
+        (r"\btreats? (bad breath|halitosis|gum|gingivitis|periodontal|disease|plaque|tartar)", "treat claim"),
+        (r"\bprevents? ", "prevent claim"),
+        (r"\b(eliminat|kills?\b|kills? \d+%|99\.9)", "absolute germ-kill claim"),
+        (r"\b(best[- ]selling|bestseller)|(^|\s)#1\b", "unsupported superlative"),
+        (r"free shipping", "unverified shipping promise"),
+    ]
+
+    # Exact sentences where a restricted word is used correctly (attributed or negated).
+    ALLOWED = [
+        "not intended to diagnose, treat, cure, or prevent any disease",
+        "daily toothbrushing is the best way to help prevent plaque and tartar buildup",
+    ]
+
+    def scrub(self, text):
+        text = strip_html(text)
+        text = re.sub(r"\s+", " ", text)
+        for phrase in self.ALLOWED:
+            text = text.replace(phrase, " ")
+        return text
+
+    def test_no_banned_phrases(self):
+        for name, raw in all_outputs().items():
+            text = self.scrub(raw)
+            for pattern, why in self.BANNED:
+                with self.subTest(output=name, rule=why):
+                    m = re.search(pattern, text, flags=re.I)
+                    self.assertIsNone(m, "%s: ...%s..." % (why, text[max(0, m.start() - 60):m.end() + 60] if m else ""))
+
+    def test_scanner_catches_known_violations(self):
+        """Guards the guard: each sample must trip a rule, each allowed sentence must not."""
+        samples = ["Rated 4.8/5 by owners", "2,700+ sold", "Recommended by veterinarians", "Dr. Smith, DVM",
+                   "TODO fix", "Trustpilot", "Made in USA", "30-day money-back guarantee", "Only 3 left",
+                   "Offer ends tonight", "Verified Buyer", "Clinically proven", "dissolves tartar",
+                   "This spray cures bad breath", "treats gum disease", "prevents plaque", "kills 99.9% of germs",
+                   "#1 vet pick", "Free shipping", "As seen on TV", "1 million customers"]
+        for sample in samples:
+            with self.subTest(sample=sample):
+                text = self.scrub("<p>%s</p>" % sample)
+                self.assertTrue(any(re.search(p, text, flags=re.I) for p, _ in self.BANNED))
+        for sample in self.ALLOWED + ["Follow with a small treat."]:
+            with self.subTest(allowed=sample):
+                text = self.scrub(sample)
+                self.assertFalse(any(re.search(p, text, flags=re.I) for p, _ in self.BANNED))
+
+    def test_honest_limits_are_stated(self):
+        for text in (PAGE, COPY):
+            plain = re.sub(r"\s+", " ", strip_html(text))
+            self.assertIn("can't remove hard tartar", plain)
+            self.assertIn("gold standard", plain)
+            self.assertIn("not a replacement for brushing", plain)
+
+    def test_mechanism_names(self):
+        for text in (PAGE, COPY):
+            plain = re.sub(r"\s+", " ", strip_html(text))
+            self.assertIn("Tea-Polyphenol + Oral-Probiotic Coat", plain)
+            self.assertIn("Daily Film Gap", plain)
+
+    def test_brand_colours(self):
+        css = read(os.path.join(ROOT, "theme", "assets", "hsx-pdp.css"))
+        for colour in ("#F5B400", "#F0A000", "#F8A800", "#E31C23", "#1A1A1A", "#FFF8E8", "#FFFCFA"):
+            self.assertIn(colour, css)
+
+
+class _Balance(html.parser.HTMLParser):
+    VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr", "path", "circle", "rect", "polyline", "line"}
+
+    def __init__(self):
+        super().__init__()
+        self.stack, self.errors = [], []
+
+    def handle_starttag(self, tag, attrs):
+        if tag not in self.VOID:
+            self.stack.append(tag)
+
+    def handle_startendtag(self, tag, attrs):
+        pass
+
+    def handle_endtag(self, tag):
+        if tag in self.VOID:
+            return
+        if not self.stack or self.stack[-1] != tag:
+            self.errors.append("unexpected </%s> (open: %s)" % (tag, self.stack[-3:]))
+            if tag in self.stack:
+                while self.stack and self.stack.pop() != tag:
+                    pass
+        else:
+            self.stack.pop()
+
+
+class StandaloneHtml(unittest.TestCase):
+    def test_tags_balance(self):
+        p = _Balance()
+        p.feed(PAGE)
+        p.close()
+        self.assertEqual(p.errors, [])
+        self.assertEqual(p.stack, [])
+
+    def test_lang_and_title(self):
+        self.assertRegex(PAGE, r"<html lang=\"en\"")
+        self.assertRegex(PAGE, r"<title>[^<]+</title>")
+
+
+class ThemeTemplate(unittest.TestCase):
+    def test_section_settings_are_valid_against_schemas(self):
+        """Every setting and block type in the template must exist in its section's {% schema %}."""
+        for key, sec in SECTIONS.items():
+            if sec["type"] == "hsx-main-product":
+                continue
+            liquid = read(os.path.join(ROOT, "theme", "sections", sec["type"] + ".liquid"))
+            schema = json.loads(liquid.split("{% schema %}")[1].split("{% endschema %}")[0])
+            ids = {s["id"] for s in schema.get("settings", []) if "id" in s}
+            with self.subTest(section=key):
+                self.assertLessEqual(set(sec["settings"]), ids, set(sec["settings"]) - ids)
+                block_schemas = {b["type"]: {s["id"] for s in b.get("settings", []) if "id" in s}
+                                 for b in schema.get("blocks", [])}
+                for bk, b in sec.get("blocks", {}).items():
+                    self.assertIn(b["type"], block_schemas)
+                    self.assertLessEqual(set(b["settings"]), block_schemas[b["type"]], (bk, set(b["settings"]) - block_schemas[b["type"]]))
+
+
+class DeployDrift(unittest.TestCase):
+    """Local theme files must equal what is on the Shopify theme (see theme/DEPLOYED.json).
+
+    After redeploying, update DEPLOYED.json from `md5sum` on the theme.
+    """
+
+    def test_local_files_match_deployed(self):
+        manifest = json.loads(read(MANIFEST_PATH))
+        for path, md5 in manifest["files"].items():
+            local = os.path.join(ROOT, "theme", path)
+            with open(local, "rb") as fh:
+                data = fh.read()
+            if path.startswith("templates/"):
+                # The theme copy is minified (Shopify stores it that way); the repo copy is pretty.
+                data = json.dumps(json.loads(data), ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+            with self.subTest(path=path):
+                self.assertEqual(hashlib.md5(data).hexdigest(), md5)
+
+
+if __name__ == "__main__":
+    unittest.main()

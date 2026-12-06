@@ -1,0 +1,73 @@
+{{ 'hsx-pdp.css' | asset_url | stylesheet_tag }}
+{%- assign s = section.settings -%}
+<section id="hsx-{{ section.id }}" class="hsx hsx--{{ s.scheme }} hsx-pad">
+  <div class="hsx-wrap">
+    <div class="hsx-head hsx-center">
+      {%- if s.eyebrow != blank -%}<p class="hsx-eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
+      {%- if s.heading != blank -%}<h2 class="hsx-h2">{{ s.heading }}</h2>{%- endif -%}
+      {%- if s.lead != blank -%}<p class="hsx-lead">{{ s.lead }}</p>{%- endif -%}
+    </div>
+    <div class="hsx-mech">
+      <div class="hsx-media" style="aspect-ratio: 1 / 1">
+        {%- if s.image != blank -%}
+          {{ s.image | image_url: width: 1400 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 42vw, 100vw', widths: '500, 750, 1000, 1400', alt: s.image.alt }}
+        {%- else -%}
+          {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+        {%- endif -%}
+      </div>
+      <div>
+        <div class="hsx-ingr">
+          {%- for block in section.blocks -%}
+            <div class="hsx-ingr__card{% if block.settings.key %} hsx-ingr__card--key{% endif %}" {{ block.shopify_attributes }}>
+              {%- if block.settings.role != blank -%}<span class="hsx-ingr__role">{{ block.settings.role }}</span>{%- endif -%}
+              <h3 class="hsx-ingr__name">{{ block.settings.name }}</h3>
+              <p class="hsx-ingr__text">{{ block.settings.text }}</p>
+            </div>
+          {%- endfor -%}
+        </div>
+        {%- if s.inci != blank -%}
+          <details class="hsx-inci">
+            <summary>{{ s.inci_title }}</summary>
+            <div class="hsx-inci__body">{{ s.inci }}</div>
+          </details>
+        {%- endif -%}
+        {%- if s.callout != blank -%}<div class="hsx-callout">{{ s.callout }}</div>{%- endif -%}
+        {%- if s.cta_label != blank -%}
+          <div class="hsx-cta">
+            <a class="hsx-btn" href="{{ s.cta_link | default: '#hsx-buy' }}">{{ s.cta_label }}<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4.5-5L15 10l-4.5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            {%- if s.cta_aside != blank -%}<span class="hsx-cta__aside">{{ s.cta_aside }}</span>{%- endif -%}
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Housueioae formula",
+  "settings": [
+    { "type": "select", "id": "scheme", "label": "Background", "default": "paper", "options": [
+      { "value": "paper", "label": "Paper white" }, { "value": "cream", "label": "Cream" }, { "value": "yellow", "label": "Carton yellow" }
+    ] },
+    { "type": "inline_richtext", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading" },
+    { "type": "inline_richtext", "id": "lead", "label": "Lead line" },
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "text", "id": "inci_title", "label": "Full ingredient list title", "default": "Full ingredient list" },
+    { "type": "richtext", "id": "inci", "label": "Full ingredient list" },
+    { "type": "richtext", "id": "callout", "label": "Callout" },
+    { "type": "text", "id": "cta_label", "label": "Button label" },
+    { "type": "text", "id": "cta_link", "label": "Button link", "default": "#hsx-buy" },
+    { "type": "inline_richtext", "id": "cta_aside", "label": "Text next to the button" }
+  ],
+  "blocks": [
+    { "type": "ingredient", "name": "Ingredient", "settings": [
+      { "type": "text", "id": "role", "label": "Role" },
+      { "type": "text", "id": "name", "label": "Name", "default": "Ingredient" },
+      { "type": "textarea", "id": "text", "label": "What it does" },
+      { "type": "checkbox", "id": "key", "label": "Highlight as a key ingredient", "default": false }
+    ] }
+  ],
+  "presets": [{ "name": "Housueioae formula" }]
+}
+{% endschema %}

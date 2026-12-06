@@ -1,0 +1,111 @@
+{{ 'hsx-pdp.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign s = section.settings
+  assign heading_tag = 'h2'
+-%}
+{%- capture hsx_copy -%}
+  {%- if s.eyebrow != blank -%}<p class="hsx-eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
+  {%- if s.heading != blank -%}<{{ heading_tag }} class="hsx-h2">{{ s.heading }}</{{ heading_tag }}>{%- endif -%}
+  {%- if s.lead != blank -%}<p class="hsx-lead">{{ s.lead }}</p>{%- endif -%}
+  {%- if s.body != blank -%}<div class="hsx-body" style="margin-top:18px">{{ s.body }}</div>{%- endif -%}
+  {%- if section.blocks.size > 0 -%}
+    <ol class="hsx-points" role="list">
+      {%- for block in section.blocks -%}
+        <li class="hsx-point" {{ block.shopify_attributes }}>
+          <span class="hsx-point__n" aria-hidden="true">{% if block.settings.marker != blank %}{{ block.settings.marker }}{% else %}{{ forloop.index }}{% endif %}</span>
+          <div>
+            {%- if block.settings.title != blank -%}<p class="hsx-point__t">{{ block.settings.title }}</p>{%- endif -%}
+            {%- if block.settings.text != blank -%}<p class="hsx-point__d">{{ block.settings.text }}{% if block.settings.source_url != blank %} <a href="{{ block.settings.source_url }}" target="_blank" rel="noopener">{{ block.settings.source_label | default: 'Source' }}</a>{% endif %}</p>{%- endif -%}
+          </div>
+        </li>
+      {%- endfor -%}
+    </ol>
+  {%- endif -%}
+  {%- if s.cta_label != blank -%}
+    <div class="hsx-cta">
+      <a class="hsx-btn{% if s.cta_style == 'yellow' %} hsx-btn--y{% endif %}" href="{{ s.cta_link | default: '#hsx-buy' }}">{{ s.cta_label }}<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4.5-5L15 10l-4.5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      {%- if s.cta_aside != blank -%}<span class="hsx-cta__aside">{{ s.cta_aside }}</span>{%- endif -%}
+    </div>
+  {%- endif -%}
+  {%- if s.note != blank -%}<p class="hsx-note">{{ s.note }}</p>{%- endif -%}
+{%- endcapture -%}
+
+<section id="hsx-{{ section.id }}" class="hsx hsx--{{ s.scheme }} hsx-story" aria-label="{{ s.eyebrow | strip_html | escape }}">
+  {%- if s.layout == 'overlay' -%}
+    <div class="hsx-overlay">
+      {%- if s.image != blank -%}
+        {{ s.image | image_url: width: 2400 | image_tag: loading: 'lazy', sizes: '100vw', widths: '750, 1100, 1500, 2000, 2400', class: 'hsx-overlay__img', alt: s.image.alt }}
+      {%- endif -%}
+      <div class="hsx-overlay__shade"></div>
+      {%- if s.image_tag != blank -%}<span class="hsx-tag">{{ s.image_tag }}</span>{%- endif -%}
+      <div class="hsx-wrap hsx-overlay__inner"><div class="hsx-overlay__copy">{{ hsx_copy }}</div></div>
+    </div>
+  {%- else -%}
+    <div class="hsx-pad">
+      <div class="hsx-wrap">
+        <div class="hsx-split{% if s.layout == 'image_right' %} hsx-split--right{% endif %}">
+          <div class="hsx-split__media">
+            <div class="hsx-media" style="aspect-ratio: {{ s.image_ratio }}">
+              {%- if s.image != blank -%}
+                {{ s.image | image_url: width: 1400 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 46vw, 100vw', widths: '500, 750, 1000, 1400', alt: s.image.alt }}
+              {%- else -%}
+                {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' }}
+              {%- endif -%}
+              {%- if s.image_tag != blank -%}<span class="hsx-tag">{{ s.image_tag }}</span>{%- endif -%}
+            </div>
+          </div>
+          <div class="hsx-split__text">{{ hsx_copy }}</div>
+        </div>
+      </div>
+    </div>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Housueioae story",
+  "class": "hsx-section",
+  "settings": [
+    { "type": "select", "id": "layout", "label": "Layout", "default": "image_left", "options": [
+      { "value": "image_left", "label": "Image left" },
+      { "value": "image_right", "label": "Image right" },
+      { "value": "overlay", "label": "Full-width image with text over it" }
+    ] },
+    { "type": "select", "id": "scheme", "label": "Background", "default": "paper", "options": [
+      { "value": "paper", "label": "Paper white" },
+      { "value": "cream", "label": "Cream" },
+      { "value": "yellow", "label": "Carton yellow" },
+      { "value": "ink", "label": "Charcoal" }
+    ] },
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "select", "id": "image_ratio", "label": "Image shape", "default": "4 / 5", "options": [
+      { "value": "4 / 5", "label": "Portrait" },
+      { "value": "1 / 1", "label": "Square" },
+      { "value": "16 / 10", "label": "Landscape" }
+    ] },
+    { "type": "text", "id": "image_tag", "label": "Image label", "info": "Small label on the photo, e.g. Illustrative photo." },
+    { "type": "inline_richtext", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "info": "Wrap words in italics to highlight them." },
+    { "type": "inline_richtext", "id": "lead", "label": "Lead line" },
+    { "type": "richtext", "id": "body", "label": "Body" },
+    { "type": "text", "id": "cta_label", "label": "Button label" },
+    { "type": "text", "id": "cta_link", "label": "Button link", "default": "#hsx-buy", "info": "Use #hsx-buy to scroll to the offer at the top of the page." },
+    { "type": "select", "id": "cta_style", "label": "Button style", "default": "ink", "options": [
+      { "value": "ink", "label": "Charcoal" },
+      { "value": "yellow", "label": "Yellow" }
+    ] },
+    { "type": "inline_richtext", "id": "cta_aside", "label": "Text next to the button" },
+    { "type": "inline_richtext", "id": "note", "label": "Small print" }
+  ],
+  "blocks": [
+    { "type": "point", "name": "Point", "settings": [
+      { "type": "text", "id": "marker", "label": "Marker", "info": "Leave blank to number the points automatically." },
+      { "type": "inline_richtext", "id": "title", "label": "Title" },
+      { "type": "inline_richtext", "id": "text", "label": "Text" },
+      { "type": "text", "id": "source_label", "label": "Source link label" },
+      { "type": "url", "id": "source_url", "label": "Source link" }
+    ] }
+  ],
+  "presets": [{ "name": "Housueioae story" }]
+}
+{% endschema %}

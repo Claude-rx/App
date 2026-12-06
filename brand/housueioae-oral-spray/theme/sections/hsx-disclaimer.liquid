@@ -1,0 +1,16 @@
+{{ 'hsx-pdp.css' | asset_url | stylesheet_tag }}
+<section class="hsx hsx--{{ section.settings.scheme }} hsx-disc">
+  <div class="hsx-wrap">{{ section.settings.text }}</div>
+</section>
+{% schema %}
+{
+  "name": "Housueioae disclaimer",
+  "settings": [
+    { "type": "select", "id": "scheme", "label": "Background", "default": "paper", "options": [
+      { "value": "paper", "label": "Paper white" }, { "value": "cream", "label": "Cream" }
+    ] },
+    { "type": "richtext", "id": "text", "label": "Disclaimer" }
+  ],
+  "presets": [{ "name": "Housueioae disclaimer" }]
+}
+{% endschema %}

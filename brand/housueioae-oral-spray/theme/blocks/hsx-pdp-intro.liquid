@@ -1,0 +1,57 @@
+{%- liquid
+  assign s = block.settings
+  assign tag = 'h2'
+  if s.as_h1
+    assign tag = 'h1'
+  endif
+-%}
+<div class="hsx hsx-intro" {{ block.shopify_attributes }}>
+  {%- if s.eyebrow != blank -%}
+    <p class="hsx-intro__eyebrow">{{ s.eyebrow }}</p>
+  {%- endif -%}
+  {%- if s.headline != blank -%}
+    <{{ tag }} class="hsx-h1">{{ s.headline }}</{{ tag }}>
+  {%- endif -%}
+  {%- if s.summary != blank -%}
+    <div class="hsx-intro__sum">{{ s.summary }}</div>
+  {%- endif -%}
+  {%- capture hsx_bens -%}
+    {%- for i in (1..5) -%}
+      {%- assign k = 'benefit_' | append: i -%}
+      {%- if s[k] != blank -%}<li>{{ s[k] }}</li>{%- endif -%}
+    {%- endfor -%}
+  {%- endcapture -%}
+  {%- if hsx_bens != blank -%}
+    <ul class="hsx-ben" role="list">{{ hsx_bens }}</ul>
+  {%- endif -%}
+  {%- if s.promise != blank -%}
+    <p class="hsx-promise-line">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 20.5s-7.5-4.4-7.5-10.1A4.4 4.4 0 0 1 12 7.6a4.4 4.4 0 0 1 7.5 2.8c0 5.7-7.5 10.1-7.5 10.1z" fill="currentColor"/></svg>
+      <span>{{ s.promise }}</span>
+    </p>
+  {%- endif -%}
+  {%- if s.honest_note != blank -%}
+    <p class="hsx-honest">{{ s.honest_note }}</p>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "Housueioae intro",
+  "tag": null,
+  "settings": [
+    { "type": "inline_richtext", "id": "eyebrow", "label": "Eyebrow", "default": "Housueioae <span>·</span> Pet Tooth Cleaning Spray" },
+    { "type": "inline_richtext", "id": "headline", "label": "Headline", "info": "Wrap words in italics to highlight them in yellow.", "default": "Kissable breath in 10 seconds a day. <em>Without the brushing fight.</em>" },
+    { "type": "checkbox", "id": "as_h1", "label": "Use as the page's main heading (H1)", "default": true },
+    { "type": "richtext", "id": "summary", "label": "Summary" },
+    { "type": "inline_richtext", "id": "benefit_1", "label": "Benefit 1" },
+    { "type": "inline_richtext", "id": "benefit_2", "label": "Benefit 2" },
+    { "type": "inline_richtext", "id": "benefit_3", "label": "Benefit 3" },
+    { "type": "inline_richtext", "id": "benefit_4", "label": "Benefit 4" },
+    { "type": "inline_richtext", "id": "benefit_5", "label": "Benefit 5" },
+    { "type": "inline_richtext", "id": "promise", "label": "Promise line" },
+    { "type": "inline_richtext", "id": "honest_note", "label": "Small print under the promise" }
+  ],
+  "presets": [{ "name": "Housueioae intro" }]
+}
+{% endschema %}

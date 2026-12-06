@@ -1,0 +1,69 @@
+{{ 'hsx-pdp.css' | asset_url | stylesheet_tag }}
+{%- assign s = section.settings -%}
+<section id="hsx-{{ section.id }}" class="hsx hsx--{{ s.scheme }} hsx-pad">
+  <div class="hsx-wrap">
+    <div class="hsx-head hsx-center">
+      {%- if s.eyebrow != blank -%}<p class="hsx-eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
+      {%- if s.heading != blank -%}<h2 class="hsx-h2">{{ s.heading }}</h2>{%- endif -%}
+      {%- if s.lead != blank -%}<p class="hsx-lead">{{ s.lead }}</p>{%- endif -%}
+    </div>
+    <div class="hsx-revs" role="list">
+      {%- for block in section.blocks -%}
+        {%- assign b = block.settings -%}
+        <article class="hsx-rev" role="listitem" {{ block.shopify_attributes }}>
+          {%- if b.image != blank -%}
+            <div class="hsx-media">
+              {{ b.image | image_url: width: 800 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 380px, 84vw', widths: '400, 600, 800', alt: b.image.alt }}
+              {%- if s.photo_label != blank -%}<span class="hsx-tag">{{ s.photo_label }}</span>{%- endif -%}
+            </div>
+          {%- endif -%}
+          <div class="hsx-rev__body">
+            <div class="hsx-rev__top">
+              <span class="hsx-stars" role="img" aria-label="{{ b.stars }} out of 5 stars on {{ b.platform | escape }}">
+                {%- for i in (1..5) -%}<span{% if i > b.stars %} class="off"{% endif %} aria-hidden="true">★</span>{%- endfor -%}
+              </span>
+              {%- if b.chip != blank -%}<span class="hsx-rev__chip">{{ b.chip }}</span>{%- endif -%}
+            </div>
+            <blockquote class="hsx-rev__q" style="margin:0 0 14px">“{{ b.quote }}”</blockquote>
+            <p class="hsx-rev__src">Review of <strong>{{ b.product_name }}</strong> on {{ b.platform }}{% if b.date != blank %} · {{ b.date }}{% endif %}</p>
+          </div>
+        </article>
+      {%- endfor -%}
+    </div>
+    {%- if s.note != blank -%}<p class="hsx-revs-note">{{ s.note }}</p>{%- endif -%}
+    {%- if s.cta_label != blank -%}
+      <div class="hsx-cta" style="justify-content:center">
+        <a class="hsx-btn" href="{{ s.cta_link | default: '#hsx-buy' }}">{{ s.cta_label }}<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4.5-5L15 10l-4.5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Housueioae reviews",
+  "settings": [
+    { "type": "select", "id": "scheme", "label": "Background", "default": "cream", "options": [
+      { "value": "paper", "label": "Paper white" }, { "value": "cream", "label": "Cream" }
+    ] },
+    { "type": "inline_richtext", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading" },
+    { "type": "inline_richtext", "id": "lead", "label": "Lead line" },
+    { "type": "text", "id": "photo_label", "label": "Photo label", "default": "Illustrative photo" },
+    { "type": "inline_richtext", "id": "note", "label": "Note under the reviews" },
+    { "type": "text", "id": "cta_label", "label": "Button label" },
+    { "type": "text", "id": "cta_link", "label": "Button link", "default": "#hsx-buy" }
+  ],
+  "blocks": [
+    { "type": "review", "name": "Review", "settings": [
+      { "type": "image_picker", "id": "image", "label": "Photo" },
+      { "type": "range", "id": "stars", "label": "Stars given by the reviewer", "min": 1, "max": 5, "step": 1, "default": 5 },
+      { "type": "text", "id": "chip", "label": "Topic tag" },
+      { "type": "textarea", "id": "quote", "label": "Quote (word for word)" },
+      { "type": "text", "id": "product_name", "label": "Product reviewed", "default": "Product name" },
+      { "type": "text", "id": "platform", "label": "Platform", "default": "Amazon" },
+      { "type": "text", "id": "date", "label": "Review date" }
+    ] }
+  ],
+  "presets": [{ "name": "Housueioae reviews" }]
+}
+{% endschema %}

@@ -1,0 +1,144 @@
+{{ 'hsx-pdp.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign s = section.settings
+  assign p = s.product
+  if p == blank
+    assign p = product
+  endif
+-%}
+<section id="hsx-{{ section.id }}" class="hsx hsx--{{ s.scheme }} hsx-pad" aria-label="{{ s.heading | strip_html | escape }}">
+  <div class="hsx-wrap">
+    <div class="hsx-head hsx-center">
+      {%- if s.eyebrow != blank -%}<p class="hsx-eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
+      {%- if s.heading != blank -%}<h2 class="hsx-h2">{{ s.heading }}</h2>{%- endif -%}
+      {%- if s.lead != blank -%}<p class="hsx-lead">{{ s.lead }}</p>{%- endif -%}
+    </div>
+    {%- if p != blank -%}
+      <div class="hsx-offers">
+        {%- for block in section.blocks -%}
+          {%- liquid
+            assign b = block.settings
+            assign idx = b.variant_position | minus: 1
+            assign v = p.variants[idx]
+            if v == blank
+              continue
+            endif
+            assign bottles = b.bottles | at_least: 1
+            assign days = bottles | times: 30
+            assign per_day = v.price | times: 1.0 | divided_by: days | round
+            assign per_bottle = v.price | times: 1.0 | divided_by: bottles | floor
+            assign saved = 0
+            if v.compare_at_price > v.price
+              assign saved = v.compare_at_price | minus: v.price
+            endif
+          -%}
+          <article class="hsx-offer{% if b.featured %} hsx-offer--feat{% endif %}" {{ block.shopify_attributes }}>
+            {%- if b.badge != blank -%}<span class="hsx-offer__badge">{{ b.badge }}</span>{%- endif -%}
+            <div class="hsx-media">
+              {%- if b.image != blank -%}
+                {{ b.image | image_url: width: 900 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 360px, 92vw', widths: '400, 600, 900', alt: b.image.alt }}
+              {%- endif -%}
+            </div>
+            <h3 class="hsx-offer__title">{{ b.title }}</h3>
+            {%- if b.subtitle != blank -%}<p class="hsx-offer__sub">{{ b.subtitle }}</p>{%- endif -%}
+            <div class="hsx-offer__price">
+              <span class="hsx-offer__now">{{ v.price | money }}</span>
+              {%- if v.compare_at_price > v.price -%}
+                <s class="hsx-offer__was"><span class="visually-hidden">Regular price </span>{{ v.compare_at_price | money }}</s>
+                <span class="hsx-offer__save">Save {{ saved | money_without_trailing_zeros }}</span>
+              {%- endif -%}
+            </div>
+            <p class="hsx-offer__day">
+              {%- if bottles > 1 -%}{{ per_bottle | money }} per bottle · {% endif -%}
+              about {{ per_day | money }} a day
+            </p>
+            {%- assign points = b.points | split: '|' -%}
+            {%- if b.points != blank -%}
+              <ul class="hsx-offer__list" role="list">
+                {%- for pt in points -%}<li>{{ pt | strip }}</li>{%- endfor -%}
+              </ul>
+            {%- endif -%}
+            {%- form 'product', p, class: 'hsx-offer__form' -%}
+              <input type="hidden" name="id" value="{{ v.id }}">
+              <input type="hidden" name="quantity" value="1">
+              <button type="submit" name="add" class="hsx-btn hsx-btn--block{% unless b.featured %} hsx-btn--y{% endunless %}"{% unless v.available %} disabled{% endunless %}>
+                {%- if v.available -%}{{ b.button_label | default: 'Add to cart' }}{%- else -%}Sold out{%- endif -%}
+              </button>
+            {%- endform -%}
+          </article>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+    {%- if s.subscription_line != blank -%}<div class="hsx-subline">{{ s.subscription_line }}</div>{%- endif -%}
+    <div class="hsx-ship" data-hsx-ship data-min="{{ s.processing_min | plus: s.transit_min }}" data-max="{{ s.processing_max | plus: s.transit_max }}">
+      <div class="hsx-ship__step">
+        <span class="hsx-ship__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <div><p class="hsx-ship__t">{{ s.step_1_title }}</p><p class="hsx-ship__d">{{ s.step_1_text }}</p></div>
+      </div>
+      <div class="hsx-ship__step">
+        <span class="hsx-ship__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M3.5 7.5L12 3l8.5 4.5v9L12 21l-8.5-4.5z M3.5 7.5L12 12l8.5-4.5M12 12v9" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span>
+        <div><p class="hsx-ship__t">Ships in {{ s.processing_min }}–{{ s.processing_max }} business days</p><p class="hsx-ship__d">{{ s.step_2_text }}</p></div>
+      </div>
+      <div class="hsx-ship__step">
+        <span class="hsx-ship__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 11.5L12 4l8 7.5V20h-5.5v-5h-5v5H4z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span>
+        <div><p class="hsx-ship__t">Arrives in about {{ s.transit_min }}–{{ s.transit_max }} business days</p><p class="hsx-ship__d" data-hsx-eta>{{ s.step_3_text }}</p></div>
+      </div>
+    </div>
+    {%- if s.urgency != blank -%}<div class="hsx-subline">{{ s.urgency }}</div>{%- endif -%}
+  </div>
+  <script>
+    (function () {
+      var box = document.querySelector('#hsx-{{ section.id }} [data-hsx-ship]');
+      if (!box) return;
+      var out = box.querySelector('[data-hsx-eta]');
+      function addBiz(d, n) { var x = new Date(d); while (n > 0) { x.setDate(x.getDate() + 1); var w = x.getDay(); if (w !== 0 && w !== 6) n--; } return x; }
+      try {
+        var now = new Date();
+        var fmt = { month: 'short', day: 'numeric' };
+        var a = addBiz(now, parseInt(box.getAttribute('data-min'), 10)).toLocaleDateString(undefined, fmt);
+        var b = addBiz(now, parseInt(box.getAttribute('data-max'), 10)).toLocaleDateString(undefined, fmt);
+        if (out) out.textContent = 'Order today for an estimated arrival between ' + a + ' and ' + b + '.';
+      } catch (e) {}
+    })();
+  </script>
+</section>
+{% schema %}
+{
+  "name": "Housueioae offer",
+  "settings": [
+    { "type": "product", "id": "product", "label": "Product", "info": "Leave empty on a product page to use that product." },
+    { "type": "select", "id": "scheme", "label": "Background", "default": "cream", "options": [
+      { "value": "paper", "label": "Paper white" }, { "value": "cream", "label": "Cream" }
+    ] },
+    { "type": "inline_richtext", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading" },
+    { "type": "inline_richtext", "id": "lead", "label": "Lead line" },
+    { "type": "richtext", "id": "subscription_line", "label": "Subscription line" },
+    { "type": "header", "content": "Delivery timeline" },
+    { "type": "range", "id": "processing_min", "label": "Processing, fewest business days", "min": 0, "max": 10, "step": 1, "default": 1 },
+    { "type": "range", "id": "processing_max", "label": "Processing, most business days", "min": 0, "max": 10, "step": 1, "default": 3 },
+    { "type": "range", "id": "transit_min", "label": "Transit, fewest business days", "min": 1, "max": 40, "step": 1, "default": 10 },
+    { "type": "range", "id": "transit_max", "label": "Transit, most business days", "min": 1, "max": 40, "step": 1, "default": 20 },
+    { "type": "text", "id": "step_1_title", "label": "Step 1 title", "default": "Order today" },
+    { "type": "text", "id": "step_1_text", "label": "Step 1 text" },
+    { "type": "text", "id": "step_2_text", "label": "Step 2 text" },
+    { "type": "text", "id": "step_3_text", "label": "Step 3 text", "info": "Replaced in the browser with estimated dates." },
+    { "type": "richtext", "id": "urgency", "label": "Timing note" }
+  ],
+  "blocks": [
+    { "type": "offer", "name": "Offer card", "settings": [
+      { "type": "range", "id": "variant_position", "label": "Variant (1 = first)", "min": 1, "max": 5, "step": 1, "default": 1 },
+      { "type": "range", "id": "bottles", "label": "Bottles in this option", "min": 1, "max": 10, "step": 1, "default": 1, "info": "Used for the per-bottle and per-day price (one bottle ≈ 30 days)." },
+      { "type": "image_picker", "id": "image", "label": "Image" },
+      { "type": "text", "id": "badge", "label": "Badge" },
+      { "type": "text", "id": "title", "label": "Title", "default": "1 Bottle" },
+      { "type": "text", "id": "subtitle", "label": "Subtitle" },
+      { "type": "textarea", "id": "points", "label": "Points", "info": "Separate points with |" },
+      { "type": "text", "id": "button_label", "label": "Button label", "default": "Add to cart" },
+      { "type": "checkbox", "id": "featured", "label": "Highlight this card", "default": false }
+    ] }
+  ],
+  "max_blocks": 3,
+  "presets": [{ "name": "Housueioae offer" }]
+}
+{% endschema %}

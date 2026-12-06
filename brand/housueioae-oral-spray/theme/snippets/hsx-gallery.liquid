@@ -1,0 +1,87 @@
+{%- comment -%} Product hero gallery for the Housueioae product hero section. Images come from the section's gallery settings. {%- endcomment -%}
+{%- liquid
+  assign hsx_count = 0
+  for i in (1..8)
+    assign hsx_key = 'gallery_' | append: i
+    if section.settings[hsx_key] != blank
+      assign hsx_count = hsx_count | plus: 1
+    endif
+  endfor
+-%}
+{%- if hsx_count > 0 -%}
+  <div class="hsx-gal" data-hsx-gal aria-roledescription="carousel" aria-label="{{ product.title | escape }} images">
+    <div class="hsx-gal__track" data-hsx-track tabindex="0">
+      {%- assign hsx_n = 0 -%}
+      {%- for i in (1..8) -%}
+        {%- assign hsx_key = 'gallery_' | append: i -%}
+        {%- assign hsx_img = section.settings[hsx_key] -%}
+        {%- if hsx_img != blank -%}
+          {%- assign hsx_n = hsx_n | plus: 1 -%}
+          <figure class="hsx-gal__slide" data-hsx-slide aria-label="{{ hsx_n }} of {{ hsx_count }}">
+            {%- if hsx_n == 1 -%}
+              {{ hsx_img | image_url: width: 1600 | image_tag: loading: 'eager', fetchpriority: 'high', sizes: '(min-width: 990px) 52vw, 100vw', widths: '600, 900, 1200, 1600', alt: hsx_img.alt }}
+            {%- else -%}
+              {{ hsx_img | image_url: width: 1600 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 52vw, 100vw', widths: '600, 900, 1200, 1600', alt: hsx_img.alt }}
+            {%- endif -%}
+          </figure>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+    {%- if hsx_count > 1 -%}
+      <span class="hsx-gal__count" aria-hidden="true"><span data-hsx-current>1</span> / {{ hsx_count }}</span>
+      <button type="button" class="hsx-gal__nav hsx-gal__nav--prev" data-hsx-prev aria-label="Previous image"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M12.5 4.5L7 10l5.5 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="hsx-gal__nav hsx-gal__nav--next" data-hsx-next aria-label="Next image"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7.5 4.5L13 10l-5.5 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="hsx-gal__thumbs">
+        {%- assign hsx_n = 0 -%}
+        {%- for i in (1..8) -%}
+          {%- assign hsx_key = 'gallery_' | append: i -%}
+          {%- assign hsx_img = section.settings[hsx_key] -%}
+          {%- if hsx_img != blank -%}
+            {%- assign hsx_n = hsx_n | plus: 1 -%}
+            <button type="button" class="hsx-gal__thumb" data-hsx-thumb="{{ hsx_n | minus: 1 }}" aria-label="Show image {{ hsx_n }}" aria-current="{% if hsx_n == 1 %}true{% else %}false{% endif %}">
+              {{ hsx_img | image_url: width: 180 | image_tag: loading: 'lazy', alt: '' }}
+            </button>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  </div>
+  <script>
+    (function () {
+      document.querySelectorAll('[data-hsx-gal]:not([data-ready])').forEach(function (gal) {
+        gal.setAttribute('data-ready', '');
+        var track = gal.querySelector('[data-hsx-track]');
+        var slides = gal.querySelectorAll('[data-hsx-slide]');
+        var thumbs = gal.querySelectorAll('[data-hsx-thumb]');
+        var current = gal.querySelector('[data-hsx-current]');
+        if (!track || slides.length < 2) return;
+        var index = 0;
+        function go(i) {
+          index = Math.max(0, Math.min(slides.length - 1, i));
+          track.scrollTo({ left: slides[index].offsetLeft - track.offsetLeft, behavior: 'smooth' });
+        }
+        function sync() {
+          var i = Math.round(track.scrollLeft / track.clientWidth);
+          if (i === index && current && current.textContent == i + 1) return;
+          index = i;
+          if (current) current.textContent = i + 1;
+          thumbs.forEach(function (t, n) {
+            t.setAttribute('aria-current', n === i ? 'true' : 'false');
+            if (n === i) t.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+          });
+        }
+        var raf;
+        track.addEventListener('scroll', function () { cancelAnimationFrame(raf); raf = requestAnimationFrame(sync); }, { passive: true });
+        thumbs.forEach(function (t) { t.addEventListener('click', function () { go(parseInt(t.getAttribute('data-hsx-thumb'), 10)); }); });
+        var prev = gal.querySelector('[data-hsx-prev]');
+        var next = gal.querySelector('[data-hsx-next]');
+        if (prev) prev.addEventListener('click', function () { go(index - 1); });
+        if (next) next.addEventListener('click', function () { go(index + 1); });
+        track.addEventListener('keydown', function (e) {
+          if (e.key === 'ArrowRight') { e.preventDefault(); go(index + 1); }
+          if (e.key === 'ArrowLeft') { e.preventDefault(); go(index - 1); }
+        });
+      });
+    })();
+  </script>
+{%- endif -%}

@@ -1,0 +1,64 @@
+{{ 'hsx-pdp.css' | asset_url | stylesheet_tag }}
+{%- assign s = section.settings -%}
+<section id="hsx-{{ section.id }}" class="hsx hsx--{{ s.scheme }} hsx-pad">
+  <div class="hsx-wrap">
+    <div class="hsx-split">
+      <div class="hsx-split__media">
+        <div class="hsx-media" style="aspect-ratio: 16 / 11">
+          {%- if s.image != blank -%}
+            {{ s.image | image_url: width: 1600 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 46vw, 100vw', widths: '600, 900, 1200, 1600', alt: s.image.alt }}
+          {%- else -%}
+            {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' }}
+          {%- endif -%}
+          {%- if s.image_tag != blank -%}<span class="hsx-tag">{{ s.image_tag }}</span>{%- endif -%}
+        </div>
+      </div>
+      <div class="hsx-split__text">
+        {%- if s.eyebrow != blank -%}<p class="hsx-eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
+        {%- if s.heading != blank -%}<h2 class="hsx-h2">{{ s.heading }}</h2>{%- endif -%}
+        {%- if s.body != blank -%}<div class="hsx-body">{{ s.body }}</div>{%- endif -%}
+        <div class="hsx-help">
+          {%- if s.email != blank -%}
+            <a class="hsx-help__card" href="mailto:{{ s.email }}">
+              <span class="hsx-help__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M3.5 6h17v12h-17z M3.5 6.5L12 13l8.5-6.5" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span>
+              <span><span class="hsx-help__k">Email</span><span class="hsx-help__v">{{ s.email }}</span></span>
+            </a>
+          {%- endif -%}
+          {%- if s.phone != blank -%}
+            <a class="hsx-help__card" href="tel:{{ s.phone | remove: ' ' | remove: '(' | remove: ')' | remove: '-' }}">
+              <span class="hsx-help__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M6.5 3.5h3l1.5 4-2 1.5a11 11 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2 2A16.5 16.5 0 0 1 4.5 5.5a2 2 0 0 1 2-2z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span>
+              <span><span class="hsx-help__k">Phone</span><span class="hsx-help__v">{{ s.phone }}</span></span>
+            </a>
+          {%- endif -%}
+        </div>
+        {%- if s.cta_label != blank -%}
+          <div class="hsx-cta">
+            <a class="hsx-btn" href="{{ s.cta_link | default: '#hsx-buy' }}">{{ s.cta_label }}<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4.5-5L15 10l-4.5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </div>
+        {%- endif -%}
+        {%- if s.legal != blank -%}<div class="hsx-legal">{{ s.legal }}</div>{%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Housueioae support",
+  "settings": [
+    { "type": "select", "id": "scheme", "label": "Background", "default": "cream", "options": [
+      { "value": "paper", "label": "Paper white" }, { "value": "cream", "label": "Cream" }
+    ] },
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "text", "id": "image_tag", "label": "Image label" },
+    { "type": "inline_richtext", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading" },
+    { "type": "richtext", "id": "body", "label": "Body" },
+    { "type": "text", "id": "email", "label": "Support email", "default": "support@housueioae.com" },
+    { "type": "text", "id": "phone", "label": "Support phone", "default": "+1 (507) 650-6299" },
+    { "type": "text", "id": "cta_label", "label": "Button label" },
+    { "type": "text", "id": "cta_link", "label": "Button link", "default": "#hsx-buy" },
+    { "type": "richtext", "id": "legal", "label": "Company details" }
+  ],
+  "presets": [{ "name": "Housueioae support" }]
+}
+{% endschema %}

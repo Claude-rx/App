@@ -1,0 +1,29 @@
+{%- comment -%}
+  Starts the Housueioae product hero on a one-time purchase. The store's subscription widget
+  (yx-sub) is pre-ticked by default; this unticks it once on load, through the widget's own
+  change event, so prices and the cart line stay in sync. Shoppers tick Subscribe & save themselves.
+{%- endcomment -%}
+{%- if section.settings.hsx_one_time_default -%}
+  <script>
+    (function () {
+      function hsxOneTimeDefault() {
+        var root = document.getElementById('hsx-buy');
+        if (!root) return;
+        root.querySelectorAll('input[name="subscription_enabled"]').forEach(function (input) {
+          if (input.dataset.hsxDefaulted) return;
+          input.dataset.hsxDefaulted = '1';
+          input.dataset.yxDefaultOpenApplied = '1';
+          if (input.checked) {
+            input.checked = false;
+            input.dispatchEvent(new Event('change', { bubbles: true }));
+          }
+        });
+      }
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', function () { setTimeout(hsxOneTimeDefault, 0); });
+      } else {
+        setTimeout(hsxOneTimeDefault, 0);
+      }
+    })();
+  </script>
+{%- endif -%}

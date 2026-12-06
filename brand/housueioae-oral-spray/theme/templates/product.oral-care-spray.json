@@ -1,0 +1,1043 @@
+{
+  "sections": {
+    "main": {
+      "type": "hsx-main-product",
+      "blocks": {
+        "hsx_intro": {
+          "type": "hsx-pdp-intro",
+          "settings": {
+            "eyebrow": "Housueioae <span>·</span> Pet Tooth Cleaning Spray <span>·</span> 100 ml",
+            "headline": "Kissable breath in 10 seconds a day. <em>Without the brushing fight.</em>",
+            "as_h1": true,
+            "summary": "<p>A mint-fresh daily spray made with green-tea polyphenols and an oral-probiotic ferment. Lift the lip, spray, praise. Then stop holding your breath when your dog leans in for a kiss.</p>",
+            "promise": "<strong>Our promise:</strong> if your order arrives damaged or incorrect, email us and we'll make it right.",
+            "honest_note": "Made for daily breath care between brushing and vet visits. It can't remove hard tartar, and we'll always tell you so.",
+            "benefit_1": "<strong>Helps freshen stinky breath</strong> in about 10 seconds a day",
+            "benefit_2": "<strong>No brush, no rinse, no wrestling match.</strong> Just lift, spray, praise",
+            "benefit_3": "<strong>Tea polyphenols + oral-probiotic ferment</strong> for daily oral care",
+            "benefit_4": "<strong>One 100 ml bottle ≈ one month</strong> of once-daily use"
+          },
+          "blocks": {}
+        },
+        "hsx_offer_picker": {
+          "type": "product_product-variant-picker-block",
+          "settings": {
+            "picker_types": "quantity breaks",
+            "skip_unavailable": false,
+            "breaks_style": "normal",
+            "breaks_headline": "CHOOSE YOUR ROUTINE",
+            "breaks_prices_layout": "price-first-vertical",
+            "breaks_display_selected_indicator": true,
+            "breaks_border_radius": 16,
+            "breaks_border_width": 2,
+            "breaks_color_scheme": "accent-1",
+            "breaks_vertical_items_align": "center",
+            "breaks_badges": "[empty], 1 FREE BOTTLE, 2 FREE BOTTLES",
+            "breaks_badge_style": "1",
+            "breaks_badge_color": "accent-2",
+            "breaks_displayed_images": "custom",
+            "breaks_custom_images": "https://cdn.shopify.com/s/files/1/0849/3832/6232/files/hsx-offer-1-bottle.jpg?width=240, https://cdn.shopify.com/s/files/1/0849/3832/6232/files/hsx-offer-3-bottles.jpg?width=240, https://cdn.shopify.com/s/files/1/0849/3832/6232/files/hsx-offer-5-bottles.jpg?width=240",
+            "breaks_image_width": 72,
+            "breaks_space_images": true,
+            "breaks_vertical_images_position": "top",
+            "breaks_labels": "1 Bottle, 3 Bottles, 5 Bottles",
+            "breaks_benefits": "[empty], [empty], [empty]",
+            "breaks_captions": "1-month supply · $1.00/day, 3-month routine · $0.67/day, Best value · $0.60/day",
+            "breaks_price_texts": "[price], [price], [price]",
+            "breaks_compare_price_texts": "[compare_price], [compare_price], [compare_price]",
+            "margin_top": 22,
+            "margin_bottom": 12
+          },
+          "blocks": {}
+        },
+        "hsx_buy_buttons": {
+          "type": "product_buy-buttons",
+          "settings": {
+            "show_dynamic_checkout": false,
+            "skip_cart": false,
+            "uppercase_text": false,
+            "atc_custom_label": "Add to cart",
+            "display_price": true,
+            "price_position": "right",
+            "price_separator": "•",
+            "enable_custom_color": true,
+            "custom_color": "#1A1A1A",
+            "custom_text_color": "#FFFFFF",
+            "enable_secondary_btn": false,
+            "margin_top": 16,
+            "margin_bottom": 14
+          },
+          "blocks": {}
+        },
+        "hsx_assurance": {
+          "type": "hsx-pdp-assurance",
+          "settings": {
+            "line_1": "Ships in 1–3 business days, then an estimated 10–20 business days in transit",
+            "line_2": "Arrived damaged or incorrect? We'll make it right",
+            "line_3": "Questions before you buy? <a href=\"mailto:support@housueioae.com\">support@housueioae.com</a>"
+          },
+          "blocks": {}
+        },
+        "hsx_row_1": {
+          "type": "collapsible-row",
+          "settings": {
+            "heading": "What's inside",
+            "row_content": "<p>Camellia Sinensis Leaf Extract (tea polyphenols), Lactobacillus Ferment Lysate, menthol, water, glycerin, sorbitol, PEG-40 Hydrogenated Castor Oil, erythritol, sodium benzoate, flavor, sodium saccharin, disodium EDTA.</p><p>100 ml / 3.38 fl oz. Fragrance of mint.</p>",
+            "open": false,
+            "heading_size": "medium",
+            "border_type": "bottom",
+            "collapse_icon": "carret"
+          },
+          "blocks": {}
+        },
+        "hsx_row_2": {
+          "type": "collapsible-row",
+          "settings": {
+            "heading": "How to use",
+            "row_content": "<p>Once a day: gently lift your pet's lip and give 1–2 sprays along the teeth and gumline. Praise or reward. About 10 seconds. One bottle lasts about a month of typical once-daily use.</p>",
+            "open": false,
+            "heading_size": "medium",
+            "border_type": "bottom",
+            "collapse_icon": "carret"
+          },
+          "blocks": {}
+        },
+        "hsx_row_3": {
+          "type": "collapsible-row",
+          "settings": {
+            "heading": "Shipping & delivery",
+            "row_content": "<p>Orders are processed in 1–3 business days, then take an estimated 10–20 business days in transit. We'll email you when your order ships.</p>",
+            "open": false,
+            "heading_size": "medium",
+            "border_type": "bottom",
+            "collapse_icon": "carret"
+          },
+          "blocks": {}
+        },
+        "hsx_row_4": {
+          "type": "collapsible-row",
+          "settings": {
+            "heading": "Returns & order issues",
+            "row_content": "<p>If your order arrives damaged or incorrect, email <a href=\"mailto:support@housueioae.com\">support@housueioae.com</a> with your order number and a photo and we'll make it right. Change-of-mind returns are not generally accepted, subject to your rights under applicable law.</p>",
+            "open": false,
+            "heading_size": "medium",
+            "border_type": "bottom",
+            "collapse_icon": "carret"
+          },
+          "blocks": {}
+        },
+        "hsx_row_5": {
+          "type": "collapsible-row",
+          "settings": {
+            "heading": "Need help?",
+            "row_content": "<p>Email <a href=\"mailto:support@housueioae.com\">support@housueioae.com</a> or call +1 (507) 650-6299.</p>",
+            "open": false,
+            "heading_size": "medium",
+            "border_type": "bottom",
+            "collapse_icon": "carret"
+          },
+          "blocks": {}
+        },
+        "hsx_sticky_atc": {
+          "type": "product_sticky-atc",
+          "settings": {
+            "button_label": "Add to cart",
+            "enable_custom_btn_color": true,
+            "custom_btn_color": "#1A1A1A",
+            "desktop_show_image": true,
+            "desktop_show_title": true,
+            "desktop_rating_stars": false,
+            "desktop_show_price": true,
+            "mobile_show_image": true,
+            "mobile_show_title": true,
+            "mobile_rating_stars": false,
+            "mobile_show_price": true,
+            "mobile_full_button_width": false
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "hsx_intro",
+        "hsx_offer_picker",
+        "hsx_buy_buttons",
+        "hsx_assurance",
+        "hsx_row_1",
+        "hsx_row_2",
+        "hsx_row_3",
+        "hsx_row_4",
+        "hsx_row_5",
+        "hsx_sticky_atc"
+      ],
+      "settings": {
+        "enable_sticky_info": true,
+        "color_scheme": "background-1",
+        "pattern_bg": "none",
+        "media_size": "medium",
+        "media_position": "left",
+        "mobile_padding_top": 0,
+        "mobile_padding_bottom": 36,
+        "desktop_padding_top": 28,
+        "desktop_padding_bottom": 64,
+        "gallery_1": "shopify://shop_images/hsx-hero-kitchen.jpg",
+        "gallery_2": "shopify://shop_images/hsx-spray-in-hand.jpg",
+        "gallery_3": "shopify://shop_images/hsx-kiss-sofa.jpg",
+        "gallery_4": "shopify://shop_images/hsx-pack-plinth.jpg",
+        "gallery_5": "shopify://shop_images/hsx-ingredients.jpg",
+        "gallery_6": "shopify://shop_images/hsx-step-1-lift.jpg",
+        "gallery_7": "shopify://shop_images/hsx-offer-3-bottles.jpg",
+        "gallery_8": "shopify://shop_images/hsx-pack-white.jpg",
+        "hsx_one_time_default": true
+      }
+    },
+    "ticker": {
+      "type": "hsx-ticker",
+      "settings": {
+        "items": "Once a day | About 10 seconds | Tea polyphenols | Oral-probiotic ferment | Mint fresh | 100 ml ≈ 1 month | No brush, no rinse",
+        "speed": 45
+      }
+    },
+    "s06_problem": {
+      "type": "hsx-story",
+      "settings": {
+        "layout": "image_left",
+        "scheme": "paper",
+        "image": "shopify://shop_images/hsx-brushing-fight.jpg",
+        "image_ratio": "4 / 5",
+        "image_tag": "",
+        "eyebrow": "The moment you know too well",
+        "heading": "You love that face. <em>You just can't breathe near it.</em>",
+        "body": "<p>They climb into your lap, push their nose into your neck, and you turn your head. You don't want to. But that breath hits like a wall.</p><p>Then the guilt shows up. You know their teeth matter. You bought the brush and watched the videos. And every night it turns into the same wrestling match: lips clamped, head twisting, both of you walking away upset.</p><p>Meanwhile the vet mentions a dental cleaning under anesthesia, and the estimate makes your stomach drop.</p>",
+        "note": ""
+      },
+      "blocks": {
+        "point_1": {
+          "type": "point",
+          "settings": {
+            "title": "Kiss distance",
+            "text": "You hold your breath when they lean in for a kiss."
+          }
+        },
+        "point_2": {
+          "type": "point",
+          "settings": {
+            "title": "The brush fight",
+            "text": "The toothbrush comes out. Your dog disappears."
+          }
+        },
+        "point_3": {
+          "type": "point",
+          "settings": {
+            "title": "The dental worry",
+            "text": "Anesthesia, the bill, and the fear of what comes next."
+          }
+        }
+      },
+      "block_order": [
+        "point_1",
+        "point_2",
+        "point_3"
+      ]
+    },
+    "s07_film_gap": {
+      "type": "hsx-story",
+      "settings": {
+        "layout": "image_right",
+        "scheme": "cream",
+        "image": "shopify://shop_images/hsx-daily-film.jpg",
+        "image_ratio": "4 / 5",
+        "image_tag": "Illustrative photo",
+        "eyebrow": "Why the breath keeps coming back",
+        "heading": "Meet <em>the Daily Film Gap.</em>",
+        "body": "<p>Every day, a soft, sticky film builds up along your dog's teeth and gumline. Mouth bacteria live in that film, and as it sits, it's a big part of what makes breath smell.</p><p>Brushing wipes it away, which is why daily brushing is the gold standard of home care. But if your dog won't let a brush near their face, nothing touches that film on most days. That's the gap: the film builds every day, and the care happens once a week, or never.</p><p>Left alone, soft film can harden into tartar. Hard tartar is a job for your vet, not for any spray.</p>",
+        "note": ""
+      },
+      "blocks": {
+        "point_1": {
+          "type": "point",
+          "settings": {
+            "title": "It builds every day",
+            "text": "Plaque starts forming again soon after eating."
+          }
+        },
+        "point_2": {
+          "type": "point",
+          "settings": {
+            "title": "It holds the smell",
+            "text": "That film is a big part of the breath you notice up close."
+          }
+        },
+        "point_3": {
+          "type": "point",
+          "settings": {
+            "title": "It can harden",
+            "text": "Over time, film can turn into tartar, and only your vet can remove that."
+          }
+        }
+      },
+      "block_order": [
+        "point_1",
+        "point_2",
+        "point_3"
+      ]
+    },
+    "s08_mechanism": {
+      "type": "hsx-mechanism",
+      "blocks": {
+        "ingredient_1": {
+          "type": "ingredient",
+          "settings": {
+            "role": "Key ingredient",
+            "name": "Camellia Sinensis Leaf Extract",
+            "text": "Green-tea leaf extract, a source of tea polyphenols. The tea half of the daily coat.",
+            "key": true
+          }
+        },
+        "ingredient_2": {
+          "type": "ingredient",
+          "settings": {
+            "role": "Key ingredient",
+            "name": "Lactobacillus Ferment Lysate",
+            "text": "A ferment made from Lactobacillus, a probiotic family of bacteria. The oral-probiotic half of the coat.",
+            "key": true
+          }
+        },
+        "ingredient_3": {
+          "type": "ingredient",
+          "settings": {
+            "role": "Freshness",
+            "name": "Menthol + flavor",
+            "text": "The fresh-mint note behind the Fragrance of Mint on the carton. You'll notice it at the next kiss.",
+            "key": false
+          }
+        },
+        "ingredient_4": {
+          "type": "ingredient",
+          "settings": {
+            "role": "Texture",
+            "name": "Glycerin, sorbitol + erythritol",
+            "text": "Help the fine mist feel smooth and taste lightly sweet, so the daily spray is easier to accept.",
+            "key": false
+          }
+        }
+      },
+      "block_order": [
+        "ingredient_1",
+        "ingredient_2",
+        "ingredient_3",
+        "ingredient_4"
+      ],
+      "settings": {
+        "scheme": "paper",
+        "eyebrow": "How the daily spray works",
+        "heading": "The Tea-Polyphenol + <em>Oral-Probiotic Coat.</em>",
+        "lead": "1–2 sprays leave a light, mint-fresh coat over teeth and gums. Once a day, every day, including the days a brush never would. No brushing, no rinsing, nothing to measure.",
+        "image": "shopify://shop_images/hsx-ingredients.jpg",
+        "inci_title": "Full ingredient list",
+        "inci": "<p>Camellia Sinensis Leaf Extract (tea polyphenols), Lactobacillus Ferment Lysate, menthol, water, glycerin, sorbitol, PEG-40 Hydrogenated Castor Oil, erythritol, sodium benzoate, flavor, sodium saccharin, disodium EDTA.</p>",
+        "callout": "<p><strong>Is green tea a brand-new idea?</strong> No. What's different is the ritual: one named daily formula, every ingredient on this page, and a 10-second routine built for dogs who won't be brushed.</p>",
+        "cta_label": "Start the daily coat",
+        "cta_link": "#hsx-buy",
+        "cta_aside": "From about $0.60 a day"
+      }
+    },
+    "s09_compare": {
+      "type": "hsx-compare",
+      "blocks": {
+        "row_1": {
+          "type": "row",
+          "settings": {
+            "label": "No wrestling match",
+            "v1": "no",
+            "v2": "yes",
+            "v3": "yes",
+            "v4": "yes"
+          }
+        },
+        "row_2": {
+          "type": "row",
+          "settings": {
+            "label": "Reaches teeth and gumline",
+            "v1": "yes",
+            "v2": "Partly",
+            "v3": "Partly",
+            "v4": "yes"
+          }
+        },
+        "row_3": {
+          "type": "row",
+          "settings": {
+            "label": "Done in about 10 seconds",
+            "v1": "no",
+            "v2": "yes",
+            "v3": "yes",
+            "v4": "yes"
+          }
+        },
+        "row_4": {
+          "type": "row",
+          "settings": {
+            "label": "No extra calories",
+            "v1": "yes",
+            "v2": "no",
+            "v3": "yes",
+            "v4": "yes"
+          }
+        },
+        "row_5": {
+          "type": "row",
+          "settings": {
+            "label": "Works for picky drinkers",
+            "v1": "yes",
+            "v2": "yes",
+            "v3": "no",
+            "v4": "yes"
+          }
+        },
+        "row_6": {
+          "type": "row",
+          "settings": {
+            "label": "Removes hard tartar",
+            "v1": "no",
+            "v2": "no",
+            "v3": "no",
+            "v4": "no"
+          }
+        }
+      },
+      "block_order": [
+        "row_1",
+        "row_2",
+        "row_3",
+        "row_4",
+        "row_5",
+        "row_6"
+      ],
+      "settings": {
+        "scheme": "cream",
+        "eyebrow": "Why the usual fixes fade",
+        "heading": "You've tried the fixes. <em>Here's why they don't stick.</em>",
+        "lead": "Every option has a place. The best routine is the one your dog actually lets you do every day.",
+        "col_1": "Toothbrush & paste",
+        "col_2": "Chews & treats",
+        "col_3": "Water additives",
+        "col_4": "Housueioae spray",
+        "footnote": "<p><strong>Brushing still wins when your dog allows it.</strong> If you can brush, keep brushing, and use the spray on the nights you can't. Hard tartar is a job for a professional cleaning at your vet.</p>"
+      }
+    },
+    "s10_vet": {
+      "type": "hsx-story",
+      "settings": {
+        "layout": "image_left",
+        "scheme": "paper",
+        "image": "shopify://shop_images/hsx-vet-exam.jpg",
+        "image_ratio": "4 / 5",
+        "image_tag": "Illustrative photo",
+        "eyebrow": "Vet-informed daily care",
+        "heading": "What vets agree on: <em>every day counts.</em>",
+        "body": "<p>Veterinary dental guidance keeps coming back to one idea: home care works when it happens daily. That's why our spray is built around a habit, not a miracle.</p><p>A routine your dog will actually allow (10 seconds, no brush in the mouth) is a routine you'll actually keep. And the routine you keep is the one that shows up as fresher breath, day after day.</p><p>We still want you at the vet. Checkups and professional cleanings are how hard tartar and gum problems get found and treated. The spray is for the days in between.</p>",
+        "note": "Sources are general veterinary education about pet dental care. They are not reviews or endorsements of Housueioae."
+      },
+      "blocks": {
+        "point_1": {
+          "type": "point",
+          "settings": {
+            "title": "Daily is the key word",
+            "text": "The American Animal Hospital Association says daily toothbrushing is the best way to help prevent plaque and tartar buildup, and that plaque starts forming soon after eating.",
+            "source_label": "AAHA",
+            "source_url": "https://www.aaha.org/resources/healthy-mouth-healthy-pet-why-dental-care-matters/"
+          }
+        },
+        "point_2": {
+          "type": "point",
+          "settings": {
+            "title": "It starts early",
+            "text": "The American Veterinary Medical Association notes that by age 3, most pets will very likely show some early evidence of periodontal disease.",
+            "source_label": "AVMA",
+            "source_url": "https://www.avma.org/resources-tools/pet-owners/petcare/pet-dental-care"
+          }
+        },
+        "point_3": {
+          "type": "point",
+          "settings": {
+            "title": "Some jobs need a vet",
+            "text": "AAHA's 2019 Dental Care Guidelines pair daily home care with regular veterinary oral exams and professional dental cleanings.",
+            "source_label": "AAHA 2019 guidelines",
+            "source_url": "https://www.aaha.org/wp-content/uploads/globalassets/02-guidelines/dental/aaha_dental_guidelines.pdf"
+          }
+        }
+      },
+      "block_order": [
+        "point_1",
+        "point_2",
+        "point_3"
+      ]
+    },
+    "s11_before_after": {
+      "type": "hsx-before-after",
+      "settings": {
+        "scheme": "yellow",
+        "eyebrow": "Picture the difference",
+        "heading": "From holding your breath… <em>to leaning in.</em>",
+        "before_image": "shopify://shop_images/hsx-before-turning-away.jpg",
+        "before_label": "Before the routine",
+        "before_title": "The flinch",
+        "before_text": "He jumps up for a kiss. You turn away and hold your breath, and you both feel it.",
+        "after_image": "shopify://shop_images/hsx-after-nose-to-nose.jpg",
+        "after_label": "With the daily routine",
+        "after_title": "The lean-in",
+        "after_text": "Nose to nose on the floor, laughing. No flinch, no turning away.",
+        "cta_label": "Get kissable breath back",
+        "cta_link": "#hsx-buy",
+        "note": "Illustrative scenes, not customer results. Every pet is different, and breath care works best as a daily habit."
+      }
+    },
+    "s12_proof": {
+      "type": "hsx-proof",
+      "blocks": {
+        "fact_1": {
+          "type": "fact",
+          "settings": {
+            "label": "What it is",
+            "value": "Pet tooth cleaning spray · 100 ml / 3.38 fl oz"
+          }
+        },
+        "fact_2": {
+          "type": "fact",
+          "settings": {
+            "label": "Key ingredients",
+            "value": "Camellia Sinensis Leaf Extract (tea polyphenols) + Lactobacillus Ferment Lysate"
+          }
+        },
+        "fact_3": {
+          "type": "fact",
+          "settings": {
+            "label": "Flavor",
+            "value": "Fragrance of mint (menthol + flavor)"
+          }
+        },
+        "fact_4": {
+          "type": "fact",
+          "settings": {
+            "label": "How long it lasts",
+            "value": "About one month of typical once-daily use"
+          }
+        },
+        "fact_5": {
+          "type": "fact",
+          "settings": {
+            "label": "Made for",
+            "value": "Daily breath freshening and oral-care routines at home"
+          }
+        },
+        "fact_6": {
+          "type": "fact",
+          "settings": {
+            "label": "Shipping",
+            "value": "1–3 business days to process + an estimated 10–20 business days in transit"
+          }
+        },
+        "fact_7": {
+          "type": "fact",
+          "settings": {
+            "label": "Who we are",
+            "value": "HONGKONG CLOUDSAIL TECHNOLOGY CO., LIMITED · support@housueioae.com · +1 (507) 650-6299"
+          }
+        }
+      },
+      "block_order": [
+        "fact_1",
+        "fact_2",
+        "fact_3",
+        "fact_4",
+        "fact_5",
+        "fact_6",
+        "fact_7"
+      ],
+      "settings": {
+        "scheme": "paper",
+        "image": "shopify://shop_images/hsx-pack-white.jpg",
+        "eyebrow": "Read the label with us",
+        "heading": "Everything you need to trust a bottle, <em>on the page.</em>",
+        "lead": "No mystery formula, no vague promises. Here's exactly what you're getting, and who you're buying from."
+      }
+    },
+    "s13_dream": {
+      "type": "hsx-story",
+      "settings": {
+        "layout": "image_right",
+        "scheme": "ink",
+        "image": "shopify://shop_images/hsx-couple-labradoodle.jpg",
+        "image_ratio": "1 / 1",
+        "image_tag": "Illustrative photo",
+        "eyebrow": "The dream is simple",
+        "heading": "Face-to-fur, <em>every single day.</em>",
+        "body": "<p>Morning kisses before coffee. A nose tucked under your chin on movie night. Your kid's giggle when the dog licks their cheek, and nobody says \"ew.\"</p><p>That's what fresh breath gives back. Not a perfect mouth. A closer life with the dog you love.</p>",
+        "note": "",
+        "cta_label": "Get kissable breath back",
+        "cta_link": "#hsx-buy",
+        "cta_style": "yellow"
+      },
+      "blocks": {},
+      "block_order": []
+    },
+    "s14_how_to": {
+      "type": "hsx-steps",
+      "blocks": {
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/hsx-step-1-lift.jpg",
+            "time": "2 seconds",
+            "title": "Lift the lip",
+            "text": "Calmly lift one side of your dog's upper lip. No need to open the mouth."
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/hsx-spray-in-hand.jpg",
+            "time": "5 seconds",
+            "title": "1–2 sprays",
+            "text": "Give 1–2 sprays along the teeth and gumline. That's the whole job."
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/hsx-step-3-reward.jpg",
+            "time": "3 seconds",
+            "title": "Praise & reward",
+            "text": "A kind word or a small treat turns the spray into a moment they look forward to."
+          }
+        }
+      },
+      "block_order": [
+        "step_1",
+        "step_2",
+        "step_3"
+      ],
+      "settings": {
+        "scheme": "cream",
+        "eyebrow": "The 10-second ritual",
+        "heading": "Lift. Spray. Praise. <em>That's it.</em>",
+        "lead": "Once a day, about 10 seconds. After a meal or before bed works well.",
+        "tips": "Let them sniff the bottle first | Spray from the side, not straight in | Same time every day builds the habit | One bottle ≈ one month",
+        "cta_label": "Start the 10-second ritual",
+        "cta_link": "#hsx-buy"
+      }
+    },
+    "s15_guarantee": {
+      "type": "hsx-guarantee",
+      "blocks": {
+        "point_1": {
+          "type": "point",
+          "settings": {
+            "title": "Damaged in transit?",
+            "text": "Send a photo and we'll make it right."
+          }
+        },
+        "point_2": {
+          "type": "point",
+          "settings": {
+            "title": "Wrong item?",
+            "text": "Tell us and we'll fix it."
+          }
+        },
+        "point_3": {
+          "type": "point",
+          "settings": {
+            "title": "Questions first?",
+            "text": "Real answers at support@housueioae.com or +1 (507) 650-6299."
+          }
+        }
+      },
+      "block_order": [
+        "point_1",
+        "point_2",
+        "point_3"
+      ],
+      "settings": {
+        "scheme": "yellow",
+        "seal_text": "We make it right",
+        "eyebrow": "Our promise",
+        "heading": "If something's wrong with your order, <em>we'll make it right.</em>",
+        "body": "<p>Every order is packed with care, but parcels travel a long way to reach you. If your spray arrives damaged, leaking, or isn't what you ordered, email <a href=\"mailto:support@housueioae.com\">support@housueioae.com</a> with your order number and a photo, and we'll sort it out with you.</p><p>Not sure it's right for your pet? Ask us before you order. We'll give you an honest answer, even if that answer is \"not this one.\"</p>",
+        "note": "Change-of-mind returns are not generally accepted. This doesn't affect any rights you have under applicable law."
+      }
+    },
+    "s16_offer": {
+      "type": "hsx-offer",
+      "blocks": {
+        "offer_1": {
+          "type": "offer",
+          "settings": {
+            "variant_position": 1,
+            "bottles": 1,
+            "image": "shopify://shop_images/hsx-offer-1-bottle.jpg",
+            "badge": "",
+            "title": "1 Bottle",
+            "subtitle": "Try the ritual",
+            "points": "100 ml bottle | About 30 days of once-daily use",
+            "button_label": "Add 1 bottle",
+            "featured": false
+          }
+        },
+        "offer_2": {
+          "type": "offer",
+          "settings": {
+            "variant_position": 2,
+            "bottles": 3,
+            "image": "shopify://shop_images/hsx-offer-3-bottles.jpg",
+            "badge": "3-month routine",
+            "title": "3 Bottles",
+            "subtitle": "Buy 2, get 1 free",
+            "points": "Covers about 3 months | Your next bottle is home before the last runs out",
+            "button_label": "Add the 3-month routine",
+            "featured": true
+          }
+        },
+        "offer_3": {
+          "type": "offer",
+          "settings": {
+            "variant_position": 3,
+            "bottles": 5,
+            "image": "shopify://shop_images/hsx-offer-5-bottles.jpg",
+            "badge": "Best value",
+            "title": "5 Bottles",
+            "subtitle": "Buy 3, get 2 free",
+            "points": "Covers about 5 months, or two dogs for about 10 weeks | Lowest price per bottle",
+            "button_label": "Add 5 bottles",
+            "featured": false
+          }
+        }
+      },
+      "block_order": [
+        "offer_1",
+        "offer_2",
+        "offer_3"
+      ],
+      "settings": {
+        "scheme": "cream",
+        "eyebrow": "Choose your routine",
+        "heading": "Start tonight's <em>kiss test.</em>",
+        "lead": "One bottle covers about a month of once-daily use. Bundles bring the daily cost down.",
+        "subscription_line": "<p>Prefer it on autopilot? <strong>Subscribe & save 20%</strong>: delivered every 30 days, cancel anytime. <a href=\"#hsx-buy\">Choose Subscribe & save above</a>.</p>",
+        "processing_min": 1,
+        "processing_max": 3,
+        "transit_min": 10,
+        "transit_max": 20,
+        "step_1_title": "Order today",
+        "step_1_text": "Pick your routine and check out securely.",
+        "step_2_text": "We pack and dispatch your order.",
+        "step_3_text": "Estimated delivery window after dispatch.",
+        "urgency": "<p><strong>Plan ahead:</strong> delivery takes a few weeks, so the 3-month routine means your next bottle is already home before the first one runs out. No gap in the routine, no week of stinky kisses.</p>"
+      }
+    },
+    "s17_scarcity": {
+      "type": "hsx-story",
+      "settings": {
+        "layout": "image_right",
+        "scheme": "paper",
+        "image": "shopify://shop_images/hsx-senior-golden.jpg",
+        "image_ratio": "16 / 10",
+        "image_tag": "Illustrative photo",
+        "eyebrow": "What's actually scarce",
+        "heading": "Not the spray. <em>The years of close-up cuddles.</em>",
+        "body": "<p>A dog's life goes by fast. Every night you spend turning your face away is a night of closeness you don't get back.</p><p>For senior dogs especially, when a dental under anesthesia feels like too big a step, a gentle daily routine is something you can still do together, starting tonight. Talk to your vet about what's right for your dog's mouth, and let the spray take care of the daily part.</p>",
+        "note": "",
+        "cta_label": "Start tonight",
+        "cta_link": "#hsx-buy"
+      },
+      "blocks": {},
+      "block_order": []
+    },
+    "s18_reviews": {
+      "type": "hsx-reviews",
+      "blocks": {
+        "review_1": {
+          "type": "review",
+          "settings": {
+            "image": "shopify://shop_images/hsx-review-01.jpg",
+            "stars": 5,
+            "chip": "Close-up snuggles",
+            "quote": "This spray works wonders! It must taste good because my dog actually lets me spray it directly into his mouth without a fuss. The bad breath is completely gone… I can finally enjoy close-up snuggles again without holding my breath!",
+            "product_name": "Dental Fresh Oral Spray",
+            "platform": "Amazon",
+            "date": "Aug 12, 2026"
+          }
+        },
+        "review_2": {
+          "type": "review",
+          "settings": {
+            "image": "shopify://shop_images/hsx-review-02.jpg",
+            "stars": 5,
+            "chip": "Puppies",
+            "quote": "I've been using this product on my two 6 month old Maltipoo's for 4 days now and I can say that is is working!!! Their breath used to be downright horrendous! After 4 days of use I don't gag when they open their little mouths!!! Getting them to let me spray it in their mouths was surprisingly easy!",
+            "product_name": "Dental Fresh Oral Spray",
+            "platform": "Amazon",
+            "date": "Aug 29, 2025"
+          }
+        },
+        "review_3": {
+          "type": "review",
+          "settings": {
+            "image": "shopify://shop_images/hsx-review-03.jpg",
+            "stars": 5,
+            "chip": "No fight",
+            "quote": "We LOVE this product! Easy to use… little fit baby doesn't… put up a fight when we spray it in her mouth. It's a win for us.",
+            "product_name": "Dental Fresh Oral Spray",
+            "platform": "Amazon",
+            "date": "Aug 11, 2026"
+          }
+        },
+        "review_4": {
+          "type": "review",
+          "settings": {
+            "image": "shopify://shop_images/hsx-review-04.jpg",
+            "stars": 5,
+            "chip": "Small dogs",
+            "quote": "Easy to use and effective for a temporary breath freshener. This will freshen up a mouth but it is not a substitute for good dental hygiene… For our small dogs they will not allow a tooth brush anywhere near their face so this is better than nothing.",
+            "product_name": "TropiClean Fresh Breath Oral Care",
+            "platform": "Chewy",
+            "date": "Mar 16, 2025"
+          }
+        },
+        "review_5": {
+          "type": "review",
+          "settings": {
+            "image": "shopify://shop_images/hsx-review-05.jpg",
+            "stars": 5,
+            "chip": "Mint-chew skeptic",
+            "quote": "My adult dog has occasional horrible breath. He is not a fan of the mint-flavored chews… A quick spray… and his breath is immediately improved.",
+            "product_name": "TropiClean Fresh Breath Oral Care",
+            "platform": "Chewy",
+            "date": "Aug 31, 2024"
+          }
+        },
+        "review_6": {
+          "type": "review",
+          "settings": {
+            "image": "shopify://shop_images/hsx-review-06.jpg",
+            "stars": 4,
+            "chip": "Between dentals",
+            "quote": "Great support between dentals. I use it right before their dinner so they associate it with happiness… breath fresh a year after her last dental.",
+            "product_name": "TropiClean Fresh Breath Oral Care",
+            "platform": "Chewy",
+            "date": "Jun 8, 2026"
+          }
+        },
+        "review_7": {
+          "type": "review",
+          "settings": {
+            "image": "shopify://shop_images/hsx-review-07.jpg",
+            "stars": 4,
+            "chip": "Senior dog",
+            "quote": "My geriatric dog hates having his teeth brushed now… I use this spray nightly and he allows me to do this. It is not as good as brushing, but I do think it helps some.",
+            "product_name": "Arm & Hammer Tartar Control Dental Spray",
+            "platform": "Amazon",
+            "date": "Feb 18, 2024"
+          }
+        },
+        "review_8": {
+          "type": "review",
+          "settings": {
+            "image": "shopify://shop_images/hsx-review-08.jpg",
+            "stars": 4,
+            "chip": "Palm trick",
+            "quote": "Sometimes my chihuahua gets a gross odor in her mouth so spray a small bit into the palm of my hand and she slurps it right up. And the odor instantly goes away.",
+            "product_name": "Arm & Hammer Tartar Control Dental Spray",
+            "platform": "Amazon",
+            "date": "May 15, 2023"
+          }
+        },
+        "review_9": {
+          "type": "review",
+          "settings": {
+            "image": "shopify://shop_images/hsx-review-09.jpg",
+            "stars": 4,
+            "chip": "Honest limit",
+            "quote": "Smells nice but doesn't last long. I like this product for a quick freshen up when I have guest over. My dogs don't seem to like it much but they tolerate it. No stinky breath for my guest when they kiss my pups.",
+            "product_name": "TropiClean Fresh Breath Oral Care Spray",
+            "platform": "Amazon",
+            "date": "Jul 1, 2024"
+          }
+        },
+        "review_10": {
+          "type": "review",
+          "settings": {
+            "image": "shopify://shop_images/hsx-review-10.jpg",
+            "stars": 3,
+            "chip": "Taste",
+            "quote": "Good breath for the moment. It's great to help but doesn't last long. Dog doesn't like the taste but anything helps after eating",
+            "product_name": "TropiClean Fresh Breath Oral Care",
+            "platform": "Chewy",
+            "date": "Apr 23, 2022"
+          }
+        }
+      },
+      "block_order": [
+        "review_1",
+        "review_2",
+        "review_3",
+        "review_4",
+        "review_5",
+        "review_6",
+        "review_7",
+        "review_8",
+        "review_9",
+        "review_10"
+      ],
+      "settings": {
+        "scheme": "cream",
+        "eyebrow": "Dog parents on daily dental sprays",
+        "heading": "Why parents switch to <em>a daily spray.</em>",
+        "lead": "Word-for-word reviews from Amazon and Chewy shoppers of other daily dental sprays. Each one names the product it reviews, and includes the good and the honest limits.",
+        "photo_label": "Illustrative photo",
+        "note": "Reviews are from other brands' daily dental sprays and are not reviews of Housueioae. Photos are illustrative and do not show the reviewers' pets.",
+        "cta_label": "Try the daily spray",
+        "cta_link": "#hsx-buy"
+      }
+    },
+    "s19_faq": {
+      "type": "hsx-faq",
+      "blocks": {
+        "q_1": {
+          "type": "question",
+          "settings": {
+            "question": "Will it remove my dog's tartar?",
+            "answer": "<p>No, and we won't pretend otherwise. Once soft film hardens into tartar, only a professional cleaning at your vet can remove it. Our spray is a daily oral-care routine that helps freshen breath and supports a cleaner-feeling mouth between brushing and vet visits.</p>"
+          }
+        },
+        "q_2": {
+          "type": "question",
+          "settings": {
+            "question": "Does it replace brushing or a vet dental cleaning?",
+            "answer": "<p>No. Brushing is still the gold standard when your dog allows it, and regular vet checkups matter. If you can brush, keep brushing and use the spray too. If brushing is a daily battle, the spray gives you a routine you can actually keep.</p>"
+          }
+        },
+        "q_3": {
+          "type": "question",
+          "settings": {
+            "question": "My dog is fussy. Will they accept a minty spray?",
+            "answer": "<p>Many dogs accept a quick mist more easily than a brush, but every dog is different. Let them sniff the bottle first, spray from the side of the mouth rather than straight in, and follow with praise or a small treat. If your dog clearly dislikes it, stop and contact us.</p>"
+          }
+        },
+        "q_4": {
+          "type": "question",
+          "settings": {
+            "question": "Can I use it on my cat?",
+            "answer": "<p>The carton shows dogs and a cat, but our launch routine is made with dogs in mind. Cats can be more sensitive to strong scents like mint, and many cats dislike sprays near their face. Please ask your vet before using it on your cat, start with a tiny amount, and stop if your cat shows any discomfort.</p>"
+          }
+        },
+        "q_5": {
+          "type": "question",
+          "settings": {
+            "question": "Is it okay if my dog swallows it?",
+            "answer": "<p>It's a no-rinse spray, so a small amount is swallowed in normal use. Use as directed: 1–2 sprays, once a day. If your pet has a health condition or shows any upset stomach, stop and ask your vet.</p>"
+          }
+        },
+        "q_6": {
+          "type": "question",
+          "settings": {
+            "question": "Why $29.99 when some sprays cost $6–$15?",
+            "answer": "<p>Fair question. You're paying for a named daily formula (tea polyphenols plus an oral-probiotic ferment) with every ingredient listed on this page, a 100 ml bottle sized for a month of daily use, and a real team behind it. With bundles or Subscribe & save, it comes to about 60–80 cents a day.</p>"
+          }
+        },
+        "q_7": {
+          "type": "question",
+          "settings": {
+            "question": "How long does one bottle last?",
+            "answer": "<p>About one month of typical once-daily use for one dog. Bigger dogs or two-dog homes will go through it faster, which is what the 3- and 5-bottle routines are for.</p>"
+          }
+        },
+        "q_8": {
+          "type": "question",
+          "settings": {
+            "question": "How long does shipping take?",
+            "answer": "<p>Orders are processed in 1–3 business days, then take an estimated 10–20 business days in transit. We'll email you when your order ships. If you don't want a gap in the routine, the 3-month routine keeps a bottle ready.</p>"
+          }
+        },
+        "q_9": {
+          "type": "question",
+          "settings": {
+            "question": "What if my order arrives damaged or wrong?",
+            "answer": "<p>Email <a href=\"mailto:support@housueioae.com\">support@housueioae.com</a> with your order number and a photo and we'll make it right. Change-of-mind returns are not generally accepted, subject to your rights under applicable law.</p>"
+          }
+        },
+        "q_10": {
+          "type": "question",
+          "settings": {
+            "question": "How does Subscribe & save work?",
+            "answer": "<p>Choose Subscribe & save at the top of the page for 20% off. A new delivery is sent every 30 days, and you can cancel anytime: just email support@housueioae.com.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q_1",
+        "q_2",
+        "q_3",
+        "q_4",
+        "q_5",
+        "q_6",
+        "q_7",
+        "q_8",
+        "q_9",
+        "q_10"
+      ],
+      "settings": {
+        "scheme": "paper",
+        "eyebrow": "Honest answers",
+        "heading": "Questions dog parents <em>ask us first.</em>",
+        "lead": "Still unsure? Email support@housueioae.com. We'd rather answer honestly than sell you the wrong thing.",
+        "image": "shopify://shop_images/hsx-cat-lap.jpg",
+        "image_tag": "Illustrative photo",
+        "open_first": true,
+        "schema_markup": true
+      }
+    },
+    "s20_support": {
+      "type": "hsx-support",
+      "settings": {
+        "scheme": "cream",
+        "image": "shopify://shop_images/hsx-morning-kisses.jpg",
+        "image_tag": "Illustrative photo",
+        "eyebrow": "Real people, real answers",
+        "heading": "Questions about your order or your dog's routine? <em>Talk to us.</em>",
+        "body": "<p>Email or call and a real person on our team will help: before you order, while it's on the way, or once the spray is part of your routine.</p>",
+        "email": "support@housueioae.com",
+        "phone": "+1 (507) 650-6299",
+        "cta_label": "Back to the offer",
+        "cta_link": "#hsx-buy",
+        "legal": "<p>HONGKONG CLOUDSAIL TECHNOLOGY CO., LIMITED<br>ROOM22, 11/F, CHINA UNITED PLAZA, 1008 TAI NAN WEST STREET, LAI CHI KOK, HONG KONG</p>"
+      }
+    },
+    "disclaimer": {
+      "type": "hsx-disclaimer",
+      "settings": {
+        "scheme": "paper",
+        "text": "<p>Housueioae Pet Tooth Cleaning Spray is a daily oral care product for pets. It is not a veterinary medicine and is not intended to diagnose, treat, cure, or prevent any disease. It is not a replacement for brushing, professional dental cleaning, or veterinary advice. Reviews shown from other daily dental sprays name their source product and are not reviews of Housueioae. Photos marked illustrative are for illustration only.</p>"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "ticker",
+    "s06_problem",
+    "s07_film_gap",
+    "s08_mechanism",
+    "s09_compare",
+    "s10_vet",
+    "s11_before_after",
+    "s12_proof",
+    "s13_dream",
+    "s14_how_to",
+    "s15_guarantee",
+    "s16_offer",
+    "s17_scarcity",
+    "s18_reviews",
+    "s19_faq",
+    "s20_support",
+    "disclaimer"
+  ]
+}

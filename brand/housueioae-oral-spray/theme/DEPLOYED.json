@@ -1,0 +1,36 @@
+{
+  "store": "1trtar-qv.myshopify.com",
+  "theme": "gid://shopify/OnlineStoreTheme/169094512856",
+  "theme_name": "Shrine 1.6.1 -clean",
+  "theme_commit": "b2ab2f3b92a17ffb699fa89ac76e52c6146d3264",
+  "published": false,
+  "note": "md5 of each file as it sits on the Shopify theme. The template is stored minified there: json.dumps(ensure_ascii=False, separators=(',', ':')).",
+  "files": {
+    "assets/hsx-pdp.css": "89725a8761a034337eae10ecd3060fc1",
+    "blocks/hsx-pdp-assurance.liquid": "6f0323dab9cb956461e3a2bb3c70ea5a",
+    "blocks/hsx-pdp-intro.liquid": "a91148a4e95cdde6504659844484b7a6",
+    "sections/hsx-before-after.liquid": "05d2f005ba93b29f7f0e9137308bdac3",
+    "sections/hsx-compare.liquid": "d8f1fdbeb23dd88aaaa97bede017a234",
+    "sections/hsx-disclaimer.liquid": "20800847c643e026f3eefdfd38b4f0d6",
+    "sections/hsx-faq.liquid": "3ce8cc9ac33a43817637ade287b38b15",
+    "sections/hsx-guarantee.liquid": "873df1accd9cf1115509a3887f43f166",
+    "sections/hsx-mechanism.liquid": "12e2d0546557d7b05a1ea7144bb9c707",
+    "sections/hsx-offer.liquid": "e82a9e66ef70628be2f33418d795c460",
+    "sections/hsx-proof.liquid": "dde1573878c661a61e1c9e4c9ff184f7",
+    "sections/hsx-reviews.liquid": "64d6fb696173b218fe124f08318e5a17",
+    "sections/hsx-steps.liquid": "67c8ae62937b3cc20e9d07ec3463821c",
+    "sections/hsx-story.liquid": "2025d27b6c2baf700856cc3e40cb5570",
+    "sections/hsx-support.liquid": "f976bf028254b909f95fc6100e2831d3",
+    "sections/hsx-ticker.liquid": "95f184f452badd00966ba5ebd049bf2f",
+    "snippets/hsx-gallery.liquid": "7a317f9b67342f8c9b4bb8927a7c57f6",
+    "snippets/hsx-one-time-default.liquid": "5c791d00ed2ebff7cac53f7e5c8e123d",
+    "templates/product.oral-care-spray.json": "032a4e19e75a4adf8a34e12a10adfe6d"
+  },
+  "generated_on_theme": {
+    "sections/hsx-main-product.liquid": {
+      "md5": "dd30bbb2adaa6771c1a62d63f8105240",
+      "from": "sections/main-product.liquid (md5 1de1fec5aa689194f18dcd55925affdb)",
+      "recipe": "tools/make_main_product.sh"
+    }
+  }
+}

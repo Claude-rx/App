@@ -1,0 +1,70 @@
+{{ 'hsx-pdp.css' | asset_url | stylesheet_tag }}
+{%- assign s = section.settings -%}
+{%- capture yes -%}<span class="hsx-ico hsx-ico--yes" role="img" aria-label="Yes"><svg viewBox="0 0 16 16" fill="none"><path d="M3.5 8.4l2.8 2.7L12.5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>{%- endcapture -%}
+{%- capture no -%}<span class="hsx-ico hsx-ico--no" role="img" aria-label="No"><svg viewBox="0 0 16 16" fill="none"><path d="M4.5 4.5l7 7m0-7l-7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span>{%- endcapture -%}
+<section id="hsx-{{ section.id }}" class="hsx hsx--{{ s.scheme }} hsx-pad">
+  <div class="hsx-wrap">
+    <div class="hsx-head hsx-center">
+      {%- if s.eyebrow != blank -%}<p class="hsx-eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
+      {%- if s.heading != blank -%}<h2 class="hsx-h2">{{ s.heading }}</h2>{%- endif -%}
+      {%- if s.lead != blank -%}<p class="hsx-lead">{{ s.lead }}</p>{%- endif -%}
+    </div>
+    <div class="hsx-cmp" role="region" aria-label="{{ s.heading | strip_html | escape }}" tabindex="0">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col"><span class="visually-hidden">Feature</span></th>
+            <th scope="col">{{ s.col_1 }}</th>
+            <th scope="col">{{ s.col_2 }}</th>
+            <th scope="col">{{ s.col_3 }}</th>
+            <th scope="col" class="is-us">{{ s.col_4 }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {%- for block in section.blocks -%}
+            <tr {{ block.shopify_attributes }}>
+              <th scope="row">{{ block.settings.label }}</th>
+              {%- for c in (1..4) -%}
+                {%- assign k = 'v' | append: c -%}
+                {%- assign v = block.settings[k] | strip -%}
+                {%- assign vd = v | downcase -%}
+                <td{% if c == 4 %} class="is-us"{% endif %}>
+                  {%- if vd == 'yes' -%}{{ yes }}{%- elsif vd == 'no' -%}{{ no }}{%- else -%}<span class="hsx-cmp__txt">{{ v }}</span>{%- endif -%}
+                </td>
+              {%- endfor -%}
+            </tr>
+          {%- endfor -%}
+        </tbody>
+      </table>
+    </div>
+    {%- if s.footnote != blank -%}<div class="hsx-callout" style="max-width:860px;margin-left:auto;margin-right:auto">{{ s.footnote }}</div>{%- endif -%}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Housueioae comparison",
+  "settings": [
+    { "type": "select", "id": "scheme", "label": "Background", "default": "cream", "options": [
+      { "value": "paper", "label": "Paper white" }, { "value": "cream", "label": "Cream" }
+    ] },
+    { "type": "inline_richtext", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading" },
+    { "type": "inline_richtext", "id": "lead", "label": "Lead line" },
+    { "type": "text", "id": "col_1", "label": "Column 1", "default": "Toothbrush" },
+    { "type": "text", "id": "col_2", "label": "Column 2", "default": "Chews & treats" },
+    { "type": "text", "id": "col_3", "label": "Column 3", "default": "Water additives" },
+    { "type": "text", "id": "col_4", "label": "Column 4 (highlighted)", "default": "Housueioae spray" },
+    { "type": "richtext", "id": "footnote", "label": "Note under the table" }
+  ],
+  "blocks": [
+    { "type": "row", "name": "Row", "settings": [
+      { "type": "text", "id": "label", "label": "Row label", "default": "Feature" },
+      { "type": "text", "id": "v1", "label": "Column 1", "info": "Type yes or no for an icon, or any short text.", "default": "yes" },
+      { "type": "text", "id": "v2", "label": "Column 2", "default": "no" },
+      { "type": "text", "id": "v3", "label": "Column 3", "default": "no" },
+      { "type": "text", "id": "v4", "label": "Column 4", "default": "yes" }
+    ] }
+  ],
+  "presets": [{ "name": "Housueioae comparison" }]
+}
+{% endschema %}

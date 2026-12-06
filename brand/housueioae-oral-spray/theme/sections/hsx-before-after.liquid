@@ -1,0 +1,65 @@
+{{ 'hsx-pdp.css' | asset_url | stylesheet_tag }}
+{%- assign s = section.settings -%}
+<section id="hsx-{{ section.id }}" class="hsx hsx--{{ s.scheme }} hsx-pad">
+  <div class="hsx-wrap">
+    <div class="hsx-head hsx-center">
+      {%- if s.eyebrow != blank -%}<p class="hsx-eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
+      {%- if s.heading != blank -%}<h2 class="hsx-h2">{{ s.heading }}</h2>{%- endif -%}
+      {%- if s.lead != blank -%}<p class="hsx-lead">{{ s.lead }}</p>{%- endif -%}
+    </div>
+    <div class="hsx-ba">
+      {%- for side in (1..2) -%}
+        {%- if side == 1 -%}
+          {%- assign img = s.before_image -%}{%- assign label = s.before_label -%}{%- assign title = s.before_title -%}{%- assign text = s.before_text -%}
+        {%- else -%}
+          {%- assign img = s.after_image -%}{%- assign label = s.after_label -%}{%- assign title = s.after_title -%}{%- assign text = s.after_text -%}
+        {%- endif -%}
+        <figure class="hsx-ba__fig{% if side == 2 %} hsx-ba__fig--after{% endif %}">
+          <div class="hsx-media">
+            {%- if img != blank -%}
+              {{ img | image_url: width: 1200 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 560px, 50vw', widths: '400, 600, 900, 1200', alt: img.alt }}
+            {%- else -%}
+              {{ 'lifestyle-2' | placeholder_svg_tag: 'placeholder-svg' }}
+            {%- endif -%}
+            {%- if label != blank -%}<span class="hsx-ba__label">{{ label }}</span>{%- endif -%}
+          </div>
+          <figcaption class="hsx-ba__cap">{%- if title != blank -%}<strong>{{ title }}</strong>{%- endif -%}{{ text }}</figcaption>
+        </figure>
+      {%- endfor -%}
+    </div>
+    {%- if s.cta_label != blank -%}
+      <div class="hsx-cta" style="justify-content:center">
+        <a class="hsx-btn" href="{{ s.cta_link | default: '#hsx-buy' }}">{{ s.cta_label }}<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4.5-5L15 10l-4.5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    {%- endif -%}
+    {%- if s.note != blank -%}<p class="hsx-note hsx-center" style="max-width:720px">{{ s.note }}</p>{%- endif -%}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Housueioae before & after",
+  "settings": [
+    { "type": "select", "id": "scheme", "label": "Background", "default": "paper", "options": [
+      { "value": "paper", "label": "Paper white" }, { "value": "cream", "label": "Cream" }, { "value": "yellow", "label": "Carton yellow" }
+    ] },
+    { "type": "inline_richtext", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading" },
+    { "type": "inline_richtext", "id": "lead", "label": "Lead line" },
+    { "type": "header", "content": "Before" },
+    { "type": "image_picker", "id": "before_image", "label": "Image" },
+    { "type": "text", "id": "before_label", "label": "Label", "default": "Before" },
+    { "type": "text", "id": "before_title", "label": "Title" },
+    { "type": "textarea", "id": "before_text", "label": "Text" },
+    { "type": "header", "content": "After" },
+    { "type": "image_picker", "id": "after_image", "label": "Image" },
+    { "type": "text", "id": "after_label", "label": "Label", "default": "After" },
+    { "type": "text", "id": "after_title", "label": "Title" },
+    { "type": "textarea", "id": "after_text", "label": "Text" },
+    { "type": "header", "content": "Button and note" },
+    { "type": "text", "id": "cta_label", "label": "Button label" },
+    { "type": "text", "id": "cta_link", "label": "Button link", "default": "#hsx-buy" },
+    { "type": "inline_richtext", "id": "note", "label": "Small print" }
+  ],
+  "presets": [{ "name": "Housueioae before & after" }]
+}
+{% endschema %}

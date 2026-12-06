@@ -1,0 +1,52 @@
+{{ 'hsx-pdp.css' | asset_url | stylesheet_tag }}
+{%- assign s = section.settings -%}
+<section id="hsx-{{ section.id }}" class="hsx hsx--{{ s.scheme }} hsx-pad">
+  <div class="hsx-wrap">
+    <div class="hsx-promise">
+      <div class="hsx-seal" aria-hidden="true">
+        <div>
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 20.5s-7.5-4.4-7.5-10.1A4.4 4.4 0 0 1 12 7.6a4.4 4.4 0 0 1 7.5 2.8c0 5.7-7.5 10.1-7.5 10.1z" fill="currentColor"/></svg>
+          {{ s.seal_text }}
+        </div>
+      </div>
+      <div>
+        {%- if s.eyebrow != blank -%}<p class="hsx-eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
+        {%- if s.heading != blank -%}<h2 class="hsx-h2">{{ s.heading }}</h2>{%- endif -%}
+        {%- if s.body != blank -%}<div class="hsx-body">{{ s.body }}</div>{%- endif -%}
+        {%- if section.blocks.size > 0 -%}
+          <ul class="hsx-points" role="list">
+            {%- for block in section.blocks -%}
+              <li class="hsx-point" {{ block.shopify_attributes }}>
+                <span class="hsx-point__n" aria-hidden="true">✓</span>
+                <div><p class="hsx-point__t">{{ block.settings.title }}</p><p class="hsx-point__d">{{ block.settings.text }}</p></div>
+              </li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+        {%- if s.note != blank -%}<p class="hsx-note">{{ s.note }}</p>{%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Housueioae promise",
+  "settings": [
+    { "type": "select", "id": "scheme", "label": "Background", "default": "yellow", "options": [
+      { "value": "paper", "label": "Paper white" }, { "value": "cream", "label": "Cream" }, { "value": "yellow", "label": "Carton yellow" }
+    ] },
+    { "type": "text", "id": "seal_text", "label": "Seal text", "default": "We make it right" },
+    { "type": "inline_richtext", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading" },
+    { "type": "richtext", "id": "body", "label": "Body" },
+    { "type": "inline_richtext", "id": "note", "label": "Small print" }
+  ],
+  "blocks": [
+    { "type": "point", "name": "Promise point", "settings": [
+      { "type": "inline_richtext", "id": "title", "label": "Title", "default": "Promise" },
+      { "type": "inline_richtext", "id": "text", "label": "Text" }
+    ] }
+  ],
+  "presets": [{ "name": "Housueioae promise" }]
+}
+{% endschema %}
