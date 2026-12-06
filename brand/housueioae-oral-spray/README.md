@@ -30,7 +30,8 @@ build/visuals.py      renders the page images in the carousel style: ingredients
                       experts, formula facts, picker tiers, offer kits (real pack cutout, never an AI redraw)
 build/bonuses.py      writes and renders the 4 bonus PDFs and their covers (see bonuses/README.md)
 bonuses/              the 4 PDFs, covers, sources, and order-confirmation-snippet.liquid (bonus delivery)
-logo/                 Housueioae logo, reverse logo and mark (SVG + PNG), made by tools/make_logo.py
+logo/                 Housueioae logo, reverse logo and mark (SVG, made by tools/make_logo.py) and checkout PNGs
+                      (logo and reverse 1200 px, mark 512 px; in Shopify Files as hsx-logo-checkout*, hsx-mark-512)
 theme/                every theme file we add (sections, blocks, snippets, CSS, template, header and footer groups)
   templates/product.oral-care-spray.json   pretty-printed here, minified on Shopify
   sections/hsx-header-group.json           the sales header group, used only by layout/hsx.liquid
@@ -41,6 +42,8 @@ page/index.html       standalone mobile-first page with sticky add-to-cart (CTA 
 COPY.md               the copy in reading order, 23 numbered parts (hero image to customer service)
 OFFER.md              the Hormozi offer: three offers, the one built, bonus delivery, Kiss Test option
 STRATEGY.md           avatar, promise, mechanism, proof plan, offer logic
+CHECKOUT-BRAND.md     brand settings for the Ouyify checkout editor (logo files, colours, type, true copy, what to
+                      switch off) and a ready-to-paste brief for Claude in Chrome
 ART-DIRECTION.md      look, real-pack pipeline, sticker-look reject rules, key prompts
 art/kie-prompts.json  every Kie.ai generation (v1, v2, v4, v5): exact prompt, settings, task id, file, used or rejected
 CLAIMS-CHECKLIST.md   every claim with evidence; launch blockers; reviews flagged for legal
