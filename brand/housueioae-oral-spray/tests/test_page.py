@@ -422,22 +422,128 @@ class StandaloneHtml(unittest.TestCase):
         self.assertRegex(PAGE, r"<title>[^<]+</title>")
 
 
-class ThemeTemplate(unittest.TestCase):
-    def test_section_settings_are_valid_against_schemas(self):
-        """Every setting and block type in the template must exist in its section's {% schema %}."""
-        for key, sec in SECTIONS.items():
-            if sec["type"] == "hsx-main-product":
+SHRINE_SCHEMAS = json.loads(read(os.path.join(ROOT, "theme", "schemas", "shrine.json")))
+
+
+def _liquid_schema(path):
+    liquid = read(path)
+    return json.loads(liquid.split("{% schema %}")[1].split("{% endschema %}")[0])
+
+
+def _settings_by_id(schema):
+    return {s["id"]: s for s in schema.get("settings", []) if "id" in s}
+
+
+def section_schema(section_type):
+    """Schema of a section: our own hsx-* from theme/sections, the generated hero from the Shrine snapshot."""
+    if section_type in SHRINE_SCHEMAS["sections"]:
+        return SHRINE_SCHEMAS["sections"][section_type]
+    return _liquid_schema(os.path.join(ROOT, "theme", "sections", section_type + ".liquid"))
+
+
+def block_settings(section_type, block_type):
+    """Settings of a block: a theme block (blocks/<type>.liquid, ours or Shrine's) or a block defined in the section."""
+    own = os.path.join(ROOT, "theme", "blocks", block_type + ".liquid")
+    if os.path.exists(own):
+        return _settings_by_id(_liquid_schema(own))
+    if block_type in SHRINE_SCHEMAS["blocks"]:
+        return _settings_by_id(SHRINE_SCHEMAS["blocks"][block_type])
+    for b in section_schema(section_type).get("blocks", []):
+        if b["type"] == block_type and "settings" in b:
+            return _settings_by_id(b)
+    raise KeyError(f"no schema for block {block_type!r} in section {section_type!r}")
+
+
+def value_problems(settings, values):
+    """What Shopify's template validation would refuse. An empty list means the values are accepted.
+
+    Shopify rejects the whole template file (silently, through the Admin API's URL upsert) when any
+    range value is off its step, so this mirrors that check: id exists, range min/max/step, select
+    and radio options, checkbox type, colour format.
+    """
+    problems = []
+    for key, value in values.items():
+        spec = settings.get(key)
+        if spec is None:
+            problems.append(f"{key}: not in schema")
+            continue
+        kind = spec["type"]
+        if kind == "range":
+            if not isinstance(value, (int, float)) or isinstance(value, bool):
+                problems.append(f"{key}={value!r}: range needs a number")
                 continue
-            liquid = read(os.path.join(ROOT, "theme", "sections", sec["type"] + ".liquid"))
-            schema = json.loads(liquid.split("{% schema %}")[1].split("{% endschema %}")[0])
-            ids = {s["id"] for s in schema.get("settings", []) if "id" in s}
+            lo, hi, step = spec["min"], spec["max"], spec.get("step", 1)
+            if not lo <= value <= hi:
+                problems.append(f"{key}={value}: outside {lo}..{hi}")
+            off = ((value - lo) / step) % 1
+            if min(off, 1 - off) > 1e-9:
+                valid = [round(lo + step * k, 6) for k in range(int((hi - lo) / step) + 1)]
+                nearest = min(valid, key=lambda v: abs(v - value))
+                problems.append(f"{key}={value}: not a step of {step} from {lo} (nearest valid: {nearest})")
+        elif kind in ("select", "radio"):
+            options = [str(o["value"] if isinstance(o, dict) else o) for o in spec.get("options", [])]
+            if options and str(value) not in options:
+                problems.append(f"{key}={value!r}: not one of {options}")
+        elif kind == "checkbox":
+            if not isinstance(value, bool):
+                problems.append(f"{key}={value!r}: checkbox needs true/false")
+        elif kind == "color":
+            if value and not re.fullmatch(r"#[0-9A-Fa-f]{3}([0-9A-Fa-f]{3})?([0-9A-Fa-f]{2})?", str(value)):
+                problems.append(f"{key}={value!r}: not a hex colour")
+    return problems
+
+
+class ThemeTemplate(unittest.TestCase):
+    """Every value in the template must pass Shopify's own validation, or the whole file is refused."""
+
+    def test_every_section_setting_is_valid(self):
+        for key, sec in SECTIONS.items():
             with self.subTest(section=key):
-                self.assertLessEqual(set(sec["settings"]), ids, set(sec["settings"]) - ids)
-                block_schemas = {b["type"]: {s["id"] for s in b.get("settings", []) if "id" in s}
-                                 for b in schema.get("blocks", [])}
-                for bk, b in sec.get("blocks", {}).items():
-                    self.assertIn(b["type"], block_schemas)
-                    self.assertLessEqual(set(b["settings"]), block_schemas[b["type"]], (bk, set(b["settings"]) - block_schemas[b["type"]]))
+                settings = _settings_by_id(section_schema(sec["type"]))
+                self.assertEqual(value_problems(settings, sec.get("settings", {})), [])
+
+    def test_every_block_setting_is_valid(self):
+        for key, sec in SECTIONS.items():
+            for bk, b in sec.get("blocks", {}).items():
+                with self.subTest(section=key, block=bk):
+                    settings = block_settings(sec["type"], b["type"])
+                    self.assertEqual(value_problems(settings, b.get("settings", {})), [])
+
+    def test_block_types_are_allowed_by_their_section(self):
+        for key, sec in SECTIONS.items():
+            allowed = {b["type"] for b in section_schema(sec["type"]).get("blocks", [])}
+            for bk, b in sec.get("blocks", {}).items():
+                with self.subTest(section=key, block=bk):
+                    self.assertTrue(b["type"] in allowed or "@theme" in allowed, (b["type"], sorted(allowed)))
+
+    def test_block_order_matches_blocks(self):
+        for key, sec in SECTIONS.items():
+            with self.subTest(section=key):
+                self.assertEqual(sorted(sec.get("block_order", [])), sorted(sec.get("blocks", {})))
+        self.assertEqual(sorted(TEMPLATE["order"]), sorted(SECTIONS))
+
+    def test_schema_defaults_are_valid(self):
+        """Defaults in our own sections and blocks must obey their own ranges too."""
+        files = [os.path.join(ROOT, "theme", d, f) for d in ("sections", "blocks")
+                 for f in sorted(os.listdir(os.path.join(ROOT, "theme", d)))]
+        for path in files:
+            schema = _liquid_schema(path)
+            groups = [schema] + [b for b in schema.get("blocks", []) if "settings" in b]
+            for g in groups:
+                settings = _settings_by_id(g)
+                defaults = {k: s["default"] for k, s in settings.items() if "default" in s}
+                with self.subTest(file=os.path.basename(path), group=g.get("type", "section")):
+                    self.assertEqual(value_problems(settings, defaults), [])
+
+    def test_validator_catches_what_shopify_refused(self):
+        """The exact values Shopify refused on 2026-12-06 must fail here."""
+        picker = SHRINE_SCHEMAS["blocks"]["product_product-variant-picker-block"]
+        bad = value_problems(_settings_by_id(picker), {"breaks_image_width": 72, "margin_top": 22, "margin_bottom": 12})
+        self.assertEqual(len(bad), 2, bad)  # 12 is a valid step of 3; 72 and 22 are not
+        self.assertIn("nearest valid: 70", bad[0])
+        buttons = SHRINE_SCHEMAS["blocks"]["product_buy-buttons"]
+        self.assertEqual(len(value_problems(_settings_by_id(buttons), {"margin_top": 16, "margin_bottom": 14})), 2)
+        self.assertEqual(value_problems(_settings_by_id(picker), {"breaks_style": "fancy"})[0][:18], "breaks_style='fanc")
 
 
 class DeployDrift(unittest.TestCase):

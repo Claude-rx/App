@@ -37,7 +37,7 @@
             "breaks_badge_color": "accent-2",
             "breaks_displayed_images": "custom",
             "breaks_custom_images": "https://cdn.shopify.com/s/files/1/0849/3832/6232/files/hsx-offer-1-bottle.jpg?width=240, https://cdn.shopify.com/s/files/1/0849/3832/6232/files/hsx-offer-3-bottles.jpg?width=240, https://cdn.shopify.com/s/files/1/0849/3832/6232/files/hsx-offer-5-bottles.jpg?width=240",
-            "breaks_image_width": 72,
+            "breaks_image_width": 70,
             "breaks_space_images": true,
             "breaks_vertical_images_position": "top",
             "breaks_labels": "1 Bottle, 3 Bottles, 5 Bottles",
@@ -45,7 +45,7 @@
             "breaks_captions": "1-month supply · $1.00/day, 3-month routine · $0.67/day, Best value · $0.60/day",
             "breaks_price_texts": "[price], [price], [price]",
             "breaks_compare_price_texts": "[compare_price], [compare_price], [compare_price]",
-            "margin_top": 22,
+            "margin_top": 21,
             "margin_bottom": 12
           },
           "blocks": {}
@@ -64,8 +64,8 @@
             "custom_color": "#1A1A1A",
             "custom_text_color": "#FFFFFF",
             "enable_secondary_btn": false,
-            "margin_top": 16,
-            "margin_bottom": 14
+            "margin_top": 15,
+            "margin_bottom": 15
           },
           "blocks": {}
         },
@@ -82,7 +82,7 @@
           "type": "collapsible-row",
           "settings": {
             "heading": "What's inside",
-            "row_content": "<p>Camellia Sinensis Leaf Extract (tea polyphenols), Lactobacillus Ferment Lysate, menthol, water, glycerin, sorbitol, PEG-40 Hydrogenated Castor Oil, erythritol, sodium benzoate, flavor, sodium saccharin, disodium EDTA.</p><p>100 ml / 3.38 fl oz. Fragrance of mint.</p>",
+            "content": "<p>Camellia Sinensis Leaf Extract (tea polyphenols), Lactobacillus Ferment Lysate, menthol, water, glycerin, sorbitol, PEG-40 Hydrogenated Castor Oil, erythritol, sodium benzoate, flavor, sodium saccharin, disodium EDTA.</p><p>100 ml / 3.38 fl oz. Fragrance of mint.</p>",
             "open": false,
             "heading_size": "medium",
             "border_type": "bottom",
@@ -94,7 +94,7 @@
           "type": "collapsible-row",
           "settings": {
             "heading": "How to use",
-            "row_content": "<p>Once a day: gently lift your pet's lip and give 1–2 sprays along the teeth and gumline. Praise or reward. About 10 seconds. One bottle lasts about a month of typical once-daily use.</p>",
+            "content": "<p>Once a day: gently lift your pet's lip and give 1–2 sprays along the teeth and gumline. Praise or reward. About 10 seconds. One bottle lasts about a month of typical once-daily use.</p>",
             "open": false,
             "heading_size": "medium",
             "border_type": "bottom",
@@ -106,7 +106,7 @@
           "type": "collapsible-row",
           "settings": {
             "heading": "Shipping & delivery",
-            "row_content": "<p>Orders are processed in 1–3 business days, then take an estimated 10–20 business days in transit. We'll email you when your order ships.</p>",
+            "content": "<p>Orders are processed in 1–3 business days, then take an estimated 10–20 business days in transit. We'll email you when your order ships.</p>",
             "open": false,
             "heading_size": "medium",
             "border_type": "bottom",
@@ -118,7 +118,7 @@
           "type": "collapsible-row",
           "settings": {
             "heading": "Returns & order issues",
-            "row_content": "<p>If your order arrives damaged or incorrect, email <a href=\"mailto:support@housueioae.com\">support@housueioae.com</a> with your order number and a photo and we'll make it right. Change-of-mind returns are not generally accepted, subject to your rights under applicable law.</p>",
+            "content": "<p>If your order arrives damaged or incorrect, email <a href=\"mailto:support@housueioae.com\">support@housueioae.com</a> with your order number and a photo and we'll make it right. Change-of-mind returns are not generally accepted, subject to your rights under applicable law.</p>",
             "open": false,
             "heading_size": "medium",
             "border_type": "bottom",
@@ -130,7 +130,7 @@
           "type": "collapsible-row",
           "settings": {
             "heading": "Need help?",
-            "row_content": "<p>Email <a href=\"mailto:support@housueioae.com\">support@housueioae.com</a> or call +1 (507) 650-6299.</p>",
+            "content": "<p>Email <a href=\"mailto:support@housueioae.com\">support@housueioae.com</a> or call +1 (507) 650-6299.</p>",
             "open": false,
             "heading_size": "medium",
             "border_type": "bottom",

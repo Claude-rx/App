@@ -91,7 +91,7 @@ def main_section():
         "breaks_badge_color": "accent-2",
         "breaks_displayed_images": "custom",
         "breaks_custom_images": imgs,
-        "breaks_image_width": 72,
+        "breaks_image_width": 70,  # Shrine range: step 5
         "breaks_space_images": True,
         "breaks_vertical_images_position": "top",
         "breaks_labels": op["labels"],
@@ -99,7 +99,7 @@ def main_section():
         "breaks_captions": op["captions"],
         "breaks_price_texts": "[price], [price], [price]",
         "breaks_compare_price_texts": "[compare_price], [compare_price], [compare_price]",
-        "margin_top": 22,
+        "margin_top": 21,  # Shrine range: step 3
         "margin_bottom": 12,
     })
 
@@ -120,15 +120,15 @@ def main_section():
         "custom_color": "#1A1A1A",
         "custom_text_color": "#FFFFFF",
         "enable_secondary_btn": False,
-        "margin_top": 16,
-        "margin_bottom": 14,
+        "margin_top": 15,  # Shrine range: step 3
+        "margin_bottom": 15,
     })
 
     a = C.ASSURANCE
     add("hsx_assurance", "hsx-pdp-assurance", {"line_1": a[0], "line_2": a[1], "line_3": a[2]})
 
     for i, (head, body) in enumerate(C.ACCORDIONS, start=1):
-        add(f"hsx_row_{i}", "collapsible-row", {"heading": head, "row_content": body, "open": False,
+        add(f"hsx_row_{i}", "collapsible-row", {"heading": head, "content": body, "open": False,
                                                "heading_size": "medium", "border_type": "bottom", "collapse_icon": "carret"})
 
     add("hsx_sticky_atc", "product_sticky-atc", {
@@ -339,7 +339,8 @@ def cell(v):
 
 
 def page_html():
-    css = open(os.path.join(ROOT, "theme", "assets", "hsx-pdp.css"), encoding="utf-8").read()
+    with open(os.path.join(ROOT, "theme", "assets", "hsx-pdp.css"), encoding="utf-8") as fh:
+        css = fh.read()
     h = C.HERO
     v1, v3, v5 = C.VARIANTS[1], C.VARIANTS[3], C.VARIANTS[5]
 

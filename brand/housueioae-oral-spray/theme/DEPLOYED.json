@@ -2,9 +2,9 @@
   "store": "1trtar-qv.myshopify.com",
   "theme": "gid://shopify/OnlineStoreTheme/169094512856",
   "theme_name": "Shrine 1.6.1 -clean",
-  "theme_commit": "b2ab2f3b92a17ffb699fa89ac76e52c6146d3264",
+  "theme_commit": "8699d4eda9d10e983d2f0719f73f8e70c5d3a541",
   "published": false,
-  "note": "md5 of each file as it sits on the Shopify theme. The template is stored minified there: json.dumps(ensure_ascii=False, separators=(',', ':')).",
+  "note": "md5 of each file as uploaded to the live theme (theme_bash workspace). The template is uploaded minified: json.dumps(ensure_ascii=False, separators=(',', ':')). Shopify re-serialises templates when it saves them, so its own checksumMd5 for the template differs (see preview_theme).",
   "files": {
     "assets/hsx-pdp.css": "89725a8761a034337eae10ecd3060fc1",
     "blocks/hsx-pdp-assurance.liquid": "6f0323dab9cb956461e3a2bb3c70ea5a",
@@ -24,7 +24,7 @@
     "sections/hsx-ticker.liquid": "95f184f452badd00966ba5ebd049bf2f",
     "snippets/hsx-gallery.liquid": "7a317f9b67342f8c9b4bb8927a7c57f6",
     "snippets/hsx-one-time-default.liquid": "5c791d00ed2ebff7cac53f7e5c8e123d",
-    "templates/product.oral-care-spray.json": "032a4e19e75a4adf8a34e12a10adfe6d"
+    "templates/product.oral-care-spray.json": "3b06cee195cdc9d4c79490bbf40e3db0"
   },
   "generated_on_theme": {
     "sections/hsx-main-product.liquid": {
@@ -32,5 +32,14 @@
       "from": "sections/main-product.liquid (md5 1de1fec5aa689194f18dcd55925affdb)",
       "recipe": "tools/make_main_product.sh"
     }
+  },
+  "preview_theme": {
+    "theme": "gid://shopify/OnlineStoreTheme/169191014616",
+    "theme_name": "Shrine + Housueioae sales page (preview)",
+    "role": "UNPUBLISHED",
+    "made_with": "themeDuplicate of the live theme, then stagedUploadsCreate (PUT) + themeFilesUpsert (URL) for every file above; the template goes in through themeFilesCopy from a staged asset, because only themeFilesCopy reports validation errors",
+    "verified": "2026-12-06: every file's checksumMd5 matches 'files' above; storefront renders all 18 template sections, 0 Liquid errors",
+    "shopify_checksum_template": "914de79f4f783eb3f1a740464e372d87",
+    "leftover": "assets/hsx-template-staging.txt (unused staging copy; themeFilesDelete is blocked for this connection, delete it in Code editor)"
   }
 }

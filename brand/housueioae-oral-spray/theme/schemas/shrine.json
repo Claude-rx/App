@@ -1,0 +1,1388 @@
+{
+ "_source": "Shrine 1.6.1 schemas on gid://shopify/OnlineStoreTheme/169094512856, extracted 2026-12-06 with jq; used by tests to validate template values (ids, range min/max/step, select options)",
+ "blocks": {
+  "product_product-variant-picker-block": {
+   "blocks": [
+    "product_sizing-chart"
+   ],
+   "settings": [
+    {
+     "id": "picker_types",
+     "type": "text"
+    },
+    {
+     "id": "custom_labels",
+     "type": "text"
+    },
+    {
+     "id": "skip_unavailable",
+     "type": "checkbox"
+    },
+    {
+     "id": "append",
+     "type": "select",
+     "options": [
+      "option_1_label_container",
+      "option_1_under_container",
+      "option_2_label_container",
+      "option_2_under_container",
+      "option_3_label_container",
+      "option_3_under_container"
+     ]
+    },
+    {
+     "id": "swatches_size",
+     "type": "select",
+     "options": [
+      "small",
+      "medium",
+      "large",
+      "extra-large"
+     ]
+    },
+    {
+     "id": "swatches_custom_colors",
+     "type": "select",
+     "options": [
+      "disabled",
+      "image_alt",
+      "custom",
+      "predefined",
+      "metafield"
+     ]
+    },
+    {
+     "id": "swatches_custom_colors_list",
+     "type": "text"
+    },
+    {
+     "id": "full_width_dropdowns",
+     "type": "checkbox"
+    },
+    {
+     "id": "breaks_style",
+     "type": "select",
+     "options": [
+      "normal",
+      "compact",
+      "vertical"
+     ]
+    },
+    {
+     "id": "breaks_headline",
+     "type": "text"
+    },
+    {
+     "id": "breaks_prices_layout",
+     "type": "select",
+     "options": [
+      "price-first-horizontal",
+      "price-first-vertical",
+      "compare-price-first-horizontal",
+      "compare-price-first-vertical"
+     ]
+    },
+    {
+     "id": "breaks_display_selected_indicator",
+     "type": "checkbox"
+    },
+    {
+     "id": "breaks_border_radius",
+     "type": "range",
+     "min": 0,
+     "max": 40,
+     "step": 2
+    },
+    {
+     "id": "breaks_border_width",
+     "type": "range",
+     "min": 1,
+     "max": 5,
+     "step": 1
+    },
+    {
+     "id": "breaks_color_scheme",
+     "type": "select",
+     "options": [
+      "accent-1",
+      "accent-2",
+      "outline-button",
+      "text"
+     ]
+    },
+    {
+     "id": "breaks_vertical_items_align",
+     "type": "select",
+     "options": [
+      "flex-start",
+      "center",
+      "flex-end",
+      "stretch"
+     ]
+    },
+    {
+     "id": "breaks_badges",
+     "type": "text"
+    },
+    {
+     "id": "breaks_badge_style",
+     "type": "select",
+     "options": [
+      "1",
+      "2",
+      "3"
+     ]
+    },
+    {
+     "id": "breaks_badge_color",
+     "type": "select",
+     "options": [
+      "accent-1",
+      "accent-2",
+      "background-1",
+      "background-2",
+      "inverse"
+     ]
+    },
+    {
+     "id": "breaks_displayed_images",
+     "type": "select",
+     "options": [
+      "none",
+      "variant_images",
+      "custom"
+     ]
+    },
+    {
+     "id": "breaks_custom_images",
+     "type": "text"
+    },
+    {
+     "id": "breaks_image_width",
+     "type": "range",
+     "min": 0,
+     "max": 100,
+     "step": 5
+    },
+    {
+     "id": "breaks_space_images",
+     "type": "checkbox"
+    },
+    {
+     "id": "breaks_vertical_images_position",
+     "type": "select",
+     "options": [
+      "top",
+      "bottom"
+     ]
+    },
+    {
+     "id": "breaks_labels",
+     "type": "text"
+    },
+    {
+     "id": "breaks_benefits",
+     "type": "text"
+    },
+    {
+     "id": "breaks_benefit_position",
+     "type": "select",
+     "options": [
+      "top",
+      "bottom"
+     ]
+    },
+    {
+     "id": "breaks_benefit_style",
+     "type": "select",
+     "options": [
+      "outlined",
+      "solid"
+     ]
+    },
+    {
+     "id": "breaks_benefit_color",
+     "type": "select",
+     "options": [
+      "accent-1",
+      "accent-2",
+      "outline-button",
+      "text"
+     ]
+    },
+    {
+     "id": "breaks_captions",
+     "type": "text"
+    },
+    {
+     "id": "breaks_price_texts",
+     "type": "text"
+    },
+    {
+     "id": "breaks_compare_price_texts",
+     "type": "text"
+    },
+    {
+     "id": "margin_top",
+     "type": "range",
+     "min": 0,
+     "max": 45,
+     "step": 3
+    },
+    {
+     "id": "margin_bottom",
+     "type": "range",
+     "min": 0,
+     "max": 45,
+     "step": 3
+    }
+   ]
+  },
+  "product_buy-buttons": {
+   "blocks": [
+    "product_atc-quantity-selector"
+   ],
+   "settings": [
+    {
+     "id": "show_dynamic_checkout",
+     "type": "checkbox"
+    },
+    {
+     "id": "skip_cart",
+     "type": "checkbox"
+    },
+    {
+     "id": "atc_append",
+     "type": "select",
+     "options": [
+      "left",
+      "right"
+     ]
+    },
+    {
+     "id": "atc_append_heights",
+     "type": "select",
+     "options": [
+      "original",
+      "stretch-quantity",
+      "shrink-atc"
+     ]
+    },
+    {
+     "id": "uppercase_text",
+     "type": "checkbox"
+    },
+    {
+     "id": "icon_scale",
+     "type": "range",
+     "min": 80,
+     "max": 180,
+     "step": 5
+    },
+    {
+     "id": "icon_spacing",
+     "type": "range",
+     "min": 0,
+     "max": 40,
+     "step": 2
+    },
+    {
+     "id": "atc_custom_label",
+     "type": "text"
+    },
+    {
+     "id": "display_price",
+     "type": "checkbox"
+    },
+    {
+     "id": "price_position",
+     "type": "select",
+     "options": [
+      "left",
+      "right"
+     ]
+    },
+    {
+     "id": "price_separator",
+     "type": "text"
+    },
+    {
+     "id": "enable_custom_color",
+     "type": "checkbox"
+    },
+    {
+     "id": "custom_color",
+     "type": "color"
+    },
+    {
+     "id": "custom_text_color",
+     "type": "color"
+    },
+    {
+     "id": "prefix_icon",
+     "type": "image_picker"
+    },
+    {
+     "id": "suffix_icon",
+     "type": "image_picker"
+    },
+    {
+     "id": "enable_secondary_btn",
+     "type": "checkbox"
+    },
+    {
+     "id": "secondary_btn_label",
+     "type": "text"
+    },
+    {
+     "id": "secondary_btn_enable_custom_color",
+     "type": "checkbox"
+    },
+    {
+     "id": "secondary_btn_custom_color",
+     "type": "color"
+    },
+    {
+     "id": "secondary_btn_prefix_icon",
+     "type": "image_picker"
+    },
+    {
+     "id": "secondary_btn_suffix_icon",
+     "type": "image_picker"
+    },
+    {
+     "id": "margin_top",
+     "type": "range",
+     "min": 0,
+     "max": 45,
+     "step": 3
+    },
+    {
+     "id": "margin_bottom",
+     "type": "range",
+     "min": 0,
+     "max": 45,
+     "step": 3
+    }
+   ]
+  },
+  "product_sticky-atc": {
+   "blocks": [],
+   "settings": [
+    {
+     "id": "function",
+     "type": "select",
+     "options": [
+      "add_to_cart",
+      "scroll_#ProductInfo-id",
+      "scroll_#variant-selects-id",
+      "scroll_#quantity-breaks-id",
+      "scroll_.pricing-table"
+     ]
+    },
+    {
+     "id": "display_when",
+     "type": "select",
+     "options": [
+      "always",
+      "after_scroll"
+     ]
+    },
+    {
+     "id": "button_label",
+     "type": "text"
+    },
+    {
+     "id": "enable_custom_btn_color",
+     "type": "checkbox"
+    },
+    {
+     "id": "custom_btn_color",
+     "type": "color"
+    },
+    {
+     "id": "color_scheme",
+     "type": "select",
+     "options": [
+      "accent-1",
+      "accent-2",
+      "background-1",
+      "background-2",
+      "inverse"
+     ]
+    },
+    {
+     "id": "star_color",
+     "type": "color"
+    },
+    {
+     "id": "stars_label",
+     "type": "inline_richtext"
+    },
+    {
+     "id": "picker_type",
+     "type": "select",
+     "options": [
+      "combined",
+      "separate"
+     ]
+    },
+    {
+     "id": "desktop_show_image",
+     "type": "checkbox"
+    },
+    {
+     "id": "desktop_show_title",
+     "type": "checkbox"
+    },
+    {
+     "id": "desktop_rating_stars",
+     "type": "checkbox"
+    },
+    {
+     "id": "desktop_show_price",
+     "type": "checkbox"
+    },
+    {
+     "id": "desktop_show_sale_badge",
+     "type": "checkbox"
+    },
+    {
+     "id": "desktop_variant_picker",
+     "type": "checkbox"
+    },
+    {
+     "id": "desktop_full_button_width",
+     "type": "checkbox"
+    },
+    {
+     "id": "desktop_show_price_in_button",
+     "type": "checkbox"
+    },
+    {
+     "id": "desktop_transparent_bg",
+     "type": "checkbox"
+    },
+    {
+     "id": "mobile_show_image",
+     "type": "checkbox"
+    },
+    {
+     "id": "mobile_show_title",
+     "type": "checkbox"
+    },
+    {
+     "id": "mobile_rating_stars",
+     "type": "checkbox"
+    },
+    {
+     "id": "mobile_show_price",
+     "type": "checkbox"
+    },
+    {
+     "id": "mobile_show_sale_badge",
+     "type": "checkbox"
+    },
+    {
+     "id": "mobile_variant_picker",
+     "type": "checkbox"
+    },
+    {
+     "id": "mobile_full_button_width",
+     "type": "checkbox"
+    },
+    {
+     "id": "mobile_show_price_in_button",
+     "type": "checkbox"
+    },
+    {
+     "id": "mobile_transparent_bg",
+     "type": "checkbox"
+    }
+   ]
+  },
+  "collapsible-row": {
+   "blocks": [
+    "@app",
+    "custom-liquid",
+    "image",
+    "divider",
+    "button",
+    "heading",
+    "text",
+    "rating-stars",
+    "product_description",
+    "video",
+    "slider",
+    "container",
+    "media-slider",
+    "trustpilot-stars",
+    "product_sku",
+    "payment-badges",
+    "product_urgency",
+    "product_emoji-benefits",
+    "review-avatars",
+    "icon-with-content",
+    "text-with-icon",
+    "icon-with-text",
+    "reviews",
+    "product-rating"
+   ],
+   "settings": [
+    {
+     "id": "visibility",
+     "type": "select",
+     "options": [
+      "desktop-hidden",
+      "mobile-hidden",
+      "always-display"
+     ]
+    },
+    {
+     "id": "open",
+     "type": "checkbox"
+    },
+    {
+     "id": "heading",
+     "type": "text"
+    },
+    {
+     "id": "heading_size",
+     "type": "select",
+     "options": [
+      "small",
+      "medium",
+      "large"
+     ]
+    },
+    {
+     "id": "icon",
+     "type": "text"
+    },
+    {
+     "id": "filled_icon",
+     "type": "checkbox"
+    },
+    {
+     "id": "custom_icon",
+     "type": "image_picker"
+    },
+    {
+     "id": "collapse_icon",
+     "type": "select",
+     "options": [
+      "carret",
+      "plus"
+     ]
+    },
+    {
+     "id": "collapse_icon_style",
+     "type": "select",
+     "options": [
+      "standard",
+      "solid"
+     ]
+    },
+    {
+     "id": "collapse_icon_radius",
+     "type": "range",
+     "min": 0,
+     "max": 100,
+     "step": 5
+    },
+    {
+     "id": "animation_speed",
+     "type": "range",
+     "min": 0,
+     "max": 1,
+     "step": 0.1
+    },
+    {
+     "id": "border_type",
+     "type": "select",
+     "options": [
+      "top-bottom",
+      "bottom",
+      "all",
+      "none"
+     ]
+    },
+    {
+     "id": "border_thickness",
+     "type": "range",
+     "min": 1,
+     "max": 6,
+     "step": 1
+    },
+    {
+     "id": "border_style",
+     "type": "select",
+     "options": [
+      "solid",
+      "dashed"
+     ]
+    },
+    {
+     "id": "corner_radius",
+     "type": "range",
+     "min": 0,
+     "max": 40,
+     "step": 2
+    },
+    {
+     "id": "enable_custom_style",
+     "type": "checkbox"
+    },
+    {
+     "id": "heading_padding_vertical",
+     "type": "range",
+     "min": 0,
+     "max": 30,
+     "step": 2
+    },
+    {
+     "id": "heading_padding_horizontal",
+     "type": "range",
+     "min": 0,
+     "max": 30,
+     "step": 2
+    },
+    {
+     "id": "content_padding_vertical",
+     "type": "range",
+     "min": 0,
+     "max": 30,
+     "step": 2
+    },
+    {
+     "id": "content_padding_horizontal",
+     "type": "range",
+     "min": 0,
+     "max": 30,
+     "step": 2
+    },
+    {
+     "id": "closed_state_border",
+     "type": "color"
+    },
+    {
+     "id": "closed_state_header_bg",
+     "type": "color"
+    },
+    {
+     "id": "closed_state_header_text",
+     "type": "color"
+    },
+    {
+     "id": "closed_state_row_icon",
+     "type": "color"
+    },
+    {
+     "id": "closed_state_collapse_icon",
+     "type": "color"
+    },
+    {
+     "id": "closed_state_collapse_icon_solid",
+     "type": "color"
+    },
+    {
+     "id": "closed_state_collapse_bg",
+     "type": "color"
+    },
+    {
+     "id": "closed_state_content_bg",
+     "type": "color"
+    },
+    {
+     "id": "closed_state_content_text",
+     "type": "color"
+    },
+    {
+     "id": "open_colors_on_hover",
+     "type": "checkbox"
+    },
+    {
+     "id": "open_state_border",
+     "type": "color"
+    },
+    {
+     "id": "open_state_header_bg",
+     "type": "color"
+    },
+    {
+     "id": "open_state_header_text",
+     "type": "color"
+    },
+    {
+     "id": "open_state_row_icon",
+     "type": "color"
+    },
+    {
+     "id": "open_state_collapse_icon",
+     "type": "color"
+    },
+    {
+     "id": "open_state_collapse_icon_solid",
+     "type": "color"
+    },
+    {
+     "id": "open_state_collapse_bg",
+     "type": "color"
+    },
+    {
+     "id": "open_state_content_bg",
+     "type": "color"
+    },
+    {
+     "id": "open_state_content_text",
+     "type": "color"
+    },
+    {
+     "id": "content",
+     "type": "richtext"
+    },
+    {
+     "id": "page",
+     "type": "page"
+    },
+    {
+     "id": "margin_top",
+     "type": "range",
+     "min": 0,
+     "max": 45,
+     "step": 3
+    },
+    {
+     "id": "margin_bottom",
+     "type": "range",
+     "min": 0,
+     "max": 45,
+     "step": 3
+    }
+   ]
+  }
+ },
+ "sections": {
+  "hsx-main-product": {
+   "settings": [
+    {
+     "id": "gallery_1",
+     "type": "image_picker"
+    },
+    {
+     "id": "gallery_2",
+     "type": "image_picker"
+    },
+    {
+     "id": "gallery_3",
+     "type": "image_picker"
+    },
+    {
+     "id": "gallery_4",
+     "type": "image_picker"
+    },
+    {
+     "id": "gallery_5",
+     "type": "image_picker"
+    },
+    {
+     "id": "gallery_6",
+     "type": "image_picker"
+    },
+    {
+     "id": "gallery_7",
+     "type": "image_picker"
+    },
+    {
+     "id": "gallery_8",
+     "type": "image_picker"
+    },
+    {
+     "id": "hsx_one_time_default",
+     "type": "checkbox"
+    },
+    {
+     "id": "display_id",
+     "type": "checkbox"
+    },
+    {
+     "id": "enable_sticky_info",
+     "type": "checkbox"
+    },
+    {
+     "id": "color_scheme",
+     "type": "select",
+     "options": [
+      "accent-1",
+      "accent-2",
+      "background-1",
+      "background-2",
+      "inverse"
+     ]
+    },
+    {
+     "id": "pattern_bg",
+     "type": "select",
+     "options": [
+      "none",
+      "dotted",
+      "grid",
+      "curved-grid",
+      "diagonal-stripes",
+      "zigzag",
+      "arrow-pattern",
+      "radial-rings",
+      "diamond-grid-1",
+      "diamond-grid-2",
+      "quatrefoils",
+      "ovals",
+      "hexagons",
+      "curvy"
+     ]
+    },
+    {
+     "id": "pattern_color",
+     "type": "color"
+    },
+    {
+     "id": "pattern_size",
+     "type": "range",
+     "min": 4,
+     "max": 80,
+     "step": 2
+    },
+    {
+     "id": "pattern_thickness",
+     "type": "range",
+     "min": 1,
+     "max": 10,
+     "step": 1
+    },
+    {
+     "id": "pattern_angle",
+     "type": "range",
+     "min": 0,
+     "max": 180,
+     "step": 15
+    },
+    {
+     "id": "pattern_opacity_mode",
+     "type": "select",
+     "options": [
+      "low",
+      "normal"
+     ]
+    },
+    {
+     "id": "pattern_opacity_low",
+     "type": "range",
+     "min": 1,
+     "max": 20,
+     "step": 1
+    },
+    {
+     "id": "pattern_opacity_normal",
+     "type": "range",
+     "min": 20,
+     "max": 100,
+     "step": 5
+    },
+    {
+     "id": "display_variant_image_first",
+     "type": "checkbox"
+    },
+    {
+     "id": "disable_prepend",
+     "type": "checkbox"
+    },
+    {
+     "id": "hide_variants",
+     "type": "checkbox"
+    },
+    {
+     "id": "variant_image_filtering",
+     "type": "select",
+     "options": [
+      "none",
+      "option1",
+      "option2",
+      "option3"
+     ]
+    },
+    {
+     "id": "image_zoom",
+     "type": "select",
+     "options": [
+      "lightbox",
+      "none"
+     ]
+    },
+    {
+     "id": "thumbnails_ratio",
+     "type": "select",
+     "options": [
+      "square",
+      "original"
+     ]
+    },
+    {
+     "id": "arrows_color_scheme",
+     "type": "select",
+     "options": [
+      "accent-1",
+      "accent-2",
+      "background-1",
+      "background-2",
+      "inverse"
+     ]
+    },
+    {
+     "id": "transparent_arrows",
+     "type": "checkbox"
+    },
+    {
+     "id": "dots_color_scheme",
+     "type": "select",
+     "options": [
+      "accent-1",
+      "accent-2",
+      "background-1",
+      "background-2",
+      "inverse"
+     ]
+    },
+    {
+     "id": "video_player",
+     "type": "select",
+     "options": [
+      "autoplay",
+      "play_btn",
+      "modal"
+     ]
+    },
+    {
+     "id": "enable_video_looping",
+     "type": "checkbox"
+    },
+    {
+     "id": "autoplay_videos_pause_btn",
+     "type": "checkbox"
+    },
+    {
+     "id": "video_sound_btn",
+     "type": "checkbox"
+    },
+    {
+     "id": "video_timeline",
+     "type": "checkbox"
+    },
+    {
+     "id": "play_btn_color_scheme",
+     "type": "select",
+     "options": [
+      "accent-1",
+      "accent-2",
+      "background-1",
+      "background-2",
+      "inverse"
+     ]
+    },
+    {
+     "id": "sound_btn_color_scheme",
+     "type": "select",
+     "options": [
+      "accent-1",
+      "accent-2",
+      "background-1",
+      "background-2",
+      "inverse"
+     ]
+    },
+    {
+     "id": "timeline_color",
+     "type": "select",
+     "options": [
+      "accent-1",
+      "accent-2",
+      "background-1",
+      "background-2",
+      "inverse"
+     ]
+    },
+    {
+     "id": "media_size",
+     "type": "select",
+     "options": [
+      "small",
+      "medium",
+      "large"
+     ]
+    },
+    {
+     "id": "media_position",
+     "type": "select",
+     "options": [
+      "left",
+      "right"
+     ]
+    },
+    {
+     "id": "gallery_layout",
+     "type": "select",
+     "options": [
+      "stacked",
+      "columns",
+      "thumbnail",
+      "thumbnail_slider"
+     ]
+    },
+    {
+     "id": "desktop_thumbnails_position",
+     "type": "select",
+     "options": [
+      "left",
+      "bottom",
+      "right"
+     ]
+    },
+    {
+     "id": "desktop_thumbnails_count",
+     "type": "range",
+     "min": 4,
+     "max": 12,
+     "step": 1
+    },
+    {
+     "id": "desktop_vertical_thumbnails_width",
+     "type": "range",
+     "min": 10,
+     "max": 30,
+     "step": 2
+    },
+    {
+     "id": "desktop_vertical_thumbnails_hide_arrows",
+     "type": "checkbox"
+    },
+    {
+     "id": "constrain_to_viewport",
+     "type": "checkbox"
+    },
+    {
+     "id": "media_fit",
+     "type": "select",
+     "options": [
+      "contain",
+      "cover"
+     ]
+    },
+    {
+     "id": "desktop_arrows_position",
+     "type": "select",
+     "options": [
+      "hidden",
+      "sides"
+     ]
+    },
+    {
+     "id": "mobile_media_corner_radius",
+     "type": "range",
+     "min": 0,
+     "max": 40,
+     "step": 2
+    },
+    {
+     "id": "mobile_spacing_pixels",
+     "type": "range",
+     "min": 0,
+     "max": 40,
+     "step": 2
+    },
+    {
+     "id": "mobile_arrows_position",
+     "type": "select",
+     "options": [
+      "hidden",
+      "pagination",
+      "sides"
+     ]
+    },
+    {
+     "id": "mobile_pagination",
+     "type": "select",
+     "options": [
+      "hidden",
+      "numeric",
+      "dots_under",
+      "dots_overlay"
+     ]
+    },
+    {
+     "id": "mobile_thumbnails_position",
+     "type": "select",
+     "options": [
+      "hidden",
+      "left",
+      "bottom",
+      "right"
+     ]
+    },
+    {
+     "id": "mobile_thumbnails_count",
+     "type": "range",
+     "min": 3,
+     "max": 10,
+     "step": 1
+    },
+    {
+     "id": "mobile_vertical_thumbnails_width",
+     "type": "range",
+     "min": 10,
+     "max": 30,
+     "step": 2
+    },
+    {
+     "id": "mobile_vertical_thumbnails_hide_arrows",
+     "type": "checkbox"
+    },
+    {
+     "id": "mobile_scroll_padding_percentage",
+     "type": "range",
+     "min": 0,
+     "max": 20,
+     "step": 1
+    },
+    {
+     "id": "mobile_scroll_padding_pixels",
+     "type": "range",
+     "min": 0,
+     "max": 60,
+     "step": 2
+    },
+    {
+     "id": "enable_mobile_outher_spacing",
+     "type": "checkbox"
+    },
+    {
+     "id": "mobile_slides_container_width",
+     "type": "range",
+     "min": 50,
+     "max": 100,
+     "step": 5
+    },
+    {
+     "id": "mobile_slides_inner_width",
+     "type": "range",
+     "min": 50,
+     "max": 100,
+     "step": 5
+    },
+    {
+     "id": "trust_badge",
+     "type": "image_picker"
+    },
+    {
+     "id": "trust_badge_position",
+     "type": "select",
+     "options": [
+      "top-left",
+      "top-right",
+      "bottom-left",
+      "bottom-right"
+     ]
+    },
+    {
+     "id": "trust_badge_size",
+     "type": "select",
+     "options": [
+      "small",
+      "medium",
+      "large"
+     ]
+    },
+    {
+     "id": "mobile_padding_top",
+     "type": "range",
+     "min": 0,
+     "max": 100,
+     "step": 4
+    },
+    {
+     "id": "mobile_padding_bottom",
+     "type": "range",
+     "min": 0,
+     "max": 100,
+     "step": 4
+    },
+    {
+     "id": "desktop_padding_top",
+     "type": "range",
+     "min": 0,
+     "max": 100,
+     "step": 4
+    },
+    {
+     "id": "desktop_padding_bottom",
+     "type": "range",
+     "min": 0,
+     "max": 100,
+     "step": 4
+    }
+   ],
+   "blocks": [
+    {
+     "type": "hsx-pdp-intro"
+    },
+    {
+     "type": "hsx-pdp-assurance"
+    },
+    {
+     "type": "@app"
+    },
+    {
+     "type": "custom-liquid"
+    },
+    {
+     "type": "image"
+    },
+    {
+     "type": "json-animation"
+    },
+    {
+     "type": "divider"
+    },
+    {
+     "type": "button"
+    },
+    {
+     "type": "atc-button"
+    },
+    {
+     "type": "heading"
+    },
+    {
+     "type": "text"
+    },
+    {
+     "type": "product_title"
+    },
+    {
+     "type": "rating-stars"
+    },
+    {
+     "type": "product_clickable-discount"
+    },
+    {
+     "type": "product_price"
+    },
+    {
+     "type": "product_subscription"
+    },
+    {
+     "type": "product_quantity-selector"
+    },
+    {
+     "type": "product_buy-buttons"
+    },
+    {
+     "type": "product_product-variant-picker-block"
+    },
+    {
+     "type": "product_sticky-atc"
+    },
+    {
+     "type": "product_description"
+    },
+    {
+     "type": "product_tabs"
+    },
+    {
+     "type": "product_estimated-shipping"
+    },
+    {
+     "type": "product_shipping-checkpoints"
+    },
+    {
+     "type": "countdown-timer"
+    },
+    {
+     "type": "product_inventory"
+    },
+    {
+     "type": "collapsible-row"
+    },
+    {
+     "type": "video"
+    },
+    {
+     "type": "slider"
+    },
+    {
+     "type": "container--product"
+    },
+    {
+     "type": "media-slider"
+    },
+    {
+     "type": "trustpilot-stars"
+    },
+    {
+     "type": "product_sku"
+    },
+    {
+     "type": "product_share-button"
+    },
+    {
+     "type": "product_popup"
+    },
+    {
+     "type": "product_sizing-chart"
+    },
+    {
+     "type": "product_upsell-block--product-info"
+    },
+    {
+     "type": "payment-badges"
+    },
+    {
+     "type": "product_urgency"
+    },
+    {
+     "type": "product_emoji-benefits"
+    },
+    {
+     "type": "product_bundle-offer"
+    },
+    {
+     "type": "product_quantity-gifts"
+    },
+    {
+     "type": "product_scroll-buttons"
+    },
+    {
+     "type": "review-avatars"
+    },
+    {
+     "type": "icon-with-content"
+    },
+    {
+     "type": "text-with-icon"
+    },
+    {
+     "type": "icon-with-text"
+    },
+    {
+     "type": "product_complementary"
+    },
+    {
+     "type": "reviews"
+    },
+    {
+     "type": "product-rating"
+    },
+    {
+     "type": "product_custom-product-field"
+    }
+   ]
+  }
+ }
+}
