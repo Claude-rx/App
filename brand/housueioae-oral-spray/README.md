@@ -6,15 +6,15 @@ A long-form sales page (hero plus 19 story sections) for **Housueioae Pet Tooth 
 |---|---|
 | Store | `1trtar-qv.myshopify.com` |
 | Product | `/products/clean-pet-oral-care-spray` (product 10453459697880) |
-| **Live theme** | **Housueioae – v4 story, gifts + subscribe**, `gid://shopify/OnlineStoreTheme/169196323032`. Published by the owner on 2026-12-06. Holds v4 (story order, gifts and Subscribe & save in the hero, 12-slide carousel) |
+| **Live theme** | **Housueioae – v5 footer, laurel + real photos**, `gid://shopify/OnlineStoreTheme/169197207768`. Published 2026-12-06 on the owner's yes, and checked on the public URL right after |
 | Template | `product.oral-care-spray`, **assigned to the product** (templateSuffix `oral-care-spray`), so the page is live at the product URL |
-| **Ready to publish (v5)** | **Housueioae – v5 footer, laurel + real photos**, `gid://shopify/OnlineStoreTheme/169197207768`, unpublished. A copy of the live v4 theme with v5: the brand footer, a laurel strip and laurel slide badge ("Xylitol-free formula"), a star rating that appears only once real reviews exist, a bigger ticker, Buy 1 / Buy 2 + Get 1 Free / Buy 3 + Get 2 Free in the picker, real photos for the 5 science steps and the 4 ingredients, the vet photo back in the experts section, a dog in the FAQ photo, review photos back (each marked "Illustrative photo"), the nose-pinch before photo, and Housueioae first in the comparison on every screen. Preview: https://1trtar-qv.myshopify.com/products/clean-pet-oral-care-spray?preview_theme_id=169197207768 |
-| Older themes | Housueioae – carousel, kit + header `169194127576` (v3, live until v4), Housueioae – buy-now buttons `169192325336`, Shrine + Housueioae sales page (preview) `169191014616` and Shrine 1.6.1 -clean `169094512856`, all unpublished |
+| **v5 (live)** | A copy of the v4 theme with: the brand footer, a laurel strip and laurel slide badge ("Xylitol-free formula"), a star rating that appears only once real reviews exist, a bigger ticker, Buy 1 / Buy 2 + Get 1 Free / Buy 3 + Get 2 Free in the picker, real photos for the 5 science steps and the 4 ingredients, the vet photo back in the experts section, a dog in the FAQ photo, review photos back (each marked "Illustrative photo"), the nose-pinch before photo, and Housueioae first in the comparison on every screen. |
+| **Roll back** | Republish **Housueioae – v4 story, gifts + subscribe**, `169196323032` (unpublished, untouched) |
+| Older themes | Housueioae – v4 story, gifts + subscribe `169196323032` (live until v5), Housueioae – carousel, kit + header `169194127576` (v3), Housueioae – buy-now buttons `169192325336`, Shrine + Housueioae sales page (preview) `169191014616` and Shrine 1.6.1 -clean `169094512856`, all unpublished |
 
 ## Find it in Shopify
 
-- **Live page:** https://1trtar-qv.myshopify.com/products/clean-pet-oral-care-spray (v4)
-- **v5 preview:** https://1trtar-qv.myshopify.com/products/clean-pet-oral-care-spray?preview_theme_id=169197207768
+- **Live page:** https://1trtar-qv.myshopify.com/products/clean-pet-oral-care-spray (v5)
 - **Edit:** Online Store → Themes → current theme → **Customize**, then **Products → oral-care-spray** in the top page selector. Every section and block is editable there.
 
 ## What's here
@@ -198,7 +198,7 @@ See ART-DIRECTION.md for how to generate the image first.
 
 ## Launch: owner decisions needed
 
-0. **This version (v5):** check the preview link above, then publish **Housueioae – v5 footer, laurel + real photos** (or ask Claude to, with a clear yes). Paste the bonus email snippet first if it isn't in yet (OFFER.md, "Delivery"), so the first buyers get their guides. To show stars, install a review app (Shopify Product Reviews, Judge.me, Loox, Okendo); `hsx-rating` picks up its rating as soon as the first real review exists.
+0. ~~Publish v5~~ **Done 2026-12-06** (owner's yes). Still open: paste the bonus email snippet if it isn't in yet (OFFER.md, "Delivery"), so the first buyers get their guides. To show stars, install a review app (Shopify Product Reviews, Judge.me, Loox, Okendo); `hsx-rating` picks up its rating as soon as the first real review exists.
 
 1. **Clean the default template.** The store's current product page already shows invented "4.8/5" and "2,700+ sold" figures, and the preview theme inherited them. The live theme also has saved, unpublished edits from before this work:
    - `templates/product.json` hardcodes invented star ratings and "sold" counts on about 20 products;

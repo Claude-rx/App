@@ -45,20 +45,22 @@
     }
   },
   "live_theme_now": {
-    "theme": "gid://shopify/OnlineStoreTheme/169196323032",
-    "theme_name": "Housueioae – v4 story, gifts + subscribe",
-    "role": "MAIN (v4, published by the owner, 2026-12-06)",
-    "note": "Untouched by v5: its files were checked against the v4 manifest (all equal) and v5 went onto a duplicate of it."
+    "theme": "gid://shopify/OnlineStoreTheme/169197207768",
+    "theme_name": "Housueioae – v5 footer, laurel + real photos",
+    "role": "MAIN (v5, published 2026-12-06 with theme_publish on the owner's explicit yes)",
+    "previous": "gid://shopify/OnlineStoreTheme/169196323032 (Housueioae – v4 story, gifts + subscribe), now UNPUBLISHED and untouched; republish it to roll back",
+    "note": "Before publishing, the v5 files were read back from Shopify and matched this manifest."
   },
   "target": {
     "theme": "gid://shopify/OnlineStoreTheme/169197207768",
     "theme_name": "Housueioae – v5 footer, laurel + real photos",
-    "role": "UNPUBLISHED (ready to publish; publish only on the owner's yes)",
-    "preview": "https://1trtar-qv.myshopify.com/products/clean-pet-oral-care-spray?preview_theme_id=169197207768",
+    "role": "MAIN (published 2026-12-06 on the owner's yes)",
+    "preview": "https://1trtar-qv.myshopify.com/products/clean-pet-oral-care-spray (live)",
     "made_with": "themeDuplicate of the live v4 theme 169196323032; stagedUploadsCreate (PUT) + themeFilesUpsert (URL) for liquid and CSS; the template and sections/hsx-footer-group.json as staged assets + themeFilesCopy; layout/hsx.liquid regenerated in theme_bash with tools/make_hsx_layout.sh (now swaps the footer group too); staging copies removed with theme_bash + theme_commit (blank them first: the theme_bash snapshot can't see files the Admin API wrote after its first call).",
     "verified": "2026-12-06, Chromium at 390 and 1440 wide: 20 template sections, 0 Liquid errors, 0 JS errors, no broken images, no horizontal scroll; 12 v5 slides (laurel badge, no logo); star rating hidden (product has 0 reviews); laurel strip links to s14_experts; picker labels Buy 1 / Buy 2 + Get 1 Free / Buy 3 + Get 2 Free, opens on Subscribe & save with $0.80/$0.53/$0.48 a day ($1.00/$0.67/$0.60 one-time); gifts unlock 1 > 3 > 4; no dashed subscription line, the store widget shows 'Subscribe & save SAVE 20% Delivered every 30 Days or cancel anytime'; buy form sends selling_plan 8841035992; ticker large (64px desktop, 55px mobile), 0 images; 5 science-step photos and 4 ingredient photos; before photo hsx-v5-before-pinch; compare shows Housueioae first and stays sticky while the table scrolls on mobile; experts photo hsx-vet-exam; FAQ photo hsx-v5-faq-dog-lap; 20 review photos, each with an 'Illustrative photo' chip, average 4.7 labelled as the 20 Amazon & Chewy reviews; brand footer replaces the store footer, 6 page links all resolve, Help = the store's Customer Care menu (no duplicate policies), 9 payment icons; no banned phrase on the page.",
     "shopify_checksum_template": "d44c663238f0e98c9d3751d3da872d68",
     "shopify_template_note": "Shopify drops empty 'blocks' and 'block_order' from s17_dream and s21_scarcity when it saves; otherwise identical to the local template",
-    "shopify_files": "33 v5 images added to Content > Files, all READY under their own names: hsx-v5-slide-01..12, hsx-v5-before-pinch, hsx-v5-faq-dog-lap, hsx-v5-step-1..5, hsx-v5-ing-* (4), hsx-rev-* (10). Reused: hsx-review-01..10, hsx-vet-exam, hsx-pack-white, all v4 images."
+    "shopify_files": "33 v5 images added to Content > Files, all READY under their own names: hsx-v5-slide-01..12, hsx-v5-before-pinch, hsx-v5-faq-dog-lap, hsx-v5-step-1..5, hsx-v5-ing-* (4), hsx-rev-* (10). Reused: hsx-review-01..10, hsx-vet-exam, hsx-pack-white, all v4 images.",
+    "verified_live": "2026-12-06 after publishing, same Chromium check on the public URL (no preview parameter), 390 and 1440 wide: theme role main, 20 sections, 0 Liquid errors, 0 JS errors, no broken images, no horizontal scroll, no banned phrase; all v5 features present; buy form sends variant 53319372898520 with selling_plan 8841035992."
   }
 }
