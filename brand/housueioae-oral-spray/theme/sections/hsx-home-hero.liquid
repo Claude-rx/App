@@ -1,0 +1,83 @@
+{%- comment -%}
+  Home hero (v6): headline with a sunflower highlight, a short promise, two buttons, true checks, and a
+  2 x 2 mosaic of real product photos. Each tile is a block that picks a product and which of its photos
+  to show (or an uploaded image), so no tile ever shows something the store doesn't sell.
+{%- endcomment -%}
+{%- assign s = section.settings -%}
+<section class="hss hss-hero" id="hss-{{ section.id }}">
+  <div class="hss-wrap hss-hero__in">
+    <div class="hss-hero__copy">
+      {%- if s.eyebrow != blank -%}<p class="hss-eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
+      <h1 class="hss-hero__h">{{ s.heading }}</h1>
+      {%- if s.text != blank -%}<p class="hss-hero__text">{{ s.text }}</p>{%- endif -%}
+      <div class="hss-hero__ctas">
+        {%- if s.button_label != blank -%}
+          <a class="hss-btn hss-btn--y" href="{{ s.button_link | default: routes.all_products_collection_url }}">{{ s.button_label }}<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4.5-5L15 10l-4.5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        {%- endif -%}
+        {%- if s.button2_label != blank -%}
+          <a class="hss-btn hss-btn--ghost" href="{{ s.button2_link }}">{{ s.button2_label }}</a>
+        {%- endif -%}
+      </div>
+      {%- if s.checks != blank -%}
+        <ul class="hss-checks" role="list">
+          {%- assign checks = s.checks | split: '|' -%}
+          {%- for c in checks -%}{%- assign ct = c | strip -%}{%- if ct != blank -%}<li>{{ ct }}</li>{%- endif -%}{%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </div>
+    {%- if section.blocks.size > 0 -%}
+      <div class="hss-mosaic">
+        {%- for block in section.blocks -%}
+          {%- liquid
+            assign p = block.settings.product
+            assign img = block.settings.image
+            if img == blank and p != blank
+              assign idx = block.settings.photo | minus: 1
+              assign img = p.media[idx].preview_image | default: p.featured_media.preview_image
+            endif
+            assign href = block.settings.link | default: p.url | default: routes.all_products_collection_url
+            assign alt = block.settings.alt | default: p.title
+          -%}
+          <a class="hss-mosaic__tile" href="{{ href }}" {{ block.shopify_attributes }}>
+            {%- if img != blank -%}
+              {%- if forloop.index <= 2 -%}{%- assign lazy = 'eager' -%}{%- else -%}{%- assign lazy = 'lazy' -%}{%- endif -%}
+              {{ img | image_url: width: 900 | image_tag: loading: lazy, widths: '300,450,600,900', sizes: '(min-width: 990px) 280px, 46vw', alt: alt }}
+            {%- endif -%}
+            {%- if block.settings.label != blank -%}<span class="hss-mosaic__tag">{{ block.settings.label }}</span>{%- endif -%}
+          </a>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Home hero",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Everyday home care, <em>without the fuss.</em>", "info": "Italic words get the sunflower highlight." },
+    { "type": "inline_richtext", "id": "text", "label": "Text" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Shop all products" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "text", "id": "button2_label", "label": "Second button label" },
+    { "type": "text", "id": "button2_link", "label": "Second button link", "info": "A page URL or an anchor such as #tasks." },
+    { "type": "text", "id": "checks", "label": "Checks", "info": "True facts only. Separate with |" }
+  ],
+  "blocks": [
+    {
+      "type": "tile",
+      "name": "Photo tile",
+      "settings": [
+        { "type": "product", "id": "product", "label": "Product" },
+        { "type": "range", "id": "photo", "label": "Which product photo", "min": 1, "max": 6, "step": 1, "default": 3 },
+        { "type": "image_picker", "id": "image", "label": "Or an image", "info": "Overrides the product photo." },
+        { "type": "text", "id": "label", "label": "Label" },
+        { "type": "text", "id": "alt", "label": "Image description" },
+        { "type": "url", "id": "link", "label": "Link", "info": "Defaults to the product." }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [{ "name": "Home hero" }]
+}
+{% endschema %}

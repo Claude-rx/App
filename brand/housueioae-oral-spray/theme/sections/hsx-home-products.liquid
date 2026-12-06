@@ -1,0 +1,70 @@
+{%- comment -%}
+  Product grid (v6), for the home page and under every product: real photo, title, size or option,
+  real price and a button. No ratings, sold counts or reference prices. On a product page the product
+  being viewed is left out.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign c = s.collection | default: collections.all
+  assign shown = 0
+-%}
+<section class="hss hss-sec" id="hss-{{ section.id }}" style="background:{% if s.background == 'cream' %}var(--hs-cream){% else %}var(--hs-paper){% endif %}">
+  <div class="hss-wrap">
+    <div class="hss-head">
+      <div>
+        {%- if s.eyebrow != blank -%}<p class="hss-eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
+        <h2 class="hss-h2">{{ s.heading }}</h2>
+        {%- if s.text != blank -%}<p class="hss-lede">{{ s.text }}</p>{%- endif -%}
+      </div>
+      {%- if s.link_label != blank -%}<a class="hss-link" href="{{ c.url }}">{{ s.link_label }} →</a>{%- endif -%}
+    </div>
+    <ul class="hss-grid" role="list" style="margin:0;padding:0;list-style:none">
+      {%- for p in c.products -%}
+        {%- if shown >= s.limit -%}{%- break -%}{%- endif -%}
+        {%- if product and p.id == product.id -%}{%- continue -%}{%- endif -%}
+        {%- assign shown = shown | plus: 1 -%}
+        {%- liquid
+          assign v = p.selected_or_first_available_variant
+          assign img1 = p.featured_media.preview_image
+          assign img2 = p.media[1].preview_image
+          if p.media.size > 2
+            assign img2 = p.media[2].preview_image
+          endif
+        -%}
+        <li>
+          <a class="hss-card" href="{{ p.url }}">
+            <div class="hss-card__img">
+              {%- if p.handle == s.flag_product.handle and s.flag_label != blank -%}<span class="hss-card__tag">{{ s.flag_label }}</span>{%- endif -%}
+              {%- if img1 != blank -%}{{ img1 | image_url: width: 700 | image_tag: loading: 'lazy', widths: '300,450,700', sizes: '(min-width: 1100px) 280px, (min-width: 750px) 31vw, 46vw', alt: p.title }}{%- endif -%}
+              {%- if img2 != blank -%}{{ img2 | image_url: width: 700 | image_tag: loading: 'lazy', widths: '300,450,700', sizes: '(min-width: 1100px) 280px, (min-width: 750px) 31vw, 46vw', alt: '' }}{%- endif -%}
+            </div>
+            <h3 class="hss-card__t">{{ p.title }}</h3>
+            {%- unless p.has_only_default_variant -%}<p class="hss-card__v">{{ v.title | split: ' · ' | first | replace: ' / ', ' · ' }}</p>{%- endunless -%}
+            <div class="hss-card__row">
+              <span class="hss-card__p">{% if p.price_varies %}From {% endif %}{{ p.price_min | money }}</span>
+              <span class="hss-card__go">{{ s.button_label | default: 'View' }}</span>
+            </div>
+          </a>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Product grid",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Shop the <em>range</em>" },
+    { "type": "inline_richtext", "id": "text", "label": "Text" },
+    { "type": "collection", "id": "collection", "label": "Collection", "info": "Defaults to all products." },
+    { "type": "range", "id": "limit", "label": "Products shown", "min": 2, "max": 16, "step": 1, "default": 8 },
+    { "type": "text", "id": "button_label", "label": "Card button label", "default": "View" },
+    { "type": "text", "id": "link_label", "label": "Link to the collection" },
+    { "type": "product", "id": "flag_product", "label": "Flag one product" },
+    { "type": "text", "id": "flag_label", "label": "Flag label", "info": "A fact, e.g. \"New\". Never \"best seller\" without sales data." },
+    { "type": "select", "id": "background", "label": "Background", "options": [ { "value": "paper", "label": "Warm white" }, { "value": "cream", "label": "Cream" } ], "default": "paper" }
+  ],
+  "presets": [{ "name": "Product grid" }]
+}
+{% endschema %}

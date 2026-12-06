@@ -1,0 +1,173 @@
+{%- comment -%}
+  Housueioae store header (v6): the sales header's look for the whole store. A dark announcement bar,
+  then the logo, the shop menu, search and the cart. Below 1100px the menu folds into a <details> panel
+  that works without JavaScript. Used by layout/theme.liquid through sections/header-group.json; the
+  sales page keeps its own header (sections/hsx-header.liquid).
+  The cart link keeps the theme's cart-drawer hooks: id="cart-icon-bubble" and a form[data-modal]
+  inside .header__icons, which the drawer script reads.
+{%- endcomment -%}
+{%- comment -%}
+  Store-only brand tokens. The theme's global settings stay at the sales page's (v5) values, because
+  layout/hsx.liquid builds its :root from the same settings and the sales page must not change. This
+  section renders only in layout/theme.liquid, so the :root overrides below re-point the theme's own
+  variables (fonts, colours, radii, shadows) to the Housueioae brand on every store page and nowhere else.
+  Poppins comes from the heading font setting (type_header_font, poppins_n7), at 400, 400 italic, 600 and 800.
+{%- endcomment -%}
+{{ 'hsx-store.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign s = section.settings
+  assign hf = settings.type_header_font
+  assign f400 = hf | font_modify: 'weight', '400'
+  assign f400i = f400 | font_modify: 'style', 'italic'
+  assign f600 = hf | font_modify: 'weight', '600'
+  assign f800 = hf | font_modify: 'weight', '800'
+  assign menu = linklists[s.menu]
+  assign in_t = settings.inputs_border_thickness | default: 1
+  assign pk_t = settings.pickers_border_thickness | default: 1
+  assign qt_t = settings.quantity_border_thickness | default: 1
+  assign bt_t = settings.buttons_border_thickness | default: 2
+-%}
+{% style %}
+  {% if f400 %}{{ f400 | font_face: font_display: 'swap' }}{% endif %}
+  {% if f400i %}{{ f400i | font_face: font_display: 'swap' }}{% endif %}
+  {% if f600 %}{{ f600 | font_face: font_display: 'swap' }}{% endif %}
+  {% if f800 %}{{ f800 | font_face: font_display: 'swap' }}{% endif %}
+  :root {
+    --font-body-family: {{ hf.family }}, {{ hf.fallback_families }};
+    --font-body-style: normal;
+    --font-body-weight: 400;
+    --font-body-weight-bold: 700;
+    --font-heading-scale: 1.2;
+    --font-heading-letter-spacing: 0rem;
+    --color-base-text: 26, 26, 26;
+    --color-shadow: 26, 26, 26;
+    --color-base-background-1: 255, 252, 250;
+    --color-base-background-2: 255, 248, 232;
+    --color-base-solid-button-labels: 26, 26, 26;
+    --color-base-outline-button-labels: 26, 26, 26;
+    --color-base-accent-1: 245, 180, 0;
+    --color-base-accent-2: 255, 241, 201;
+    --payment-terms-background-color: #FFFCFA;
+    --gradient-base-background-1: #FFFCFA;
+    --gradient-base-background-2: #FFF8E8;
+    --gradient-base-accent-1: #F5B400;
+    --gradient-base-accent-2: #FFF1C9;
+    --media-radius: 18px;
+    --product-card-corner-radius: 1.8rem;
+    --product-card-shadow-opacity: 0;
+    --product-card-shadow-visible: 0;
+    --collection-card-corner-radius: 1.8rem;
+    --collection-card-shadow-opacity: 0;
+    --collection-card-shadow-visible: 0;
+    --blog-card-corner-radius: 1.8rem;
+    --blog-card-shadow-opacity: 0;
+    --blog-card-shadow-visible: 0;
+    --badge-corner-radius: 4rem;
+    --popup-corner-radius: 20px;
+    --buttons-radius: 40px;
+    --buttons-radius-outset: {{ 40 | plus: bt_t }}px;
+    --inputs-radius: 12px;
+    --inputs-radius-outset: {{ 12 | plus: in_t }}px;
+    --pickers-radius: 12px;
+    --pickers-small-radius: 4.8px;
+    --pickers-radius-outset: {{ 12 | plus: pk_t }}px;
+    --pickers-border-color: var(--color-base-text);
+    --quantity-radius: 40px;
+    --quantity-small-radius: 16px;
+    --quantity-radius-outset: {{ 40 | plus: qt_t }}px;
+    --quantity-border-color: var(--color-base-text);
+  }
+{% endstyle %}
+<div class="hss hss-hdr" id="hss-{{ section.id }}">
+  {%- if s.announcement != blank -%}
+    <div class="hss-hdr__bar">
+      <p>
+        <span>{% if s.announcement_link != blank %}<a href="{{ s.announcement_link }}">{{ s.announcement }}</a>{% else %}{{ s.announcement }}{% endif %}</span>
+        {%- if s.announcement_2 != blank -%}<span class="hss-hdr__dot" aria-hidden="true">●</span><span>{{ s.announcement_2 }}</span>{%- endif -%}
+      </p>
+    </div>
+  {%- endif -%}
+  <header class="hss-hdr__main">
+    {%- if menu.links.size > 0 -%}
+      <details class="hss-menu" id="hss-menu-{{ section.id }}">
+        <summary class="hss-icon-btn" aria-label="Menu">
+          <svg class="hss-menu__open" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <svg class="hss-menu__close" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </summary>
+        <div class="hss-menu__panel">
+          <nav aria-label="Shop menu">
+            <ul role="list">
+              {%- for link in menu.links -%}
+                {%- capture href %}{% render 'hsx-link-url', link: link %}{% endcapture -%}
+                <li><a href="{{ href }}"{% if href == request.path or link.current and current_tags == blank %} aria-current="page"{% endif %}>{{ link.title | escape }}</a></li>
+              {%- endfor -%}
+            </ul>
+          </nav>
+          {%- if s.email != blank or s.phone != blank -%}
+            <p class="hss-menu__help">
+              Questions? Real people answer.<br>
+              {%- if s.email != blank -%}<a href="mailto:{{ s.email }}">{{ s.email }}</a>{%- endif -%}
+              {%- if s.email != blank and s.phone != blank %} · {% endif -%}
+              {%- if s.phone != blank -%}<a href="tel:{{ s.phone | remove: ' ' | remove: '(' | remove: ')' | remove: '-' }}">{{ s.phone }}</a>{%- endif -%}
+            </p>
+          {%- endif -%}
+        </div>
+      </details>
+    {%- endif -%}
+
+    <a class="hss-hdr__logo" href="{{ routes.root_url }}" aria-label="{{ shop.name | escape }}, home">{% render 'hsx-logo-store' %}</a>
+
+    {%- if menu.links.size > 0 -%}
+      <nav class="hss-hdr__nav" aria-label="Shop menu">
+        {%- for link in menu.links -%}
+          {%- capture href %}{% render 'hsx-link-url', link: link %}{% endcapture -%}
+          <a href="{{ href }}"{% if href == request.path or link.current and current_tags == blank %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+        {%- endfor -%}
+      </nav>
+    {%- endif -%}
+
+    <div class="hss-hdr__actions header__icons">
+      {%- comment -%} The theme's cart drawer reads its animation type from a form[data-modal] inside .header__icons. {%- endcomment -%}
+      <form hidden aria-hidden="true" data-modal="{{ settings.animations_type }}"></form>
+      {%- if s.show_search -%}
+        <a class="hss-icon-btn hss-hdr__search" href="{{ routes.search_url }}" aria-label="Search">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5L20 20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </a>
+      {%- endif -%}
+      <a id="cart-icon-bubble" class="hss-icon-btn" href="{{ routes.cart_url }}" aria-label="Cart, {{ cart.item_count }} {% if cart.item_count == 1 %}item{% else %}items{% endif %}">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3.5 4.5h2.2l2.1 10.2a1.6 1.6 0 0 0 1.6 1.3h7.7a1.6 1.6 0 0 0 1.6-1.2l1.6-6.3H6.6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.8" cy="19.6" r="1.4" fill="currentColor"/><circle cx="17" cy="19.6" r="1.4" fill="currentColor"/></svg>
+        {%- if cart.item_count > 0 -%}<span class="hss-hdr__count">{{ cart.item_count }}</span>{%- endif -%}
+      </a>
+    </div>
+  </header>
+</div>
+<script>
+  (function () {
+    // Close the folded menu on Escape, on a click outside it, and after choosing a link.
+    var menu = document.getElementById('hss-menu-{{ section.id }}');
+    if (!menu) return;
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); }
+    });
+    document.addEventListener('click', function (e) { if (menu.open && !menu.contains(e.target)) menu.open = false; });
+    menu.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { menu.open = false; }); });
+  })();
+</script>
+{% schema %}
+{
+  "name": "Housueioae store header",
+  "class": "hss-hdr-section",
+  "settings": [
+    { "type": "inline_richtext", "id": "announcement", "label": "Announcement", "info": "Only what is true for every order." },
+    { "type": "url", "id": "announcement_link", "label": "Announcement link" },
+    { "type": "inline_richtext", "id": "announcement_2", "label": "Second announcement", "info": "Shown after a dot; hidden on small phones." },
+    { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu" },
+    { "type": "checkbox", "id": "show_search", "label": "Show search", "default": true },
+    { "type": "header", "content": "Help line in the phone menu" },
+    { "type": "text", "id": "email", "label": "Email" },
+    { "type": "text", "id": "phone", "label": "Phone" }
+  ],
+  "enabled_on": { "groups": ["header"] },
+  "presets": [{ "name": "Housueioae store header" }]
+}
+{% endschema %}

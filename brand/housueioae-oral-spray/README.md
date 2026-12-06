@@ -9,6 +9,7 @@ A long-form sales page (hero plus 19 story sections) for **Housueioae Pet Tooth 
 | **Live theme** | **Housueioae – v5 footer, laurel + real photos**, `gid://shopify/OnlineStoreTheme/169197207768`. Published 2026-12-06 on the owner's yes, and checked on the public URL right after |
 | Template | `product.oral-care-spray`, **assigned to the product** (templateSuffix `oral-care-spray`), so the page is live at the product URL |
 | **v5 (live)** | A copy of the v4 theme with: the brand footer, a laurel strip and laurel slide badge ("Xylitol-free formula"), a star rating that appears only once real reviews exist, a bigger ticker, Buy 1 / Buy 2 + Get 1 Free / Buy 3 + Get 2 Free in the picker, real photos for the 5 science steps and the 4 ingredients, the vet photo back in the experts section, a dog in the FAQ photo, review photos back (each marked "Illustrative photo"), the nose-pinch before photo, and Housueioae first in the comparison on every screen. |
+| **v6 (ready, unpublished)** | **Housueioae – v6 store-wide branding**, `169200320728`. The brand on the whole store: home page, ranges, every default product page, cart drawer, cart, search, pages and 404. The sales page renders exactly as on v5. **Preview:** https://1trtar-qv.myshopify.com/?preview_theme_id=169200320728. Publishing waits for the owner's yes |
 | **Roll back** | Republish **Housueioae – v4 story, gifts + subscribe**, `169196323032` (unpublished, untouched) |
 | Older themes | Housueioae – v4 story, gifts + subscribe `169196323032` (live until v5), Housueioae – carousel, kit + header `169194127576` (v3), Housueioae – buy-now buttons `169192325336`, Shrine + Housueioae sales page (preview) `169191014616` and Shrine 1.6.1 -clean `169094512856`, all unpublished |
 
@@ -33,6 +34,14 @@ bonuses/              the 4 PDFs, covers, sources, and order-confirmation-snippe
 logo/                 Housueioae logo, reverse logo and mark (SVG, made by tools/make_logo.py) and checkout PNGs
                       (logo and reverse 1200 px, mark 512 px; in Shopify Files as hsx-logo-checkout*, hsx-mark-512)
 theme/                every theme file we add (sections, blocks, snippets, CSS, template, header and footer groups)
+  sections/hsx-store-header.liquid, hsx-store-footer.liquid   v6 store header and footer (header-group.json,
+                      footer-group.json); the header also holds the store-only brand tokens (see "Store-wide brand")
+  sections/hsx-home-*.liquid               v6 home page: hero, facts, tasks (ranges), products, spotlight, steps, FAQ
+  sections/hsx-collection-hero.liquid      v6 collection hero with range chips
+  snippets/hsx-link-url.liquid             menu links: unpublished range collections fall back to /collections/all/<tag>
+  snippets/hsx-logo-store.liquid           the store logo (inline SVG)
+  assets/hsx-store.css                     v6 styles for every store page (never loaded by the sales page)
+  templates/index.json                     v6 home page
   templates/product.oral-care-spray.json   pretty-printed here, minified on Shopify
   sections/hsx-header-group.json           the sales header group, used only by layout/hsx.liquid
   sections/hsx-footer-group.json           the brand footer group, used only by layout/hsx.liquid
@@ -47,13 +56,18 @@ CHECKOUT-BRAND.md     brand settings for the Ouyify checkout editor (logo files,
 ART-DIRECTION.md      look, real-pack pipeline, sticker-look reject rules, key prompts
 art/kie-prompts.json  every Kie.ai generation (v1, v2, v4, v5): exact prompt, settings, task id, file, used or rejected
 CLAIMS-CHECKLIST.md   every claim with evidence; launch blockers; reviews flagged for legal
+build/v6/theme-edits.json   v6 edits made on the theme itself (product, collection and list-collections templates,
+                      newsletter text, global settings), read back and diffed against the theme
 research/review-sources.csv   original text of the 20 category reviews (product, platform, stars, date, link)
 tools/                theme recipe + image tools
-tests/test_page.py    122 tests, 1,174 sub-checks: story order, prices, compliance (page, slides, PDFs, email),
-                      verbatim reviews, carousel, gifts strip, kit, email tiers, header, footer, laurel and rating
-                      rules, Shopify validation, drift, and a Chromium run of page/index.html (Subscribe & save
-                      default, gifts per tier, live per-day captions, ours-first sticky compare, mobile layout)
-screens/              screenshots of each version on Shopify (v5-mobile-*, v5-desktop-*, v5-carousel-12-slides)
+tests/test_page.py    137 tests, 1,398 sub-checks: story order, prices, compliance (page, slides, PDFs, email,
+                      store copy), verbatim reviews, carousel, gifts strip, kit, email tiers, header, footer, laurel
+                      and rating rules, Shopify validation, v6 store brand (store-only tokens, sales-page settings
+                      untouched, palette, checkout buttons, link fallback, templates), drift for v5 and v6, and a
+                      Chromium run of page/index.html (Subscribe & save default, gifts per tier, live per-day
+                      captions, ours-first sticky compare, mobile layout)
+screens/              screenshots of each version on Shopify (v5-mobile-*, v5-desktop-*, v5-carousel-12-slides,
+                      v6-mobile-* and v6-desktop-*: 17 store views each)
 ```
 
 ## Edit, build, test
@@ -130,6 +144,24 @@ All copy is in editable settings and blocks.
 
 **Layout, header and footer: `layout/hsx.liquid`.** Generated on the theme from `layout/theme.liquid` by `tools/make_hsx_layout.sh`: the only changes are `{% sections 'header-group' %}` becoming `{% sections 'hsx-header-group' %}` and (v5) `{% sections 'footer-group' %}` becoming `{% sections 'hsx-footer-group' %}`. The template sets `"layout": "hsx"`, so only this page gets the sales header and brand footer; the rest of the store keeps its own. The header is sticky (the announcement bar scrolls away, the logo row stays), its nav links scroll to the template sections, and it carries the hooks Shrine's cart drawer expects (`#cart-icon-bubble` inside `.header__icons`, with a `form[data-modal]`). That also fixes a JavaScript error the store's own header throws on every page.
 
+## Store-wide brand (v6)
+
+v6 puts the Housueioae brand on every page of the store: sunflower `#F5B400`/`#F0A000`, light sunflower `#FFF1C9`, ink `#1A1A1A`, cream `#FFF8E8`/`#FFFCFA`, muted `#5E574E`, red `#E31C23` only for the cart count, Poppins, pill buttons, and the dog-mark logo. The sales page does not change.
+
+**How the sales page stays exactly as on v5.** The sales page uses `layout/hsx.liquid`, which builds its `:root` variables from the same global settings as the rest of the store. So every global setting the sales page reads (colours, body font, heading scale and spacing, radii, shadows, sale badge text and colour) keeps its v5 value. The brand reaches store pages through a `{% style %}` block in `sections/hsx-store-header.liquid`, which re-points the theme's own variables (fonts, colours, radii, shadows) to the brand. That section renders only in `layout/theme.liquid`, never on the sales page. Checked in Chromium at 390 and 1440 against live v5: same text, page height, section heights, `:root` variables and computed style on every visible element (2,155 and 2,183). The only changes on the sales page are the cart drawer's heading ("Your cart (1)" instead of "Cart • 1 items") and the favicon, which is now the dog mark instead of v5's green "H".
+
+| Page | What v6 does |
+|---|---|
+| Header and footer (every store page) | `hsx-store-header`: dark announcement bar, logo, shop menu (Shop all, Odor, Stains, Hair & lint, Mold & mildew, Pet oral care, Contact), search, cart. Below 1100px the menu folds into a panel that works without JavaScript. `hsx-store-footer`: CTA band, ink panel, label-fact badges, shop and help menus, contact, legal entity, payment icons |
+| Home (`templates/index.json`) | Hero, facts strip (shipping, damaged-item policy, checkout methods, support), the four ranges with live product counts, product grid, the spray spotlight, three steps, FAQ |
+| Ranges | The four range collections are not on the Online Store channel, so their links use tag views (`/collections/all/odor-removal` and so on): every product carries its range's handle as a tag. `hsx-collection-hero` shows the range's title and line and chips for all four, and `/collections` lists the ranges. Once the collections are published, the same links and chips switch to them automatically |
+| Every default product (7) | Brand price and buttons. The Ouyify card button is a sunflower pill with a lock and the PayPal button a white pill, on the product page, the cart drawer and the cart page. An assurance block under the buttons states real shipping times, the damaged-or-wrong-item rule and contacts. A "Keep going" grid shows 4 more products. **The invented star rating block is gone** (live v5 still shows "4.6–4.8/5" on these pages; see CLAIMS-CHECKLIST B1) |
+| Cards | Ink prices. No compare-at price and no "SAVE x%" badge on store cards. Sold-out badges stay |
+| Cart drawer and cart | Brand colours. The heading reads "Your cart (1)" |
+| Newsletter (7 templates) | "Occasional emails about new products and offers. Unsubscribe anytime." instead of the stock "exclusive offers" line |
+
+Edits made on the theme itself (templates and settings) are recorded in `build/v6/theme-edits.json`. Liquid and CSS files are in `theme/`, with md5s in `theme/DEPLOYED.json` under `v6_store_brand`.
+
 ## Hero carousel (12 slides)
 
 Built to sell on its own: a shopper who only swipes the gallery sees the whole argument. Every slide is a new image; none repeats another or an older one. **v5:** the logo in the top-left corner became a laurel badge ("Xylitol-free formula", a label fact), slide 8 uses the nose-pinch before photo, and slide 12 uses the picker's Buy 1 / Buy 2 + Get 1 Free / Buy 3 + Get 2 Free labels.
@@ -201,9 +233,13 @@ See ART-DIRECTION.md for how to generate the image first.
 
 ## Launch: owner decisions needed
 
+0. **Publish v6** (`169200320728`, preview link above). It brings the brand to the whole store, leaves the sales page as it is, and **removes the invented star ratings that live v5 still shows on the other 7 products** (B1). It needs your explicit yes. To roll back, republish v5 (`169197207768`).
+   - Optional, your call: publish the 4 range collections (Odor Removal, Stain Removal, Hair & Lint, Mold & Mildew) to the Online Store. Range links already work without this, through tag views. Once published, they get their own collection URLs and SEO.
+   - The **Shipping Policy page** says "free standard shipping" over $45.98, but Shopify delivery has only a Hong Kong zone, so it can't be confirmed (CLAIMS-CHECKLIST). Place a US test checkout in Ouyify, then keep or change the page.
+   - `/pages/track-order` doesn't exist (the theme has the template). The v6 menus don't link to it; create the page only if you want order tracking.
 0. ~~Publish v5~~ **Done 2026-12-06** (owner's yes). Still open: paste the bonus email snippet if it isn't in yet (OFFER.md, "Delivery"), so the first buyers get their guides. To show stars, install a review app (Shopify Product Reviews, Judge.me, Loox, Okendo); `hsx-rating` picks up its rating as soon as the first real review exists.
 
-1. **Clean the default template.** The store's current product page already shows invented "4.8/5" and "2,700+ sold" figures, and the preview theme inherited them. The live theme also has saved, unpublished edits from before this work:
+1. **Clean the default template.** **Fixed in v6** (rating block and trust section removed, verified on all 7 products); still live until v6 is published. Background: the store's current product page already shows invented "4.8/5" and "2,700+ sold" figures, and the preview theme inherited them. The live theme also has saved, unpublished edits from before this work:
    - `templates/product.json` hardcodes invented star ratings and "sold" counts on about 20 products;
    - `snippets/oral-spray-pdp.liquid` is also changed.
 

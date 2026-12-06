@@ -1,0 +1,98 @@
+{%- comment -%}
+  Collection header (v6): a cream band with the range's name, its line or the collection's description,
+  the real number of products and a chip for every range. A range whose collection is not on the Online
+  Store opens as a tag view of all products (/collections/all/<handle>), since every product carries its
+  range's handle as a tag; the header then names the range instead of "Products".
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign on_all = false
+  if collection.handle == 'all' or collection.handle == blank
+    assign on_all = true
+  endif
+  assign tagged = false
+  assign active = collection.handle
+  if current_tags != blank and current_tags.size > 0
+    assign tagged = true
+    assign active = current_tags.first
+  endif
+  assign title = collection.title
+  assign line = collection.description
+  if on_all and tagged == false
+    assign title = s.all_title
+    assign line = s.all_line
+  endif
+  for block in section.blocks
+    if block.settings.handle == active
+      if tagged or line == blank
+        assign line = block.settings.line
+      endif
+      if tagged
+        assign title = block.settings.title | default: block.settings.label
+      endif
+    endif
+  endfor
+-%}
+<section class="hss hss-chero" id="hss-{{ section.id }}">
+  <div class="hss-wrap">
+    {%- if s.eyebrow != blank -%}<p class="hss-eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
+    <h1 class="hss-h2 hss-chero__t"><span class="visually-hidden">Collection: </span>{{ title }}</h1>
+    {%- if line != blank -%}<div class="hss-lede hss-chero__l">{{ line }}</div>{%- endif -%}
+    <p class="hss-chero__n">{{ collection.products_count }} {% if collection.products_count == 1 %}product{% else %}products{% endif %}</p>
+    {%- if section.blocks.size > 0 -%}
+      <nav class="hss-chips" aria-label="Ranges">
+        <a href="{{ routes.all_products_collection_url }}"{% if on_all and tagged == false %} aria-current="page"{% endif %}>{{ s.all_label | default: 'All' }}</a>
+        {%- for block in section.blocks -%}
+          {%- liquid
+            assign h = block.settings.handle | strip
+            if h == blank
+              continue
+            endif
+            assign rc = collections[h]
+            assign url = ''
+            if rc != blank and rc.products_count > 0
+              assign url = rc.url
+            else
+              assign n = 0
+              for p in collections.all.products
+                if p.tags contains h
+                  assign n = n | plus: 1
+                endif
+              endfor
+              if n > 0
+                assign url = routes.all_products_collection_url | append: '/' | append: h
+              endif
+            endif
+          -%}
+          {%- if url == blank -%}{%- continue -%}{%- endif -%}
+          <a href="{{ url }}"{% if active == h %} aria-current="page"{% endif %} {{ block.shopify_attributes }}>{{ block.settings.label }}</a>
+        {%- endfor -%}
+      </nav>
+    {%- endif -%}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Collection header",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Housueioae · Everyday home care" },
+    { "type": "inline_richtext", "id": "all_title", "label": "Title on all products", "default": "Shop <em>everything</em>" },
+    { "type": "inline_richtext", "id": "all_line", "label": "Line on all products" },
+    { "type": "text", "id": "all_label", "label": "Chip for all products", "default": "All" }
+  ],
+  "blocks": [
+    {
+      "type": "range",
+      "name": "Range",
+      "settings": [
+        { "type": "text", "id": "handle", "label": "Collection handle and product tag", "info": "e.g. odor-removal" },
+        { "type": "text", "id": "label", "label": "Chip label" },
+        { "type": "text", "id": "title", "label": "Title on its page" },
+        { "type": "inline_richtext", "id": "line", "label": "Short line", "info": "Shown when the collection has no description." }
+      ]
+    }
+  ],
+  "max_blocks": 10,
+  "presets": [{ "name": "Collection header" }]
+}
+{% endschema %}

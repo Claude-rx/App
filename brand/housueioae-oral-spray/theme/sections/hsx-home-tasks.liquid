@@ -1,0 +1,90 @@
+{%- comment -%}
+  Shop by task (v6): one card per range, with a photo, a short line and the number of products the range
+  really holds right now. A range links to its collection when that collection is on the Online Store;
+  otherwise it falls back to a tag view of all products (/collections/all/<tag>), since every product
+  carries its range's handle as a tag. A range with nothing on sale is skipped.
+{%- endcomment -%}
+{%- assign s = section.settings -%}
+<section class="hss hss-sec hss-tasks" id="{{ s.anchor | default: section.id | escape }}">
+  <div class="hss-wrap">
+    <div class="hss-head">
+      <div>
+        {%- if s.eyebrow != blank -%}<p class="hss-eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
+        {%- assign htag = s.heading_tag | default: 'h2' -%}
+        <{{ htag }} class="hss-h2">{{ s.heading }}</{{ htag }}>
+        {%- if s.text != blank -%}<p class="hss-lede">{{ s.text }}</p>{%- endif -%}
+      </div>
+    </div>
+    <div class="hss-tasks__grid">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign c = block.settings.collection
+          assign tag = block.settings.tag | strip
+          assign url = ''
+          assign count = 0
+          if c != blank and c.products_count > 0
+            assign url = c.url
+            assign count = c.products_count
+          elsif tag != blank
+            for p in collections.all.products
+              if p.tags contains tag
+                assign count = count | plus: 1
+              endif
+            endfor
+            if count > 0
+              assign url = routes.all_products_collection_url | append: '/' | append: tag
+            endif
+          endif
+        -%}
+        {%- if url == blank -%}{%- continue -%}{%- endif -%}
+        {%- liquid
+          assign img = block.settings.image
+          if img == blank
+            assign src = block.settings.product | default: c.products.first
+            assign idx = block.settings.photo | minus: 1
+            assign img = src.media[idx].preview_image | default: src.featured_media.preview_image | default: c.featured_image
+          endif
+        -%}
+        <a class="hss-task" href="{{ url }}" {{ block.shopify_attributes }}>
+          <div class="hss-task__img">
+            {%- if img != blank -%}{{ img | image_url: width: 700 | image_tag: loading: 'lazy', widths: '300,450,700', sizes: '(min-width: 990px) 280px, 46vw', alt: '' }}{%- endif -%}
+          </div>
+          <div class="hss-task__body">
+            <h3 class="hss-task__t">{{ block.settings.title | default: c.title }}</h3>
+            {%- if block.settings.line != blank -%}<p class="hss-task__l">{{ block.settings.line }}</p>{%- endif -%}
+            <span class="hss-task__go">{{ count }} {% if count == 1 %}product{% else %}products{% endif %}</span>
+          </div>
+        </a>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Shop by task",
+  "settings": [
+    { "type": "text", "id": "anchor", "label": "Anchor", "default": "tasks", "info": "Lets other buttons link here with #tasks." },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "What needs a <em>little care?</em>" },
+    { "type": "select", "id": "heading_tag", "label": "Heading level", "options": [ { "value": "h2", "label": "H2" }, { "value": "h1", "label": "H1 (page title)" } ], "default": "h2" },
+    { "type": "inline_richtext", "id": "text", "label": "Text" }
+  ],
+  "blocks": [
+    {
+      "type": "task",
+      "name": "Task",
+      "settings": [
+        { "type": "collection", "id": "collection", "label": "Collection" },
+        { "type": "text", "id": "tag", "label": "Product tag", "info": "Used when the collection is not on the Online Store: the card then links to all products with this tag." },
+        { "type": "product", "id": "product", "label": "Photo from product", "info": "Defaults to the collection's first product." },
+        { "type": "range", "id": "photo", "label": "Which product photo", "min": 1, "max": 6, "step": 1, "default": 2 },
+        { "type": "image_picker", "id": "image", "label": "Or an image", "info": "Overrides the product photo." },
+        { "type": "text", "id": "title", "label": "Title", "info": "Defaults to the collection's title." },
+        { "type": "text", "id": "line", "label": "Short line" }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [{ "name": "Shop by task" }]
+}
+{% endschema %}

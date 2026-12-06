@@ -61,6 +61,45 @@
     "shopify_checksum_template": "d44c663238f0e98c9d3751d3da872d68",
     "shopify_template_note": "Shopify drops empty 'blocks' and 'block_order' from s17_dream and s21_scarcity when it saves; otherwise identical to the local template",
     "shopify_files": "33 v5 images added to Content > Files, all READY under their own names: hsx-v5-slide-01..12, hsx-v5-before-pinch, hsx-v5-faq-dog-lap, hsx-v5-step-1..5, hsx-v5-ing-* (4), hsx-rev-* (10). Reused: hsx-review-01..10, hsx-vet-exam, hsx-pack-white, all v4 images.",
-    "verified_live": "2026-12-06 after publishing, same Chromium check on the public URL (no preview parameter), 390 and 1440 wide: theme role main, 20 sections, 0 Liquid errors, 0 JS errors, no broken images, no horizontal scroll, no banned phrase; all v5 features present; buy form sends variant 53319372898520 with selling_plan 8841035992."
+    "verified_live": "2026-12-06 after publishing, same Chromium check on the public URL (no preview parameter), 390 and 1440 wide: theme role main, 20 sections, 0 Liquid errors, 0 JS errors, no broken images, no horizontal scroll, no banned phrase; all v5 features present; buy form sends variant 53319372898520 with selling_plan 8841035992.",
+    "shopify_checksum_template_now": "19a3961fe6150061ab34b066d111aabf",
+    "shopify_checksum_template_now_note": "Read back 2026-12-06 after v5 went live: the live v5 template was re-saved at 11:13Z together with sections/hsx-footer-group.json, and v6 carries the same checksum."
+  },
+  "v6_store_brand": {
+    "theme": "gid://shopify/OnlineStoreTheme/169200320728",
+    "theme_name": "Housueioae – v6 store-wide branding",
+    "role": "UNPUBLISHED. Waiting for the owner's explicit yes before theme_publish.",
+    "preview": "https://1trtar-qv.myshopify.com/?preview_theme_id=169200320728",
+    "made_with": "themeDuplicate of live v5; liquid and CSS by stagedUploadsCreate (PUT) + themeFilesUpsert (URL); JSON templates, section groups and settings_data edited in theme_bash with jq, then theme_commit. Staging file assets/hsx-stage-bundle.txt blanked, committed, then removed with theme_bash rm + theme_commit.",
+    "files": {
+      "assets/hsx-store.css": "0172363b59dffd32ec3d626ca31e527c",
+      "sections/hsx-store-header.liquid": "17b120b17d68fe774c5285f3615fa018",
+      "sections/hsx-store-footer.liquid": "d0a86c00ad69af3416d932e0fe8d08fd",
+      "sections/hsx-home-hero.liquid": "de54dc5210d6c41c5d60d229cd7ab4d6",
+      "sections/hsx-home-facts.liquid": "4382f88140da5b79ef0904ced9a2cd14",
+      "sections/hsx-home-tasks.liquid": "2eccd3958ffddcf0e094ee544afae57f",
+      "sections/hsx-home-products.liquid": "72e8824d4e4561cfe47b77e2bb294b65",
+      "sections/hsx-home-spotlight.liquid": "545d798a45f520f60cf76ea52cfa3509",
+      "sections/hsx-home-steps.liquid": "560e6e380286317de82148b9b6027431",
+      "sections/hsx-home-faq.liquid": "84385c7bc5ba0b9b432dcc2f59030d68",
+      "sections/hsx-collection-hero.liquid": "06bc40535927967d0f3aea0075f917fd",
+      "snippets/hsx-logo-store.liquid": "3eb99bc8034e331887e67aa331853c7b",
+      "snippets/hsx-link-url.liquid": "26a554dcaafa6c1f2bef10edc96db83d",
+      "templates/index.json": "178a83a8dca97f9b2e01ef284380d6d0"
+    },
+    "files_minified": {
+      "note": "Shopify stores these minified with two trailing newlines: json.dumps(ensure_ascii=False, separators=(',', ':')) + '\\n\\n'",
+      "sections/header-group.json": "ab25299b034acf01e7e94b06b34c142f",
+      "sections/footer-group.json": "e4f7adf04b62f02f7d8d37a9314a1d47"
+    },
+    "theme_edits": "build/v6/theme-edits.json: product.json, collection.json, list-collections.json, the newsletter paragraph in 7 templates and settings_data.json. Read back from the theme and diffed: identical.",
+    "settings_data_md5": "4ed0db3345d75ac3d5d589ccee60b0d4",
+    "same_as_live_v5": {
+      "layout/hsx.liquid": "3c269a377c496bcf1d5dd0727743ccdd",
+      "templates/product.oral-care-spray.json": "19a3961fe6150061ab34b066d111aabf",
+      "sections/hsx-header-group.json": "f66054d7eb5ac2367c8b6ece73d43b1a",
+      "sections/hsx-footer-group.json": "af67fe3914d463ebdc0e026a42c7c37a"
+    },
+    "verified": "2026-12-06, Chromium on the preview. Sales page vs live v5 at 390 and 1440: same text, same page height (35382 / 28841 px), same section heights, same :root variables and the same computed style on all 2155 / 2183 visible elements, except the hidden cart drawer's heading ('Your cart (n)' instead of 'Cart • n items') and the favicon (dog mark instead of v5's green H). Store pages (home, /collections, /collections/all, 4 range views, 7 default products, cart, search, 9 pages, 404) at 390 and 1440: status 200 (404 page 404), brand header and footer on each, Poppins body (Harmonia never downloaded), ink text on #FFFCFA, pill buttons, yx card button sunflower pill and PayPal white pill on every product page, drawer and cart page, assurance block on all 7 default products, no horizontal scroll, no broken images, no JS errors (only Google Pay's config log), no old-palette colour (#183f36, #163f38, #527365, #50765e, #6d388b, #dd1d1d, #FAF9F5, #E9EEE3) on any visible element, no sale badge on any card. Banned-phrase scan hits only: the sales page's FDA xylitol line (accurate), 'guarantee' in the legal pages, and the Shipping Policy page's own 'free standard shipping' text (store content, flagged)."
   }
 }

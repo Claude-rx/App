@@ -1,0 +1,48 @@
+{%- comment -%} FAQ (v6): questions as native <details>, plus the real help line. {%- endcomment -%}
+{%- assign s = section.settings -%}
+<section class="hss hss-sec hss-faq" id="hss-{{ section.id }}">
+  <div class="hss-wrap hss-faq__in">
+    <div>
+      {%- if s.eyebrow != blank -%}<p class="hss-eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
+      <h2 class="hss-h2">{{ s.heading }}</h2>
+      {%- if s.text != blank -%}<p class="hss-lede">{{ s.text }}</p>{%- endif -%}
+      {%- if s.email != blank or s.phone != blank -%}
+        <p class="hss-help">
+          <strong>{{ s.help_heading | default: 'A question? We’re here.' }}</strong>
+          {%- if s.email != blank -%}<a href="mailto:{{ s.email }}">{{ s.email }}</a>{%- endif -%}
+          {%- if s.email != blank and s.phone != blank %} · {% endif -%}
+          {%- if s.phone != blank -%}<a href="tel:{{ s.phone | remove: ' ' | remove: '(' | remove: ')' | remove: '-' }}">{{ s.phone }}</a>{%- endif -%}
+        </p>
+      {%- endif -%}
+    </div>
+    <div class="hss-faq__list">
+      {%- for block in section.blocks -%}
+        <details {{ block.shopify_attributes }}>
+          <summary>{{ block.settings.question }}</summary>
+          <div class="hss-faq__a">{{ block.settings.answer }}</div>
+        </details>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "FAQ",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading" },
+    { "type": "inline_richtext", "id": "text", "label": "Text" },
+    { "type": "text", "id": "help_heading", "label": "Help heading" },
+    { "type": "text", "id": "email", "label": "Email" },
+    { "type": "text", "id": "phone", "label": "Phone" }
+  ],
+  "blocks": [
+    { "type": "question", "name": "Question", "settings": [
+      { "type": "text", "id": "question", "label": "Question" },
+      { "type": "richtext", "id": "answer", "label": "Answer" }
+    ] }
+  ],
+  "max_blocks": 10,
+  "presets": [{ "name": "FAQ" }]
+}
+{% endschema %}

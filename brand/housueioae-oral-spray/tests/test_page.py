@@ -1347,6 +1347,161 @@ const { chromium } = require('playwright');
         self.assertEqual([c.split(" · ")[1] for c in o["caps"]], ["$1.00/day", "$0.67/day", "$0.60/day"])
 
 
+# ---------------------------------------------------------------- v6: the brand on every store page
+
+STORE_CSS = read(os.path.join(ROOT, "theme", "assets", "hsx-store.css"))
+STORE_HEADER = read(os.path.join(ROOT, "theme", "sections", "hsx-store-header.liquid"))
+STORE_FOOTER = read(os.path.join(ROOT, "theme", "sections", "hsx-store-footer.liquid"))
+LINK_URL = read(os.path.join(ROOT, "theme", "snippets", "hsx-link-url.liquid"))
+INDEX = json.loads(read(os.path.join(ROOT, "theme", "templates", "index.json")))
+STORE_HEADER_GROUP = json.loads(read(os.path.join(ROOT, "theme", "sections", "header-group.json")))
+STORE_FOOTER_GROUP = json.loads(read(os.path.join(ROOT, "theme", "sections", "footer-group.json")))
+V6_EDITS = json.loads(read(os.path.join(ROOT, "build", "v6", "theme-edits.json")))
+RANGES = ["odor-removal", "stain-removal", "hair-lint-removal", "mold-mildew-removal"]
+V6_STORE_FILES = ["assets/hsx-store.css", "sections/hsx-store-header.liquid", "sections/hsx-store-footer.liquid",
+                  "sections/hsx-collection-hero.liquid", "snippets/hsx-link-url.liquid", "snippets/hsx-logo-store.liquid"] + [
+                  "sections/hsx-home-%s.liquid" % s for s in ("hero", "facts", "tasks", "products", "spotlight", "steps", "faq")]
+OLD_PALETTE = ["#183f36", "#163f38", "#527365", "#50765e", "#6d388b", "#dd1d1d", "#FAF9F5", "#E9EEE3", "#243e37"]
+# Global settings that layout/hsx.liquid turns into :root variables or reads in Liquid. v6 must not change them,
+# or the sales page stops matching v5 (it did once: lost the 'SAVE 36%' badge and its heading spacing).
+SALES_PAGE_SETTINGS = re.compile(r"^(colors_|type_body_font|heading_|body_scale|buttons_|inputs_|pickers_|quantity_|"
+                                 r"media_|card_|collection_card_|blog_card_|badge_|popup_|sale_badge_|sold_out_badge_|"
+                                 r"variant_pills_|text_boxes_|drawer_|gradient_)")
+
+
+class StoreBrandV6(unittest.TestCase):
+    """v6 brings the Housueioae brand to the home page, ranges, every default product, cart and pages,
+    without touching the sales page (its own layout, header, footer and template stay v5's)."""
+
+    def test_store_groups_use_the_brand_sections(self):
+        self.assertEqual([s["type"] for s in STORE_HEADER_GROUP["sections"].values()], ["hsx-store-header"])
+        self.assertEqual([s["type"] for s in STORE_FOOTER_GROUP["sections"].values()], ["hsx-store-footer"])
+        # The sales page renders its own groups, never the store header (which carries the store-only tokens).
+        self.assertNotIn("hsx-store-header", json.dumps(HEADER_GROUP))
+        self.assertEqual(TEMPLATE.get("layout"), "hsx")
+
+    def test_brand_tokens_are_store_only_root_overrides(self):
+        """The brand lives in a :root block inside the store header, which only layout/theme.liquid renders."""
+        root = STORE_HEADER.split(":root {")[1].split("{% endstyle %}")[0]
+        expected = {
+            "--color-base-text": "26, 26, 26", "--color-base-background-1": "255, 252, 250",
+            "--color-base-background-2": "255, 248, 232", "--color-base-accent-1": "245, 180, 0",
+            "--color-base-accent-2": "255, 241, 201", "--color-base-solid-button-labels": "26, 26, 26",
+            "--font-heading-letter-spacing": "0rem", "--font-heading-scale": "1.2", "--buttons-radius": "40px",
+            "--product-card-shadow-opacity": "0", "--gradient-base-accent-1": "#F5B400", "--pickers-border-color":
+            "var(--color-base-text)", "--quantity-border-color": "var(--color-base-text)",
+        }
+        for var, value in expected.items():
+            with self.subTest(var=var):
+                self.assertRegex(root, re.escape(var) + r":\s*" + re.escape(value) + ";")
+        self.assertIn("--font-body-family: {{ hf.family }}", root)
+        self.assertIn("{% style %}", STORE_HEADER)
+        self.assertIn("'hsx-store.css' | asset_url | stylesheet_tag", STORE_HEADER)
+
+    def test_poppins_comes_from_the_heading_font(self):
+        # type_body_font stays Harmonia for the sales page; the store loads Poppins from type_header_font.
+        self.assertIn("assign hf = settings.type_header_font", STORE_HEADER)
+        self.assertNotIn("settings.type_body_font", STORE_HEADER)
+        for weight in ("'400'", "'600'", "'800'"):
+            self.assertIn("font_modify: 'weight', %s" % weight, STORE_HEADER)
+
+    def test_global_settings_keep_the_sales_page_values(self):
+        changed = V6_EDITS["config/settings_data.json"]["changed_from_v5"]
+        for key in changed:
+            with self.subTest(setting=key):
+                self.assertIsNone(SALES_PAGE_SETTINGS.match(key), key)
+        self.assertEqual(changed["product_cards_custom_badges_list"].count("BEST SELLER"), 0)
+        self.assertEqual(changed["sections.cart-drawer.settings.heading_text"], "Your cart ([count])")
+
+    def test_palette(self):
+        for colour in ("#F5B400", "#F0A000", "#FFF1C9", "#1A1A1A", "#FFF8E8", "#FFFCFA", "#5E574E", "#E31C23"):
+            self.assertIn(colour, STORE_CSS)
+        for path in V6_STORE_FILES:
+            text = read(os.path.join(ROOT, "theme", path)).lower()
+            for old in OLD_PALETTE:
+                with self.subTest(file=path, colour=old):
+                    self.assertNotIn(old.lower(), text)
+
+    def test_store_css_overrides_old_inline_colours(self):
+        # product.json's benefit list carries an inline #163f38; the store sheet wins with !important.
+        self.assertIn(".hc-product-hook,.hc-product-benefits{color:var(--hs-ink)!important}", STORE_CSS)
+
+    def test_checkout_buttons_are_branded_everywhere(self):
+        """The Ouyify (yx) buttons replace the native checkout: product page, cart drawer and cart page."""
+        for sel in ("#yx_checkout", "#yx_cart_drawer_checkout", "#yx_cart_checkout",
+                    "#yx_paypal_checkout", "#yx_paypal_checkout_drawer", "#yx_paypal_checkout_cart"):
+            with self.subTest(selector=sel):
+                self.assertIn(sel, STORE_CSS)
+        self.assertIn("--apple-pay-button-border-radius:24px!important", STORE_CSS)
+
+    def test_no_reference_prices_or_sale_badges_on_store_cards(self):
+        # The only compare-at prices are the spray's, still unsubstantiated (CLAIMS-CHECKLIST).
+        self.assertIn(".card-wrapper .price__compare-price", STORE_CSS)
+        self.assertIn(".card__badge .badge:not(.card__sale-badge)", STORE_CSS)  # sold-out badges stay
+
+    def test_menu_links_fall_back_to_tag_views(self):
+        """Range collections that aren't on the Online Store would 404; the link becomes /collections/all/<tag>."""
+        self.assertIn("link.type == 'collection_link' and link.object == blank", LINK_URL)
+        self.assertIn("routes.all_products_collection_url", LINK_URL)
+        self.assertIn("{% render 'hsx-link-url', link: link %}", STORE_HEADER)
+        self.assertIn("{% render 'hsx-link-url', link: link %}", STORE_FOOTER)
+
+    def test_home_template(self):
+        self.assertEqual(INDEX["order"], ["hero", "facts", "tasks", "products", "spotlight", "steps", "faq"])
+        for key, sec in INDEX["sections"].items():
+            with self.subTest(section=key):
+                settings = _settings_by_id(section_schema(sec["type"]))
+                self.assertEqual(value_problems(settings, sec.get("settings", {})), [])
+                for bk, b in sec.get("blocks", {}).items():
+                    self.assertEqual(value_problems(block_settings(sec["type"], b["type"]), b.get("settings", {})), [], bk)
+                self.assertEqual(sorted(sec.get("block_order", [])), sorted(sec.get("blocks", {})))
+        tasks = INDEX["sections"]["tasks"]
+        self.assertEqual([tasks["blocks"][k]["settings"]["tag"] for k in tasks["block_order"]], RANGES)
+
+    def test_theme_edits_are_valid_for_their_sections(self):
+        added = {}
+        for tpl in ("templates/product.json", "templates/collection.json", "templates/list-collections.json"):
+            for key, sec in V6_EDITS[tpl]["added"].items():
+                if key.startswith("sections.") and key.count(".") == 1:
+                    added[tpl + ":" + key] = sec
+        self.assertEqual(len(added), 4)  # hss_more, hss_hero, hss_tasks, hss_products (+ the hss_assure block)
+        for name, sec in added.items():
+            with self.subTest(section=name):
+                self.assertEqual(value_problems(_settings_by_id(section_schema(sec["type"])), sec.get("settings", {})), [])
+                for bk, b in sec.get("blocks", {}).items():
+                    self.assertEqual(value_problems(block_settings(sec["type"], b["type"]), b["settings"]), [], bk)
+        hero = V6_EDITS["templates/collection.json"]["added"]["sections.hss_hero"]
+        self.assertEqual([hero["blocks"][k]["settings"]["handle"] for k in hero["block_order"]], RANGES)
+        self.assertEqual(V6_EDITS["templates/collection.json"]["order"][0], "hss_hero")
+
+    def test_default_product_template(self):
+        prod = V6_EDITS["templates/product.json"]
+        self.assertEqual(prod["order"], ["main", "custom_liquid_UWHffT", "hss_more"])
+        order = prod["main_block_order"]
+        self.assertEqual(order.index("hss_assure"), order.index("buy_buttons") + 1)
+        self.assertIn("custom_liquid_tf4gKT", " ".join(prod["removed"]))  # the invented star rating
+        assure = strip_html(prod["added"]["sections.main.blocks.hss_assure"]["settings"]["custom_liquid"])
+        self.assertIn("Email a photo within 7 days of delivery", assure)  # the real refund policy, nothing more
+        self.assertIn("Usually ships in 1–3 business days", assure)
+        self.assertEqual(prod["changed"]["sections.main.blocks.buy_buttons.settings"]["custom_color"], "#F5B400")
+
+    def test_store_copy_passes_compliance(self):
+        scan = Compliance()
+        text = scan.scrub(json.dumps(V6_EDITS, ensure_ascii=False) + json.dumps(INDEX, ensure_ascii=False)
+                          + json.dumps(STORE_HEADER_GROUP) + json.dumps(STORE_FOOTER_GROUP, ensure_ascii=False))
+        for pattern, why in Compliance.BANNED:
+            with self.subTest(rule=why):
+                self.assertIsNone(re.search(pattern, text, flags=re.I))
+        self.assertNotIn("exclusive", V6_EDITS["newsletter_paragraph"]["text"].lower())
+        self.assertEqual(len(V6_EDITS["newsletter_paragraph"]["templates"]), 7)
+
+    def test_screenshots_exist(self):
+        shots = [n for n in os.listdir(os.path.join(ROOT, "screens")) if n.startswith("v6-")]
+        for dev in ("mobile", "desktop"):
+            with self.subTest(device=dev):
+                self.assertEqual(len([n for n in shots if n.startswith("v6-%s-" % dev)]), 17)
+
+
 class DeployDrift(unittest.TestCase):
     """Local theme files must equal what is on the Shopify theme (see theme/DEPLOYED.json).
 
@@ -1364,6 +1519,21 @@ class DeployDrift(unittest.TestCase):
                 data = json.dumps(json.loads(data), ensure_ascii=False, separators=(",", ":")).encode("utf-8")
             with self.subTest(path=path):
                 self.assertEqual(hashlib.md5(data).hexdigest(), md5)
+
+    def test_v6_files_match_the_v6_theme(self):
+        v6 = json.loads(read(MANIFEST_PATH))["v6_store_brand"]
+        for path, md5 in v6["files"].items():
+            with open(os.path.join(ROOT, "theme", path), "rb") as fh:
+                with self.subTest(path=path):
+                    self.assertEqual(hashlib.md5(fh.read()).hexdigest(), md5)
+        for path, md5 in v6["files_minified"].items():
+            if path == "note":
+                continue
+            data = json.dumps(json.loads(read(os.path.join(ROOT, "theme", path))), ensure_ascii=False,
+                              separators=(",", ":")) + "\n\n"
+            with self.subTest(path=path):
+                self.assertEqual(hashlib.md5(data.encode("utf-8")).hexdigest(), md5)
+        self.assertEqual(sorted(v6["files"]), sorted(V6_STORE_FILES + ["templates/index.json"]))
 
 
 if __name__ == "__main__":

@@ -1,0 +1,47 @@
+{%- comment -%}
+  Facts strip (v6): an ink band of short, checkable promises taken from the store's own policies.
+  No ratings, counts or guarantees beyond what the Shipping and Return policies say.
+{%- endcomment -%}
+<section class="hss hss-facts" id="hss-{{ section.id }}" aria-label="{{ section.settings.label | escape }}">
+  <div class="hss-wrap">
+    <ul role="list">
+      {%- for block in section.blocks -%}
+        <li {{ block.shopify_attributes }}>
+          {%- case block.settings.icon -%}
+            {%- when 'truck' -%}<svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M3 8.5h15v13H3zM18 13h6l4 4.5v4H18z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="9" cy="23" r="2.6" fill="#1A1A1A" stroke="currentColor" stroke-width="2"/><circle cx="23" cy="23" r="2.6" fill="#1A1A1A" stroke="currentColor" stroke-width="2"/></svg>
+            {%- when 'box' -%}<svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M4.5 10L16 4.5 27.5 10v12L16 27.5 4.5 22z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M4.5 10L16 15.5 27.5 10M16 15.5v12" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M11 20.5l3 2.5 5.5-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            {%- when 'lock' -%}<svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="6" y="13.5" width="20" height="14" rx="3" stroke="currentColor" stroke-width="2"/><path d="M10.5 13.5V10a5.5 5.5 0 0 1 11 0v3.5" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="20.5" r="2" fill="currentColor"/></svg>
+            {%- else -%}<svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M5 7.5h22v14H14l-6 5v-5H5z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M10.5 13h11M10.5 17h7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          {%- endcase -%}
+          <p style="margin:0"><strong>{{ block.settings.title }}</strong>{%- if block.settings.text != blank -%}<span>{{ block.settings.text }}</span>{%- endif -%}</p>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Facts strip",
+  "settings": [
+    { "type": "text", "id": "label", "label": "Label for screen readers", "default": "Shopping with Housueioae" }
+  ],
+  "blocks": [
+    {
+      "type": "fact",
+      "name": "Fact",
+      "settings": [
+        { "type": "select", "id": "icon", "label": "Icon", "options": [
+          { "value": "truck", "label": "Truck" },
+          { "value": "box", "label": "Checked box" },
+          { "value": "lock", "label": "Lock" },
+          { "value": "chat", "label": "Chat" }
+        ], "default": "truck" },
+        { "type": "text", "id": "title", "label": "Title" },
+        { "type": "inline_richtext", "id": "text", "label": "Text" }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [{ "name": "Facts strip" }]
+}
+{% endschema %}

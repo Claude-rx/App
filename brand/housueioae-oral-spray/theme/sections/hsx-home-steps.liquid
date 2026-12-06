@@ -1,0 +1,40 @@
+{%- comment -%} Steps (v6): numbered how-it-works cards. {%- endcomment -%}
+{%- assign s = section.settings -%}
+<section class="hss hss-sec hss-steps" id="hss-{{ section.id }}">
+  <div class="hss-wrap">
+    <div class="hss-head">
+      <div>
+        {%- if s.eyebrow != blank -%}<p class="hss-eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
+        <h2 class="hss-h2">{{ s.heading }}</h2>
+        {%- if s.text != blank -%}<p class="hss-lede">{{ s.text }}</p>{%- endif -%}
+      </div>
+    </div>
+    <ol class="hss-steps__grid">
+      {%- for block in section.blocks -%}
+        <li class="hss-step" {{ block.shopify_attributes }}>
+          <span class="hss-step__n" aria-hidden="true">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
+          <h3>{{ block.settings.title }}</h3>
+          {%- if block.settings.text != blank -%}<p>{{ block.settings.text }}</p>{%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ol>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Steps",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading" },
+    { "type": "inline_richtext", "id": "text", "label": "Text" }
+  ],
+  "blocks": [
+    { "type": "step", "name": "Step", "settings": [
+      { "type": "text", "id": "title", "label": "Title" },
+      { "type": "inline_richtext", "id": "text", "label": "Text" }
+    ] }
+  ],
+  "max_blocks": 6,
+  "presets": [{ "name": "Steps" }]
+}
+{% endschema %}

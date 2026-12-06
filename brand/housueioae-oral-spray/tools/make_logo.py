@@ -5,6 +5,8 @@ Outputs (in brand/housueioae-oral-spray/logo/):
   housueioae-logo.svg          horizontal lockup: badge + wordmark + tagline (ink on light)
   housueioae-logo-reverse.svg  the same lockup for dark/ink backgrounds
   housueioae-wordmark.svg      wordmark + tagline only (tight spaces, header on small phones)
+  housueioae-store-logo.svg    the same lockup with the store-wide tagline "EVERYDAY HOME CARE"
+  housueioae-store-logo-reverse.svg   the store lockup for dark/ink backgrounds
 
 The wordmark is Poppins ExtraBold (SIL Open Font License), converted to outlines with
 fontTools so the logo renders the same everywhere, with no font loaded.
@@ -94,6 +96,21 @@ def main(font_dir):
         svg(W, H, badge(ring=CREAM) + words(CREAM, SUN, 122, 0), "Housueioae, fresh breath pet oral care"))
     open(os.path.join(OUT, "housueioae-wordmark.svg"), "w").write(
         svg(text_w + 4, 100, words(INK, INK, 0, 0), "Housueioae, fresh breath pet oral care"))
+    # store-wide lockup: same badge and wordmark, tagline for the whole home-care range
+    s_tag, s_tag_w = text_path(f600, "EVERYDAY HOME CARE", 15.5, x=0, y=0, tracking=2.6)
+    s_tag_x = word_x + (word_w - s_tag_w) / 2 if s_tag_w < word_w else word_x
+    s_text_w = max(word_w, s_tag_w)
+
+    def store_words(ink, accent, dx, dy):
+        return (f'<g transform="translate({dx} {dy})">'
+                f'<path transform="translate({word_x} 62)" d="{word}" fill="{ink}"/>'
+                f'<path transform="translate({s_tag_x} 90)" d="{s_tag}" fill="{accent}"/></g>')
+
+    SW = 100 + 22 + s_text_w + 4
+    open(os.path.join(OUT, "housueioae-store-logo.svg"), "w").write(
+        svg(SW, H, badge() + store_words(INK, INK, 122, 0), "Housueioae, everyday home care"))
+    open(os.path.join(OUT, "housueioae-store-logo-reverse.svg"), "w").write(
+        svg(SW, H, badge(ring=CREAM) + store_words(CREAM, SUN, 122, 0), "Housueioae, everyday home care"))
     print("wrote", sorted(os.listdir(OUT)), "word width", round(word_w), "tag width", round(tag_w))
 
 

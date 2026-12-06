@@ -1,0 +1,55 @@
+{%- comment -%}
+  Spotlight (v6): a sunflower panel for one product, with its photo, a short pitch, true points,
+  its real price and a button to its page.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign p = s.product
+  assign img = s.image
+  if img == blank and p != blank
+    assign img = p.featured_media.preview_image
+  endif
+-%}
+<section class="hss hss-sec hss-spot" id="hss-{{ section.id }}">
+  <div class="hss-wrap">
+    <div class="hss-spot__box">
+      <div class="hss-spot__media">
+        {%- if img != blank -%}{{ img | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '480,720,960,1200', sizes: '(min-width: 990px) 560px, 92vw', alt: s.alt | default: p.title }}{%- endif -%}
+      </div>
+      <div class="hss-spot__copy">
+        {%- if s.eyebrow != blank -%}<p class="hss-eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
+        <h2 class="hss-h2">{{ s.heading }}</h2>
+        {%- if s.text != blank -%}<p class="hss-spot__text">{{ s.text }}</p>{%- endif -%}
+        {%- if s.points != blank -%}
+          <ul class="hss-checks" role="list">
+            {%- assign pts = s.points | split: '|' -%}
+            {%- for t in pts -%}{%- assign tt = t | strip -%}{%- if tt != blank -%}<li>{{ tt }}</li>{%- endif -%}{%- endfor -%}
+          </ul>
+        {%- endif -%}
+        <div class="hss-spot__row">
+          {%- if p != blank -%}
+            <a class="hss-btn" href="{{ p.url }}">{{ s.button_label | default: 'See the product' }}<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4.5-5L15 10l-4.5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <p class="hss-spot__price" style="margin:0">{% if p.price_varies %}From {% endif %}{{ p.price_min | money }}{%- if s.price_note != blank -%}<small>{{ s.price_note }}</small>{%- endif -%}</p>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Product spotlight",
+  "settings": [
+    { "type": "product", "id": "product", "label": "Product" },
+    { "type": "image_picker", "id": "image", "label": "Image", "info": "Defaults to the product's main photo." },
+    { "type": "text", "id": "alt", "label": "Image description" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "info": "Italic words get a white highlight." },
+    { "type": "inline_richtext", "id": "text", "label": "Text" },
+    { "type": "text", "id": "points", "label": "Points", "info": "True facts only. Separate with |" },
+    { "type": "text", "id": "button_label", "label": "Button label" },
+    { "type": "text", "id": "price_note", "label": "Note under the price" }
+  ],
+  "presets": [{ "name": "Product spotlight" }]
+}
+{% endschema %}

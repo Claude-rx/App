@@ -1,0 +1,257 @@
+{
+  "_about": "Edits made directly on theme 169200320728 (Housueioae – v6 store-wide branding) with theme_bash + jq, recorded here because those files hold large pre-existing Shrine sections that are not part of this repo. Read back from the theme on 2026-12-06. The theme files stay the source of truth; tests/test_page.py checks this record.",
+  "templates/product.json": {
+    "removed": {
+      "sections.main.blocks.custom_liquid_tf4gKT": "an invented star rating",
+      "sections.custom_liquid_F3XriG": "a section of unsupported trust claims"
+    },
+    "trimmed": {
+      "sections.custom_liquid_UWHffT": "now only the launch style that hides the native add-to-cart for the 8 launch products (the yx checkout buttons replace it)"
+    },
+    "order": [
+      "main",
+      "custom_liquid_UWHffT",
+      "hss_more"
+    ],
+    "main_block_order": [
+      "title",
+      "custom_liquid_3n3whm",
+      "price",
+      "product_product_variant_picker_block_nbkzxN",
+      "quantity_selector_4KXChJ",
+      "buy_buttons",
+      "hss_assure",
+      "description",
+      "shipping_info",
+      "returns_info",
+      "contact_info"
+    ],
+    "added": {
+      "sections.main.blocks.hss_assure": {
+        "type": "custom-liquid",
+        "settings": {
+          "custom_liquid": "<ul class=\"hss-assure\" role=\"list\"><li><svg viewBox=\"0 0 32 32\" fill=\"none\" aria-hidden=\"true\"><path d=\"M3 8.5h15v13H3zM18 13h6l4 4.5v4H18z\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"/><circle cx=\"9\" cy=\"23\" r=\"2.6\" fill=\"#FFF8E8\" stroke=\"currentColor\" stroke-width=\"2\"/><circle cx=\"23\" cy=\"23\" r=\"2.6\" fill=\"#FFF8E8\" stroke=\"currentColor\" stroke-width=\"2\"/></svg><span><strong>Usually ships in 1–3 business days,</strong> then about 10–20 business days in transit. <a href=\"/pages/shipping-policy\">Shipping policy</a></span></li><li><svg viewBox=\"0 0 32 32\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4.5 10L16 4.5 27.5 10v12L16 27.5 4.5 22z\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"/><path d=\"M4.5 10L16 15.5 27.5 10M16 15.5v12\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"/></svg><span><strong>Damaged or wrong item?</strong> Email a photo within 7 days of delivery. <a href=\"/pages/return-policy\">Return policy</a></span></li><li><svg viewBox=\"0 0 32 32\" fill=\"none\" aria-hidden=\"true\"><path d=\"M5 7.5h22v14H14l-6 5v-5H5z\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"/><path d=\"M10.5 13h11M10.5 17h7\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg><span><strong>Questions?</strong> <a href=\"mailto:support@housueioae.com\">support@housueioae.com</a> · <a href=\"tel:+15076506299\">+1 (507) 650-6299</a></span></li></ul>"
+        }
+      },
+      "sections.hss_more": {
+        "type": "hsx-home-products",
+        "settings": {
+          "eyebrow": "Keep going",
+          "heading": "More for everyday <em>home care</em>",
+          "limit": 4,
+          "button_label": "View",
+          "link_label": "See all",
+          "background": "cream"
+        }
+      }
+    },
+    "changed": {
+      "sections.main.blocks.buy_buttons.settings": {
+        "enable_custom_color": true,
+        "custom_color": "#F5B400",
+        "custom_text_color": "#1A1A1A"
+      }
+    }
+  },
+  "templates/collection.json": {
+    "order": [
+      "hss_hero",
+      "main-collection-product-grid",
+      "collage"
+    ],
+    "replaced": {
+      "main-collection-banner": "hss_hero"
+    },
+    "added": {
+      "sections.hss_hero": {
+        "type": "hsx-collection-hero",
+        "blocks": {
+          "r1": {
+            "type": "range",
+            "settings": {
+              "handle": "odor-removal",
+              "label": "Odor",
+              "title": "Odor Removal",
+              "line": "A fresher home, every day."
+            }
+          },
+          "r2": {
+            "type": "range",
+            "settings": {
+              "handle": "stain-removal",
+              "label": "Stains",
+              "title": "Stain Removal",
+              "line": "Small spills. Fresh starts."
+            }
+          },
+          "r3": {
+            "type": "range",
+            "settings": {
+              "handle": "hair-lint-removal",
+              "label": "Hair & lint",
+              "title": "Hair & Lint",
+              "line": "Less fuzz. More comfort."
+            }
+          },
+          "r4": {
+            "type": "range",
+            "settings": {
+              "handle": "mold-mildew-removal",
+              "label": "Mold & mildew",
+              "title": "Mold & Mildew",
+              "line": "Care for the overlooked."
+            }
+          }
+        },
+        "block_order": [
+          "r1",
+          "r2",
+          "r3",
+          "r4"
+        ],
+        "settings": {
+          "eyebrow": "Housueioae · Everyday home care",
+          "all_title": "Shop <em>everything</em>",
+          "all_line": "Home-care helpers for the small jobs, plus a daily breath spray for dogs.",
+          "all_label": "All"
+        }
+      }
+    }
+  },
+  "templates/list-collections.json": {
+    "order": [
+      "hss_tasks",
+      "hss_products",
+      "newsletter"
+    ],
+    "removed": {
+      "main": "the theme's plain collection list"
+    },
+    "added": {
+      "sections.hss_tasks": {
+        "type": "hsx-home-tasks",
+        "blocks": {
+          "k1": {
+            "type": "task",
+            "settings": {
+              "collection": "odor-removal",
+              "product": "clean-dinosaur-toilet-freshener",
+              "photo": 2,
+              "title": "Odor Removal",
+              "line": "A fresher home, every day.",
+              "tag": "odor-removal"
+            }
+          },
+          "k2": {
+            "type": "task",
+            "settings": {
+              "collection": "stain-removal",
+              "product": "clean-pink-cleaning-paste",
+              "photo": 2,
+              "title": "Stain Removal",
+              "line": "Small spills. Fresh starts.",
+              "tag": "stain-removal"
+            }
+          },
+          "k3": {
+            "type": "task",
+            "settings": {
+              "collection": "hair-lint-removal",
+              "product": "clean-frog-lint-roller",
+              "photo": 2,
+              "title": "Hair & Lint",
+              "line": "Less fuzz. More comfort.",
+              "tag": "hair-lint-removal"
+            }
+          },
+          "k4": {
+            "type": "task",
+            "settings": {
+              "collection": "mold-mildew-removal",
+              "product": "clean-white-fabric-mildew-stain-spray",
+              "photo": 2,
+              "title": "Mold & Mildew",
+              "line": "Care for the overlooked.",
+              "tag": "mold-mildew-removal"
+            }
+          }
+        },
+        "block_order": [
+          "k1",
+          "k2",
+          "k3",
+          "k4"
+        ],
+        "settings": {
+          "anchor": "ranges",
+          "eyebrow": "Shop by range",
+          "heading": "What needs a <em>little care?</em>",
+          "text": "Four small ranges for the jobs that come up every week. Pick one to see what's in it.",
+          "heading_tag": "h1"
+        }
+      },
+      "sections.hss_products": {
+        "type": "hsx-home-products",
+        "settings": {
+          "eyebrow": "The range",
+          "heading": "Every product, <em>one place</em>",
+          "text": "Home-care helpers for the small jobs, plus a daily breath spray for dogs.",
+          "limit": 16,
+          "button_label": "View",
+          "link_label": "See all",
+          "background": "paper"
+        }
+      }
+    }
+  },
+  "newsletter_paragraph": {
+    "templates": [
+      "cart.json",
+      "search.json",
+      "404.json",
+      "list-collections.json",
+      "page.json",
+      "article.json",
+      "blog.json"
+    ],
+    "text": "<p>Occasional emails about new products and offers. Unsubscribe anytime.</p>",
+    "replaced": "the theme's stock promise of exclusive offers"
+  },
+  "config/settings_data.json": {
+    "rule": "Every global setting that layout/hsx.liquid turns into a :root variable or reads in Liquid keeps its v5 value, so the sales page renders exactly as on v5. The store brand is applied by the :root overrides in sections/hsx-store-header.liquid, which renders only in layout/theme.liquid.",
+    "changed_from_v5": {
+      "logo": "shopify://shop_images/hsx-store-logo.png",
+      "logo_mobile": "shopify://shop_images/hsx-store-logo.png",
+      "secondary_logo": "shopify://shop_images/hsx-store-logo-reverse.png",
+      "secondary_logo_mobile": "shopify://shop_images/hsx-store-logo-reverse.png",
+      "favicon": "shopify://shop_images/hsx-mark-512.png",
+      "checkout_button_color": "#F5B400",
+      "checkout_accent_color": "#1A1A1A",
+      "product_cards_custom_badges_list": "BEST DEAL, NEW, [percentage] OFF",
+      "sections.cart-drawer.settings.heading_text": "Your cart ([count])",
+      "sections.cart-drawer.blocks.cart_items.settings.price_color": "text",
+      "sections.cart-drawer.blocks.subtotals.settings.savings_text_color": "text"
+    },
+    "why": {
+      "favicon": "v5's favicon was a green H from the old palette; the dog mark matches the sales page logo",
+      "product_cards_custom_badges_list": "'BEST SELLER' removed: the store has no sales yet",
+      "heading_text": "fixes '1 items'",
+      "price_color / savings_text_color": "'text' renders the same green as v5's 'accent-1' on the sales page (both #183f36) and ink on store pages"
+    },
+    "kept_at_v5_for_the_sales_page": [
+      "colors_*",
+      "type_body_font (harmonia_sans_n4)",
+      "heading_scale 130",
+      "heading_letter_spacing 0.6",
+      "buttons/inputs/pickers/quantity/media/card/badge/popup radii",
+      "card shadows",
+      "sale_badge_text 'SAVE [percentage]'",
+      "sale_badge_color_scheme accent-2",
+      "pickers/quantity border colour accent-1",
+      "scrollbar_thumb_color"
+    ]
+  },
+  "removed_files": {
+    "assets/hsx-stage-bundle.txt": "staging file from the v6 upload; blanked, committed, then removed with theme_bash rm + theme_commit"
+  }
+}

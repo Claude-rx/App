@@ -1,0 +1,11 @@
+{%- comment -%}
+  Prints the URL for a menu link. A collection that is not on the Online Store sales channel has a blank
+  link.object and its own URL would 404, so the link falls back to the same range as a tag view of all
+  products: /collections/all/<handle>. Every product carries its range's handle as a tag.
+  Usage: href="{% render 'hsx-link-url', link: link %}"
+{%- endcomment -%}
+{%- if link.type == 'collection_link' and link.object == blank -%}
+  {{- routes.all_products_collection_url }}/{{ link.url | split: '/' | last -}}
+{%- else -%}
+  {{- link.url -}}
+{%- endif -%}

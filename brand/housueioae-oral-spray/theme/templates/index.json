@@ -1,0 +1,293 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hsx-home-hero",
+      "blocks": {
+        "t1": {
+          "type": "tile",
+          "settings": {
+            "product": "clean-foaming-drain-cleaner",
+            "photo": 3,
+            "label": "Drains",
+            "alt": "Foaming Drain Cleaner at a bathroom sink"
+          }
+        },
+        "t2": {
+          "type": "tile",
+          "settings": {
+            "product": "clean-pet-oral-care-spray",
+            "photo": 3,
+            "label": "Pet breath",
+            "alt": "Housueioae Pet Oral Care Spray bottle and carton"
+          }
+        },
+        "t3": {
+          "type": "tile",
+          "settings": {
+            "product": "clean-dinosaur-toilet-freshener",
+            "photo": 3,
+            "label": "Toilets",
+            "alt": "Dinosaur Toilet Freshener in a toilet tank"
+          }
+        },
+        "t4": {
+          "type": "tile",
+          "settings": {
+            "product": "clean-wall-mold-stain-remover",
+            "photo": 2,
+            "label": "Walls",
+            "alt": "Wall Mold Stain Remover sprayed on a wall"
+          }
+        }
+      },
+      "block_order": [
+        "t1",
+        "t2",
+        "t3",
+        "t4"
+      ],
+      "settings": {
+        "eyebrow": "Housueioae · Everyday home care",
+        "heading": "Small jobs, sorted. <em>Every day.</em>",
+        "text": "Practical helpers for odors, stains, lint and mildew, plus a daily breath spray for your dog. Pick the job, find the fix.",
+        "button_label": "Shop all products",
+        "button_link": "/collections/all",
+        "button2_label": "Shop by task",
+        "button2_link": "#tasks",
+        "checks": "Usually ships in 1–3 business days | Damaged or wrong item? Email a photo within 7 days of delivery | Real people answer on email and phone"
+      }
+    },
+    "facts": {
+      "type": "hsx-home-facts",
+      "blocks": {
+        "f1": {
+          "type": "fact",
+          "settings": {
+            "icon": "truck",
+            "title": "Usually ships in 1–3 business days",
+            "text": "Then about 10–20 business days in transit, with tracking by email."
+          }
+        },
+        "f2": {
+          "type": "fact",
+          "settings": {
+            "icon": "box",
+            "title": "Damaged or wrong item?",
+            "text": "Email a photo within 7 days of delivery and we'll review it for a replacement or refund."
+          }
+        },
+        "f3": {
+          "type": "fact",
+          "settings": {
+            "icon": "lock",
+            "title": "Secure checkout",
+            "text": "Pay by card, Apple Pay or PayPal."
+          }
+        },
+        "f4": {
+          "type": "fact",
+          "settings": {
+            "icon": "chat",
+            "title": "Real people, real answers",
+            "text": "support@housueioae.com · +1 (507) 650-6299"
+          }
+        }
+      },
+      "block_order": [
+        "f1",
+        "f2",
+        "f3",
+        "f4"
+      ],
+      "settings": {
+        "label": "Shopping with Housueioae"
+      }
+    },
+    "tasks": {
+      "type": "hsx-home-tasks",
+      "blocks": {
+        "k1": {
+          "type": "task",
+          "settings": {
+            "collection": "odor-removal",
+            "product": "clean-dinosaur-toilet-freshener",
+            "photo": 2,
+            "title": "Odor Removal",
+            "line": "A fresher home, every day.",
+            "tag": "odor-removal"
+          }
+        },
+        "k2": {
+          "type": "task",
+          "settings": {
+            "collection": "stain-removal",
+            "product": "clean-pink-cleaning-paste",
+            "photo": 2,
+            "title": "Stain Removal",
+            "line": "Small spills. Fresh starts.",
+            "tag": "stain-removal"
+          }
+        },
+        "k3": {
+          "type": "task",
+          "settings": {
+            "collection": "hair-lint-removal",
+            "product": "clean-frog-lint-roller",
+            "photo": 2,
+            "title": "Hair & Lint",
+            "line": "Less fuzz. More comfort.",
+            "tag": "hair-lint-removal"
+          }
+        },
+        "k4": {
+          "type": "task",
+          "settings": {
+            "collection": "mold-mildew-removal",
+            "product": "clean-white-fabric-mildew-stain-spray",
+            "photo": 2,
+            "title": "Mold & Mildew",
+            "line": "Care for the overlooked.",
+            "tag": "mold-mildew-removal"
+          }
+        }
+      },
+      "block_order": [
+        "k1",
+        "k2",
+        "k3",
+        "k4"
+      ],
+      "settings": {
+        "anchor": "tasks",
+        "eyebrow": "Start with the task",
+        "heading": "What needs a <em>little care?</em>",
+        "text": "Four small ranges for the jobs that come up every week. Pick one to see what's in it."
+      }
+    },
+    "products": {
+      "type": "hsx-home-products",
+      "settings": {
+        "eyebrow": "The range",
+        "heading": "Shop <em>everything</em>",
+        "text": "Home-care helpers for the small jobs, plus a daily breath spray for dogs. Tap one for sizes, directions and details.",
+        "limit": 8,
+        "button_label": "View",
+        "link_label": "See all",
+        "background": "paper"
+      }
+    },
+    "spotlight": {
+      "type": "hsx-home-spotlight",
+      "settings": {
+        "product": "clean-pet-oral-care-spray",
+        "alt": "Housueioae Pet Oral Care Spray bottle and carton on a kitchen counter",
+        "eyebrow": "For dog people",
+        "heading": "Kissable breath in 10 seconds a day. <em>Without the brushing fight.</em>",
+        "text": "A mint-fresh daily spray made with green-tea polyphenols and a Lactobacillus ferment. Lift the lip, spray, praise.",
+        "points": "Helps freshen breath in about 10 seconds a day | No brush, no rinse | One 100 ml bottle ≈ one month of once-daily use",
+        "button_label": "See the spray",
+        "price_note": "Single bottle. Bundles and Subscribe & save on the product page."
+      }
+    },
+    "steps": {
+      "type": "hsx-home-steps",
+      "blocks": {
+        "s1": {
+          "type": "step",
+          "settings": {
+            "title": "Choose your task",
+            "text": "Odors, stains, hair and lint, or mold-related marks."
+          }
+        },
+        "s2": {
+          "type": "step",
+          "settings": {
+            "title": "Check your surface",
+            "text": "Match the product to the material and read its care directions."
+          }
+        },
+        "s3": {
+          "type": "step",
+          "settings": {
+            "title": "Make it a routine",
+            "text": "Follow the label and keep your everyday essentials close at hand."
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "settings": {
+        "eyebrow": "A simpler routine",
+        "heading": "Your home. <em>Your everyday reset.</em>",
+        "text": "No need to make cleaning complicated. Start with the task in front of you, choose the right product, and make a little room for everyday life."
+      }
+    },
+    "faq": {
+      "type": "hsx-home-faq",
+      "blocks": {
+        "q1": {
+          "type": "question",
+          "settings": {
+            "question": "How do I choose a product?",
+            "answer": "<p>Start with one of our four ranges, then check the product's intended use, material compatibility and size. Always follow the product label.</p>"
+          }
+        },
+        "q2": {
+          "type": "question",
+          "settings": {
+            "question": "Are these products suitable for every surface?",
+            "answer": "<p>Compatibility varies by product. Read the care instructions and test a small hidden area first when appropriate. Never mix household cleaning products.</p>"
+          }
+        },
+        "q3": {
+          "type": "question",
+          "settings": {
+            "question": "How long does delivery take?",
+            "answer": "<p>Orders usually take 1–3 business days to prepare, then about 10–20 business days in transit. Customs, carriers and holidays can add time. Tracking is emailed after dispatch. See our <a href=\"/pages/shipping-policy\" title=\"Shipping Policy\">Shipping Policy</a>.</p>"
+          }
+        },
+        "q4": {
+          "type": "question",
+          "settings": {
+            "question": "What if an item arrives damaged or wrong?",
+            "answer": "<p>Email support@housueioae.com with your order number and photos, preferably within 7 days of delivery. We review each case for a replacement, partial refund or full refund. We don't offer change-of-mind returns. See our <a href=\"/pages/return-policy\" title=\"Return Policy\">Return Policy</a>.</p>"
+          }
+        },
+        "q5": {
+          "type": "question",
+          "settings": {
+            "question": "How do I pay?",
+            "answer": "<p>Checkout accepts debit and credit cards, Apple Pay and PayPal. You'll see the total, including shipping, before you pay.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "q5"
+      ],
+      "settings": {
+        "eyebrow": "Good to know",
+        "heading": "A little help <em>before you start.</em>",
+        "text": "Simple answers for everyday home care.",
+        "help_heading": "A question? We're here.",
+        "email": "support@housueioae.com",
+        "phone": "+1 (507) 650-6299"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "facts",
+    "tasks",
+    "products",
+    "spotlight",
+    "steps",
+    "faq"
+  ]
+}

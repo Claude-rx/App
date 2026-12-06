@@ -1,0 +1,31 @@
+{
+  "type": "footer",
+  "name": "Housueioae store footer",
+  "sections": {
+    "hss_footer": {
+      "type": "hsx-store-footer",
+      "settings": {
+        "cta_heading": "Small jobs, sorted. <em>Every day.</em>",
+        "cta_label": "Shop all products",
+        "cta_link": "/collections/all",
+        "tagline": "Practical helpers for odors, stains, lint and mildew, and a daily breath spray for dogs. Made for the small jobs that come up every week.",
+        "badges": "Usually ships in 1–3 business days | Card · Apple Pay · PayPal | Real people on email",
+        "shop_heading": "Shop",
+        "shop_menu": "housueioae-shop",
+        "help_heading": "Help",
+        "menu": "footer",
+        "show_policies": false,
+        "contact_heading": "Talk to a real person",
+        "email": "support@housueioae.com",
+        "phone": "+1 (507) 650-6299",
+        "contact_note": "Before you order, while it's on the way, or once it's home.",
+        "company": "<p>HONGKONG CLOUDSAIL TECHNOLOGY CO., LIMITED<br>ROOM22, 11/F, CHINA UNITED PLAZA, 1008 TAI NAN WEST STREET, LAI CHI KOK, HONG KONG</p>",
+        "copyright_note": "",
+        "show_payment": true
+      }
+    }
+  },
+  "order": [
+    "hss_footer"
+  ]
+}
