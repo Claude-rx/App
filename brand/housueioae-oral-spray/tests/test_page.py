@@ -69,7 +69,7 @@ class BuildIsReproducible(unittest.TestCase):
 class TwentySectionStructure(unittest.TestCase):
     EXPECTED_ORDER = [
         "main", "ticker", "s06_problem", "s07_film_gap", "s08_mechanism", "s09_compare", "s10_vet",
-        "s11_before_after", "s12_proof", "s13_dream", "s14_how_to", "s15_guarantee", "s16_offer",
+        "s11_before_after", "s12_proof", "s13_dream", "s14_how_to", "s15_guarantee", "s15b_kit", "s16_offer",
         "s17_scarcity", "s18_reviews", "s19_faq", "s20_support", "disclaimer",
     ]
 
@@ -117,9 +117,9 @@ class HeroAndBuyBox(unittest.TestCase):
         self.assertIn("section.settings.hsx_one_time_default", snippet)
         self.assertIn("dispatchEvent(new Event('change'", snippet)
 
-    def test_gallery_has_eight_images(self):
-        for i in range(1, 9):
-            self.assertTrue(MAIN["settings"]["gallery_%d" % i].startswith("shopify://shop_images/hsx-"))
+    def test_gallery_has_ten_slides(self):
+        for i in range(1, 11):
+            self.assertTrue(MAIN["settings"]["gallery_%d" % i].startswith("shopify://shop_images/hsx-slide-%02d-" % i))
 
     def test_sticky_atc_without_fake_stars(self):
         s = MAIN["blocks"]["hsx_sticky_atc"]["settings"]
@@ -321,7 +321,7 @@ class ImageLabels(unittest.TestCase):
 
 class FAQ(unittest.TestCase):
     def test_count(self):
-        self.assertTrue(8 <= len(C.FAQS) <= 10, len(C.FAQS))
+        self.assertTrue(8 <= len(C.FAQS) <= 12, len(C.FAQS))
         self.assertEqual(len(SECTIONS["s19_faq"]["blocks"]), len(C.FAQS))
 
     def test_honest_tartar_and_brushing_answers(self):
@@ -381,13 +381,14 @@ class Compliance(unittest.TestCase):
     ALLOWED = [
         "not intended to diagnose, treat, cure, or prevent any disease",
         "daily toothbrushing is the best way to help prevent plaque and tartar buildup",
+        "not diagnosing anything",
     ]
 
     def scrub(self, text):
         text = strip_html(text)
         text = re.sub(r"\s+", " ", text)
         for phrase in self.ALLOWED:
-            text = text.replace(phrase, " ")
+            text = re.sub(re.escape(phrase), " ", text.replace("\u2019", "'"), flags=re.I)
         return text
 
     def test_no_banned_phrases(self):
@@ -424,7 +425,8 @@ class Compliance(unittest.TestCase):
     def test_mechanism_names(self):
         for text in (PAGE, COPY):
             plain = re.sub(r"\s+", " ", strip_html(text))
-            self.assertIn("Tea-Polyphenol + Oral-Probiotic Coat", plain)
+            self.assertIn("Tea + Ferment Daily Coat", plain.replace("\xa0", " ").replace("&nbsp;", " "))
+            self.assertNotIn("oral-probiotic", plain.lower())  # it's a ferment lysate, not live probiotics
             self.assertIn("Daily Film Gap", plain)
 
     def test_brand_colours(self):
@@ -575,7 +577,7 @@ class ThemeTemplate(unittest.TestCase):
     def test_schema_defaults_are_valid(self):
         """Defaults in our own sections and blocks must obey their own ranges too."""
         files = [os.path.join(ROOT, "theme", d, f) for d in ("sections", "blocks")
-                 for f in sorted(os.listdir(os.path.join(ROOT, "theme", d)))]
+                 for f in sorted(os.listdir(os.path.join(ROOT, "theme", d))) if f.endswith(".liquid")]
         for path in files:
             schema = _liquid_schema(path)
             groups = [schema] + [b for b in schema.get("blocks", []) if "settings" in b]
@@ -588,7 +590,7 @@ class ThemeTemplate(unittest.TestCase):
     def test_schema_option_labels_fit_shopify_limit(self):
         """Shopify refuses a section whose select/radio option label is over 50 characters."""
         for folder in ("sections", "blocks"):
-            for name in sorted(os.listdir(os.path.join(ROOT, "theme", folder))):
+            for name in sorted(n for n in os.listdir(os.path.join(ROOT, "theme", folder)) if n.endswith(".liquid")):
                 schema = _liquid_schema(os.path.join(ROOT, "theme", folder, name))
                 groups = [schema] + [b for b in schema.get("blocks", []) if "settings" in b]
                 for g in groups:
@@ -608,6 +610,249 @@ class ThemeTemplate(unittest.TestCase):
         self.assertEqual(value_problems(_settings_by_id(picker), {"breaks_style": "fancy"})[0][:18], "breaks_style='fanc")
 
 
+# ---------------------------------------------------------------- carousel, kit, header, bonus delivery
+
+import slides  # noqa: E402  (build/ is on sys.path)
+
+BONUS_DIR = os.path.join(ROOT, "bonuses")
+SNIPPET_PATH = os.path.join(BONUS_DIR, "order-confirmation-snippet.liquid")
+HEADER_GROUP = json.loads(read(os.path.join(ROOT, "theme", "sections", "hsx-header-group.json")))
+PDFS = ["housueioae-no-fight-spray-method.pdf", "housueioae-30-day-kiss-test-tracker.pdf",
+        "housueioae-vet-visit-ready-card.pdf", "housueioae-reward-kitchen.pdf"]
+SPRAY = 10453459697880
+VARIANT_BOTTLES = {53304116379864: 1, 53319372898520: 3, 53319380173016: 5}
+
+
+def slide_texts():
+    """Visible text of each composed slide (no rendering, no photos needed)."""
+    pages = slides.compose("/nonexistent", {"bottle": "/nonexistent/b.png", "carton": "/nonexistent/c.png"})
+    out = []
+    for doc in pages:
+        body = doc.split("<body>", 1)[1]
+        body = re.sub(r"<svg.*?</svg>", " ", body, flags=re.S)
+        out.append(re.sub(r"\s+", " ", html.unescape(strip_html(body))).strip())
+    return out
+
+
+class Carousel(unittest.TestCase):
+    """The 10 hero slides must sell on their own, honestly, with no repeated image."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.texts = slide_texts()  # compose() also asserts every review excerpt is verbatim
+
+    def test_ten_unique_slides_in_template(self):
+        """No duplicate image anywhere in the carousel: 10 slots, 10 different new files."""
+        gallery = [MAIN["settings"]["gallery_%d" % i] for i in range(1, 11)]
+        self.assertEqual(len(set(gallery)), 10)
+        self.assertEqual(gallery, ["shopify://shop_images/" + C.IMG[f"slide{i}"] for i in range(1, 11)])
+        self.assertEqual([n for n, _ in slides.SLIDES], [C.IMG[f"slide{i}"] for i in range(1, 11)])
+
+    def test_every_slide_has_alt_text(self):
+        for i in range(1, 11):
+            with self.subTest(slide=i):
+                self.assertGreater(len(C.ALT[f"slide{i}"]), 30)
+
+    def test_story_arc(self):
+        """Problem, cause, ingredients, how-to, us vs them, reviews, vets, expectations, offer."""
+        must = ["10 seconds a day", "lean in for a kiss", "Lactobacillus", "None of them",
+                "not reviews of Housueioae", "What vets agree on", "What to expect", "Fresh Breath Kit"]
+        joined = " | ".join(self.texts)
+        for phrase in must:
+            with self.subTest(phrase=phrase):
+                self.assertIn(phrase, joined)
+
+    def test_slides_pass_compliance_scan(self):
+        scan = Compliance()
+        for i, text in enumerate(self.texts, 1):
+            plain = scan.scrub(text)
+            for pattern, why in Compliance.BANNED:
+                with self.subTest(slide=i, rule=why):
+                    self.assertIsNone(re.search(pattern, plain, flags=re.I))
+
+    def test_slide_reviews_are_labelled_as_other_brands(self):
+        t = self.texts[6]
+        self.assertIn("Word-for-word Amazon and Chewy reviews", t)
+        self.assertEqual(t.count("not Housueioae"), 3)
+
+    def test_offer_slide_is_honest_about_bonuses(self):
+        t = self.texts[9]
+        self.assertIn("digital (PDF)", t)
+        self.assertNotRegex(t, r"\$\s?\d")  # no dollar value on any bonus
+
+
+class BonusKit(unittest.TestCase):
+    """The Hormozi-style kit: real, deliverable, digital, no dollar values."""
+
+    def test_four_bonuses_one_mystery(self):
+        self.assertEqual(len(C.KIT["bonuses"]), 4)
+        self.assertEqual([b["mystery"] for b in C.KIT["bonuses"]], [False, False, False, True])
+
+    def test_no_dollar_values_on_bonuses(self):
+        text = json.dumps(C.KIT, ensure_ascii=False) + " ".join(c["bonus"] for c in C.OFFER["cards"])
+        self.assertNotRegex(text, r"\$\s?\d|\bworth\b|\bvalued? at\b")
+
+    def test_mystery_bonus_is_labelled_digital(self):
+        mystery = C.KIT["bonuses"][3]
+        self.assertIn("digital", mystery["text"].lower())
+        self.assertIn("digital", C.OFFER["cards"][2]["bonus"].lower())
+        self.assertIn("no physical gift", C.KIT["note"].lower())
+
+    def test_offer_cards_name_the_bonuses_by_tier(self):
+        b1, b3, b5 = (c["bonus"] for c in C.OFFER["cards"])
+        self.assertIn("No-Fight Spray Method", b1)
+        self.assertIn("Kiss Test Tracker", b3)
+        self.assertIn("Vet-Visit Ready Card", b3)
+        self.assertIn("mystery bonus", b5)
+
+    def test_kit_section_in_template(self):
+        kit = SECTIONS["s15b_kit"]
+        self.assertEqual(kit["type"], "hsx-kit")
+        self.assertEqual(len(kit["block_order"]), 4)
+        for b in kit["blocks"].values():
+            self.assertTrue(b["settings"]["image"].startswith("shopify://shop_images/hsx-bonus-"))
+
+    def test_kiss_test_guarantee_is_off_by_default(self):
+        self.assertFalse(C.GUARANTEE_KISS_TEST)
+        self.assertNotIn("Kiss Test Guarantee", PAGE)
+
+    def test_pdfs_and_covers_exist(self):
+        for name in PDFS:
+            with self.subTest(pdf=name):
+                path = os.path.join(BONUS_DIR, name)
+                self.assertTrue(os.path.exists(path))
+                with open(path, "rb") as fh:
+                    self.assertEqual(fh.read(5), b"%PDF-")
+                self.assertTrue(os.path.exists(os.path.join(BONUS_DIR, "covers", name[:-4] + ".png")))
+        self.assertTrue(os.path.exists(os.path.join(BONUS_DIR, "covers", "housueioae-mystery-bonus-sealed.png")))
+
+    def test_pdfs_pass_compliance_scan(self):
+        try:
+            import pypdf
+        except ImportError:
+            self.skipTest("pypdf not installed")
+        scan = Compliance()
+        for name in PDFS:
+            text = " ".join(p.extract_text() or "" for p in pypdf.PdfReader(os.path.join(BONUS_DIR, name)).pages)
+            plain = scan.scrub(text)
+            for pattern, why in Compliance.BANNED:
+                with self.subTest(pdf=name, rule=why):
+                    m = re.search(pattern, plain, flags=re.I)
+                    self.assertIsNone(m, m and plain[max(0, m.start() - 60):m.end() + 60])
+            if name in PDFS[:1] + PDFS[2:3]:  # the two guides that describe what the spray does
+                with self.subTest(pdf=name, rule="tartar limit"):
+                    self.assertRegex(re.sub(r"\s+", " ", text), r"(cannot|can[’']t) remove hard tartar")
+
+
+class OrderEmailSnippet(unittest.TestCase):
+    """bonuses/order-confirmation-snippet.liquid sends the right PDFs for what was bought."""
+
+    @classmethod
+    def setUpClass(cls):
+        try:
+            import liquid
+        except ImportError:
+            raise unittest.SkipTest("python-liquid not installed (pip install python-liquid)")
+        cls.template = liquid.parse(read(SNIPPET_PATH))
+
+    def render(self, lines):
+        return self.template.render({"line_items": [{"product_id": p, "variant_id": v, "quantity": q} for p, v, q in lines]})
+
+    def links(self, out):
+        return [u.rsplit("/", 1)[1].split("?")[0] for u in re.findall(r'href="(https://cdn\.shopify\.com/[^"]+)"', out)]
+
+    def test_tiers(self):
+        one, three, five = 53304116379864, 53319372898520, 53319380173016
+        cases = [
+            ([(SPRAY, one, 1)], PDFS[:1]),
+            ([(SPRAY, one, 2)], PDFS[:1]),
+            ([(SPRAY, one, 3)], PDFS[:3]),           # 3 single bottles count as 3
+            ([(SPRAY, three, 1)], PDFS[:3]),
+            ([(SPRAY, three, 1), (SPRAY, one, 2)], PDFS),
+            ([(SPRAY, five, 1)], PDFS),
+            ([(SPRAY, 999, 1)], PDFS[:1]),           # an unknown variant counts as 1 bottle
+        ]
+        for lines, expected in cases:
+            with self.subTest(lines=lines):
+                self.assertEqual(self.links(self.render(lines)), expected)
+
+    def test_silent_without_the_spray(self):
+        self.assertEqual(self.render([(1, 2, 3)]).strip(), "")
+        self.assertEqual(self.render([]).strip(), "")
+
+    def test_variant_ids_match_the_store(self):
+        src = read(SNIPPET_PATH)
+        self.assertIn(str(SPRAY), src)
+        for vid, bottles in VARIANT_BOTTLES.items():
+            if bottles > 1:
+                self.assertRegex(src, r"variant_id == %d -?%%\}\{%%-? assign hsx_per = %d " % (vid, bottles))
+        self.assertEqual({v["id"]: v["bottles"] for v in C.VARIANTS.values()}, VARIANT_BOTTLES)
+
+    def test_links_point_at_files_we_ship(self):
+        names = self.links(self.render([(SPRAY, 53319380173016, 1)]))
+        self.assertEqual(sorted(names), sorted(PDFS))
+        for n in names:
+            self.assertTrue(os.path.exists(os.path.join(BONUS_DIR, n)))
+
+    def test_email_copy_is_honest(self):
+        out = self.render([(SPRAY, 53319380173016, 1)])
+        plain = Compliance().scrub(out)
+        for pattern, why in Compliance.BANNED:
+            with self.subTest(rule=why):
+                self.assertIsNone(re.search(pattern, plain, flags=re.I))
+        self.assertIn(C.SUPPORT_EMAIL, out)
+
+
+class SalesHeader(unittest.TestCase):
+    """The page runs on layout/hsx.liquid with its own header group, matching the sales-page brand."""
+
+    def test_template_uses_hsx_layout(self):
+        self.assertEqual(TEMPLATE.get("layout"), "hsx")
+        recipe = os.path.join(ROOT, "tools", "make_hsx_layout.sh")
+        self.assertTrue(os.access(recipe, os.X_OK))
+        self.assertIn("hsx-header-group", read(recipe))
+
+    def test_header_group_shape(self):
+        self.assertEqual(HEADER_GROUP["type"], "header")
+        self.assertEqual(HEADER_GROUP["order"], list(HEADER_GROUP["sections"]))
+        sec = HEADER_GROUP["sections"]["hsx_header"]
+        self.assertEqual(sec["type"], "hsx-header")
+        schema = _liquid_schema(os.path.join(ROOT, "theme", "sections", "hsx-header.liquid"))
+        self.assertEqual(value_problems(_settings_by_id(schema), sec["settings"]), [])
+
+    def test_nav_links_point_at_template_sections(self):
+        sec = HEADER_GROUP["sections"]["hsx_header"]
+        targets = [sec["blocks"][k]["settings"]["target"] for k in sec["block_order"]]
+        self.assertEqual(targets, [t for _, t in C.HEADER["nav"]])
+        for t in targets:
+            self.assertIn(t, SECTIONS)
+
+    def test_header_keeps_cart_drawer_hooks(self):
+        """The theme's CartDrawer looks for these; without them it throws on every page load."""
+        liquid = read(os.path.join(ROOT, "theme", "sections", "hsx-header.liquid"))
+        self.assertIn('id="cart-icon-bubble"', liquid)
+        self.assertIn("header__icons", liquid)
+        self.assertIn("data-modal=", liquid)
+
+    def test_logo_snippet_is_decorative_svg(self):
+        logo = read(os.path.join(ROOT, "theme", "snippets", "hsx-logo.liquid"))
+        self.assertIn('class="hsx-logo"', logo)
+        self.assertIn('aria-hidden="true"', logo)
+        self.assertNotIn("<title>", logo)
+
+
+class MechanismSection(unittest.TestCase):
+    def test_five_steps_and_three_ingredient_photos(self):
+        blocks = SECTIONS["s08_mechanism"]["blocks"].values()
+        steps = [b for b in blocks if b["type"] == "step"]
+        ingredients = [b for b in blocks if b["type"] == "ingredient"]
+        self.assertEqual(len(steps), 5)
+        photos = [b for b in ingredients if b["settings"].get("image")]
+        self.assertEqual(len(photos), 3)
+        for b in photos:
+            self.assertTrue(b["settings"]["image"].startswith("shopify://shop_images/hsx-ing-"))
+
+
 class DeployDrift(unittest.TestCase):
     """Local theme files must equal what is on the Shopify theme (see theme/DEPLOYED.json).
 
@@ -620,7 +865,7 @@ class DeployDrift(unittest.TestCase):
             local = os.path.join(ROOT, "theme", path)
             with open(local, "rb") as fh:
                 data = fh.read()
-            if path.startswith("templates/"):
+            if path.endswith(".json"):
                 # The theme copy is minified (Shopify stores it that way); the repo copy is pretty.
                 data = json.dumps(json.loads(data), ensure_ascii=False, separators=(",", ":")).encode("utf-8")
             with self.subTest(path=path):

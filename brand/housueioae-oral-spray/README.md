@@ -6,10 +6,10 @@ A long-form, 20-section sales page for **Housueioae Pet Tooth Cleaning Spray**. 
 |---|---|
 | Store | `1trtar-qv.myshopify.com` |
 | Product | `/products/clean-pet-oral-care-spray` (product 10453459697880) |
-| **Live theme** | **Shrine + Housueioae sales page (preview)**, `gid://shopify/OnlineStoreTheme/169191014616`. Published by the owner on 2026-12-06 |
+| **Live theme** | **Housueioae – buy-now buttons**, `gid://shopify/OnlineStoreTheme/169192325336`. Published by the owner on 2026-12-06. Holds the previous version of the page (commit `5f6da4c`) |
 | Template | `product.oral-care-spray`, **assigned to the product** (templateSuffix `oral-care-spray`), so the page is live at the product URL |
-| **Ready to publish** | **Housueioae – buy-now buttons**, `gid://shopify/OnlineStoreTheme/169192325336`, unpublished. A copy of the live theme with the buy-now buy box (below). Preview: https://1trtar-qv.myshopify.com/products/clean-pet-oral-care-spray?preview_theme_id=169192325336 |
-| Previous theme | Shrine 1.6.1 -clean, `gid://shopify/OnlineStoreTheme/169094512856`, now unpublished. It holds the same page as saved commit `8699d4eda9d10e983d2f0719f73f8e70c5d3a541` |
+| **Ready to publish** | **Housueioae – carousel, kit + header**, `gid://shopify/OnlineStoreTheme/169194127576`, unpublished. A copy of the live theme with this version: 10-slide carousel, sales-page header and logo, the No-Fight Fresh Breath Kit, the new mechanism. Preview: https://1trtar-qv.myshopify.com/products/clean-pet-oral-care-spray?preview_theme_id=169194127576 |
+| Older themes | Shrine + Housueioae sales page (preview) `169191014616` and Shrine 1.6.1 -clean `169094512856`, both unpublished |
 
 ## Find it in Shopify
 
@@ -19,21 +19,28 @@ A long-form, 20-section sales page for **Housueioae Pet Tooth Cleaning Spray**. 
 ## What's here
 
 ```
-build/content.py      single source of truth: every word, price, review and image
-build/build.py        turns content.py into the three outputs below
-theme/                every theme file we add (sections, blocks, snippets, CSS, template)
+build/content.py      single source of truth: every word, price, review, bonus and image
+build/build.py        turns content.py into the three outputs below, plus the header group and logo snippet
+build/slides.py       composes and renders the 10 hero-carousel slides (1080 canvas -> 1620 px JPG)
+build/bonuses.py      writes and renders the 4 bonus PDFs and their covers (see bonuses/README.md)
+bonuses/              the 4 PDFs, covers, sources, and order-confirmation-snippet.liquid (bonus delivery)
+logo/                 Housueioae logo, reverse logo and mark (SVG + PNG), made by tools/make_logo.py
+theme/                every theme file we add (sections, blocks, snippets, CSS, template, header group)
   templates/product.oral-care-spray.json   pretty-printed here, minified on Shopify
-  DEPLOYED.json       md5 of each file as it sits on the theme (drift check), plus the preview theme
+  sections/hsx-header-group.json           the sales header group, used only by layout/hsx.liquid
+  DEPLOYED.json       md5 of each file as it sits on the target theme (drift check)
   schemas/shrine.json snapshot of the Shrine schemas the hero uses (ids, range min/max/step, select options)
 page/index.html       standalone mobile-first page with sticky add-to-cart (CTA → product URL)
-COPY.md               the 20-section copy in reading order
+COPY.md               the 20-section copy in reading order (plus 15b, the kit)
+OFFER.md              the Hormozi offer: three offers, the one built, bonus delivery, Kiss Test option
 STRATEGY.md           avatar, promise, mechanism, proof plan, offer logic
 ART-DIRECTION.md      look, real-pack pipeline, sticker-look reject rules, key prompts
 art/kie-prompts.json  all 30 Kie.ai generations: exact prompt, settings, file, real-pack flag
 CLAIMS-CHECKLIST.md   every claim with evidence; launch blockers; reviews flagged for legal
 research/review-sources.csv   original text of the 10 category reviews
 tools/                theme recipe + image tools
-tests/test_page.py    54 checks (structure, prices, compliance, verbatim reviews, buy-now flow, Shopify validation, drift)
+tests/test_page.py    79 tests, 838 sub-checks: structure, prices, compliance (page, slides, PDFs, email),
+                      verbatim reviews, carousel, kit, email tiers, header, buy-now flow, Shopify validation, drift
 ```
 
 ## Edit, build, test
@@ -50,11 +57,25 @@ python3 build/build.py
 python3 -m unittest discover -s tests -v
 ```
 
+The email-snippet tests need `pip install python-liquid`, the PDF scan needs `pypdf`; without them those tests skip.
+
+Rebuild the carousel (needs the Kie photos and the official pack cutout; see art/kie-prompts.json) and the bonuses:
+
+```bash
+python3 build/slides.py PHOTO_DIR PACK_RGBA OUT_DIR
+```
+
+```bash
+python3 build/bonuses.py
+```
+
 Edit copy only in `build/content.py`, then rebuild. The tests fail in each of these cases:
 - the outputs are stale;
 - a section, price or call to action goes missing;
 - a banned claim appears, such as an invented rating, "vet recommended", cure/treat/prevent/dissolve, a fake guarantee or fake scarcity;
-- a review quote stops being word for word;
+- a review quote stops being word for word (also enforced inside `build/slides.py` for slide 7);
+- a slide, bonus PDF or the order email trips the same banned-claim scan, a bonus gets a dollar value, or the mystery bonus stops saying it's digital;
+- the email snippet would send the wrong guides for an order;
 - a template value would fail Shopify's validation: unknown setting, select value not in its options, or a range value outside min/max or **off its step** (Shopify refuses the whole template for one bad value);
 - the local theme files no longer match what's deployed.
 
@@ -64,14 +85,16 @@ Edit copy only in `build/content.py`, then rebuild. The tests fail in each of th
 
 | Section | Used for |
 |---|---|
+| `hsx-header` | Sales-page header (logo, two-line announcement, section nav, cart, Buy now), in `hsx-header-group.json` |
 | `hsx-story` | Problem, film gap, vet, dream, scarcity |
 | `hsx-ticker` | Ticker strip |
-| `hsx-mechanism` | Solution mechanism |
+| `hsx-mechanism` | Solution mechanism: 5 numbered steps, then ingredient cards with photos |
 | `hsx-compare` | Comparison table |
 | `hsx-before-after` | Before / after |
 | `hsx-proof` | Proof |
 | `hsx-steps` | Usage steps |
 | `hsx-guarantee` | Our promise |
+| `hsx-kit` | 15b, the No-Fight Fresh Breath Kit: 4 bonus covers by tier (one sealed mystery bonus) |
 | `hsx-offer` | Offer cards |
 | `hsx-reviews` | Reviews |
 | `hsx-faq` | FAQ, with FAQPage schema |
@@ -82,7 +105,32 @@ All copy is in editable settings and blocks.
 
 **Hero: `sections/hsx-main-product.liquid`.** It is generated *on the theme* from Shrine's `main-product.liquid` by `tools/make_main_product.sh`. The recipe reproduces the deployed file byte for byte (verified with md5).
 - **Native Shrine blocks kept:** quantity-break picker, buy buttons, collapsible rows, sticky bar.
-- **Added:** `hsx-pdp-intro` and `hsx-pdp-assurance` blocks, an 8-image gallery (`hsx-gallery`), and `hsx-one-time-default`.
+- **Added:** `hsx-pdp-intro` and `hsx-pdp-assurance` blocks (with a free-bonus line), a 10-image gallery (`hsx-gallery`), and `hsx-one-time-default`.
+
+**Layout and header: `layout/hsx.liquid`.** Generated on the theme from `layout/theme.liquid` by `tools/make_hsx_layout.sh`: the only change is `{% sections 'header-group' %}` becoming `{% sections 'hsx-header-group' %}`. The template sets `"layout": "hsx"`, so only this page gets the sales header; the rest of the store keeps its own. The header is sticky (the announcement bar scrolls away, the logo row stays), its nav links scroll to the template sections, and it carries the hooks Shrine's cart drawer expects (`#cart-icon-bubble` inside `.header__icons`, with a `form[data-modal]`). That also fixes a JavaScript error the store's own header throws on every page.
+
+## Hero carousel (10 slides)
+
+Built to sell on its own: a shopper who only swipes the gallery sees the whole argument. Every slide is a new image; none repeats another or an older one.
+
+| # | File | Job |
+|---|---|---|
+| 1 | `hsx-slide-01-kissable-breath` | Promise: kissable breath in 10 seconds a day; the three ingredients; no brush, no rinse, no fight |
+| 2 | `hsx-slide-02-kiss-distance` | Problem: holding your breath when they lean in |
+| 3 | `hsx-slide-03-film-gap` | Cause: the Daily Film Gap, the soft film that forms after every meal and holds the smell |
+| 4 | `hsx-slide-04-whats-inside` | Mechanism: green tea, Lactobacillus ferment, mint, with the real pack |
+| 5 | `hsx-slide-05-lift-spray-praise` | How to use: lift, spray, praise, about 10 seconds at dinner; the free method for fussy dogs |
+| 6 | `hsx-slide-06-compare` | Us vs them: the spray vs toothbrush, dental chews and water additives; none removes hard tartar |
+| 7 | `hsx-slide-07-reviews` | Three verbatim category reviews, labelled as other brands' |
+| 8 | `hsx-slide-08-vets-agree` | What AAHA and AVMA say about daily care, and where the spray fits |
+| 9 | `hsx-slide-09-what-to-expect` | Honest timeline, including what no spray can do |
+| 10 | `hsx-slide-10-kit` | The offer: tiers and the free kit, digital bonuses stated |
+
+Photos are Kie.ai scenes (art/kie-prompts.json); the product is always the real pack cutout. Alt text lives in `build/content.py` (`ALT["slide1"]`…).
+
+## Bonuses and delivery
+
+The offer (OFFER.md) adds the **No-Fight Fresh Breath Kit**: four digital PDFs in `bonuses/`, uploaded to Shopify Files. 1 bottle: the No-Fight Spray Method. 3 bottles: plus the 30-Day Kiss Test Tracker and the Vet-Visit Ready Card. 5 bottles: plus the sealed mystery bonus (The Reward Kitchen). No dollar values anywhere. The links reach buyers through `bonuses/order-confirmation-snippet.liquid`, which the owner pastes into two notification templates (OFFER.md, "Delivery").
 
 **Store integrations to know about.** `snippets/buy-buttons.liquid` renders the store's own widgets:
 - **`yx-sub-14dkw9`** is the subscription checkbox. It is pre-ticked by default and updates the quantity-break prices.
@@ -102,7 +150,7 @@ The only write path to the theme is the Shopify MCP `theme_bash`. Edits stay pen
 
 1. Upload each changed file with a quoted heredoc (`cat > path <<'HSXEOF' … HSXEOF`).
 2. Upload the template **minified**, exactly as `json.dumps(tpl, ensure_ascii=False, separators=(',', ':'))`, with no trailing newline.
-3. Check `md5sum` on the theme against the local md5, then update `theme/DEPLOYED.json`.
+3. Check `md5sum` on the theme against the local md5, then update `theme/DEPLOYED.json` (the drift test checks it).
 4. Run `theme_commit`.
 5. Run `theme_publish` only with the owner's explicit approval.
 
@@ -110,7 +158,9 @@ The only write path to the theme is the Shopify MCP `theme_bash`. Edits stay pen
 1. `stagedUploadsCreate` (`httpMethod: PUT`), then `curl -X PUT -H 'Content-Type: text/plain' --data-binary @file <signed url>`.
 2. `themeFilesUpsert` with a `URL` body. Sections, snippets and CSS can go straight to their path.
 3. **Templates:** upsert to `assets/<name>.txt` first, then `themeFilesCopy` into `templates/`. A URL upsert that fails validation finishes silently with no file and no error; `themeFilesCopy` returns the real validation messages.
-4. Check `checksumMd5` on every file. Shopify re-serialises templates on save, so the template's checksum there differs from the uploaded bytes (both are in DEPLOYED.json).
+4. Section groups (`sections/*.json`) go the same way as templates: staged asset, then `themeFilesCopy`.
+5. Check `checksumMd5` on every file. Shopify re-serialises templates on save, so the template's checksum there differs from the uploaded bytes (both are in DEPLOYED.json).
+6. Remove the staging assets afterwards. `themeFilesDelete` is blocked for this connection, and `theme_bash` can't see GraphQL-written files, so write the same path with `theme_bash`, commit, then `rm` it and commit again.
 
 **Sandbox notes**
 - There is no python or node on the theme; only sed, awk and jq.
@@ -126,6 +176,8 @@ The only write path to the theme is the Shopify MCP `theme_bash`. Edits stay pen
 See ART-DIRECTION.md for how to generate the image first.
 
 ## Launch: owner decisions needed
+
+0. **This version:** check the preview link above, then publish **Housueioae – carousel, kit + header** (or ask Claude to, with a clear yes). Paste the bonus email snippet first (OFFER.md, "Delivery"), so the first buyers get their guides.
 
 1. **Clean the default template.** The store's current product page already shows invented "4.8/5" and "2,700+ sold" figures, and the preview theme inherited them. The live theme also has saved, unpublished edits from before this work:
    - `templates/product.json` hardcodes invented star ratings and "sold" counts on about 20 products;

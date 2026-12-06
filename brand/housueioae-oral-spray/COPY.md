@@ -3,7 +3,7 @@
 Live product (CTA URL): https://1trtar-qv.myshopify.com/products/clean-pet-oral-care-spray
 
 ## 1. Hero image
-Gallery, in order: hsx-hero-kitchen.jpg, hsx-spray-in-hand.jpg, hsx-kiss-sofa.jpg, hsx-pack-plinth.jpg, hsx-ingredients.jpg, hsx-step-1-lift.jpg, hsx-offer-3-bottles.jpg, hsx-pack-white.jpg. Lead image: the real pack on linen in a sunlit kitchen.
+Gallery, in order: hsx-slide-01-kissable-breath.jpg, hsx-slide-02-kiss-distance.jpg, hsx-slide-03-film-gap.jpg, hsx-slide-04-whats-inside.jpg, hsx-slide-05-lift-spray-praise.jpg, hsx-slide-06-compare.jpg, hsx-slide-07-reviews.jpg, hsx-slide-08-vets-agree.jpg, hsx-slide-09-what-to-expect.jpg, hsx-slide-10-kit.jpg. Lead image: the real pack on linen in a sunlit kitchen.
 
 ## 2. Headline
 **Kissable breath in 10 seconds a day. Without the brushing fight.**
@@ -11,43 +11,46 @@ Gallery, in order: hsx-hero-kitchen.jpg, hsx-spray-in-hand.jpg, hsx-kiss-sofa.jp
 Eyebrow: Housueioae · Pet Tooth Cleaning Spray · 100 ml
 
 ## 3. Summary
-A mint-fresh daily spray made with green-tea polyphenols and an oral-probiotic ferment. Lift the lip, spray, praise. Then stop holding your breath when your dog leans in for a kiss.
+A mint-fresh daily spray made with green-tea polyphenols and a Lactobacillus ferment. Lift the lip, spray, praise. Then stop holding your breath when your dog leans in for a kiss.
 
 ## 4. Key benefits with guarantee
 - **Helps freshen stinky breath** in about 10 seconds a day
 - **No brush, no rinse, no wrestling match.** Just lift, spray, praise
-- **Tea polyphenols + oral-probiotic ferment** for daily oral care
+- **Tea polyphenols + Lactobacillus ferment** for daily oral care
 - **One 100 ml bottle ≈ one month** of once-daily use
+- **Free with every order:** the No-Fight Spray Method, a 14-day plan for fussy dogs
 
-**Our promise:** if your order arrives damaged or incorrect, email us and we'll make it right.
+**Our promise:** damaged, leaking or wrong? Send a photo within 7 days of delivery and we'll make it right.
 
 _Made for daily breath care between brushing and vet visits. It can't remove hard tartar, and we'll always tell you so._
 
 ## 5. Call to action with offer
 Picker title: CHOOSE YOUR ROUTINE
 
-- **1 Bottle**: $29.99 (was $37.49) · 1-month supply · $1.00/day
-- **3 Bottles**: $59.98 (was $112.47) · 3-month routine · $0.67/day
-- **5 Bottles**: $89.97 (was $187.45) · Best value · $0.60/day
+- **1 Bottle**: $29.99 (was $37.49) · $1.00/day · free guide
+- **3 Bottles**: $59.98 (was $112.47) · $0.67/day · 3 free guides
+- **5 Bottles**: $89.97 (was $187.45) · $0.60/day · guides + mystery bonus
 - **Subscribe & save 20%**: delivered every 30 days · cancel anytime
 
 CTA: **Add to cart**
 
 Under the button:
 - Ships in 1–3 business days, then an estimated 10–20 business days in transit
-- Arrived damaged or incorrect? We'll make it right
+- Free digital guides by email with every order
+- Arrived damaged, leaking or wrong? We'll make it right
 - Questions before you buy? support@housueioae.com
 
 Accordions:
+- **Free guides with your order**: **Every order:** The No-Fight Spray Method, a 14-day plan from first sniff to the 10-second ritual. **3 bottles:** also the 30-Day Kiss Test Tracker and the Vet-Visit Ready Card. **5 bottles:** everything, plus a mystery bonus. All are digital PDFs, sent by email after you order.
 - **What's inside**: Camellia Sinensis Leaf Extract (tea polyphenols), Lactobacillus Ferment Lysate, menthol, water, glycerin, sorbitol, PEG-40 Hydrogenated Castor Oil, erythritol, sodium benzoate, flavor, sodium saccharin, disodium EDTA.
 
 100 ml / 3.38 fl oz. Fragrance of mint.
 - **How to use**: Once a day: gently lift your pet's lip and give 1–2 sprays along the teeth and gumline. Praise or reward. About 10 seconds. One bottle lasts about a month of typical once-daily use.
 - **Shipping & delivery**: Orders are processed in 1–3 business days, then take an estimated 10–20 business days in transit. We'll email you when your order ships.
-- **Returns & order issues**: If your order arrives damaged or incorrect, email support@housueioae.com with your order number and a photo and we'll make it right. Change-of-mind returns are not generally accepted, subject to your rights under applicable law.
+- **Returns & order issues**: If your order arrives damaged, leaking or incorrect, email support@housueioae.com within 7 days of delivery with your order number and a photo and we'll make it right with a replacement or a refund. Change-of-mind returns are not generally accepted, subject to your rights under applicable law.
 - **Need help?**: Email support@housueioae.com or call +1 (507) 650-6299.
 
-Ticker: Once a day | About 10 seconds | Tea polyphenols | Oral-probiotic ferment | Mint fresh | 100 ml ≈ 1 month | No brush, no rinse
+Ticker: Once a day | About 10 seconds | Tea polyphenols | Lactobacillus ferment | Mint fresh | 100 ml ≈ 1 month | No brush, no rinse
 
 ## 6. State the problem clearly
 _The moment you know too well_
@@ -86,18 +89,26 @@ Image: hsx-daily-film.jpg (labelled "Illustrative photo")
 ## 8. Detail the solution mechanism
 _How the daily spray works_
 
-### The Tea-Polyphenol + Oral-Probiotic Coat.
+### The Tea + Ferment Daily Coat.
 
-1–2 sprays leave a light, mint-fresh coat over teeth and gums. Once a day, every day, including the days a brush never would. No brushing, no rinsing, nothing to measure.
+Here's exactly what happens in those 10 seconds, step by step, and why it has to happen every day.
 
-- **Camellia Sinensis Leaf Extract** (Key ingredient): Green-tea leaf extract, a source of tea polyphenols. The tea half of the daily coat.
-- **Lactobacillus Ferment Lysate** (Key ingredient): A ferment made from Lactobacillus, a probiotic family of bacteria. The oral-probiotic half of the coat.
-- **Menthol + flavor** (Freshness): The fresh-mint note behind the Fragrance of Mint on the carton. You'll notice it at the next kiss.
+1. **Spray where the film builds**: 1–2 sprays along the teeth and gumline, from the side of the mouth. That's where the daily film collects, and where a brush would have to go.
+2. **Tea polyphenols join the coat**: Green-tea leaf extract (Camellia sinensis) is a natural source of tea polyphenols, plant compounds that are a familiar part of oral-care formulas.
+3. **The ferment completes it**: Lactobacillus ferment lysate is made by fermenting Lactobacillus, a probiotic family of bacteria. The bottle holds the ferment, not live bacteria.
+4. **Fresh at kiss distance**: Menthol and mint flavor give the clean, fresh feel you notice the next time they lean in.
+5. **Again tomorrow**: Film starts forming again soon after every meal, so the coat goes on every day. Tie it to dinner and it takes about 10 seconds.
+
+What's in every spray:
+
+- **Camellia Sinensis Leaf Extract** (Key ingredient): Green-tea leaf extract, a source of tea polyphenols. The tea half of the daily coat. (photo: hsx-ing-green-tea.jpg)
+- **Lactobacillus Ferment Lysate** (Key ingredient): A ferment made from Lactobacillus, a probiotic family of bacteria. The ferment half of the daily coat. (photo: hsx-ing-lactobacillus-ferment.jpg)
+- **Menthol + flavor** (Freshness): The fresh-mint note behind the Fragrance of Mint on the carton. You'll notice it at the next kiss. (photo: hsx-ing-mint-menthol.jpg)
 - **Glycerin, sorbitol + erythritol** (Texture): Help the fine mist feel smooth and taste lightly sweet, so the daily spray is easier to accept.
 
 Full ingredient list: Camellia Sinensis Leaf Extract (tea polyphenols), Lactobacillus Ferment Lysate, menthol, water, glycerin, sorbitol, PEG-40 Hydrogenated Castor Oil, erythritol, sodium benzoate, flavor, sodium saccharin, disodium EDTA.
 
-**Is green tea a brand-new idea?** No. What's different is the ritual: one named daily formula, every ingredient on this page, and a 10-second routine built for dogs who won't be brushed.
+**What it can't do:** remove hard tartar, replace brushing, or replace your vet. **What it does:** helps freshen breath and keeps daily oral care going on the days a brush never happens.
 
 CTA: **Start the daily coat** · From about $0.60 a day
 
@@ -190,20 +201,35 @@ Tips: Let them sniff the bottle first · Spray from the side, not straight in ·
 CTA: **Start the 10-second ritual**
 
 ## 15. Our promise (real policy)
-Seal: We make it right
+Seal: Promises we keep
 _Our promise_
 
-### If something's wrong with your order, we'll make it right.
+### Two promises we'll actually keep.
 
-Every order is packed with care, but parcels travel a long way to reach you. If your spray arrives damaged, leaking, or isn't what you ordered, email support@housueioae.com with your order number and a photo, and we'll sort it out with you.
+Plenty of brands bury their promises in small print. We'd rather make two we can keep every single time, and tell you plainly what they cover.
 
 Not sure it's right for your pet? Ask us before you order. We'll give you an honest answer, even if that answer is "not this one."
 
-- **Damaged in transit?** Send a photo and we'll make it right.
-- **Wrong item?** Tell us and we'll fix it.
+- **The Make-It-Right Promise** Arrives damaged, leaking or wrong? Email a photo within 7 days of delivery and we'll make it right with a replacement or a refund.
+- **The No-Fight Help Promise** Dog won't take the spray? Email support@housueioae.com and tell us what happens at spray time. We'll coach you through the No-Fight Method, one-on-one.
 - **Questions first?** Real answers at support@housueioae.com or +1 (507) 650-6299.
 
 Small print: Change-of-mind returns are not generally accepted. This doesn't affect any rights you have under applicable law.
+
+## 15b. The bonus kit (Hormozi value stack, see OFFER.md)
+_Free with your order_
+
+### The No-Fight Fresh Breath Kit.
+
+The spray takes 10 seconds. These guides make sure those 10 seconds actually happen, every day, without a fight.
+
+- **The No-Fight Spray Method** [Every order] For “my dog will never let me”: A 14-day plan from first sniff to a calm 10-second ritual, with a fix for every reaction: sneezing, running off, clamped mouths. (cover: hsx-bonus-no-fight-method.jpg)
+- **The 30-Day Kiss Test Tracker** [3 & 5 bottles] For “I'll forget” and “is it working?”: A printable fridge chart. Tick the spray at dinner, score the kiss test, and watch the habit stick. (cover: hsx-bonus-kiss-test-tracker.jpg)
+- **The Vet-Visit Ready Card** [3 & 5 bottles] For “am I missing something?”: A 30-second lip-lift check, the signs that mean call your vet (from the AVMA), and what to ask at your next dental exam. (cover: hsx-bonus-vet-visit-card.jpg)
+- **The mystery bonus** [5 bottles] Sealed until you order: A digital surprise that makes spray time the best part of dinner. Revealed in your order email. (cover: hsx-bonus-mystery.jpg)
+
+Small print: Every bonus is a digital PDF, sent by email after you order. There's no physical gift in the box.
+CTA: **Choose your routine**
 
 ## 16. Irresistible offer with real timing
 _Choose your routine_
@@ -212,9 +238,9 @@ _Choose your routine_
 
 One bottle covers about a month of once-daily use. Bundles bring the daily cost down.
 
-- **1 Bottle** · Try the ritual · $29.99 (was $37.49) · about $1.00/day · 100 ml bottle; About 30 days of once-daily use · button: Get 1 bottle
-- **3 Bottles** [3-month routine] · Buy 2, get 1 free · $59.98 (was $112.47) · about $0.67/day · Covers about 3 months; Your next bottle is home before the last runs out · button: Get the 3-month routine
-- **5 Bottles** [Best value] · Buy 3, get 2 free · $89.97 (was $187.45) · about $0.60/day · Covers about 5 months, or two dogs for about 10 weeks; Lowest price per bottle · button: Get 5 bottles
+- **1 Bottle** · Try the ritual · $29.99 (was $37.49) · about $1.00/day · 100 ml bottle; About 30 days of once-daily use · Free: The No-Fight Spray Method (PDF) · button: Get 1 bottle
+- **3 Bottles** [3-month routine] · Buy 2, get 1 free · $59.98 (was $112.47) · about $0.67/day · Covers about 3 months; Your next bottle is home before the last runs out · Free: Method + Kiss Test Tracker + Vet-Visit Ready Card · button: Get the 3-month routine
+- **5 Bottles** [Best value] · Buy 3, get 2 free · $89.97 (was $187.45) · about $0.60/day · Covers about 5 months, or two dogs for about 10 weeks; Lowest price per bottle · Free: all 3 guides + the mystery bonus (digital) · button: Get 5 bottles
 
 Prefer it on autopilot? **Subscribe & save 20%**: delivered every 30 days, cancel anytime. Choose Subscribe & save above.
 
@@ -278,7 +304,7 @@ The carton shows dogs and a cat, but our launch routine is made with dogs in min
 It's a no-rinse spray, so a small amount is swallowed in normal use. Use as directed: 1–2 sprays, once a day. If your pet has a health condition or shows any upset stomach, stop and ask your vet.
 
 **Why $29.99 when some sprays cost $6–$15?**
-Fair question. You're paying for a named daily formula (tea polyphenols plus an oral-probiotic ferment) with every ingredient listed on this page, a 100 ml bottle sized for a month of daily use, and a real team behind it. With bundles or Subscribe & save, it comes to about 60–80 cents a day.
+Fair question. You're paying for a named daily formula (tea polyphenols plus a Lactobacillus ferment) with every ingredient listed on this page, a 100 ml bottle sized for a month of daily use, and a real team behind it. With bundles or Subscribe & save, it comes to about 60–80 cents a day.
 
 **How long does one bottle last?**
 About one month of typical once-daily use for one dog. Bigger dogs or two-dog homes will go through it faster, which is what the 3- and 5-bottle routines are for.
@@ -286,8 +312,14 @@ About one month of typical once-daily use for one dog. Bigger dogs or two-dog ho
 **How long does shipping take?**
 Orders are processed in 1–3 business days, then take an estimated 10–20 business days in transit. We'll email you when your order ships. If you don't want a gap in the routine, the 3-month routine keeps a bottle ready.
 
+**What are the free guides and the mystery bonus?**
+Every order includes The No-Fight Spray Method, a 14-day plan for dogs who resist. The 3-bottle routine adds the 30-Day Kiss Test Tracker and the Vet-Visit Ready Card. The 5-bottle routine adds a mystery bonus too. They're all digital PDFs, sent by email after you order, so there's no physical gift in the box.
+
+**My dog won't take the spray. Now what?**
+Start with the No-Fight Spray Method that comes with your order: it goes from sniffing the bottle to the full ritual in small, rewarded steps. Still stuck? Email support@housueioae.com with your dog's age and what happens at spray time, and we'll help you one-on-one. If your dog seems unwell after a spray, stop and call your vet.
+
 **What if my order arrives damaged or wrong?**
-Email support@housueioae.com with your order number and a photo and we'll make it right. Change-of-mind returns are not generally accepted, subject to your rights under applicable law.
+Email support@housueioae.com within 7 days of delivery with your order number and a photo and we'll make it right. Change-of-mind returns are not generally accepted, subject to your rights under applicable law.
 
 **How does Subscribe & save work?**
 Choose Subscribe & save at the top of the page for 20% off. A new delivery is sent every 30 days, and you can cancel anytime: just email support@housueioae.com.

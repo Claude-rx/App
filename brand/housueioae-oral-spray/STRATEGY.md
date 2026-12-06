@@ -23,7 +23,7 @@
 ## The mechanism story
 
 - **The problem has a name: the Daily Film Gap.** Soft film builds along the gumline every day, but care happens once a week or never. That gap is where the breath lives, and left alone the film can harden into tartar, which is a job for the vet.
-- **The fix has a name: the Tea-Polyphenol + Oral-Probiotic Coat.** A once-daily, mint-fresh mist with green-tea leaf extract and a Lactobacillus ferment, applied in a 10-second lift-spray-praise ritual. It reaches the gap on the days a brush never would.
+- **The fix has a name: the Tea + Ferment Daily Coat.** A once-daily, mint-fresh mist with green-tea leaf extract and a Lactobacillus ferment, applied in a 10-second lift-spray-praise ritual. It reaches the gap on the days a brush never would. (The brief's name, "Tea-Polyphenol + Oral-Probiotic Coat", was dropped on 2026-12-06: the ingredient is a Lactobacillus ferment lysate, not live bacteria, so "probiotic" would overstate it.)
 - The differentiator is **ritual plus transparency**: every ingredient is on the page, and the limits are stated plainly. The page never claims a superior ingredient.
 
 ## The proof plan (with 0 orders, honestly)
@@ -50,18 +50,20 @@
 
 | # | Section | Job |
 |---|---|---|
-| 1–5 | Hero: gallery, headline, summary, benefits plus promise, offer picker and payment buttons (card, Apple Pay, PayPal) | Promise, mechanism tease, price per day, shipping truth above the fold |
+| 0 | Sales header | Logo, two-line announcement (free guide, buy 2 get 1), section nav, cart, Buy now |
+| 1–5 | Hero: 10-slide carousel, headline, summary, benefits plus promise and free-bonus line, offer picker and payment buttons (card, Apple Pay, PayPal) | The carousel alone tells the whole story (problem, cause, ingredients, how-to, us vs them, reviews, vets, expectations, offer); price per day, shipping truth above the fold |
 | 6 | Problem | The kiss-distance flinch and the brushing fight |
 | 7 | Problem mechanism | The Daily Film Gap |
-| 8 | Solution mechanism | The Tea-Polyphenol + Oral-Probiotic Coat, with the full ingredient list |
+| 8 | Solution mechanism | The Tea + Ferment Daily Coat: 5 numbered steps from dinner to kiss distance, then ingredient cards with photos and the full ingredient list |
 | 9 | Why others fall short | Brush, chews, water additives and spray, with "removes hard tartar: no" for all |
 | 10 | Why it works | Vet-informed, AVMA/AAHA cited |
 | 11 | Before / after | Illustrative flinch → lean-in |
 | 12 | Proof | Label facts, company, support |
 | 13 | Dream outcome | Face-to-fur, every single day |
 | 14 | Usage | Lift. Spray. Praise. |
-| 15 | Promise | The real damaged-or-wrong-order policy |
-| 16 | Offer | Three cards, subscription line, honest timing |
+| 15 | Promise | The real damaged-or-wrong-order policy, plus the No-Fight Help Promise |
+| 15b | The kit | The No-Fight Fresh Breath Kit: four digital bonuses by tier, each answering a named objection (OFFER.md) |
+| 16 | Offer | Three cards, each naming its free bonuses; subscription line, honest timing |
 | 17 | Scarcity | The years, not the stock (senior-dog angle) |
 | 18 | Reviews | Category reviews, labelled |
 | 19 | FAQ | 10 objections from the persona (tartar, brushing, fussy dogs, cats, swallowing, price, duration, shipping, damage, subscription) |

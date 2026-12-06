@@ -3,7 +3,7 @@
 # Run inside the theme root (e.g. via Shopify theme_bash). Keeps every native product block
 # (variant picker / quantity breaks, buy buttons, sticky ATC, the store's yx subscription
 # widget and itcs pay buttons rendered by snippets/buy-buttons.liquid) and swaps the
-# product-media gallery for the editable hsx-gallery snippet (8 image pickers).
+# product-media gallery for the editable hsx-gallery snippet (10 image pickers).
 # Also renders hsx-one-time-default, which starts the hero on one-time purchase
 # (the store's yx widget is pre-ticked by default), behind a section checkbox.
 set -e
@@ -21,7 +21,7 @@ awk 'BEGIN{b=0;s=0;sc=0}
 sc==1 && b==0 && /"blocks": \[/ {print "    { \"type\": \"hsx-pdp-intro\" },"; print "    { \"type\": \"hsx-pdp-assurance\" },"; b=1; next}
 sc==1 && b==1 && s==0 && /"settings": \[/ {
   print "    { \"type\": \"header\", \"content\": \"Housueioae gallery\" },";
-  for(i=1;i<=8;i++) printf "    { \"type\": \"image_picker\", \"id\": \"gallery_%d\", \"label\": \"Gallery image %d\" },\n", i, i;
+  for(i=1;i<=10;i++) printf "    { \"type\": \"image_picker\", \"id\": \"gallery_%d\", \"label\": \"Gallery image %d\" },\n", i, i;
   print "    { \"type\": \"checkbox\", \"id\": \"hsx_one_time_default\", \"label\": \"Start with one-time purchase selected\", \"info\": \"Recommended. Shoppers tick Subscribe & save themselves.\", \"default\": true },";
   s=1}' $f > $f.tmp && mv $f.tmp $f
 grep -q "render 'hsx-gallery'" $f && grep -q "render 'hsx-one-time-default'" $f && grep -q '"hsx_one_time_default"' $f && echo "hsx-main-product.liquid OK"

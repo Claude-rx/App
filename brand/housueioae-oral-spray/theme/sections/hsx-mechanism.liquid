@@ -1,30 +1,57 @@
 {{ 'hsx-pdp.css' | asset_url | stylesheet_tag }}
 {%- assign s = section.settings -%}
-<section id="hsx-{{ section.id }}" class="hsx hsx--{{ s.scheme }} hsx-pad">
+<section id="hsx-{{ section.id }}" class="hsx hsx--{{ s.scheme }} hsx-pad" aria-label="{{ s.heading | strip_html | escape }}">
   <div class="hsx-wrap">
     <div class="hsx-head hsx-center">
       {%- if s.eyebrow != blank -%}<p class="hsx-eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
       {%- if s.heading != blank -%}<h2 class="hsx-h2">{{ s.heading }}</h2>{%- endif -%}
       {%- if s.lead != blank -%}<p class="hsx-lead">{{ s.lead }}</p>{%- endif -%}
     </div>
-    <div class="hsx-mech">
-      <div class="hsx-media" style="aspect-ratio: 1 / 1">
-        {%- if s.image != blank -%}
-          {{ s.image | image_url: width: 1400 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 42vw, 100vw', widths: '500, 750, 1000, 1400', alt: s.image.alt }}
-        {%- else -%}
-          {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+
+    {%- assign step_n = 0 -%}
+    {%- capture steps -%}
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'step' -%}
+          {%- assign step_n = step_n | plus: 1 -%}
+          <li class="hsx-mstep" {{ block.shopify_attributes }}>
+            <span class="hsx-mstep__n" aria-hidden="true">{{ step_n }}</span>
+            <h3 class="hsx-mstep__t">{{ block.settings.title }}</h3>
+            <p class="hsx-mstep__d">{{ block.settings.text }}</p>
+          </li>
         {%- endif -%}
-      </div>
-      <div>
-        <div class="hsx-ingr">
-          {%- for block in section.blocks -%}
-            <div class="hsx-ingr__card{% if block.settings.key %} hsx-ingr__card--key{% endif %}" {{ block.shopify_attributes }}>
+      {%- endfor -%}
+    {%- endcapture -%}
+    {%- if step_n > 0 -%}
+      <ol class="hsx-msteps" role="list" style="--hsx-steps: {{ step_n }}">{{ steps }}</ol>
+    {%- endif -%}
+
+    {%- if s.ingredients_title != blank -%}<h3 class="hsx-h3 hsx-center hsx-mech__sub">{{ s.ingredients_title }}</h3>{%- endif -%}
+    <div class="hsx-ingr hsx-ingr--photos">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'ingredient' -%}
+          <div class="hsx-ingr__card{% if block.settings.key %} hsx-ingr__card--key{% endif %}{% if block.settings.image != blank %} hsx-ingr__card--img{% endif %}" {{ block.shopify_attributes }}>
+            {%- if block.settings.image != blank -%}
+              <div class="hsx-ingr__img">
+                {{ block.settings.image | image_url: width: 640 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 280px, 46vw', widths: '320, 480, 640', alt: block.settings.image.alt }}
+              </div>
+            {%- endif -%}
+            <div class="hsx-ingr__body">
               {%- if block.settings.role != blank -%}<span class="hsx-ingr__role">{{ block.settings.role }}</span>{%- endif -%}
               <h3 class="hsx-ingr__name">{{ block.settings.name }}</h3>
               <p class="hsx-ingr__text">{{ block.settings.text }}</p>
             </div>
-          {%- endfor -%}
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+
+    <div class="hsx-mech__foot">
+      {%- if s.image != blank -%}
+        <div class="hsx-media" style="aspect-ratio: 1 / 1">
+          {{ s.image | image_url: width: 1000 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 30vw, 100vw', widths: '500, 750, 1000', alt: s.image.alt }}
         </div>
+      {%- endif -%}
+      <div>
         {%- if s.inci != blank -%}
           <details class="hsx-inci">
             <summary>{{ s.inci_title }}</summary>
@@ -52,7 +79,8 @@
     { "type": "inline_richtext", "id": "eyebrow", "label": "Eyebrow" },
     { "type": "inline_richtext", "id": "heading", "label": "Heading" },
     { "type": "inline_richtext", "id": "lead", "label": "Lead line" },
-    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "text", "id": "ingredients_title", "label": "Ingredients heading", "default": "What's in every spray" },
+    { "type": "image_picker", "id": "image", "label": "Extra image", "info": "Optional. Shown beside the ingredient list." },
     { "type": "text", "id": "inci_title", "label": "Full ingredient list title", "default": "Full ingredient list" },
     { "type": "richtext", "id": "inci", "label": "Full ingredient list" },
     { "type": "richtext", "id": "callout", "label": "Callout" },
@@ -61,7 +89,12 @@
     { "type": "inline_richtext", "id": "cta_aside", "label": "Text next to the button" }
   ],
   "blocks": [
+    { "type": "step", "name": "Step", "settings": [
+      { "type": "text", "id": "title", "label": "Title", "default": "Step" },
+      { "type": "textarea", "id": "text", "label": "Text" }
+    ] },
     { "type": "ingredient", "name": "Ingredient", "settings": [
+      { "type": "image_picker", "id": "image", "label": "Photo" },
       { "type": "text", "id": "role", "label": "Role" },
       { "type": "text", "id": "name", "label": "Name", "default": "Ingredient" },
       { "type": "textarea", "id": "text", "label": "What it does" },

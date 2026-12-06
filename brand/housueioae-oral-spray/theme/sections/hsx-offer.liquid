@@ -58,6 +58,9 @@
                 {%- for pt in points -%}<li>{{ pt | strip }}</li>{%- endfor -%}
               </ul>
             {%- endif -%}
+            {%- if b.bonus != blank -%}
+              <p class="hsx-offer__bonus"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="9" width="17" height="11.5" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M2.5 9h19M12 9v11.5M12 9c-2.6-4.6-7-3.8-6-1.2.6 1.4 3.6 1.2 6 1.2zm0 0c2.6-4.6 7-3.8 6-1.2-.6 1.4-3.6 1.2-6 1.2z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span>{{ b.bonus }}</span></p>
+            {%- endif -%}
             {%- form 'product', p, class: 'hsx-offer__form', data-hsx-pick: v.option1 -%}
               <input type="hidden" name="id" value="{{ v.id }}">
               <input type="hidden" name="quantity" value="1">
@@ -163,6 +166,7 @@
       { "type": "text", "id": "title", "label": "Title", "default": "1 Bottle" },
       { "type": "text", "id": "subtitle", "label": "Subtitle" },
       { "type": "textarea", "id": "points", "label": "Points", "info": "Separate points with |" },
+      { "type": "text", "id": "bonus", "label": "Free bonus line", "info": "Shown with a gift icon, e.g. the free guides this option earns." },
       { "type": "text", "id": "button_label", "label": "Button label", "default": "Get it now" },
       { "type": "checkbox", "id": "featured", "label": "Highlight this card", "default": false }
     ] }

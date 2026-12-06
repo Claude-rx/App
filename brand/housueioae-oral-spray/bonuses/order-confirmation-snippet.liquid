@@ -1,0 +1,42 @@
+{%- comment -%}
+  Housueioae bonus delivery: the free digital guides, by routine.
+  Paste this whole file into Shopify admin > Settings > Notifications > Customer notifications > Edit code:
+    1. Order confirmation: just before the "Order summary" heading (search the code for: Order summary).
+    2. Shipping confirmation: same place, so a shopper who missed the first email gets the links again.
+  It prints nothing on orders without the Pet Tooth Cleaning Spray. This comment never reaches the email.
+
+  Bottles are counted across the order (3 x "1 Bottle" counts as 3 bottles), so nobody gets less than the page promised:
+    1-2 bottles: The No-Fight Spray Method
+    3-4 bottles: + The 30-Day Kiss Test Tracker + The Vet-Visit Ready Card
+    5+ bottles:  + the mystery bonus (The Reward Kitchen)
+  Source: brand/housueioae-oral-spray/bonuses/ (tested by tests/test_page.py, OrderEmailSnippet).
+  The links are the public Shopify Files URLs of the four PDFs; they never expire.
+{%- endcomment -%}
+{%- assign hsx_bottles = 0 -%}
+{%- for line in line_items -%}
+  {%- if line.product_id == 10453459697880 -%}
+    {%- assign hsx_per = 1 -%}
+    {%- if line.variant_id == 53319372898520 -%}{%- assign hsx_per = 3 -%}{%- endif -%}
+    {%- if line.variant_id == 53319380173016 -%}{%- assign hsx_per = 5 -%}{%- endif -%}
+    {%- assign hsx_add = hsx_per | times: line.quantity -%}
+    {%- assign hsx_bottles = hsx_bottles | plus: hsx_add -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- if hsx_bottles > 0 -%}
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:24px 0;border-collapse:separate;background:#FFF8E8;border:2px solid #1A1A1A;border-radius:14px">
+  <tr><td style="padding:20px 22px;font-family:Arial,Helvetica,sans-serif;color:#1A1A1A">
+    <p style="margin:0 0 4px;font-size:12px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;color:#E31C23">Your free guides</p>
+    <p style="margin:0 0 14px;font-size:20px;font-weight:bold;line-height:1.3">The No-Fight Fresh Breath Kit</p>
+    <p style="margin:0 0 16px;font-size:14px;line-height:1.5">Download them now; the links don't expire. They're PDFs, so they open on your phone and print on any home printer.</p>
+    <p style="margin:0 0 10px;font-size:15px;line-height:1.4"><a href="https://cdn.shopify.com/s/files/1/0849/3832/6232/files/housueioae-no-fight-spray-method.pdf?v=1796545414" style="color:#1A1A1A;font-weight:bold">The No-Fight Spray Method (PDF)</a><br><span style="font-size:13px;color:#5E574E">Start here: a 14-day plan from first sniff to the calm 10-second ritual.</span></p>
+    {%- if hsx_bottles >= 3 %}
+    <p style="margin:0 0 10px;font-size:15px;line-height:1.4"><a href="https://cdn.shopify.com/s/files/1/0849/3832/6232/files/housueioae-30-day-kiss-test-tracker.pdf?v=1796545415" style="color:#1A1A1A;font-weight:bold">The 30-Day Kiss Test Tracker (PDF)</a><br><span style="font-size:13px;color:#5E574E">Print it for the fridge and tick the spray at dinner.</span></p>
+    <p style="margin:0 0 10px;font-size:15px;line-height:1.4"><a href="https://cdn.shopify.com/s/files/1/0849/3832/6232/files/housueioae-vet-visit-ready-card.pdf?v=1796545414" style="color:#1A1A1A;font-weight:bold">The Vet-Visit Ready Card (PDF)</a><br><span style="font-size:13px;color:#5E574E">The 30-second lip-lift check and what to ask at your next dental exam.</span></p>
+    {%- endif %}
+    {%- if hsx_bottles >= 5 %}
+    <p style="margin:14px 0 10px;padding:12px 14px;background:#1A1A1A;border-radius:10px;font-size:15px;line-height:1.4;color:#FFF8E8"><span style="font-size:11px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;color:#F5B400">Your mystery bonus</span><br><a href="https://cdn.shopify.com/s/files/1/0849/3832/6232/files/housueioae-reward-kitchen.pdf?v=1796545415" style="color:#F5B400;font-weight:bold">The Reward Kitchen (PDF)</a><br><span style="font-size:13px;color:#FFF8E8">10 simple dog-safe rewards that make spray time the best part of dinner.</span></p>
+    {%- endif %}
+    <p style="margin:14px 0 0;font-size:13px;line-height:1.5;color:#5E574E">Stuck after the 14 days? Email <a href="mailto:support@housueioae.com" style="color:#1A1A1A">support@housueioae.com</a> with your dog's name, age and what happens at spray time, and we'll help you work out a plan.</p>
+  </td></tr>
+</table>
+{%- endif -%}

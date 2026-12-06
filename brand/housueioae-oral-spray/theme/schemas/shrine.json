@@ -1,5 +1,5 @@
 {
- "_source": "Shrine 1.6.1 schemas on gid://shopify/OnlineStoreTheme/169094512856, extracted 2026-12-06 with jq; used by tests to validate template values (ids, range min/max/step, select options)",
+ "_source": "Shrine 1.6.1 schemas on gid://shopify/OnlineStoreTheme/169094512856, extracted 2026-12-06 with jq; used by tests to validate template values (ids, range min/max/step, select options); hsx-main-product re-checked 2026-12-06 on gid://shopify/OnlineStoreTheme/169194127576 after the 10-slot recipe (69 settings, gallery_1..10)",
  "blocks": {
   "product_product-variant-picker-block": {
    "blocks": [
@@ -795,6 +795,14 @@
     },
     {
      "id": "gallery_8",
+     "type": "image_picker"
+    },
+    {
+     "id": "gallery_9",
+     "type": "image_picker"
+    },
+    {
+     "id": "gallery_10",
      "type": "image_picker"
     },
     {

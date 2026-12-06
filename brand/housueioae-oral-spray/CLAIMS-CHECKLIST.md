@@ -51,7 +51,7 @@ The original full text of each review is in [`research/review-sources.csv`](rese
 | "in about 10 seconds a day" | Hero, steps | Time for lift, 1–2 sprays and praise | ✅ Describes the routine, not a result |
 | Ingredients (INCI list) | Mechanism, accordion | Supplier pack and listing | ✅ Re-check against the physical carton on arrival |
 | "Tea polyphenols" from Camellia Sinensis Leaf Extract | Mechanism | Green-tea leaf extract is a recognised source of polyphenols | ✅ Presence only. No efficacy or percentage is claimed. |
-| "Oral-probiotic ferment" / "The Tea-Polyphenol + Oral-Probiotic Coat" | Mechanism (name from the brief) | The ingredient is *Lactobacillus Ferment Lysate*, a non-living ferment. The copy calls it "a ferment made from Lactobacillus, a probiotic family of bacteria." | ⚠️ "Probiotic" usually means live organisms. Get counsel to OK the mechanism name, or switch to "postbiotic". |
+| "Lactobacillus ferment" / "The Tea + Ferment Daily Coat" | Mechanism, ticker, slides 1 and 4 | The ingredient is *Lactobacillus Ferment Lysate*, a non-living ferment. The copy calls it "a ferment made from Lactobacillus, a probiotic family of bacteria." | ✅ Renamed 2026-12-06 from the brief's "Oral-Probiotic Coat": "probiotic" usually means live organisms. The words "oral-probiotic" are now banned by a test. |
 | "leaves a light, mint-fresh coat over teeth and gums" | Mechanism | A physical description of a mist | ⚠️ Descriptive only. Do not upgrade it to "barrier" or "protective". |
 | "One 100 ml bottle ≈ one month" and the per-day prices ($1.00 / $0.67 / $0.60) | Hero, offer, FAQ | Brief: 3 bottles = "3-month routine". Per-day prices = price ÷ (30 days × bottles). | ⚠️ **Confirm pump output (ml per spray) and the label directions.** At about 0.15 ml × 2 sprays, a bottle would last much longer than a month. In that case raise the stated duration. The per-day figures would then *understate* the value. |
 | "A small amount is swallowed in normal use" | FAQ | No-rinse format | ⚠️ Get the supplier's safety data (SDS or safe-if-swallowed statement) on file |
@@ -81,6 +81,11 @@ The original full text of each review is in [`research/review-sources.csv`](rese
 | Subscribe & save 20%, every 30 days, cancel anytime | Selling plan 8841035992 ("Delivered every 30 Days or cancel anytime", 20% off) | ⚠️ (1) The plan applies to **all variants**, so a 5-bottle subscription ships 5 bottles every 30 days. Restrict it to the 1-bottle variant. (2) The store's yx widget pre-ticks the subscription store-wide. This page starts on one-time purchase; elsewhere, set `defaultOpen:false` in the plan description. (3) The copy says cancellation is "just email". Several US automatic-renewal laws (for example California's) require an online way to cancel a subscription bought online. Enable self-serve cancellation and get counsel to confirm the disclosure. |
 | Processing 1–3 business days + estimated 10–20 business days in transit | Store shipping policy | ✅ Stated above the fold, in the offer, FAQ and accordion |
 | Damaged or incorrect orders are made right; change-of-mind returns not generally accepted, "subject to your rights under applicable law" | Store return policy | ✅ No money-back guarantee is offered, because none exists |
+| Free bonuses by tier: No-Fight Spray Method (every order); Kiss Test Tracker and Vet-Visit Ready Card (3 and 5 bottles); mystery bonus (5 bottles) | The four PDFs in `bonuses/`, public in Shopify Files; `bonuses/order-confirmation-snippet.liquid` sends the right ones per order | ⚠️ **Owner step:** paste the snippet into Order confirmation and Shipping confirmation before publishing, or the promise isn't kept. Tested for every tier. |
+| "Mystery bonus" | Kit section, offer card, slide 10, accordion | ✅ Labelled "digital" everywhere, "no physical gift in the box". It is The Reward Kitchen PDF; no surprise is promised beyond that. |
+| No dollar value on any bonus | Kit, offer, slides, PDFs | ✅ Enforced by tests (FTC 16 CFR 233.1, 251.1: a "$47 value" for a free guide would be an invented price) |
+| "No-Fight Help Promise": email us and we coach you through the method | Guarantee, PDFs, order email | ⚠️ Someone must answer those emails. Keep it only while support is staffed. |
+| 14-Day Kiss Test refund | Not on the page (`GUARANTEE_KISS_TEST = False`) | ⛔ Only with a matching refund-policy change (OFFER.md has the draft) |
 | Support: support@housueioae.com, +1 (507) 650-6299, "a real person on our team will help" | Brief | ⚠️ Confirm the phone line is answered and the inbox is staffed |
 | HONGKONG CLOUDSAIL TECHNOLOGY CO., LIMITED, Lai Chi Kok, Hong Kong | Brief / store policies | ✅ Shown in the support section |
 | No free-shipping, stock, countdown, viewer, award, press or origin claims | n/a | ✅ Enforced by tests |
@@ -97,5 +102,8 @@ The original full text of each review is in [`research/review-sources.csv`](rese
 | Before / after | AI | "Illustrative scenes, not customer results" |
 | Review photos 1–10 | AI | "Illustrative photo", plus "do not show the reviewers' pets" |
 | Problem and brushing-fight lifestyle shots | AI | Unlabelled scene-setting. Not presented as customers or results. |
+| Carousel slides 1–10 | Compositions of AI scenes, the real pack cutout and text (`build/slides.py`) | The lifestyle scenes (slides 2 and 9) carry "Illustrative photo"; slide 5's lift-spray-praise photos are how-to demonstrations, not results; slide 7 says its reviews are "not reviews of Housueioae"; every slide's text passes the banned-claim scan |
+| Ingredient photos (tea, ferment, mint) | AI still life | None needed; they show the ingredient, not a result |
+| Bonus covers | Rendered from the PDFs (`build/bonuses.py`) | None needed |
 
 Full prompts and the pipeline: [`ART-DIRECTION.md`](ART-DIRECTION.md), [`art/kie-prompts.json`](art/kie-prompts.json).

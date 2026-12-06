@@ -1,0 +1,72 @@
+{{ 'hsx-pdp.css' | asset_url | stylesheet_tag }}
+{%- assign s = section.settings -%}
+<div class="hsx-hdr" id="hsx-{{ section.id }}">
+  {%- if s.announcement != blank -%}
+    <div class="hsx-hdr__bar">
+      <p>
+        <span>{{ s.announcement }}</span>
+        {%- if s.announcement_2 != blank -%}<span class="hsx-hdr__dot" aria-hidden="true">●</span><span>{{ s.announcement_2 }}</span>{%- endif -%}
+      </p>
+    </div>
+  {%- endif -%}
+  <header class="hsx-hdr__main">
+    <a class="hsx-hdr__logo" href="{{ routes.root_url }}" aria-label="{{ shop.name | escape }}, home">{% render 'hsx-logo' %}</a>
+    {%- if section.blocks.size > 0 -%}
+      <nav class="hsx-hdr__nav" aria-label="On this page">
+        {%- for block in section.blocks -%}
+          <a href="#hsx-buy" data-hsx-jump="{{ block.settings.target | escape }}" {{ block.shopify_attributes }}>{{ block.settings.label }}</a>
+        {%- endfor -%}
+      </nav>
+    {%- endif -%}
+    <div class="hsx-hdr__actions header__icons">
+      {%- comment -%} The theme's cart drawer reads its animation type from a form[data-modal] inside .header__icons. {%- endcomment -%}
+      <form hidden aria-hidden="true" data-modal="{{ settings.animations_type }}"></form>
+      {%- if s.show_cart -%}
+        <a id="cart-icon-bubble" class="hsx-hdr__cart" href="{{ routes.cart_url }}" aria-label="Cart, {{ cart.item_count }} {% if cart.item_count == 1 %}item{% else %}items{% endif %}">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3.5 4.5h2.2l2.1 10.2a1.6 1.6 0 0 0 1.6 1.3h7.7a1.6 1.6 0 0 0 1.6-1.2l1.6-6.3H6.6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.8" cy="19.6" r="1.4" fill="currentColor"/><circle cx="17" cy="19.6" r="1.4" fill="currentColor"/></svg>
+          {%- if cart.item_count > 0 -%}<span class="hsx-hdr__count">{{ cart.item_count }}</span>{%- endif -%}
+        </a>
+      {%- endif -%}
+      {%- if s.button_label != blank -%}
+        <a class="hsx-hdr__buy" href="{{ s.button_link | default: '#hsx-buy' }}">{{ s.button_label }}</a>
+      {%- endif -%}
+    </div>
+  </header>
+</div>
+<script>
+  (function () {
+    // Nav links name a section of this template (e.g. s08_mechanism); point each at that section's wrapper,
+    // and hide any link whose section is not on the page. The header renders before the template,
+    // so this waits for the document.
+    function wire() {
+      var root = document.getElementById('hsx-{{ section.id }}');
+      if (!root) return;
+      root.querySelectorAll('[data-hsx-jump]').forEach(function (a) {
+        var key = a.getAttribute('data-hsx-jump');
+        var el = key && document.querySelector('[id$="__' + key + '"]');
+        if (el) { a.setAttribute('href', '#' + el.id); a.hidden = false; } else { a.hidden = true; }
+      });
+    }
+    if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', wire); } else { wire(); }
+  })();
+</script>
+{% schema %}
+{
+  "name": "Housueioae sales header",
+  "class": "hsx-hdr-section",
+  "settings": [
+    { "type": "inline_richtext", "id": "announcement", "label": "Announcement" },
+    { "type": "inline_richtext", "id": "announcement_2", "label": "Second announcement", "info": "Shown after a dot; hidden on small phones." },
+    { "type": "checkbox", "id": "show_cart", "label": "Show cart icon", "default": true },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Buy now" },
+    { "type": "text", "id": "button_link", "label": "Button link", "default": "#hsx-buy" }
+  ],
+  "blocks": [
+    { "type": "link", "name": "Page link", "settings": [
+      { "type": "text", "id": "label", "label": "Label", "default": "Link" },
+      { "type": "text", "id": "target", "label": "Section key", "info": "The section's key in the template, e.g. s08_mechanism. The link is hidden if that section isn't on the page." }
+    ] }
+  ],
+  "max_blocks": 6
+}
+{% endschema %}

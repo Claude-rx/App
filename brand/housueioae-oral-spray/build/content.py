@@ -55,6 +55,24 @@ IMG = {
     "step1": "hsx-step-1-lift.jpg",
     "step3": "hsx-step-3-reward.jpg",
     "cat": "hsx-cat-lap.jpg",
+    # v2 hero carousel (build/slides.py) and its new Kie photos
+    "slide1": "hsx-slide-01-kissable-breath.jpg",
+    "slide2": "hsx-slide-02-kiss-distance.jpg",
+    "slide3": "hsx-slide-03-film-gap.jpg",
+    "slide4": "hsx-slide-04-whats-inside.jpg",
+    "slide5": "hsx-slide-05-lift-spray-praise.jpg",
+    "slide6": "hsx-slide-06-compare.jpg",
+    "slide7": "hsx-slide-07-reviews.jpg",
+    "slide8": "hsx-slide-08-vets-agree.jpg",
+    "slide9": "hsx-slide-09-what-to-expect.jpg",
+    "slide10": "hsx-slide-10-kit.jpg",
+    "ing_tea": "hsx-ing-green-tea.jpg",
+    "ing_ferment": "hsx-ing-lactobacillus-ferment.jpg",
+    "ing_mint": "hsx-ing-mint-menthol.jpg",
+    "cover_method": "hsx-bonus-no-fight-method.jpg",
+    "cover_tracker": "hsx-bonus-kiss-test-tracker.jpg",
+    "cover_vet": "hsx-bonus-vet-visit-card.jpg",
+    "cover_mystery": "hsx-bonus-mystery.jpg",
 }
 ALT = {
     "hero": "Housueioae Pet Tooth Cleaning Spray bottle and yellow carton on a linen towel in a sunlit kitchen, with fresh mint and green tea leaves",
@@ -77,8 +95,25 @@ ALT = {
     "step1": "A hand gently lifting a golden doodle's lip",
     "step3": "Golden doodle taking a small treat from an open palm",
     "cat": "Grey tabby cat resting on a woman's lap",
+    "slide1": "Housueioae Pet Tooth Cleaning Spray: kissable breath in 10 seconds a day. No brush, no rinse, no fight. Made with tea polyphenols, Lactobacillus ferment and mint.",
+    "slide2": "A woman pinching her nose as her dachshund leans in to lick her face: holding your breath when they lean in for a kiss?",
+    "slide3": "Why the breath keeps coming back: soft film forms on teeth soon after eating, holds the smell, gets skipped when brushing is a fight, and can harden into tartar that only a vet can remove.",
+    "slide4": "What's in every spray: green-tea leaf extract (tea polyphenols), Lactobacillus ferment lysate and menthol with mint, in a 100 ml no-rinse bottle.",
+    "slide5": "How to use: lift the lip, give 1 to 2 sprays along the teeth and gumline, then praise. About 10 seconds once a day.",
+    "slide6": "Comparison of the Housueioae spray with a toothbrush, dental chews and water additives. None of them removes hard tartar; that is a job for your vet.",
+    "slide7": "Three verbatim reviews of other brands' daily dental sprays from Amazon and Chewy shoppers, labelled with the product reviewed. Not reviews of Housueioae.",
+    "slide8": "What vets agree on: daily care counts. Facts from AAHA and AVMA on daily home care, plaque and checkups, and where a daily spray fits.",
+    "slide9": "What to expect, honestly: a mint-fresh mouth right after the spray, a 10-second habit in about two weeks, and checkups for what no spray can do.",
+    "slide10": "The No-Fight Fresh Breath Kit: the spray plus free digital guides by tier, and a digital mystery bonus with 5 bottles.",
+    "ing_tea": "Fresh green tea leaves and a few dried tea leaves on a cream background",
+    "ing_ferment": "A glass dish and vial of milky Lactobacillus ferment with a dropper",
+    "ing_mint": "Fresh peppermint sprigs beside a small dish of clear menthol crystals",
+    "cover_method": "Cover of The No-Fight Spray Method, a 14-day plan PDF from Housueioae",
+    "cover_tracker": "Cover of The 30-Day Kiss Test Tracker, a printable PDF from Housueioae",
+    "cover_vet": "Cover of The Vet-Visit Ready Card, a printable PDF from Housueioae",
+    "cover_mystery": "A red gift box with a question mark: the digital mystery bonus",
 }
-GALLERY = ["hero", "in_hand", "kiss", "plinth", "ingredients", "step1", "offer3", "pack_white"]
+GALLERY = [f"slide{i}" for i in range(1, 11)]  # 10 new slides; alt text for each lives in build/slides.py SLIDES
 
 ILLUSTRATIVE = "Illustrative photo"
 
@@ -86,15 +121,16 @@ ILLUSTRATIVE = "Illustrative photo"
 HERO = {
     "eyebrow": "Housueioae <span>·</span> Pet Tooth Cleaning Spray <span>·</span> 100 ml",
     "headline": "Kissable breath in 10 seconds a day. <em>Without the brushing fight.</em>",
-    "summary": ("A mint-fresh daily spray made with green-tea polyphenols and an oral-probiotic ferment. "
+    "summary": ("A mint-fresh daily spray made with green-tea polyphenols and a Lactobacillus ferment. "
                 "Lift the lip, spray, praise. Then stop holding your breath when your dog leans in for a kiss."),
     "benefits": [
         "<strong>Helps freshen stinky breath</strong> in about 10 seconds a day",
         "<strong>No brush, no rinse, no wrestling match.</strong> Just lift, spray, praise",
-        "<strong>Tea polyphenols + oral-probiotic ferment</strong> for daily oral care",
+        "<strong>Tea polyphenols + Lactobacillus ferment</strong> for daily oral care",
         "<strong>One 100 ml bottle ≈ one month</strong> of once-daily use",
+        "<strong>Free with every order:</strong> the No-Fight Spray Method, a 14-day plan for fussy dogs",
     ],
-    "promise": "<strong>Our promise:</strong> if your order arrives damaged or incorrect, email us and we'll make it right.",
+    "promise": "<strong>Our promise:</strong> damaged, leaking or wrong? Send a photo within 7 days of delivery and we'll make it right.",
     "honest_note": ("Made for daily breath care between brushing and vet visits. It can't remove hard tartar, "
                     "and we'll always tell you so."),
 }
@@ -102,7 +138,7 @@ OFFER_PICKER = {
     "headline": "CHOOSE YOUR ROUTINE",
     "labels": "1 Bottle, 3 Bottles, 5 Bottles",
     "badges": "[empty], 1 FREE BOTTLE, 2 FREE BOTTLES",
-    "captions": "1-month supply · $1.00/day, 3-month routine · $0.67/day, Best value · $0.60/day",
+    "captions": "$1.00/day · free guide, $0.67/day · 3 free guides, $0.60/day · guides + mystery bonus",
 }
 SUBSCRIPTION = {
     "one_time_label": "<strong>One-time purchase</strong>",
@@ -112,21 +148,34 @@ SUBSCRIPTION = {
 }
 ASSURANCE = [
     "Ships in 1–3 business days, then an estimated 10–20 business days in transit",
-    "Arrived damaged or incorrect? We'll make it right",
+    "Free digital guides by email with every order",
+    "Arrived damaged, leaking or wrong? We'll make it right",
     f'Questions before you buy? <a href="mailto:{SUPPORT_EMAIL}">{SUPPORT_EMAIL}</a>',
 ]
 ACCORDIONS = [
+    ("Free guides with your order", "<p><strong>Every order:</strong> The No-Fight Spray Method, a 14-day plan from first sniff to the 10-second ritual. "
+                                     "<strong>3 bottles:</strong> also the 30-Day Kiss Test Tracker and the Vet-Visit Ready Card. "
+                                     "<strong>5 bottles:</strong> everything, plus a mystery bonus. All are digital PDFs, sent by email after you order.</p>"),
     ("What's inside", f"<p>{INGREDIENTS}</p><p>100 ml / 3.38 fl oz. Fragrance of mint.</p>"),
     ("How to use", "<p>Once a day: gently lift your pet's lip and give 1–2 sprays along the teeth and gumline. "
                    "Praise or reward. About 10 seconds. One bottle lasts about a month of typical once-daily use.</p>"),
     ("Shipping & delivery", "<p>Orders are processed in 1–3 business days, then take an estimated 10–20 business days in transit. "
                             "We'll email you when your order ships.</p>"),
-    ("Returns & order issues", f"<p>If your order arrives damaged or incorrect, email <a href=\"mailto:{SUPPORT_EMAIL}\">{SUPPORT_EMAIL}</a> "
-                               "with your order number and a photo and we'll make it right. Change-of-mind returns are not generally "
+    ("Returns & order issues", f"<p>If your order arrives damaged, leaking or incorrect, email <a href=\"mailto:{SUPPORT_EMAIL}\">{SUPPORT_EMAIL}</a> "
+                               "within 7 days of delivery with your order number and a photo and we'll make it right with a replacement or a refund. Change-of-mind returns are not generally "
                                "accepted, subject to your rights under applicable law.</p>"),
     ("Need help?", f"<p>Email <a href=\"mailto:{SUPPORT_EMAIL}\">{SUPPORT_EMAIL}</a> or call {SUPPORT_PHONE}.</p>"),
 ]
-TICKER = "Once a day | About 10 seconds | Tea polyphenols | Oral-probiotic ferment | Mint fresh | 100 ml ≈ 1 month | No brush, no rinse"
+TICKER = "Once a day | About 10 seconds | Tea polyphenols | Lactobacillus ferment | Mint fresh | 100 ml ≈ 1 month | No brush, no rinse"
+
+# ---------------------------------------------------------------- Sales-page header (layout hsx, header group hsx-header-group)
+HEADER = {
+    "announcement": "Free No-Fight Spray Method guide with every order",
+    "announcement_2": "3-month routine: buy 2, get 1 free",
+    # label, template section key the link scrolls to
+    "nav": [("How it works", "s08_mechanism"), ("How to use", "s14_how_to"), ("Free kit", "s15b_kit"), ("Reviews", "s18_reviews"), ("FAQ", "s19_faq")],
+    "button": "Buy now",
+}
 
 # ---------------------------------------------------------------- 6 Problem
 PROBLEM = {
@@ -166,21 +215,26 @@ FILM_GAP = {
 # ---------------------------------------------------------------- 8 Solution mechanism
 MECHANISM = {
     "eyebrow": "How the daily spray works",
-    "heading": "The Tea-Polyphenol + <em>Oral-Probiotic Coat.</em>",
-    "lead": ("1–2 sprays leave a light, mint-fresh coat over teeth and gums. Once a day, every day, including the days a "
-             "brush never would. No brushing, no rinsing, nothing to measure."),
+    "heading": "The Tea + Ferment <em>Daily&nbsp;Coat.</em>",
+    "lead": ("Here's exactly what happens in those 10 seconds, step by step, and why it has to happen every day."),
+    "steps": [
+        ("Spray where the film builds", "1–2 sprays along the teeth and gumline, from the side of the mouth. That's where the daily film collects, and where a brush would have to go."),
+        ("Tea polyphenols join the coat", "Green-tea leaf extract (Camellia sinensis) is a natural source of tea polyphenols, plant compounds that are a familiar part of oral-care formulas."),
+        ("The ferment completes it", "Lactobacillus ferment lysate is made by fermenting Lactobacillus, a probiotic family of bacteria. The bottle holds the ferment, not live bacteria."),
+        ("Fresh at kiss distance", "Menthol and mint flavor give the clean, fresh feel you notice the next time they lean in."),
+        ("Again tomorrow", "Film starts forming again soon after every meal, so the coat goes on every day. Tie it to dinner and it takes about 10 seconds."),
+    ],
     "ingredients": [
-        ("Key ingredient", "Camellia Sinensis Leaf Extract", "Green-tea leaf extract, a source of tea polyphenols. The tea half of the daily coat.", True),
-        ("Key ingredient", "Lactobacillus Ferment Lysate", "A ferment made from Lactobacillus, a probiotic family of bacteria. The oral-probiotic half of the coat.", True),
-        ("Freshness", "Menthol + flavor", "The fresh-mint note behind the Fragrance of Mint on the carton. You'll notice it at the next kiss.", False),
-        ("Texture", "Glycerin, sorbitol + erythritol", "Help the fine mist feel smooth and taste lightly sweet, so the daily spray is easier to accept.", False),
+        ("Key ingredient", "Camellia Sinensis Leaf Extract", "Green-tea leaf extract, a source of tea polyphenols. The tea half of the daily coat.", True, "ing_tea"),
+        ("Key ingredient", "Lactobacillus Ferment Lysate", "A ferment made from Lactobacillus, a probiotic family of bacteria. The ferment half of the daily coat.", True, "ing_ferment"),
+        ("Freshness", "Menthol + flavor", "The fresh-mint note behind the Fragrance of Mint on the carton. You'll notice it at the next kiss.", True, "ing_mint"),
+        ("Texture", "Glycerin, sorbitol + erythritol", "Help the fine mist feel smooth and taste lightly sweet, so the daily spray is easier to accept.", False, ""),
     ],
     "inci": f"<p>{INGREDIENTS}</p>",
-    "callout": ("<p><strong>Is green tea a brand-new idea?</strong> No. What's different is the ritual: one named daily formula, "
-                "every ingredient on this page, and a 10-second routine built for dogs who won't be brushed.</p>"),
+    "callout": ("<p><strong>What it can't do:</strong> remove hard tartar, replace brushing, or replace your vet. "
+                "<strong>What it does:</strong> helps freshen breath and keeps daily oral care going on the days a brush never happens.</p>"),
     "cta": "Start the daily coat",
     "cta_aside": "From about $0.60 a day",
-    "image": "ingredients",
 }
 
 # ---------------------------------------------------------------- 9 Why others fall short
@@ -275,20 +329,46 @@ STEPS = {
 }
 
 # ---------------------------------------------------------------- 15 Guarantee (real policy)
+# The store's refund policy has no change-of-mind returns. Set this to True only after the owner adds the
+# 14-Day Kiss Test paragraph from OFFER.md to the refund policy; the page then shows a third promise.
+GUARANTEE_KISS_TEST = False
 GUARANTEE = {
-    "seal": "We make it right",
+    "seal": "Promises we keep",
     "eyebrow": "Our promise",
-    "heading": "If something's wrong with your order, <em>we'll make it right.</em>",
+    "heading": "Two promises we'll <em>actually keep.</em>",
     "body": [
-        f"Every order is packed with care, but parcels travel a long way to reach you. If your spray arrives damaged, leaking, or isn't what you ordered, email <a href=\"mailto:{SUPPORT_EMAIL}\">{SUPPORT_EMAIL}</a> with your order number and a photo, and we'll sort it out with you.",
+        "Plenty of brands bury their promises in small print. We'd rather make two we can keep every single time, and tell you plainly what they cover.",
         "Not sure it's right for your pet? Ask us before you order. We'll give you an honest answer, even if that answer is \"not this one.\"",
     ],
     "points": [
-        ("Damaged in transit?", "Send a photo and we'll make it right."),
-        ("Wrong item?", "Tell us and we'll fix it."),
+        ("The Make-It-Right Promise", f"Arrives damaged, leaking or wrong? Email a photo within 7 days of delivery and we'll make it right with a replacement or a refund."),
+        ("The No-Fight Help Promise", f"Dog won't take the spray? Email {SUPPORT_EMAIL} and tell us what happens at spray time. We'll coach you through the No-Fight Method, one-on-one."),
         ("Questions first?", f"Real answers at {SUPPORT_EMAIL} or {SUPPORT_PHONE}."),
     ],
     "note": "Change-of-mind returns are not generally accepted. This doesn't affect any rights you have under applicable law.",
+}
+if GUARANTEE_KISS_TEST:
+    GUARANTEE["heading"] = "Three promises we'll <em>actually keep.</em>"
+    GUARANTEE["points"].insert(0, ("The 14-Day Kiss Test", "Spray once a day for 14 days and keep the Kiss Test Tracker. Not happy with the breath? Email us within 30 days of delivery and we'll refund one bottle."))
+    GUARANTEE["note"] = "Kiss Test: one claim per household, one bottle refunded, bonuses are yours to keep. Other change-of-mind returns are not generally accepted. This doesn't affect any rights you have under applicable law."
+
+# ---------------------------------------------------------------- 15b The kit (bonus stack, Hormozi offer; see OFFER.md)
+KIT = {
+    "eyebrow": "Free with your order",
+    "heading": "The No-Fight Fresh Breath <em>Kit.</em>",
+    "lead": "The spray takes 10 seconds. These guides make sure those 10 seconds actually happen, every day, without a fight.",
+    "bonuses": [
+        {"key": "cover_method", "tier": "Every order", "name": "The No-Fight Spray Method", "solves": "For “my dog will never let me”",
+         "text": "A 14-day plan from first sniff to a calm 10-second ritual, with a fix for every reaction: sneezing, running off, clamped mouths.", "mystery": False},
+        {"key": "cover_tracker", "tier": "3 & 5 bottles", "name": "The 30-Day Kiss Test Tracker", "solves": "For “I'll forget” and “is it working?”",
+         "text": "A printable fridge chart. Tick the spray at dinner, score the kiss test, and watch the habit stick.", "mystery": False},
+        {"key": "cover_vet", "tier": "3 & 5 bottles", "name": "The Vet-Visit Ready Card", "solves": "For “am I missing something?”",
+         "text": "A 30-second lip-lift check, the signs that mean call your vet (from the AVMA), and what to ask at your next dental exam.", "mystery": False},
+        {"key": "cover_mystery", "tier": "5 bottles", "name": "The mystery bonus", "solves": "Sealed until you order",
+         "text": "A digital surprise that makes spray time the best part of dinner. Revealed in your order email.", "mystery": True},
+    ],
+    "note": "Every bonus is a digital PDF, sent by email after you order. There's no physical gift in the box.",
+    "cta": "Choose your routine",
 }
 
 # ---------------------------------------------------------------- 16 Offer + urgency
@@ -298,11 +378,11 @@ OFFER = {
     "lead": "One bottle covers about a month of once-daily use. Bundles bring the daily cost down.",
     "cards": [
         {"n": 1, "image": "offer1", "badge": "", "title": "1 Bottle", "subtitle": "Try the ritual",
-         "points": "100 ml bottle | About 30 days of once-daily use", "button": "Get 1 bottle", "featured": False},
+         "points": "100 ml bottle | About 30 days of once-daily use", "bonus": "Free: The No-Fight Spray Method (PDF)", "button": "Get 1 bottle", "featured": False},
         {"n": 3, "image": "offer3", "badge": "3-month routine", "title": "3 Bottles", "subtitle": "Buy 2, get 1 free",
-         "points": "Covers about 3 months | Your next bottle is home before the last runs out", "button": "Get the 3-month routine", "featured": True},
+         "points": "Covers about 3 months | Your next bottle is home before the last runs out", "bonus": "Free: Method + Kiss Test Tracker + Vet-Visit Ready Card", "button": "Get the 3-month routine", "featured": True},
         {"n": 5, "image": "offer5", "badge": "Best value", "title": "5 Bottles", "subtitle": "Buy 3, get 2 free",
-         "points": "Covers about 5 months, or two dogs for about 10 weeks | Lowest price per bottle", "button": "Get 5 bottles", "featured": False},
+         "points": "Covers about 5 months, or two dogs for about 10 weeks | Lowest price per bottle", "bonus": "Free: all 3 guides + the mystery bonus (digital)", "button": "Get 5 bottles", "featured": False},
     ],
     "subscription_line": "<p>Prefer it on autopilot? <strong>Subscribe & save 20%</strong>: delivered every 30 days, cancel anytime. <a href=\"#hsx-buy\">Choose Subscribe & save above</a>.</p>",
     "step_1_text": "Pick your routine and check out securely.",
@@ -393,7 +473,7 @@ FAQS = [
      "<p>It's a no-rinse spray, so a small amount is swallowed in normal use. Use as directed: 1–2 sprays, once a day. "
      "If your pet has a health condition or shows any upset stomach, stop and ask your vet.</p>"),
     ("Why $29.99 when some sprays cost $6–$15?",
-     "<p>Fair question. You're paying for a named daily formula (tea polyphenols plus an oral-probiotic ferment) with every ingredient listed on "
+     "<p>Fair question. You're paying for a named daily formula (tea polyphenols plus a Lactobacillus ferment) with every ingredient listed on "
      "this page, a 100 ml bottle sized for a month of daily use, and a real team behind it. With bundles or Subscribe & save, it comes to about "
      "60–80 cents a day.</p>"),
     ("How long does one bottle last?",
@@ -402,8 +482,16 @@ FAQS = [
     ("How long does shipping take?",
      "<p>Orders are processed in 1–3 business days, then take an estimated 10–20 business days in transit. We'll email you when your order "
      "ships. If you don't want a gap in the routine, the 3-month routine keeps a bottle ready.</p>"),
+    ("What are the free guides and the mystery bonus?",
+     "<p>Every order includes The No-Fight Spray Method, a 14-day plan for dogs who resist. The 3-bottle routine adds the 30-Day Kiss Test Tracker "
+     "and the Vet-Visit Ready Card. The 5-bottle routine adds a mystery bonus too. They're all digital PDFs, sent by email after you order, "
+     "so there's no physical gift in the box.</p>"),
+    ("My dog won't take the spray. Now what?",
+     f"<p>Start with the No-Fight Spray Method that comes with your order: it goes from sniffing the bottle to the full ritual in small, rewarded steps. "
+     f"Still stuck? Email <a href=\"mailto:{SUPPORT_EMAIL}\">{SUPPORT_EMAIL}</a> with your dog's age and what happens at spray time, and we'll "
+     "help you one-on-one. If your dog seems unwell after a spray, stop and call your vet.</p>"),
     ("What if my order arrives damaged or wrong?",
-     f"<p>Email <a href=\"mailto:{SUPPORT_EMAIL}\">{SUPPORT_EMAIL}</a> with your order number and a photo and we'll make it right. "
+     f"<p>Email <a href=\"mailto:{SUPPORT_EMAIL}\">{SUPPORT_EMAIL}</a> within 7 days of delivery with your order number and a photo and we'll make it right. "
      "Change-of-mind returns are not generally accepted, subject to your rights under applicable law.</p>"),
     ("How does Subscribe & save work?",
      f"<p>Choose Subscribe & save at the top of the page for 20% off. A new delivery is sent every 30 days, and you can cancel anytime: just email "

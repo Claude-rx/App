@@ -1,4 +1,5 @@
 {
+  "layout": "hsx",
   "sections": {
     "main": {
       "type": "hsx-main-product",
@@ -9,13 +10,14 @@
             "eyebrow": "Housueioae <span>·</span> Pet Tooth Cleaning Spray <span>·</span> 100 ml",
             "headline": "Kissable breath in 10 seconds a day. <em>Without the brushing fight.</em>",
             "as_h1": true,
-            "summary": "<p>A mint-fresh daily spray made with green-tea polyphenols and an oral-probiotic ferment. Lift the lip, spray, praise. Then stop holding your breath when your dog leans in for a kiss.</p>",
-            "promise": "<strong>Our promise:</strong> if your order arrives damaged or incorrect, email us and we'll make it right.",
+            "summary": "<p>A mint-fresh daily spray made with green-tea polyphenols and a Lactobacillus ferment. Lift the lip, spray, praise. Then stop holding your breath when your dog leans in for a kiss.</p>",
+            "promise": "<strong>Our promise:</strong> damaged, leaking or wrong? Send a photo within 7 days of delivery and we'll make it right.",
             "honest_note": "Made for daily breath care between brushing and vet visits. It can't remove hard tartar, and we'll always tell you so.",
             "benefit_1": "<strong>Helps freshen stinky breath</strong> in about 10 seconds a day",
             "benefit_2": "<strong>No brush, no rinse, no wrestling match.</strong> Just lift, spray, praise",
-            "benefit_3": "<strong>Tea polyphenols + oral-probiotic ferment</strong> for daily oral care",
-            "benefit_4": "<strong>One 100 ml bottle ≈ one month</strong> of once-daily use"
+            "benefit_3": "<strong>Tea polyphenols + Lactobacillus ferment</strong> for daily oral care",
+            "benefit_4": "<strong>One 100 ml bottle ≈ one month</strong> of once-daily use",
+            "benefit_5": "<strong>Free with every order:</strong> the No-Fight Spray Method, a 14-day plan for fussy dogs"
           },
           "blocks": {}
         },
@@ -42,7 +44,7 @@
             "breaks_vertical_images_position": "top",
             "breaks_labels": "1 Bottle, 3 Bottles, 5 Bottles",
             "breaks_benefits": "[empty], [empty], [empty]",
-            "breaks_captions": "1-month supply · $1.00/day, 3-month routine · $0.67/day, Best value · $0.60/day",
+            "breaks_captions": "$1.00/day · free guide, $0.67/day · 3 free guides, $0.60/day · guides + mystery bonus",
             "breaks_price_texts": "[price], [price], [price]",
             "breaks_compare_price_texts": "[compare_price], [compare_price], [compare_price]",
             "margin_top": 21,
@@ -73,12 +75,25 @@
           "type": "hsx-pdp-assurance",
           "settings": {
             "line_1": "Ships in 1–3 business days, then an estimated 10–20 business days in transit",
-            "line_2": "Arrived damaged or incorrect? We'll make it right",
+            "line_4": "Free digital guides by email with every order",
+            "line_2": "Arrived damaged, leaking or wrong? We'll make it right",
             "line_3": "Questions before you buy? <a href=\"mailto:support@housueioae.com\">support@housueioae.com</a>"
           },
           "blocks": {}
         },
         "hsx_row_1": {
+          "type": "collapsible-row",
+          "settings": {
+            "heading": "Free guides with your order",
+            "content": "<p><strong>Every order:</strong> The No-Fight Spray Method, a 14-day plan from first sniff to the 10-second ritual. <strong>3 bottles:</strong> also the 30-Day Kiss Test Tracker and the Vet-Visit Ready Card. <strong>5 bottles:</strong> everything, plus a mystery bonus. All are digital PDFs, sent by email after you order.</p>",
+            "open": false,
+            "heading_size": "medium",
+            "border_type": "bottom",
+            "collapse_icon": "carret"
+          },
+          "blocks": {}
+        },
+        "hsx_row_2": {
           "type": "collapsible-row",
           "settings": {
             "heading": "What's inside",
@@ -90,7 +105,7 @@
           },
           "blocks": {}
         },
-        "hsx_row_2": {
+        "hsx_row_3": {
           "type": "collapsible-row",
           "settings": {
             "heading": "How to use",
@@ -102,7 +117,7 @@
           },
           "blocks": {}
         },
-        "hsx_row_3": {
+        "hsx_row_4": {
           "type": "collapsible-row",
           "settings": {
             "heading": "Shipping & delivery",
@@ -114,11 +129,11 @@
           },
           "blocks": {}
         },
-        "hsx_row_4": {
+        "hsx_row_5": {
           "type": "collapsible-row",
           "settings": {
             "heading": "Returns & order issues",
-            "content": "<p>If your order arrives damaged or incorrect, email <a href=\"mailto:support@housueioae.com\">support@housueioae.com</a> with your order number and a photo and we'll make it right. Change-of-mind returns are not generally accepted, subject to your rights under applicable law.</p>",
+            "content": "<p>If your order arrives damaged, leaking or incorrect, email <a href=\"mailto:support@housueioae.com\">support@housueioae.com</a> within 7 days of delivery with your order number and a photo and we'll make it right with a replacement or a refund. Change-of-mind returns are not generally accepted, subject to your rights under applicable law.</p>",
             "open": false,
             "heading_size": "medium",
             "border_type": "bottom",
@@ -126,7 +141,7 @@
           },
           "blocks": {}
         },
-        "hsx_row_5": {
+        "hsx_row_6": {
           "type": "collapsible-row",
           "settings": {
             "heading": "Need help?",
@@ -168,6 +183,7 @@
         "hsx_row_3",
         "hsx_row_4",
         "hsx_row_5",
+        "hsx_row_6",
         "hsx_sticky_atc"
       ],
       "settings": {
@@ -180,21 +196,23 @@
         "mobile_padding_bottom": 36,
         "desktop_padding_top": 28,
         "desktop_padding_bottom": 64,
-        "gallery_1": "shopify://shop_images/hsx-hero-kitchen.jpg",
-        "gallery_2": "shopify://shop_images/hsx-spray-in-hand.jpg",
-        "gallery_3": "shopify://shop_images/hsx-kiss-sofa.jpg",
-        "gallery_4": "shopify://shop_images/hsx-pack-plinth.jpg",
-        "gallery_5": "shopify://shop_images/hsx-ingredients.jpg",
-        "gallery_6": "shopify://shop_images/hsx-step-1-lift.jpg",
-        "gallery_7": "shopify://shop_images/hsx-offer-3-bottles.jpg",
-        "gallery_8": "shopify://shop_images/hsx-pack-white.jpg",
+        "gallery_1": "shopify://shop_images/hsx-slide-01-kissable-breath.jpg",
+        "gallery_2": "shopify://shop_images/hsx-slide-02-kiss-distance.jpg",
+        "gallery_3": "shopify://shop_images/hsx-slide-03-film-gap.jpg",
+        "gallery_4": "shopify://shop_images/hsx-slide-04-whats-inside.jpg",
+        "gallery_5": "shopify://shop_images/hsx-slide-05-lift-spray-praise.jpg",
+        "gallery_6": "shopify://shop_images/hsx-slide-06-compare.jpg",
+        "gallery_7": "shopify://shop_images/hsx-slide-07-reviews.jpg",
+        "gallery_8": "shopify://shop_images/hsx-slide-08-vets-agree.jpg",
+        "gallery_9": "shopify://shop_images/hsx-slide-09-what-to-expect.jpg",
+        "gallery_10": "shopify://shop_images/hsx-slide-10-kit.jpg",
         "hsx_one_time_default": true
       }
     },
     "ticker": {
       "type": "hsx-ticker",
       "settings": {
-        "items": "Once a day | About 10 seconds | Tea polyphenols | Oral-probiotic ferment | Mint fresh | 100 ml ≈ 1 month | No brush, no rinse",
+        "items": "Once a day | About 10 seconds | Tea polyphenols | Lactobacillus ferment | Mint fresh | 100 ml ≈ 1 month | No brush, no rinse",
         "speed": 45
       }
     },
@@ -285,13 +303,49 @@
     "s08_mechanism": {
       "type": "hsx-mechanism",
       "blocks": {
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "title": "Spray where the film builds",
+            "text": "1–2 sprays along the teeth and gumline, from the side of the mouth. That's where the daily film collects, and where a brush would have to go."
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "title": "Tea polyphenols join the coat",
+            "text": "Green-tea leaf extract (Camellia sinensis) is a natural source of tea polyphenols, plant compounds that are a familiar part of oral-care formulas."
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "title": "The ferment completes it",
+            "text": "Lactobacillus ferment lysate is made by fermenting Lactobacillus, a probiotic family of bacteria. The bottle holds the ferment, not live bacteria."
+          }
+        },
+        "step_4": {
+          "type": "step",
+          "settings": {
+            "title": "Fresh at kiss distance",
+            "text": "Menthol and mint flavor give the clean, fresh feel you notice the next time they lean in."
+          }
+        },
+        "step_5": {
+          "type": "step",
+          "settings": {
+            "title": "Again tomorrow",
+            "text": "Film starts forming again soon after every meal, so the coat goes on every day. Tie it to dinner and it takes about 10 seconds."
+          }
+        },
         "ingredient_1": {
           "type": "ingredient",
           "settings": {
             "role": "Key ingredient",
             "name": "Camellia Sinensis Leaf Extract",
             "text": "Green-tea leaf extract, a source of tea polyphenols. The tea half of the daily coat.",
-            "key": true
+            "key": true,
+            "image": "shopify://shop_images/hsx-ing-green-tea.jpg"
           }
         },
         "ingredient_2": {
@@ -299,8 +353,9 @@
           "settings": {
             "role": "Key ingredient",
             "name": "Lactobacillus Ferment Lysate",
-            "text": "A ferment made from Lactobacillus, a probiotic family of bacteria. The oral-probiotic half of the coat.",
-            "key": true
+            "text": "A ferment made from Lactobacillus, a probiotic family of bacteria. The ferment half of the daily coat.",
+            "key": true,
+            "image": "shopify://shop_images/hsx-ing-lactobacillus-ferment.jpg"
           }
         },
         "ingredient_3": {
@@ -309,7 +364,8 @@
             "role": "Freshness",
             "name": "Menthol + flavor",
             "text": "The fresh-mint note behind the Fragrance of Mint on the carton. You'll notice it at the next kiss.",
-            "key": false
+            "key": true,
+            "image": "shopify://shop_images/hsx-ing-mint-menthol.jpg"
           }
         },
         "ingredient_4": {
@@ -323,6 +379,11 @@
         }
       },
       "block_order": [
+        "step_1",
+        "step_2",
+        "step_3",
+        "step_4",
+        "step_5",
         "ingredient_1",
         "ingredient_2",
         "ingredient_3",
@@ -331,12 +392,12 @@
       "settings": {
         "scheme": "paper",
         "eyebrow": "How the daily spray works",
-        "heading": "The Tea-Polyphenol + <em>Oral-Probiotic Coat.</em>",
-        "lead": "1–2 sprays leave a light, mint-fresh coat over teeth and gums. Once a day, every day, including the days a brush never would. No brushing, no rinsing, nothing to measure.",
-        "image": "shopify://shop_images/hsx-ingredients.jpg",
+        "heading": "The Tea + Ferment <em>Daily&nbsp;Coat.</em>",
+        "lead": "Here's exactly what happens in those 10 seconds, step by step, and why it has to happen every day.",
+        "ingredients_title": "What's in every spray",
         "inci_title": "Full ingredient list",
         "inci": "<p>Camellia Sinensis Leaf Extract (tea polyphenols), Lactobacillus Ferment Lysate, menthol, water, glycerin, sorbitol, PEG-40 Hydrogenated Castor Oil, erythritol, sodium benzoate, flavor, sodium saccharin, disodium EDTA.</p>",
-        "callout": "<p><strong>Is green tea a brand-new idea?</strong> No. What's different is the ritual: one named daily formula, every ingredient on this page, and a 10-second routine built for dogs who won't be brushed.</p>",
+        "callout": "<p><strong>What it can't do:</strong> remove hard tartar, replace brushing, or replace your vet. <strong>What it does:</strong> helps freshen breath and keeps daily oral care going on the days a brush never happens.</p>",
         "cta_label": "Start the daily coat",
         "cta_link": "#hsx-buy",
         "cta_aside": "From about $0.60 a day"
@@ -634,15 +695,15 @@
         "point_1": {
           "type": "point",
           "settings": {
-            "title": "Damaged in transit?",
-            "text": "Send a photo and we'll make it right."
+            "title": "The Make-It-Right Promise",
+            "text": "Arrives damaged, leaking or wrong? Email a photo within 7 days of delivery and we'll make it right with a replacement or a refund."
           }
         },
         "point_2": {
           "type": "point",
           "settings": {
-            "title": "Wrong item?",
-            "text": "Tell us and we'll fix it."
+            "title": "The No-Fight Help Promise",
+            "text": "Dog won't take the spray? Email support@housueioae.com and tell us what happens at spray time. We'll coach you through the No-Fight Method, one-on-one."
           }
         },
         "point_3": {
@@ -660,11 +721,75 @@
       ],
       "settings": {
         "scheme": "yellow",
-        "seal_text": "We make it right",
+        "seal_text": "Promises we keep",
         "eyebrow": "Our promise",
-        "heading": "If something's wrong with your order, <em>we'll make it right.</em>",
-        "body": "<p>Every order is packed with care, but parcels travel a long way to reach you. If your spray arrives damaged, leaking, or isn't what you ordered, email <a href=\"mailto:support@housueioae.com\">support@housueioae.com</a> with your order number and a photo, and we'll sort it out with you.</p><p>Not sure it's right for your pet? Ask us before you order. We'll give you an honest answer, even if that answer is \"not this one.\"</p>",
+        "heading": "Two promises we'll <em>actually keep.</em>",
+        "body": "<p>Plenty of brands bury their promises in small print. We'd rather make two we can keep every single time, and tell you plainly what they cover.</p><p>Not sure it's right for your pet? Ask us before you order. We'll give you an honest answer, even if that answer is \"not this one.\"</p>",
         "note": "Change-of-mind returns are not generally accepted. This doesn't affect any rights you have under applicable law."
+      }
+    },
+    "s15b_kit": {
+      "type": "hsx-kit",
+      "blocks": {
+        "bonus_1": {
+          "type": "bonus",
+          "settings": {
+            "image": "shopify://shop_images/hsx-bonus-no-fight-method.jpg",
+            "tier": "Every order",
+            "solves": "For “my dog will never let me”",
+            "name": "The No-Fight Spray Method",
+            "text": "A 14-day plan from first sniff to a calm 10-second ritual, with a fix for every reaction: sneezing, running off, clamped mouths.",
+            "mystery": false
+          }
+        },
+        "bonus_2": {
+          "type": "bonus",
+          "settings": {
+            "image": "shopify://shop_images/hsx-bonus-kiss-test-tracker.jpg",
+            "tier": "3 & 5 bottles",
+            "solves": "For “I'll forget” and “is it working?”",
+            "name": "The 30-Day Kiss Test Tracker",
+            "text": "A printable fridge chart. Tick the spray at dinner, score the kiss test, and watch the habit stick.",
+            "mystery": false
+          }
+        },
+        "bonus_3": {
+          "type": "bonus",
+          "settings": {
+            "image": "shopify://shop_images/hsx-bonus-vet-visit-card.jpg",
+            "tier": "3 & 5 bottles",
+            "solves": "For “am I missing something?”",
+            "name": "The Vet-Visit Ready Card",
+            "text": "A 30-second lip-lift check, the signs that mean call your vet (from the AVMA), and what to ask at your next dental exam.",
+            "mystery": false
+          }
+        },
+        "bonus_4": {
+          "type": "bonus",
+          "settings": {
+            "image": "shopify://shop_images/hsx-bonus-mystery.jpg",
+            "tier": "5 bottles",
+            "solves": "Sealed until you order",
+            "name": "The mystery bonus",
+            "text": "A digital surprise that makes spray time the best part of dinner. Revealed in your order email.",
+            "mystery": true
+          }
+        }
+      },
+      "block_order": [
+        "bonus_1",
+        "bonus_2",
+        "bonus_3",
+        "bonus_4"
+      ],
+      "settings": {
+        "scheme": "yellow",
+        "eyebrow": "Free with your order",
+        "heading": "The No-Fight Fresh Breath <em>Kit.</em>",
+        "lead": "The spray takes 10 seconds. These guides make sure those 10 seconds actually happen, every day, without a fight.",
+        "note": "Every bonus is a digital PDF, sent by email after you order. There's no physical gift in the box.",
+        "cta_label": "Choose your routine",
+        "cta_link": "#hsx-buy"
       }
     },
     "s16_offer": {
@@ -680,6 +805,7 @@
             "title": "1 Bottle",
             "subtitle": "Try the ritual",
             "points": "100 ml bottle | About 30 days of once-daily use",
+            "bonus": "Free: The No-Fight Spray Method (PDF)",
             "button_label": "Get 1 bottle",
             "featured": false
           }
@@ -694,6 +820,7 @@
             "title": "3 Bottles",
             "subtitle": "Buy 2, get 1 free",
             "points": "Covers about 3 months | Your next bottle is home before the last runs out",
+            "bonus": "Free: Method + Kiss Test Tracker + Vet-Visit Ready Card",
             "button_label": "Get the 3-month routine",
             "featured": true
           }
@@ -708,6 +835,7 @@
             "title": "5 Bottles",
             "subtitle": "Buy 3, get 2 free",
             "points": "Covers about 5 months, or two dogs for about 10 weeks | Lowest price per bottle",
+            "bonus": "Free: all 3 guides + the mystery bonus (digital)",
             "button_label": "Get 5 bottles",
             "featured": false
           }
@@ -943,7 +1071,7 @@
           "type": "question",
           "settings": {
             "question": "Why $29.99 when some sprays cost $6–$15?",
-            "answer": "<p>Fair question. You're paying for a named daily formula (tea polyphenols plus an oral-probiotic ferment) with every ingredient listed on this page, a 100 ml bottle sized for a month of daily use, and a real team behind it. With bundles or Subscribe & save, it comes to about 60–80 cents a day.</p>"
+            "answer": "<p>Fair question. You're paying for a named daily formula (tea polyphenols plus a Lactobacillus ferment) with every ingredient listed on this page, a 100 ml bottle sized for a month of daily use, and a real team behind it. With bundles or Subscribe & save, it comes to about 60–80 cents a day.</p>"
           }
         },
         "q_7": {
@@ -963,11 +1091,25 @@
         "q_9": {
           "type": "question",
           "settings": {
-            "question": "What if my order arrives damaged or wrong?",
-            "answer": "<p>Email <a href=\"mailto:support@housueioae.com\">support@housueioae.com</a> with your order number and a photo and we'll make it right. Change-of-mind returns are not generally accepted, subject to your rights under applicable law.</p>"
+            "question": "What are the free guides and the mystery bonus?",
+            "answer": "<p>Every order includes The No-Fight Spray Method, a 14-day plan for dogs who resist. The 3-bottle routine adds the 30-Day Kiss Test Tracker and the Vet-Visit Ready Card. The 5-bottle routine adds a mystery bonus too. They're all digital PDFs, sent by email after you order, so there's no physical gift in the box.</p>"
           }
         },
         "q_10": {
+          "type": "question",
+          "settings": {
+            "question": "My dog won't take the spray. Now what?",
+            "answer": "<p>Start with the No-Fight Spray Method that comes with your order: it goes from sniffing the bottle to the full ritual in small, rewarded steps. Still stuck? Email <a href=\"mailto:support@housueioae.com\">support@housueioae.com</a> with your dog's age and what happens at spray time, and we'll help you one-on-one. If your dog seems unwell after a spray, stop and call your vet.</p>"
+          }
+        },
+        "q_11": {
+          "type": "question",
+          "settings": {
+            "question": "What if my order arrives damaged or wrong?",
+            "answer": "<p>Email <a href=\"mailto:support@housueioae.com\">support@housueioae.com</a> within 7 days of delivery with your order number and a photo and we'll make it right. Change-of-mind returns are not generally accepted, subject to your rights under applicable law.</p>"
+          }
+        },
+        "q_12": {
           "type": "question",
           "settings": {
             "question": "How does Subscribe & save work?",
@@ -985,7 +1127,9 @@
         "q_7",
         "q_8",
         "q_9",
-        "q_10"
+        "q_10",
+        "q_11",
+        "q_12"
       ],
       "settings": {
         "scheme": "paper",
@@ -1035,6 +1179,7 @@
     "s13_dream",
     "s14_how_to",
     "s15_guarantee",
+    "s15b_kit",
     "s16_offer",
     "s17_scarcity",
     "s18_reviews",

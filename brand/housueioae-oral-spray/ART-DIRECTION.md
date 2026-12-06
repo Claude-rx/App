@@ -1,6 +1,6 @@
 # Art direction: Housueioae Pet Tooth Cleaning Spray
 
-Every image on the page was generated with **Kie.ai (nano-banana)** or composited from the **real pack photo**. All 30 generations, with their exact prompts, settings, reference images and final file names, are in [`art/kie-prompts.json`](art/kie-prompts.json). The table and prompts below are the ones that carry the page.
+Every image on the page was generated with **Kie.ai (nano-banana)** or composited from the **real pack photo**. All 41 generations (30 for the first build, 11 for the carousel version of 2026-12-06), with their exact prompts, settings, Kie task ids, reference images and final file names, are in [`art/kie-prompts.json`](art/kie-prompts.json). The table and prompts below are the ones that carry the page.
 
 ## Look
 
@@ -114,6 +114,28 @@ She holds no product, has no name or credentials, and appears beside cited AVMA/
 > Casual smartphone photo taken by a pet owner: two fluffy six-month-old Maltipoo puppies, one apricot and one cream, sitting side by side on a living-room rug and looking up at the camera. Natural window light, ordinary home background with a toy on the floor, slightly imperfect framing, phone-camera look, realistic, not professional. No text, no watermark.
 
 These photos never show the product. A photo of a product the reviewer did not use would misrepresent the review. Each one is labelled **Illustrative photo**.
+
+## Carousel, ingredients, logo and kit (2026-12-06)
+
+The hero gallery became a **10-slide carousel that sells on its own** (inspired by the swipe-to-understand galleries on Wuffes and Freesoul): one job per slide, big type, the brand's yellow, ink and cream, and the real pack in every product moment. **No slide reuses an earlier image**, and no two slides share a photo.
+
+**How a slide is made.** `build/slides.py` lays out a 1080 px HTML canvas (Poppins 500–900, the logo SVGs, ink outlines and hard shadows like the carton's cartoon style), places the Kie photos and the real pack cutout, and Chromium renders it at 1.5x to a 1620 px JPG. The build fails if any element leaves the canvas, and it refuses a review excerpt that isn't word for word.
+
+| Kie image | Used in | Prompt (start) |
+|---|---|---|
+| n1b_hero_sun (+ label restore) | Slide 1 | Use the product in the reference image exactly as it is: a white pump-spray bottle with a sunflower-yellow label and its matching sunflower-yellow carton box. Reproduce the product's shape, colors, proportions, cartoon … |
+| n2b_flinch | Slide 2 | A candid, slightly humorous lifestyle photograph in a bright modern apartment living room. A woman in her early 30s with dark curly hair, wearing a soft oatmeal knit sweater, sits on a light sofa. Her red smooth-coated … |
+| n3_tea / n4_ferment / n5_mint | Slide 4 and the mechanism ingredient cards | Premium ingredient still-life photograph for a natural oral-care brand: a small, loose heap of fresh, vivid green Camellia sinensis tea leaves (young two-leaf-and-a-bud tips, glossy, with tiny water droplets) resting on … |
+| n6_lift / n7_spray (+ label restore) / n8_reward | Slide 5 (lift, spray, praise) | Use the spray bottle from the reference image exactly as it is: a white pump-spray bottle with a sunflower-yellow label. Reproduce its shape, colors, proportions, cartoon dog illustrations and every word of label text … |
+| n9_porch | Slide 9 | A joyful, candid lifestyle photograph on a sunny wooden back porch in late-afternoon golden light. A man in his mid 30s with a short beard, wearing a faded denim shirt, sits on the porch steps laughing with his eyes … |
+
+n1 and n2 were not used. n1b was regenerated as a wider frame with empty space for the slide headline; n2b asks for a clearer, lightly humorous recoil, so the problem reads at a glance. Slides 3, 6, 7, 8 and 10 are pure layout: diagram, comparison table, review cards, cited vet facts, and the kit with the bonus covers.
+
+**Ingredient photos.** Three still lifes on the page's cream: fresh and dried green-tea leaves, a dish and vial of milky ferment, mint sprigs with menthol crystals. They show the ingredient, never a result, and sit in the mechanism section's ingredient cards and on slide 4.
+
+**Logo and header.** `tools/make_logo.py` builds the logo as outlined SVG (no font needed to display it): a "kiss-close" badge (sunflower disc, dog's nose, happy mouth, little red tongue, a sparkle of fresh mist) beside the Housueioae wordmark in Poppins ExtraBold with a tagline. `logo/` has the lockup, a reverse lockup for ink backgrounds, the wordmark alone and the badge alone. The sales header (`hsx-header`) uses it on an ink announcement bar and a cream logo row, to match the page, not the store's default header.
+
+**Kit covers.** The four bonus covers come straight from the PDFs (`build/bonuses.py`). The mystery bonus has its own sealed cover (a red gift box with question marks) so the surprise stays hidden on the page.
 
 ## Adding a new image
 

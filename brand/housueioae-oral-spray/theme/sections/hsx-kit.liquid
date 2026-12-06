@@ -1,0 +1,63 @@
+{{ 'hsx-pdp.css' | asset_url | stylesheet_tag }}
+{%- assign s = section.settings -%}
+<section id="hsx-{{ section.id }}" class="hsx hsx--{{ s.scheme }} hsx-pad" aria-label="{{ s.heading | strip_html | escape }}">
+  <div class="hsx-wrap">
+    <div class="hsx-head hsx-center">
+      {%- if s.eyebrow != blank -%}<p class="hsx-eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
+      {%- if s.heading != blank -%}<h2 class="hsx-h2">{{ s.heading }}</h2>{%- endif -%}
+      {%- if s.lead != blank -%}<p class="hsx-lead">{{ s.lead }}</p>{%- endif -%}
+    </div>
+    <ul class="hsx-kit" role="list">
+      {%- for block in section.blocks -%}
+        {%- assign b = block.settings -%}
+        <li class="hsx-kit__item{% if b.mystery %} hsx-kit__item--mystery{% endif %}" {{ block.shopify_attributes }}>
+          <div class="hsx-kit__cover">
+            {%- if b.image != blank -%}
+              {{ b.image | image_url: width: 600 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 240px, 40vw', widths: '300, 450, 600', alt: b.image.alt }}
+            {%- endif -%}
+            {%- if b.tier != blank -%}<span class="hsx-kit__tier">{{ b.tier }}</span>{%- endif -%}
+          </div>
+          <div class="hsx-kit__body">
+            {%- if b.solves != blank -%}<p class="hsx-kit__solves">{{ b.solves }}</p>{%- endif -%}
+            <h3 class="hsx-kit__name">{{ b.name }}</h3>
+            {%- if b.text != blank -%}<p class="hsx-kit__text">{{ b.text }}</p>{%- endif -%}
+          </div>
+        </li>
+      {%- endfor -%}
+    </ul>
+    {%- if s.note != blank -%}<p class="hsx-kit__note">{{ s.note }}</p>{%- endif -%}
+    {%- if s.cta_label != blank -%}
+      <div class="hsx-cta" style="justify-content:center">
+        <a class="hsx-btn" href="{{ s.cta_link | default: '#hsx-buy' }}">{{ s.cta_label }}<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4.5-5L15 10l-4.5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Housueioae bonus kit",
+  "settings": [
+    { "type": "select", "id": "scheme", "label": "Background", "default": "yellow", "options": [
+      { "value": "paper", "label": "Paper white" }, { "value": "cream", "label": "Cream" }, { "value": "yellow", "label": "Carton yellow" }
+    ] },
+    { "type": "inline_richtext", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading" },
+    { "type": "inline_richtext", "id": "lead", "label": "Lead line" },
+    { "type": "text", "id": "note", "label": "Small print", "info": "Say how bonuses are delivered, e.g. digital PDFs by email." },
+    { "type": "text", "id": "cta_label", "label": "Button label" },
+    { "type": "text", "id": "cta_link", "label": "Button link", "default": "#hsx-buy" }
+  ],
+  "blocks": [
+    { "type": "bonus", "name": "Bonus", "settings": [
+      { "type": "image_picker", "id": "image", "label": "Cover image" },
+      { "type": "text", "id": "tier", "label": "Who gets it", "info": "e.g. Every order, 3 & 5 bottles" },
+      { "type": "text", "id": "solves", "label": "The worry it answers" },
+      { "type": "text", "id": "name", "label": "Name", "default": "Bonus" },
+      { "type": "textarea", "id": "text", "label": "Description" },
+      { "type": "checkbox", "id": "mystery", "label": "Mystery bonus styling", "default": false }
+    ] }
+  ],
+  "max_blocks": 6,
+  "presets": [{ "name": "Housueioae bonus kit" }]
+}
+{% endschema %}

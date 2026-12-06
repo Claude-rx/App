@@ -1,0 +1,63 @@
+{
+  "type": "header",
+  "name": "Housueioae sales header",
+  "sections": {
+    "hsx_header": {
+      "type": "hsx-header",
+      "blocks": {
+        "link_1": {
+          "type": "link",
+          "settings": {
+            "label": "How it works",
+            "target": "s08_mechanism"
+          }
+        },
+        "link_2": {
+          "type": "link",
+          "settings": {
+            "label": "How to use",
+            "target": "s14_how_to"
+          }
+        },
+        "link_3": {
+          "type": "link",
+          "settings": {
+            "label": "Free kit",
+            "target": "s15b_kit"
+          }
+        },
+        "link_4": {
+          "type": "link",
+          "settings": {
+            "label": "Reviews",
+            "target": "s18_reviews"
+          }
+        },
+        "link_5": {
+          "type": "link",
+          "settings": {
+            "label": "FAQ",
+            "target": "s19_faq"
+          }
+        }
+      },
+      "block_order": [
+        "link_1",
+        "link_2",
+        "link_3",
+        "link_4",
+        "link_5"
+      ],
+      "settings": {
+        "announcement": "Free No-Fight Spray Method guide with every order",
+        "announcement_2": "3-month routine: buy 2, get 1 free",
+        "show_cart": true,
+        "button_label": "Buy now",
+        "button_link": "#hsx-buy"
+      }
+    }
+  },
+  "order": [
+    "hsx_header"
+  ]
+}

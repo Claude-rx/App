@@ -125,7 +125,7 @@ def main_section():
     })
 
     a = C.ASSURANCE
-    add("hsx_assurance", "hsx-pdp-assurance", {"line_1": a[0], "line_2": a[1], "line_3": a[2]})
+    add("hsx_assurance", "hsx-pdp-assurance", {"line_1": a[0], "line_4": a[1], "line_2": a[2], "line_3": a[3]})
 
     for i, (head, body) in enumerate(C.ACCORDIONS, start=1):
         add(f"hsx_row_{i}", "collapsible-row", {"heading": head, "content": body, "open": False,
@@ -175,12 +175,18 @@ def template():
 
     m = C.MECHANISM
     mb, mo = {}, []
-    for i, (role, name, text, key) in enumerate(m["ingredients"], start=1):
-        mb[f"ingredient_{i}"] = {"type": "ingredient", "settings": {"role": role, "name": name, "text": text, "key": key}}
+    for i, (title, text) in enumerate(m["steps"], start=1):
+        mb[f"step_{i}"] = {"type": "step", "settings": {"title": title, "text": text}}
+        mo.append(f"step_{i}")
+    for i, (role, name, text, key, img) in enumerate(m["ingredients"], start=1):
+        st = {"role": role, "name": name, "text": text, "key": key}
+        if img:
+            st["image"] = shop_img(img)
+        mb[f"ingredient_{i}"] = {"type": "ingredient", "settings": st}
         mo.append(f"ingredient_{i}")
     secs["s08_mechanism"] = {"type": "hsx-mechanism", "blocks": mb, "block_order": mo, "settings": {
         "scheme": "paper", "eyebrow": m["eyebrow"], "heading": m["heading"], "lead": m["lead"],
-        "image": shop_img(m["image"]), "inci_title": "Full ingredient list", "inci": m["inci"],
+        "ingredients_title": "What's in every spray", "inci_title": "Full ingredient list", "inci": m["inci"],
         "callout": m["callout"], "cta_label": m["cta"], "cta_link": "#hsx-buy", "cta_aside": m["cta_aside"]}}
 
     c = C.COMPARE
@@ -229,13 +235,23 @@ def template():
         "scheme": "yellow", "seal_text": g["seal"], "eyebrow": g["eyebrow"], "heading": g["heading"],
         "body": paras(g["body"]), "note": g["note"]}}
 
+    k = C.KIT
+    kb, ko = {}, []
+    for i, bn in enumerate(k["bonuses"], start=1):
+        kb[f"bonus_{i}"] = {"type": "bonus", "settings": {"image": shop_img(bn["key"]), "tier": bn["tier"], "solves": bn["solves"],
+                                                        "name": bn["name"], "text": bn["text"], "mystery": bn["mystery"]}}
+        ko.append(f"bonus_{i}")
+    secs["s15b_kit"] = {"type": "hsx-kit", "blocks": kb, "block_order": ko, "settings": {
+        "scheme": "yellow", "eyebrow": k["eyebrow"], "heading": k["heading"], "lead": k["lead"], "note": k["note"],
+        "cta_label": k["cta"], "cta_link": "#hsx-buy"}}
+
     o = C.OFFER
     ob, oo = {}, []
     for i, card in enumerate(o["cards"], start=1):
         v = C.VARIANTS[card["n"]]
         ob[f"offer_{i}"] = {"type": "offer", "settings": {
             "variant_position": i, "bottles": v["bottles"], "image": shop_img(card["image"]), "badge": card["badge"],
-            "title": card["title"], "subtitle": card["subtitle"], "points": card["points"],
+            "title": card["title"], "subtitle": card["subtitle"], "points": card["points"], "bonus": card["bonus"],
             "button_label": card["button"], "featured": card["featured"]}}
         oo.append(f"offer_{i}")
     secs["s16_offer"] = {"type": "hsx-offer", "blocks": ob, "block_order": oo, "settings": {
@@ -273,12 +289,39 @@ def template():
         "cta_label": sp["cta"], "cta_link": "#hsx-buy", "legal": sp["legal"]}}
 
     secs["disclaimer"] = {"type": "hsx-disclaimer", "settings": {"scheme": "paper", "text": C.DISCLAIMER}}
-    return {"sections": secs, "order": list(secs.keys())}
+    # The sales page renders in its own layout (layout/hsx.liquid), which swaps the store header for
+    # sections/hsx-header-group.json. Generate the layout on the theme with tools/make_hsx_layout.sh.
+    return {"layout": "hsx", "sections": secs, "order": list(secs.keys())}
+
+
+def header_group():
+    h = C.HEADER
+    blocks = {f"link_{i}": {"type": "link", "settings": {"label": lab, "target": key}} for i, (lab, key) in enumerate(h["nav"], start=1)}
+    return {"type": "header", "name": "Housueioae sales header", "sections": {"hsx_header": {
+        "type": "hsx-header", "blocks": blocks, "block_order": list(blocks.keys()), "settings": {
+            "announcement": h["announcement"], "announcement_2": h["announcement_2"], "show_cart": True,
+            "button_label": h["button"], "button_link": "#hsx-buy"}}}, "order": ["hsx_header"]}
+
+
+def logo_snippet():
+    """The outlined SVG lockup from logo/, as an inline snippet (decorative inside the labelled home link)."""
+    with open(os.path.join(ROOT, "logo", "housueioae-logo.svg"), encoding="utf-8") as fh:
+        svg = fh.read()
+    svg = re.sub(r'<title>.*?</title>', '', svg, flags=re.S)
+    svg = re.sub(r'<svg ([^>]*?) width="\d+" height="\d+" role="img" aria-label="[^"]*">',
+                 r'<svg \1 class="hsx-logo" aria-hidden="true" focusable="false">', svg, count=1)
+    assert 'class="hsx-logo"' in svg
+    return ("{%- comment -%} Housueioae logo, generated by build/build.py from logo/housueioae-logo.svg "
+            "(tools/make_logo.py). Edit the logo there, not here. {%- endcomment -%}\n" + svg.strip() + "\n")
 
 
 # --------------------------------------------------------------------------- standalone HTML
 def e(s):
     return html.escape(s, quote=True)
+
+
+GIFT = ('<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="9" width="17" height="11.5" rx="2" stroke="currentColor" stroke-width="1.8"/>'
+        '<path d="M2.5 9h19M12 9v11.5M12 9c-2.6-4.6-7-3.8-6-1.2.6 1.4 3.6 1.2 6 1.2zm0 0c2.6-4.6 7-3.8 6-1.2-.6 1.4-3.6 1.2-6 1.2z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>')
 
 
 def arrow():
@@ -378,6 +421,7 @@ def page_html():
     acc = "".join(f'<details class="hsx-qa"><summary>{e(t)}</summary><div class="hsx-qa__a">{b}</div></details>' for t, b in C.ACCORDIONS)
     assure_icons = [
         '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2.5 6.5h11v9h-11zM13.5 9.5h4l3 3v3h-7" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>',
+        GIFT,
         '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l7.5 3v5.5c0 4.4-3.1 8.1-7.5 9.5-4.4-1.4-7.5-5.1-7.5-9.5V6z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>',
         '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5.5h16v10H9l-5 4z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>',
     ]
@@ -412,11 +456,17 @@ def page_html():
               f'<ul class="hsx-ticker__list" role="list">{ticker_items}</ul><ul class="hsx-ticker__list" role="list">{ticker_items}</ul></div></section>')
 
     m = C.MECHANISM
-    ingr = "".join(f'<div class="hsx-ingr__card{" hsx-ingr__card--key" if k else ""}"><span class="hsx-ingr__role">{r}</span>'
-                   f'<h3 class="hsx-ingr__name">{n}</h3><p class="hsx-ingr__text">{t}</p></div>' for r, n, t, k in m["ingredients"])
-    mech = (f'<section class="hsx hsx--paper hsx-pad"><div class="hsx-wrap">{head(m["eyebrow"], m["heading"], m["lead"])}'
-            f'<div class="hsx-mech"><div class="hsx-media" style="aspect-ratio:1/1">{img_tag(m["image"], 1400, "(min-width: 990px) 42vw, 100vw")}</div>'
-            f'<div><div class="hsx-ingr">{ingr}</div><details class="hsx-inci"><summary>Full ingredient list</summary><div class="hsx-inci__body">{m["inci"]}</div></details>'
+    msteps = "".join(f'<li class="hsx-mstep"><span class="hsx-mstep__n" aria-hidden="true">{i}</span><h3 class="hsx-mstep__t">{t}</h3>'
+                     f'<p class="hsx-mstep__d">{d}</p></li>' for i, (t, d) in enumerate(m["steps"], start=1))
+    ingr = "".join(
+        f'<div class="hsx-ingr__card{" hsx-ingr__card--key" if k else ""}{" hsx-ingr__card--img" if im else ""}">'
+        + (f'<div class="hsx-ingr__img">{img_tag(im, 640, "(min-width: 990px) 280px, 46vw")}</div>' if im else "")
+        + f'<div class="hsx-ingr__body"><span class="hsx-ingr__role">{r}</span><h3 class="hsx-ingr__name">{n}</h3><p class="hsx-ingr__text">{t}</p></div></div>'
+        for r, n, t, k, im in m["ingredients"])
+    mech = (f'<section class="hsx hsx--paper hsx-pad" id="hsx-how"><div class="hsx-wrap">{head(m["eyebrow"], m["heading"], m["lead"])}'
+            f'<ol class="hsx-msteps" role="list" style="--hsx-steps:{len(m["steps"])}">{msteps}</ol>'
+            f'<h3 class="hsx-h3 hsx-center hsx-mech__sub">What\'s in every spray</h3><div class="hsx-ingr hsx-ingr--photos">{ingr}</div>'
+            f'<div class="hsx-mech__foot"><div><details class="hsx-inci"><summary>Full ingredient list</summary><div class="hsx-inci__body">{m["inci"]}</div></details>'
             f'<div class="hsx-callout">{m["callout"]}</div><div class="hsx-cta">{btn(m["cta"])}<span class="hsx-cta__aside">{m["cta_aside"]}</span></div></div></div></div></section>')
 
     c = C.COMPARE
@@ -455,6 +505,15 @@ def page_html():
            f'<ul class="hsx-tips" role="list" style="list-style:none;padding:0">{tips}</ul>'
            f'<div class="hsx-cta" style="justify-content:center">{btn(st["cta"])}</div></div></section>')
 
+    hd = C.HEADER
+    nav_ids = {"s08_mechanism": "hsx-how", "s14_how_to": "hsx-steps", "s15b_kit": "hsx-kit", "s18_reviews": "hsx-reviews", "s19_faq": "hsx-faq"}
+    nav = "".join(f'<a href="#{nav_ids[key]}">{e(lab)}</a>' for lab, key in hd["nav"])
+    logo = logo_snippet().split("\n", 1)[1]
+    header = (f'<div class="hsx-hdr"><div class="hsx-hdr__bar"><p><span>{hd["announcement"]}</span><span class="hsx-hdr__dot" aria-hidden="true">●</span>'
+              f'<span>{hd["announcement_2"]}</span></p></div><header class="hsx-hdr__main"><a class="hsx-hdr__logo" href="{C.STORE}" aria-label="Housueioae, home">{logo}</a>'
+              f'<nav class="hsx-hdr__nav" aria-label="On this page">{nav}</nav><div class="hsx-hdr__actions">'
+              f'<a class="hsx-hdr__buy" href="#hsx-buy">{e(hd["button"])}</a></div></header></div>')
+
     g = C.GUARANTEE
     gp = "".join(f'<li class="hsx-point"><span class="hsx-point__n" aria-hidden="true">✓</span><div><p class="hsx-point__t">{t}</p>'
                  f'<p class="hsx-point__d">{d}</p></div></li>' for t, d in g["points"])
@@ -462,6 +521,16 @@ def page_html():
                  f'<div class="hsx-seal" aria-hidden="true"><div><svg viewBox="0 0 24 24" fill="none"><path d="M12 20.5s-7.5-4.4-7.5-10.1A4.4 4.4 0 0 1 12 7.6a4.4 4.4 0 0 1 7.5 2.8c0 5.7-7.5 10.1-7.5 10.1z" fill="currentColor"/></svg>{g["seal"]}</div></div>'
                  f'<div><p class="hsx-eyebrow">{g["eyebrow"]}</p><h2 class="hsx-h2">{g["heading"]}</h2><div class="hsx-body">{paras(g["body"])}</div>'
                  f'<ul class="hsx-points" role="list">{gp}</ul><p class="hsx-note">{g["note"]}</p></div></div></div></section>')
+
+    k = C.KIT
+    kit_items = "".join(
+        f'<li class="hsx-kit__item{" hsx-kit__item--mystery" if bn["mystery"] else ""}"><div class="hsx-kit__cover">'
+        f'{img_tag(bn["key"], 600, "(min-width: 990px) 240px, 40vw")}<span class="hsx-kit__tier">{e(bn["tier"])}</span></div>'
+        f'<div class="hsx-kit__body"><p class="hsx-kit__solves">{e(bn["solves"])}</p><h3 class="hsx-kit__name">{e(bn["name"])}</h3>'
+        f'<p class="hsx-kit__text">{e(bn["text"])}</p></div></li>' for bn in k["bonuses"])
+    kit = (f'<section class="hsx hsx--yellow hsx-pad" id="hsx-kit"><div class="hsx-wrap">{head(k["eyebrow"], k["heading"], k["lead"])}'
+           f'<ul class="hsx-kit" role="list">{kit_items}</ul><p class="hsx-kit__note">{e(k["note"])}</p>'
+           f'<div class="hsx-cta" style="justify-content:center">{btn(k["cta"])}</div></div></section>')
 
     o = C.OFFER
     cards = []
@@ -477,6 +546,7 @@ def page_html():
             f'<div class="hsx-offer__price"><span class="hsx-offer__now">{money(v["price"])}</span><s class="hsx-offer__was">{money(v["compare"])}</s>'
             f'<span class="hsx-offer__save">Save {money(v["compare"] - v["price"])}</span></div>'
             f'<p class="hsx-offer__day">{perb}about {money(round(per_day(v), 2))} a day</p><ul class="hsx-offer__list" role="list">{pts}</ul>'
+            f'<p class="hsx-offer__bonus">{GIFT}<span>{e(card["bonus"])}</span></p>'
             f'<a class="hsx-btn hsx-btn--block{"" if card["featured"] else " hsx-btn--y"}" href="{C.PRODUCT_URL}?variant={v["id"]}">{card["button"]}</a></article>')
     offer = (f'<section class="hsx hsx--cream hsx-pad" id="hsx-offer"><div class="hsx-wrap">{head(o["eyebrow"], o["heading"], o["lead"])}'
              f'<div class="hsx-offers">{"".join(cards)}</div><div class="hsx-subline">{o["subscription_line"]}</div>'
@@ -529,9 +599,6 @@ def page_html():
 :root{--font-heading-family:'Poppins',system-ui,-apple-system,'Segoe UI',sans-serif;--font-body-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif}
 *{box-sizing:border-box}body{margin:0;background:#FFFCFA;color:#1A1A1A;font-family:var(--font-body-family)}
 .visually-hidden{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.hx-bar{background:#1A1A1A;color:#fff;text-align:center;font:600 13px/1.4 var(--font-body-family);padding:10px 16px}
-.hx-top{display:flex;align-items:center;justify-content:center;padding:16px;border-bottom:1px solid rgba(26,26,26,.08);background:#FFFCFA}
-.hx-top b{font:800 20px/1 var(--font-heading-family);letter-spacing:.14em}.hx-top b span{color:#E31C23}
 .hx-hero{padding:0 0 40px}.hx-hero__grid{display:grid;gap:22px}
 @media(min-width:990px){.hx-hero{padding:32px 0 64px}.hx-hero__grid{grid-template-columns:1.08fr 1fr;gap:56px;align-items:start}.hx-hero__media{position:sticky;top:24px}}
 @media(max-width:749px){.hx-hero .hsx-gal{margin:0 -20px}.hx-hero .hsx-gal__thumbs{padding:0 20px}}
@@ -589,7 +656,7 @@ def page_html():
 """ % (C.PRODUCT_URL, getattr(C, "SELLING_PLAN_ID", ""), C.SUB_DISCOUNT)
 
     title = "Housueioae Pet Tooth Cleaning Spray | Kissable Breath in 10 Seconds a Day"
-    desc = ("A mint-fresh daily pet tooth cleaning spray with tea polyphenols and an oral-probiotic ferment. "
+    desc = ("A mint-fresh daily pet tooth cleaning spray with tea polyphenols and a Lactobacillus ferment. "
             "Lift, spray, praise: about 10 seconds a day, no brushing fight.")
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -612,8 +679,7 @@ def page_html():
 <script type="application/ld+json">{json.dumps(faq_ld, ensure_ascii=False)}</script>
 </head>
 <body>
-<div class="hx-bar">Ships in 1–3 business days · Questions? {C.SUPPORT_EMAIL}</div>
-<header class="hx-top"><b>HOUSUEIOAE</b></header>
+{header}
 <main>
 {hero}
 {ticker}
@@ -627,6 +693,7 @@ def page_html():
 {story_html(C.DREAM, "image_right", "ink", ratio="1 / 1", cta=C.DREAM["cta"], yellow=True)}
 {how}
 {guarantee}
+{kit}
 {offer}
 {story_html(C.SCARCITY, "image_right", "paper", ratio="16 / 10", cta=C.SCARCITY["cta"])}
 {reviews}
@@ -689,8 +756,9 @@ def copy_md():
     L += story_md(7, "Explain the problem mechanism (the Daily Film Gap)", C.FILM_GAP)
     m = C.MECHANISM
     L += [f"## 8. Detail the solution mechanism", f"_{m['eyebrow']}_", "", f"### {strip(m['heading'])}", "", m["lead"], ""]
-    L += [f"- **{n}** ({r}): {t}" for r, n, t, k in m["ingredients"]] + ["", f"Full ingredient list: {C.INGREDIENTS}", "", strip(m["callout"]), "",
-                                                                         f"CTA: **{m['cta']}** · {m['cta_aside']}", ""]
+    L += [f"{i}. **{t}**: {d}" for i, (t, d) in enumerate(m["steps"], start=1)] + ["", "What's in every spray:", ""]
+    L += [f"- **{n}** ({r}): {t}" + (f" (photo: {C.IMG[im]})" if im else "") for r, n, t, k, im in m["ingredients"]]
+    L += ["", f"Full ingredient list: {C.INGREDIENTS}", "", strip(m["callout"]), "", f"CTA: **{m['cta']}** · {m['cta_aside']}", ""]
     c = C.COMPARE
     L += ["## 9. Why other solutions fall short", f"_{c['eyebrow']}_", "", f"### {strip(c['heading'])}", "", c["lead"], "",
           "| | " + " | ".join(c["cols"]) + " |", "|---|---|---|---|---|"]
@@ -709,12 +777,16 @@ def copy_md():
     g = C.GUARANTEE
     L += ["## 15. Our promise (real policy)", f"Seal: {g['seal']}", f"_{g['eyebrow']}_", "", f"### {strip(g['heading'])}", ""]
     L += [strip(x) + "\n" for x in g["body"]] + [f"- **{t}** {d}" for t, d in g["points"]] + ["", f"Small print: {g['note']}", ""]
+    k = C.KIT
+    L += ["## 15b. The bonus kit (Hormozi value stack, see OFFER.md)", f"_{k['eyebrow']}_", "", f"### {strip(k['heading'])}", "", k["lead"], ""]
+    L += [f"- **{bn['name']}** [{bn['tier']}] {bn['solves']}: {bn['text']} (cover: {C.IMG[bn['key']]})" for bn in k["bonuses"]]
+    L += ["", f"Small print: {k['note']}", f"CTA: **{k['cta']}**", ""]
     o = C.OFFER
     L += ["## 16. Irresistible offer with real timing", f"_{o['eyebrow']}_", "", f"### {strip(o['heading'])}", "", o["lead"], ""]
     for card in o["cards"]:
         v = C.VARIANTS[card["n"]]
         L.append(f"- **{card['title']}** {('[' + card['badge'] + '] ') if card['badge'] else ''}· {card['subtitle']} · {money(v['price'])} "
-                 f"(was {money(v['compare'])}) · about {money(round(per_day(v), 2))}/day · {card['points'].replace(' | ', '; ')} · button: {card['button']}")
+                 f"(was {money(v['compare'])}) · about {money(round(per_day(v), 2))}/day · {card['points'].replace(' | ', '; ')} · {card['bonus']} · button: {card['button']}")
     L += ["", strip(o["subscription_line"]), "",
           "Timeline: Order today → Ships in 1–3 business days → Arrives in about 10–20 business days (the page shows the estimated dates).", "",
           strip(o["urgency"]), ""]
@@ -740,11 +812,15 @@ def main():
     tpl = template()
     with open(os.path.join(ROOT, "theme", "templates", "product.oral-care-spray.json"), "w", encoding="utf-8") as fh:
         json.dump(tpl, fh, ensure_ascii=False, indent=2)
+    with open(os.path.join(ROOT, "theme", "sections", "hsx-header-group.json"), "w", encoding="utf-8") as fh:
+        json.dump(header_group(), fh, ensure_ascii=False, indent=2)
+    with open(os.path.join(ROOT, "theme", "snippets", "hsx-logo.liquid"), "w", encoding="utf-8") as fh:
+        fh.write(logo_snippet())
     with open(os.path.join(ROOT, "page", "index.html"), "w", encoding="utf-8") as fh:
         fh.write(page_html())
     with open(os.path.join(ROOT, "COPY.md"), "w", encoding="utf-8") as fh:
         fh.write(copy_md())
-    print("built: theme/templates/product.oral-care-spray.json, page/index.html, COPY.md")
+    print("built: theme/templates/product.oral-care-spray.json, theme/sections/hsx-header-group.json, theme/snippets/hsx-logo.liquid, page/index.html, COPY.md")
 
 
 if __name__ == "__main__":
