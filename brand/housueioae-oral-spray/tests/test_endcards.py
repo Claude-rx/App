@@ -220,6 +220,9 @@ class EndcardFiles(unittest.TestCase):
                 self.assertNotIn("controls", tag)
                 self.assertRegex(tag, r'\ssrc="data:video/mp4;base64,[A-Za-z0-9+/=]{1000,}"')  # the clip is inside the file and plays without scripts
                 self.assertIn("URL.createObjectURL(new Blob(", src)  # fallback for WebViews that refuse data: video
+                self.assertRegex(src, r'<img class="anim" src="data:image/webp;base64,[A-Za-z0-9+/=]{1000,}"')  # loops where video is blocked
+                self.assertIn("html.is-playing .vid video{opacity:1}", src)  # a blocked video never covers the loop
+                self.assertLess(self._html(d).stat().st_size, 5 * 1024 * 1024)
                 self.assertIn("prefers-reduced-motion", src)
                 c = B.CARDS[d.name[:2]]()
                 with Image.open(B.ASSETS / B.POSTER_06) as im:

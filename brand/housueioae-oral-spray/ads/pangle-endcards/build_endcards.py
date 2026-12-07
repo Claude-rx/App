@@ -1487,7 +1487,8 @@ h1 em{color:var(--r);display:block}
 
 
 VIDEO_06 = "vid-06-spray-clip-576.mp4"   # the owner's clip, re-encoded 576x1024 H.264 main, no audio (see README)
-POSTER_06 = "vid-06-poster.jpg"           # its frame at 1.3 s (foam, no bottle): shown until the clip plays, and when it can't
+POSTER_06 = "vid-06-poster.jpg"           # its frame at 1.3 s (foam, no bottle): the still, and reduced motion
+LOOP_06 = "vid-06-spray-loop.webp"        # the same clip as a looping animated WebP (504x896, 20 fps): plays wherever the video can't
 
 
 def card_06() -> dict:
@@ -1511,11 +1512,15 @@ def card_06() -> dict:
     import base64 as _b64
     clip = _b64.b64encode((ASSETS / VIDEO_06).read_bytes()).decode()
     poster = "data:image/jpeg;base64," + _b64.b64encode((ASSETS / POSTER_06).read_bytes()).decode()
+    loop_img = "data:image/webp;base64," + _b64.b64encode((ASSETS / LOOP_06).read_bytes()).decode()
     css = """
 .stage{background:var(--ink);color:#fff;padding:0}
 .vid{position:absolute;inset:0;overflow:hidden;background:#2b2520}
-.vid video,.vid .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
-.vid .poster{z-index:0}.vid video{z-index:1}
+.vid video,.vid .poster,.vid .anim{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.vid .poster{z-index:0}.vid .anim{z-index:1}.vid video{z-index:2;opacity:0}
+html.is-playing .vid video{opacity:1}   /* shown only once it really plays: a blocked video would paint black over the loop */
+html.is-still .vid .anim{display:none}
+@media (prefers-reduced-motion: reduce){.vid .anim{display:none}}
 .scrim-t{position:absolute;left:0;right:0;top:0;height:34%;background:linear-gradient(rgba(26,26,26,.82),rgba(26,26,26,.45) 55%,transparent);z-index:2;pointer-events:none}
 .scrim-b{position:absolute;left:0;right:0;bottom:0;height:46%;background:linear-gradient(transparent,rgba(26,26,26,.55) 30%,rgba(26,26,26,.92) 72%);z-index:2;pointer-events:none}
 .top,.bottom,.bar{position:absolute;left:calc(var(--u)*5);right:calc(var(--u)*5);z-index:3}
@@ -1562,7 +1567,8 @@ html.is-still .hand{display:none}
     body_html = f"""
 <div class="vid" aria-hidden="true">
   <img class="poster" src="{poster}" alt="">
-  <video muted playsinline webkit-playsinline autoplay loop preload="auto" disablepictureinpicture poster="{poster}"
+  <img class="anim" src="{loop_img}" alt="">
+  <video muted playsinline webkit-playsinline autoplay loop preload="auto" disablepictureinpicture
     src="data:video/mp4;base64,{clip}"></video>
 </div>
 <div class="scrim-t" aria-hidden="true"></div><div class="scrim-b" aria-hidden="true"></div>
@@ -1591,11 +1597,11 @@ html.is-still .hand{display:none}
     for(var i=0;i<n;i++){u8[i]=bin.charCodeAt(i)}
     return URL.createObjectURL(new Blob([u8],{type:'video/mp4'}));
   }
-  function play(){ var p=v.play(); if(p&&p.catch){p.catch(function(){})} }   // autoplay refused: the poster stays, the card still works
+  function play(){ var p=v.play(); if(p&&p.catch){p.catch(function(){})} }   // autoplay refused: the looping image underneath keeps playing
   v.addEventListener('error',function(){ if(swapped||calm()||!DATA){return} swapped=true; try{v.src=blobURL(); play()}catch(e){} });
   function tick(){ if(v.duration){bar.style.width=(v.currentTime/v.duration*100).toFixed(1)+'%'} raf=requestAnimationFrame(tick) }
   function start(){
-    if(calm()){ v.pause(); v.removeAttribute('src'); v.load(); return }   // reduced motion / still render: the poster frame stays
+    if(calm()){ v.pause(); v.removeAttribute('src'); v.load(); return }   // reduced motion / still render: the still frame stays
     v.muted=true; play();
     v.addEventListener('playing',function(){h.classList.add('is-playing')});
     cancelAnimationFrame(raf); tick();

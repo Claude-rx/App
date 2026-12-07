@@ -379,6 +379,20 @@ const MOCK = state => `
       if (shot1.equals(shot2)) fail(dir, 'with scripts blocked the clip does not play');
       else console.log('  ok  scripts blocked -> the clip still autoplays from the file');
       await ctx3.close();
+      // video blocked (a viewer whose policy refuses media, with or without scripts): the looping image underneath plays instead
+      for (const [label, js, csp] of [['video blocked', true, "media-src 'none'"], ['video + scripts blocked', false, "media-src 'none'; script-src 'none'"]]) {
+        const c4 = await browser.newContext({ viewport: { width: 390, height: 844 }, javaScriptEnabled: js });
+        const p4 = await c4.newPage();
+        await p4.route('https://card.test/', r => r.fulfill({ body: fs.readFileSync(file), contentType: 'text/html', headers: { 'content-security-policy': csp } }));
+        await p4.goto('https://card.test/', { waitUntil: 'load' });
+        await p4.waitForTimeout(1600);
+        const s1 = await p4.screenshot({ clip: { x: 0, y: 300, width: 390, height: 200 } });
+        await p4.waitForTimeout(700);
+        const s2 = await p4.screenshot({ clip: { x: 0, y: 300, width: 390, height: 200 } });
+        if (s1.equals(s2)) fail(dir, `${label}: nothing moves, the fallback loop is not showing`);
+        else console.log(`  ok  ${label} -> the looping image fallback plays`);
+        await c4.close();
+      }
       // reduced motion: the clip does not start, the poster frame and CTA stay
       const ctx2 = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
       const p2 = await ctx2.newPage();
@@ -386,8 +400,8 @@ const MOCK = state => `
       await p2.goto(url, { waitUntil: 'load' });
       await p2.waitForTimeout(800);
       const c = await p2.evaluate(() => ({ src: document.querySelector('video').getAttribute('src'),
-        poster: getComputedStyle(document.querySelector('.vid .poster')).display }));
-      if (c.src || c.poster === 'none') fail(dir, `reduced motion should keep the poster: ${JSON.stringify(c)}`);
+        poster: getComputedStyle(document.querySelector('.vid .poster')).display, anim: getComputedStyle(document.querySelector('.vid .anim')).display }));
+      if (c.src || c.poster === 'none' || c.anim !== 'none') fail(dir, `reduced motion should keep the poster: ${JSON.stringify(c)}`);
       else console.log('  ok  reduced motion -> no autoplay, poster frame + CTA');
       await ctx2.close();
     }
