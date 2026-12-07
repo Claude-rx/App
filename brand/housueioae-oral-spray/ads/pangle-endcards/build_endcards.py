@@ -159,7 +159,7 @@ ARROW = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m-5-6 6 6
          'stroke-linejoin="round"/></svg>')
 
 
-def page(*, card_id: str, slug: str, title: str, css: str, body: str, js: str = "") -> str:
+def page(*, card_id: str, slug: str, title: str, css: str, body: str, js: str = "", stills: str = "base") -> str:
     tokens = ";".join(f"--{k}:{v}" for k, v in TOKENS.items())
     url = landing_url(card_id, slug)
     return f"""<!DOCTYPE html>
@@ -168,6 +168,7 @@ def page(*, card_id: str, slug: str, title: str, css: str, body: str, js: str = 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="ad.size" content="width=640,height=1138">
+<meta name="hsx:stills" content="{stills}">
 <title>{title}</title>
 <script src="mraid.js"></script>
 <style>:root{{{tokens}}}{font_faces()}{BASE_CSS}{css}</style>
@@ -398,7 +399,7 @@ html.gift-open .guides li:nth-child(3){animation-delay:.45s}
   <p class="facts"><span>Green tea + ferment</span><span>Xylitol-free</span><span>Mint fresh</span></p>
 </section>
 <div class="confetti" aria-hidden="true"></div>
-<section class="sheet" aria-label="Your free gifts" aria-hidden="true">
+<section class="sheet" data-parked aria-label="Your free gifts" aria-hidden="true">
   <button class="x" type="button" data-noclick aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg></button>
   <span class="sheet-k">{gift_svg()} Unlocked</span>
   <h2>Your <em class="hl">free gifts</em> with the 3-month routine</h2>
@@ -451,11 +452,14 @@ html.gift-open .guides li:nth-child(3){animation-delay:.45s}
   function arm(){ if(AUTO_GIFT_MS>0&&!touched){timer=setTimeout(function(){if(!touched){openGift(true)}},AUTO_GIFT_MS)} }
   if(window.hsxEndcard.isReady()){arm()}else{d.addEventListener('hsx:ready',arm)}
   window.hsxGift={open:openGift,close:closeGift};
+  window.hsxReveal=function(){openGift(false)};
 })();
 """ % AUTO_GIFT_MS
     return {
         "id": "01",
         "slug": "kiss-distance",
+        "bundle": 3,
+        "stills": "base,reveal:gifts",
         "title": "Kissable breath in 10 seconds a day",
         "css": css,
         "body": body,
@@ -463,12 +467,268 @@ html.gift-open .guides li:nth-child(3){animation-delay:.45s}
     }
 
 
-CARDS = {"01": card_01}
+# ---------------------------------------------------------------- card 02
+AUTO_SPIN_MS = 2500   # an untouched card spins by itself after this many ms (0 = never)
+SPIN_MS = 1800        # spin length; the prize card rises 250 ms after the wheel lands
+
+# Every segment is a real offer anyone can pick on the store today, so "every
+# spin wins" is true. The wheel always lands on segment 0, the 5-bottle bundle.
+WHEEL = [
+    ("2 FREE", "bottles", "#E31C23", "#fff"),       # Buy 3, Get 2 Free (5 bottles)  <- the win
+    ("20% OFF", "subscribe", "#FFF8E8", "#1A1A1A"),  # Subscribe & save 20%
+    ("FREE", "guide", "#1A1A1A", "#F5B400"),         # No-Fight Spray Method, every order
+    ("1 FREE", "bottle", "#F5B400", "#1A1A1A"),      # Buy 2, Get 1 Free (3 bottles)
+    ("3 FREE", "guides", "#FFF8E8", "#1A1A1A"),      # 3 and 5 bottles
+    ("MYSTERY", "gift", "#1A1A1A", "#F5B400"),       # 5 bottles
+]
+
+
+def wheel_svg() -> str:
+    import math
+    segs = []
+    r = 88
+    for k, (big, small, bg, fg) in enumerate(WHEEL):
+        a0, a1 = math.radians(k * 60 - 90), math.radians(k * 60 - 30)
+        x0, y0, x1, y1 = r * math.cos(a0), r * math.sin(a0), r * math.cos(a1), r * math.sin(a1)
+        size = 13 if len(big) <= 6 else 11.2
+        segs.append(
+            f'<path d="M0 0L{x0:.2f} {y0:.2f}A{r} {r} 0 0 1 {x1:.2f} {y1:.2f}Z" fill="{bg}" stroke="#1A1A1A" stroke-width="2.4"/>'
+            f'<g transform="rotate({k * 60 + 30})" fill="{fg}" text-anchor="middle" font-family="Poppins,system-ui,sans-serif">'
+            f'<text y="-55" font-size="{size}" font-weight="800" letter-spacing="-.3">{big}</text>'
+            f'<text y="-42" font-size="8.6" font-weight="600">{small}</text></g>')
+    return ('<svg class="wheel-face" viewBox="-100 -100 200 200" aria-hidden="true">'
+            + "".join(segs) + '<circle r="88" fill="none" stroke="#1A1A1A" stroke-width="3"/></svg>')
+
+
+def wheel_ring_svg() -> str:
+    import math
+    bulbs = "".join(
+        f'<circle class="bulb b{i % 2}" cx="{94 * math.cos(math.radians(i * 20)):.2f}" '
+        f'cy="{94 * math.sin(math.radians(i * 20)):.2f}" r="3.1"/>' for i in range(18))
+    return ('<svg class="wheel-ring" viewBox="-100 -100 200 200" aria-hidden="true">'
+            '<circle r="99" fill="#1A1A1A"/><circle r="90.5" fill="#fff"/>' + bulbs + "</svg>")
+
+
+def card_02() -> dict:
+    """No brush, no fight, and a wheel that always wins.
+
+    Format: spin-to-win, after the owner's reference end card (2freetea_v3):
+    logo drops in, an idling prize wheel with a SPIN hub and a pulsing hand,
+    a 5-turn spin, confetti, then the prize. Made faster than the reference:
+    it spins by itself after 2.5 s, the spin is 1.8 s, and the prize rises
+    0.25 s after it lands (the reference waits 2 s more for its end screen).
+
+    Offer: the wheel lands on 2 FREE bottles = Buy 3, Get 2 Free, 5 bottles
+    $89.97, about $0.60 a day, plus the 3 guides and the mystery gift. Every
+    other segment is also a real store offer, and the card says so.
+    """
+    kit = img_data_uri("hsx-offer-kit-5-bottles.jpg", crop=(0.05, 0.06, 0.95, 0.80), width=560, quality=80)
+    css = """
+.stage{background:var(--y);justify-content:space-between;align-items:center;text-align:center;
+  padding:calc(var(--u)*4.6) calc(var(--u)*5) max(calc(var(--u)*5),env(safe-area-inset-bottom))}
+.rays{position:absolute;left:50%;top:52%;width:calc(var(--u)*260);height:calc(var(--u)*260);margin:calc(var(--u)*-130) 0 0 calc(var(--u)*-130);
+  background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.22) 0 9deg,transparent 9deg 22.5deg);
+  border-radius:50%;animation:hsx-spin 40s linear infinite;pointer-events:none}
+.rays:after{content:'';position:absolute;inset:0;border-radius:50%;
+  background:radial-gradient(circle,transparent 18%,var(--y) 62%)}
+@keyframes hsx-spin{to{transform:rotate(360deg)}}
+.top,.mid,.bot{position:relative;z-index:2;width:100%}
+.logo{display:inline-block;background:var(--paper);border:calc(var(--u)*.5) solid var(--ink);border-radius:999px;
+  padding:calc(var(--u)*1.5) calc(var(--u)*3.6);box-shadow:calc(var(--u)*.8) calc(var(--u)*.8) 0 var(--ink);
+  animation:hsx-drop .6s cubic-bezier(.2,1.5,.4,1) both}
+.logo svg{display:block;height:calc(var(--u)*5.6);width:auto}
+@keyframes hsx-drop{from{transform:translateY(calc(var(--u)*-18));opacity:0}to{transform:none;opacity:1}}
+.kicker{display:block;width:max-content;margin:calc(var(--u)*3.4) auto 0;background:var(--ink);color:var(--y);border-radius:999px;
+  padding:calc(var(--u)*1.3) calc(var(--u)*3.4);font:800 calc(var(--u)*3.1)/1 'Poppins';letter-spacing:.08em}
+h1{font:800 calc(var(--u)*8.8)/1.04 'Poppins';letter-spacing:-.03em;margin-top:calc(var(--u)*2.6);
+  animation:hsx-pop .55s .12s cubic-bezier(.2,1.6,.4,1) both}
+h1 .won{display:none}
+html.is-won h1 .pre{display:none}html.is-won h1 .won{display:inline}
+html.is-won h1{animation:hsx-pop .5s cubic-bezier(.2,1.6,.4,1) both}
+h1 .won em{color:var(--r)}
+.hl-w{background:linear-gradient(transparent 58%,#fff 58%,#fff 92%,transparent 92%);padding:0 .06em}
+@keyframes hsx-pop{from{transform:translateY(calc(var(--u)*8)) scale(.9);opacity:0}to{transform:none;opacity:1}}
+.mid{flex:1 1 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:0}
+.wheel{position:relative;width:calc(var(--u)*88);height:calc(var(--u)*88);max-height:100%;aspect-ratio:1;flex:none;
+  -webkit-tap-highlight-color:transparent;animation:hsx-grow .6s .2s cubic-bezier(.2,1.4,.4,1) both;cursor:pointer}
+@keyframes hsx-grow{from{transform:scale(0)}70%{transform:scale(1.05)}to{transform:scale(1)}}
+.wheel>.wheel-ring,.wheel-rot,.wheel-face{position:absolute;inset:0;width:100%;height:100%}
+.wheel-ring{filter:drop-shadow(calc(var(--u)*1.2) calc(var(--u)*1.4) 0 rgba(26,26,26,.9))}
+.bulb{fill:#FFF1C9}.bulb.b0{animation:hsx-bulb .5s steps(1) infinite}.bulb.b1{animation:hsx-bulb .5s .25s steps(1) infinite}
+@keyframes hsx-bulb{0%{fill:#FFF1C9}50%{fill:var(--y)}}
+html.is-won .bulb{animation-duration:.18s}
+.wheel-rot{will-change:transform}
+.wheel-pin{position:absolute;left:50%;top:calc(var(--u)*-3.2);width:calc(var(--u)*11);height:calc(var(--u)*13.5);margin-left:calc(var(--u)*-5.5);
+  z-index:3;transform-origin:50% 30%}
+.wheel-pin.tick{animation:hsx-tick .12s ease-out}
+@keyframes hsx-tick{50%{transform:rotate(-14deg)}}
+.wheel-btn{position:absolute;left:50%;top:50%;width:calc(var(--u)*25);height:calc(var(--u)*25);margin:calc(var(--u)*-12.5) 0 0 calc(var(--u)*-12.5);
+  border-radius:50%;border:calc(var(--u)*.8) solid var(--ink);background:var(--ink);color:var(--y);z-index:4;cursor:pointer;
+  box-shadow:0 0 0 calc(var(--u)*1.4) var(--y),0 0 0 calc(var(--u)*2.2) var(--ink),0 calc(var(--u)*1.6) calc(var(--u)*3) rgba(0,0,0,.35);
+  font:800 calc(var(--u)*5.6)/1 'Poppins';letter-spacing:.02em;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  animation:hsx-beat 1.1s ease-in-out infinite;transition:transform .12s}
+.wheel-btn .won{display:none}html.is-won .wheel-btn .won{display:block}html.is-won .wheel-btn .pre{display:none}
+.wheel-btn small{font:700 calc(var(--u)*2.4)/1 'Poppins';color:#fff;letter-spacing:.1em;margin-top:calc(var(--u)*.8)}
+.wheel-btn:active{transform:scale(.9)}
+@keyframes hsx-beat{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+html.is-spinning .wheel-btn,html.is-won .wheel-btn{animation:none}
+.hand{position:absolute;left:55%;top:57%;width:calc(var(--u)*19);height:calc(var(--u)*19);z-index:5;pointer-events:none;
+  animation:hsx-press 1.1s ease-in-out infinite}
+@keyframes hsx-press{0%,100%{transform:none}50%{transform:translate(calc(var(--u)*-1.6),calc(var(--u)*-1.6)) scale(.86)}}
+html.is-spinning .hand,html.is-won .hand,html.is-still .hand{display:none}
+.honest{font:600 calc(var(--u)*3)/1.3 'Poppins';margin-top:calc(var(--u)*3.2);color:var(--ink)}
+.honest b{font-weight:800}
+.bot .cta{background:#fff}
+.bot .facts{font:600 calc(var(--u)*3)/1.4 'Poppins';margin-top:calc(var(--u)*3);color:var(--ink)}
+.cta .when-won{display:none}html.is-won .cta .when-won{display:inline}html.is-won .cta .when-pre{display:none}
+.confetti{position:absolute;inset:0;pointer-events:none;z-index:8;overflow:hidden}
+.confetti i{position:absolute;top:calc(var(--u)*-4);width:calc(var(--u)*2.2);height:calc(var(--u)*1.3);
+  animation:hsx-fall var(--d) cubic-bezier(.16,.8,.25,1) var(--w) forwards;opacity:0}
+@keyframes hsx-fall{0%{opacity:0;transform:translate(0,0) rotate(0) scale(0)}8%{opacity:1;transform:translate(0,0) scale(1.2)}
+  85%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(1)}}
+.sparkle{position:absolute;width:calc(var(--u)*6);height:calc(var(--u)*6);display:none;z-index:3}
+html.is-won .sparkle{display:block;animation:hsx-twinkle 1.2s ease-in-out infinite}
+.sparkle.s1{left:calc(var(--u)*6);top:calc(var(--u)*25)}.sparkle.s2{right:calc(var(--u)*7);top:calc(var(--u)*31);animation-delay:.4s}
+@keyframes hsx-twinkle{50%{transform:scale(.55) rotate(30deg)}}
+/* the prize */
+.result{position:absolute;left:0;right:0;bottom:0;z-index:7;background:var(--cream);text-align:left;
+  border-top:calc(var(--u)*.7) solid var(--ink);border-radius:calc(var(--u)*7) calc(var(--u)*7) 0 0;
+  padding:calc(var(--u)*6.4) calc(var(--u)*5.6) max(calc(var(--u)*5),env(safe-area-inset-bottom));
+  box-shadow:0 calc(var(--u)*-3) calc(var(--u)*8) rgba(0,0,0,.25);
+  transform:translateY(105%);visibility:hidden;transition:transform .55s cubic-bezier(.2,1.25,.35,1),visibility 0s .55s}
+html.is-won .result{transform:none;visibility:visible;transition:transform .55s cubic-bezier(.2,1.25,.35,1),visibility 0s}
+.res-k{position:absolute;top:0;left:50%;transform:translate(-50%,-55%);display:inline-flex;align-items:center;gap:calc(var(--u)*1.6);
+  background:var(--r);color:#fff;border:calc(var(--u)*.6) solid var(--ink);border-radius:999px;white-space:nowrap;
+  padding:calc(var(--u)*1.4) calc(var(--u)*3.6);font:800 calc(var(--u)*3.4)/1 'Poppins';letter-spacing:.06em;text-transform:uppercase}
+.res-k svg{width:calc(var(--u)*4.6);height:calc(var(--u)*4.6)}
+.res-row{display:flex;align-items:center;gap:calc(var(--u)*3.4);margin-bottom:calc(var(--u)*4.4)}
+.res-row img{width:calc(var(--u)*40);height:auto;aspect-ratio:1080/888;object-fit:cover;flex:none;
+  border:calc(var(--u)*.6) solid var(--ink);border-radius:calc(var(--u)*3.6);box-shadow:calc(var(--u)*1) calc(var(--u)*1) 0 var(--ink)}
+.res-row strong{display:block;font:800 calc(var(--u)*7)/1.02 'Poppins';letter-spacing:-.02em}
+.res-row strong em{color:var(--r)}
+.res-row p{font:700 calc(var(--u)*3.6)/1.3 'Poppins';margin-top:calc(var(--u)*1.6)}
+.res-row small{display:block;font:500 calc(var(--u)*3.1)/1.35 'Poppins';color:var(--muted);margin-top:calc(var(--u)*.6)}
+.res-row .gift-line{color:var(--ink);font-weight:700}
+.result .note{text-align:center;font:600 calc(var(--u)*2.9)/1.4 'Poppins';color:var(--muted);margin-top:calc(var(--u)*3)}
+"""
+    sparkle = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z" '
+               'fill="#fff" stroke="#1A1A1A" stroke-width="1.4" stroke-linejoin="round"/></svg>')
+    body = f"""
+<div class="rays" data-deco aria-hidden="true"></div>
+<span class="sparkle s1">{sparkle}</span><span class="sparkle s2">{sparkle}</span>
+<header class="top">
+  <div class="logo" aria-label="Housueioae">{logo_svg()}</div>
+  <span class="kicker">NO BRUSH &middot; NO RINSE &middot; NO FIGHT</span>
+  <h1><span class="pre">Spin to unlock your <span class="hl-w">fresh-breath bonus</span></span><span class="won">You won <em>2&nbsp;FREE</em> bottles!</span></h1>
+</header>
+<div class="mid">
+  <div class="wheel" data-noclick role="button" aria-label="Spin the wheel">
+    {wheel_ring_svg()}
+    <div class="wheel-rot" data-deco>{wheel_svg()}</div>
+    <svg class="wheel-pin" viewBox="0 0 44 54" aria-hidden="true"><path d="M22 52 5 20a17 17 0 1 1 34 0z" fill="#E31C23" stroke="#1A1A1A" stroke-width="4" stroke-linejoin="round"/><circle cx="22" cy="18" r="6" fill="#fff" stroke="#1A1A1A" stroke-width="3"/></svg>
+    <button class="wheel-btn" type="button" data-noclick aria-label="Spin"><span class="pre">SPIN</span><span class="won">WON!</span><small class="pre">TAP ME</small><small class="won">2 FREE</small></button>
+    <svg class="hand" viewBox="0 0 48 48" aria-hidden="true"><path d="M18 26V9a3.5 3.5 0 0 1 7 0v11l11.5 2.2c2.6.5 4.2 3 3.6 5.5L38 38c-.7 3-3.3 5-6.4 5H24c-2 0-3.9-.9-5.1-2.5L10.6 30a3.3 3.3 0 0 1 5-4.3z" fill="#fff" stroke="#1A1A1A" stroke-width="3" stroke-linejoin="round"/></svg>
+  </div>
+  <p class="honest"><b>Every spin wins</b> a real store offer</p>
+</div>
+<footer class="bot">
+  <button class="cta" type="button"><span class="when-pre">Shop Fresh Breath</span><span class="when-won">Claim 2 Free Bottles</span> {ARROW}</button>
+  <p class="facts">10 seconds a day &middot; Xylitol-free &middot; Mint fresh</p>
+</footer>
+<div class="confetti" aria-hidden="true"></div>
+<section class="result" data-parked aria-label="Your prize" aria-hidden="true">
+  <span class="res-k">{gift_svg()} You unlocked</span>
+  <div class="res-row">
+    <img src="{kit}" alt="Five Housueioae spray bottles with three free guides and a mystery gift">
+    <div>
+      <strong>Buy 3, Get <em>2&nbsp;FREE</em></strong>
+      <p>5 bottles &middot; $89.97</p>
+      <small>About $0.60 a day</small>
+      <small class="gift-line">+ 3 free guides + a mystery gift</small>
+    </div>
+  </div>
+  <button class="cta" type="button">Claim My 2 Free Bottles {ARROW}</button>
+  <p class="note">Guides and mystery gift are digital, emailed with your order</p>
+</section>
+"""
+    js = """
+(function(){
+  var d=document, h=d.documentElement, AUTO=%d, SPIN=%d, angle=0, idle=true, spun=false, timer=null, last=performance.now();
+  var rot=d.querySelector('.wheel-rot'), pin=d.querySelector('.wheel-pin'), ac=null;
+  var COLORS=['#F5B400','#E31C23','#1A1A1A','#ffffff','#ff7aa2','#FFF1C9'];
+  function set(a){rot.style.transform='rotate('+a+'deg)'}
+  function loop(t){ if(idle){angle=(angle+(t-last)*0.02)%%360; set(angle)} last=t; if(idle){requestAnimationFrame(loop)} }
+  requestAnimationFrame(loop);
+  function beep(f,dur,vol,type){ if(!ac){return} try{ var o=ac.createOscillator(), g=ac.createGain(), n=ac.currentTime;
+    o.type=type||'square'; o.frequency.value=f; g.gain.setValueAtTime(vol,n); g.gain.exponentialRampToValueAtTime(.0001,n+dur);
+    o.connect(g); g.connect(ac.destination); o.start(n); o.stop(n+dur+.02);}catch(e){} }
+  function ticks(){ // pointer flicks (and clicks, after a real tap) each time a segment passes it
+    var prev=null; (function step(){ if(!h.classList.contains('is-spinning')){return}
+      var m=new DOMMatrix(getComputedStyle(rot).transform), a=(Math.atan2(m.b,m.a)*180/Math.PI+360)%%360, seg=Math.floor(a/60);
+      if(prev!==null&&seg!==prev){ pin.classList.remove('tick'); void pin.offsetWidth; pin.classList.add('tick'); beep(1400,.03,.035) }
+      prev=seg; requestAnimationFrame(step) })(); }
+  function confetti(){
+    if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){return}
+    var host=d.querySelector('.confetti'), W=host.clientWidth, H=host.clientHeight; host.innerHTML='';
+    for(var i=0;i<110;i++){ var p=d.createElement('i');
+      p.style.left=((i*37)%%100)+'%%'; p.style.background=COLORS[i%%COLORS.length];
+      p.style.borderRadius=(i%%3===0)?'50%%':'2px';
+      p.style.setProperty('--x',((i*17)%%120-60)*W/400+'px'); p.style.setProperty('--y',H*(.55+(i%%8)*.07)+'px');
+      p.style.setProperty('--r',(i%%2?720:-720)+'deg'); p.style.setProperty('--d',(1.6+(i%%5)*.15)+'s'); p.style.setProperty('--w',((i%%15)*.03)+'s');
+      host.appendChild(p) }
+    setTimeout(function(){host.innerHTML=''},2600);
+  }
+  function win(){
+    h.classList.remove('is-spinning'); h.classList.add('is-won');
+    d.querySelector('.wheel').removeAttribute('data-noclick');       // after the win, the wheel clicks out too
+    d.querySelector('.wheel-btn').removeAttribute('data-noclick');
+    d.querySelector('.result').setAttribute('aria-hidden','false');
+    window.hsxLockUntil=Date.now()+450;                             // no accidental click-out as the prize rises
+    confetti(); beep(523,.12,.07,'triangle'); setTimeout(function(){beep(659,.12,.07,'triangle')},110);
+    setTimeout(function(){beep(784,.12,.07,'triangle')},220); setTimeout(function(){beep(1047,.3,.08,'triangle')},330);
+  }
+  function spin(auto){
+    if(spun){return} spun=true; clearTimeout(timer); idle=false;
+    h.setAttribute('data-spin',auto?'auto':'tap'); h.classList.add('is-spinning');
+    var jitter=h.classList.contains('is-still')?0:(Math.random()*30-15), target=-30+jitter;              // segment 0 (2 FREE bottles) under the pin
+    var delta=((target-angle)%%360+360)%%360, end=angle+360*5+delta;
+    rot.style.transition='transform '+SPIN+'ms cubic-bezier(.12,.72,.14,1)';
+    requestAnimationFrame(function(){ set(end); ticks() });
+    angle=end%%360;
+    setTimeout(win,SPIN+250);
+  }
+  d.addEventListener('click',function(e){
+    clearTimeout(timer);
+    if(spun){return}
+    if(e.target.closest('.wheel')){
+      e.preventDefault();
+      if(!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch(err){}}   // sound only after a real tap
+      spin(false);
+    }
+  },true);
+  function arm(){ if(AUTO>0&&!spun){timer=setTimeout(function(){spin(true)},AUTO)} }
+  if(window.hsxEndcard.isReady()){arm()}else{d.addEventListener('hsx:ready',arm)}
+  window.hsxReveal=function(){spin(false)};
+})();
+""" % (AUTO_SPIN_MS, SPIN_MS)
+    return {
+        "id": "02",
+        "slug": "spin-to-win",
+        "title": "Spin to unlock your fresh-breath bonus",
+        "bundle": 5,
+        "stills": "reveal",
+        "css": css,
+        "body": body,
+        "js": js,
+    }
+
+
+CARDS = {"01": card_01, "02": card_02}
 
 
 def render(c: dict) -> str:
     return page(card_id=c["id"], slug=c["slug"], title=c["title"], css=c["css"],
-                body=c["body"], js=c.get("js", ""))
+                body=c["body"], js=c.get("js", ""), stills=c.get("stills", "base"))
 
 
 def build(card_id: str) -> Path:

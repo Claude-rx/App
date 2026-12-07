@@ -14,6 +14,9 @@
 //   2b. Cards with a gift: tapping it opens the sheet without clicking out,
 //      a tap in the first 450 ms is ignored, Back closes it, the sheet CTA
 //      calls mraid.open, and an idle card opens the gift by itself.
+//   2c. Cards with a wheel: it idles, SPIN starts it without clicking out,
+//      it lands on the prize segment, the prize rises with confetti behind a
+//      450 ms guard, the prize CTA calls mraid.open, and it auto-spins at 2.5 s.
 //   5. The JPGs are 640x1138 (9:16 within rounding), <= 10 MB: the card, and
 //      for gift cards a second still with the gift sheet open.
 const { chromium } = require('playwright');
@@ -66,13 +69,13 @@ const MOCK = state => `
       await page.evaluate(() => window.mraid.__fireReady());
       const readyAfter = await page.evaluate(() => document.documentElement.classList.contains('is-ready'));
       if (!readyAfter) fail(dir, 'did not react to the MRAID ready event');
-      await page.tap('.stage', { position: { x: 195, y: 200 } });
-      await page.tap('.stage', { position: { x: 195, y: 210 } }); // double tap, must be ignored
+      await page.tap('h1', { force: true });
+      await page.tap('h1', { force: true }); // double tap, must be ignored
       const opened = await page.evaluate(() => window.__opened);
-      if (opened.length !== 1 || opened[0] !== landing) fail(dir, `photo tap: mraid.open calls = ${JSON.stringify(opened)}`);
+      if (opened.length !== 1 || opened[0] !== landing) fail(dir, `headline tap: mraid.open calls = ${JSON.stringify(opened)}`);
       const stray = reqs.filter(u => !/\/mraid\.js$/.test(u));
       if (stray.length) fail(dir, `external requests: ${stray.join(', ')}`);
-      console.log(`  ok  loading->ready, photo tap -> mraid.open x${opened.length}`);
+      console.log(`  ok  loading->ready, headline tap -> mraid.open x${opened.length}`);
       await ctx.close();
     }
     // 2. default state, CTA tap
@@ -82,7 +85,7 @@ const MOCK = state => `
       await page.addInitScript(MOCK('default'));
       await page.goto(url, { waitUntil: 'load' });
       await page.waitForTimeout(800);
-      await page.tap('.panel .cta', { force: true });
+      await page.tap(':not([data-parked]) > .cta', { force: true });
       const opened = await page.evaluate(() => window.__opened);
       const win = await page.evaluate(() => window.__winopened);
       if (opened.length !== 1 || opened[0] !== landing) fail(dir, `CTA tap: mraid.open calls = ${JSON.stringify(opened)}`);
@@ -116,7 +119,6 @@ const MOCK = state => `
           if (b.width && (b.top < s.top - 1 || b.bottom > s.bottom + 1 || b.left < s.left - 1 || b.right > s.right + 1)) bad.push(el.className || el.tagName); });
         return bad; });
       if (sheetFits.length) fail(dir, `gift sheet overflows at 390x844: ${[...new Set(sheetFits)].join(', ')}`);
-      await page.screenshot({ path: path.join(HERE, dir, 'preview-390x844-gifts.png') });
       await page.evaluate(() => { window.__opened = []; });
       await page.tap('.sheet .x', { force: true });
       await page.waitForTimeout(100);
@@ -140,13 +142,63 @@ const MOCK = state => `
       else console.log('  ok  idle 6 s -> gift opens by itself, no click-out');
       await ctx2.close();
     }
+    // 2c. spin-to-win wheel (cards that have one)
+    if (src.includes('class="wheel"')) {
+      const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+      const page = await ctx.newPage();
+      await page.addInitScript(MOCK('default'));
+      await page.goto(url, { waitUntil: 'load' });
+      await page.waitForTimeout(700);
+      const before = failures;
+      const a0 = await page.evaluate(() => getComputedStyle(document.querySelector('.wheel-rot')).transform);
+      await page.waitForTimeout(300);
+      const a1 = await page.evaluate(() => getComputedStyle(document.querySelector('.wheel-rot')).transform);
+      if (a0 === a1) fail(dir, 'the wheel does not idle-rotate');
+      await page.tap('.wheel-btn', { force: true });
+      await page.waitForTimeout(400);
+      let st = await page.evaluate(() => ({ spinning: document.documentElement.classList.contains('is-spinning'), opened: window.__opened.length }));
+      if (!st.spinning) fail(dir, 'tapping SPIN did not start the spin');
+      if (st.opened) fail(dir, 'tapping SPIN clicked out (it must not)');
+      await page.tap('.wheel', { force: true }); // a second tap mid-spin: ignored
+      await page.waitForTimeout(1750);           // 1.8 s spin + 0.25 s
+      st = await page.evaluate(() => {
+        const m = new DOMMatrix(getComputedStyle(document.querySelector('.wheel-rot')).transform);
+        const a = ((Math.atan2(m.b, m.a) * 180 / Math.PI) % 360 + 360) % 360;
+        const top = ((360 - a) % 360);                       // wheel angle under the pin
+        return { won: document.documentElement.classList.contains('is-won'), seg: Math.floor(top / 60),
+                 confetti: document.querySelectorAll('.confetti i').length, opened: window.__opened.length,
+                 resultVisible: getComputedStyle(document.querySelector('.result')).visibility === 'visible' };
+      });
+      if (!st.won || !st.resultVisible) fail(dir, `no prize after the spin: ${JSON.stringify(st)}`);
+      if (st.seg !== 0) fail(dir, `the wheel stopped on segment ${st.seg}, not the 2 FREE bottles prize`);
+      if (!st.confetti) fail(dir, 'no confetti on the win');
+      if (st.opened) fail(dir, `the spin clicked out by itself: ${st.opened}`);
+      await page.tap('.result .res-row', { force: true }); // inside the 450 ms guard
+      if (await page.evaluate(() => window.__opened.length)) fail(dir, 'accidental tap as the prize rose clicked out');
+      await page.waitForTimeout(600);
+      await page.tap('.result .cta', { force: true });
+      const opened = await page.evaluate(() => window.__opened);
+      if (opened.length !== 1 || opened[0] !== landing) fail(dir, `prize CTA: mraid.open calls = ${JSON.stringify(opened)}`);
+      if (failures === before) console.log('  ok  wheel idles; SPIN -> lands on 2 FREE bottles in ~2 s, confetti, no click-out; guard; prize CTA -> mraid.open x1');
+      await ctx.close();
+      const ctx2 = await browser.newContext({ viewport: { width: 390, height: 844 } });
+      const p2 = await ctx2.newPage();
+      await p2.addInitScript(MOCK('default'));
+      await p2.goto(url, { waitUntil: 'load' });
+      await p2.waitForTimeout(4800); // 2.5 s idle + 2.05 s spin
+      const auto = await p2.evaluate(() => ({ spin: document.documentElement.getAttribute('data-spin'),
+        won: document.documentElement.classList.contains('is-won'), opened: window.__opened.length }));
+      if (auto.spin !== 'auto' || !auto.won || auto.opened) fail(dir, `idle auto-spin: ${JSON.stringify(auto)}`);
+      else console.log('  ok  idle 2.5 s -> spins by itself, prize at ~4.6 s, no click-out');
+      await ctx2.close();
+    }
     // 3. no MRAID, fallback
     {
       const ctx = await browser.newContext({ viewport: { width: 640, height: 1138 } });
       const page = await ctx.newPage();
       await page.addInitScript(MOCK(null));
       await page.goto(url, { waitUntil: 'load' });
-      await page.click('.panel .cta', { force: true });
+      await page.click(':not([data-parked]) > .cta', { force: true });
       const win = await page.evaluate(() => window.__winopened);
       if (win.length !== 1 || win[0] !== landing) fail(dir, `fallback window.open calls = ${JSON.stringify(win)}`);
       console.log('  ok  no MRAID -> window.open fallback');
@@ -167,10 +219,13 @@ const MOCK = state => `
           const b = el.getBoundingClientRect();
           if (!b.width || !b.height) return;
           if (el.closest('.photo')) return; // the photo crops by design
-          if (el.closest('.sheet, .confetti') && !document.documentElement.classList.contains('gift-open')) return; // parked off-screen until the gift opens
+          if (el.closest('.confetti')) return; // falls through the edges by design
+          if (el.closest('[data-deco]')) return; // decorative / rotating layers (their frame is checked instead)
+          const parked = el.closest('[data-parked]');
+          if (parked && getComputedStyle(parked).visibility === 'hidden') return; // parked off-screen until revealed
           if (b.left < stage.left - 1 || b.right > stage.right + 1 || b.bottom > stage.bottom + 1)
             out.push(`${el.tagName.toLowerCase()}.${typeof el.className === 'string' ? el.className : ''}`);
-          if (el.scrollWidth > el.clientWidth + 1 && getComputedStyle(el).overflow !== 'hidden' && el.children.length === 0)
+          if (!(el instanceof SVGElement) && el.scrollWidth > el.clientWidth + 1 && getComputedStyle(el).overflow !== 'hidden' && el.children.length === 0)
             out.push(`text overflow in ${el.tagName.toLowerCase()}.${el.className}`);
         });
         const photo = document.querySelector('.photo');
@@ -181,19 +236,20 @@ const MOCK = state => `
       if (r.out.length) fail(dir, `${vp.width}x${vp.height} overflow: ${[...new Set(r.out)].join(', ')}`);
       if (r.photoH !== null && r.photoH < r.stageH * 0.22) fail(dir, `${vp.width}x${vp.height} photo squeezed to ${Math.round(r.photoH)}px`);
       if (!r.font) fail(dir, 'Poppins 800 not loaded');
-      if (failures === before) console.log(`  ok  ${vp.width}x${vp.height} fits (photo ${Math.round(r.photoH)}px of ${Math.round(r.stageH)}px)`);
+      if (failures === before) console.log(`  ok  ${vp.width}x${vp.height} fits` + (r.photoH !== null ? ` (photo ${Math.round(r.photoH)}px of ${Math.round(r.stageH)}px)` : ''));
       if (vp.width === 390) await page.screenshot({ path: path.join(HERE, dir, 'preview-390x844.png') });
-      if (src.includes('class="sheet"')) {
-        await page.evaluate(() => window.hsxGift.open(false));
-        await page.waitForTimeout(900);
+      if (src.includes('window.hsxReveal')) {
+        await page.evaluate(() => window.hsxReveal());
+        await page.waitForTimeout(2800);
         const bad = await page.evaluate(() => {
           const s = document.querySelector('.stage').getBoundingClientRect(), out = [];
-          document.querySelectorAll('.sheet *').forEach(el => { const b = el.getBoundingClientRect();
+          document.querySelectorAll('[data-parked] *').forEach(el => { const b = el.getBoundingClientRect();
             if (b.width && (b.top < s.top - 1 || b.bottom > s.bottom + 1 || b.left < s.left - 1 || b.right > s.right + 1))
               out.push(typeof el.className === 'string' ? el.className : el.tagName); });
           return out; });
-        if (bad.length) fail(dir, `${vp.width}x${vp.height} gift sheet overflow: ${[...new Set(bad)].join(', ')}`);
-        else console.log(`  ok  ${vp.width}x${vp.height} gift sheet fits`);
+        if (bad.length) fail(dir, `${vp.width}x${vp.height} revealed panel overflow: ${[...new Set(bad)].join(', ')}`);
+        else console.log(`  ok  ${vp.width}x${vp.height} revealed panel fits`);
+        if (vp.width === 390) await page.screenshot({ path: path.join(HERE, dir, 'preview-390x844-revealed.png') });
       }
       await ctx.close();
     }
@@ -206,10 +262,13 @@ const MOCK = state => `
       await page.goto(url, { waitUntil: 'load' });
       await page.evaluate(() => { document.documentElement.classList.add('is-still'); return document.fonts.ready; });
       await page.waitForTimeout(300);
-      const shots = [['-640x1138.jpg', null]];
-      if (src.includes('class="sheet"')) shots.push(['-640x1138-gifts.jpg', 'gift-open']);
-      for (const [suffix, cls] of shots) {
-        if (cls) await page.evaluate(c => document.documentElement.classList.add(c), cls);
+      // <meta name="hsx:stills" content="base,reveal:gifts">: the first state is the main JPG,
+      // the others get a -<name> suffix. "reveal" runs the card's own window.hsxReveal().
+      const stills = (src.match(/name="hsx:stills" content="([^"]+)"/) || [, 'base'])[1].split(',');
+      for (let k = 0; k < stills.length; k++) {
+        const [state, name] = stills[k].split(':');
+        const suffix = k === 0 ? '-640x1138.jpg' : `-640x1138-${name || state}.jpg`;
+        if (state === 'reveal') { await page.evaluate(() => window.hsxReveal()); await page.waitForTimeout(2400); }
         await page.waitForTimeout(200);
         const jpg = path.join(HERE, dir, html.replace('.html', suffix));
         await page.screenshot({ path: jpg, type: 'jpeg', quality: 92 });

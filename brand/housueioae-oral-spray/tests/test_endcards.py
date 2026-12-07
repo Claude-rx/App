@@ -122,22 +122,51 @@ class EndcardFiles(unittest.TestCase):
                     self.assertLessEqual(f.stat().st_size, 10 * 1024 * 1024)
 
     def test_gifts_are_the_real_bundle_gifts(self):
-        """A gift card may only promise the gifts the store gives with that bundle."""
+        """A card may only promise the price and gifts the store gives with its bundle."""
         content = (ROOT / "build" / "content.py").read_text()
+        bundles = {3: ("59.98", "Buy 2, Get 1"), 5: ("89.97", "Buy 3, Get 2")}
+        for d in CARD_DIRS:
+            c = B.CARDS[d.name[:2]]()
+            src = self._html(d).read_text()
+            text = visible_text(src)
+            with self.subTest(card=d.name):
+                price, deal = bundles[c["bundle"]]
+                self.assertIn(f"${price}", text)
+                self.assertIn(deal, text)
+                if 'class="sheet"' in src:  # card 01 lists the 3-bottle guides by name
+                    self.assertIn('data-noclick aria-label="Open your free gifts"', src)
+                    for name in ("No-Fight Spray Method", "30-Day Kiss Test Tracker", "Vet-Visit Ready Card"):
+                        self.assertIn(name, text)
+                        self.assertIn(name, content)
+                if c["bundle"] == 3:
+                    self.assertNotIn("mystery", text.lower())  # the mystery gift is 5 bottles only
+                if "guide" in text.lower():
+                    self.assertRegex(text, r"(emailed with your order)")  # digital gifts: say so
+
+    def test_interactions_never_click_out_by_themselves(self):
         for d in CARD_DIRS:
             src = self._html(d).read_text()
-            if 'class="sheet"' not in src:
+            if "data-noclick" not in src:
                 continue
             with self.subTest(card=d.name):
-                self.assertIn('data-noclick aria-label="Open your free gifts"', src)  # the gift never clicks out
-                self.assertIn("hsxLockUntil", src)                                   # accidental-tap guard
-                text = visible_text(src)
-                # 3-bottle bundle: free 3rd bottle + the three guides of the "3 & 5 bottles" tier
-                for name in ("No-Fight Spray Method", "30-Day Kiss Test Tracker", "Vet-Visit Ready Card"):
-                    self.assertIn(name, text)
-                    self.assertIn(name, content)
-                self.assertNotIn("mystery", text.lower())  # the mystery gift is 5 bottles only
-                self.assertIn("emailed with your order", text)  # they are digital, say so
+                self.assertIn("hsxLockUntil", src)        # accidental-tap guard after a reveal
+                self.assertIn("window.hsxReveal", src)    # verifier + stills hook
+                self.assertNotRegex(src, r"setTimeout\([^)]*(?:open|hsxEndcard\.open)\(")  # no timed click-out
+
+    def test_wheel_is_honest(self):
+        for d in CARD_DIRS:
+            src = self._html(d).read_text()
+            if 'class="wheel"' not in src:
+                continue
+            with self.subTest(card=d.name):
+                self.assertIn("Every spin wins", visible_text(src))
+                # every segment is a real store offer
+                real = {"2 FREE": "Buy 3, get 2 free", "1 FREE": "Buy 2, get 1 free", "20% OFF": "Subscribe",
+                        "FREE": "No-Fight Spray Method", "3 FREE": "Kiss Test Tracker", "MYSTERY": "mystery"}
+                for big, *_ in B.WHEEL:
+                    self.assertIn(big, real, f"wheel segment {big!r} is not mapped to a store offer")
+                self.assertEqual(B.WHEEL[0][0], "2 FREE")   # the segment the wheel lands on
+                self.assertIn("target=-30", src)            # -30 deg puts segment 0 under the pin
 
     def test_prices_are_real(self):
         for d in CARD_DIRS:

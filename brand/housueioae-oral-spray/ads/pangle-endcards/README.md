@@ -4,15 +4,15 @@ Seven end cards, each testing a different **concept, angle, title, CTA, image an
 
 | # | Concept / angle | Title | Offer | CTA | Status |
 |---|---|---|---|---|---|
-| 01 | **Kiss distance.** Pain: you turn away from the kiss. Dream: you're close again. **Interactive gift** (v2) | Kissable breath in 10 seconds a day | Buy 2, Get 1 Free: 3 bottles, $59.98, about $0.67 a day, plus 3 free guides | Get My Free Bottle → Claim My Gifts | **v2 built (interaction + gift), waiting for approval** |
-| 02 | No brush, no fight (the nightly wrestling match → 10 s ritual, 3-step how-to) | planned | 1 bottle $29.99 | planned | not started |
-| 03 | Best value (Buy 3, Get 2 Free, $0.60 a day, 4 free gifts) | planned | 5 bottles $89.97 | planned | not started |
-| 04 | What's inside (green tea, Lactobacillus ferment, mint; xylitol-free) | planned | Buy 2, Get 1 Free | planned | not started |
-| 05 | Autopilot (Subscribe & save 20%, $23.99 a bottle, cancel anytime) | planned | Subscription | planned | not started |
-| 06 | Know the signs + what vets say about daily home care (AAHA/AVMA, no endorsement) | planned | Buy 2, Get 1 Free | planned | not started |
-| 07 | Free gifts (No-Fight Spray Method, Kiss Test Tracker, Vet-Visit Ready Card) | planned | gifts by bundle | planned | not started |
+| 01 | **Kiss distance.** Pain: you turn away from the kiss. Dream: you're close again. **Interactive gift** (v2) | Kissable breath in 10 seconds a day | Buy 2, Get 1 Free: 3 bottles, $59.98, about $0.67 a day, plus 3 free guides | Get My Free Bottle → Claim My Gifts | **Approved** (v2, interaction + gift) |
+| 02 | **No brush, no fight + spin to win.** A prize wheel in the format of the owner's reference (`2freetea_v3`), made faster and in our brand | Spin to unlock your fresh-breath bonus → You won 2 FREE bottles! | Buy 3, Get 2 Free: 5 bottles, $89.97, about $0.60 a day, plus 3 free guides and a mystery gift | Shop Fresh Breath → Claim My 2 Free Bottles | **Built, waiting for approval** |
+| 03 | What's inside (green tea, Lactobacillus ferment, mint; xylitol-free) | planned | 1 bottle $29.99 | planned | not started |
+| 04 | Autopilot (Subscribe & save 20%, $23.99 a bottle, cancel anytime) | planned | Subscription | planned | not started |
+| 05 | Know the signs + what vets say about daily home care (AAHA/AVMA, no endorsement) | planned | Buy 2, Get 1 Free | planned | not started |
+| 06 | Free gifts (No-Fight Spray Method, Kiss Test Tracker, Vet-Visit Ready Card) | planned | gifts by bundle | planned | not started |
+| 07 | Senior dog / the dental-bill fear | planned | planned | planned | not started |
 
-Rows 02 to 07 are the plan. Each one changes when the owner reviews the card before it.
+Rows 03 to 07 are the plan. Each one changes when the owner reviews the card before it.
 
 ## Files per card
 
@@ -21,7 +21,8 @@ ads/pangle-endcards/01-kiss-distance/
   housueioae-endcard-01-kiss-distance.html           upload to the HTML slot (self-contained, ~340 KB)
   housueioae-endcard-01-kiss-distance-640x1138.jpg         upload to the image slot (9:16, 640x1138)
   housueioae-endcard-01-kiss-distance-640x1138-gifts.jpg   second image option: the gift sheet open
-  preview-390x844.png / preview-390x844-gifts.png          how the HTML looks on an iPhone-size screen
+  preview-390x844.png / preview-390x844-revealed.png       how the HTML looks on an iPhone-size screen
+  demo-interaction.mp4                                     8 s screen recording of the interaction
 ```
 
 ## Card 01 interaction (v2, owner's brief "add some interaction and gift")
@@ -40,14 +41,36 @@ ads/pangle-endcards/01-kiss-distance/
 The gifts are exactly what the store gives with the 3-bottle bundle (`build/content.py`). There is no mystery gift (that's 5 bottles only) and no made-up dollar value on the guides. `prefers-reduced-motion` turns every animation off. The JPG stills are rendered with all motion frozen, and the bubble then reads "Free gifts inside" instead of "Tap to open".
 
 
+## Card 02 interaction: spin to win
+
+Built from the owner's reference end card. That card is a React app (3.8 MB): its logo drops in, a prize wheel idles, a pulsing hand points at SPIN, the wheel spins 5 turns in 2.1 s to a fixed prize, confetti and sound play, and 2 s later an end screen appears. Ours keeps that flow in plain HTML at **139 KB**, in the Housueioae brand (yellow sunburst, ink rings, Poppins, red pin), and makes it **faster**:
+
+| | Reference | Card 02 |
+|---|---|---|
+| Untouched card | waits for a tap | **spins by itself after 2.5 s** (`AUTO_SPIN_MS`) |
+| Spin | 2.1 s | **1.8 s** (`SPIN_MS`) |
+| Spin lands → prize | + 2 s, then an end-screen video | **+ 0.25 s**: the prize card rises with confetti |
+| Untouched card shows the offer at | never | **about 4.6 s** |
+
+| Moment | What happens | Clicks out? |
+|---|---|---|
+| Card appears | The logo drops in, the headline pops, the wheel grows in and idles, the bulbs chase, the rays turn, and SPIN beats with a pressing hand | no |
+| Tap the wheel or SPIN | A 5-turn spin. The pin flicks at every segment, with a soft click when the spin came from a tap (WebAudio, only after a real tap, low volume). It lands on **2 FREE bottles** | **no** (`data-noclick`) |
+| Landing | The headline becomes "You won 2 FREE bottles!", confetti falls and a 4-note chime plays (tap only). The prize card rises: **Buy 3, Get 2 FREE**, the 5-bottle kit, $89.97, about $0.60 a day, + 3 free guides + a mystery gift | no |
+| First 450 ms of the prize | Taps are ignored (no accidental click-out) | no |
+| Tap the prize, its CTA, the wheel or anywhere | `mraid.open(url)` | **yes** |
+| Before spinning, tap anywhere but the wheel | `mraid.open(url)` (the "Shop Fresh Breath" CTA) | **yes** |
+
+**The wheel is honest.** Every segment is a real offer anyone can choose on the store today: 2 FREE bottles (Buy 3, Get 2), 1 FREE bottle (Buy 2, Get 1), 20% OFF (subscribe & save), a FREE guide (every order), 3 FREE guides (3 and 5 bottles) and the mystery gift (5 bottles). The card says **"Every spin wins a real store offer"**. The wheel always lands on the 5-bottle bundle, which is also the best value per day, so nobody is shown a prize they can't get. `tests/test_endcards.py` checks the segments, the disclosure and the landing angle. The JPG still shows the won state.
+
 ## Pangle specs and how each is met
 
 | Spec | How it's met | Checked by |
 |---|---|---|
 | HTML: `.html`, ≤ 5 MB | One file of about 340 KB. Photos are inlined as JPEG data URIs and Poppins as inlined WOFF2 (latin subset, 4 weights) | `tests/test_endcards.py`, and `build_endcards.py` refuses to write a card over 5 MB |
-| Click to the landing page must use `mraid.open()` | Tapping anywhere on the card (except the interactive gift and the × button), or on a CTA, calls `mraid.open(url)`. When the container is still `loading`, the card waits for MRAID `ready`. A second tap within 700 ms is ignored, so one tap opens one page. With no MRAID (a desktop preview), it falls back to `window.open` | `render_and_verify.js` in Chromium with a mock MRAID: the loading→ready path, the CTA path, the fallback path, plus every gift step (tap opens without clicking out, the guard, Back, the sheet CTA, idle auto-open) |
+| Click to the landing page must use `mraid.open()` | Tapping anywhere on the card (except the interactive gift and the × button), or on a CTA, calls `mraid.open(url)`. When the container is still `loading`, the card waits for MRAID `ready`. A second tap within 700 ms is ignored, so one tap opens one page. With no MRAID (a desktop preview), it falls back to `window.open` | `render_and_verify.js` in Chromium with a mock MRAID: the loading→ready path, the CTA path, the fallback path, plus every interactive step: card 01's gift (tap opens without clicking out, the guard, Back, the sheet CTA, idle auto-open) and card 02's wheel (idles, SPIN doesn't click out, lands on the prize segment, the guard, the prize CTA, idle auto-spin) |
 | No external requests | The only reference is `<script src="mraid.js">`, which the ad SDK serves (MRAID 2.0 convention, so the container knows it's an MRAID ad) | Both the test and the verifier list every request |
-| Image: `.jpg/.jpeg/.png`, ≤ 10 MB, 9:16, min 270×480, recommended 640×1138 | A JPEG rendered from the same HTML at exactly 640×1138, about 180 KB (plus a gift-sheet variant) | `tests/test_endcards.py` |
+| Image: `.jpg/.jpeg/.png`, ≤ 10 MB, 9:16, min 270×480, recommended 640×1138 | A JPEG rendered from the same HTML at exactly 640×1138, 160–190 KB (card 01 also has a gift-sheet variant). Each card's `<meta name="hsx:stills">` says which states are rendered | `tests/test_endcards.py` |
 | Fits every screen | The layout uses a `--u` unit (1% of a 9:16 stage), so it scales on any phone. Taller phones get more photo, and wider screens centre the stage | The verifier tests 640×1138, 390×844, 360×640 and 768×1024 for overflow |
 
 **Landing URL.** Every card opens `https://housueioae.com/products/clean-pet-oral-care-spray`, tagged `?utm_source=pangle&utm_medium=endcard&utm_campaign=pangle-endcards&utm_content=ec<NN>-<slug>`. That lets Shopify analytics show which card sold.
