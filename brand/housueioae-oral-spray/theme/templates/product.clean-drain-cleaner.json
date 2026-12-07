@@ -989,56 +989,56 @@
           "type": "question",
           "settings": {
             "question": "Will it clear every blocked drain?",
-            "answer": "No. It's for routine cleaning and maintenance. A complete blockage or plumbing fault may need a plumber."
+            "answer": "<p>No. It's for routine cleaning and maintenance. A complete blockage or plumbing fault may need a plumber.</p>"
           }
         },
         "q_2": {
           "type": "question",
           "settings": {
             "question": "How much do I use, and how long do I wait?",
-            "answer": "Follow the dose and contact time printed on the label. Don't guess or exceed them."
+            "answer": "<p>Follow the dose and contact time printed on the label. Don't guess or exceed them.</p>"
           }
         },
         "q_3": {
           "type": "question",
           "settings": {
             "question": "Can I add bleach or another drain cleaner?",
-            "answer": "No. Never mix cleaning products. Follow the label and keep the bottle away from children and pets."
+            "answer": "<p>No. Never mix cleaning products. Follow the label and keep the bottle away from children and pets.</p>"
           }
         },
         "q_4": {
           "type": "question",
           "settings": {
             "question": "Is it septic-safe?",
-            "answer": "We don't make that claim. Check the label and your system's own guidance before use."
+            "answer": "<p>We don't make that claim. Check the label and your system's own guidance before use.</p>"
           }
         },
         "q_5": {
           "type": "question",
           "settings": {
             "question": "What should I wear?",
-            "answer": "Rubber gloves and eye protection, as Poison Control advises for drain cleaners. Open a window while you work."
+            "answer": "<p>Rubber gloves and eye protection, as Poison Control advises for drain cleaners. Open a window while you work.</p>"
           }
         },
         "q_6": {
           "type": "question",
           "settings": {
             "question": "What's included?",
-            "answer": "1 bottle of foaming drain cleaner, 500 ml, per unit. Accessories and display props are not included."
+            "answer": "<p>1 bottle of foaming drain cleaner, 500 ml, per unit. Accessories and display props are not included.</p>"
           }
         },
         "q_7": {
           "type": "question",
           "settings": {
             "question": "When will my order arrive?",
-            "answer": "Processing normally takes 1–3 business days, followed by an estimated 10–20 business days in transit. Destinations, shipping charges and final delivery details are shown at checkout."
+            "answer": "<p>Processing normally takes 1–3 business days, followed by an estimated 10–20 business days in transit. Destinations, shipping charges and final delivery details are shown at checkout.</p>"
           }
         },
         "q_8": {
           "type": "question",
           "settings": {
             "question": "What if my order arrives damaged or incorrect?",
-            "answer": "Email <a href=\"mailto:support@housueioae.com\">support@housueioae.com</a> within 7 days of delivery with your order number and a photo, before returning anything, and we'll make it right with a replacement or a refund. Change-of-mind returns are not generally accepted, subject to your rights under applicable law."
+            "answer": "<p>Email <a href=\"mailto:support@housueioae.com\">support@housueioae.com</a> within 7 days of delivery with your order number and a photo, before returning anything, and we'll make it right with a replacement or a refund. Change-of-mind returns are not generally accepted, subject to your rights under applicable law.</p>"
           }
         }
       },

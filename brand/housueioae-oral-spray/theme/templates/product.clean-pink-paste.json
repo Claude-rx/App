@@ -989,56 +989,56 @@
           "type": "question",
           "settings": {
             "question": "Can I use it on delicate finishes?",
-            "answer": "Avoid delicate finishes unless the label explicitly permits them. Always patch-test a hidden spot first."
+            "answer": "<p>Avoid delicate finishes unless the label explicitly permits them. Always patch-test a hidden spot first.</p>"
           }
         },
         "q_2": {
           "type": "question",
           "settings": {
             "question": "Is a sponge included?",
-            "answer": "No. Each unit is one 100 g tub. Sponges, cloths and display props in the photos are not included."
+            "answer": "<p>No. Each unit is one 100 g tub. Sponges, cloths and display props in the photos are not included.</p>"
           }
         },
         "q_3": {
           "type": "question",
           "settings": {
             "question": "Do I need to remove the residue?",
-            "answer": "Yes. Rinse or wipe away all residue according to the label."
+            "answer": "<p>Yes. Rinse or wipe away all residue according to the label.</p>"
           }
         },
         "q_4": {
           "type": "question",
           "settings": {
             "question": "Can I scrub hard with it?",
-            "answer": "No. Apply it gently with light pressure. Abrasive scrubbing can scratch, discolour or dull some finishes."
+            "answer": "<p>No. Apply it gently with light pressure. Abrasive scrubbing can scratch, discolour or dull some finishes.</p>"
           }
         },
         "q_5": {
           "type": "question",
           "settings": {
             "question": "Will it remove every mark?",
-            "answer": "No cleaner can promise that. Results depend on the surface, the mark and how long it's been there."
+            "answer": "<p>No cleaner can promise that. Results depend on the surface, the mark and how long it's been there.</p>"
           }
         },
         "q_6": {
           "type": "question",
           "settings": {
             "question": "What's included?",
-            "answer": "1 tub of pink cleaning paste, 100 g, per unit. Accessories and display props are not included."
+            "answer": "<p>1 tub of pink cleaning paste, 100 g, per unit. Accessories and display props are not included.</p>"
           }
         },
         "q_7": {
           "type": "question",
           "settings": {
             "question": "When will my order arrive?",
-            "answer": "Processing normally takes 1–3 business days, followed by an estimated 10–20 business days in transit. Destinations, shipping charges and final delivery details are shown at checkout."
+            "answer": "<p>Processing normally takes 1–3 business days, followed by an estimated 10–20 business days in transit. Destinations, shipping charges and final delivery details are shown at checkout.</p>"
           }
         },
         "q_8": {
           "type": "question",
           "settings": {
             "question": "What if my order arrives damaged or incorrect?",
-            "answer": "Email <a href=\"mailto:support@housueioae.com\">support@housueioae.com</a> within 7 days of delivery with your order number and a photo, before returning anything, and we'll make it right with a replacement or a refund. Change-of-mind returns are not generally accepted, subject to your rights under applicable law."
+            "answer": "<p>Email <a href=\"mailto:support@housueioae.com\">support@housueioae.com</a> within 7 days of delivery with your order number and a photo, before returning anything, and we'll make it right with a replacement or a refund. Change-of-mind returns are not generally accepted, subject to your rights under applicable law.</p>"
           }
         }
       },

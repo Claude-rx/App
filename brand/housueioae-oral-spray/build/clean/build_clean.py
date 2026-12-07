@@ -72,7 +72,7 @@ def alt(p, key):
         return f"{n} × {p['title']}" if n > 1 else p["alts"]["white"]
     why, points = p["slides"]["why"]
     fields = {
-        "title": p["title"], "why": why, "points": ", ".join(points),
+        "title": p["title"], "why": why.rstrip("."), "points": ", ".join(points),
         "ba_before": p["ba"]["before"][1], "ba_after": p["ba"]["after"][1],
         "steps": "; ".join(f"{i}. {t}" for i, (_w, t, _d) in enumerate(p["steps"]["steps"], 1)),
         "facts": "; ".join(f"{k}: {v}" for k, v in p["facts"]["facts"] if k not in ("Shipping", "Who we are")),
@@ -275,7 +275,7 @@ def template(p, im):
     secs["s21_scarcity"] = story(p["scarcity"], im.ref("hero"), "image_right", "paper", ratio="16 / 10", cta=p["scarcity"]["cta"])
 
     fh = K.FAQ_HEAD
-    qb = {f"q_{i}": {"type": "question", "settings": {"question": q, "answer": a}} for i, (q, a) in enumerate(p["faqs"], start=1)}
+    qb = {f"q_{i}": {"type": "question", "settings": {"question": q, "answer": paras([a] if isinstance(a, str) else a)}} for i, (q, a) in enumerate(p["faqs"], start=1)}
     secs["s22_faq"] = {"type": "hsx-faq", "blocks": qb, "block_order": list(qb), "settings": {
         "scheme": "cream", "eyebrow": fh["eyebrow"], "heading": fh["heading"], "lead": fh["lead"],
         "image": im.ref("step3"), "image_tag": fh["image_tag"], "open_first": True, "schema_markup": True}}

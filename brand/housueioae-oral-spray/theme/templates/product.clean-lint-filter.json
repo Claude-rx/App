@@ -990,56 +990,56 @@
           "type": "question",
           "settings": {
             "question": "Does it fit every washing machine?",
-            "answer": "No universal compatibility is claimed. Check your machine's instructions to make sure it allows floating lint filters before use."
+            "answer": "<p>No universal compatibility is claimed. Check your machine's instructions to make sure it allows floating lint filters before use.</p>"
           }
         },
         "q_2": {
           "type": "question",
           "settings": {
             "question": "Can I use it on dry clothes?",
-            "answer": "No. It's designed for compatible washing-machine cycles, not for brushing dry fabric. For dry touch-ups, a lint roller is the better tool."
+            "answer": "<p>No. It's designed for compatible washing-machine cycles, not for brushing dry fabric. For dry touch-ups, a lint roller is the better tool.</p>"
           }
         },
         "q_3": {
           "type": "question",
           "settings": {
             "question": "Does it replace my dryer's lint filter?",
-            "answer": "No. Keep cleaning your dryer's lint screen every time you use the dryer, as fire-safety agencies advise."
+            "answer": "<p>No. Keep cleaning your dryer's lint screen every time you use the dryer, as fire-safety agencies advise.</p>"
           }
         },
         "q_4": {
           "type": "question",
           "settings": {
             "question": "Does it catch microfibres or microplastics?",
-            "answer": "We don't make that claim. It's a mesh filter for loose lint and hair, and we only describe what it's designed for."
+            "answer": "<p>We don't make that claim. It's a mesh filter for loose lint and hair, and we only describe what it's designed for.</p>"
           }
         },
         "q_5": {
           "type": "question",
           "settings": {
             "question": "How do I keep it working?",
-            "answer": "Empty the collected lint and rinse the mesh after each cycle. Inspect it for damage before reuse."
+            "answer": "<p>Empty the collected lint and rinse the mesh after each cycle. Inspect it for damage before reuse.</p>"
           }
         },
         "q_6": {
           "type": "question",
           "settings": {
             "question": "What's included?",
-            "answer": "1 pink laundry lint filter per unit. Accessories and display props are not included."
+            "answer": "<p>1 pink laundry lint filter per unit. Accessories and display props are not included.</p>"
           }
         },
         "q_7": {
           "type": "question",
           "settings": {
             "question": "When will my order arrive?",
-            "answer": "Processing normally takes 1–3 business days, followed by an estimated 10–20 business days in transit. Destinations, shipping charges and final delivery details are shown at checkout."
+            "answer": "<p>Processing normally takes 1–3 business days, followed by an estimated 10–20 business days in transit. Destinations, shipping charges and final delivery details are shown at checkout.</p>"
           }
         },
         "q_8": {
           "type": "question",
           "settings": {
             "question": "What if my order arrives damaged or incorrect?",
-            "answer": "Email <a href=\"mailto:support@housueioae.com\">support@housueioae.com</a> within 7 days of delivery with your order number and a photo, before returning anything, and we'll make it right with a replacement or a refund. Change-of-mind returns are not generally accepted, subject to your rights under applicable law."
+            "answer": "<p>Email <a href=\"mailto:support@housueioae.com\">support@housueioae.com</a> within 7 days of delivery with your order number and a photo, before returning anything, and we'll make it right with a replacement or a refund. Change-of-mind returns are not generally accepted, subject to your rights under applicable law.</p>"
           }
         }
       },

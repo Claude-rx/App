@@ -985,56 +985,56 @@
           "type": "question",
           "settings": {
             "question": "Is this a toy or a decoration?",
-            "answer": "No. Despite its shape, it's a household toilet-care product. Keep it up, away and out of sight of children and pets."
+            "answer": "<p>No. Despite its shape, it's a household toilet-care product. Keep it up, away and out of sight of children and pets.</p>"
           }
         },
         "q_2": {
           "type": "question",
           "settings": {
             "question": "What size is it?",
-            "answer": "About 7.1 × 7.1 × 11.5 cm (L × W × H), with 200 g net content."
+            "answer": "<p>About 7.1 × 7.1 × 11.5 cm (L × W × H), with 200 g net content.</p>"
           }
         },
         "q_3": {
           "type": "question",
           "settings": {
             "question": "Can I use it in any toilet tank?",
-            "answer": "Check compatibility and the package's placement directions first, and keep it clear of the flush valve and the float."
+            "answer": "<p>Check compatibility and the package's placement directions first, and keep it clear of the flush valve and the float.</p>"
           }
         },
         "q_4": {
           "type": "question",
           "settings": {
             "question": "Can I use it with a bleach tablet or another tank product?",
-            "answer": "No. Never combine it with other tank treatments, bleach or any other cleaning product."
+            "answer": "<p>No. Never combine it with other tank treatments, bleach or any other cleaning product.</p>"
           }
         },
         "q_5": {
           "type": "question",
           "settings": {
             "question": "How long does it last?",
-            "answer": "We don't promise a number of weeks or flushes. It depends on your toilet, how often it's flushed and your water."
+            "answer": "<p>We don't promise a number of weeks or flushes. It depends on your toilet, how often it's flushed and your water.</p>"
           }
         },
         "q_6": {
           "type": "question",
           "settings": {
             "question": "What's included?",
-            "answer": "1 pink dinosaur-shaped toilet freshener, peach scent, 200 g, per unit. Accessories and display props are not included."
+            "answer": "<p>1 pink dinosaur-shaped toilet freshener, peach scent, 200 g, per unit. Accessories and display props are not included.</p>"
           }
         },
         "q_7": {
           "type": "question",
           "settings": {
             "question": "When will my order arrive?",
-            "answer": "Processing normally takes 1–3 business days, followed by an estimated 10–20 business days in transit. Destinations, shipping charges and final delivery details are shown at checkout."
+            "answer": "<p>Processing normally takes 1–3 business days, followed by an estimated 10–20 business days in transit. Destinations, shipping charges and final delivery details are shown at checkout.</p>"
           }
         },
         "q_8": {
           "type": "question",
           "settings": {
             "question": "What if my order arrives damaged or incorrect?",
-            "answer": "Email <a href=\"mailto:support@housueioae.com\">support@housueioae.com</a> within 7 days of delivery with your order number and a photo, before returning anything, and we'll make it right with a replacement or a refund. Change-of-mind returns are not generally accepted, subject to your rights under applicable law."
+            "answer": "<p>Email <a href=\"mailto:support@housueioae.com\">support@housueioae.com</a> within 7 days of delivery with your order number and a photo, before returning anything, and we'll make it right with a replacement or a refund. Change-of-mind returns are not generally accepted, subject to your rights under applicable law.</p>"
           }
         }
       },

@@ -990,56 +990,56 @@
           "type": "question",
           "settings": {
             "question": "Can it clean sofa cushions?",
-            "answer": "Use it on suitable fabric surfaces and test a hidden area first. Avoid delicate materials that snag."
+            "answer": "<p>Use it on suitable fabric surfaces and test a hidden area first. Avoid delicate materials that snag.</p>"
           }
         },
         "q_2": {
           "type": "question",
           "settings": {
             "question": "Can I roll it on my pet?",
-            "answer": "No. It's a fabric lint roller, not a pet grooming tool."
+            "answer": "<p>No. It's a fabric lint roller, not a pet grooming tool.</p>"
           }
         },
         "q_3": {
           "type": "question",
           "settings": {
             "question": "Where does the collected hair go?",
-            "answer": "Into the built-in collection compartment. Empty it after each use."
+            "answer": "<p>Into the built-in collection compartment. Empty it after each use.</p>"
           }
         },
         "q_4": {
           "type": "question",
           "settings": {
             "question": "Does it need sheets, batteries or charging?",
-            "answer": "No. It's a manual, reusable roller."
+            "answer": "<p>No. It's a manual, reusable roller.</p>"
           }
         },
         "q_5": {
           "type": "question",
           "settings": {
             "question": "Will it pick up every hair?",
-            "answer": "Results depend on the fabric and the hair. It's designed for loose hair and lint on suitable fabrics; hair worked deep into upholstery may need a vacuum."
+            "answer": "<p>Results depend on the fabric and the hair. It's designed for loose hair and lint on suitable fabrics; hair worked deep into upholstery may need a vacuum.</p>"
           }
         },
         "q_6": {
           "type": "question",
           "settings": {
             "question": "What's included?",
-            "answer": "1 green frog lint roller per unit. Accessories and display props are not included."
+            "answer": "<p>1 green frog lint roller per unit. Accessories and display props are not included.</p>"
           }
         },
         "q_7": {
           "type": "question",
           "settings": {
             "question": "When will my order arrive?",
-            "answer": "Processing normally takes 1–3 business days, followed by an estimated 10–20 business days in transit. Destinations, shipping charges and final delivery details are shown at checkout."
+            "answer": "<p>Processing normally takes 1–3 business days, followed by an estimated 10–20 business days in transit. Destinations, shipping charges and final delivery details are shown at checkout.</p>"
           }
         },
         "q_8": {
           "type": "question",
           "settings": {
             "question": "What if my order arrives damaged or incorrect?",
-            "answer": "Email <a href=\"mailto:support@housueioae.com\">support@housueioae.com</a> within 7 days of delivery with your order number and a photo, before returning anything, and we'll make it right with a replacement or a refund. Change-of-mind returns are not generally accepted, subject to your rights under applicable law."
+            "answer": "<p>Email <a href=\"mailto:support@housueioae.com\">support@housueioae.com</a> within 7 days of delivery with your order number and a photo, before returning anything, and we'll make it right with a replacement or a refund. Change-of-mind returns are not generally accepted, subject to your rights under applicable law.</p>"
           }
         }
       },

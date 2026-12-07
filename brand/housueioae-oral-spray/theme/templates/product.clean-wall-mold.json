@@ -981,56 +981,56 @@
           "type": "question",
           "settings": {
             "question": "Can I use it on every wall finish?",
-            "answer": "No. Check the label for permitted surfaces and patch-test first, especially on painted or delicate finishes."
+            "answer": "<p>No. Check the label for permitted surfaces and patch-test first, especially on painted or delicate finishes.</p>"
           }
         },
         "q_2": {
           "type": "question",
           "settings": {
             "question": "Does it kill mold?",
-            "answer": "We describe it only as a stain remover, for visible mold-related staining. We make no claim that it kills or prevents mold."
+            "answer": "<p>We describe it only as a stain remover, for visible mold-related staining. We make no claim that it kills or prevents mold.</p>"
           }
         },
         "q_3": {
           "type": "question",
           "settings": {
             "question": "Will it fix recurring mold?",
-            "answer": "No. It targets visible staining. Leaks, condensation and other moisture sources need separate attention."
+            "answer": "<p>No. It targets visible staining. Leaks, condensation and other moisture sources need separate attention.</p>"
           }
         },
         "q_4": {
           "type": "question",
           "settings": {
             "question": "Will the stain disappear completely?",
-            "answer": "Not always. A faint trace may remain on some finishes, and results vary with the surface and the stain."
+            "answer": "<p>Not always. A faint trace may remain on some finishes, and results vary with the surface and the stain.</p>"
           }
         },
         "q_5": {
           "type": "question",
           "settings": {
             "question": "Can I mix it with bleach or another cleaner?",
-            "answer": "Never mix cleaning products. Follow the label for ventilation and protective equipment."
+            "answer": "<p>Never mix cleaning products. Follow the label for ventilation and protective equipment.</p>"
           }
         },
         "q_6": {
           "type": "question",
           "settings": {
             "question": "What's included?",
-            "answer": "1 bottle, 500 ml, with spray head, per unit. Accessories and display props are not included."
+            "answer": "<p>1 bottle, 500 ml, with spray head, per unit. Accessories and display props are not included.</p>"
           }
         },
         "q_7": {
           "type": "question",
           "settings": {
             "question": "When will my order arrive?",
-            "answer": "Processing normally takes 1–3 business days, followed by an estimated 10–20 business days in transit. Destinations, shipping charges and final delivery details are shown at checkout."
+            "answer": "<p>Processing normally takes 1–3 business days, followed by an estimated 10–20 business days in transit. Destinations, shipping charges and final delivery details are shown at checkout.</p>"
           }
         },
         "q_8": {
           "type": "question",
           "settings": {
             "question": "What if my order arrives damaged or incorrect?",
-            "answer": "Email <a href=\"mailto:support@housueioae.com\">support@housueioae.com</a> within 7 days of delivery with your order number and a photo, before returning anything, and we'll make it right with a replacement or a refund. Change-of-mind returns are not generally accepted, subject to your rights under applicable law."
+            "answer": "<p>Email <a href=\"mailto:support@housueioae.com\">support@housueioae.com</a> within 7 days of delivery with your order number and a photo, before returning anything, and we'll make it right with a replacement or a refund. Change-of-mind returns are not generally accepted, subject to your rights under applicable law.</p>"
           }
         }
       },

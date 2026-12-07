@@ -981,56 +981,56 @@
           "type": "question",
           "settings": {
             "question": "Can I use it on coloured clothing?",
-            "answer": "It's intended for compatible white fabrics. Don't use it on coloured items unless the label explicitly permits it."
+            "answer": "<p>It's intended for compatible white fabrics. Don't use it on coloured items unless the label explicitly permits it.</p>"
           }
         },
         "q_2": {
           "type": "question",
           "settings": {
             "question": "Is it scented?",
-            "answer": "No. This 300 ml spray is unscented."
+            "answer": "<p>No. This 300 ml spray is unscented.</p>"
           }
         },
         "q_3": {
           "type": "question",
           "settings": {
             "question": "Will it work on every old mildew mark?",
-            "answer": "Results vary with the fabric, the stain's age and its care history. We make no complete-removal guarantee."
+            "answer": "<p>Results vary with the fabric, the stain's age and its care history. We make no complete-removal guarantee.</p>"
           }
         },
         "q_4": {
           "type": "question",
           "settings": {
             "question": "Does it kill mildew?",
-            "answer": "We describe it only as a stain spray, for mildew-related stains on white fabrics. We make no claim that it kills or prevents mildew."
+            "answer": "<p>We describe it only as a stain spray, for mildew-related stains on white fabrics. We make no claim that it kills or prevents mildew.</p>"
           }
         },
         "q_5": {
           "type": "question",
           "settings": {
             "question": "Can I add bleach?",
-            "answer": "No. Don't mix it with bleach or any other cleaner. Follow the label and the garment's care label."
+            "answer": "<p>No. Don't mix it with bleach or any other cleaner. Follow the label and the garment's care label.</p>"
           }
         },
         "q_6": {
           "type": "question",
           "settings": {
             "question": "What's included?",
-            "answer": "1 bottle of unscented white-fabric mildew stain spray, 300 ml, per unit. Accessories and display props are not included."
+            "answer": "<p>1 bottle of unscented white-fabric mildew stain spray, 300 ml, per unit. Accessories and display props are not included.</p>"
           }
         },
         "q_7": {
           "type": "question",
           "settings": {
             "question": "When will my order arrive?",
-            "answer": "Processing normally takes 1–3 business days, followed by an estimated 10–20 business days in transit. Destinations, shipping charges and final delivery details are shown at checkout."
+            "answer": "<p>Processing normally takes 1–3 business days, followed by an estimated 10–20 business days in transit. Destinations, shipping charges and final delivery details are shown at checkout.</p>"
           }
         },
         "q_8": {
           "type": "question",
           "settings": {
             "question": "What if my order arrives damaged or incorrect?",
-            "answer": "Email <a href=\"mailto:support@housueioae.com\">support@housueioae.com</a> within 7 days of delivery with your order number and a photo, before returning anything, and we'll make it right with a replacement or a refund. Change-of-mind returns are not generally accepted, subject to your rights under applicable law."
+            "answer": "<p>Email <a href=\"mailto:support@housueioae.com\">support@housueioae.com</a> within 7 days of delivery with your order number and a photo, before returning anything, and we'll make it right with a replacement or a refund. Change-of-mind returns are not generally accepted, subject to your rights under applicable law.</p>"
           }
         }
       },
