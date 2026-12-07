@@ -215,8 +215,10 @@ class EndcardFiles(unittest.TestCase):
                 continue
             with self.subTest(card=d.name):
                 tag = re.search(r"<video\b[^>]*>", src).group(0)
-                for attr in ("muted", "playsinline", "webkit-playsinline", "autoplay", "loop", 'poster="data:image/jpeg;base64,'):
+                for attr in ("muted", "playsinline", "webkit-playsinline", "autoplay", "loop"):
                     self.assertIn(attr, tag)
+                self.assertNotIn("poster=", tag)  # the still frame is an <img> underneath, so a blocked video stays see-through
+                self.assertIn('<img class="poster" src="data:image/jpeg;base64,', src)
                 self.assertNotIn("controls", tag)
                 self.assertRegex(tag, r'\ssrc="data:video/mp4;base64,[A-Za-z0-9+/=]{1000,}"')  # the clip is inside the file and plays without scripts
                 self.assertIn("URL.createObjectURL(new Blob(", src)  # fallback for WebViews that refuse data: video
