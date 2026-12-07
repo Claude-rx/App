@@ -143,7 +143,13 @@ class EndcardFiles(unittest.TestCase):
             with self.subTest(card=d.name):
                 if c.get("no_price"):  # a no-price card names no bundle, deal or gift
                     self.assertNotRegex(text, r"\$\d")
-                    self.assertNotRegex(text.lower(), r"buy \d|bottles|mystery|guide")
+                    self.assertNotRegex(text.lower(), r"buy \d|bottles|mystery")
+                    if "guide" in text.lower():  # only the guide every order gets, said as digital
+                        self.assertIn("No-Fight Spray Method", text)
+                        self.assertIn("Every order:</strong> The No-Fight Spray Method", content)
+                        self.assertIn("emailed with your order", text)
+                        for other in ("Kiss Test Tracker", "Vet-Visit Ready Card"):
+                            self.assertNotIn(other, text)
                     continue
                 price, deal = bundles[c["bundle"]] if c.get("plan") != "subscribe" else subscription[c["bundle"]]
                 self.assertIn(f"${price}", text)
