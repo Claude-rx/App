@@ -5,14 +5,14 @@ Seven end cards, each testing a different **concept, angle, title, CTA, image an
 | # | Concept / angle | Title | Offer | CTA | Status |
 |---|---|---|---|---|---|
 | 01 | **Kiss distance.** Pain: you turn away from the kiss. Dream: you're close again. **Interactive gift** (v2) | Kissable breath in 10 seconds a day | Buy 2, Get 1 Free: 3 bottles, $59.98, about $0.67 a day, plus 3 free guides | Get My Free Bottle → Claim My Gifts | **Approved** (v2, interaction + gift) |
-| 02 | **No brush, no fight + spin to win.** A prize wheel in the format of the owner's reference (`2freetea_v3`), made faster and in our brand | Spin to unlock your fresh-breath bonus → You won 2 FREE bottles! | Buy 3, Get 2 Free: 5 bottles, $89.97, about $0.60 a day, plus 3 free guides and a mystery gift | Shop Fresh Breath → Claim My 2 Free Bottles | **Built, waiting for approval** |
-| 03 | What's inside (green tea, Lactobacillus ferment, mint; xylitol-free) | planned | 1 bottle $29.99 | planned | not started |
+| 02 | **No brush, no fight + spin to win.** A prize wheel in the format of the owner's reference (`2freetea_v3`), made faster and in our brand | Spin to unlock your fresh-breath bonus → You won 2 FREE bottles! | Buy 3, Get 2 Free: 5 bottles, $89.97, about $0.60 a day, plus 3 free guides and a mystery gift | Shop Fresh Breath → Claim My 2 Free Bottles | **Approved** (v2, game spin) |
+| 03 | **The product, hands on: tap to spray.** The real bottle on a dark stage. Each tap sprays it, clears the bad-breath cloud and reveals what's inside (green tea, Lactobacillus ferment, mint) | Tap the bottle. Spray the stink away. → Kissable breath in 10 seconds. | 1 bottle, $29.99, about $1.00 a day, plus the free No-Fight Spray Method guide (included with every order) | Get My Bottle → Get It + Free Guide | **Built, waiting for approval** |
 | 04 | Autopilot (Subscribe & save 20%, $23.99 a bottle, cancel anytime) | planned | Subscription | planned | not started |
 | 05 | Know the signs + what vets say about daily home care (AAHA/AVMA, no endorsement) | planned | Buy 2, Get 1 Free | planned | not started |
 | 06 | Free gifts (No-Fight Spray Method, Kiss Test Tracker, Vet-Visit Ready Card) | planned | gifts by bundle | planned | not started |
 | 07 | Senior dog / the dental-bill fear | planned | planned | planned | not started |
 
-Rows 03 to 07 are the plan. Each one changes when the owner reviews the card before it.
+Rows 04 to 07 are the plan. Each one changes when the owner reviews the card before it.
 
 ## Files per card
 
@@ -60,12 +60,30 @@ The spin runs on `requestAnimationFrame` with its own easing, not a CSS transiti
 
 **The wheel is honest.** Every segment is a real offer anyone can choose on the store today: 2 FREE bottles (Buy 3, Get 2), 1 FREE bottle (Buy 2, Get 1), 20% OFF (subscribe & save), a FREE guide (every order), 3 FREE guides (3 and 5 bottles) and the mystery gift (5 bottles). The card says **"Every spin wins a real store offer"**. The wheel always lands on the 5-bottle bundle, which is also the best value per day, so nobody is shown a prize they can't get. `tests/test_endcards.py` checks the segments, the disclosure and the landing angle. The JPG still shows the won state (the YOU WIN! stamp and the prize).
 
+## Card 03 interaction: tap to spray
+
+Owner's brief: "product and offer, with interactive animation of the product and the CTA". The product is the real pack, cut out of the store's own photo (`hsx-pack-white.jpg`, background removed with Recraft via Kie.ai) and split into **pump head**, **bottle body** and **carton** (`assets/cut-*.png`). The pump really presses. The design is a deliberately different look from cards 01 and 02: a dark ink stage, a yellow spotlight and the yellow-framed offer.
+
+| Moment | What happens | Clicks out? |
+|---|---|---|
+| Card appears | The bottle slides in from the left and the carton from the right. A green **"Bad breath"** cloud floats by the nozzle, a hand presses the pump and "TAP 3×" shows 3 empty dots. **The offer (1 bottle $29.99) and the CTA are on screen from the first frame** | no |
+| Tap the bottle (each time) | The pump head presses down and the bottle squashes a little. A **mint mist** puffs toward the cloud with a soft "psst" (WebAudio white noise, tap only) and a small vibration. The cloud flinches and shrinks, a dot fills, and an ingredient card **flips** open: Green tea (polyphenols), then Lactobacillus (ferment), then Fresh mint (menthol) | **no** (`data-noclick`) |
+| 3rd spray | The cloud is gone with a burst of stars, a **"Kissable!"** stamp lands, a chime plays, and the headline becomes "Kissable breath in 10 seconds." The offer's locked line ("Spray 3× to reveal your bonus") **unlocks**: FREE guide included, The No-Fight Spray Method, with its cover. The CTA bounces to **"Get It + Free Guide"** | no |
+| First 450 ms after the unlock | Taps are ignored (no accidental click-out) | no |
+| More taps on the bottle | More sprays, just for fun | no |
+| Tap the CTA, the offer or anywhere else | `mraid.open(url)` | **yes** |
+| No tap for 2.6 s | The bottle wiggles and the hand presses again. **It never plays by itself** | no |
+
+**The CTA is animated too:** a mini bottle inside the button puffs mist every 2 s, a shine sweeps across it, it squashes when pressed, and it bounces and pulses once the bonus is unlocked.
+
+**Honesty.** The guide comes with every order (so "unlocked" only reveals it; nothing is withheld from people who don't play). The ingredient names match the label and the product page. The "Bad breath" cloud and "Kissable!" stamp are illustrations of the brand promise, not a measured result. The "#1" claims guard in the tests caught a first draft that labelled the slots "Spray #1"; they now read "Spray 1".
+
 ## Pangle specs and how each is met
 
 | Spec | How it's met | Checked by |
 |---|---|---|
 | HTML: `.html`, ≤ 5 MB | One file of about 340 KB. Photos are inlined as JPEG data URIs and Poppins as inlined WOFF2 (latin subset, 4 weights) | `tests/test_endcards.py`, and `build_endcards.py` refuses to write a card over 5 MB |
-| Click to the landing page must use `mraid.open()` | Tapping anywhere on the card (except the interactive gift and the × button), or on a CTA, calls `mraid.open(url)`. When the container is still `loading`, the card waits for MRAID `ready`. A second tap within 700 ms is ignored, so one tap opens one page. With no MRAID (a desktop preview), it falls back to `window.open` | `render_and_verify.js` in Chromium with a mock MRAID: the loading→ready path, the CTA path, the fallback path, plus every interactive step: card 01's gift (tap opens without clicking out, the guard, Back, the sheet CTA, idle auto-open) and card 02's wheel (idles, SPIN doesn't click out, the game spin lands on the prize 5 out of 5 times, the guard, the prize CTA, an idle card waits for the player with a nudge) |
+| Click to the landing page must use `mraid.open()` | Tapping anywhere on the card (except the interactive gift and the × button), or on a CTA, calls `mraid.open(url)`. When the container is still `loading`, the card waits for MRAID `ready`. A second tap within 700 ms is ignored, so one tap opens one page. With no MRAID (a desktop preview), it falls back to `window.open` | `render_and_verify.js` in Chromium with a mock MRAID: the loading→ready path, the CTA path, the fallback path, plus every interactive step: card 01's gift (tap opens without clicking out, the guard, Back, the sheet CTA, idle auto-open) and card 02's wheel (idles, SPIN doesn't click out, the game spin lands on the prize 5 out of 5 times, the guard, the prize CTA, an idle card waits for the player with a nudge) and card 03's spray game (pump press, mist, 3 ingredients, the cloud clears, the bonus unlocks, the guard, the CTA, idle wiggle) |
 | No external requests | The only reference is `<script src="mraid.js">`, which the ad SDK serves (MRAID 2.0 convention, so the container knows it's an MRAID ad) | Both the test and the verifier list every request |
 | Image: `.jpg/.jpeg/.png`, ≤ 10 MB, 9:16, min 270×480, recommended 640×1138 | A JPEG rendered from the same HTML at exactly 640×1138, 160–190 KB (card 01 also has a gift-sheet variant). Each card's `<meta name="hsx:stills">` says which states are rendered | `tests/test_endcards.py` |
 | Fits every screen | The layout uses a `--u` unit (1% of a 9:16 stage), so it scales on any phone. Taller phones get more photo, and wider screens centre the stage | The verifier tests 640×1138, 390×844, 360×640 and 768×1024 for overflow |

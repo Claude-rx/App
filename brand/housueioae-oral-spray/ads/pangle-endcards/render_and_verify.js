@@ -18,6 +18,9 @@
 //      out, it lands on the prize segment (5 of 5 parallel spins), the prize
 //      rises behind a 450 ms guard, the prize CTA calls mraid.open, and an
 //      idle card waits for the player with a nudge (or auto-spins if data-auto-spin).
+//   2d. Cards with the spray game: each bottle tap presses the pump, puffs mist
+//      and reveals an ingredient without clicking out; 3 sprays clear the cloud
+//      and unlock the bonus behind a 450 ms guard; the CTA calls mraid.open.
 //   5. The JPGs are 640x1138 (9:16 within rounding), <= 10 MB: the card, and
 //      for gift cards a second still with the gift sheet open.
 const { chromium } = require('playwright');
@@ -210,6 +213,54 @@ const MOCK = state => `
       else if (auto && (idle.spin !== 'auto' || !idle.won)) fail(dir, `idle auto-spin: ${JSON.stringify(idle)}`);
       else if (!auto && (idle.spin || !idle.nudge)) fail(dir, `idle card should wait for the player and nudge: ${JSON.stringify(idle)}`);
       else console.log(auto ? `  ok  idle ${auto / 1000} s -> spins by itself, no click-out` : '  ok  idle 5 s -> waits for the player (wobble nudge), no auto-spin, no click-out');
+      await ctx2.close();
+    }
+    // 2d. tap-to-spray product game (cards that have one)
+    if (src.includes('class="scene"')) {
+      const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+      const page = await ctx.newPage();
+      await page.addInitScript(MOCK('default'));
+      await page.goto(url, { waitUntil: 'load' });
+      await page.waitForTimeout(900);
+      const before = failures;
+      const box = await page.locator('.bottle').boundingBox();
+      const tapBottle = () => page.touchscreen.tap(box.x + box.width / 2, box.y + box.height * .35);
+      await tapBottle();
+      await page.waitForTimeout(90);
+      let st = await page.evaluate(() => ({ n: document.documentElement.dataset.sprays, pressing: document.documentElement.classList.contains('pressing'),
+        mist: document.querySelectorAll('.mist i').length, slots: document.querySelectorAll('.slots li.on').length, opened: window.__opened.length }));
+      if (st.n !== '1' || st.slots !== 1) fail(dir, `first spray did not register: ${JSON.stringify(st)}`);
+      if (!st.pressing) fail(dir, 'the pump head did not press down');
+      if (!st.mist) fail(dir, 'no mist puff on spray');
+      if (st.opened) fail(dir, 'spraying clicked out (it must not)');
+      await page.waitForTimeout(400); await tapBottle();
+      await page.waitForTimeout(400); await tapBottle();
+      await page.waitForFunction(() => document.documentElement.classList.contains('is-won'), null, { timeout: 2000, polling: 'raf' });
+      await page.tap('.offer-card', { force: true }); // inside the 450 ms guard
+      st = await page.evaluate(() => ({ slots: document.querySelectorAll('.slots li.on').length, opened: window.__opened.length,
+        cloud: getComputedStyle(document.querySelector('.cloud')).opacity,
+        bonus: getComputedStyle(document.querySelector('.bonus .b-won')).display, cta: document.querySelector('.offer .cta').innerText.trim() }));
+      if (st.slots !== 3) fail(dir, `ingredients revealed: ${st.slots}/3`);
+      if (st.bonus === 'none') fail(dir, 'the bonus did not unlock');
+      if (st.opened) fail(dir, 'accidental tap as the bonus unlocked clicked out');
+      await page.waitForTimeout(700);
+      if (Number(await page.evaluate(() => getComputedStyle(document.querySelector('.cloud')).opacity)) > .05) fail(dir, 'the bad-breath cloud did not clear');
+      await tapBottle(); // spraying after the win is still just a spray
+      if (await page.evaluate(() => window.__opened.length)) fail(dir, 'a 4th spray clicked out');
+      await page.tap('.offer .cta', { force: true });
+      const opened = await page.evaluate(() => window.__opened);
+      if (opened.length !== 1 || opened[0] !== landing) fail(dir, `CTA after the game: mraid.open calls = ${JSON.stringify(opened)}`);
+      if (failures === before) console.log(`  ok  3 taps on the bottle -> pump press, mist, 3 ingredients, cloud cleared, bonus unlocked ("${st.cta}"), no click-out; guard; CTA -> mraid.open x1`);
+      await ctx.close();
+      const ctx2 = await browser.newContext({ viewport: { width: 390, height: 844 } });
+      const p2 = await ctx2.newPage();
+      await p2.addInitScript(MOCK('default'));
+      await p2.goto(url, { waitUntil: 'load' });
+      await p2.waitForTimeout(4000);
+      const idle = await p2.evaluate(() => ({ n: document.documentElement.dataset.sprays || null, nudge: document.documentElement.classList.contains('nudge'),
+        offer: getComputedStyle(document.querySelector('.offer-card')).visibility, opened: window.__opened.length }));
+      if (idle.n || !idle.nudge || idle.offer !== 'visible' || idle.opened) fail(dir, `idle spray card: ${JSON.stringify(idle)}`);
+      else console.log('  ok  idle 4 s -> waits for the player (bottle wiggles), offer + CTA already on screen, no click-out');
       await ctx2.close();
     }
     // 3. no MRAID, fallback

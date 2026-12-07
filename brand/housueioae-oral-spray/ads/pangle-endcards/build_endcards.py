@@ -470,6 +470,7 @@ html.gift-open .guides li:nth-child(3){animation-delay:.45s}
 # ---------------------------------------------------------------- card 02
 AUTO_SPIN_MS = 0      # 0 = the player spins (owner: "like a game, when I click"); >0 = auto-spin after ms
 NUDGE_MS = 3500       # no tap yet: the wheel starts wobbling and the hand presses harder
+NUDGE_SPRAY_MS = 2600  # card 03: no tap yet -> the bottle wiggles and the hand presses the pump
 SPIN_MS = 2600        # main spin; + 0.28 s wind-back + 0.36 s settle, prize card 0.65 s after landing
 
 # Every segment is a real offer anyone can pick on the store today, so "every
@@ -771,7 +772,291 @@ html.is-prize .result{transform:none;visibility:visible;transition:transform .55
     }
 
 
-CARDS = {"01": card_01, "02": card_02}
+# ---------------------------------------------------------------- card 03
+def img_rgba(name: str, *, width: int, quality: int = 86) -> str:
+    """Transparent cutout -> lossy WebP with alpha (Android WebView and iOS 14+ show it)."""
+    im = Image.open(ASSETS / name).convert("RGBA")
+    if im.width > width:
+        im = im.resize((width, round(im.height * width / im.width)), Image.LANCZOS)
+    buf = io.BytesIO()
+    im.save(buf, "WEBP", quality=quality, method=6)
+    return "data:image/webp;base64," + base64.b64encode(buf.getvalue()).decode()
+
+
+ICON_LEAF = ('<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 26C6 13 14 6 27 5c0 13-7 21-19 21z" fill="#3E9B4F" stroke="#1A1A1A" stroke-width="2.4" stroke-linejoin="round"/>'
+             '<path d="M8 24c5-6 10-10 15-13" stroke="#1A1A1A" stroke-width="2" fill="none" stroke-linecap="round"/></svg>')
+ICON_FLASK = ('<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 4h8M13 4v8L6 25a2.4 2.4 0 0 0 2 3.6h16a2.4 2.4 0 0 0 2-3.6l-7-13V4" fill="#fff" stroke="#1A1A1A" stroke-width="2.4" stroke-linejoin="round"/>'
+              '<path d="M9 21h14l2.4 4.4a1 1 0 0 1-.9 1.6H7.5a1 1 0 0 1-.9-1.6z" fill="#F5B400"/><circle cx="14" cy="23.6" r="1.3" fill="#1A1A1A"/><circle cx="19" cy="22.6" r="1" fill="#1A1A1A"/></svg>')
+ICON_MINT = ('<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28V14" stroke="#1A1A1A" stroke-width="2.2" stroke-linecap="round"/>'
+             '<path d="M16 15C10 15 6 11 6 5c6 0 10 4 10 10zM16 15c6 0 10-4 10-10-6 0-10 4-10 10z" fill="#5CC08A" stroke="#1A1A1A" stroke-width="2.2" stroke-linejoin="round"/>'
+             '<path d="M16 23c-4 0-7-2-8-6 4 0 7 2 8 6zM16 23c4 0 7-2 8-6-4 0-7 2-8 6z" fill="#8FDDB0" stroke="#1A1A1A" stroke-width="2" stroke-linejoin="round"/></svg>')
+ICON_LOCK = ('<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5" fill="#F5B400" stroke="#1A1A1A" stroke-width="2"/>'
+             '<path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="#1A1A1A" stroke-width="2"/></svg>')
+
+INGREDIENTS = [  # straight from the label / content.py ingredient section
+    (ICON_LEAF, "Green tea", "polyphenols"),
+    (ICON_FLASK, "Lactobacillus", "ferment"),
+    (ICON_MINT, "Fresh mint", "menthol"),
+]
+
+
+def card_03() -> dict:
+    """The product, hands on. Tap the bottle to spray it.
+
+    Owner's brief: "product and offer, with interactive animation of the
+    product and the CTA". Dark ink stage, yellow spotlight, the real pack
+    (cut out of the store photo). Every tap presses the pump, puffs a mint
+    mist with a soft "psst", shrinks the bad-breath cloud and reveals one
+    ingredient. After 3 sprays the cloud is gone, "Kissable!" pops, and the
+    bonus in the offer card unlocks: the free No-Fight Spray Method guide
+    (included with every order). The offer (1 bottle, $29.99) and the CTA are
+    on screen from the first frame, so the card sells even if nobody plays.
+    The CTA is alive too: a mini bottle inside it puffs mist, and it squashes
+    when pressed. It never auto-plays (owner: the player plays).
+    """
+    head = img_rgba("cut-bottle-head.png", width=240)
+    body = img_rgba("cut-bottle-body.png", width=240)
+    carton = img_rgba("cut-carton.png", width=300)
+    cover = img_data_uri("bonus-no-fight-spray-method.png", crop=(0, 0, 1, .62), width=160, quality=80)
+    css = """
+.stage{background:var(--ink);color:#fff;padding:calc(var(--u)*4.4) calc(var(--u)*5) max(calc(var(--u)*4.4),env(safe-area-inset-bottom))}
+.bg{position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(circle at 50% 44%,rgba(245,180,0,.34) 0,rgba(245,180,0,.12) 30%,transparent 58%),
+             radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.4px) 0 0/calc(var(--u)*4) calc(var(--u)*4)}
+.top,.scene,.slots,.offer{position:relative;z-index:2}
+.top{text-align:center}
+.logo{display:inline-block;background:var(--paper);border:calc(var(--u)*.5) solid var(--y);border-radius:999px;
+  padding:calc(var(--u)*1.3) calc(var(--u)*3.2);animation:hsx-drop .6s cubic-bezier(.2,1.5,.4,1) both}
+.logo svg{display:block;height:calc(var(--u)*5.2);width:auto}
+@keyframes hsx-drop{from{transform:translateY(calc(var(--u)*-16));opacity:0}to{transform:none;opacity:1}}
+h1{font:800 calc(var(--u)*8.2)/1.04 'Poppins';letter-spacing:-.03em;margin-top:calc(var(--u)*2.8);
+  animation:hsx-pop .55s .1s cubic-bezier(.2,1.6,.4,1) both}
+h1 em{color:var(--ink);background:var(--y);border-radius:calc(var(--u)*1.6);padding:0 calc(var(--u)*1.6);
+  -webkit-box-decoration-break:clone;box-decoration-break:clone}
+.sub{font:600 calc(var(--u)*3.4)/1.3 'Poppins';color:#d9d2c3;margin-top:calc(var(--u)*1.8)}
+.won{display:none}html.is-won .won{display:inline}html.is-won .pre{display:none}
+html.is-won h1{animation:hsx-pop .5s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes hsx-pop{from{transform:translateY(calc(var(--u)*6)) scale(.92);opacity:0}to{transform:none;opacity:1}}
+/* the product scene */
+.scene{flex:1 1 auto;min-height:calc(var(--u)*52);margin:calc(var(--u)*1) calc(var(--u)*-5) 0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.spot{position:absolute;left:50%;bottom:4%;width:calc(var(--u)*78);height:calc(var(--u)*14);margin-left:calc(var(--u)*-39);
+  border-radius:50%;background:radial-gradient(closest-side,rgba(245,180,0,.55),rgba(245,180,0,0));pointer-events:none}
+.carton{position:absolute;bottom:6%;left:57%;height:72%;width:auto;filter:drop-shadow(0 calc(var(--u)*1.6) calc(var(--u)*2) rgba(0,0,0,.45));
+  animation:hsx-in-r .6s .25s cubic-bezier(.2,1.3,.4,1) both;pointer-events:none}
+.bottle{position:absolute;bottom:5%;left:32%;height:88%;aspect-ratio:312/951;
+  filter:drop-shadow(0 calc(var(--u)*1.6) calc(var(--u)*2.4) rgba(0,0,0,.5));animation:hsx-in-l .6s .15s cubic-bezier(.2,1.3,.4,1) both;
+  transform-origin:50% 100%}
+.bottle img{position:absolute;left:0;width:100%;height:auto;pointer-events:none}
+.bottle .body{top:21.14%;z-index:1}.bottle .head{top:0;z-index:2;transition:transform .09s ease-out}
+html.pressing .bottle .head{transform:translateY(7%)}
+html.pressing .bottle{transform:scale(.985,.975)}
+html.nudge:not(.is-won) .bottle{animation:hsx-wiggle 1.6s ease-in-out infinite}
+@keyframes hsx-wiggle{0%,66%,100%{transform:rotate(0)}72%{transform:rotate(-3deg)}80%{transform:rotate(3deg)}88%{transform:rotate(-1.5deg)}}
+@keyframes hsx-in-l{from{transform:translateX(calc(var(--u)*-30)) rotate(-8deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes hsx-in-r{from{transform:translateX(calc(var(--u)*30)) rotate(8deg);opacity:0}to{transform:none;opacity:1}}
+.mist{position:absolute;left:50%;top:6.7%;width:0;height:0;z-index:4}
+.mist i{position:absolute;left:0;top:0;border-radius:50%;background:radial-gradient(circle,#fff 0,rgba(220,255,236,.85) 45%,rgba(220,255,236,0) 72%);
+  animation:hsx-mist var(--d) ease-out forwards;opacity:0}
+@keyframes hsx-mist{0%{opacity:.95;transform:translate(-50%,-50%) scale(.3)}100%{opacity:0;transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(1.6)}}
+.mist b{position:absolute;left:0;top:0;width:calc(var(--u)*44);height:calc(var(--u)*22);transform-origin:0 50%;
+  transform:translate(0,-50%) rotate(195deg);background:radial-gradient(ellipse at 0 50%,rgba(255,255,255,.75),rgba(200,255,225,.25) 45%,transparent 72%);
+  animation:hsx-cone .45s ease-out forwards;opacity:0}
+@keyframes hsx-cone{0%{opacity:.9}100%{opacity:0;transform:translate(0,-50%) rotate(195deg) scale(1.35,1.6)}}
+.cloud{position:absolute;left:4%;top:4%;width:calc(var(--u)*34);z-index:3;transform-origin:70% 60%;
+  transition:transform .35s cubic-bezier(.2,1.6,.4,1),opacity .35s;pointer-events:none}
+.cloud svg{width:100%;height:auto;display:block;animation:hsx-float 2.6s ease-in-out infinite}
+.cloud span{position:absolute;left:50%;bottom:-8%;transform:translateX(-50%);white-space:nowrap;background:#fff;color:var(--ink);
+  border:calc(var(--u)*.4) solid var(--ink);border-radius:999px;padding:calc(var(--u)*.8) calc(var(--u)*2.2);font:800 calc(var(--u)*2.8)/1 'Poppins'}
+@keyframes hsx-float{0%,100%{transform:translateY(0)}50%{transform:translateY(calc(var(--u)*-1.6))}}
+html[data-sprays="1"] .cloud{transform:scale(.74) translateX(-8%)}
+html[data-sprays="2"] .cloud{transform:scale(.46) translateX(-16%)}
+html.is-won .cloud{transform:scale(0) rotate(-30deg);opacity:0}
+.cloud.hit svg{animation:hsx-hit .3s ease-out}
+@keyframes hsx-hit{30%{transform:translateX(calc(var(--u)*-2)) rotate(-6deg)}}
+.fresh{position:absolute;left:3%;top:4%;z-index:3;transform:scale(0) rotate(-12deg);pointer-events:none}
+.fresh b{display:block;background:var(--y);color:var(--ink);border:calc(var(--u)*.6) solid #fff;border-radius:calc(var(--u)*3);
+  padding:calc(var(--u)*2) calc(var(--u)*3.6);font:800 calc(var(--u)*6.4)/1 'Poppins';letter-spacing:-.02em;
+  box-shadow:0 calc(var(--u)*1.2) calc(var(--u)*3) rgba(0,0,0,.4)}
+.fresh small{display:block;margin-top:calc(var(--u)*1.4);text-align:left;padding-left:calc(var(--u)*2);font:700 calc(var(--u)*3)/1.2 'Poppins';color:#fff}
+html.is-won .fresh{animation:hsx-stamp .55s cubic-bezier(.2,1.8,.4,1) forwards}
+html.is-still.is-won .fresh{transform:rotate(-8deg)}
+@keyframes hsx-stamp{0%{transform:scale(2.2) rotate(-24deg);opacity:0}100%{transform:scale(1) rotate(-8deg);opacity:1}}
+.sparks{position:absolute;inset:0;pointer-events:none;z-index:5}
+.sparks i{position:absolute;width:calc(var(--u)*4);height:calc(var(--u)*4);animation:hsx-spark .9s ease-out forwards}
+.sparks i svg{width:100%;height:100%}
+@keyframes hsx-spark{0%{opacity:0;transform:translate(0,0) scale(.2)}30%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(1.1) rotate(90deg)}}
+.taps{position:absolute;right:6%;top:8%;z-index:3;text-align:center;font:800 calc(var(--u)*3)/1 'Poppins';color:var(--y);pointer-events:none}
+.taps span{display:flex;gap:calc(var(--u)*1.4);justify-content:center;margin-top:calc(var(--u)*1.4)}
+.taps i{width:calc(var(--u)*3.2);height:calc(var(--u)*3.2);border-radius:50%;border:calc(var(--u)*.5) solid var(--y);transition:background .2s,transform .2s}
+html[data-sprays="1"] .taps i:nth-child(1),html[data-sprays="2"] .taps i:nth-child(-n+2),html.is-won .taps i{background:var(--y);transform:scale(1.15)}
+html.is-won .taps{opacity:0}
+.hand{position:absolute;left:44%;top:3%;width:calc(var(--u)*15);height:calc(var(--u)*15);z-index:6;pointer-events:none;opacity:0;
+  animation:hsx-press 1.1s ease-in-out 1.1s infinite}
+@keyframes hsx-press{0%{opacity:0;transform:translate(calc(var(--u)*3),calc(var(--u)*3))}25%{opacity:1;transform:none}45%{transform:translate(calc(var(--u)*-1),calc(var(--u)*-1)) scale(.86)}65%{transform:none;opacity:1}100%{opacity:0}}
+html.played .hand{display:none}html.nudge.played:not(.is-won) .hand{display:block}html.is-won .hand,html.is-still .hand{display:none}
+/* ingredient slots */
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--u)*2.4);margin:calc(var(--u)*1.4) 0 calc(var(--u)*3.4)}
+.slots li{list-style:none;position:relative;height:calc(var(--u)*17);perspective:calc(var(--u)*60)}
+.slots .face{position:absolute;inset:0;border-radius:calc(var(--u)*3);display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;-webkit-backface-visibility:hidden;backface-visibility:hidden;transition:transform .5s cubic-bezier(.2,1.4,.4,1)}
+.slots .lock{background:#2b2926;border:calc(var(--u)*.4) dashed #6b655b;color:#a49d90;font:700 calc(var(--u)*2.7)/1.2 'Poppins'}
+.slots .lock b{display:block;font:800 calc(var(--u)*6)/1 'Poppins';color:#6b655b;margin-bottom:calc(var(--u)*.6)}
+.slots .open{background:var(--cream);color:var(--ink);border:calc(var(--u)*.5) solid var(--y);transform:rotateY(180deg)}
+.slots .open svg{width:calc(var(--u)*7);height:calc(var(--u)*7);margin-bottom:calc(var(--u)*.6)}
+.slots .open strong{font:800 calc(var(--u)*3.1)/1.1 'Poppins'}
+.slots .open small{font:600 calc(var(--u)*2.5)/1.2 'Poppins';color:var(--muted)}
+.slots li.on .lock{transform:rotateY(-180deg)}.slots li.on .open{transform:none}
+/* offer + CTA */
+.offer-card{position:relative;background:#fff;color:var(--ink);border:calc(var(--u)*.6) solid var(--y);border-radius:calc(var(--u)*4);
+  padding:calc(var(--u)*3) calc(var(--u)*3.6) calc(var(--u)*2.6);margin-bottom:calc(var(--u)*3.6)}
+.offer-card .tag{position:absolute;top:0;left:calc(var(--u)*4);transform:translateY(-55%);background:var(--y);color:var(--ink);
+  border-radius:999px;padding:calc(var(--u)*1) calc(var(--u)*2.8);font:800 calc(var(--u)*2.8)/1 'Poppins';letter-spacing:.06em;text-transform:uppercase}
+.o-row{display:flex;align-items:baseline;justify-content:space-between;gap:calc(var(--u)*2)}
+.o-row strong{font:800 calc(var(--u)*6)/1.05 'Poppins';letter-spacing:-.02em}
+.o-row .price{font:800 calc(var(--u)*7.4)/1 'Poppins';color:var(--r);letter-spacing:-.02em}
+.offer-card small{display:block;font:600 calc(var(--u)*3)/1.35 'Poppins';color:var(--muted);margin-top:calc(var(--u)*.8)}
+.bonus{display:flex;align-items:center;gap:calc(var(--u)*2.2);margin-top:calc(var(--u)*2);padding-top:calc(var(--u)*2);
+  border-top:calc(var(--u)*.4) dashed #e4dccb;min-height:calc(var(--u)*11)}
+.bonus .ic{flex:none;width:calc(var(--u)*9);height:calc(var(--u)*9);display:flex;align-items:center;justify-content:center}
+.bonus .ic svg{width:calc(var(--u)*6.4);height:calc(var(--u)*6.4)}
+.bonus .ic img{width:100%;height:100%;object-fit:cover;object-position:top;border:calc(var(--u)*.4) solid var(--ink);border-radius:calc(var(--u)*1.6)}
+.bonus p{font:700 calc(var(--u)*3.2)/1.25 'Poppins'}
+.bonus p em{color:var(--r)}
+.bonus .b-won{display:none}html.is-won .bonus .b-won{display:flex}html.is-won .bonus .b-pre{display:none}
+html.is-won .bonus{animation:hsx-pop .45s cubic-bezier(.2,1.6,.4,1) both}
+.bonus>span{display:flex;align-items:center;gap:calc(var(--u)*2.2);width:100%}
+.cta{position:relative;overflow:hidden}
+.cta:after{content:'';position:absolute;top:-20%;bottom:-20%;width:28%;left:-40%;transform:skewX(-20deg);
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);animation:hsx-shine 2.6s ease-in-out 1.2s infinite}
+@keyframes hsx-shine{0%{left:-40%}35%,100%{left:120%}}
+.cta .mini{position:relative;flex:none;width:calc(var(--u)*5.4);height:calc(var(--u)*8.4)}
+.cta .mini svg{width:100%;height:100%}
+.cta .mini i{position:absolute;left:8%;top:6%;width:calc(var(--u)*1.3);height:calc(var(--u)*1.3);border-radius:50%;background:#fff;
+  border:1px solid rgba(26,26,26,.25);opacity:0;animation:hsx-puff 2s ease-out infinite}
+.cta .mini i:nth-child(2){animation-delay:.08s;--py:calc(var(--u)*-2)}.cta .mini i:nth-child(3){animation-delay:.16s;--py:calc(var(--u)*1.2)}
+@keyframes hsx-puff{0%,55%{opacity:0;transform:translate(0,0) scale(.4)}62%{opacity:1}100%{opacity:0;transform:translate(calc(var(--u)*-5),var(--py,calc(var(--u)*-.6))) scale(1.4)}}
+.cta .when-won{display:none}html.is-won .cta .when-won{display:inline}html.is-won .cta .when-pre{display:none}
+html.is-won .offer .cta{animation:hsx-bounce .6s cubic-bezier(.2,1.8,.4,1),hsx-pulse 2.2s ease-in-out .8s infinite}
+@keyframes hsx-bounce{0%{transform:scale(.9)}60%{transform:scale(1.06)}100%{transform:scale(1)}}
+.facts{text-align:center;font:600 calc(var(--u)*2.9)/1.4 'Poppins';color:#bdb5a6;margin-top:calc(var(--u)*2.8)}
+"""
+    slots = "".join(
+        f'<li><div class="face lock"><b>?</b>Spray {i + 1}</div>'
+        f'<div class="face open">{icon}<strong>{name}</strong><small>{sub}</small></div></li>'
+        for i, (icon, name, sub) in enumerate(INGREDIENTS))
+    cloud = ('<svg viewBox="0 0 120 80" aria-hidden="true">'
+             '<path d="M24 66c-12 0-18-8-16-17 2-8 9-11 15-10 1-11 11-19 23-17 5-9 17-13 27-8 8 4 12 11 12 18 11 0 19 8 18 18 0 9-8 16-17 16z" '
+             'fill="#9DBE3C" stroke="#1A1A1A" stroke-width="3.6" stroke-linejoin="round"/>'
+             '<path d="M40 44c3-3 6 3 9 0M62 40c3-3 6 3 9 0" stroke="#1A1A1A" stroke-width="3" fill="none" stroke-linecap="round"/>'
+             '<path d="M50 56c4-3 10-3 14 0" stroke="#1A1A1A" stroke-width="3" fill="none" stroke-linecap="round"/>'
+             '<path d="M30 14c-4-4 4-6 0-10M98 22c4-4-4-6 0-10M110 46c5-1 3-7 8-8" stroke="#9DBE3C" stroke-width="3" fill="none" stroke-linecap="round"/></svg>')
+    mini = ('<svg viewBox="0 0 22 34" aria-hidden="true"><rect x="5" y="1.5" width="12" height="9" rx="2" fill="#fff" stroke="#1A1A1A" stroke-width="2"/>'
+            '<rect x="3" y="10.5" width="16" height="4" rx="1" fill="#fff" stroke="#1A1A1A" stroke-width="2"/>'
+            '<rect x="2" y="14.5" width="18" height="18" rx="4" fill="#F5B400" stroke="#1A1A1A" stroke-width="2"/>'
+            '<rect x="6" y="19" width="10" height="8" rx="2" fill="#fff"/></svg>')
+    body_html = f"""
+<div class="bg" data-deco aria-hidden="true"></div>
+<header class="top">
+  <div class="logo" aria-label="Housueioae">{logo_svg()}</div>
+  <h1><span class="pre">Tap the bottle.<br><em>Spray</em> the stink away.</span><span class="won">Kissable breath in <em>10&nbsp;seconds.</em></span></h1>
+  <p class="sub"><span class="pre">3 sprays show you what's inside</span><span class="won">No brush. No rinse. No fight.</span></p>
+</header>
+<div class="scene" data-noclick role="button" aria-label="Tap the bottle to spray">
+  <div class="spot" aria-hidden="true"></div>
+  <img class="carton" src="{carton}" alt="">
+  <div class="bottle">
+    <img class="body" src="{body}" alt="Housueioae Pet Tooth Cleaning Spray, 100 ml">
+    <img class="head" src="{head}" alt="">
+    <div class="mist" aria-hidden="true"></div>
+  </div>
+  <div class="cloud" aria-hidden="true">{cloud}<span>Bad breath</span></div>
+  <div class="fresh" aria-hidden="true"><b>Kissable!</b><small>Fresh mint breath</small></div>
+  <div class="taps" aria-hidden="true">TAP 3&times;<span><i></i><i></i><i></i></span></div>
+  <div class="sparks" aria-hidden="true"></div>
+  <svg class="hand" viewBox="0 0 48 48" aria-hidden="true"><path d="M18 26V9a3.5 3.5 0 0 1 7 0v11l11.5 2.2c2.6.5 4.2 3 3.6 5.5L38 38c-.7 3-3.3 5-6.4 5H24c-2 0-3.9-.9-5.1-2.5L10.6 30a3.3 3.3 0 0 1 5-4.3z" fill="#fff" stroke="#1A1A1A" stroke-width="3" stroke-linejoin="round"/></svg>
+</div>
+<ul class="slots" aria-label="What's inside">{slots}</ul>
+<section class="offer">
+  <div class="offer-card">
+    <span class="tag">Start today</span>
+    <div class="o-row"><strong>1 bottle</strong><b class="price">$29.99</b></div>
+    <small>100 ml &asymp; 30 days &middot; about $1.00 a day</small>
+    <div class="bonus">
+      <span class="b-pre"><span class="ic">{ICON_LOCK}</span><p>Spray 3&times; to reveal your bonus</p></span>
+      <span class="b-won"><span class="ic"><img src="{cover}" alt="Cover of The No-Fight Spray Method"></span><p><em>FREE</em> guide included: The No-Fight Spray Method</p></span>
+    </div>
+  </div>
+  <button class="cta" type="button"><span class="mini" aria-hidden="true">{mini}<i></i><i></i><i></i></span><span class="when-pre">Get My Bottle</span><span class="when-won">Get It + Free Guide</span> {ARROW}</button>
+  <p class="facts">Xylitol-free &middot; Guide is a PDF, emailed with your order</p>
+</section>
+"""
+    js = """
+(function(){
+  var d=document, h=d.documentElement, n=0, last=0, ac=null, idleT=null, NUDGE=%d;
+  var mist=d.querySelector('.mist'), cloud=d.querySelector('.cloud'), sparks=d.querySelector('.sparks'), slots=d.querySelectorAll('.slots li');
+  var STAR='<svg viewBox="0 0 24 24"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z" fill="#F5B400" stroke="#fff" stroke-width="1.2"/></svg>';
+  function calm(){return h.classList.contains('is-still')||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)}
+  function audio(){ if(!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch(e){ac=null}} if(ac&&ac.state==='suspended'){try{ac.resume()}catch(e){}} }
+  function psst(){ if(!ac){return} try{ var len=ac.sampleRate*.28, buf=ac.createBuffer(1,len,ac.sampleRate), ch=buf.getChannelData(0);
+      for(var i=0;i<len;i++){ch[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.2)}
+      var src=ac.createBufferSource(), f=ac.createBiquadFilter(), g=ac.createGain(); src.buffer=buf; f.type='bandpass'; f.frequency.value=4200; f.Q.value=.7;
+      g.gain.value=.12; src.connect(f); f.connect(g); g.connect(ac.destination); src.start() }catch(e){} }
+  function chime(){ if(!ac){return} [784,988,1319].forEach(function(fr,i){ setTimeout(function(){ try{ var o=ac.createOscillator(), g=ac.createGain(), t=ac.currentTime;
+      o.type='triangle'; o.frequency.value=fr; g.gain.setValueAtTime(.07,t); g.gain.exponentialRampToValueAtTime(.0001,t+.3); o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t+.32) }catch(e){} },i*90) }) }
+  function puff(){
+    if(calm()){return}
+    var cone=d.createElement('b'); mist.appendChild(cone); setTimeout(function(){cone.remove()},500);
+    var U=d.querySelector('.stage').clientWidth/100;
+    for(var i=0;i<32;i++){ var p=d.createElement('i'), a=(197+(Math.random()*46-23))*Math.PI/180, r=U*(14+Math.random()*30), s=U*(1.8+Math.random()*4.4);
+      p.style.width=s+'px'; p.style.height=s+'px'; p.style.setProperty('--x',Math.cos(a)*r+'px'); p.style.setProperty('--y',Math.sin(a)*r+'px');
+      p.style.setProperty('--d',(.45+Math.random()*.45)+'s'); p.style.animationDelay=(Math.random()*.08)+'s'; mist.appendChild(p);
+      (function(q){setTimeout(function(){q.remove()},1000)})(p) }
+  }
+  function burst(){
+    if(calm()){return}
+    var c=cloud.getBoundingClientRect(), s=d.querySelector('.scene').getBoundingClientRect(), cx=c.left-s.left+c.width/2, cy=c.top-s.top+c.height/2;
+    for(var i=0;i<10;i++){ var p=d.createElement('i'), a=i*36*Math.PI/180, r=40+Math.random()*50; p.innerHTML=STAR;
+      p.style.left=cx+'px'; p.style.top=cy+'px'; p.style.setProperty('--x',Math.cos(a)*r+'px'); p.style.setProperty('--y',Math.sin(a)*r+'px'); sparks.appendChild(p);
+      (function(q){setTimeout(function(){q.remove()},950)})(p) }
+  }
+  function done(){
+    h.classList.add('is-won'); burst(); chime();
+    window.hsxLockUntil=Date.now()+450;                    // the offer card changes: no accidental click-out
+    try{ if(navigator.vibrate&&!calm()){navigator.vibrate([20,40,20])} }catch(e){}
+  }
+  function spray(){
+    var t=Date.now(); if(t-last<160){return} last=t;
+    n++; h.classList.add('played'); h.classList.remove('nudge'); clearTimeout(idleT);
+    h.classList.add('pressing'); setTimeout(function(){h.classList.remove('pressing')},150);
+    puff(); psst(); try{ if(navigator.vibrate&&!calm()){navigator.vibrate(12)} }catch(e){}
+    if(n<=3){
+      h.setAttribute('data-sprays',String(n)); slots[n-1].classList.add('on');
+      cloud.classList.remove('hit'); void cloud.offsetWidth; cloud.classList.add('hit');
+      if(n===3){ if(calm()){done()} else {setTimeout(done,380)} }
+      else { idleT=setTimeout(function(){h.classList.add('nudge')},NUDGE) }
+    }
+  }
+  d.addEventListener('click',function(e){
+    if(e.target.closest&&e.target.closest('.scene')){ e.preventDefault(); audio(); spray() }
+  },true);
+  function arm(){ idleT=setTimeout(function(){ if(!n){h.classList.add('nudge')} },NUDGE) }
+  if(window.hsxEndcard.isReady()){arm()}else{d.addEventListener('hsx:ready',arm)}
+  window.hsxReveal=function(){ while(n<3){ last=0; spray() } };
+})();
+""" % NUDGE_SPRAY_MS
+    return {
+        "id": "03",
+        "slug": "tap-to-spray",
+        "title": "Tap the bottle. Spray the stink away.",
+        "bundle": 1,
+        "stills": "reveal",
+        "css": css,
+        "body": body_html,
+        "js": js,
+    }
+
+
+CARDS = {"01": card_01, "02": card_02, "03": card_03}
 
 
 def render(c: dict) -> str:

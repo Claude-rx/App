@@ -124,7 +124,7 @@ class EndcardFiles(unittest.TestCase):
     def test_gifts_are_the_real_bundle_gifts(self):
         """A card may only promise the price and gifts the store gives with its bundle."""
         content = (ROOT / "build" / "content.py").read_text()
-        bundles = {3: ("59.98", "Buy 2, Get 1"), 5: ("89.97", "Buy 3, Get 2")}
+        bundles = {1: ("29.99", "1 bottle"), 3: ("59.98", "Buy 2, Get 1"), 5: ("89.97", "Buy 3, Get 2")}
         for d in CARD_DIRS:
             c = B.CARDS[d.name[:2]]()
             src = self._html(d).read_text()
@@ -138,8 +138,11 @@ class EndcardFiles(unittest.TestCase):
                     for name in ("No-Fight Spray Method", "30-Day Kiss Test Tracker", "Vet-Visit Ready Card"):
                         self.assertIn(name, text)
                         self.assertIn(name, content)
-                if c["bundle"] == 3:
+                if c["bundle"] in (1, 3):
                     self.assertNotIn("mystery", text.lower())  # the mystery gift is 5 bottles only
+                if c["bundle"] == 1:  # 1 bottle comes with exactly one guide: the No-Fight Spray Method
+                    for other in ("Kiss Test Tracker", "Vet-Visit Ready Card"):
+                        self.assertNotIn(other, text)
                 if "guide" in text.lower():
                     self.assertRegex(text, r"(emailed with your order)")  # digital gifts: say so
 
@@ -152,6 +155,18 @@ class EndcardFiles(unittest.TestCase):
                 self.assertIn("hsxLockUntil", src)        # accidental-tap guard after a reveal
                 self.assertIn("window.hsxReveal", src)    # verifier + stills hook
                 self.assertNotRegex(src, r"setTimeout\([^)]*(?:open|hsxEndcard\.open)\(")  # no timed click-out
+
+    def test_spray_card_ingredients_are_on_the_label(self):
+        content = (ROOT / "build" / "content.py").read_text().lower()
+        for d in CARD_DIRS:
+            src = self._html(d).read_text()
+            if 'class="scene"' not in src:
+                continue
+            with self.subTest(card=d.name):
+                for _icon, name, sub in B.INGREDIENTS:
+                    self.assertIn(name, visible_text(src))
+                for word in ("green tea", "lactobacillus", "menthol", "xylitol"):
+                    self.assertIn(word, content)  # every ingredient claim is on the product page too
 
     def test_wheel_is_honest(self):
         for d in CARD_DIRS:
