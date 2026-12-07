@@ -1831,6 +1831,48 @@ class V91PhoneBeforeAfter(unittest.TestCase):
         self.assertEqual(page.count('class="hsx-ba__chip"'), 2)
 
 
+class V92PhoneNoTextOnPhotos(unittest.TestCase):
+    """Owner (2026-12-07): "make sure about the mobile version the text is hiding the images". Under 750px every label,
+    tag, chip, badge and card that sat on a photo moves beside or under it, and nothing makes the page wider than the
+    phone. tools/verify_clean_pages.js checks the rendered page (text-on-photo grid and page width); this pins the CSS."""
+
+    def setUp(self):
+        css = read(os.path.join(ROOT, "theme", "assets", "hsx-pdp.css"))
+        self.v92 = css[css.index("/* v9.2: on phones no text sits on a photo"):]
+
+    def test_every_former_overlay_moves_off_its_photo_on_phones(self):
+        for rule in (".hsx-gcard{position:relative;left:auto;top:auto",                 # Vet Guidance card, under slide 1
+                     ".hsx-gal .hsx-gal__count{display:none}",                          # slide counter
+                     ".hsx-kit__tier{position:static",                                  # bonus tier tags
+                     ".hsx-rev__pnote{position:static",                                 # "Illustrative photo" (FTC), right under the photo
+                     ".hsx-goal__label{position:static",                                # Before / The goal
+                     ".hsx-media > .hsx-tag{top:calc(100% + 13px)",                     # story / experts / FAQ / support tags
+                     ".hsx-sign__chip{top:calc(100% + 12px)",                           # Call your vet / Daily care
+                     ".hsx-msteps--img .hsx-mstep .hsx-mstep__n{position:static;grid-column:2"):  # step numbers
+            with self.subTest(rule=rule):
+                self.assertIn(rule, self.v92)
+
+    def test_rules_apply_to_phones_only(self):
+        """Every v9.2 rule sits inside a max-width media query, so desktop keeps its design."""
+        for block in self.v92.split("@media")[1:]:
+            with self.subTest(block=block[:40]):
+                self.assertTrue(block.lstrip().startswith("(max-width:"))
+        outside = re.sub(r"/\*.*?\*/", "", self.v92, flags=re.S)
+        outside = re.sub(r"@media[^{]*\{(?:[^{}]*\{[^{}]*\})*[^{}]*\}", "", outside)
+        self.assertEqual(outside.strip(), "")
+
+    def test_page_is_never_wider_than_the_phone(self):
+        self.assertIn("@media (max-width:749px){.hsx-src{white-space:normal;overflow-wrap:anywhere}}", self.v92)
+        self.assertIn(".hsx-promise>*{min-width:0}", self.v92)
+        self.assertIn(".hsx-hdr__buy{min-height:40px;padding:0 12px;font-size:13px}", self.v92)
+
+    def test_verifier_checks_text_on_photos_and_page_width(self):
+        js = read(os.path.join(ROOT, "tools", "verify_clean_pages.js"))
+        self.assertIn("textOnImages", js)
+        self.assertIn("(sideways scroll / zoom-out)", js)
+        self.assertIn("on a phone the card covers the first photo", js)
+
+
 class DeployDrift(unittest.TestCase):
     """Local theme files must equal what is on the Shopify theme (see theme/DEPLOYED.json).
 

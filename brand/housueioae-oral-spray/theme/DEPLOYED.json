@@ -2,7 +2,7 @@
   "store": "1trtar-qv.myshopify.com",
   "note": "md5 of each file as uploaded to the v9 theme 169233023192 (see v9_spray); files v9 did not touch are as uploaded in earlier versions (v5 to v8) and carried unchanged into v9. JSON files (the template and the section groups) are uploaded minified: json.dumps(ensure_ascii=False, separators=(',', ':')). Shopify re-serialises templates when it saves them, so its own checksumMd5 for the template differs (see v9_spray.shopify_checksum_template); the section groups keep the uploaded bytes.",
   "files": {
-    "assets/hsx-pdp.css": "7d87dec1af281d6071c6037b9efd1960",
+    "assets/hsx-pdp.css": "2acfac24c954639c894dbf471ca37c5a",
     "blocks/hsx-pdp-assurance.liquid": "b1a08210283558a0946c8e2c391f9afc",
     "blocks/hsx-pdp-gifts.liquid": "25d7abda924eced0ef3ab5ffb1ed7f0c",
     "blocks/hsx-pdp-intro.liquid": "3c8bf65680752e988282cbcfb7a6a6c7",
@@ -209,7 +209,8 @@
     },
     "verified": "2026-12-07, tools/verify_clean_pages.js --theme 169233023192 --spray-only --no-live at 1440 and 390 px: 2/2 passed, no JS errors. None of the wording the owner removed is visible; the offer has no delivery timeline, subscription line or urgency line; the buy box reads 'Free shipping on every order', gifts, '90-day money-back guarantee, no return needed', email; the guarantee seal reads 90; no company block in the support section; the footer carries the owner's JANNISTER block and CLOUDSAIL appears nowhere; the support email and phone each sit on one line; the announcement says free shipping on every order; no star row while the product has 0 reviews; the yellow band stays text (no logos added). v8 checks still pass (Vet Guidance card, 8 signs, goal pairs now without chips, 3 documents without status chips or dates). Negative control: the same checks against live v8 fail on every removed item. Re-run after the 09:38Z CSS upload: 2/2 passed.",
     "made_with_followups": [
-      "2026-12-07 10:18Z v9.1 (owner's phone screenshot): sections/hsx-before-after.liquid (chip under each photo) and assets/hsx-pdp.css (under 750px the label moves under the photo, the theme's floating back-to-top button hides). Checksums verified; Chromium at iPhone SE, 13, 14 Pro Max, 13 at 115% zoom and 1440: chips one line (two on SE), photos clear, desktop unchanged."
+      "2026-12-07 10:18Z v9.1 (owner's phone screenshot): sections/hsx-before-after.liquid (chip under each photo) and assets/hsx-pdp.css (under 750px the label moves under the photo, the theme's floating back-to-top button hides). Checksums verified; Chromium at iPhone SE, 13, 14 Pro Max, 13 at 115% zoom and 1440: chips one line (two on SE), photos clear, desktop unchanged.",
+      "2026-12-07 11:53Z v9.2 (owner: 'make sure about the mobile version the text is hiding the images'): assets/hsx-pdp.css only. Under 750px every label, tag, chip, badge and card that sat on a photo moves beside or under it (gallery Vet Guidance card, slide counter, bonus tier tags, review 'Illustrative photo' note, Before/The goal tags, story/experts/FAQ/support tags, sign chips, step numbers); the signs source link may wrap (it made every phone page 425px wide and cut off the sticky Buy now); the guarantee box and the header fit 320px. Checksum verified. Text-on-photo audit (every image in main, 14x14 grid, instant scroll): 0 images at iPhone SE, 13, 14 Pro Max and 13 at 115% zoom (live v8: 52 of 77 at iPhone 13). Page width equals the screen at 320, 375, 390 and 430. verify_clean_pages.js --spray-only: 2/2 passed with its new phone checks."
     ]
   }
 }

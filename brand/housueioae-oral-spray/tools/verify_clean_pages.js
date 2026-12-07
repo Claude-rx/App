@@ -5,8 +5,9 @@
  * usage: node tools/verify_clean_pages.js [--theme 169200320728] [--out DIR] [--only lint-filter,frog-roller]
  *                                         [--gap 8000] [--no-cart] [--no-spray] [--spray-only] [--no-live]
  *
- * The spray page (v8 + v9) on the preview, at 1440 and 390 px: the common checks below, plus the slide-1 card (coded,
- * on slide 1 only, closes and stays closed), no laurel strip in the buy column, 8 sign cards (1 daily care, 7 call your
+ * The spray page (v8 + v9) on the preview, at 1440 and 390 px (v9.2, phones: the page is no wider than the screen and
+ * no text sits on any photo in main): the common checks below, plus the slide-1 card (coded,
+ * on slide 1 only on desktop; under the photo on a phone; closes and stays closed), no laurel strip in the buy column, 8 sign cards (1 daily care, 7 call your
  * vet), 2 goal pairs labelled "Before" / "The goal" with no chip, 3 documents with no status chip or dates whose
  * full-size links answer with an image, and the card's link landing on the AAHA / AVMA section. v9: none of the
  * wording the owner removed is visible, the offer has no delivery timeline, subscription line or urgency line, the
@@ -342,6 +343,8 @@ async function sprayChecks(page, r, vp) {
     return {
       at: gal && gal.getAttribute('data-at'), cardVisible: vis(card), cardImg: card ? card.querySelectorAll('img').length : -1,
       cardInSlide1: !!(cb && sb && cb.left >= sb.left - 1 && cb.top >= sb.top - 1 && cb.right <= sb.right + 1),
+      // v9.2: on phones the card sits under the photo, so it hides none of it
+      cardBelowSlide1: !!(cb && sb && cb.top >= sb.bottom - 1),
       cardH: cb ? Math.round(cb.height) : 0, cardText: card ? card.textContent.replace(/\s+/g, ' ').trim() : '',
       counterHidden: !vis(q('.hsx-gal__count')), proofstrip: !!q('.hsx-pdp .hsx-proofstrip'),
       signs: signs.length, daily: signs.filter(e => e.classList.contains('hsx-sign--daily')).map(e => e.querySelector('.hsx-sign__t').textContent.trim()),
@@ -357,7 +360,8 @@ async function sprayChecks(page, r, vp) {
   if (facts.at !== '0') r.fails.push(`gallery data-at is ${facts.at}, expected 0 on load`);
   if (!facts.cardVisible) r.fails.push('slide-1 card not visible on load');
   if (facts.cardImg !== 0) r.fails.push('slide-1 card contains an image; it must be coded');
-  if (!facts.cardInSlide1) r.fails.push('slide-1 card is not inside the first slide');
+  if (vp.width >= 750 && !facts.cardInSlide1) r.fails.push('slide-1 card is not inside the first slide');
+  if (vp.width < 750 && !facts.cardBelowSlide1) r.fails.push('on a phone the card covers the first photo (it should sit under it)');
   if (!/Vet\s*Guidance/.test(facts.cardText) || !/AAHA & AVMA/.test(facts.cardText)) r.fails.push(`card text: ${facts.cardText}`);
   if (vp.width < 750 && !facts.counterHidden) r.fails.push('slide counter shows under the card on a phone');
   if (facts.proofstrip) r.fails.push('the "Xylitol-free formula" strip is still in the buy column');
@@ -383,7 +387,10 @@ async function sprayChecks(page, r, vp) {
   await page.evaluate(() => { const t = document.querySelector('[data-hsx-track]'); t.scrollTo({ left: t.clientWidth, behavior: 'instant' }); });
   await page.waitForTimeout(700);
   const on2 = await page.evaluate(() => { const c = document.querySelector('[data-hsx-gcard]'); return [document.querySelector('[data-hsx-gal]').getAttribute('data-at'), getComputedStyle(c).visibility, getComputedStyle(c).opacity]; });
-  if (on2[0] !== '1' || (on2[1] !== 'hidden' && +on2[2] > 0.05)) r.fails.push(`on slide 2 the card is still showing (${on2.join(', ')})`);
+  // Desktop: the card is on the photo, so it steps aside on slide 2. Phones: it is under the photo and stays.
+  if (on2[0] !== '1') r.fails.push(`swipe to slide 2 did not move the gallery (${on2.join(', ')})`);
+  else if (vp.width >= 750 && on2[1] !== 'hidden' && +on2[2] > 0.05) r.fails.push(`on slide 2 the card is still showing (${on2.join(', ')})`);
+  else if (vp.width < 750 && (on2[1] !== 'visible' || +on2[2] < 0.9)) r.fails.push(`on a phone the card disappears on slide 2 (${on2.join(', ')})`);
   await page.screenshot({ path: path.join(OUT, `${tag}-slide2.jpg`), type: 'jpeg', quality: 70 });
   await page.evaluate(() => { const t = document.querySelector('[data-hsx-track]'); t.scrollTo({ left: 0, behavior: 'instant' }); });
   await page.waitForTimeout(700);
@@ -395,7 +402,7 @@ async function sprayChecks(page, r, vp) {
   if (!(await page.evaluate(() => document.querySelector('[data-hsx-gcard]').hidden))) r.fails.push('close does not hide the card');
   await visit(page, page.url());
   if (!(await page.evaluate(() => document.querySelector('[data-hsx-gcard]').hidden))) r.fails.push('a closed card comes back on reload in the same visit');
-  else r.notes.push('card: shows on slide 1, steps aside on slide 2, closes and stays closed for the visit');
+  else r.notes.push(vp.width < 750 ? 'card: under the photo on a phone, closes and stays closed for the visit' : 'card: shows on slide 1, steps aside on slide 2, closes and stays closed for the visit');
   await sprayV9(page, r, vp);
   for (const key of ['s06_signs', 's11_goal', 's15_docs', 's19_offer', 's20_promise', 's23_support']) {
     const el = await page.$(`[id$="__${key}"]`);
@@ -434,6 +441,27 @@ async function sprayV9(page, r, vp) {
       // v9.1: on phones the before/after label sits under the photo (chip), never over it; no floating top button
       baChips: [...document.querySelectorAll('.hsx-ba__fig')].map(fg => { const m = fg.querySelector('.hsx-media').getBoundingClientRect(), c = fg.querySelector('.hsx-ba__chip'), l = fg.querySelector('.hsx-ba__label'); return { label: vis(l) && l.getBoundingClientRect().width > 2, chip: !!c && vis(c), below: !!c && c.getBoundingClientRect().top >= m.bottom - 1 }; }),
       topBtn: [...document.querySelectorAll('.scroll-to-top-btn')].filter(vis).length,
+      // v9.2: the page is exactly as wide as the screen (no sideways scroll or zoom-out)
+      docW: document.documentElement.scrollWidth, viewW: innerWidth,
+      // v9.2: text sitting on top of a photo, sampled on a 10x10 grid of every image in main (sticky chrome ignored)
+      textOnImages: (() => {
+        const out = [];
+        for (const im of document.querySelectorAll('main img')) {
+          if (im.getBoundingClientRect().width < 80) continue;
+          im.scrollIntoView({ block: 'center', behavior: 'instant' });
+          const q = im.getBoundingClientRect(); if (q.width < 80 || q.height < 60 || getComputedStyle(im).visibility === 'hidden') continue;
+          let on = 0, hit = 0, who = '';
+          for (let i = 0; i < 10; i++) for (let j = 0; j < 10; j++) {
+            const x = q.left + (i + .5) * q.width / 10, y = q.top + (j + .5) * q.height / 10;
+            if (x < 0 || y < 0 || x > innerWidth || y > innerHeight) continue;
+            const st = document.elementsFromPoint(x, y), k = st.indexOf(im); if (k < 0) continue; on++;
+            const a = st.slice(0, k).find(e => !e.closest('header, .hsx-hdr-section, [class*=sticky], .scroll-to-top-btn, #shopify-pc__banner, #PBarNextFrameWrapper') && e.innerText && e.innerText.trim() && +getComputedStyle(e).opacity > 0.05);
+            if (a) { hit++; who = String(a.className).split(' ')[0] + ' "' + a.innerText.trim().slice(0, 30) + '"'; }
+          }
+          if (hit) out.push(`${(im.alt || '').slice(0, 40)}: ${Math.round(100 * hit / on)}% under ${who}`);
+        }
+        return out;
+      })(),
       helpLines: [...(support ? support.querySelectorAll('.hsx-help__v') : [])].map(e => Math.round(e.getBoundingClientRect().height / parseFloat(getComputedStyle(e).lineHeight))),
     };
   }, V9_REMOVED.map(re => [re.source, re.flags]));
@@ -451,6 +479,8 @@ async function sprayV9(page, r, vp) {
   if (!/Free shipping on every order/.test(f.announce)) r.fails.push(`announcement: ${f.announce.slice(0, 120)}`);
   if (!f.helpLines.length || f.helpLines.some(n => n > 1)) r.fails.push(`support email / phone wrap onto ${JSON.stringify(f.helpLines)} lines`);
   if (vp.width < 750) {
+    if (f.docW > vp.width || f.viewW > vp.width) r.fails.push(`the page is ${Math.max(f.docW, f.viewW)}px wide on a ${vp.width}px phone (sideways scroll / zoom-out)`);
+    if (f.textOnImages.length) r.fails.push(`text on top of photos on a phone: ${f.textOnImages.join(' ; ')}`);
     if (f.baChips.length !== 2 || f.baChips.some(b => b.label || !b.chip || !b.below)) r.fails.push(`before/after labels on phones: ${JSON.stringify(f.baChips)} (expected chips under the photos)`);
     if (f.topBtn) r.fails.push('the floating back-to-top button shows on phones, over the copy');
   } else if (f.baChips.some(b => !b.label || b.chip)) r.fails.push(`before/after labels on desktop: ${JSON.stringify(f.baChips)} (expected on the photo)`);

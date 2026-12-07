@@ -622,3 +622,53 @@ html:has(.hsx-hdr){scroll-padding-top:84px}
 /* The theme's floating back-to-top button sat on the copy; the sticky header already keeps "Buy now" in reach. */
 .scroll-to-top-btn{display:none!important}
 }
+
+/* v9.2: on phones no text sits on a photo (owner, 2026-12-07: "the text is hiding the images"). A Chromium audit of every
+   image on the page at 320-430px found three more overlays besides the before/after labels; each moves under its image:
+   the Vet Guidance card (covered the top 16-26% of gallery slide 1), the bonus tier tags ("5 BOTTLES", 12% of the
+   mystery gift) and the review photos' "Illustrative photo" note (kept right under each photo, as the FTC disclosure).
+   The slide counter hides: the thumbnail strip under the photo already shows which slide is open. */
+@media (max-width:749px){
+.hsx-gcard{position:relative;left:auto;top:auto;display:block;max-width:100%;margin:10px 0 0;filter:drop-shadow(0 4px 8px rgba(26,26,26,.16))}
+.hsx-gal[data-at]:not([data-at="0"]) .hsx-gcard{opacity:1;visibility:visible;pointer-events:auto}
+.hsx-gal .hsx-gal__count{display:none}
+.hsx-gcard__in{border:0}
+.hsx-kit__cover{display:flex;flex-direction:column;aspect-ratio:auto}
+.hsx-kit__cover img{position:static;inset:auto;height:auto;aspect-ratio:1200/1553}
+.hsx-kit__tier{position:static;align-self:flex-start;margin:8px}
+.hsx-rev .hsx-media{display:flex;flex-direction:column;aspect-ratio:auto;overflow:visible}
+.hsx-rev .hsx-media img{height:auto;aspect-ratio:1/1}
+.hsx-rev__pnote{position:static;align-self:flex-start;margin:8px 16px 0;padding:0;border-radius:0;background:none;color:#57524B;font-weight:600}
+}
+/* v9.2: the teeth photos' "Before / The goal" tags covered 11-15% of the small photos at 320px and at 115% zoom; on phones
+   they sit under each photo. */
+@media (max-width:749px){
+.hsx-goal__img{display:flex;flex-direction:column;aspect-ratio:auto;overflow:visible;border:0;border-radius:0;background:none}
+.hsx-goal__img img,.hsx-goal__img svg{position:static;inset:auto;height:auto;aspect-ratio:1/1;border:2px solid var(--hsx-ink);border-radius:14px;background:var(--hsx-cream)}
+.hsx-goal__label{position:static;align-self:flex-start;margin-top:8px;padding:4px 8px;font-size:10px}
+}
+/* v9.2: the signs section's source link ("VCA Animal Hospitals: Dental disease in dogs", nowrap) was 404px wide, so every
+   phone page was wider than the screen (425px on a 390px iPhone): the page zoomed out or slid sideways and the sticky
+   "Buy now" bar was cut off at the right edge. Live v8 has it too; v9 fixes it. On phones the link may wrap. */
+@media (max-width:749px){.hsx-src{white-space:normal;overflow-wrap:anywhere}}
+/* v9.2: 320px phones (iPhone SE 1st gen, small Androids) were still 39px too wide: the guarantee's support email can't
+   break (219px) and the header's actions ran 9px past the edge. The box tightens and the email may wrap as a last resort;
+   the header's logo, cart and button shrink slightly. */
+@media (max-width:419px){.hsx-promise{padding:26px 16px}.hsx-promise>*{min-width:0}.hsx-point__d{overflow-wrap:anywhere}}
+@media (max-width:359px){.hsx-logo{height:26px}.hsx-hdr__actions{gap:6px}.hsx-hdr__cart{width:40px;height:40px}.hsx-hdr__buy{min-height:40px;padding:0 12px;font-size:13px}}
+/* v9.2: the last photo overlays on phones, found by the verifier's text-on-photo check (every image in main, sampled on
+   a 10x10 grid): the story/expert/support/FAQ photo tags ("THE NIGHTLY BRUSH FIGHT", 3-6%), the 8 sign chips ("CALL
+   YOUR VET" / "DAILY CARE", 10-13%) and the 5 mechanism step numbers (3-4%). Each keeps its photo's crop and moves just
+   under it (the step numbers move beside the photo, above the step title). */
+@media (max-width:749px){
+.hsx-media:has(> .hsx-tag){overflow:visible;margin-bottom:46px}
+.hsx-media:has(> .hsx-tag) > img,.hsx-media:has(> .hsx-tag) > .hsx-overlay__shade{border-radius:calc(var(--hsx-rad) - 3px)}
+.hsx-media > .hsx-tag{top:calc(100% + 13px);bottom:auto;left:-3px;right:auto;transform:none;box-shadow:2px 2px 0 var(--hsx-ink);padding:6px 11px;font-size:11px}
+.hsx-sign__img{overflow:visible}
+.hsx-sign__chip{top:calc(100% + 12px);left:12px;padding:4px 8px;font-size:10px}
+.hsx-sign .hsx-sign__body{padding-top:44px}
+.hsx-msteps--img .hsx-mstep{grid-template-rows:auto 1fr}
+.hsx-msteps--img .hsx-mstep__img{grid-row:1 / span 2}
+.hsx-msteps--img .hsx-mstep .hsx-mstep__n{position:static;grid-column:2;grid-row:1;margin:14px 0 0 16px;width:32px;height:32px;font-size:14px}
+.hsx-msteps--img .hsx-mstep__body{grid-row:2;padding-top:8px}
+}
