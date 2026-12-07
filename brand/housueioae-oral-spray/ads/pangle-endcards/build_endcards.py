@@ -2,7 +2,8 @@
 """Build the Housueioae Pangle end cards.
 
 Each end card is ONE self-contained .html file (every image, font and script
-inlined, no external request except the `mraid.js` tag the ad SDK serves) plus
+inlined, no external request at all: Pangle's WebView injects `window.mraid`
+itself and its uploader rejects any `<script src>`, mraid.js included) plus
 a 640x1138 JPG render of the same design for the image slot.
 
     python3 ads/pangle-endcards/build_endcards.py          # build every card
@@ -170,7 +171,6 @@ def page(*, card_id: str, slug: str, title: str, css: str, body: str, js: str = 
 <meta name="ad.size" content="width=640,height=1138">
 <meta name="hsx:stills" content="{stills}">
 <title>{title}</title>
-<script src="mraid.js"></script>
 <style>:root{{{tokens}}}{font_faces()}{BASE_CSS}{css}</style>
 </head>
 <body>

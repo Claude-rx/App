@@ -83,7 +83,9 @@ class EndcardFiles(unittest.TestCase):
                 self.assertLessEqual(f.stat().st_size, 5 * 1024 * 1024)
                 src = f.read_text()
                 self.assertTrue(src.startswith("<!DOCTYPE html>"))
-                self.assertIn('<script src="mraid.js"></script>', src)
+                # Pangle injects window.mraid itself and rejects any external script, mraid.js included.
+                self.assertNotIn("mraid.js", src)
+                self.assertNotRegex(src, r"<script[^>]*\bsrc=")
                 self.assertIn("r.open(URL)", src)                     # mraid.open
                 self.assertIn("getState()==='loading'", src)          # waits for ready
                 self.assertIn("addEventListener('ready'", src)
@@ -96,7 +98,7 @@ class EndcardFiles(unittest.TestCase):
                 src = self._html(d).read_text()
                 refs = re.findall(r'(?:src|href)\s*=\s*"([^"]+)"', src)
                 refs += re.findall(r"url\(([^)]+)\)", src)
-                external = [r for r in refs if not r.startswith(("data:", "#")) and r != "mraid.js"]  # "#id": an in-page SVG reference
+                external = [r for r in refs if not r.startswith(("data:", "#")) ]  # "#id": an in-page SVG reference
                 self.assertEqual(external, [], f"{d.name} loads external files")
                 urls = set(re.findall(r"https?://[^\s\"'<>)]+", src))
                 urls = {u for u in urls if not u.startswith("http://www.w3.org/")}

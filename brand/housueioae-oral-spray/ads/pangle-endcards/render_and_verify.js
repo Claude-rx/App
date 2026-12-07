@@ -9,8 +9,10 @@
 //   2. MRAID container already `default`: the CTA calls mraid.open(url).
 //   3. No MRAID (desktop preview): the click falls back to window.open(url).
 //   4. Nothing overflows the stage at 640x1138, 390x844 (iPhone), 360x640
-//      (short Android) and 768x1024 (tablet); no network request other than
-//      the SDK-served mraid.js.
+//      (short Android) and 768x1024 (tablet); no network request at all and
+//      no <script src> (Pangle injects window.mraid and rejects mraid.js).
+//   3b. MRAID injected late, after the page loaded: the CTA still calls
+//      mraid.open(url), not window.open.
 //   2b. Cards with a gift: tapping it opens the sheet without clicking out,
 //      a tap in the first 450 ms is ignored, Back closes it, the sheet CTA
 //      calls mraid.open, and an idle card opens the gift by itself.
@@ -84,7 +86,7 @@ const MOCK = state => `
       await page.tap('h1', { force: true }); // double tap, must be ignored
       const opened = await page.evaluate(() => window.__opened);
       if (opened.length !== 1 || opened[0] !== landing) fail(dir, `headline tap: mraid.open calls = ${JSON.stringify(opened)}`);
-      const stray = reqs.filter(u => !/\/mraid\.js$/.test(u) && !u.startsWith('blob:')); // blob: = the page's own embedded clip, not the network
+      const stray = reqs.filter(u => !u.startsWith('blob:')); // blob: = the page's own embedded clip, not the network
       if (stray.length) fail(dir, `external requests: ${stray.join(', ')}`);
       console.log(`  ok  loading->ready, headline tap -> mraid.open x${opened.length}`);
       await ctx.close();
@@ -439,6 +441,21 @@ const MOCK = state => `
       const win = await page.evaluate(() => window.__winopened);
       if (win.length !== 1 || win[0] !== landing) fail(dir, `fallback window.open calls = ${JSON.stringify(win)}`);
       console.log('  ok  no MRAID -> window.open fallback');
+      await ctx.close();
+    }
+    // 3b. MRAID injected after load (no mraid.js tag in the file)
+    {
+      const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+      const page = await ctx.newPage();
+      await page.addInitScript(MOCK(null));
+      await page.goto(url, { waitUntil: 'load' });
+      if (/<script[^>]*\bsrc=|mraid\.js/.test(src)) fail(dir, 'the file references an external script (Pangle rejects mraid.js)');
+      await page.evaluate(() => { window.mraid = { getState: () => 'default', addEventListener() {}, open: u => window.__opened.push(u) }; });
+      await page.waitForTimeout(800);
+      await page.tap(':not([data-parked]) > .cta', { force: true });
+      const r = await page.evaluate(() => ({ m: window.__opened, w: window.__winopened }));
+      if (r.m.length !== 1 || r.m[0] !== landing || r.w.length) fail(dir, `late MRAID: mraid.open ${JSON.stringify(r.m)}, window.open ${JSON.stringify(r.w)}`);
+      else console.log('  ok  no mraid.js tag; MRAID injected late -> CTA calls mraid.open x1');
       await ctx.close();
     }
     // 4. layout on several screens
