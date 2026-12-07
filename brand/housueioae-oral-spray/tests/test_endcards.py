@@ -114,6 +114,31 @@ class EndcardFiles(unittest.TestCase):
                 self.assertGreaterEqual(h, 480)
                 self.assertAlmostEqual(w / h, 9 / 16, delta=0.002)
 
+    def test_gift_stills_spec(self):
+        for d in CARD_DIRS:
+            for f in d.glob("*-640x1138-gifts.jpg"):
+                with self.subTest(still=f.name), Image.open(f) as im:
+                    self.assertEqual(im.size, (640, 1138))
+                    self.assertLessEqual(f.stat().st_size, 10 * 1024 * 1024)
+
+    def test_gifts_are_the_real_bundle_gifts(self):
+        """A gift card may only promise the gifts the store gives with that bundle."""
+        content = (ROOT / "build" / "content.py").read_text()
+        for d in CARD_DIRS:
+            src = self._html(d).read_text()
+            if 'class="sheet"' not in src:
+                continue
+            with self.subTest(card=d.name):
+                self.assertIn('data-noclick aria-label="Open your free gifts"', src)  # the gift never clicks out
+                self.assertIn("hsxLockUntil", src)                                   # accidental-tap guard
+                text = visible_text(src)
+                # 3-bottle bundle: free 3rd bottle + the three guides of the "3 & 5 bottles" tier
+                for name in ("No-Fight Spray Method", "30-Day Kiss Test Tracker", "Vet-Visit Ready Card"):
+                    self.assertIn(name, text)
+                    self.assertIn(name, content)
+                self.assertNotIn("mystery", text.lower())  # the mystery gift is 5 bottles only
+                self.assertIn("emailed with your order", text)  # they are digital, say so
+
     def test_prices_are_real(self):
         for d in CARD_DIRS:
             with self.subTest(card=d.name):
@@ -132,8 +157,7 @@ class EndcardFiles(unittest.TestCase):
     def test_build_is_reproducible(self):
         for d in CARD_DIRS:
             with self.subTest(card=d.name):
-                c = B.CARDS[d.name[:2]]()
-                fresh = B.page(card_id=c["id"], slug=c["slug"], title=c["title"], css=c["css"], body=c["body"])
+                fresh = B.render(B.CARDS[d.name[:2]]())
                 self.assertEqual(fresh, self._html(d).read_text(),
                                  "run python3 ads/pangle-endcards/build_endcards.py")
 

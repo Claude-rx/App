@@ -4,7 +4,7 @@ Seven end cards, each testing a different **concept, angle, title, CTA, image an
 
 | # | Concept / angle | Title | Offer | CTA | Status |
 |---|---|---|---|---|---|
-| 01 | **Kiss distance.** Pain: you turn away from the kiss. Dream: you're close again | Kissable breath in 10 seconds a day | Buy 2, Get 1 Free: 3 bottles, $59.98, about $0.67 a day, plus 3 free guides | Get My Free Bottle | **Built, waiting for approval** |
+| 01 | **Kiss distance.** Pain: you turn away from the kiss. Dream: you're close again. **Interactive gift** (v2) | Kissable breath in 10 seconds a day | Buy 2, Get 1 Free: 3 bottles, $59.98, about $0.67 a day, plus 3 free guides | Get My Free Bottle → Claim My Gifts | **v2 built (interaction + gift), waiting for approval** |
 | 02 | No brush, no fight (the nightly wrestling match → 10 s ritual, 3-step how-to) | planned | 1 bottle $29.99 | planned | not started |
 | 03 | Best value (Buy 3, Get 2 Free, $0.60 a day, 4 free gifts) | planned | 5 bottles $89.97 | planned | not started |
 | 04 | What's inside (green tea, Lactobacillus ferment, mint; xylitol-free) | planned | Buy 2, Get 1 Free | planned | not started |
@@ -18,19 +18,36 @@ Rows 02 to 07 are the plan. Each one changes when the owner reviews the card bef
 
 ```
 ads/pangle-endcards/01-kiss-distance/
-  housueioae-endcard-01-kiss-distance.html           upload to the HTML slot (self-contained, ~250 KB)
-  housueioae-endcard-01-kiss-distance-640x1138.jpg   upload to the image slot (9:16, 640x1138)
-  preview-390x844.png                                how the HTML looks on an iPhone-size screen
+  housueioae-endcard-01-kiss-distance.html           upload to the HTML slot (self-contained, ~340 KB)
+  housueioae-endcard-01-kiss-distance-640x1138.jpg         upload to the image slot (9:16, 640x1138)
+  housueioae-endcard-01-kiss-distance-640x1138-gifts.jpg   second image option: the gift sheet open
+  preview-390x844.png / preview-390x844-gifts.png          how the HTML looks on an iPhone-size screen
 ```
+
+## Card 01 interaction (v2, owner's brief "add some interaction and gift")
+
+| Moment | What happens | Clicks out? |
+|---|---|---|
+| Card appears | The panel slides up. The photo slowly zooms, hearts float up from the kiss, the 3 ritual steps (Lift, Spray, Praise) light up in turn, and a shine sweeps the CTA | no |
+| 2 s idle | A hand appears over the wiggling, glowing gift box ("Tap to open your **gift**") | no |
+| Tap the gift | The lid pops, brand-colour confetti bursts, and a sheet slides up: **3rd bottle FREE** (a $29.99 bottle on us) **+ 3 free guides** with their real covers (No-Fight Spray Method, 30-Day Kiss Test Tracker, Vet-Visit Ready Card), "Digital PDFs, emailed with your order", the price, and **Claim My Gifts** | **no**: the gift carries `data-noclick` |
+| First 450 ms of the sheet | Taps are ignored, so a double tap on the gift can't turn into an accidental click-out | no |
+| Tap anywhere on the sheet, or Claim My Gifts | `mraid.open(url)` | **yes** |
+| Tap × (Back) | The sheet closes and you're back on the card, now with "Claim My Gifts" on the CTA | no |
+| 6 s with no touch | The gift opens by itself (`AUTO_GIFT_MS` in `build_endcards.py`; set it to 0 to turn this off). It never clicks out by itself | no |
+| Tap anywhere else on the card | `mraid.open(url)` | **yes** |
+
+The gifts are exactly what the store gives with the 3-bottle bundle (`build/content.py`). There is no mystery gift (that's 5 bottles only) and no made-up dollar value on the guides. `prefers-reduced-motion` turns every animation off. The JPG stills are rendered with all motion frozen, and the bubble then reads "Free gifts inside" instead of "Tap to open".
+
 
 ## Pangle specs and how each is met
 
 | Spec | How it's met | Checked by |
 |---|---|---|
-| HTML: `.html`, ≤ 5 MB | One file of about 250 KB. Photos are inlined as JPEG data URIs and Poppins as inlined WOFF2 (latin subset, 4 weights) | `tests/test_endcards.py`, and `build_endcards.py` refuses to write a card over 5 MB |
-| Click to the landing page must use `mraid.open()` | Tapping anywhere on the card, or on the CTA, calls `mraid.open(url)`. When the container is still `loading`, the card waits for MRAID `ready`. A second tap within 700 ms is ignored, so one tap opens one page. With no MRAID (a desktop preview), it falls back to `window.open` | `render_and_verify.js` in Chromium with a mock MRAID: the loading→ready path, the CTA path and the fallback path |
+| HTML: `.html`, ≤ 5 MB | One file of about 340 KB. Photos are inlined as JPEG data URIs and Poppins as inlined WOFF2 (latin subset, 4 weights) | `tests/test_endcards.py`, and `build_endcards.py` refuses to write a card over 5 MB |
+| Click to the landing page must use `mraid.open()` | Tapping anywhere on the card (except the interactive gift and the × button), or on a CTA, calls `mraid.open(url)`. When the container is still `loading`, the card waits for MRAID `ready`. A second tap within 700 ms is ignored, so one tap opens one page. With no MRAID (a desktop preview), it falls back to `window.open` | `render_and_verify.js` in Chromium with a mock MRAID: the loading→ready path, the CTA path, the fallback path, plus every gift step (tap opens without clicking out, the guard, Back, the sheet CTA, idle auto-open) |
 | No external requests | The only reference is `<script src="mraid.js">`, which the ad SDK serves (MRAID 2.0 convention, so the container knows it's an MRAID ad) | Both the test and the verifier list every request |
-| Image: `.jpg/.jpeg/.png`, ≤ 10 MB, 9:16, min 270×480, recommended 640×1138 | A JPEG rendered from the same HTML at exactly 640×1138, about 180 KB | `tests/test_endcards.py` |
+| Image: `.jpg/.jpeg/.png`, ≤ 10 MB, 9:16, min 270×480, recommended 640×1138 | A JPEG rendered from the same HTML at exactly 640×1138, about 180 KB (plus a gift-sheet variant) | `tests/test_endcards.py` |
 | Fits every screen | The layout uses a `--u` unit (1% of a 9:16 stage), so it scales on any phone. Taller phones get more photo, and wider screens centre the stage | The verifier tests 640×1138, 390×844, 360×640 and 768×1024 for overflow |
 
 **Landing URL.** Every card opens `https://housueioae.com/products/clean-pet-oral-care-spray`, tagged `?utm_source=pangle&utm_medium=endcard&utm_campaign=pangle-endcards&utm_content=ec<NN>-<slug>`. That lets Shopify analytics show which card sold.
