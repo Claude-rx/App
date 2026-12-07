@@ -1851,6 +1851,20 @@ LAUREL = ('<svg viewBox="0 0 40 80" aria-hidden="true"><g fill="none" stroke="#1
           '<path d="M18 22c4-4 9-5 12-3-2 5-7 6-12 3zM17 37c4-4 9-5 12-2-3 5-8 5-12 2zM19 51c4-3 9-3 12 0-3 4-8 4-12 0z"/></g></svg>')
 
 
+HIDE_PLATFORMS_09 = {"Amazon"}  # owner, 2026-12-07: "remove amazon from the image"
+
+
+def review_src_09(r: dict) -> str:
+    year = r["date"][-4:]
+    return year if r["platform"] in HIDE_PLATFORMS_09 else f'{r["platform"]} &middot; {year}'
+
+
+def review_who_09(r: dict) -> str:
+    import html as _h
+    lead = "Review" if r["platform"] in HIDE_PLATFORMS_09 else f'{r["platform"]} review'
+    return f'{lead} of {_h.escape(r["product"])}'
+
+
 def card_09() -> dict:
     """Why dog parents switch: real category reviews, word for word, each naming its product.
 
@@ -1910,8 +1924,8 @@ html.is-still .rev mark{background-size:100% 100%}
         q = _h.escape(excerpt).replace(_h.escape(mark), f"<mark>{_h.escape(mark)}</mark>", 1)
         cards.append(
             f'<article class="rev"><div class="meta"><span class="stars" role="img" aria-label="{r["stars"]} out of 5 stars from this reviewer">{stars_svg(r["stars"])}</span>'
-            f'<span class="src">{r["platform"]} &middot; {r["date"][-4:]}</span></div>'
-            f'<q>{q}</q><p class="who">{r["platform"]} review of {_h.escape(r["product"])}</p></article>')
+            f'<span class="src">{review_src_09(r)}</span></div>'
+            f'<q>{q}</q><p class="who">{review_who_09(r)}</p></article>')
     body_html = f"""
 <header class="top">
   <div class="logo" aria-label="Housueioae">{logo_svg()}</div>

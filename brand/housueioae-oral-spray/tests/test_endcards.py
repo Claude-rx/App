@@ -332,8 +332,10 @@ class EndcardFiles(unittest.TestCase):
                 self.assertIn("Real reviews of daily dental sprays", text)
                 self.assertIn("reviews of other brands", text)
                 self.assertIn("not of Housueioae", text)
+                self.assertNotIn("Amazon", text)                                       # owner: no Amazon on the card
                 for r, excerpt, _mark in B.review_picks_09():
-                    self.assertIn(f"{r['platform']} review of {r['product']}", text)   # names the product it reviews
+                    lead = "Review" if r["platform"] in B.HIDE_PLATFORMS_09 else f"{r['platform']} review"
+                    self.assertIn(f"{lead} of {r['product']}", text)                   # names the product it reviews
                     for part in excerpt.strip("…").split("…"):
                         self.assertIn(part.strip(), r["quote"])                       # verbatim
                     self.assertIn(f'aria-label="{r["stars"]} out of 5 stars from this reviewer"', src)  # the reviewer's real stars
