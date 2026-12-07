@@ -1056,7 +1056,264 @@ html.is-won .offer .cta{animation:hsx-bounce .6s cubic-bezier(.2,1.8,.4,1),hsx-p
     }
 
 
-CARDS = {"01": card_01, "02": card_02, "03": card_03}
+VS_START = 82          # card 04: where the divider rests (% from the left): mostly the brush fight
+VS_FINISH_BELOW = 75   # release the divider left of this (or just tap the photo) and the switch completes
+VS_FLIPS = (72, 52, 32)  # the scoreboard rows flip from brush to spray as the divider passes these
+NUDGE_DRAG_MS = 1400   # no touch yet: the hand demonstrates the drag (a ghost drag that never completes)
+VS_STILL = 60          # the main JPG shows the split at this position
+
+SCORE = [  # (row, the brush, the spray): wording from the product page's comparison table
+    ("Fight", "Lips clamped, head twisting", "No wrestling match"),
+    ("Steps", "Brush + paste, every night", "Lift, spray, praise"),
+    ("Time", "A nightly wrestling match", "About 10 seconds"),
+]
+ICON_X = ('<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="#E31C23" stroke="#1A1A1A" stroke-width="2"/>'
+          '<path d="M8.2 8.2l7.6 7.6M15.8 8.2l-7.6 7.6" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/></svg>')
+ICON_OK = ('<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="#3E9B4F" stroke="#1A1A1A" stroke-width="2"/>'
+           '<path d="M7 12.4l3.4 3.4L17.2 9" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+
+
+def card_04() -> dict:
+    """The brush fight vs the 10-second spray. Drag to switch.
+
+    The persona's core pain (the nightly toothbrush wrestling match) against
+    the product's promise, as a fight-poster versus slider over the store's
+    own photos: a shih tzu shoving the toothbrush away, and a labrador
+    calmly getting the spray. Drag the VS divider (or just tap the photo) and
+    the scoreboard flips row by row from brush to spray; at the end a
+    "FIGHT'S OVER!" stamp lands and the Autopilot toggle switches on.
+    The offer is the store's live Subscribe & save plan: 1 bottle $23.99,
+    delivered every 30 days, skip or cancel anytime (or $29.99 one time), and
+    the free No-Fight Spray Method guide that comes with every order. The
+    landing page opens with Subscribe & save already selected, so the click
+    lands on the same offer. It never plays by itself: idle, the hand only
+    demonstrates the drag.
+    """
+    brush = img_data_uri("hsx-brushing-fight.jpg", crop=(0, .06, 1, .78), width=720, quality=78)
+    spray = img_data_uri("hsx-v4-step-2-spray.jpg", crop=(0, .08, 1, .80), width=720, quality=78)
+    cover = img_data_uri("bonus-no-fight-spray-method.png", crop=(0, 0, 1, .62), width=140, quality=80)
+    css = """
+.stage{background:var(--cream);padding:0 calc(var(--u)*5) max(calc(var(--u)*3.6),env(safe-area-inset-bottom))}
+.bg{position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(-45deg,rgba(245,180,0,.10) 0 calc(var(--u)*2),transparent calc(var(--u)*2) calc(var(--u)*4))}
+.top,.vs,.score,.offer{position:relative;z-index:2}
+/* fight-poster header */
+.top{margin:0 calc(var(--u)*-5);background:var(--ink);color:#fff;text-align:center;
+  padding:calc(var(--u)*3.2) calc(var(--u)*5) calc(var(--u)*6.6);clip-path:polygon(0 0,100% 0,100% 88%,50% 100%,0 88%);
+  -webkit-clip-path:polygon(0 0,100% 0,100% 88%,50% 100%,0 88%)}
+.bar1{display:flex;align-items:center;justify-content:space-between}
+.logo{display:inline-block;background:var(--paper);border-radius:999px;padding:calc(var(--u)*1.1) calc(var(--u)*2.8);
+  animation:hsx-drop .6s cubic-bezier(.2,1.5,.4,1) both}
+.logo svg{display:block;height:calc(var(--u)*4.6);width:auto}
+.kick{font:800 calc(var(--u)*2.7)/1 'Poppins';letter-spacing:.14em;text-transform:uppercase;color:var(--y);
+  border:calc(var(--u)*.4) solid var(--y);border-radius:999px;padding:calc(var(--u)*1.2) calc(var(--u)*2.2)}
+@keyframes hsx-drop{from{transform:translateY(calc(var(--u)*-16));opacity:0}to{transform:none;opacity:1}}
+h1{font:800 calc(var(--u)*7.4)/1.02 'Poppins';letter-spacing:-.03em;margin-top:calc(var(--u)*2.4);
+  animation:hsx-pop .55s .1s cubic-bezier(.2,1.6,.4,1) both}
+h1 em{color:var(--y)}
+.sub{font:600 calc(var(--u)*3.2)/1.3 'Poppins';color:#d9d2c3;margin-top:calc(var(--u)*1.3)}
+.won{display:none}html.is-won .won{display:inline}html.is-won .pre{display:none}
+html.is-won h1{animation:hsx-pop .5s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes hsx-pop{from{transform:translateY(calc(var(--u)*6)) scale(.92);opacity:0}to{transform:none;opacity:1}}
+/* the versus slider */
+.vs{--pos:__START__;flex:1 1 auto;min-height:calc(var(--u)*44);margin-top:calc(var(--u)*-4.4);
+  border:calc(var(--u)*.7) solid var(--ink);border-radius:calc(var(--u)*4);overflow:hidden;background:#ddd;
+  box-shadow:calc(var(--u)*1.2) calc(var(--u)*1.2) 0 var(--ink);touch-action:none;cursor:ew-resize;
+  animation:hsx-rise .5s .15s cubic-bezier(.2,1.3,.4,1) both}
+.ly{position:absolute;inset:0}
+.ly img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.ly.spray img{object-position:50% 45%}
+.ly.brush img{object-position:50% 30%;transform:scaleX(-1)}  /* mirrored: the dog sits on the side the split keeps */
+.ly.brush{clip-path:inset(0 calc((100 - var(--pos)) * 1%) 0 0);-webkit-clip-path:inset(0 calc((100 - var(--pos)) * 1%) 0 0)}
+.chip{position:absolute;top:calc(var(--u)*2.6);font:800 calc(var(--u)*2.9)/1 'Poppins';letter-spacing:.06em;text-transform:uppercase;
+  padding:calc(var(--u)*1.3) calc(var(--u)*2.2);border:calc(var(--u)*.5) solid var(--ink);border-radius:999px;white-space:nowrap}
+.brush .chip{left:calc(var(--u)*2.6);background:var(--r);color:#fff}
+.spray .chip{right:calc(var(--u)*2.6);background:var(--y);color:var(--ink)}
+.divider{position:absolute;top:0;bottom:0;left:calc(var(--pos) * 1%);width:0;z-index:3;pointer-events:none}
+.divider:before{content:'';position:absolute;top:0;bottom:0;left:calc(var(--u)*-.7);width:calc(var(--u)*1.4);background:#fff;
+  box-shadow:0 0 0 calc(var(--u)*.4) var(--ink)}
+.knob{position:absolute;left:0;top:50%;width:calc(var(--u)*14);height:calc(var(--u)*14);margin:calc(var(--u)*-7) 0 0 calc(var(--u)*-7);
+  border-radius:50%;background:var(--r);border:calc(var(--u)*.7) solid var(--ink);box-shadow:0 0 0 calc(var(--u)*1.2) var(--y);
+  display:flex;align-items:center;justify-content:center;color:#fff;font:800 calc(var(--u)*5)/1 'Poppins';letter-spacing:-.02em;
+  animation:hsx-beat 1.4s ease-in-out 1s infinite}
+@keyframes hsx-beat{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.drag{position:absolute;left:0;top:50%;transform:translate(calc(-100% - var(--u)*9),-50%);white-space:nowrap;background:#fff;color:var(--ink);
+  border:calc(var(--u)*.45) solid var(--ink);border-radius:999px;padding:calc(var(--u)*1.1) calc(var(--u)*2.4);
+  font:800 calc(var(--u)*2.8)/1 'Poppins';letter-spacing:.06em}
+html.dragging .knob{animation:none;transform:scale(1.12)}
+html.played .drag{opacity:0;transition:opacity .2s}
+html.is-won .divider{opacity:0;transition:opacity .25s}
+.hand{position:absolute;left:calc(var(--pos) * 1% - var(--u)*2);top:calc(50% + var(--u)*1.6);width:calc(var(--u)*13);height:calc(var(--u)*13);
+  z-index:4;pointer-events:none;animation:hsx-bob 1.2s ease-in-out infinite}
+@keyframes hsx-bob{0%,100%{transform:translate(0,0)}50%{transform:translate(calc(var(--u)*-2.2),calc(var(--u)*-.6))}}
+html.played .hand,html.is-won .hand,html.is-still .hand,html.is-still .drag{display:none}
+html.nudge:not(.played) .hand{animation:none}
+.stamp{position:absolute;left:50%;top:56%;z-index:5;transform:translate(-50%,-50%) scale(0) rotate(-10deg);pointer-events:none;text-align:center;
+  background:#fff;color:var(--r);border:calc(var(--u)*.8) solid var(--r);outline:calc(var(--u)*.5) solid #fff;border-radius:calc(var(--u)*2.4);
+  padding:calc(var(--u)*1.8) calc(var(--u)*3.6);box-shadow:0 calc(var(--u)*1.2) calc(var(--u)*3) rgba(0,0,0,.35);white-space:nowrap}
+.stamp b{display:block;font:800 calc(var(--u)*7.4)/1 'Poppins';letter-spacing:-.02em}
+.stamp small{display:block;font:700 calc(var(--u)*2.8)/1.2 'Poppins';color:var(--ink);margin-top:calc(var(--u)*.8)}
+html.is-won .stamp{animation:hsx-stamp .55s cubic-bezier(.2,1.8,.4,1) forwards}
+html.is-still.is-won .stamp{transform:translate(-50%,-50%) rotate(-8deg)}
+@keyframes hsx-stamp{0%{transform:translate(-50%,-50%) scale(2.4) rotate(-26deg);opacity:0}100%{transform:translate(-50%,-50%) scale(1) rotate(-8deg);opacity:1}}
+.sparks{position:absolute;inset:0;pointer-events:none;z-index:6}
+.sparks i{position:absolute;width:calc(var(--u)*4.4);height:calc(var(--u)*4.4);animation:hsx-spark .9s ease-out forwards}
+.sparks i svg{width:100%;height:100%}
+@keyframes hsx-spark{0%{opacity:0;transform:translate(0,0) scale(.2)}30%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(1.1) rotate(90deg)}}
+/* the scoreboard */
+.score{margin:calc(var(--u)*3.4) 0 calc(var(--u)*2.8);display:grid;gap:calc(var(--u)*1.2)}
+.score li{list-style:none;display:grid;grid-template-columns:calc(var(--u)*14) 1fr;align-items:center;gap:calc(var(--u)*2)}
+.score .k{font:800 calc(var(--u)*2.7)/1 'Poppins';letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:right}
+.score .v{position:relative;height:calc(var(--u)*6.6);perspective:calc(var(--u)*60)}
+.score .f{position:absolute;inset:0;display:flex;align-items:center;gap:calc(var(--u)*1.8);padding:0 calc(var(--u)*2.2);
+  border-radius:calc(var(--u)*2.2);border:calc(var(--u)*.45) solid var(--ink);font:700 calc(var(--u)*3.2)/1.1 'Poppins';white-space:nowrap;
+  -webkit-backface-visibility:hidden;backface-visibility:hidden;transition:transform .45s cubic-bezier(.2,1.4,.4,1)}
+.score .f svg{flex:none;width:calc(var(--u)*4.6);height:calc(var(--u)*4.6)}
+.score .bad{background:#FBE3E1;color:#7a1a16}
+.score .good{background:var(--ys);color:var(--ink);transform:rotateX(180deg)}
+.score li.on .bad{transform:rotateX(-180deg)}.score li.on .good{transform:none}
+/* the offer ticket */
+.ticket{position:relative;background:#fff;border:calc(var(--u)*.6) solid var(--ink);border-radius:calc(var(--u)*3.4);
+  box-shadow:calc(var(--u)*1) calc(var(--u)*1) 0 var(--ink);padding:calc(var(--u)*2.4) calc(var(--u)*3.2) calc(var(--u)*2.2);margin-bottom:calc(var(--u)*3.2)}
+.t-row{display:flex;align-items:center;justify-content:space-between;gap:calc(var(--u)*2)}
+.tag{background:var(--y);color:var(--ink);border-radius:999px;padding:calc(var(--u)*1.1) calc(var(--u)*2.4);
+  font:800 calc(var(--u)*2.9)/1 'Poppins';letter-spacing:.02em;white-space:nowrap}
+.auto{display:flex;align-items:center;gap:calc(var(--u)*1.4);font:800 calc(var(--u)*2.8)/1 'Poppins'}
+.toggle{position:relative;width:calc(var(--u)*11);height:calc(var(--u)*6);border-radius:999px;background:#e4dccb;
+  border:calc(var(--u)*.45) solid var(--ink);transition:background .3s}
+.toggle:after{content:'';position:absolute;top:calc(var(--u)*.5);left:calc(var(--u)*.5);width:calc(var(--u)*4.1);height:calc(var(--u)*4.1);
+  border-radius:50%;background:#fff;border:calc(var(--u)*.45) solid var(--ink);transition:transform .35s cubic-bezier(.2,1.6,.4,1)}
+html.is-won .toggle{background:var(--y)}html.is-won .toggle:after{transform:translateX(calc(var(--u)*4.9))}
+.auto .st:after{content:'OFF';color:var(--muted)}html.is-won .auto .st:after{content:'ON';color:#3E9B4F}
+.price-row{display:flex;align-items:center;gap:calc(var(--u)*1.6);margin-top:calc(var(--u)*1.6)}
+.price{font:800 calc(var(--u)*8.4)/1 'Poppins';color:var(--r);letter-spacing:-.03em}
+.per{font:700 calc(var(--u)*3.2)/1.2 'Poppins';white-space:nowrap}
+.per small{display:block;font:600 calc(var(--u)*2.8)/1.2 'Poppins';color:var(--muted)}
+.terms{font:600 calc(var(--u)*2.7)/1.4 'Poppins';color:var(--muted);margin-top:calc(var(--u)*1.4);padding-top:calc(var(--u)*1.3);border-top:calc(var(--u)*.4) dashed #e4dccb}
+.terms b{color:var(--ink)}
+.bonus{display:flex;align-items:center;gap:calc(var(--u)*1.6);margin-left:auto;max-width:calc(var(--u)*31)}
+.bonus img{flex:none;width:calc(var(--u)*7.4);height:calc(var(--u)*7.4);object-fit:cover;object-position:top;
+  border:calc(var(--u)*.4) solid var(--ink);border-radius:calc(var(--u)*1.4)}
+.bonus p{font:700 calc(var(--u)*2.7)/1.22 'Poppins'}.bonus p em{color:var(--r)}
+.cta .when-won{display:none}html.is-won .cta .when-won{display:inline}html.is-won .cta .when-pre{display:none}
+html.is-won .offer .cta{animation:hsx-bounce .6s cubic-bezier(.2,1.8,.4,1),hsx-pulse 2.2s ease-in-out .8s infinite}
+@keyframes hsx-bounce{0%{transform:scale(.9)}60%{transform:scale(1.06)}100%{transform:scale(1)}}
+.facts{text-align:center;font:600 calc(var(--u)*2.8)/1.4 'Poppins';color:var(--muted);margin-top:calc(var(--u)*2.4)}
+""".replace("__START__", str(VS_START))
+    rows = "".join(
+        f'<li><span class="k">{k}</span><span class="v"><span class="f bad">{ICON_X}{bad}</span>'
+        f'<span class="f good">{ICON_OK}{good}</span></span></li>'
+        for k, bad, good in SCORE)
+    body_html = f"""
+<div class="bg" data-deco aria-hidden="true"></div>
+<header class="top">
+  <div class="bar1"><div class="logo" aria-label="Housueioae">{logo_svg()}</div><span class="kick">Brush vs Spray</span></div>
+  <h1><span class="pre">Still <em>wrestling</em> a toothbrush every night?</span><span class="won">The brush fight is <em>over.</em></span></h1>
+  <p class="sub"><span class="pre">Drag to make the 10-second switch</span><span class="won">Lift, spray, praise. About 10 seconds a day.</span></p>
+</header>
+<div class="vs" data-noclick role="slider" aria-label="Drag from the brush fight to the spray" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{VS_START}">
+  <div class="ly spray"><img src="{spray}" alt="A hand misting Housueioae spray onto a calm labrador's side teeth"><span class="chip">The 10-sec spray</span></div>
+  <div class="ly brush"><img src="{brush}" alt="Shih tzu pushing away a toothbrush while its owner kneels on a bathroom floor"><span class="chip">The brush fight</span></div>
+  <div class="divider" aria-hidden="true"><span class="knob">VS</span><span class="drag">&larr; DRAG</span></div>
+  <svg class="hand" viewBox="0 0 48 48" aria-hidden="true"><path d="M18 26V9a3.5 3.5 0 0 1 7 0v11l11.5 2.2c2.6.5 4.2 3 3.6 5.5L38 38c-.7 3-3.3 5-6.4 5H24c-2 0-3.9-.9-5.1-2.5L10.6 30a3.3 3.3 0 0 1 5-4.3z" fill="#fff" stroke="#1A1A1A" stroke-width="3" stroke-linejoin="round"/></svg>
+  <div class="stamp" aria-hidden="true"><b>FIGHT'S OVER!</b><small>No brush. No paste. No rinse.</small></div>
+  <div class="sparks" aria-hidden="true"></div>
+</div>
+<ul class="score" aria-label="The brush versus the spray">{rows}</ul>
+<section class="offer">
+  <div class="ticket">
+    <div class="t-row"><span class="tag">Subscribe &amp; save 20%</span><span class="auto">Autopilot <span class="toggle" aria-hidden="true"></span><span class="st"></span></span></div>
+    <div class="price-row"><b class="price">$23.99</b><span class="per">a bottle<small>about $0.80 a day</small></span>
+      <span class="bonus"><img src="{cover}" alt="Cover of The No-Fight Spray Method"><p><em>+ FREE</em> guide: No-Fight Spray Method</p></span></div>
+    <p class="terms"><b>Delivered every 30 days.</b> Skip or cancel anytime. Or $29.99 one time.</p>
+  </div>
+  <button class="cta" type="button"><span class="when-pre">Switch &amp; Save 20%</span><span class="when-won">End the Brush Fight</span> {ARROW}</button>
+  <p class="facts">Xylitol-free &middot; Guide is a PDF, emailed with your order</p>
+</section>
+"""
+    js = """
+(function(){
+  var d=document, h=d.documentElement, vs=d.querySelector('.vs'), sparks=d.querySelector('.sparks'), rows=d.querySelectorAll('.score li');
+  var START=%(start)d, FINISH=%(finish)d, TH=%(flips)s, NUDGE=%(nudge)d, STILL=%(still)d;
+  var pos=START, done=false, touched=false, drag=null, raf=0, ghostT=null, ac=null;
+  var STAR='<svg viewBox="0 0 24 24"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z" fill="#F5B400" stroke="#fff" stroke-width="1.2"/></svg>';
+  function calm(){return h.classList.contains('is-still')||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)}
+  function audio(){ if(!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch(e){ac=null}} if(ac&&ac.state==='suspended'){try{ac.resume()}catch(e){}} }
+  function tone(fr,dur,vol,type){ if(!ac){return} try{ var o=ac.createOscillator(), g=ac.createGain(), t=ac.currentTime; o.type=type||'triangle'; o.frequency.value=fr;
+      g.gain.setValueAtTime(vol,t); g.gain.exponentialRampToValueAtTime(.0001,t+dur); o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t+dur+.02) }catch(e){} }
+  function tick(i){ tone(520+i*180,.09,.06,'square'); try{ if(navigator.vibrate&&!calm()){navigator.vibrate(10)} }catch(e){} }
+  function chime(){ [659,784,988,1319].forEach(function(fr,i){ setTimeout(function(){tone(fr,.3,.07)},i*90) }) }
+  function set(p){
+    pos=Math.max(0,Math.min(100,p)); vs.style.setProperty('--pos',pos.toFixed(2)); vs.setAttribute('aria-valuenow',String(Math.round(pos)));
+    var n=0;
+    for(var i=0;i<rows.length;i++){ var on=done||pos<TH[i]; if(on){n++}
+      if(on!==rows[i].classList.contains('on')){ rows[i].classList.toggle('on',on); if(on&&touched&&!done){tick(i)} } }
+    h.setAttribute('data-flips',String(n));
+  }
+  function tween(to,ms,cb){
+    cancelAnimationFrame(raf);
+    if(calm()||!ms){ set(to); if(cb){cb()} return }
+    var from=pos, t0=0;
+    raf=requestAnimationFrame(function step(now){ if(!t0){t0=now} var k=Math.min(1,(now-t0)/ms), e=1-Math.pow(1-k,3);
+      set(from+(to-from)*e); if(k<1){raf=requestAnimationFrame(step)} else if(cb){cb()} });
+  }
+  function burst(){
+    if(calm()){return}
+    var r=vs.getBoundingClientRect(), cx=r.width/2, cy=r.height*.56;
+    for(var i=0;i<14;i++){ var p=d.createElement('i'), a=i*(360/14)*Math.PI/180, R=r.width*(.22+Math.random()*.2); p.innerHTML=STAR;
+      p.style.left=cx+'px'; p.style.top=cy+'px'; p.style.setProperty('--x',Math.cos(a)*R+'px'); p.style.setProperty('--y',Math.sin(a)*R+'px'); sparks.appendChild(p);
+      (function(q){setTimeout(function(){q.remove()},950)})(p) }
+  }
+  function win(){
+    h.classList.add('is-won'); set(0); burst(); chime();
+    window.hsxLockUntil=Date.now()+450;                     // the offer changes: no accidental click-out
+    setTimeout(function(){vs.removeAttribute('data-noclick')},500);  // after the switch the photo is a link too
+    try{ if(navigator.vibrate&&!calm()){navigator.vibrate([20,40,20])} }catch(e){}
+  }
+  function finish(){ if(done){return} done=true; stopGhost(); h.classList.add('played'); tween(0,420,win) }
+  function stopGhost(){ clearTimeout(ghostT); ghostT=null; h.classList.remove('nudge') }
+  function ghost(){                                          // the hand shows the drag; it never completes it
+    if(touched||done){return}
+    h.classList.add('nudge');
+    tween(START-18,650,function(){ setTimeout(function(){ if(!touched&&!done){tween(START,520)} },260) });
+    ghostT=setTimeout(ghost,3600);
+  }
+  function arm(){ ghostT=setTimeout(ghost,NUDGE) }
+  function take(){ touched=true; stopGhost(); cancelAnimationFrame(raf); h.classList.add('played') }
+  function at(e){ var r=vs.getBoundingClientRect(); return (e.clientX-r.left)/r.width*100 }
+  if(window.PointerEvent){
+    vs.addEventListener('pointerdown',function(e){ if(done){return} audio(); take(); drag={x:e.clientX,moved:false};
+      try{vs.setPointerCapture(e.pointerId)}catch(_){} h.classList.add('dragging'); e.preventDefault() });
+    vs.addEventListener('pointermove',function(e){ if(!drag||done){return} if(Math.abs(e.clientX-drag.x)>6){drag.moved=true} if(drag.moved){set(at(e))} });
+    var up=function(){ if(!drag){return} var moved=drag.moved; drag=null; h.classList.remove('dragging');
+      if(done){return}
+      if(moved){window.hsxLockUntil=Date.now()+350}           // the click that ends a drag is not a choice
+      if(!moved||pos<FINISH){finish()} else {tween(START,320)} };
+    vs.addEventListener('pointerup',up); vs.addEventListener('pointercancel',function(){ drag=null; h.classList.remove('dragging'); if(!done){tween(START,320)} });
+  } else {
+    vs.addEventListener('click',function(){ if(!done){audio(); take(); finish()} });
+  }
+  set(START);
+  if(window.hsxEndcard.isReady()){arm()}else{d.addEventListener('hsx:ready',arm)}
+  window.hsxReveal=function(){ take(); finish() };
+  window.hsxSplit=function(){ take(); h.classList.remove('played'); set(STILL) };   // the main JPG: the split itself
+})();
+""" % {"start": VS_START, "finish": VS_FINISH_BELOW, "flips": json.dumps(list(VS_FLIPS)),
+       "nudge": NUDGE_DRAG_MS, "still": VS_STILL}
+    return {
+        "id": "04",
+        "slug": "brush-vs-spray",
+        "title": "Still wrestling a toothbrush every night?",
+        "bundle": 1,
+        "plan": "subscribe",
+        "stills": "hsxSplit:split,reveal:switched",
+        "css": css,
+        "body": body_html,
+        "js": js,
+    }
+
+
+CARDS = {"01": card_01, "02": card_02, "03": card_03, "04": card_04}
 
 
 def render(c: dict) -> str:

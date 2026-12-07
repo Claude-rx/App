@@ -125,12 +125,13 @@ class EndcardFiles(unittest.TestCase):
         """A card may only promise the price and gifts the store gives with its bundle."""
         content = (ROOT / "build" / "content.py").read_text()
         bundles = {1: ("29.99", "1 bottle"), 3: ("59.98", "Buy 2, Get 1"), 5: ("89.97", "Buy 3, Get 2")}
+        subscription = {1: ("23.99", "Subscribe & save 20%")}  # selling plan 8841035992, 1 bottle
         for d in CARD_DIRS:
             c = B.CARDS[d.name[:2]]()
             src = self._html(d).read_text()
             text = visible_text(src)
             with self.subTest(card=d.name):
-                price, deal = bundles[c["bundle"]]
+                price, deal = bundles[c["bundle"]] if c.get("plan") != "subscribe" else subscription[c["bundle"]]
                 self.assertIn(f"${price}", text)
                 self.assertIn(deal, text)
                 if 'class="sheet"' in src:  # card 01 lists the 3-bottle guides by name
@@ -145,6 +146,38 @@ class EndcardFiles(unittest.TestCase):
                         self.assertNotIn(other, text)
                 if "guide" in text.lower():
                     self.assertRegex(text, r"(emailed with your order)")  # digital gifts: say so
+
+    def test_subscription_terms_are_disclosed(self):
+        """A Subscribe & save card states the recurring terms next to the price, and the one-time price too."""
+        content = (ROOT / "build" / "content.py").read_text()
+        self.assertIn("Delivered every 30 Days or cancel anytime", content)  # the store's own selling plan
+        for d in CARD_DIRS:
+            c = B.CARDS[d.name[:2]]()
+            if c.get("plan") != "subscribe":
+                continue
+            with self.subTest(card=d.name):
+                text = visible_text(self._html(d).read_text())
+                self.assertIn("Delivered every 30 days", text)
+                self.assertIn("cancel anytime", text)
+                self.assertIn("$29.99 one time", text)   # the non-subscription choice is shown
+                self.assertIn("about $0.80 a day", text)  # 23.99 / 30
+
+    def test_versus_card_uses_the_store_comparison(self):
+        """The brush-vs-spray scoreboard only says what the product page's comparison table says."""
+        content = (ROOT / "build" / "content.py").read_text()
+        for d in CARD_DIRS:
+            src = self._html(d).read_text()
+            if 'class="vs"' not in src:
+                continue
+            with self.subTest(card=d.name):
+                self.assertIn("No wrestling match", content)
+                self.assertIn("Done in about 10 seconds", content)
+                self.assertIn("lips clamped, head twisting", content)
+                for _k, bad, good in B.SCORE:
+                    self.assertIn(good, visible_text(src))
+                self.assertEqual(B.VS_FLIPS, tuple(sorted(B.VS_FLIPS, reverse=True)))
+                self.assertLess(B.VS_FLIPS[0], B.VS_START)        # nothing is flipped before the player drags
+                self.assertLess(B.VS_FINISH_BELOW, B.VS_START)       # a real drag left is needed to finish by dragging
 
     def test_interactions_never_click_out_by_themselves(self):
         for d in CARD_DIRS:

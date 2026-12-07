@@ -6,13 +6,13 @@ Seven end cards, each testing a different **concept, angle, title, CTA, image an
 |---|---|---|---|---|---|
 | 01 | **Kiss distance.** Pain: you turn away from the kiss. Dream: you're close again. **Interactive gift** (v2) | Kissable breath in 10 seconds a day | Buy 2, Get 1 Free: 3 bottles, $59.98, about $0.67 a day, plus 3 free guides | Get My Free Bottle → Claim My Gifts | **Approved** (v2, interaction + gift) |
 | 02 | **No brush, no fight + spin to win.** A prize wheel in the format of the owner's reference (`2freetea_v3`), made faster and in our brand | Spin to unlock your fresh-breath bonus → You won 2 FREE bottles! | Buy 3, Get 2 Free: 5 bottles, $89.97, about $0.60 a day, plus 3 free guides and a mystery gift | Shop Fresh Breath → Claim My 2 Free Bottles | **Approved** (v2, game spin) |
-| 03 | **The product, hands on: tap to spray.** The real bottle on a dark stage. Each tap sprays it, clears the bad-breath cloud and reveals what's inside (green tea, Lactobacillus ferment, mint) | Tap the bottle. Spray the stink away. → Kissable breath in 10 seconds. | 1 bottle, $29.99, about $1.00 a day, plus the free No-Fight Spray Method guide (included with every order) | Get My Bottle → Get It + Free Guide | **Built, waiting for approval** |
-| 04 | Autopilot (Subscribe & save 20%, $23.99 a bottle, cancel anytime) | planned | Subscription | planned | not started |
+| 03 | **The product, hands on: tap to spray.** The real bottle on a dark stage. Each tap sprays it, clears the bad-breath cloud and reveals what's inside (green tea, Lactobacillus ferment, mint) | Tap the bottle. Spray the stink away. → Kissable breath in 10 seconds. | 1 bottle, $29.99, about $1.00 a day, plus the free No-Fight Spray Method guide (included with every order) | Get My Bottle → Get It + Free Guide | **Approved** |
+| 04 | **Brush vs spray: the 10-second switch.** The persona's core pain, the nightly toothbrush wrestling match, as a fight-poster **versus slider** over the store's own photos. Drag the VS divider (or tap the photo): the scoreboard flips row by row, a "FIGHT'S OVER!" stamp lands and the Autopilot toggle switches on | Still wrestling a toothbrush every night? → The brush fight is over. | **Subscribe & save 20%**: 1 bottle $23.99, about $0.80 a day, delivered every 30 days, skip or cancel anytime (or $29.99 one time), plus the free No-Fight Spray Method guide | Switch & Save 20% → End the Brush Fight | **Built, waiting for approval** |
 | 05 | Know the signs + what vets say about daily home care (AAHA/AVMA, no endorsement) | planned | Buy 2, Get 1 Free | planned | not started |
 | 06 | Free gifts (No-Fight Spray Method, Kiss Test Tracker, Vet-Visit Ready Card) | planned | gifts by bundle | planned | not started |
 | 07 | Senior dog / the dental-bill fear | planned | planned | planned | not started |
 
-Rows 04 to 07 are the plan. Each one changes when the owner reviews the card before it.
+Rows 05 to 07 are the plan. Each one changes when the owner reviews the card before it.
 
 ## Files per card
 
@@ -77,6 +77,25 @@ Owner's brief: "product and offer, with interactive animation of the product and
 **The CTA is animated too:** a mini bottle inside the button puffs mist every 2 s, a shine sweeps across it, it squashes when pressed, and it bounces and pulses once the bonus is unlocked.
 
 **Honesty.** The guide comes with every order (so "unlocked" only reveals it; nothing is withheld from people who don't play). The ingredient names match the label and the product page. The "Bad breath" cloud and "Kissable!" stamp are illustrations of the brand promise, not a measured result. The "#1" claims guard in the tests caught a first draft that labelled the slots "Spray #1"; they now read "Spray 1".
+
+## Card 04 interaction: brush vs spray (drag to switch)
+
+Owner's brief: "another concept and another angle, always for our buyer persona". The angle is the persona's core pain, the **Brushing Battle**: lips clamped, head twisting, both of you upset, every night. The look is a fight poster (ink header with a notched edge, yellow hazard stripes, a red **VS** knob), different from 01 (photo + white panel), 02 (yellow sunburst) and 03 (dark stage). Both photos are the store's own: `hsx-brushing-fight.jpg` (a shih tzu shoving the toothbrush away, mirrored so the dog stays on the brush side of the split) and `hsx-v4-step-2-spray.jpg` (a calm labrador getting the spray, the real bottle in hand).
+
+| Moment | What happens | Clicks out? |
+|---|---|---|
+| Card appears | The header drops in. The photo frame rises with the divider at 82%: mostly **THE BRUSH FIGHT**, a sliver of **THE 10-SEC SPRAY**. The VS knob beats, "← DRAG" and a hand sit on it. **The offer and the CTA are on screen from the first frame** | no |
+| 1.4 s with no touch | **Ghost drag:** the hand pulls the divider to 64% and lets it spring back, every 3.6 s. It never completes the switch by itself | no |
+| Drag the divider left | The spray photo is revealed. The scoreboard flips one row at a time with a tick sound and a tiny vibration: **Fight** (Lips clamped, head twisting → No wrestling match) at 72%, **Steps** (Brush + paste, every night → Lift, spray, praise) at 52%, **Time** (A nightly wrestling match → About 10 seconds) at 32% | **no** (`data-noclick`) |
+| Release left of 75%, or just tap the photo | The divider glides to 0. A **"FIGHT'S OVER!"** stamp slams on, stars burst, a 4-note chime plays. The headline becomes "The brush fight is over." The **Autopilot** toggle switches ON and the CTA bounces to **"End the Brush Fight"** | no |
+| Release right of 75% (a tiny drag) | The divider springs back to the start | no |
+| First 450 ms after the switch | Taps are ignored. The click that ends a drag is ignored too (350 ms), even if the finger left the photo | no |
+| After the switch: tap the photo, the CTA or anywhere | `mraid.open(url)` | **yes** |
+| Before the switch: tap anywhere but the photo | `mraid.open(url)` ("Switch & Save 20%") | **yes** |
+
+**The offer is the store's live Subscribe & save plan** (selling plan 8841035992, "Delivered every 30 Days or cancel anytime", 20% off; 1 bottle $29.99 → $23.99, checked against `/products/clean-pet-oral-care-spray.js` on 2026-12-07). The landing page already opens with Subscribe & save selected, so the click lands on the same offer. The card states the recurring terms next to the price ("Delivered every 30 days. Skip or cancel anytime.") and shows the one-time price ($29.99) as the alternative. The free No-Fight Spray Method guide comes with every order. The scoreboard wording comes from the product page's comparison table and problem copy. No other dog-care product is named. `tests/test_endcards.py` checks the terms, the one-time price, the daily figure and the scoreboard source.
+
+**Two JPG stills:** the main one is the split itself (divider at 60%, the first row flipped). It's rendered by the card's own `window.hsxSplit()`, which the verifier calls through `<meta name="hsx:stills" content="hsxSplit:split,reveal:switched">`. `-switched.jpg` is the finished state.
 
 ## Pangle specs and how each is met
 

@@ -21,6 +21,10 @@
 //   2d. Cards with the spray game: each bottle tap presses the pump, puffs mist
 //      and reveals an ingredient without clicking out; 3 sprays clear the cloud
 //      and unlock the bonus behind a 450 ms guard; the CTA calls mraid.open.
+//   2e. Cards with the versus slider: a tiny drag springs back, a real drag
+//      flips the 3 scoreboard rows one by one and completes on release, a tap
+//      on the photo also completes, none of it clicks out; 450 ms guard; the
+//      CTA calls mraid.open; idle, the hand demos the drag but never finishes.
 //   5. The JPGs are 640x1138 (9:16 within rounding), <= 10 MB: the card, and
 //      for gift cards a second still with the gift sheet open.
 const { chromium } = require('playwright');
@@ -263,6 +267,80 @@ const MOCK = state => `
       else console.log('  ok  idle 4 s -> waits for the player (bottle wiggles), offer + CTA already on screen, no click-out');
       await ctx2.close();
     }
+    // 2e. brush-vs-spray versus slider (cards that have one)
+    if (src.includes('class="vs"')) {
+      const before = failures;
+      const state = p => p.evaluate(() => ({ pos: Number(getComputedStyle(document.querySelector('.vs')).getPropertyValue('--pos')),
+        flips: document.querySelectorAll('.score li.on').length, won: document.documentElement.classList.contains('is-won'),
+        opened: window.__opened.length }));
+      // drag with a pointer: a short drag springs back, a real drag flips the rows one by one and completes
+      const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+      const page = await ctx.newPage();
+      await page.addInitScript(MOCK('default'));
+      await page.goto(url, { waitUntil: 'load' });
+      await page.waitForTimeout(900);
+      const vb = await page.locator('.vs').boundingBox();
+      const X = pct => vb.x + vb.width * pct / 100, Y = vb.y + vb.height / 2;
+      let st = await state(page);
+      if (Math.round(st.pos) !== 82 || st.flips) fail(dir, `start state: ${JSON.stringify(st)}`);
+      await page.mouse.move(X(82), Y); await page.mouse.down(); await page.mouse.move(X(78), Y, { steps: 4 }); await page.mouse.up();
+      await page.waitForTimeout(500);
+      st = await state(page);
+      if (st.won || Math.round(st.pos) !== 82 || st.opened) fail(dir, `a tiny drag should spring back: ${JSON.stringify(st)}`);
+      await page.mouse.move(X(82), Y); await page.mouse.down();
+      await page.mouse.move(X(62), Y, { steps: 8 });
+      const s1 = await state(page);
+      await page.mouse.move(X(42), Y, { steps: 8 });
+      const s2 = await state(page);
+      await page.mouse.move(X(20), Y, { steps: 8 });
+      const s3 = await state(page);
+      if (s1.flips !== 1 || s2.flips !== 2 || s3.flips !== 3) fail(dir, `rows should flip as the divider passes: ${s1.flips},${s2.flips},${s3.flips}`);
+      if (s3.won) fail(dir, 'the switch completed before release');
+      await page.mouse.up();
+      await page.waitForFunction(() => document.documentElement.classList.contains('is-won'), null, { timeout: 2000, polling: 'raf' });
+      await page.mouse.click(vb.x + 20, vb.y + vb.height + 120); // inside the 450 ms guard
+      st = await page.evaluate(() => ({ opened: window.__opened.length, cta: document.querySelector('.offer .cta').innerText.trim(),
+        toggle: getComputedStyle(document.querySelector('.auto .st'), ':after').content, stamp: getComputedStyle(document.querySelector('.stamp')).opacity,
+        pos: Number(getComputedStyle(document.querySelector('.vs')).getPropertyValue('--pos')) }));
+      if (st.opened) fail(dir, `dragging or the guard tap clicked out: ${st.opened}`);
+      if (st.pos > .5) fail(dir, `the divider did not finish at 0: ${st.pos}`);
+      if (!/ON/.test(st.toggle)) fail(dir, `Autopilot toggle not ON: ${st.toggle}`);
+      await page.waitForTimeout(700);
+      await page.click('.offer .cta', { force: true });
+      let opened = await page.evaluate(() => window.__opened);
+      if (opened.length !== 1 || opened[0] !== landing) fail(dir, `CTA after the switch: mraid.open calls = ${JSON.stringify(opened)}`);
+      await page.waitForTimeout(800);
+      await page.click('.vs', { force: true }); // after the switch the photo is a link too
+      opened = await page.evaluate(() => window.__opened.length);
+      if (opened !== 2) fail(dir, `tap on the photo after the switch: mraid.open calls = ${opened}`);
+      if (failures === before) console.log(`  ok  drag: tiny drag springs back; rows flip 1-2-3 as the divider passes; release -> switch ("${st.cta}", Autopilot ON), no click-out; guard; CTA -> mraid.open x1; photo -> link after switch`);
+      await ctx.close();
+      // a plain tap on the photo (touch) also makes the switch, without clicking out
+      const ctxT = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+      const pt = await ctxT.newPage();
+      await pt.addInitScript(MOCK('default'));
+      await pt.goto(url, { waitUntil: 'load' });
+      await pt.waitForTimeout(900);
+      const tb = await pt.locator('.vs').boundingBox();
+      await pt.touchscreen.tap(tb.x + tb.width * .4, tb.y + tb.height * .4);
+      await pt.waitForFunction(() => document.documentElement.classList.contains('is-won'), null, { timeout: 2000, polling: 'raf' }).catch(() => {});
+      const tt = await state(pt);
+      if (!tt.won || tt.flips !== 3 || tt.opened) fail(dir, `tap on the photo should switch without clicking out: ${JSON.stringify(tt)}`);
+      else console.log('  ok  tap on the photo (touch) -> switch, 3 rows, no click-out');
+      await ctxT.close();
+      // idle: the hand demonstrates the drag, but it never completes or clicks out
+      const ctx2 = await browser.newContext({ viewport: { width: 390, height: 844 } });
+      const p2 = await ctx2.newPage();
+      await p2.addInitScript(MOCK('default'));
+      await p2.goto(url, { waitUntil: 'load' });
+      let minPos = 100;
+      for (let i = 0; i < 20; i++) { await p2.waitForTimeout(250); minPos = Math.min(minPos, (await state(p2)).pos); }
+      const idle = await p2.evaluate(() => ({ won: document.documentElement.classList.contains('is-won'), nudge: document.documentElement.classList.contains('nudge'),
+        flips: document.querySelectorAll('.score li.on').length, offer: getComputedStyle(document.querySelector('.ticket')).visibility, opened: window.__opened.length }));
+      if (idle.won || !idle.nudge || idle.flips || idle.opened || idle.offer !== 'visible' || minPos > 75) fail(dir, `idle versus card: ${JSON.stringify(idle)} minPos=${minPos}`);
+      else console.log(`  ok  idle 5 s -> ghost drag demo (divider to ${Math.round(minPos)}%), never completes, offer + CTA on screen, no click-out`);
+      await ctx2.close();
+    }
     // 3. no MRAID, fallback
     {
       const ctx = await browser.newContext({ viewport: { width: 640, height: 1138 } });
@@ -340,6 +418,7 @@ const MOCK = state => `
         const [state, name] = stills[k].split(':');
         const suffix = k === 0 ? '-640x1138.jpg' : `-640x1138-${name || state}.jpg`;
         if (state === 'reveal') { await page.evaluate(() => window.hsxReveal()); await page.waitForTimeout(2400); }
+        else if (state !== 'base') { await page.evaluate(fn => window[fn](), state); await page.waitForTimeout(400); } // a card's own still hook
         await page.waitForTimeout(200);
         const jpg = path.join(HERE, dir, html.replace('.html', suffix));
         await page.screenshot({ path: jpg, type: 'jpeg', quality: 92 });
