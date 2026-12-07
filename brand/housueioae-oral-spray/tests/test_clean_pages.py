@@ -382,6 +382,17 @@ class StorePageReadability(unittest.TestCase):
                     self.assertNotIn("@", item["text"])
                     self.assertLess(max(len(w) for w in re.split(r"\s+", item["text"])), 24)
 
+    def test_offer_pick_scrolls_to_a_visible_checkout(self):
+        # Found in the browser: with Subscribe & save the theme hides the stock Add to cart button, which then
+        # measures 0, so "pick" scrolled to the wrong place. It must aim at the visible checkout panel
+        # (#yx_checkout, as the sales page does) and skip hidden and fixed (sticky bar) buttons.
+        js = read(os.path.join(ROOT, "theme", "sections", "hsc-offer.liquid"))
+        self.assertNotIn("document.querySelector('.hsx-pdp .product-form__submit') || box", js)
+        self.assertIn("#yx_checkout", js)
+        self.assertIn("getClientRects().length > 0", js)
+        self.assertIn("position === 'fixed'", js)
+        self.assertIn('[id^="sticky-atc"]', js)
+
     def test_benefit_titles_read_as_english(self):
         self.assertNotIn("darks day", json.dumps([tpl(p) for p in ALL], ensure_ascii=False))
 

@@ -124,11 +124,20 @@
         if (!radio) return;
         e.preventDefault();
         if (!radio.checked) radio.click();
-        var buy = document.querySelector('.hsx-pdp .product-form__submit') || box;
+        // Bring the buy box's visible checkout buttons into view. With Subscribe & save, the theme hides the
+        // stock Add to cart button (a hidden element measures 0, which once sent the page to the wrong place)
+        // and shows its own checkout panel, as on the sales page. Never the sticky bar's button: it is
+        // position:fixed, so its place on screen never changes.
+        var inFixed = function (n) { for (; n && n !== document.body; n = n.parentElement) { if (getComputedStyle(n).position === 'fixed') return true; } return false; };
+        var visible = function (b) { return !!b && b.getClientRects().length > 0 && !b.closest('[id^="sticky-atc"]') && !inFixed(b); };
+        var pay = document.querySelector('.hsx-pdp #yx_checkout');
+        var buy = visible(pay) ? (pay.closest('.xy-custom-button-pannel') || pay)
+          : (Array.prototype.find.call(document.querySelectorAll('.hsx-pdp [id^="ProductSubmitButton-"], .hsx-pdp .product-form__submit'), visible) || box);
+        var focusEl = visible(pay) ? pay : buy;
         var top = box.getBoundingClientRect().top + window.scrollY - 90;
         var bottom = buy.getBoundingClientRect().bottom + window.scrollY + 24 - window.innerHeight;
         window.scrollTo({ top: Math.max(top, bottom), behavior: 'smooth' });
-        setTimeout(function () { try { buy.focus({ preventScroll: true }); } catch (err) {} }, 700);
+        setTimeout(function () { try { focusEl.focus({ preventScroll: true }); } catch (err) {} }, 700);
       });
     })();
     {%- endif %}

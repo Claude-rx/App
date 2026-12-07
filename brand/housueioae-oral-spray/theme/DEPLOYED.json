@@ -109,10 +109,10 @@
     "theme": "gid://shopify/OnlineStoreTheme/169200320728",
     "theme_name": "Housueioae – v6 store-wide branding",
     "role": "UNPUBLISHED (same theme as v6). The 7 templates are not assigned to their products yet: that needs the owner's yes, like publishing v6.",
-    "deployed": "2026-12-07, stagedUploadsCreate (PUT) → themeFilesUpsert to assets/clean-<slug>-v7.txt → themeFilesCopy into templates/ (sections/hsc-offer.liquid directly); redeployed 2026-12-07 05:10Z (copy fixes, kit card email line)",
+    "deployed": "2026-12-07, stagedUploadsCreate (PUT) → themeFilesUpsert to assets/clean-<slug>-v7.txt → themeFilesCopy into templates/ (sections/hsc-offer.liquid directly); redeployed 2026-12-07 05:10Z (copy fixes, kit card email line); hsc-offer.liquid 05:52Z (pick scrolls to the visible checkout panel)",
     "note": "files: md5 of each file as uploaded (templates minified with json.dumps(ensure_ascii=False, separators=(',', ':')), no trailing newline). shopify_checksums: Shopify's own checksumMd5 after it re-serialised the templates.",
     "files": {
-      "sections/hsc-offer.liquid": "cec661908acb1aac3ad26e0d76070c05",
+      "sections/hsc-offer.liquid": "15fd3d2f80e8a689aefd59cdad84a1dd",
       "templates/product.clean-dino-freshener.json": "54eb50bad73e48ed7a5a20142f17301c",
       "templates/product.clean-drain-cleaner.json": "b5603d5ab563e93893982b611cea816b",
       "templates/product.clean-fabric-mildew.json": "be10df8b05df48835f0c11451c22c47a",
@@ -122,7 +122,7 @@
       "templates/product.clean-wall-mold.json": "2b30ac43f88d30cdeef44023d955a7a0"
     },
     "shopify_checksums": {
-      "sections/hsc-offer.liquid": "cec661908acb1aac3ad26e0d76070c05",
+      "sections/hsc-offer.liquid": "15fd3d2f80e8a689aefd59cdad84a1dd",
       "templates/product.clean-dino-freshener.json": "0c58f70e49eb84f8a4620c636184f8d2",
       "templates/product.clean-drain-cleaner.json": "0fd537b32c072b9feb0b8990261a1462",
       "templates/product.clean-fabric-mildew.json": "e335ec9787e0a6b46e90bf9e9c8917c9",
