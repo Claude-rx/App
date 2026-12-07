@@ -1,0 +1,148 @@
+"""Checks for the Pangle end cards in ads/pangle-endcards.
+
+    python3 -m unittest tests.test_endcards -v
+
+Covers the Pangle specs (HTML <= 5 MB and mraid.open click-out; image
+.jpg/.png <= 10 MB, 9:16, >= 270x480), self-containment, the landing URL,
+honest offer prices, banned claims, and that the committed HTML matches a
+fresh build. The click behaviour itself is proven in Chromium by
+ads/pangle-endcards/render_and_verify.js.
+"""
+from __future__ import annotations
+
+import html as htmlmod
+import importlib.util
+import re
+import unittest
+from pathlib import Path
+
+from PIL import Image
+
+ROOT = Path(__file__).resolve().parent.parent
+EC = ROOT / "ads" / "pangle-endcards"
+
+spec = importlib.util.spec_from_file_location("build_endcards", EC / "build_endcards.py")
+B = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(B)
+
+CARD_DIRS = sorted(d for d in EC.iterdir() if d.is_dir() and re.match(r"\d\d-", d.name))
+
+# Every price the store really charges (checked against /products/…js on
+# 2026-12-07), plus the per-day figures derived from them (30 days a bottle).
+ALLOWED_PRICES = {
+    "29.99", "59.98", "89.97",          # 1, 3 (buy 2 get 1), 5 (buy 3 get 2) bottles
+    "23.99",                            # subscribe & save 20%, per bottle
+    "1.00", "0.67", "0.60", "0.80",     # per day: 1 / 3 / 5 bottles, subscription
+    "19.99", "17.99",                   # per bottle inside the 3 and 5 bundles
+}
+
+BANNED = [
+    r"vet[\s-]*recommended", r"free shipping", r"guarantee", r"money[\s-]*back",
+    r"\bcures?\b", r"removes? tartar", r"\bsold\b", r"★", r"limited time",
+    r"only \d+ left", r"\bhurry\b", r"ends (tonight|today|soon)", r"made in usa",
+    r"trustpilot", r"as seen (on|in)", r"#1\b", r"best[\s-]*selling", r"clinically proven",
+    r"\breviews?\b", r"\d(\.\d)?\s*/\s*5\b", r"compare at", r"\bwas \$", r"\breg\.",
+]
+
+
+def visible_text(src: str) -> str:
+    src = re.sub(r"<(script|style)\b.*?</\1>", " ", src, flags=re.S | re.I)
+    src = re.sub(r"<[^>]+>", " ", src)
+    return re.sub(r"\s+", " ", htmlmod.unescape(src)).strip()
+
+
+class EndcardFiles(unittest.TestCase):
+    def test_cards_exist(self):
+        self.assertTrue(CARD_DIRS, "no built end cards")
+        self.assertEqual([d.name[:2] for d in CARD_DIRS], sorted(B.CARDS))
+
+    def _html(self, d: Path) -> Path:
+        files = list(d.glob("*.html"))
+        self.assertEqual(len(files), 1, f"{d.name}: expected exactly one .html")
+        return files[0]
+
+    def _jpg(self, d: Path) -> Path:
+        files = list(d.glob("*-640x1138.jpg"))
+        self.assertEqual(len(files), 1, f"{d.name}: expected one 640x1138 JPG")
+        return files[0]
+
+    def test_html_spec(self):
+        for d in CARD_DIRS:
+            with self.subTest(card=d.name):
+                f = self._html(d)
+                self.assertLessEqual(f.stat().st_size, 5 * 1024 * 1024)
+                src = f.read_text()
+                self.assertTrue(src.startswith("<!DOCTYPE html>"))
+                self.assertIn('<script src="mraid.js"></script>', src)
+                self.assertIn("r.open(URL)", src)                     # mraid.open
+                self.assertIn("getState()==='loading'", src)          # waits for ready
+                self.assertIn("addEventListener('ready'", src)
+                self.assertIn("w.open(URL,'_blank')", src)            # preview fallback
+                self.assertIn('name="viewport"', src)
+
+    def test_self_contained(self):
+        for d in CARD_DIRS:
+            with self.subTest(card=d.name):
+                src = self._html(d).read_text()
+                refs = re.findall(r'(?:src|href)\s*=\s*"([^"]+)"', src)
+                refs += re.findall(r"url\(([^)]+)\)", src)
+                external = [r for r in refs if not r.startswith("data:") and r != "mraid.js"]
+                self.assertEqual(external, [], f"{d.name} loads external files")
+                urls = set(re.findall(r"https?://[^\s\"'<>)]+", src))
+                urls = {u for u in urls if not u.startswith("http://www.w3.org/")}
+                self.assertEqual(len(urls), 1, urls)
+                self.assertTrue(next(iter(urls)).startswith(B.PRODUCT_URL + "?utm_source=pangle"))
+
+    def test_landing_url_per_card(self):
+        for d in CARD_DIRS:
+            with self.subTest(card=d.name):
+                src = self._html(d).read_text()
+                m = re.search(r'var URL="([^"]+)"', src)
+                self.assertIsNotNone(m)
+                self.assertIn(f"utm_content=ec{d.name}", m.group(1))
+
+    def test_image_spec(self):
+        for d in CARD_DIRS:
+            with self.subTest(card=d.name):
+                f = self._jpg(d)
+                self.assertLessEqual(f.stat().st_size, 10 * 1024 * 1024)
+                with Image.open(f) as im:
+                    self.assertEqual(im.format, "JPEG")
+                    w, h = im.size
+                self.assertEqual((w, h), (640, 1138))
+                self.assertGreaterEqual(w, 270)
+                self.assertGreaterEqual(h, 480)
+                self.assertAlmostEqual(w / h, 9 / 16, delta=0.002)
+
+    def test_prices_are_real(self):
+        for d in CARD_DIRS:
+            with self.subTest(card=d.name):
+                text = visible_text(self._html(d).read_text())
+                prices = set(re.findall(r"\$(\d+\.\d\d)", text))
+                self.assertTrue(prices, "an end card should show its price")
+                self.assertLessEqual(prices, ALLOWED_PRICES, prices - ALLOWED_PRICES)
+
+    def test_no_banned_claims(self):
+        for d in CARD_DIRS:
+            with self.subTest(card=d.name):
+                text = visible_text(self._html(d).read_text()).lower()
+                for pat in BANNED:
+                    self.assertIsNone(re.search(pat, text), f"{d.name}: banned claim /{pat}/")
+
+    def test_build_is_reproducible(self):
+        for d in CARD_DIRS:
+            with self.subTest(card=d.name):
+                c = B.CARDS[d.name[:2]]()
+                fresh = B.page(card_id=c["id"], slug=c["slug"], title=c["title"], css=c["css"], body=c["body"])
+                self.assertEqual(fresh, self._html(d).read_text(),
+                                 "run python3 ads/pangle-endcards/build_endcards.py")
+
+    def test_brand_tokens_match_theme(self):
+        css = (ROOT / "theme" / "assets" / "hsx-pdp.css").read_text()
+        for k, v in B.TOKENS.items():
+            with self.subTest(token=k):
+                self.assertRegex(css, rf"--hsx-{k}:\s*{re.escape(v)}")
+
+
+if __name__ == "__main__":
+    unittest.main()

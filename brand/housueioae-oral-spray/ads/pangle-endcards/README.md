@@ -1,0 +1,54 @@
+# Pangle end cards: Housueioae Pet Oral Care Spray
+
+Seven end cards, each testing a different **concept, angle, title, CTA, image and design**. Every card is built for the Brushing-Battle / Kiss-Distance dog parent (see `STRATEGY.md`). They are built **one at a time**: the owner approves each card before the next one is made.
+
+| # | Concept / angle | Title | Offer | CTA | Status |
+|---|---|---|---|---|---|
+| 01 | **Kiss distance.** Pain: you turn away from the kiss. Dream: you're close again | Kissable breath in 10 seconds a day | Buy 2, Get 1 Free: 3 bottles, $59.98, about $0.67 a day, plus 3 free guides | Get My Free Bottle | **Built, waiting for approval** |
+| 02 | No brush, no fight (the nightly wrestling match → 10 s ritual, 3-step how-to) | planned | 1 bottle $29.99 | planned | not started |
+| 03 | Best value (Buy 3, Get 2 Free, $0.60 a day, 4 free gifts) | planned | 5 bottles $89.97 | planned | not started |
+| 04 | What's inside (green tea, Lactobacillus ferment, mint; xylitol-free) | planned | Buy 2, Get 1 Free | planned | not started |
+| 05 | Autopilot (Subscribe & save 20%, $23.99 a bottle, cancel anytime) | planned | Subscription | planned | not started |
+| 06 | Know the signs + what vets say about daily home care (AAHA/AVMA, no endorsement) | planned | Buy 2, Get 1 Free | planned | not started |
+| 07 | Free gifts (No-Fight Spray Method, Kiss Test Tracker, Vet-Visit Ready Card) | planned | gifts by bundle | planned | not started |
+
+Rows 02 to 07 are the plan. Each one changes when the owner reviews the card before it.
+
+## Files per card
+
+```
+ads/pangle-endcards/01-kiss-distance/
+  housueioae-endcard-01-kiss-distance.html           upload to the HTML slot (self-contained, ~250 KB)
+  housueioae-endcard-01-kiss-distance-640x1138.jpg   upload to the image slot (9:16, 640x1138)
+  preview-390x844.png                                how the HTML looks on an iPhone-size screen
+```
+
+## Pangle specs and how each is met
+
+| Spec | How it's met | Checked by |
+|---|---|---|
+| HTML: `.html`, ≤ 5 MB | One file of about 250 KB. Photos are inlined as JPEG data URIs and Poppins as inlined WOFF2 (latin subset, 4 weights) | `tests/test_endcards.py`, and `build_endcards.py` refuses to write a card over 5 MB |
+| Click to the landing page must use `mraid.open()` | Tapping anywhere on the card, or on the CTA, calls `mraid.open(url)`. When the container is still `loading`, the card waits for MRAID `ready`. A second tap within 700 ms is ignored, so one tap opens one page. With no MRAID (a desktop preview), it falls back to `window.open` | `render_and_verify.js` in Chromium with a mock MRAID: the loading→ready path, the CTA path and the fallback path |
+| No external requests | The only reference is `<script src="mraid.js">`, which the ad SDK serves (MRAID 2.0 convention, so the container knows it's an MRAID ad) | Both the test and the verifier list every request |
+| Image: `.jpg/.jpeg/.png`, ≤ 10 MB, 9:16, min 270×480, recommended 640×1138 | A JPEG rendered from the same HTML at exactly 640×1138, about 180 KB | `tests/test_endcards.py` |
+| Fits every screen | The layout uses a `--u` unit (1% of a 9:16 stage), so it scales on any phone. Taller phones get more photo, and wider screens centre the stage | The verifier tests 640×1138, 390×844, 360×640 and 768×1024 for overflow |
+
+**Landing URL.** Every card opens `https://housueioae.com/products/clean-pet-oral-care-spray`, tagged `?utm_source=pangle&utm_medium=endcard&utm_campaign=pangle-endcards&utm_content=ec<NN>-<slug>`. That lets Shopify analytics show which card sold.
+
+**The Lark guide.** The ByteDance Lark guide the owner linked (`bytedance.larkoffice.com/wiki/AZ6cwcpBfinkztklyX2cVf81ntc`) needs a Lark login, so it couldn't be read from here. The specs above come from the owner's brief and the MRAID 2.0 standard. If the guide has extra rules, such as a required close button, a safe area or forbidden words, paste them in and every card will be updated.
+
+## Claims rules (same as the store)
+
+- Prices are only what the store charges today: $29.99, $59.98 for 3 and $89.97 for 5, plus subscribe & save 20% at $23.99. This was checked against the live product JSON on 2026-12-07. Per-day figures assume 30 days a bottle. There are no former prices and no "SAVE %" anchors.
+- Banned: "vet recommended", free shipping, a guarantee (both still need v9 plus the policies to go live), "cure", "removes tartar", review counts or stars, sold counts, countdowns, "limited", "Made in USA" and "clinically proven". `tests/test_endcards.py` fails the build on any of these.
+- Breath and oral-care benefits use the store's wording: "kissable breath", "fresher", "supports". No medical outcome is claimed.
+
+## Build, render, verify
+
+```bash
+python3 ads/pangle-endcards/build_endcards.py          # writes the .html files
+node ads/pangle-endcards/render_and_verify.js          # JPGs + click/layout checks in Chromium
+python3 -m unittest tests.test_endcards -v             # spec, claims and reproducibility tests
+```
+
+Brand assets used: `logo/housueioae-logo.svg`, and the store photos copied into `ads/pangle-endcards/assets/` (the same files as on the Shopify CDN). Poppins is from Google Fonts under the SIL Open Font License, which allows embedding.

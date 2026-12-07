@@ -37,6 +37,8 @@ build/bonuses.py      writes and renders the 4 bonus PDFs and their covers (see 
 bonuses/              the 4 PDFs, covers, sources, and order-confirmation-snippet.liquid (bonus delivery)
 logo/                 Housueioae logo, reverse logo and mark (SVG, made by tools/make_logo.py) and checkout PNGs
                       (logo and reverse 1200 px, mark 512 px; in Shopify Files as hsx-logo-checkout*, hsx-mark-512)
+ads/pangle-endcards/  Pangle end cards (self-contained MRAID HTML + 640x1138 JPG each), their builder, the
+                      Chromium click/layout verifier and the 7-concept plan (see ads/pangle-endcards/README.md)
 theme/                every theme file we add (sections, blocks, snippets, CSS, template, header and footer groups)
   sections/hsx-store-header.liquid, hsx-store-footer.liquid   v6 store header and footer (header-group.json,
                       footer-group.json); the header also holds the store-only brand tokens (see "Store-wide brand")
