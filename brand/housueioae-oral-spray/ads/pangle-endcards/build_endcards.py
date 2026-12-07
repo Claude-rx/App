@@ -1715,7 +1715,101 @@ h1 em b{font-weight:800}
     }
 
 
-CARDS = {"01": card_01, "02": card_02, "03": card_03, "04": card_04, "05": card_05, "06": card_06, "07": card_07}
+PHOTO_08 = "hsx-08-beagle-spray.jpg"  # AI scene (Nano Banana 2 via Kie.ai, the real pack photo as reference), 1080x1935
+
+
+def card_08() -> dict:
+    """Lift. Spray. Done.: a dog getting the spray, the routine in three beats.
+
+    Owner's brief: "now with an image of a dog using the spray". A new scene:
+    a calm beagle on a sofa, the owner's hand lifting its lip and spraying
+    with the yellow Housueioae bottle (AI image generated from the store's
+    pack photo). The card loops the routine over the photo, 3.6 s a beat:
+    step 1 "Lift the lip" lights up, step 2 "Spray" lights up while a mint
+    mist puffs from the nozzle toward the teeth, step 3 "Praise" lights up
+    and a heart pops by the dog's head. No price; free standard shipping
+    (live). Copy is the product page's ("Lift, spray, praise", "No wrestling
+    match", "about 10 seconds").
+    """
+    photo = img_data_uri(PHOTO_08, width=900, quality=80)
+    css = """
+.stage{background:#efe7dc;color:var(--ink);padding:0}
+.photo{position:absolute;top:0;bottom:0;left:50%;height:100%;aspect-ratio:1080/1935;transform:translateX(-50%)}
+.photo>img{width:100%;height:100%;object-fit:cover}
+.scrim-t{position:absolute;left:0;right:0;top:0;height:48%;background:linear-gradient(rgba(255,248,232,.97),rgba(255,248,232,.9) 55%,rgba(255,248,232,0));pointer-events:none}
+.scrim-b{position:absolute;left:0;right:0;bottom:0;height:30%;background:linear-gradient(rgba(26,26,26,0),rgba(26,26,26,.55) 45%,rgba(26,26,26,.85));pointer-events:none}
+.top,.bottom{position:absolute;left:calc(var(--u)*6);right:calc(var(--u)*6);z-index:3}
+.top{top:calc(var(--u)*5)}
+.logo{width:calc(var(--u)*34)}.logo svg{width:100%;height:auto;display:block}
+h1{margin-top:calc(var(--u)*4);font:800 calc(var(--u)*11.5)/.98 'Poppins';letter-spacing:-.045em;animation:hsx-rise .6s .1s both}
+h1 em{color:var(--r)}
+.sub{margin-top:calc(var(--u)*2.4);font:600 calc(var(--u)*3.9)/1.3 'Poppins';color:var(--ink);animation:hsx-rise .6s .25s both}
+.steps{margin-top:calc(var(--u)*4);display:flex;gap:calc(var(--u)*1.8);animation:hsx-rise .6s .4s both}
+.steps li{list-style:none;display:flex;align-items:center;gap:calc(var(--u)*1.3);padding:calc(var(--u)*1.2) calc(var(--u)*2.4) calc(var(--u)*1.2) calc(var(--u)*1.2);
+  background:#fff;border:calc(var(--u)*.5) solid var(--ink);border-radius:999px;font:800 calc(var(--u)*3.3)/1 'Poppins';white-space:nowrap;
+  animation:hsx-step 10.8s linear 1.2s infinite}
+.steps li:nth-child(2){animation-delay:4.8s}.steps li:nth-child(3){animation-delay:8.4s}
+.steps b{display:flex;align-items:center;justify-content:center;width:calc(var(--u)*5.4);height:calc(var(--u)*5.4);border-radius:50%;background:var(--ink);color:var(--y);font-size:calc(var(--u)*3)}
+@keyframes hsx-step{0%{background:var(--y);transform:scale(1.08);box-shadow:calc(var(--u)*.8) calc(var(--u)*.8) 0 var(--ink)}30%{background:var(--y);transform:scale(1.08);box-shadow:calc(var(--u)*.8) calc(var(--u)*.8) 0 var(--ink)}
+  33.4%,100%{background:#fff;transform:none;box-shadow:none}}
+.mist{position:absolute;left:34%;top:58.8%;width:0;height:0;z-index:2;filter:blur(calc(var(--u)*.2)) drop-shadow(0 0 calc(var(--u)*.8) rgba(60,140,100,.35))}
+.mist i{position:absolute;left:0;top:0;border-radius:50%;background:radial-gradient(circle,#fff 0,rgba(190,238,212,.85) 42%,rgba(150,224,184,0) 72%);
+  width:var(--s);height:var(--s);opacity:0;animation:hsx-mist 10.8s ease-out 4.8s infinite}
+@keyframes hsx-mist{0%{opacity:0;transform:translate(-50%,-50%) scale(.3)}1.5%{opacity:.95}14%,100%{opacity:0;transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(2.2)}}
+.heart{position:absolute;left:66%;top:44%;width:calc(var(--u)*11);color:var(--r);z-index:2;opacity:0;animation:hsx-heart 10.8s ease-out 8.4s infinite}
+.heart svg{width:100%;height:auto;display:block;filter:drop-shadow(0 calc(var(--u)*.6) calc(var(--u)*1) rgba(0,0,0,.3))}
+@keyframes hsx-heart{0%{opacity:0;transform:translateY(calc(var(--u)*4)) scale(.4)}4%{opacity:1;transform:scale(1.15)}8%{transform:scale(1)}26%{opacity:1;transform:translateY(calc(var(--u)*-5))}32%,100%{opacity:0;transform:translateY(calc(var(--u)*-7))}}
+.timer{position:absolute;left:44%;top:66%;z-index:2;display:flex;align-items:center;gap:calc(var(--u)*1);padding:calc(var(--u)*1.1) calc(var(--u)*2.2);
+  background:var(--ink);color:#fff;border-radius:999px;font:800 calc(var(--u)*3.2)/1 'Poppins';animation:hsx-rise .6s 1s both}
+.timer svg{width:calc(var(--u)*4.4);height:calc(var(--u)*4.4)}
+.bottom{bottom:max(calc(var(--u)*5),env(safe-area-inset-bottom))}
+.cta{position:relative;overflow:hidden;animation:hsx-pulse 2.2s ease-in-out 1.2s infinite,hsx-rise .6s .55s both}
+.cta:after{content:'';position:absolute;top:-20%;bottom:-20%;width:30%;left:-40%;transform:skewX(-20deg);
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.85),transparent);animation:hsx-shine 2.4s ease-in-out 1s infinite}
+@keyframes hsx-shine{0%{left:-40%}40%,100%{left:120%}}
+.fine{margin-top:calc(var(--u)*2.6);text-align:center;font:600 calc(var(--u)*2.9)/1.4 'Poppins';color:#f1ead9}
+.fine b{color:var(--y)}
+html.is-still .steps li:nth-child(2){background:var(--y);transform:scale(1.08);box-shadow:calc(var(--u)*.8) calc(var(--u)*.8) 0 var(--ink)}
+"""
+    rnd = [(14, -2, 2.4), (22, -6, 3), (30, -1, 3.4), (18, 3, 2.6), (36, -5, 3.8), (26, 4, 2.8), (40, 0, 3.2), (12, -6, 2.2), (33, 6, 2.6), (44, -3, 3.6)]
+    mist = "".join(f'<i style="--x:calc(var(--u)*{x});--y:calc(var(--u)*{y});--s:calc(var(--u)*{s * 1.5});animation-delay:{4.8 + (k % 4) * .03:.2f}s"></i>'
+                   for k, (x, y, s) in enumerate(rnd))
+    clock = ('<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8" fill="none" stroke="#F5B400" stroke-width="2.6"/>'
+             '<path d="M12 9v4l2.5 2M9.5 2.5h5" fill="none" stroke="#F5B400" stroke-width="2.6" stroke-linecap="round"/></svg>')
+    steps = "".join(f"<li><b>{i}</b>{t}</li>" for i, t in ((1, "Lift the lip"), (2, "Spray"), (3, "Praise")))
+    body_html = f"""
+<div class="photo" aria-hidden="true"><img src="{photo}" alt="">
+  <div class="mist">{mist}</div>
+  <span class="heart">{HEART}</span>
+  <span class="timer">{clock}About 10 sec</span>
+</div>
+<div class="scrim-t" aria-hidden="true"></div><div class="scrim-b" aria-hidden="true"></div>
+<header class="top">
+  <div class="logo" aria-label="Housueioae">{logo_svg()}</div>
+  <h1>Lift. Spray. <em>Done.</em></h1>
+  <p class="sub">No brush, no wrestling match.<br>Fresher breath in about <b>10 seconds a day</b>.</p>
+  <ol class="steps" aria-label="How it works">{steps}</ol>
+</header>
+<footer class="bottom">
+  <button class="cta" type="button">Try the 10-Second Spray {ARROW}</button>
+  <p class="fine"><b>Free standard shipping</b> on every order &middot; Xylitol-free</p>
+</footer>
+"""
+    return {
+        "id": "08",
+        "slug": "lift-spray-done",
+        "title": "Lift. Spray. Done.",
+        "bundle": None,
+        "no_price": True,
+        "claims": ("free_shipping",),
+        "stills": "base",
+        "css": css,
+        "body": body_html,
+        "js": "",
+    }
+
+
+CARDS = {"01": card_01, "02": card_02, "03": card_03, "04": card_04, "05": card_05, "06": card_06, "07": card_07, "08": card_08}
 
 
 def render(c: dict) -> str:

@@ -11,6 +11,7 @@ Seven end cards, each testing a different **concept, angle, title, CTA, image an
 | 05 | **Simple promise.** In the format of the owner's reference (`theloadedteashop_mermaid_..._v4`): logo, a 2-line headline, the real bottle and carton with mint and green-tea leaves, a mint mist puffing from the nozzle, a rotating **90-DAY MONEY-BACK GUARANTEE** seal, a **FREE SHIPPING** sticker, sparkles and a shining button. **No price**, no game: the whole card is one link | Fresh Breath, No Brushing | **No price.** Free standard shipping + 90-day money-back guarantee | Shop Now | **Built, waiting for approval. HOLD: don't run until the 90-day refund policy is live** (`check_live_claims.py`) |
 | 06 | **The owner's video + our brand.** The owner's 3.8 s clip (golden retriever, lip lifted, spray, foam) loops full screen, muted, with a story progress bar. On top: the logo, a headline, three benefit chips popping in turn, a shining CTA and a tapping hand. **No product image** (owner's call: the clip carries it). **No price** | No brush. Just spray. | No price. Free standard shipping (live) | Get Fresh Breath | **Built, waiting for approval** |
 | 07 | **Before / the goal.** The owner's collage photos (the supplier's two teeth pairs, already on the product page), each in a frame where a divider sweeps across, wiping between **Before** and **The goal**, the second half a beat later. Framed the way the product page frames them | Get there with your vet. Stay there with 10 seconds a day. | No price. Free standard shipping (live) | Start the Daily Spray | **Built, waiting for approval** |
+| 08 | **Lift. Spray. Done.** A new photo of a calm beagle getting the spray (the real yellow bottle), with the routine looping over it: **1 Lift the lip → 2 Spray** (a mint mist puffs from the nozzle) **→ 3 Praise** (a heart pops), 3.6 s a beat, and an "About 10 sec" chip | Lift. Spray. Done. | No price. Free standard shipping (live) | Try the 10-Second Spray | **Built, waiting for approval** |
 
 Row 07 is the plan. The "know the signs + what vets say" idea first planned for 05 is in the backlog. Each one changes when the owner reviews the card before it.
 
@@ -178,3 +179,18 @@ Owner's brief: "make a new one with before and after", with `pet-oral-comparison
 **Why "The goal", not "After".** Each "after" is visibly the same photo cleaned up (same fingers, same lips), and a spray can't take off hardened tartar. Labelled "After" next to our product, it would read as the spray's result: a false performance claim under FTC Act §5, and a likely Pangle/TikTok ad-review rejection. So the card keeps the product page's framing: the goal is reached with a **vet cleaning**, and the spray is the daily habit that keeps it. `tests/test_endcards.py` checks the framing and the disclosure, and fails if the card says "after", "whiter" or a timeline.
 
 The whole card is one link. HTML 280 KB.
+
+## Card 08: Lift. Spray. Done.
+
+Owner's brief: "now with an image of a dog using the spray".
+
+**The photo** (`assets/hsx-08-beagle-spray.jpg`) is a new AI scene: Nano Banana 2 via Kie.ai, with the store's pack photo (`hsx-pack-white.jpg`) as the reference so the bottle is ours. A calm beagle on a cream sofa, the owner's hand lifting its lip, the yellow Housueioae bottle spraying toward the teeth. Like the other AI scenes (CLAIMS-CHECKLIST, v4), it shows how the routine is done, not a measured result. The label's brand name wraps around the bottle, so it reads "…SUEIOAE".
+
+| Element | What it does |
+|---|---|
+| Header | Logo, **Lift. Spray. Done.**, "No brush, no wrestling match. Fresher breath in about 10 seconds a day." (the product page's own words) |
+| Steps | 1 Lift the lip, 2 Spray, 3 Praise. Each lights up yellow in turn (3.6 s a beat, 10.8 s loop) |
+| On the photo | During "Spray" a mint mist puffs from the nozzle to the teeth; during "Praise" a red heart pops by the dog's head; a fixed "About 10 sec" chip |
+| Bottom | **Try the 10-Second Spray →** with a shine; "Free standard shipping on every order · Xylitol-free" |
+
+The photo keeps its own proportions and is cropped only at the sides on taller screens, so the mist and heart stay on the nozzle and the dog at every size. The JPG still shows step 2 lit. The whole card is one link. HTML 284 KB.
