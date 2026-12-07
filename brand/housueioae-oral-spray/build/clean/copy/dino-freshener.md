@@ -132,7 +132,7 @@ Template `product.clean-dino-freshener.json` · product `clean-dinosaur-toilet-f
 - **note:** Only the items listed are included. Props in our photos are not.
 - **cta_label:** Choose your quantity
   - bonus_1: In the box · The freshener itself · 1 × Dinosaur Toilet Freshener per unit · A pink dinosaur-shaped container with a peach-scented solid refill and a cord loop for placing it, 200 g.
-  - bonus_2: Every order · For “am I doing this right?” · Real help by email · Questions about fit, use or your order? Email support@housueioae.com and a real person on our team answers.
+  - bonus_2: Every order · For “am I doing this right?” · Real help by email · Questions about fit, use or your order? Email our support team (the address is at the foot of this page) and a real person answers.
   - bonus_3: Every order · For “what if it arrives broken?” · The Make-It-Right Promise · Arrives damaged, leaking or wrong? Email a photo within 7 days of delivery and we'll replace or refund it.
 
 ## s19_offer (hsc-offer)

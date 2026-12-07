@@ -58,7 +58,7 @@ Template `product.clean-lint-filter.json` · product `clean-laundry-lint-filter`
   - benefit_1: drop · Works in the water · It floats with the load, right where loose lint is during the wash.
   - benefit_2: leaf · Reusable · Rinse and reuse. No disposable sheets or refills to buy.
   - benefit_3: clock · Seconds to empty · Pull out the lint, rinse the mesh, done.
-  - benefit_4: heart · Made for darks day · Designed for the loads where lint shows most: blacks, navies, leggings.
+  - benefit_4: heart · Made for dark loads · Designed for the loads where lint shows most: blacks, navies, leggings.
   - benefit_5: shield · No chemicals · It's a mesh filter, not a detergent. Nothing is added to your wash.
   - benefit_6: calendar · Every load · In with the clothes, out with the clothes. An easy habit.
 
@@ -132,7 +132,7 @@ Template `product.clean-lint-filter.json` · product `clean-laundry-lint-filter`
 - **note:** Only the items listed are included. Props in our photos are not.
 - **cta_label:** Choose your quantity
   - bonus_1: In the box · The filter itself · 1 × Laundry Lint Filter per unit · A pink PP frame with a polyester mesh bag, ready for compatible washing-machine cycles.
-  - bonus_2: Every order · For “am I doing this right?” · Real help by email · Questions about fit, use or your order? Email support@housueioae.com and a real person on our team answers.
+  - bonus_2: Every order · For “am I doing this right?” · Real help by email · Questions about fit, use or your order? Email our support team (the address is at the foot of this page) and a real person answers.
   - bonus_3: Every order · For “what if it arrives broken?” · The Make-It-Right Promise · Arrives damaged, leaking or wrong? Email a photo within 7 days of delivery and we'll replace or refund it.
 
 ## s19_offer (hsc-offer)

@@ -362,5 +362,29 @@ class SprayUntouched(unittest.TestCase):
             self.assertFalse(path.startswith(("sections/hsx-", "blocks/", "layout/", "snippets/")), path)
 
 
+class StorePageReadability(unittest.TestCase):
+    """Fixes found in the browser at 390 and 1440 px (tools/verify_clean_pages.js)."""
+
+    def test_store_css_gives_sales_sections_cream_button_labels(self):
+        # hsx-pdp.css paints buttons ink; the store palette's solid-button labels are ink too, so without
+        # this the "SAVE 20%" pill and the sticky bar's button are ink on ink on the 7 store pages.
+        css = read(os.path.join(ROOT, "theme", "assets", "hsx-store.css"))
+        self.assertRegex(css, r"\.hsx\.hsx-pdp\{--color-button-text:253,251,247\}")
+        self.assertIn(".hsx.hsx-pdp .hsx-help__v{font-size:15px", css)
+        # The fix lives in the store stylesheet only; the sales page's own stylesheet is unchanged.
+        self.assertNotIn("--color-button-text:253,251,247", read(os.path.join(ROOT, "theme", "assets", "hsx-pdp.css")))
+
+    def test_kit_cards_have_no_unbreakable_email(self):
+        # The kit cards are narrow on phones; a raw address overflowed the card at 390 px.
+        for p in ALL:
+            for item in K.kit_items(p):
+                with self.subTest(slug=p["slug"], card=item["name"]):
+                    self.assertNotIn("@", item["text"])
+                    self.assertLess(max(len(w) for w in re.split(r"\s+", item["text"])), 24)
+
+    def test_benefit_titles_read_as_english(self):
+        self.assertNotIn("darks day", json.dumps([tpl(p) for p in ALL], ensure_ascii=False))
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -182,6 +182,7 @@ Long-form sales pages for the 7 other products, built like the spray page: same 
 - **Subscribe & save is real on every product** (the store's plan: 20% off, $23.99, every 30 days, skip or cancel anytime). Consumables open on it like the spray; the lint filter and frog roller are reusable, so they open on a one-time order and offer the plan as an option. The assurance line, the offer cards, the line under them and a FAQ answer all say which mode is selected and how to switch.
 - **No reviews section with cards:** the store has none, so section 16 says "No reviews yet. We won't invent them." and asks buyers to email feedback. No star rating anywhere.
 - **No ingredient list:** the listings don't publish one; section 9 shows what each part does.
+- **Store colours, sales-page buttons.** The pages use the store layout, whose solid-button labels are ink (for sunflower buttons), while the shared sales sections paint buttons ink. `assets/hsx-store.css` (store pages only, never loaded by the spray's layout) sets cream button labels inside `.hsx.hsx-pdp`, as on the spray, so the "SAVE 20%" pill and the sticky bar's button read cream on ink. It also keeps the support email on one line on phones.
 
 **Files**
 ```

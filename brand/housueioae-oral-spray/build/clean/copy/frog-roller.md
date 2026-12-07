@@ -132,7 +132,7 @@ Template `product.clean-frog-roller.json` · product `clean-frog-lint-roller` ·
 - **note:** Only the items listed are included. Props in our photos are not.
 - **cta_label:** Choose your quantity
   - bonus_1: In the box · The roller itself · 1 × Frog Lint Roller per unit · A green, frog-shaped manual lint roller in plastic and nylon, with a built-in collection compartment.
-  - bonus_2: Every order · For “am I doing this right?” · Real help by email · Questions about fit, use or your order? Email support@housueioae.com and a real person on our team answers.
+  - bonus_2: Every order · For “am I doing this right?” · Real help by email · Questions about fit, use or your order? Email our support team (the address is at the foot of this page) and a real person answers.
   - bonus_3: Every order · For “what if it arrives broken?” · The Make-It-Right Promise · Arrives damaged, leaking or wrong? Email a photo within 7 days of delivery and we'll replace or refund it.
 
 ## s19_offer (hsc-offer)

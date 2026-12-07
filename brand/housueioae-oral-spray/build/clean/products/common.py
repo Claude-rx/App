@@ -152,7 +152,7 @@ def kit_items(p):
         {"key": "white", "tier": "In the box", "solves": p["kit_box_line"], "name": f"1 × {p['title']} per unit",
          "text": p["kit_box_text"], "mystery": False},
         {"key": "detail-sq", "tier": "Every order", "solves": "For “am I doing this right?”", "name": "Real help by email",
-         "text": f"Questions about fit, use or your order? Email {SUPPORT_EMAIL} and a real person on our team answers.", "mystery": False},
+         "text": "Questions about fit, use or your order? Email our support team (the address is at the foot of this page) and a real person answers.", "mystery": False},
         {"key": "plinth", "tier": "Every order", "solves": "For “what if it arrives broken?”", "name": "The Make-It-Right Promise",
          "text": "Arrives damaged, leaking or wrong? Email a photo within 7 days of delivery and we'll replace or refund it.", "mystery": False},
     ]

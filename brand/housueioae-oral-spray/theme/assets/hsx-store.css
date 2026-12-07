@@ -307,3 +307,10 @@ apple-pay-button,#btn-apple-pay{--apple-pay-button-border-radius:24px!important}
    unsubstantiated, see CLAIMS-CHECKLIST). Sold-out badges (.card__sale-badge) stay. The global
    sale_badge_text stays "SAVE [percentage]" because the sales page's sticky bar uses it. */
 .card__badge .badge:not(.card__sale-badge),.quick-add-modal .price__badge-sale{display:none!important}
+/* Store sales pages (v7 templates, .hsx-pdp sections). hsx-pdp.css paints buttons ink, and the sales
+   page's own layout gives them cream labels. Store pages use the store palette, whose solid-button labels
+   are ink (for sunflower buttons), so the Subscribe & save "SAVE 20%" pill and the sticky bar's button
+   read ink on ink. Cream labels inside these sections, as on the sales page. */
+.hsx.hsx-pdp{--color-button-text:253,251,247}
+/* Support card on phones: keep the email on one line */
+@media (max-width:749px){.hsx.hsx-pdp .hsx-help__v{font-size:15px;word-break:normal;overflow-wrap:anywhere}}

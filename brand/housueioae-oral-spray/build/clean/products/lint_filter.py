@@ -94,7 +94,7 @@ P = {
             ("drop", "Works in the water", "It floats with the load, right where loose lint is during the wash."),
             ("leaf", "Reusable", "Rinse and reuse. No disposable sheets or refills to buy."),
             ("clock", "Seconds to empty", "Pull out the lint, rinse the mesh, done."),
-            ("heart", "Made for darks day", "Designed for the loads where lint shows most: blacks, navies, leggings."),
+            ("heart", "Made for dark loads", "Designed for the loads where lint shows most: blacks, navies, leggings."),
             ("shield", "No chemicals", "It's a mesh filter, not a detergent. Nothing is added to your wash."),
             ("calendar", "Every load", "In with the clothes, out with the clothes. An easy habit."),
         ],

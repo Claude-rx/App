@@ -131,7 +131,7 @@ Template `product.clean-fabric-mildew.json` · product `clean-white-fabric-milde
 - **note:** Only the items listed are included. Props in our photos are not.
 - **cta_label:** Choose your quantity
   - bonus_1: In the box · The spray itself · 1 × White Fabric Mildew Stain Spray per unit · A 300 ml bottle of unscented white-fabric mildew stain spray with a sprayer. Dose and contact time are on the label.
-  - bonus_2: Every order · For “am I doing this right?” · Real help by email · Questions about fit, use or your order? Email support@housueioae.com and a real person on our team answers.
+  - bonus_2: Every order · For “am I doing this right?” · Real help by email · Questions about fit, use or your order? Email our support team (the address is at the foot of this page) and a real person answers.
   - bonus_3: Every order · For “what if it arrives broken?” · The Make-It-Right Promise · Arrives damaged, leaking or wrong? Email a photo within 7 days of delivery and we'll replace or refund it.
 
 ## s19_offer (hsc-offer)
