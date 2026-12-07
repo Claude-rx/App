@@ -34,6 +34,7 @@ ASSURANCE = [
     "Arrived damaged, leaking or wrong? We'll make it right",
     f"Questions before you buy? {MAIL}",
 ]
+PRICE_ASIDE = f"${PRICE:.2f} each · one simple price · no subscription"
 PROMISE = ("<strong>Our promise:</strong> damaged, leaking or wrong? Send a photo within 7 days of delivery "
            "and we'll make it right.")
 

@@ -1,0 +1,1105 @@
+{
+  "sections": {
+    "main": {
+      "type": "hsx-main-product",
+      "blocks": {
+        "hsx_intro": {
+          "type": "hsx-pdp-intro",
+          "settings": {
+            "show_rating": false,
+            "rating_link": "#hsx-buy",
+            "eyebrow": "Housueioae <span>·</span> Pink Cleaning Paste <span>·</span> 100 g",
+            "headline": "For the marks a spray <em>just slides over.</em>",
+            "as_h1": true,
+            "summary": "<p>A pink cleaning paste in a compact 100 g tub, for household surfaces its label allows. A paste stays where you put it, so you can work on one mark at a time: patch-test, apply gently with a damp sponge, then wipe the residue away.</p>",
+            "promise": "<strong>Our promise:</strong> damaged, leaking or wrong? Send a photo within 7 days of delivery and we'll make it right.",
+            "honest_note": "",
+            "laurel_badge": "100 g|tub",
+            "laurel_text": "Read the label, test a hidden spot, go easy on abrasives: the cleaning experts' rules, and ours.",
+            "laurel_link_label": "See what the experts say",
+            "laurel_target": "s14_experts",
+            "benefit_1": "<strong>Paste format</strong> for controlled application on one spot at a time",
+            "benefit_2": "<strong>Compact 100 g tub</strong> that lives with your cleaning supplies",
+            "benefit_3": "<strong>Gentle use:</strong> a damp sponge, light pressure, no harsh scrubbing",
+            "benefit_4": "<strong>Wipe-off finish:</strong> rinse or wipe the residue away as directed",
+            "benefit_5": "<strong>Patch-test first</strong> on a hidden spot, on surfaces the label allows"
+          },
+          "blocks": {}
+        },
+        "hsc_quantity": {
+          "type": "product_quantity-selector",
+          "settings": {
+            "full_width_classic": false,
+            "enable_quantity_discounts": true,
+            "headline": "HOW MANY TUBS?",
+            "style": "normal",
+            "preselected": "option_1",
+            "update_pdp_prices": true,
+            "prices_layout": "price-first-vertical",
+            "display_selected_indicator": true,
+            "border_radius": 16,
+            "border_width": 2,
+            "colors": "theme",
+            "color_scheme": "accent-1",
+            "accent_color": "accent-1",
+            "enable_variant_selectors": false,
+            "update_prices": true,
+            "skip_unavailable": false,
+            "hide_pickers_overlay": true,
+            "indicator_top": true,
+            "scroll_media_gallery": false,
+            "image_width": 70,
+            "vertical_items_align": "center",
+            "space_images": true,
+            "vertical_images_position": "top",
+            "margin_top": 21,
+            "margin_bottom": 12,
+            "option_1_quantity": 1,
+            "option_1_percentage_off_text": "0",
+            "option_1_fixed_amount_off": "0",
+            "option_1_compare_price": "price",
+            "option_1_image": "shopify://shop_images/hsc-pink-paste-qty1.jpg",
+            "option_1_badge": "",
+            "option_1_badge_style": "1",
+            "option_1_badge_color": "accent-2",
+            "option_1_label": "<strong>1 tub</strong>",
+            "option_1_benefit": "",
+            "option_1_caption": "One tub to start",
+            "option_1_price_text": "<strong>[price]</strong>",
+            "option_1_compare_price_text": "",
+            "option_2_quantity": 2,
+            "option_2_percentage_off_text": "0",
+            "option_2_fixed_amount_off": "0",
+            "option_2_compare_price": "price",
+            "option_2_image": "shopify://shop_images/hsc-pink-paste-qty2.jpg",
+            "option_2_badge": "KITCHEN + BATH",
+            "option_2_badge_style": "1",
+            "option_2_badge_color": "accent-2",
+            "option_2_label": "<strong>2 tubs</strong>",
+            "option_2_benefit": "",
+            "option_2_caption": "Kitchen + bathroom",
+            "option_2_price_text": "<strong>[price]</strong>",
+            "option_2_compare_price_text": "",
+            "option_3_quantity": 3,
+            "option_3_percentage_off_text": "0",
+            "option_3_fixed_amount_off": "0",
+            "option_3_compare_price": "price",
+            "option_3_image": "shopify://shop_images/hsc-pink-paste-qty3.jpg",
+            "option_3_badge": "",
+            "option_3_badge_style": "1",
+            "option_3_badge_color": "accent-2",
+            "option_3_label": "<strong>3 tubs</strong>",
+            "option_3_benefit": "",
+            "option_3_caption": "One for every room",
+            "option_3_price_text": "<strong>[price]</strong>",
+            "option_3_compare_price_text": "",
+            "option_4_quantity": 0
+          },
+          "blocks": {}
+        },
+        "hsx_buy_buttons": {
+          "type": "product_buy-buttons",
+          "settings": {
+            "show_dynamic_checkout": false,
+            "skip_cart": false,
+            "uppercase_text": false,
+            "atc_custom_label": "Add to cart",
+            "display_price": true,
+            "price_position": "right",
+            "price_separator": "•",
+            "enable_custom_color": true,
+            "custom_color": "#1A1A1A",
+            "custom_text_color": "#FFFFFF",
+            "enable_secondary_btn": false,
+            "margin_top": 15,
+            "margin_bottom": 15
+          },
+          "blocks": {}
+        },
+        "hsx_assurance": {
+          "type": "hsx-pdp-assurance",
+          "settings": {
+            "line_1": "Ships in 1–3 business days, then an estimated 10–20 business days in transit",
+            "line_4": "One simple price per item. No subscription to cancel",
+            "line_2": "Arrived damaged, leaking or wrong? We'll make it right",
+            "line_3": "Questions before you buy? <a href=\"mailto:support@housueioae.com\">support@housueioae.com</a>"
+          },
+          "blocks": {}
+        },
+        "hsx_row_1": {
+          "type": "collapsible-row",
+          "settings": {
+            "heading": "Specifications",
+            "content": "<p>Format: paste. Colour: pink. Net content: 100 g. Quantity: 1 tub per unit.</p>",
+            "open": false,
+            "heading_size": "medium",
+            "border_type": "bottom",
+            "collapse_icon": "carret"
+          },
+          "blocks": {}
+        },
+        "hsx_row_2": {
+          "type": "collapsible-row",
+          "settings": {
+            "heading": "How to use",
+            "content": "<p>Check the label for permitted surfaces and patch-test a concealed area. Apply gently with a suitable damp sponge or cloth, avoiding abrasive scrubbing. Rinse or wipe away all residue as directed. Close the lid after use.</p>",
+            "open": false,
+            "heading_size": "medium",
+            "border_type": "bottom",
+            "collapse_icon": "carret"
+          },
+          "blocks": {}
+        },
+        "hsx_row_3": {
+          "type": "collapsible-row",
+          "settings": {
+            "heading": "What's included",
+            "content": "<p>1 tub of pink cleaning paste, 100 g, per unit. Sponges, cloths and display props in the photos are not included.</p>",
+            "open": false,
+            "heading_size": "medium",
+            "border_type": "bottom",
+            "collapse_icon": "carret"
+          },
+          "blocks": {}
+        },
+        "hsx_row_4": {
+          "type": "collapsible-row",
+          "settings": {
+            "heading": "Shipping & delivery",
+            "content": "<p>Orders are processed in 1–3 business days, then take an estimated 10–20 business days in transit. Destinations, shipping charges and final delivery details are shown at checkout. See our <a href=\"/pages/shipping-policy\">Shipping Policy</a>. We'll email you when your order ships.</p>",
+            "open": false,
+            "heading_size": "medium",
+            "border_type": "bottom",
+            "collapse_icon": "carret"
+          },
+          "blocks": {}
+        },
+        "hsx_row_5": {
+          "type": "collapsible-row",
+          "settings": {
+            "heading": "Returns & order issues",
+            "content": "<p>If your order arrives damaged, leaking or incorrect, email <a href=\"mailto:support@housueioae.com\">support@housueioae.com</a> within 7 days of delivery with your order number and a photo and we'll make it right with a replacement or a refund. Change-of-mind returns are not generally accepted, subject to your rights under applicable law. See our <a href=\"/pages/return-policy\">Return Policy</a>.</p>",
+            "open": false,
+            "heading_size": "medium",
+            "border_type": "bottom",
+            "collapse_icon": "carret"
+          },
+          "blocks": {}
+        },
+        "hsx_sticky_atc": {
+          "type": "product_sticky-atc",
+          "settings": {
+            "function": "scroll_#quantity-breaks-id",
+            "button_label": "Buy now",
+            "enable_custom_btn_color": true,
+            "custom_btn_color": "#1A1A1A",
+            "desktop_show_image": true,
+            "desktop_show_title": true,
+            "desktop_rating_stars": false,
+            "desktop_show_price": true,
+            "mobile_show_image": true,
+            "mobile_show_title": true,
+            "mobile_rating_stars": false,
+            "mobile_show_price": true,
+            "mobile_full_button_width": false
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "hsx_intro",
+        "hsc_quantity",
+        "hsx_buy_buttons",
+        "hsx_assurance",
+        "hsx_row_1",
+        "hsx_row_2",
+        "hsx_row_3",
+        "hsx_row_4",
+        "hsx_row_5",
+        "hsx_sticky_atc"
+      ],
+      "settings": {
+        "enable_sticky_info": true,
+        "color_scheme": "background-1",
+        "pattern_bg": "none",
+        "media_size": "medium",
+        "media_position": "left",
+        "mobile_padding_top": 0,
+        "mobile_padding_bottom": 36,
+        "desktop_padding_top": 28,
+        "desktop_padding_bottom": 64,
+        "hsx_one_time_default": false,
+        "gallery_1": "shopify://shop_images/hsc-pink-paste-hero.jpg",
+        "gallery_2": "shopify://shop_images/hsc-pink-paste-slide-why.jpg",
+        "gallery_3": "shopify://shop_images/hsc-pink-paste-inuse-sq.jpg",
+        "gallery_4": "shopify://shop_images/hsc-pink-paste-slide-ba.jpg",
+        "gallery_5": "shopify://shop_images/hsc-pink-paste-detail-sq.jpg",
+        "gallery_6": "shopify://shop_images/hsc-pink-paste-slide-how.jpg",
+        "gallery_7": "shopify://shop_images/hsc-pink-paste-plinth.jpg",
+        "gallery_8": "shopify://shop_images/hsc-pink-paste-macro-sq.jpg",
+        "gallery_9": "shopify://shop_images/hsc-pink-paste-dream-sq.jpg",
+        "gallery_10": "shopify://shop_images/hsc-pink-paste-slide-specs.jpg",
+        "gallery_11": "shopify://shop_images/hsc-pink-paste-step2-sq.jpg",
+        "gallery_12": "shopify://shop_images/clean-12-white.png"
+      }
+    },
+    "ticker": {
+      "type": "hsx-ticker",
+      "settings": {
+        "items": "Pink cleaning paste | 100 g tub | Patch-test first | Apply gently | Wipe the residue away | Surfaces the label allows",
+        "speed": 50,
+        "size": "large"
+      }
+    },
+    "s06_problem": {
+      "type": "hsx-story",
+      "settings": {
+        "layout": "image_left",
+        "scheme": "paper",
+        "image": "shopify://shop_images/hsc-pink-paste-problem.jpg",
+        "image_ratio": "4 / 5",
+        "image_tag": "That one pan",
+        "eyebrow": "Sound familiar?",
+        "heading": "You've sprayed it twice. <em>It's still there.</em>",
+        "body": "<p>The bottom of your favourite pan. The ring around a burner. That one mark the all-purpose spray just runs straight off.</p><p>So it sits there, wash after wash, until it starts to feel like part of the kitchen.</p>",
+        "note": ""
+      },
+      "blocks": {},
+      "block_order": []
+    },
+    "s07_root_cause": {
+      "type": "hsx-story",
+      "settings": {
+        "layout": "image_right",
+        "scheme": "cream",
+        "image": "shopify://shop_images/hsc-pink-paste-macro.jpg",
+        "image_ratio": "4 / 5",
+        "image_tag": "Up close",
+        "eyebrow": "Why it happens",
+        "heading": "Some marks need <em>a different format.</em>",
+        "body": "<p>A spray is made to spread thin and wipe fast. That's perfect for everyday surfaces, and less helpful on a stubborn spot that needs the cleaner to stay put.</p><p>A paste sits exactly where you put it, so you can work one mark at a time with a damp sponge and gentle pressure.</p>",
+        "note": ""
+      },
+      "blocks": {
+        "point_1": {
+          "type": "point",
+          "settings": {
+            "title": "Read the label first",
+            "text": "The American Cleaning Institute says to always read and follow label directions on cleaning products for best results.",
+            "source_label": "American Cleaning Institute",
+            "source_url": "https://www.cleaninginstitute.org/cleaning-tips/cleaning-hard-surfaces"
+          }
+        },
+        "point_2": {
+          "type": "point",
+          "settings": {
+            "title": "Test a hidden spot",
+            "text": "ACI advises testing the surface's washability on an inconspicuous area first.",
+            "source_label": "American Cleaning Institute",
+            "source_url": "https://www.cleaninginstitute.org/cleaning-tips/cleaning-hard-surfaces"
+          }
+        }
+      },
+      "block_order": [
+        "point_1",
+        "point_2"
+      ]
+    },
+    "s08_solution": {
+      "type": "hsx-story",
+      "settings": {
+        "layout": "image_left",
+        "scheme": "paper",
+        "image": "shopify://shop_images/hsc-pink-paste-inuse.jpg",
+        "image_ratio": "4 / 5",
+        "image_tag": "Small jobs",
+        "eyebrow": "The simple fix",
+        "heading": "A paste that stays <em>where you put it.</em>",
+        "body": "<p>Our Pink Cleaning Paste comes in a compact 100 g tub. Pick up a little on a damp sponge, work it gently over the mark on a surface its label allows, then wipe or rinse the residue away.</p><p>It's made for the small, stubborn jobs between bigger cleans: the pan, the burner ring, the spot by the tap.</p>",
+        "note": "",
+        "cta_label": "Get the cleaning paste",
+        "cta_link": "#hsx-buy"
+      },
+      "blocks": {},
+      "block_order": []
+    },
+    "s09_why": {
+      "type": "hsx-mechanism",
+      "blocks": {
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "title": "Check and test",
+            "text": "Confirm on the label that the surface is allowed, then patch-test a hidden spot."
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "title": "Load the sponge",
+            "text": "Pick up a small amount of paste on the corner of a damp sponge or cloth."
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "title": "Work it gently",
+            "text": "Apply with light, even pressure. Avoid abrasive scrubbing on finishes that scratch."
+          }
+        },
+        "step_4": {
+          "type": "step",
+          "settings": {
+            "title": "Wipe it all away",
+            "text": "Rinse or wipe away every bit of residue, as the label directs."
+          }
+        },
+        "ingredient_1": {
+          "type": "ingredient",
+          "settings": {
+            "role": "Format",
+            "name": "Pink paste",
+            "text": "A paste consistency for controlled application on permitted surfaces.",
+            "key": true,
+            "image": "shopify://shop_images/hsc-pink-paste-detail-sq.jpg"
+          }
+        },
+        "ingredient_2": {
+          "type": "ingredient",
+          "settings": {
+            "role": "Size",
+            "name": "100 g tub",
+            "text": "Compact enough to keep with your everyday cleaning supplies.",
+            "key": true,
+            "image": "shopify://shop_images/hsc-pink-paste-plinth.jpg"
+          }
+        },
+        "ingredient_3": {
+          "type": "ingredient",
+          "settings": {
+            "role": "Method",
+            "name": "Damp sponge, light pressure",
+            "text": "Gentle application with a suitable accessory (not included).",
+            "key": false,
+            "image": "shopify://shop_images/hsc-pink-paste-step2-sq.jpg"
+          }
+        },
+        "ingredient_4": {
+          "type": "ingredient",
+          "settings": {
+            "role": "Finish",
+            "name": "Wipe-off residue",
+            "text": "Rinse or wipe away all residue as directed.",
+            "key": false,
+            "image": "shopify://shop_images/hsc-pink-paste-step3.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "step_1",
+        "step_2",
+        "step_3",
+        "step_4",
+        "ingredient_1",
+        "ingredient_2",
+        "ingredient_3",
+        "ingredient_4"
+      ],
+      "settings": {
+        "scheme": "cream",
+        "eyebrow": "How it works",
+        "heading": "Controlled, gentle, <em>one mark at a time.</em>",
+        "lead": "No spraying everywhere. Just the paste, a damp sponge and a little patience.",
+        "ingredients_title": "What you're getting",
+        "inci_title": "",
+        "inci": "",
+        "callout": "<p><strong>Know its limits:</strong> not for delicate finishes unless the label explicitly allows them. Always patch-test first, and some marks may need more than one gentle go, or may not lift at all.</p>",
+        "cta_label": "Get the cleaning paste",
+        "cta_link": "#hsx-buy",
+        "cta_aside": "$29.99 each · one simple price · no subscription"
+      }
+    },
+    "s10_benefits": {
+      "type": "hsx-benefits",
+      "blocks": {
+        "benefit_1": {
+          "type": "benefit",
+          "settings": {
+            "icon": "drop",
+            "title": "Stays put",
+            "text": "A paste sits on the mark instead of running off it."
+          }
+        },
+        "benefit_2": {
+          "type": "benefit",
+          "settings": {
+            "icon": "shield",
+            "title": "Controlled",
+            "text": "Work one spot at a time, with the pressure you choose."
+          }
+        },
+        "benefit_3": {
+          "type": "benefit",
+          "settings": {
+            "icon": "heart",
+            "title": "Gentle method",
+            "text": "A damp sponge and light pressure, not harsh scrubbing."
+          }
+        },
+        "benefit_4": {
+          "type": "benefit",
+          "settings": {
+            "icon": "flask",
+            "title": "Label-led",
+            "text": "Use it on the surfaces its label allows, after a patch test."
+          }
+        },
+        "benefit_5": {
+          "type": "benefit",
+          "settings": {
+            "icon": "gift",
+            "title": "Compact tub",
+            "text": "100 g that fits in a drawer, under the sink or in a caddy."
+          }
+        },
+        "benefit_6": {
+          "type": "benefit",
+          "settings": {
+            "icon": "clock",
+            "title": "Quick touch-ups",
+            "text": "For the small jobs between bigger cleans."
+          }
+        }
+      },
+      "block_order": [
+        "benefit_1",
+        "benefit_2",
+        "benefit_3",
+        "benefit_4",
+        "benefit_5",
+        "benefit_6"
+      ],
+      "settings": {
+        "scheme": "yellow",
+        "eyebrow": "Why you'll like it",
+        "heading": "The stubborn-spot tool <em>your cupboard is missing.</em>",
+        "lead": "What a paste adds to your cleaning routine.",
+        "cta_label": "Get the cleaning paste",
+        "cta_link": "#hsx-buy"
+      }
+    },
+    "s11_before_after": {
+      "type": "hsx-before-after",
+      "settings": {
+        "scheme": "paper",
+        "eyebrow": "Before & after",
+        "heading": "From baked-on ring <em>to clean steel.</em>",
+        "before_image": "shopify://shop_images/hsc-pink-paste-before.jpg",
+        "before_label": "Before",
+        "before_title": "A burnt-on grease ring",
+        "before_text": "A stainless-steel burner with a ring of baked-on grease and dark spots.",
+        "after_image": "shopify://shop_images/hsc-pink-paste-after.jpg",
+        "after_label": "After",
+        "after_title": "Same burner, cleaned",
+        "after_text": "What a gentle paste clean aims for. Illustrative photos; results vary with the surface, the mark and how long it's been there.",
+        "cta_label": "Try it on your stove",
+        "cta_link": "#hsx-buy"
+      }
+    },
+    "s12_how_to": {
+      "type": "hsx-steps",
+      "blocks": {
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/hsc-pink-paste-step1.jpg",
+            "time": "First",
+            "title": "Patch-test",
+            "text": "Dab a little paste on a hidden spot of the same surface and wipe it off before doing the rest."
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/hsc-pink-paste-step2.jpg",
+            "time": "Then",
+            "title": "Apply gently",
+            "text": "Pick up a small amount on a damp sponge and work it over the mark with light pressure."
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/hsc-pink-paste-step3.jpg",
+            "time": "Finally",
+            "title": "Wipe it away",
+            "text": "Rinse or wipe away all the residue with a damp cloth, as the label directs."
+          }
+        }
+      },
+      "block_order": [
+        "step_1",
+        "step_2",
+        "step_3"
+      ],
+      "settings": {
+        "scheme": "cream",
+        "eyebrow": "How to use",
+        "heading": "Test. Apply. <em>Wipe.</em>",
+        "lead": "Check the label for permitted surfaces before you start.",
+        "tips": "Read the label first | Patch-test every new surface | Avoid abrasive pads on finishes that scratch | Close the lid and store out of children's reach",
+        "cta_label": "Get the cleaning paste",
+        "cta_link": "#hsx-buy"
+      }
+    },
+    "s13_compare": {
+      "type": "hsx-compare",
+      "blocks": {
+        "row_1": {
+          "type": "row",
+          "settings": {
+            "label": "Stays on one spot",
+            "v1": "no",
+            "v2": "Partly",
+            "v3": "no",
+            "v4": "yes"
+          }
+        },
+        "row_2": {
+          "type": "row",
+          "settings": {
+            "label": "Controlled amount",
+            "v1": "Partly",
+            "v2": "no",
+            "v3": "no",
+            "v4": "yes"
+          }
+        },
+        "row_3": {
+          "type": "row",
+          "settings": {
+            "label": "Gentle method",
+            "v1": "yes",
+            "v2": "no",
+            "v3": "no",
+            "v4": "yes"
+          }
+        },
+        "row_4": {
+          "type": "row",
+          "settings": {
+            "label": "Quick everyday wipe-downs",
+            "v1": "yes",
+            "v2": "no",
+            "v3": "no",
+            "v4": "no"
+          }
+        },
+        "row_5": {
+          "type": "row",
+          "settings": {
+            "label": "Patch-test first",
+            "v1": "Advised",
+            "v2": "Advised",
+            "v3": "Advised",
+            "v4": "Always"
+          }
+        }
+      },
+      "block_order": [
+        "row_1",
+        "row_2",
+        "row_3",
+        "row_4",
+        "row_5"
+      ],
+      "settings": {
+        "scheme": "paper",
+        "eyebrow": "Compared",
+        "heading": "Where a cleaning paste <em>fits in.</em>",
+        "lead": "Every option has its place. Here's an honest look.",
+        "col_1": "All-purpose spray",
+        "col_2": "Scouring powder",
+        "col_3": "Steel wool",
+        "col_4": "Pink Cleaning Paste",
+        "col_4_image": "shopify://shop_images/clean-12-white.png",
+        "us_first": true,
+        "swipe_hint": "Swipe to compare →",
+        "footnote": "<p><strong>Keep your spray:</strong> it's the right tool for everyday wipe-downs. The paste is for the stubborn spots in between. And steel wool can scratch many finishes, so check first.</p>"
+      }
+    },
+    "s14_experts": {
+      "type": "hsx-story",
+      "settings": {
+        "layout": "image_left",
+        "scheme": "cream",
+        "image": "shopify://shop_images/hsc-pink-paste-step1.jpg",
+        "image_ratio": "4 / 5",
+        "image_tag": "Test first",
+        "eyebrow": "What the experts say",
+        "heading": "Good cleaning <em>starts with the label.</em>",
+        "body": "<p>The American Cleaning Institute's advice for hard surfaces comes down to four habits, and our directions follow all four.</p>",
+        "note": "None of these sources tested, reviewed or endorsed our product. We quote them for the facts behind the problem it's designed for."
+      },
+      "blocks": {
+        "point_1": {
+          "type": "point",
+          "settings": {
+            "title": "Read the label first",
+            "text": "ACI says to always read and follow label directions on cleaning products for best results.",
+            "source_label": "American Cleaning Institute",
+            "source_url": "https://www.cleaninginstitute.org/cleaning-tips/cleaning-hard-surfaces"
+          }
+        },
+        "point_2": {
+          "type": "point",
+          "settings": {
+            "title": "Test an inconspicuous area",
+            "text": "ACI advises testing a surface's washability on an inconspicuous area first.",
+            "source_label": "American Cleaning Institute",
+            "source_url": "https://www.cleaninginstitute.org/cleaning-tips/cleaning-hard-surfaces"
+          }
+        },
+        "point_3": {
+          "type": "point",
+          "settings": {
+            "title": "Go easy with abrasives",
+            "text": "ACI warns that abrasive cleansers and pads can scratch, discolour or dull some surfaces, such as fibreglass fixtures.",
+            "source_label": "American Cleaning Institute",
+            "source_url": "https://www.cleaninginstitute.org/cleaning-tips/cleaning-hard-surfaces"
+          }
+        },
+        "point_4": {
+          "type": "point",
+          "settings": {
+            "title": "Close it and store it safely",
+            "text": "ACI says to close containers properly and store them out of sight and reach of children and pets.",
+            "source_label": "American Cleaning Institute",
+            "source_url": "https://www.cleaninginstitute.org/understanding-products/ingredients/cleaning-product-safety"
+          }
+        }
+      },
+      "block_order": [
+        "point_1",
+        "point_2",
+        "point_3",
+        "point_4"
+      ]
+    },
+    "s15_facts": {
+      "type": "hsx-proof",
+      "blocks": {
+        "fact_1": {
+          "type": "fact",
+          "settings": {
+            "label": "What it is",
+            "value": "Pink cleaning paste for household surfaces its label allows"
+          }
+        },
+        "fact_2": {
+          "type": "fact",
+          "settings": {
+            "label": "Net content",
+            "value": "100 g"
+          }
+        },
+        "fact_3": {
+          "type": "fact",
+          "settings": {
+            "label": "Format",
+            "value": "Paste"
+          }
+        },
+        "fact_4": {
+          "type": "fact",
+          "settings": {
+            "label": "Colour",
+            "value": "Pink"
+          }
+        },
+        "fact_5": {
+          "type": "fact",
+          "settings": {
+            "label": "In the box",
+            "value": "1 tub per unit. Sponge and cloth not included"
+          }
+        },
+        "fact_6": {
+          "type": "fact",
+          "settings": {
+            "label": "Directions",
+            "value": "Patch-test, apply gently, rinse or wipe away residue"
+          }
+        },
+        "fact_7": {
+          "type": "fact",
+          "settings": {
+            "label": "Not for",
+            "value": "Delicate finishes, unless the label explicitly allows them"
+          }
+        },
+        "fact_8": {
+          "type": "fact",
+          "settings": {
+            "label": "Shipping",
+            "value": "1–3 business days to process + an estimated 10–20 business days in transit"
+          }
+        },
+        "fact_9": {
+          "type": "fact",
+          "settings": {
+            "label": "Who we are",
+            "value": "HONGKONG CLOUDSAIL TECHNOLOGY CO., LIMITED · support@housueioae.com · +1 (507) 650-6299"
+          }
+        }
+      },
+      "block_order": [
+        "fact_1",
+        "fact_2",
+        "fact_3",
+        "fact_4",
+        "fact_5",
+        "fact_6",
+        "fact_7",
+        "fact_8",
+        "fact_9"
+      ],
+      "settings": {
+        "scheme": "paper",
+        "image": "shopify://shop_images/hsc-pink-paste-plinth.jpg",
+        "eyebrow": "Product facts",
+        "heading": "Nothing hidden. <em>Here's exactly what you get.</em>",
+        "lead": "Everything to check before it goes near your surfaces, and who you're buying from."
+      }
+    },
+    "s16_reviews": {
+      "type": "hsx-story",
+      "settings": {
+        "layout": "image_left",
+        "scheme": "cream",
+        "image": "shopify://shop_images/hsc-pink-paste-detail-sq.jpg",
+        "image_ratio": "1 / 1",
+        "image_tag": "Honest by default",
+        "eyebrow": "Reviews",
+        "heading": "No reviews yet. <em>We won't invent them.</em>",
+        "body": "<p>The Pink Cleaning Paste is new in our range, so there are no customer reviews to show you yet. We'd rather show you nothing than invent them.</p><p>Bought one? Email us how it went, good or bad. Real feedback is how we decide what stays in the range.</p>",
+        "note": "We'll only ever show reviews from real customers, with their permission.",
+        "cta_label": "Email us your feedback",
+        "cta_link": "mailto:support@housueioae.com"
+      },
+      "blocks": {},
+      "block_order": []
+    },
+    "s17_dream": {
+      "type": "hsx-story",
+      "settings": {
+        "layout": "image_right",
+        "scheme": "ink",
+        "image": "shopify://shop_images/hsc-pink-paste-dream-sq.jpg",
+        "image_ratio": "1 / 1",
+        "image_tag": "Sunday",
+        "eyebrow": "Picture this",
+        "heading": "A Sunday morning <em>in a kitchen you like.</em>",
+        "body": "<p>Coffee brewing, the stove looking the way it did when you moved in, nothing nagging at the corner of your eye.</p><p>Not a show kitchen. Just one where the stubborn spots don't stay forever.</p>",
+        "note": "",
+        "cta_label": "Get the cleaning paste",
+        "cta_link": "#hsx-buy",
+        "cta_style": "yellow"
+      },
+      "blocks": {},
+      "block_order": []
+    },
+    "s18_kit": {
+      "type": "hsx-kit",
+      "blocks": {
+        "bonus_1": {
+          "type": "bonus",
+          "settings": {
+            "image": "shopify://shop_images/clean-12-white.png",
+            "tier": "In the box",
+            "solves": "The paste itself",
+            "name": "1 × Pink Cleaning Paste per unit",
+            "text": "A 100 g tub of pink cleaning paste with a screw-top lid. Use it with your own damp sponge or cloth.",
+            "mystery": false
+          }
+        },
+        "bonus_2": {
+          "type": "bonus",
+          "settings": {
+            "image": "shopify://shop_images/hsc-pink-paste-detail-sq.jpg",
+            "tier": "Every order",
+            "solves": "For “am I doing this right?”",
+            "name": "Real help by email",
+            "text": "Questions about fit, use or your order? Email support@housueioae.com and a real person on our team answers.",
+            "mystery": false
+          }
+        },
+        "bonus_3": {
+          "type": "bonus",
+          "settings": {
+            "image": "shopify://shop_images/hsc-pink-paste-plinth.jpg",
+            "tier": "Every order",
+            "solves": "For “what if it arrives broken?”",
+            "name": "The Make-It-Right Promise",
+            "text": "Arrives damaged, leaking or wrong? Email a photo within 7 days of delivery and we'll replace or refund it.",
+            "mystery": false
+          }
+        }
+      },
+      "block_order": [
+        "bonus_1",
+        "bonus_2",
+        "bonus_3"
+      ],
+      "settings": {
+        "scheme": "yellow",
+        "eyebrow": "What you get",
+        "heading": "Exactly what's in your order. <em>Nothing hidden.</em>",
+        "lead": "No upsells behind the button and no surprise add-ons. Here's everything your order includes.",
+        "note": "Only the items listed are included. Props in our photos are not.",
+        "cta_label": "Choose your quantity",
+        "cta_link": "#hsx-buy"
+      }
+    },
+    "s19_offer": {
+      "type": "hsc-offer",
+      "blocks": {
+        "offer_1": {
+          "type": "offer",
+          "settings": {
+            "quantity": 1,
+            "image": "shopify://shop_images/hsc-pink-paste-qty1.jpg",
+            "badge": "",
+            "title": "1 tub",
+            "subtitle": "Start with one",
+            "points": "1 × 100 g pink cleaning paste | Patch-test, apply, wipe",
+            "button_label": "Get 1 tub",
+            "featured": false
+          }
+        },
+        "offer_2": {
+          "type": "offer",
+          "settings": {
+            "quantity": 2,
+            "image": "shopify://shop_images/hsc-pink-paste-qty2.jpg",
+            "badge": "Kitchen + bath",
+            "title": "2 tubs",
+            "subtitle": "One per room",
+            "points": "2 × 100 g | One in the kitchen, one in the bathroom",
+            "button_label": "Get 2 tubs",
+            "featured": true
+          }
+        },
+        "offer_3": {
+          "type": "offer",
+          "settings": {
+            "quantity": 3,
+            "image": "shopify://shop_images/hsc-pink-paste-qty3.jpg",
+            "badge": "",
+            "title": "3 tubs",
+            "subtitle": "One for every room",
+            "points": "3 × 100 g | Kitchen, bathroom and utility",
+            "button_label": "Get 3 tubs",
+            "featured": false
+          }
+        }
+      },
+      "block_order": [
+        "offer_1",
+        "offer_2",
+        "offer_3"
+      ],
+      "settings": {
+        "scheme": "cream",
+        "checkout_mode": "pick",
+        "eyebrow": "Choose your quantity",
+        "heading": "Ready for <em>those stubborn spots?</em>",
+        "lead": "One tub to start, or one for each room you clean. The same price per tub, whatever you choose.",
+        "processing_min": 1,
+        "processing_max": 3,
+        "transit_min": 10,
+        "transit_max": 20,
+        "step_1_title": "Order today",
+        "step_1_text": "Choose how many and check out securely.",
+        "step_2_text": "We pack and dispatch your order.",
+        "step_3_text": "Estimated delivery window after dispatch.",
+        "urgency": "<p><strong>Plan ahead:</strong> delivery takes a few weeks, so if you'd like a tub for each room, add them now.</p>"
+      }
+    },
+    "s20_promise": {
+      "type": "hsx-guarantee",
+      "blocks": {
+        "point_1": {
+          "type": "point",
+          "settings": {
+            "title": "The Make-It-Right Promise",
+            "text": "Arrives damaged, leaking or wrong? Email a photo within 7 days of delivery and we'll make it right with a replacement or a refund."
+          }
+        },
+        "point_2": {
+          "type": "point",
+          "settings": {
+            "title": "The Ask-First Promise",
+            "text": "Not sure it suits your surface? Email us what it's made of before you order and we'll give you an honest answer."
+          }
+        },
+        "point_3": {
+          "type": "point",
+          "settings": {
+            "title": "Questions first?",
+            "text": "Real answers at support@housueioae.com or +1 (507) 650-6299."
+          }
+        }
+      },
+      "block_order": [
+        "point_1",
+        "point_2",
+        "point_3"
+      ],
+      "settings": {
+        "scheme": "yellow",
+        "seal_text": "Promises we keep",
+        "eyebrow": "Our promise",
+        "heading": "Promises we'll <em>actually keep.</em>",
+        "body": "<p>Plenty of brands bury their promises in small print. We'd rather make a few we can keep every time, and tell you plainly what they cover.</p><p>Not sure it's right for your home? Ask us before you order. We'll give you an honest answer, even if that answer is \"not this one.\"</p>"
+      }
+    },
+    "s21_scarcity": {
+      "type": "hsx-story",
+      "settings": {
+        "layout": "image_right",
+        "scheme": "paper",
+        "image": "shopify://shop_images/hsc-pink-paste-hero.jpg",
+        "image_ratio": "16 / 10",
+        "image_tag": "Weekend",
+        "eyebrow": "What's actually scarce",
+        "heading": "Not cleaning paste. <em>Your weekend.</em>",
+        "body": "<p>Every Saturday spent scrubbing the same pan is a Saturday you don't get back.</p><p>Keep the right tool for the stubborn spots, and get on with your day.</p>",
+        "note": "",
+        "cta_label": "Get the cleaning paste",
+        "cta_link": "#hsx-buy"
+      },
+      "blocks": {},
+      "block_order": []
+    },
+    "s22_faq": {
+      "type": "hsx-faq",
+      "blocks": {
+        "q_1": {
+          "type": "question",
+          "settings": {
+            "question": "Can I use it on delicate finishes?",
+            "answer": "Avoid delicate finishes unless the label explicitly permits them. Always patch-test a hidden spot first."
+          }
+        },
+        "q_2": {
+          "type": "question",
+          "settings": {
+            "question": "Is a sponge included?",
+            "answer": "No. Each unit is one 100 g tub. Sponges, cloths and display props in the photos are not included."
+          }
+        },
+        "q_3": {
+          "type": "question",
+          "settings": {
+            "question": "Do I need to remove the residue?",
+            "answer": "Yes. Rinse or wipe away all residue according to the label."
+          }
+        },
+        "q_4": {
+          "type": "question",
+          "settings": {
+            "question": "Can I scrub hard with it?",
+            "answer": "No. Apply it gently with light pressure. Abrasive scrubbing can scratch, discolour or dull some finishes."
+          }
+        },
+        "q_5": {
+          "type": "question",
+          "settings": {
+            "question": "Will it remove every mark?",
+            "answer": "No cleaner can promise that. Results depend on the surface, the mark and how long it's been there."
+          }
+        },
+        "q_6": {
+          "type": "question",
+          "settings": {
+            "question": "What's included?",
+            "answer": "1 tub of pink cleaning paste, 100 g, per unit. Accessories and display props are not included."
+          }
+        },
+        "q_7": {
+          "type": "question",
+          "settings": {
+            "question": "When will my order arrive?",
+            "answer": "Processing normally takes 1–3 business days, followed by an estimated 10–20 business days in transit. Destinations, shipping charges and final delivery details are shown at checkout."
+          }
+        },
+        "q_8": {
+          "type": "question",
+          "settings": {
+            "question": "What if my order arrives damaged or incorrect?",
+            "answer": "Email <a href=\"mailto:support@housueioae.com\">support@housueioae.com</a> within 7 days of delivery with your order number and a photo, before returning anything, and we'll make it right with a replacement or a refund. Change-of-mind returns are not generally accepted, subject to your rights under applicable law."
+          }
+        }
+      },
+      "block_order": [
+        "q_1",
+        "q_2",
+        "q_3",
+        "q_4",
+        "q_5",
+        "q_6",
+        "q_7",
+        "q_8"
+      ],
+      "settings": {
+        "scheme": "cream",
+        "eyebrow": "Honest answers",
+        "heading": "Questions people <em>ask us first.</em>",
+        "lead": "Still unsure? Email support@housueioae.com. We'd rather answer honestly than sell you the wrong thing.",
+        "image": "shopify://shop_images/hsc-pink-paste-step3.jpg",
+        "image_tag": "Ask us anything",
+        "open_first": true,
+        "schema_markup": true
+      }
+    },
+    "s23_support": {
+      "type": "hsx-support",
+      "settings": {
+        "scheme": "paper",
+        "image": "shopify://shop_images/hsc-pink-paste-inuse-sq.jpg",
+        "image_tag": "Real people",
+        "eyebrow": "Real people, real answers",
+        "heading": "Questions about your order or how to use it? <em>Talk to us.</em>",
+        "body": "<p>Email or call and a real person on our team will help: before you order, while it's on the way, or once it's part of your routine.</p>",
+        "email": "support@housueioae.com",
+        "phone": "+1 (507) 650-6299",
+        "cta_label": "Back to the offer",
+        "cta_link": "#hsx-buy",
+        "legal": "<p>HONGKONG CLOUDSAIL TECHNOLOGY CO., LIMITED<br>ROOM22, 11/F, CHINA UNITED PLAZA, 1008 TAI NAN WEST STREET, LAI CHI KOK, HONG KONG</p>"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "ticker",
+    "s06_problem",
+    "s07_root_cause",
+    "s08_solution",
+    "s09_why",
+    "s10_benefits",
+    "s11_before_after",
+    "s12_how_to",
+    "s13_compare",
+    "s14_experts",
+    "s15_facts",
+    "s16_reviews",
+    "s17_dream",
+    "s18_kit",
+    "s19_offer",
+    "s20_promise",
+    "s21_scarcity",
+    "s22_faq",
+    "s23_support"
+  ]
+}

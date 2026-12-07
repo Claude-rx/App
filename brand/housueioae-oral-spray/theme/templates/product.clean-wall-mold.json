@@ -1,0 +1,1097 @@
+{
+  "sections": {
+    "main": {
+      "type": "hsx-main-product",
+      "blocks": {
+        "hsx_intro": {
+          "type": "hsx-pdp-intro",
+          "settings": {
+            "show_rating": false,
+            "rating_link": "#hsx-buy",
+            "eyebrow": "Housueioae <span>·</span> Wall Mold Stain Remover <span>·</span> 500 ml",
+            "headline": "Black stains in the corner? <em>Treat the marks, then fix the damp.</em>",
+            "as_h1": true,
+            "summary": "<p>A liquid spray cleaner for visible mold-related staining on wall surfaces its label allows. Patch-test, open a window, gear up as the label directs, spray the stain, wipe as directed. Then deal with the moisture behind it.</p>",
+            "promise": "<strong>Our promise:</strong> damaged, leaking or wrong? Send a photo within 7 days of delivery and we'll make it right.",
+            "honest_note": "",
+            "laurel_badge": "500 ml|spray",
+            "laurel_text": "The EPA's first rule for mold is moisture control. Here's what the EPA and CDC advise, and where our spray fits.",
+            "laurel_link_label": "See what the experts say",
+            "laurel_target": "s14_experts",
+            "benefit_1": "<strong>Made for visible staining</strong> on compatible wall surfaces",
+            "benefit_2": "<strong>500 ml bottle</strong> with a spray head for targeted application",
+            "benefit_3": "<strong>Label-led:</strong> ventilation, protection, dose and contact time",
+            "benefit_4": "<strong>Patch-test first</strong>, especially on painted finishes",
+            "benefit_5": "<strong>Honest scope:</strong> it treats the stain; leaks and condensation need fixing separately"
+          },
+          "blocks": {}
+        },
+        "hsc_quantity": {
+          "type": "product_quantity-selector",
+          "settings": {
+            "full_width_classic": false,
+            "enable_quantity_discounts": true,
+            "headline": "HOW MANY BOTTLES?",
+            "style": "normal",
+            "preselected": "option_1",
+            "update_pdp_prices": true,
+            "prices_layout": "price-first-vertical",
+            "display_selected_indicator": true,
+            "border_radius": 16,
+            "border_width": 2,
+            "colors": "theme",
+            "color_scheme": "accent-1",
+            "accent_color": "accent-1",
+            "enable_variant_selectors": false,
+            "update_prices": true,
+            "skip_unavailable": false,
+            "hide_pickers_overlay": true,
+            "indicator_top": true,
+            "scroll_media_gallery": false,
+            "image_width": 70,
+            "vertical_items_align": "center",
+            "space_images": true,
+            "vertical_images_position": "top",
+            "margin_top": 21,
+            "margin_bottom": 12,
+            "option_1_quantity": 1,
+            "option_1_percentage_off_text": "0",
+            "option_1_fixed_amount_off": "0",
+            "option_1_compare_price": "price",
+            "option_1_image": "shopify://shop_images/hsc-wall-mold-qty1.jpg",
+            "option_1_badge": "",
+            "option_1_badge_style": "1",
+            "option_1_badge_color": "accent-2",
+            "option_1_label": "<strong>1 bottle</strong>",
+            "option_1_benefit": "",
+            "option_1_caption": "One room to treat",
+            "option_1_price_text": "<strong>[price]</strong>",
+            "option_1_compare_price_text": "",
+            "option_2_quantity": 2,
+            "option_2_percentage_off_text": "0",
+            "option_2_fixed_amount_off": "0",
+            "option_2_compare_price": "price",
+            "option_2_image": "shopify://shop_images/hsc-wall-mold-qty2.jpg",
+            "option_2_badge": "TWO ROOMS",
+            "option_2_badge_style": "1",
+            "option_2_badge_color": "accent-2",
+            "option_2_label": "<strong>2 bottles</strong>",
+            "option_2_benefit": "",
+            "option_2_caption": "Bathroom + bedroom",
+            "option_2_price_text": "<strong>[price]</strong>",
+            "option_2_compare_price_text": "",
+            "option_3_quantity": 3,
+            "option_3_percentage_off_text": "0",
+            "option_3_fixed_amount_off": "0",
+            "option_3_compare_price": "price",
+            "option_3_image": "shopify://shop_images/hsc-wall-mold-qty3.jpg",
+            "option_3_badge": "",
+            "option_3_badge_style": "1",
+            "option_3_badge_color": "accent-2",
+            "option_3_label": "<strong>3 bottles</strong>",
+            "option_3_benefit": "",
+            "option_3_caption": "The whole house",
+            "option_3_price_text": "<strong>[price]</strong>",
+            "option_3_compare_price_text": "",
+            "option_4_quantity": 0
+          },
+          "blocks": {}
+        },
+        "hsx_buy_buttons": {
+          "type": "product_buy-buttons",
+          "settings": {
+            "show_dynamic_checkout": false,
+            "skip_cart": false,
+            "uppercase_text": false,
+            "atc_custom_label": "Add to cart",
+            "display_price": true,
+            "price_position": "right",
+            "price_separator": "•",
+            "enable_custom_color": true,
+            "custom_color": "#1A1A1A",
+            "custom_text_color": "#FFFFFF",
+            "enable_secondary_btn": false,
+            "margin_top": 15,
+            "margin_bottom": 15
+          },
+          "blocks": {}
+        },
+        "hsx_assurance": {
+          "type": "hsx-pdp-assurance",
+          "settings": {
+            "line_1": "Ships in 1–3 business days, then an estimated 10–20 business days in transit",
+            "line_4": "One simple price per item. No subscription to cancel",
+            "line_2": "Arrived damaged, leaking or wrong? We'll make it right",
+            "line_3": "Questions before you buy? <a href=\"mailto:support@housueioae.com\">support@housueioae.com</a>"
+          },
+          "blocks": {}
+        },
+        "hsx_row_1": {
+          "type": "collapsible-row",
+          "settings": {
+            "heading": "Specifications",
+            "content": "<p>Format: liquid spray. Volume: 500 ml. Package includes: 1 bottle and spray head.</p>",
+            "open": false,
+            "heading_size": "medium",
+            "border_type": "bottom",
+            "collapse_icon": "carret"
+          },
+          "blocks": {}
+        },
+        "hsx_row_2": {
+          "type": "collapsible-row",
+          "settings": {
+            "heading": "How to use",
+            "content": "<p>Confirm on the label that your wall surface is compatible and patch-test a concealed area. Open windows and wear the protection the label lists. Apply the stated dose to the stained area and allow the labelled contact time. Complete the cleanup directions on the label.</p>",
+            "open": false,
+            "heading_size": "medium",
+            "border_type": "bottom",
+            "collapse_icon": "carret"
+          },
+          "blocks": {}
+        },
+        "hsx_row_3": {
+          "type": "collapsible-row",
+          "settings": {
+            "heading": "Safety",
+            "content": "<p>Never mix with bleach, ammonia or any other cleaning product. Keep the bottle away from children and pets. Address leaks, condensation or other moisture sources separately.</p>",
+            "open": false,
+            "heading_size": "medium",
+            "border_type": "bottom",
+            "collapse_icon": "carret"
+          },
+          "blocks": {}
+        },
+        "hsx_row_4": {
+          "type": "collapsible-row",
+          "settings": {
+            "heading": "Shipping & delivery",
+            "content": "<p>Orders are processed in 1–3 business days, then take an estimated 10–20 business days in transit. Destinations, shipping charges and final delivery details are shown at checkout. See our <a href=\"/pages/shipping-policy\">Shipping Policy</a>. We'll email you when your order ships.</p>",
+            "open": false,
+            "heading_size": "medium",
+            "border_type": "bottom",
+            "collapse_icon": "carret"
+          },
+          "blocks": {}
+        },
+        "hsx_row_5": {
+          "type": "collapsible-row",
+          "settings": {
+            "heading": "Returns & order issues",
+            "content": "<p>If your order arrives damaged, leaking or incorrect, email <a href=\"mailto:support@housueioae.com\">support@housueioae.com</a> within 7 days of delivery with your order number and a photo and we'll make it right with a replacement or a refund. Change-of-mind returns are not generally accepted, subject to your rights under applicable law. See our <a href=\"/pages/return-policy\">Return Policy</a>.</p>",
+            "open": false,
+            "heading_size": "medium",
+            "border_type": "bottom",
+            "collapse_icon": "carret"
+          },
+          "blocks": {}
+        },
+        "hsx_sticky_atc": {
+          "type": "product_sticky-atc",
+          "settings": {
+            "function": "scroll_#quantity-breaks-id",
+            "button_label": "Buy now",
+            "enable_custom_btn_color": true,
+            "custom_btn_color": "#1A1A1A",
+            "desktop_show_image": true,
+            "desktop_show_title": true,
+            "desktop_rating_stars": false,
+            "desktop_show_price": true,
+            "mobile_show_image": true,
+            "mobile_show_title": true,
+            "mobile_rating_stars": false,
+            "mobile_show_price": true,
+            "mobile_full_button_width": false
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "hsx_intro",
+        "hsc_quantity",
+        "hsx_buy_buttons",
+        "hsx_assurance",
+        "hsx_row_1",
+        "hsx_row_2",
+        "hsx_row_3",
+        "hsx_row_4",
+        "hsx_row_5",
+        "hsx_sticky_atc"
+      ],
+      "settings": {
+        "enable_sticky_info": true,
+        "color_scheme": "background-1",
+        "pattern_bg": "none",
+        "media_size": "medium",
+        "media_position": "left",
+        "mobile_padding_top": 0,
+        "mobile_padding_bottom": 36,
+        "desktop_padding_top": 28,
+        "desktop_padding_bottom": 64,
+        "hsx_one_time_default": false,
+        "gallery_1": "shopify://shop_images/hsc-wall-mold-hero.jpg",
+        "gallery_2": "shopify://shop_images/hsc-wall-mold-slide-why.jpg",
+        "gallery_3": "shopify://shop_images/hsc-wall-mold-inuse-sq.jpg",
+        "gallery_4": "shopify://shop_images/hsc-wall-mold-slide-ba.jpg",
+        "gallery_5": "shopify://shop_images/hsc-wall-mold-detail-sq.jpg",
+        "gallery_6": "shopify://shop_images/hsc-wall-mold-slide-how.jpg",
+        "gallery_7": "shopify://shop_images/hsc-wall-mold-plinth.jpg",
+        "gallery_8": "shopify://shop_images/hsc-wall-mold-macro-sq.jpg",
+        "gallery_9": "shopify://shop_images/hsc-wall-mold-dream-sq.jpg",
+        "gallery_10": "shopify://shop_images/hsc-wall-mold-slide-specs.jpg",
+        "gallery_11": "shopify://shop_images/hsc-wall-mold-step2-sq.jpg",
+        "gallery_12": "shopify://shop_images/clean-20-white.png"
+      }
+    },
+    "ticker": {
+      "type": "hsx-ticker",
+      "settings": {
+        "items": "Wall stain spray | 500 ml | For visible mold-related staining | Patch-test first | Open a window | Fix the damp too",
+        "speed": 50,
+        "size": "large"
+      }
+    },
+    "s06_problem": {
+      "type": "hsx-story",
+      "settings": {
+        "layout": "image_left",
+        "scheme": "paper",
+        "image": "shopify://shop_images/hsc-wall-mold-problem.jpg",
+        "image_ratio": "4 / 5",
+        "image_tag": "That corner",
+        "eyebrow": "Sound familiar?",
+        "heading": "You look up in the shower <em>and there it is again.</em>",
+        "body": "<p>Black spots creeping across the ceiling corner, the edge of the window frame, behind the wardrobe on the outside wall.</p><p>You clean the room every week, and the stain still makes it look grubby.</p>",
+        "note": ""
+      },
+      "blocks": {},
+      "block_order": []
+    },
+    "s07_root_cause": {
+      "type": "hsx-story",
+      "settings": {
+        "layout": "image_right",
+        "scheme": "cream",
+        "image": "shopify://shop_images/hsc-wall-mold-macro.jpg",
+        "image_ratio": "4 / 5",
+        "image_tag": "Up close",
+        "eyebrow": "Why it happens",
+        "heading": "Damp comes first. <em>The stain shows up after.</em>",
+        "body": "<p>Showers, cooking, drying laundry and cold outside walls all add moisture. Where it lingers, on window frames and in corners, mold can grow and leave dark staining behind.</p><p>That's why the stain is only half the job. The other half is the damp.</p>",
+        "note": ""
+      },
+      "blocks": {
+        "point_1": {
+          "type": "point",
+          "settings": {
+            "title": "Moisture control is the key",
+            "text": "The EPA says the key to mold control is moisture control.",
+            "source_label": "EPA",
+            "source_url": "https://www.epa.gov/sites/default/files/2016-10/documents/moldguide12.pdf"
+          }
+        },
+        "point_2": {
+          "type": "point",
+          "settings": {
+            "title": "Watch the humidity",
+            "text": "The EPA advises keeping indoor humidity below 60%, ideally between 30% and 50%.",
+            "source_label": "EPA",
+            "source_url": "https://www.epa.gov/sites/default/files/2016-10/documents/moldguide12.pdf"
+          }
+        }
+      },
+      "block_order": [
+        "point_1",
+        "point_2"
+      ]
+    },
+    "s08_solution": {
+      "type": "hsx-story",
+      "settings": {
+        "layout": "image_left",
+        "scheme": "paper",
+        "image": "shopify://shop_images/hsc-wall-mold-inuse.jpg",
+        "image_ratio": "4 / 5",
+        "image_tag": "Gear on",
+        "eyebrow": "The simple fix",
+        "heading": "A spray for the stain. <em>A plan for the damp.</em>",
+        "body": "<p>Our Wall Mold Stain Remover is a 500 ml liquid spray with a spray head, made for visible mold-related staining on wall surfaces its label allows. Patch-test, open a window, wear the protection on the label and apply it to the stained area.</p><p>Then tackle the moisture: ventilate after showers, fix leaks and keep the humidity down. The spray takes care of the marks; the damp needs its own fix.</p>",
+        "note": "",
+        "cta_label": "Get the stain remover",
+        "cta_link": "#hsx-buy"
+      },
+      "blocks": {},
+      "block_order": []
+    },
+    "s09_why": {
+      "type": "hsx-mechanism",
+      "blocks": {
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "title": "Check the surface",
+            "text": "Confirm the wall is a surface the label allows, then patch-test a hidden spot."
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "title": "Ventilate and protect",
+            "text": "Open windows and put on the protection the label lists."
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "title": "Spray the stain",
+            "text": "Apply the stated dose to the visibly stained area only."
+          }
+        },
+        "step_4": {
+          "type": "step",
+          "settings": {
+            "title": "Wait, then clean up",
+            "text": "Allow the labelled contact time, then follow the cleanup directions."
+          }
+        },
+        "ingredient_1": {
+          "type": "ingredient",
+          "settings": {
+            "role": "Format",
+            "name": "Liquid spray",
+            "text": "For visible mold-related staining on compatible wall surfaces.",
+            "key": true,
+            "image": "shopify://shop_images/hsc-wall-mold-detail-sq.jpg"
+          }
+        },
+        "ingredient_2": {
+          "type": "ingredient",
+          "settings": {
+            "role": "Size",
+            "name": "500 ml bottle",
+            "text": "With a spray head for targeted application on selected areas.",
+            "key": true,
+            "image": "shopify://shop_images/hsc-wall-mold-plinth.jpg"
+          }
+        },
+        "ingredient_3": {
+          "type": "ingredient",
+          "settings": {
+            "role": "Method",
+            "name": "Targeted spray",
+            "text": "Applied to the stained area, as the label directs.",
+            "key": false,
+            "image": "shopify://shop_images/hsc-wall-mold-step2-sq.jpg"
+          }
+        },
+        "ingredient_4": {
+          "type": "ingredient",
+          "settings": {
+            "role": "Cleanup",
+            "name": "Wipe as directed",
+            "text": "Finish with the label's cleanup steps, window open.",
+            "key": false,
+            "image": "shopify://shop_images/hsc-wall-mold-step3.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "step_1",
+        "step_2",
+        "step_3",
+        "step_4",
+        "ingredient_1",
+        "ingredient_2",
+        "ingredient_3",
+        "ingredient_4"
+      ],
+      "settings": {
+        "scheme": "cream",
+        "eyebrow": "How it works",
+        "heading": "Label-led, <em>step by step.</em>",
+        "lead": "The label on the bottle sets the surfaces, the protection, the dose and the timing.",
+        "ingredients_title": "What you're getting",
+        "inci_title": "",
+        "inci": "",
+        "callout": "<p><strong>Honest scope:</strong> this is a stain treatment, not a cure for damp. A faint trace may remain on some finishes, and if the moisture isn't fixed, staining can come back. Large areas or damp behind the wall need a professional.</p>",
+        "cta_label": "Get the stain remover",
+        "cta_link": "#hsx-buy",
+        "cta_aside": "$29.99 each · one simple price · no subscription"
+      }
+    },
+    "s10_benefits": {
+      "type": "hsx-benefits",
+      "blocks": {
+        "benefit_1": {
+          "type": "benefit",
+          "settings": {
+            "icon": "mist",
+            "title": "Targeted spray",
+            "text": "The spray head puts the cleaner on the stain, not the whole wall."
+          }
+        },
+        "benefit_2": {
+          "type": "benefit",
+          "settings": {
+            "icon": "flask",
+            "title": "Label-led",
+            "text": "Surfaces, protection, dose and contact time are printed on the bottle."
+          }
+        },
+        "benefit_3": {
+          "type": "benefit",
+          "settings": {
+            "icon": "shield",
+            "title": "Safety first",
+            "text": "Used with the window open and the protection the label lists."
+          }
+        },
+        "benefit_4": {
+          "type": "benefit",
+          "settings": {
+            "icon": "drop",
+            "title": "Made for walls",
+            "text": "Designed for visible staining on compatible wall surfaces."
+          }
+        },
+        "benefit_5": {
+          "type": "benefit",
+          "settings": {
+            "icon": "leaf",
+            "title": "Part of a plan",
+            "text": "Treat the marks, then fix the moisture that caused them."
+          }
+        },
+        "benefit_6": {
+          "type": "benefit",
+          "settings": {
+            "icon": "calendar",
+            "title": "Routine upkeep",
+            "text": "A spray to keep with your supplies for when spots return."
+          }
+        }
+      },
+      "block_order": [
+        "benefit_1",
+        "benefit_2",
+        "benefit_3",
+        "benefit_4",
+        "benefit_5",
+        "benefit_6"
+      ],
+      "settings": {
+        "scheme": "yellow",
+        "eyebrow": "Why you'll like it",
+        "heading": "Clean-looking walls, <em>an honest plan.</em>",
+        "lead": "What a dedicated wall-stain spray adds to your routine.",
+        "cta_label": "Get the stain remover",
+        "cta_link": "#hsx-buy"
+      }
+    },
+    "s11_before_after": {
+      "type": "hsx-before-after",
+      "settings": {
+        "scheme": "paper",
+        "eyebrow": "Before & after",
+        "heading": "From black corner <em>to a lighter, cleaner wall.</em>",
+        "before_image": "shopify://shop_images/hsc-wall-mold-before.jpg",
+        "before_label": "Before",
+        "before_title": "Staining in the corner",
+        "before_text": "Black mold-related staining spreading from the corner by a window.",
+        "after_image": "shopify://shop_images/hsc-wall-mold-after.jpg",
+        "after_label": "After",
+        "after_title": "Same corner, treated",
+        "after_text": "Much lighter, with a faint trace left in the very corner. Illustrative photos; results vary with the surface, the stain and the damp behind it.",
+        "cta_label": "Treat your walls",
+        "cta_link": "#hsx-buy"
+      }
+    },
+    "s12_how_to": {
+      "type": "hsx-steps",
+      "blocks": {
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/hsc-wall-mold-step1.jpg",
+            "time": "First",
+            "title": "Patch-test",
+            "text": "Gloves on and the window open, test one light spray on a hidden spot of the same wall."
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/hsc-wall-mold-step2.jpg",
+            "time": "Then",
+            "title": "Spray the stain",
+            "text": "Hold the bottle about 20 cm away and apply the stated dose to the stained area."
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/hsc-wall-mold-step3.jpg",
+            "time": "Finally",
+            "title": "Wipe as directed",
+            "text": "After the labelled contact time, complete the cleanup steps, window still open."
+          }
+        }
+      },
+      "block_order": [
+        "step_1",
+        "step_2",
+        "step_3"
+      ],
+      "settings": {
+        "scheme": "cream",
+        "eyebrow": "How to use",
+        "heading": "Test. Spray. <em>Wipe.</em>",
+        "lead": "Read the full label first: it sets the surfaces, protection, dose and contact time.",
+        "tips": "Never mix with bleach, ammonia or other cleaners | Wear gloves, a mask and goggles | Keep humidity below 60% | Fix leaks and condensation separately",
+        "cta_label": "Get the stain remover",
+        "cta_link": "#hsx-buy"
+      }
+    },
+    "s13_compare": {
+      "type": "hsx-compare",
+      "blocks": {
+        "row_1": {
+          "type": "row",
+          "settings": {
+            "label": "Made for visible wall staining",
+            "v1": "no",
+            "v2": "Partly",
+            "v3": "no",
+            "v4": "yes"
+          }
+        },
+        "row_2": {
+          "type": "row",
+          "settings": {
+            "label": "Targeted spray application",
+            "v1": "no",
+            "v2": "no",
+            "v3": "no",
+            "v4": "yes"
+          }
+        },
+        "row_3": {
+          "type": "row",
+          "settings": {
+            "label": "Directions on the label",
+            "v1": "Partly",
+            "v2": "no",
+            "v3": "no",
+            "v4": "yes"
+          }
+        },
+        "row_4": {
+          "type": "row",
+          "settings": {
+            "label": "Deals with the stain, not just hides it",
+            "v1": "no",
+            "v2": "yes",
+            "v3": "no",
+            "v4": "yes"
+          }
+        },
+        "row_5": {
+          "type": "row",
+          "settings": {
+            "label": "Fixes the damp behind it",
+            "v1": "no",
+            "v2": "no",
+            "v3": "no",
+            "v4": "no"
+          }
+        }
+      },
+      "block_order": [
+        "row_1",
+        "row_2",
+        "row_3",
+        "row_4",
+        "row_5"
+      ],
+      "settings": {
+        "scheme": "paper",
+        "eyebrow": "Compared",
+        "heading": "Where a wall-stain spray <em>fits in.</em>",
+        "lead": "Every option has its place. Here's an honest look.",
+        "col_1": "Painting over it",
+        "col_2": "Detergent + water",
+        "col_3": "Doing nothing",
+        "col_4": "Wall Mold Stain Remover",
+        "col_4_image": "shopify://shop_images/clean-20-white.png",
+        "us_first": true,
+        "swipe_hint": "Swipe to compare →",
+        "footnote": "<p><strong>Honest note:</strong> nothing on this list fixes damp. That takes ventilation, lower humidity and repaired leaks. For hard surfaces, the EPA also recommends scrubbing with detergent and water, then drying completely.</p>"
+      }
+    },
+    "s14_experts": {
+      "type": "hsx-story",
+      "settings": {
+        "layout": "image_left",
+        "scheme": "cream",
+        "image": "shopify://shop_images/hsc-wall-mold-step1.jpg",
+        "image_ratio": "4 / 5",
+        "image_tag": "Gloves, mask, goggles",
+        "eyebrow": "What the experts say",
+        "heading": "Clean the stain. <em>Control the moisture.</em>",
+        "body": "<p>The EPA and CDC agree on the basics: deal with moisture, clean carefully, protect yourself and never mix products.</p>",
+        "note": "None of these sources tested, reviewed or endorsed our product. We quote them for the facts behind the problem it's designed for."
+      },
+      "blocks": {
+        "point_1": {
+          "type": "point",
+          "settings": {
+            "title": "Moisture control first",
+            "text": "The EPA says the key to mold control is moisture control.",
+            "source_label": "EPA",
+            "source_url": "https://www.epa.gov/sites/default/files/2016-10/documents/moldguide12.pdf"
+          }
+        },
+        "point_2": {
+          "type": "point",
+          "settings": {
+            "title": "Scrub, then dry",
+            "text": "The EPA advises scrubbing mold off hard surfaces with detergent and water, then drying completely.",
+            "source_label": "EPA",
+            "source_url": "https://www.epa.gov/sites/default/files/2016-10/documents/moldguide12.pdf"
+          }
+        },
+        "point_3": {
+          "type": "point",
+          "settings": {
+            "title": "Never mix bleach and ammonia",
+            "text": "The CDC warns that mixing bleach and ammonia can create toxic vapours.",
+            "source_label": "CDC",
+            "source_url": "https://www.cdc.gov/mold-health/communication-resources/8-tips-to-clean-mold.html"
+          }
+        },
+        "point_4": {
+          "type": "point",
+          "settings": {
+            "title": "Wear protection",
+            "text": "The CDC advises gloves, a mask and goggles to protect your eyes, nose, mouth and skin, with doors and windows open.",
+            "source_label": "CDC",
+            "source_url": "https://www.cdc.gov/mold-health/communication-resources/8-tips-to-clean-mold.html"
+          }
+        }
+      },
+      "block_order": [
+        "point_1",
+        "point_2",
+        "point_3",
+        "point_4"
+      ]
+    },
+    "s15_facts": {
+      "type": "hsx-proof",
+      "blocks": {
+        "fact_1": {
+          "type": "fact",
+          "settings": {
+            "label": "What it is",
+            "value": "Liquid spray for visible mold-related staining on compatible wall surfaces"
+          }
+        },
+        "fact_2": {
+          "type": "fact",
+          "settings": {
+            "label": "Volume",
+            "value": "500 ml"
+          }
+        },
+        "fact_3": {
+          "type": "fact",
+          "settings": {
+            "label": "Format",
+            "value": "Liquid spray"
+          }
+        },
+        "fact_4": {
+          "type": "fact",
+          "settings": {
+            "label": "In the box",
+            "value": "1 bottle and spray head per unit"
+          }
+        },
+        "fact_5": {
+          "type": "fact",
+          "settings": {
+            "label": "Directions",
+            "value": "Surfaces, ventilation, protection, dose and contact time are on the label"
+          }
+        },
+        "fact_6": {
+          "type": "fact",
+          "settings": {
+            "label": "Not for",
+            "value": "Fixing leaks, condensation or damp; surfaces the label doesn't allow"
+          }
+        },
+        "fact_7": {
+          "type": "fact",
+          "settings": {
+            "label": "Shipping",
+            "value": "1–3 business days to process + an estimated 10–20 business days in transit"
+          }
+        },
+        "fact_8": {
+          "type": "fact",
+          "settings": {
+            "label": "Who we are",
+            "value": "HONGKONG CLOUDSAIL TECHNOLOGY CO., LIMITED · support@housueioae.com · +1 (507) 650-6299"
+          }
+        }
+      },
+      "block_order": [
+        "fact_1",
+        "fact_2",
+        "fact_3",
+        "fact_4",
+        "fact_5",
+        "fact_6",
+        "fact_7",
+        "fact_8"
+      ],
+      "settings": {
+        "scheme": "paper",
+        "image": "shopify://shop_images/hsc-wall-mold-plinth.jpg",
+        "eyebrow": "Product facts",
+        "heading": "Nothing hidden. <em>Here's exactly what you get.</em>",
+        "lead": "Everything to check before it goes near your walls, and who you're buying from."
+      }
+    },
+    "s16_reviews": {
+      "type": "hsx-story",
+      "settings": {
+        "layout": "image_left",
+        "scheme": "cream",
+        "image": "shopify://shop_images/hsc-wall-mold-detail-sq.jpg",
+        "image_ratio": "1 / 1",
+        "image_tag": "Honest by default",
+        "eyebrow": "Reviews",
+        "heading": "No reviews yet. <em>We won't invent them.</em>",
+        "body": "<p>The Wall Mold Stain Remover is new in our range, so there are no customer reviews to show you yet. We'd rather show you nothing than invent them.</p><p>Bought one? Email us how it went, good or bad. Real feedback is how we decide what stays in the range.</p>",
+        "note": "We'll only ever show reviews from real customers, with their permission.",
+        "cta_label": "Email us your feedback",
+        "cta_link": "mailto:support@housueioae.com"
+      },
+      "blocks": {},
+      "block_order": []
+    },
+    "s17_dream": {
+      "type": "hsx-story",
+      "settings": {
+        "layout": "image_right",
+        "scheme": "ink",
+        "image": "shopify://shop_images/hsc-wall-mold-dream-sq.jpg",
+        "image_ratio": "1 / 1",
+        "image_tag": "Quiet mornings",
+        "eyebrow": "Picture this",
+        "heading": "Clean white walls <em>and an open window.</em>",
+        "body": "<p>A quiet morning with a cup of tea, a light breeze in the curtain, and walls you're not trying not to look at.</p><p>Not a show home. Just rooms that look as cared for as they are.</p>",
+        "note": "",
+        "cta_label": "Get the stain remover",
+        "cta_link": "#hsx-buy",
+        "cta_style": "yellow"
+      },
+      "blocks": {},
+      "block_order": []
+    },
+    "s18_kit": {
+      "type": "hsx-kit",
+      "blocks": {
+        "bonus_1": {
+          "type": "bonus",
+          "settings": {
+            "image": "shopify://shop_images/clean-20-white.png",
+            "tier": "In the box",
+            "solves": "The spray itself",
+            "name": "1 × Wall Mold Stain Remover per unit",
+            "text": "A 500 ml bottle of wall stain remover with a spray head. Surfaces, protection, dose and contact time are on the label.",
+            "mystery": false
+          }
+        },
+        "bonus_2": {
+          "type": "bonus",
+          "settings": {
+            "image": "shopify://shop_images/hsc-wall-mold-detail-sq.jpg",
+            "tier": "Every order",
+            "solves": "For “am I doing this right?”",
+            "name": "Real help by email",
+            "text": "Questions about fit, use or your order? Email support@housueioae.com and a real person on our team answers.",
+            "mystery": false
+          }
+        },
+        "bonus_3": {
+          "type": "bonus",
+          "settings": {
+            "image": "shopify://shop_images/hsc-wall-mold-plinth.jpg",
+            "tier": "Every order",
+            "solves": "For “what if it arrives broken?”",
+            "name": "The Make-It-Right Promise",
+            "text": "Arrives damaged, leaking or wrong? Email a photo within 7 days of delivery and we'll replace or refund it.",
+            "mystery": false
+          }
+        }
+      },
+      "block_order": [
+        "bonus_1",
+        "bonus_2",
+        "bonus_3"
+      ],
+      "settings": {
+        "scheme": "yellow",
+        "eyebrow": "What you get",
+        "heading": "Exactly what's in your order. <em>Nothing hidden.</em>",
+        "lead": "No upsells behind the button and no surprise add-ons. Here's everything your order includes.",
+        "note": "Only the items listed are included. Props in our photos are not.",
+        "cta_label": "Choose your quantity",
+        "cta_link": "#hsx-buy"
+      }
+    },
+    "s19_offer": {
+      "type": "hsc-offer",
+      "blocks": {
+        "offer_1": {
+          "type": "offer",
+          "settings": {
+            "quantity": 1,
+            "image": "shopify://shop_images/hsc-wall-mold-qty1.jpg",
+            "badge": "",
+            "title": "1 bottle",
+            "subtitle": "One room",
+            "points": "1 × 500 ml wall stain remover | Patch-test, spray, wipe",
+            "button_label": "Get 1 bottle",
+            "featured": false
+          }
+        },
+        "offer_2": {
+          "type": "offer",
+          "settings": {
+            "quantity": 2,
+            "image": "shopify://shop_images/hsc-wall-mold-qty2.jpg",
+            "badge": "Two rooms",
+            "title": "2 bottles",
+            "subtitle": "Bathroom + bedroom",
+            "points": "2 × 500 ml | For the usual damp spots",
+            "button_label": "Get 2 bottles",
+            "featured": true
+          }
+        },
+        "offer_3": {
+          "type": "offer",
+          "settings": {
+            "quantity": 3,
+            "image": "shopify://shop_images/hsc-wall-mold-qty3.jpg",
+            "badge": "",
+            "title": "3 bottles",
+            "subtitle": "The whole house",
+            "points": "3 × 500 ml | Ready for when spots return",
+            "button_label": "Get 3 bottles",
+            "featured": false
+          }
+        }
+      },
+      "block_order": [
+        "offer_1",
+        "offer_2",
+        "offer_3"
+      ],
+      "settings": {
+        "scheme": "cream",
+        "checkout_mode": "pick",
+        "eyebrow": "Choose your quantity",
+        "heading": "Ready to treat <em>those corners?</em>",
+        "lead": "One bottle for one room, or enough for every damp-prone corner. The same price per bottle, whatever you choose.",
+        "processing_min": 1,
+        "processing_max": 3,
+        "transit_min": 10,
+        "transit_max": 20,
+        "step_1_title": "Order today",
+        "step_1_text": "Choose how many and check out securely.",
+        "step_2_text": "We pack and dispatch your order.",
+        "step_3_text": "Estimated delivery window after dispatch.",
+        "urgency": "<p><strong>Plan ahead:</strong> delivery takes a few weeks, and damp seasons don't wait. If you have more than one problem room, add a second bottle now.</p>"
+      }
+    },
+    "s20_promise": {
+      "type": "hsx-guarantee",
+      "blocks": {
+        "point_1": {
+          "type": "point",
+          "settings": {
+            "title": "The Make-It-Right Promise",
+            "text": "Arrives damaged, leaking or wrong? Email a photo within 7 days of delivery and we'll make it right with a replacement or a refund."
+          }
+        },
+        "point_2": {
+          "type": "point",
+          "settings": {
+            "title": "The Ask-First Promise",
+            "text": "Not sure it suits your wall finish, or whether you need a professional? Email us before you order and we'll tell you honestly."
+          }
+        },
+        "point_3": {
+          "type": "point",
+          "settings": {
+            "title": "Questions first?",
+            "text": "Real answers at support@housueioae.com or +1 (507) 650-6299."
+          }
+        }
+      },
+      "block_order": [
+        "point_1",
+        "point_2",
+        "point_3"
+      ],
+      "settings": {
+        "scheme": "yellow",
+        "seal_text": "Promises we keep",
+        "eyebrow": "Our promise",
+        "heading": "Promises we'll <em>actually keep.</em>",
+        "body": "<p>Plenty of brands bury their promises in small print. We'd rather make a few we can keep every time, and tell you plainly what they cover.</p><p>Not sure it's right for your home? Ask us before you order. We'll give you an honest answer, even if that answer is \"not this one.\"</p>"
+      }
+    },
+    "s21_scarcity": {
+      "type": "hsx-story",
+      "settings": {
+        "layout": "image_right",
+        "scheme": "paper",
+        "image": "shopify://shop_images/hsc-wall-mold-hero.jpg",
+        "image_ratio": "16 / 10",
+        "image_tag": "Before winter",
+        "eyebrow": "What's actually scarce",
+        "heading": "Not stain remover. <em>A dry season.</em>",
+        "body": "<p>Damp months come round every year, and every one is a chance for the corners to darken again.</p><p>Treat the marks while you fix the moisture, and get ahead of the next one.</p>",
+        "note": "",
+        "cta_label": "Get the stain remover",
+        "cta_link": "#hsx-buy"
+      },
+      "blocks": {},
+      "block_order": []
+    },
+    "s22_faq": {
+      "type": "hsx-faq",
+      "blocks": {
+        "q_1": {
+          "type": "question",
+          "settings": {
+            "question": "Can I use it on every wall finish?",
+            "answer": "No. Check the label for permitted surfaces and patch-test first, especially on painted or delicate finishes."
+          }
+        },
+        "q_2": {
+          "type": "question",
+          "settings": {
+            "question": "Does it kill mold?",
+            "answer": "We describe it only as a stain remover, for visible mold-related staining. We make no claim that it kills or prevents mold."
+          }
+        },
+        "q_3": {
+          "type": "question",
+          "settings": {
+            "question": "Will it fix recurring mold?",
+            "answer": "No. It targets visible staining. Leaks, condensation and other moisture sources need separate attention."
+          }
+        },
+        "q_4": {
+          "type": "question",
+          "settings": {
+            "question": "Will the stain disappear completely?",
+            "answer": "Not always. A faint trace may remain on some finishes, and results vary with the surface and the stain."
+          }
+        },
+        "q_5": {
+          "type": "question",
+          "settings": {
+            "question": "Can I mix it with bleach or another cleaner?",
+            "answer": "Never mix cleaning products. Follow the label for ventilation and protective equipment."
+          }
+        },
+        "q_6": {
+          "type": "question",
+          "settings": {
+            "question": "What's included?",
+            "answer": "1 bottle, 500 ml, with spray head, per unit. Accessories and display props are not included."
+          }
+        },
+        "q_7": {
+          "type": "question",
+          "settings": {
+            "question": "When will my order arrive?",
+            "answer": "Processing normally takes 1–3 business days, followed by an estimated 10–20 business days in transit. Destinations, shipping charges and final delivery details are shown at checkout."
+          }
+        },
+        "q_8": {
+          "type": "question",
+          "settings": {
+            "question": "What if my order arrives damaged or incorrect?",
+            "answer": "Email <a href=\"mailto:support@housueioae.com\">support@housueioae.com</a> within 7 days of delivery with your order number and a photo, before returning anything, and we'll make it right with a replacement or a refund. Change-of-mind returns are not generally accepted, subject to your rights under applicable law."
+          }
+        }
+      },
+      "block_order": [
+        "q_1",
+        "q_2",
+        "q_3",
+        "q_4",
+        "q_5",
+        "q_6",
+        "q_7",
+        "q_8"
+      ],
+      "settings": {
+        "scheme": "cream",
+        "eyebrow": "Honest answers",
+        "heading": "Questions people <em>ask us first.</em>",
+        "lead": "Still unsure? Email support@housueioae.com. We'd rather answer honestly than sell you the wrong thing.",
+        "image": "shopify://shop_images/hsc-wall-mold-step3.jpg",
+        "image_tag": "Ask us anything",
+        "open_first": true,
+        "schema_markup": true
+      }
+    },
+    "s23_support": {
+      "type": "hsx-support",
+      "settings": {
+        "scheme": "paper",
+        "image": "shopify://shop_images/hsc-wall-mold-inuse-sq.jpg",
+        "image_tag": "Real people",
+        "eyebrow": "Real people, real answers",
+        "heading": "Questions about your order or how to use it? <em>Talk to us.</em>",
+        "body": "<p>Email or call and a real person on our team will help: before you order, while it's on the way, or once it's part of your routine.</p>",
+        "email": "support@housueioae.com",
+        "phone": "+1 (507) 650-6299",
+        "cta_label": "Back to the offer",
+        "cta_link": "#hsx-buy",
+        "legal": "<p>HONGKONG CLOUDSAIL TECHNOLOGY CO., LIMITED<br>ROOM22, 11/F, CHINA UNITED PLAZA, 1008 TAI NAN WEST STREET, LAI CHI KOK, HONG KONG</p>"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "ticker",
+    "s06_problem",
+    "s07_root_cause",
+    "s08_solution",
+    "s09_why",
+    "s10_benefits",
+    "s11_before_after",
+    "s12_how_to",
+    "s13_compare",
+    "s14_experts",
+    "s15_facts",
+    "s16_reviews",
+    "s17_dream",
+    "s18_kit",
+    "s19_offer",
+    "s20_promise",
+    "s21_scarcity",
+    "s22_faq",
+    "s23_support"
+  ]
+}

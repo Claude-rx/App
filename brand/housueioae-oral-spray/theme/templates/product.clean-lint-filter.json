@@ -1,0 +1,1106 @@
+{
+  "sections": {
+    "main": {
+      "type": "hsx-main-product",
+      "blocks": {
+        "hsx_intro": {
+          "type": "hsx-pdp-intro",
+          "settings": {
+            "show_rating": false,
+            "rating_link": "#hsx-buy",
+            "eyebrow": "Housueioae <span>·</span> Laundry Lint Filter <span>·</span> floating mesh",
+            "headline": "Give loose lint somewhere to go <em>in the wash.</em>",
+            "as_h1": true,
+            "summary": "<p>A pink floating filter for washing machines that allow one. It rides along with the load, and its polyester mesh net gives loose lint and hair a place to collect during the cycle. Empty it, rinse it, use it again.</p>",
+            "promise": "<strong>Our promise:</strong> damaged, leaking or wrong? Send a photo within 7 days of delivery and we'll make it right.",
+            "honest_note": "",
+            "laurel_badge": "Rinse &|reuse",
+            "laurel_text": "Lint has to go somewhere. Here's what laundry and fire-safety experts say about it.",
+            "laurel_link_label": "See what the experts say",
+            "laurel_target": "s14_experts",
+            "benefit_1": "<strong>Floating mesh net</strong> that rides along with the load",
+            "benefit_2": "<strong>Collects loose lint and hair</strong> during the wash cycle",
+            "benefit_3": "<strong>Empty, rinse, reuse.</strong> No sheets or refills to buy",
+            "benefit_4": "<strong>PP frame + polyester mesh</strong> in a soft pink",
+            "benefit_5": "<strong>Check first:</strong> for machines that allow floating accessories"
+          },
+          "blocks": {}
+        },
+        "hsc_quantity": {
+          "type": "product_quantity-selector",
+          "settings": {
+            "full_width_classic": false,
+            "enable_quantity_discounts": true,
+            "headline": "HOW MANY FILTERS?",
+            "style": "normal",
+            "preselected": "option_1",
+            "update_pdp_prices": true,
+            "prices_layout": "price-first-vertical",
+            "display_selected_indicator": true,
+            "border_radius": 16,
+            "border_width": 2,
+            "colors": "theme",
+            "color_scheme": "accent-1",
+            "accent_color": "accent-1",
+            "enable_variant_selectors": false,
+            "update_prices": true,
+            "skip_unavailable": false,
+            "hide_pickers_overlay": true,
+            "indicator_top": true,
+            "scroll_media_gallery": false,
+            "image_width": 70,
+            "vertical_items_align": "center",
+            "space_images": true,
+            "vertical_images_position": "top",
+            "margin_top": 21,
+            "margin_bottom": 12,
+            "option_1_quantity": 1,
+            "option_1_percentage_off_text": "0",
+            "option_1_fixed_amount_off": "0",
+            "option_1_compare_price": "price",
+            "option_1_image": "shopify://shop_images/hsc-lint-filter-qty1.jpg",
+            "option_1_badge": "",
+            "option_1_badge_style": "1",
+            "option_1_badge_color": "accent-2",
+            "option_1_label": "<strong>1 filter</strong>",
+            "option_1_benefit": "",
+            "option_1_caption": "One for your machine",
+            "option_1_price_text": "<strong>[price]</strong>",
+            "option_1_compare_price_text": "",
+            "option_2_quantity": 2,
+            "option_2_percentage_off_text": "0",
+            "option_2_fixed_amount_off": "0",
+            "option_2_compare_price": "price",
+            "option_2_image": "shopify://shop_images/hsc-lint-filter-qty2.jpg",
+            "option_2_badge": "SWAP & DRY",
+            "option_2_badge_style": "1",
+            "option_2_badge_color": "accent-2",
+            "option_2_label": "<strong>2 filters</strong>",
+            "option_2_benefit": "",
+            "option_2_caption": "One in the wash, one drying",
+            "option_2_price_text": "<strong>[price]</strong>",
+            "option_2_compare_price_text": "",
+            "option_3_quantity": 3,
+            "option_3_percentage_off_text": "0",
+            "option_3_fixed_amount_off": "0",
+            "option_3_compare_price": "price",
+            "option_3_image": "shopify://shop_images/hsc-lint-filter-qty3.jpg",
+            "option_3_badge": "",
+            "option_3_badge_style": "1",
+            "option_3_badge_color": "accent-2",
+            "option_3_label": "<strong>3 filters</strong>",
+            "option_3_benefit": "",
+            "option_3_caption": "One per machine, or a spare",
+            "option_3_price_text": "<strong>[price]</strong>",
+            "option_3_compare_price_text": "",
+            "option_4_quantity": 0
+          },
+          "blocks": {}
+        },
+        "hsx_buy_buttons": {
+          "type": "product_buy-buttons",
+          "settings": {
+            "show_dynamic_checkout": false,
+            "skip_cart": false,
+            "uppercase_text": false,
+            "atc_custom_label": "Add to cart",
+            "display_price": true,
+            "price_position": "right",
+            "price_separator": "•",
+            "enable_custom_color": true,
+            "custom_color": "#1A1A1A",
+            "custom_text_color": "#FFFFFF",
+            "enable_secondary_btn": false,
+            "margin_top": 15,
+            "margin_bottom": 15
+          },
+          "blocks": {}
+        },
+        "hsx_assurance": {
+          "type": "hsx-pdp-assurance",
+          "settings": {
+            "line_1": "Ships in 1–3 business days, then an estimated 10–20 business days in transit",
+            "line_4": "One simple price per item. No subscription to cancel",
+            "line_2": "Arrived damaged, leaking or wrong? We'll make it right",
+            "line_3": "Questions before you buy? <a href=\"mailto:support@housueioae.com\">support@housueioae.com</a>"
+          },
+          "blocks": {}
+        },
+        "hsx_row_1": {
+          "type": "collapsible-row",
+          "settings": {
+            "heading": "Specifications",
+            "content": "<p>Material: PP frame and polyester mesh bag. Colour: pink. Quantity: 1 piece per unit.</p>",
+            "open": false,
+            "heading_size": "medium",
+            "border_type": "bottom",
+            "collapse_icon": "carret"
+          },
+          "blocks": {}
+        },
+        "hsx_row_2": {
+          "type": "collapsible-row",
+          "settings": {
+            "heading": "How to use",
+            "content": "<p>Check that your washing machine allows floating lint filters. Place and use the filter according to your machine's instructions. After each cycle, empty the collected lint and rinse the mesh. Check it for damage before reuse.</p>",
+            "open": false,
+            "heading_size": "medium",
+            "border_type": "bottom",
+            "collapse_icon": "carret"
+          },
+          "blocks": {}
+        },
+        "hsx_row_3": {
+          "type": "collapsible-row",
+          "settings": {
+            "heading": "What's included",
+            "content": "<p>1 pink laundry lint filter per unit. Display props and other items in the photos are not included.</p>",
+            "open": false,
+            "heading_size": "medium",
+            "border_type": "bottom",
+            "collapse_icon": "carret"
+          },
+          "blocks": {}
+        },
+        "hsx_row_4": {
+          "type": "collapsible-row",
+          "settings": {
+            "heading": "Shipping & delivery",
+            "content": "<p>Orders are processed in 1–3 business days, then take an estimated 10–20 business days in transit. Destinations, shipping charges and final delivery details are shown at checkout. See our <a href=\"/pages/shipping-policy\">Shipping Policy</a>. We'll email you when your order ships.</p>",
+            "open": false,
+            "heading_size": "medium",
+            "border_type": "bottom",
+            "collapse_icon": "carret"
+          },
+          "blocks": {}
+        },
+        "hsx_row_5": {
+          "type": "collapsible-row",
+          "settings": {
+            "heading": "Returns & order issues",
+            "content": "<p>If your order arrives damaged, leaking or incorrect, email <a href=\"mailto:support@housueioae.com\">support@housueioae.com</a> within 7 days of delivery with your order number and a photo and we'll make it right with a replacement or a refund. Change-of-mind returns are not generally accepted, subject to your rights under applicable law. See our <a href=\"/pages/return-policy\">Return Policy</a>.</p>",
+            "open": false,
+            "heading_size": "medium",
+            "border_type": "bottom",
+            "collapse_icon": "carret"
+          },
+          "blocks": {}
+        },
+        "hsx_sticky_atc": {
+          "type": "product_sticky-atc",
+          "settings": {
+            "function": "scroll_#quantity-breaks-id",
+            "button_label": "Buy now",
+            "enable_custom_btn_color": true,
+            "custom_btn_color": "#1A1A1A",
+            "desktop_show_image": true,
+            "desktop_show_title": true,
+            "desktop_rating_stars": false,
+            "desktop_show_price": true,
+            "mobile_show_image": true,
+            "mobile_show_title": true,
+            "mobile_rating_stars": false,
+            "mobile_show_price": true,
+            "mobile_full_button_width": false
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "hsx_intro",
+        "hsc_quantity",
+        "hsx_buy_buttons",
+        "hsx_assurance",
+        "hsx_row_1",
+        "hsx_row_2",
+        "hsx_row_3",
+        "hsx_row_4",
+        "hsx_row_5",
+        "hsx_sticky_atc"
+      ],
+      "settings": {
+        "enable_sticky_info": true,
+        "color_scheme": "background-1",
+        "pattern_bg": "none",
+        "media_size": "medium",
+        "media_position": "left",
+        "mobile_padding_top": 0,
+        "mobile_padding_bottom": 36,
+        "desktop_padding_top": 28,
+        "desktop_padding_bottom": 64,
+        "hsx_one_time_default": false,
+        "gallery_1": "shopify://shop_images/hsc-lint-filter-hero.jpg",
+        "gallery_2": "shopify://shop_images/hsc-lint-filter-slide-why.jpg",
+        "gallery_3": "shopify://shop_images/hsc-lint-filter-inuse-sq.jpg",
+        "gallery_4": "shopify://shop_images/hsc-lint-filter-slide-ba.jpg",
+        "gallery_5": "shopify://shop_images/hsc-lint-filter-detail-sq.jpg",
+        "gallery_6": "shopify://shop_images/hsc-lint-filter-slide-how.jpg",
+        "gallery_7": "shopify://shop_images/hsc-lint-filter-plinth.jpg",
+        "gallery_8": "shopify://shop_images/hsc-lint-filter-macro-sq.jpg",
+        "gallery_9": "shopify://shop_images/hsc-lint-filter-dream-sq.jpg",
+        "gallery_10": "shopify://shop_images/hsc-lint-filter-slide-specs.jpg",
+        "gallery_11": "shopify://shop_images/hsc-lint-filter-step2-sq.jpg",
+        "gallery_12": "shopify://shop_images/clean-02-white.png"
+      }
+    },
+    "ticker": {
+      "type": "hsx-ticker",
+      "settings": {
+        "items": "Floating mesh filter | Rides along with the load | Empty, rinse, reuse | No sheets to buy | PP frame + polyester mesh | Check your machine first",
+        "speed": 50,
+        "size": "large"
+      }
+    },
+    "s06_problem": {
+      "type": "hsx-story",
+      "settings": {
+        "layout": "image_left",
+        "scheme": "paper",
+        "image": "shopify://shop_images/hsc-lint-filter-problem.jpg",
+        "image_ratio": "4 / 5",
+        "image_tag": "Every load",
+        "eyebrow": "Sound familiar?",
+        "heading": "Clean laundry. <em>Fuzzy clothes.</em>",
+        "body": "<p>You pull a load of darks out of the machine and they come out wearing everything else's lint: towel fluff on your leggings, hair on your work trousers, little grey bits all over a black tee.</p><p>So you reach for the lint roller before you can wear something you just washed. Every single load.</p>",
+        "note": ""
+      },
+      "blocks": {},
+      "block_order": []
+    },
+    "s07_root_cause": {
+      "type": "hsx-story",
+      "settings": {
+        "layout": "image_right",
+        "scheme": "cream",
+        "image": "shopify://shop_images/hsc-lint-filter-macro.jpg",
+        "image_ratio": "4 / 5",
+        "image_tag": "Up close",
+        "eyebrow": "Why it happens",
+        "heading": "Lint comes loose in the wash. <em>Then it has to land somewhere.</em>",
+        "body": "<p>Fabrics rub together in the drum and loose fibres come away. Towels and fleece give lint; corduroy, synthetics and darks pick it up and show it.</p><p>In the water, loose lint and hair drift around the drum. With nowhere else to collect, some of it settles back on your clothes.</p>",
+        "note": ""
+      },
+      "blocks": {
+        "point_1": {
+          "type": "point",
+          "settings": {
+            "title": "Lint givers and receivers",
+            "text": "University of Kentucky Extension advises washing lint givers, like fleece or towels, apart from lint receivers, like corduroy or synthetics.",
+            "source_label": "UK Extension",
+            "source_url": "https://fcs.mgcafe.uky.edu/sites/fcs.mgcafe.uky.edu/files/Clothing%20Textiles%20Resource%20List.pdf"
+          }
+        },
+        "point_2": {
+          "type": "point",
+          "settings": {
+            "title": "Hair goes in too",
+            "text": "Hair left on clothes, towels and bedding goes into the wash with them."
+          }
+        }
+      },
+      "block_order": [
+        "point_1",
+        "point_2"
+      ]
+    },
+    "s08_solution": {
+      "type": "hsx-story",
+      "settings": {
+        "layout": "image_left",
+        "scheme": "paper",
+        "image": "shopify://shop_images/hsc-lint-filter-inuse.jpg",
+        "image_ratio": "4 / 5",
+        "image_tag": "In the wash",
+        "eyebrow": "The simple fix",
+        "heading": "A floating net <em>that rides along with the load.</em>",
+        "body": "<p>The Laundry Lint Filter is a pink PP frame holding a polyester mesh bag. Add it to a compatible wash and it floats and tumbles with your clothes, giving loose lint and hair a dedicated net to collect in.</p><p>When the cycle ends, take it out, empty it, give it a rinse, and it's ready for the next load. No sheets, no refills, nothing to throw away each time.</p>",
+        "note": "",
+        "cta_label": "Add one to your next wash",
+        "cta_link": "#hsx-buy"
+      },
+      "blocks": {},
+      "block_order": []
+    },
+    "s09_why": {
+      "type": "hsx-mechanism",
+      "blocks": {
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "title": "It floats with the load",
+            "text": "The light frame lets the filter move with the water and the clothes through the cycle."
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "title": "Water flows through the mesh",
+            "text": "As the drum turns, water passes through the polyester mesh bag."
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "title": "Loose lint has a net to collect in",
+            "text": "Loose lint and hair carried in that water have somewhere to catch besides your clothes."
+          }
+        },
+        "step_4": {
+          "type": "step",
+          "settings": {
+            "title": "You empty it after the cycle",
+            "text": "Pull out what it collected, rinse the mesh and check it for damage before the next load."
+          }
+        },
+        "ingredient_1": {
+          "type": "ingredient",
+          "settings": {
+            "role": "Frame",
+            "name": "Pink PP frame",
+            "text": "A light, rigid plastic frame that holds the mesh bag open.",
+            "key": true,
+            "image": "shopify://shop_images/hsc-lint-filter-plinth.jpg"
+          }
+        },
+        "ingredient_2": {
+          "type": "ingredient",
+          "settings": {
+            "role": "Net",
+            "name": "Polyester mesh bag",
+            "text": "The collection space for loose lint and hair during the cycle.",
+            "key": true,
+            "image": "shopify://shop_images/hsc-lint-filter-detail-sq.jpg"
+          }
+        },
+        "ingredient_3": {
+          "type": "ingredient",
+          "settings": {
+            "role": "Care",
+            "name": "Rinse and reuse",
+            "text": "Empty and rinse after every cycle. Nothing disposable to buy.",
+            "key": false,
+            "image": "shopify://shop_images/hsc-lint-filter-step3.jpg"
+          }
+        },
+        "ingredient_4": {
+          "type": "ingredient",
+          "settings": {
+            "role": "Fit",
+            "name": "Check your machine",
+            "text": "Only for washing machines that allow floating accessories. Check your manual first.",
+            "key": false,
+            "image": "shopify://shop_images/hsc-lint-filter-hero.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "step_1",
+        "step_2",
+        "step_3",
+        "step_4",
+        "ingredient_1",
+        "ingredient_2",
+        "ingredient_3",
+        "ingredient_4"
+      ],
+      "settings": {
+        "scheme": "cream",
+        "eyebrow": "How it works",
+        "heading": "Simple by design. <em>Here's what happens in the drum.</em>",
+        "lead": "No motor, no chemicals. Just a floating net that's in the water while the loose lint is.",
+        "ingredients_title": "What it's made of",
+        "inci_title": "",
+        "inci": "",
+        "callout": "<p><strong>What it doesn't do:</strong> it doesn't replace your dryer's lint screen, and it isn't a brush for dry clothes. Keep cleaning your dryer's own filter every time you use it.</p>",
+        "cta_label": "Get the lint filter",
+        "cta_link": "#hsx-buy",
+        "cta_aside": "$29.99 each · one simple price · no subscription"
+      }
+    },
+    "s10_benefits": {
+      "type": "hsx-benefits",
+      "blocks": {
+        "benefit_1": {
+          "type": "benefit",
+          "settings": {
+            "icon": "drop",
+            "title": "Works in the water",
+            "text": "It floats with the load, right where loose lint is during the wash."
+          }
+        },
+        "benefit_2": {
+          "type": "benefit",
+          "settings": {
+            "icon": "leaf",
+            "title": "Reusable",
+            "text": "Rinse and reuse. No disposable sheets or refills to buy."
+          }
+        },
+        "benefit_3": {
+          "type": "benefit",
+          "settings": {
+            "icon": "clock",
+            "title": "Seconds to empty",
+            "text": "Pull out the lint, rinse the mesh, done."
+          }
+        },
+        "benefit_4": {
+          "type": "benefit",
+          "settings": {
+            "icon": "heart",
+            "title": "Made for darks day",
+            "text": "Designed for the loads where lint shows most: blacks, navies, leggings."
+          }
+        },
+        "benefit_5": {
+          "type": "benefit",
+          "settings": {
+            "icon": "shield",
+            "title": "No chemicals",
+            "text": "It's a mesh filter, not a detergent. Nothing is added to your wash."
+          }
+        },
+        "benefit_6": {
+          "type": "benefit",
+          "settings": {
+            "icon": "calendar",
+            "title": "Every load",
+            "text": "In with the clothes, out with the clothes. An easy habit."
+          }
+        }
+      },
+      "block_order": [
+        "benefit_1",
+        "benefit_2",
+        "benefit_3",
+        "benefit_4",
+        "benefit_5",
+        "benefit_6"
+      ],
+      "settings": {
+        "scheme": "yellow",
+        "eyebrow": "Why you'll like it",
+        "heading": "Less picking. <em>More wearing.</em>",
+        "lead": "What a floating lint filter adds to laundry day.",
+        "cta_label": "Add it to laundry day",
+        "cta_link": "#hsx-buy"
+      }
+    },
+    "s11_before_after": {
+      "type": "hsx-before-after",
+      "settings": {
+        "scheme": "paper",
+        "eyebrow": "Before & after",
+        "heading": "From fuzzy to <em>ready to wear.</em>",
+        "before_image": "shopify://shop_images/hsc-lint-filter-before.jpg",
+        "before_label": "Before",
+        "before_title": "Lint all over the darks",
+        "before_text": "Leggings and a long-sleeve tee straight out of a mixed wash.",
+        "after_image": "shopify://shop_images/hsc-lint-filter-after.jpg",
+        "after_label": "After",
+        "after_title": "Same clothes, less fluff",
+        "after_text": "What we're aiming for when loose lint has somewhere else to go. Illustrative photos; results vary with fabrics, load and machine.",
+        "cta_label": "Try it on your next load",
+        "cta_link": "#hsx-buy"
+      }
+    },
+    "s12_how_to": {
+      "type": "hsx-steps",
+      "blocks": {
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/hsc-lint-filter-step1.jpg",
+            "time": "Before the wash",
+            "title": "Add it to the drum",
+            "text": "Place the filter in with the clothes, following your machine's instructions."
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/hsc-lint-filter-step2.jpg",
+            "time": "During the cycle",
+            "title": "Let it float",
+            "text": "Run your usual compatible cycle. The filter moves with the load."
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/hsc-lint-filter-step3.jpg",
+            "time": "After the cycle",
+            "title": "Empty and rinse",
+            "text": "Take it out, empty the lint, rinse the mesh and let it dry for next time."
+          }
+        }
+      },
+      "block_order": [
+        "step_1",
+        "step_2",
+        "step_3"
+      ],
+      "settings": {
+        "scheme": "cream",
+        "eyebrow": "How to use",
+        "heading": "Drop it in. Wash. <em>Empty it.</em>",
+        "lead": "First, check that your washing machine allows floating accessories.",
+        "tips": "Wash lint givers apart from lint receivers | Check the mesh for damage before reuse | Still clean your dryer's lint screen every load | Not for brushing dry clothes",
+        "cta_label": "Get the lint filter",
+        "cta_link": "#hsx-buy"
+      }
+    },
+    "s13_compare": {
+      "type": "hsx-compare",
+      "blocks": {
+        "row_1": {
+          "type": "row",
+          "settings": {
+            "label": "Works during the wash",
+            "v1": "no",
+            "v2": "no",
+            "v3": "no",
+            "v4": "yes"
+          }
+        },
+        "row_2": {
+          "type": "row",
+          "settings": {
+            "label": "Reusable",
+            "v1": "no",
+            "v2": "yes",
+            "v3": "yes",
+            "v4": "yes"
+          }
+        },
+        "row_3": {
+          "type": "row",
+          "settings": {
+            "label": "Nothing to throw away",
+            "v1": "no",
+            "v2": "yes",
+            "v3": "yes",
+            "v4": "yes"
+          }
+        },
+        "row_4": {
+          "type": "row",
+          "settings": {
+            "label": "Hands-free while it works",
+            "v1": "no",
+            "v2": "no",
+            "v3": "yes",
+            "v4": "yes"
+          }
+        },
+        "row_5": {
+          "type": "row",
+          "settings": {
+            "label": "Fixes lint already on dry clothes",
+            "v1": "yes",
+            "v2": "yes",
+            "v3": "no",
+            "v4": "no"
+          }
+        },
+        "row_6": {
+          "type": "row",
+          "settings": {
+            "label": "Machine compatibility",
+            "v1": "Any",
+            "v2": "Any",
+            "v3": "Any",
+            "v4": "Check first"
+          }
+        }
+      },
+      "block_order": [
+        "row_1",
+        "row_2",
+        "row_3",
+        "row_4",
+        "row_5",
+        "row_6"
+      ],
+      "settings": {
+        "scheme": "paper",
+        "eyebrow": "Compared",
+        "heading": "Where a floating filter <em>fits in.</em>",
+        "lead": "Every option has its place. Here's an honest look at what each one does.",
+        "col_1": "Sticky lint roller",
+        "col_2": "Picking by hand",
+        "col_3": "Doing nothing",
+        "col_4": "Laundry Lint Filter",
+        "col_4_image": "shopify://shop_images/clean-02-white.png",
+        "us_first": true,
+        "swipe_hint": "Swipe to compare →",
+        "footnote": "<p><strong>Already using a lint roller?</strong> Keep it for touch-ups on dry clothes. The filter works earlier, in the wash itself.</p>"
+      }
+    },
+    "s14_experts": {
+      "type": "hsx-story",
+      "settings": {
+        "layout": "image_left",
+        "scheme": "cream",
+        "image": "shopify://shop_images/hsc-lint-filter-step1.jpg",
+        "image_ratio": "4 / 5",
+        "image_tag": "Laundry-room habits",
+        "eyebrow": "What the experts say",
+        "heading": "Lint is laundry's <em>everyday side effect.</em>",
+        "body": "<p>Washing loosens fibres, and laundry and fire-safety experts have practical advice for keeping lint under control at home.</p><p>One honest line from us: we don't claim the filter catches microfibres or microplastics. It's a mesh for the loose lint and hair you can see.</p>",
+        "note": "None of these sources tested, reviewed or endorsed our product. We quote them for the facts behind the problem it's designed for."
+      },
+      "blocks": {
+        "point_1": {
+          "type": "point",
+          "settings": {
+            "title": "Washing sheds fibres",
+            "text": "A peer-reviewed study estimated that an average 6 kg wash load of acrylic fabric could release over 700,000 fibres.",
+            "source_label": "Napper & Thompson, 2016",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/27686821/"
+          }
+        },
+        "point_2": {
+          "type": "point",
+          "settings": {
+            "title": "Sort givers from receivers",
+            "text": "University of Kentucky Extension advises washing lint givers, like fleece or towels, apart from lint receivers, like corduroy or synthetics.",
+            "source_label": "UK Extension",
+            "source_url": "https://fcs.mgcafe.uky.edu/sites/fcs.mgcafe.uky.edu/files/Clothing%20Textiles%20Resource%20List.pdf"
+          }
+        },
+        "point_3": {
+          "type": "point",
+          "settings": {
+            "title": "Lint and dryer fires",
+            "text": "The U.S. Consumer Product Safety Commission notes that fires can occur when lint builds up in the dryer or its exhaust duct.",
+            "source_label": "CPSC",
+            "source_url": "https://www.cpsc.gov/s3fs-public/5022.pdf"
+          }
+        },
+        "point_4": {
+          "type": "point",
+          "settings": {
+            "title": "Clean the dryer screen every time",
+            "text": "The U.S. Fire Administration says to clean lint filters every time you use the dryer. Our washer filter doesn't replace that step.",
+            "source_label": "USFA",
+            "source_url": "https://www.usfa.fema.gov/prevention/home-fires/prevent-fires/basement-and-garage/"
+          }
+        }
+      },
+      "block_order": [
+        "point_1",
+        "point_2",
+        "point_3",
+        "point_4"
+      ]
+    },
+    "s15_facts": {
+      "type": "hsx-proof",
+      "blocks": {
+        "fact_1": {
+          "type": "fact",
+          "settings": {
+            "label": "What it is",
+            "value": "Floating laundry lint filter"
+          }
+        },
+        "fact_2": {
+          "type": "fact",
+          "settings": {
+            "label": "Materials",
+            "value": "PP frame + polyester mesh bag"
+          }
+        },
+        "fact_3": {
+          "type": "fact",
+          "settings": {
+            "label": "Colour",
+            "value": "Pink"
+          }
+        },
+        "fact_4": {
+          "type": "fact",
+          "settings": {
+            "label": "In the box",
+            "value": "1 laundry lint filter per unit"
+          }
+        },
+        "fact_5": {
+          "type": "fact",
+          "settings": {
+            "label": "Care",
+            "value": "Empty and rinse the mesh after each cycle"
+          }
+        },
+        "fact_6": {
+          "type": "fact",
+          "settings": {
+            "label": "Compatibility",
+            "value": "Washing machines that permit floating lint filters. Check your manual"
+          }
+        },
+        "fact_7": {
+          "type": "fact",
+          "settings": {
+            "label": "Shipping",
+            "value": "1–3 business days to process + an estimated 10–20 business days in transit"
+          }
+        },
+        "fact_8": {
+          "type": "fact",
+          "settings": {
+            "label": "Who we are",
+            "value": "HONGKONG CLOUDSAIL TECHNOLOGY CO., LIMITED · support@housueioae.com · +1 (507) 650-6299"
+          }
+        }
+      },
+      "block_order": [
+        "fact_1",
+        "fact_2",
+        "fact_3",
+        "fact_4",
+        "fact_5",
+        "fact_6",
+        "fact_7",
+        "fact_8"
+      ],
+      "settings": {
+        "scheme": "paper",
+        "image": "shopify://shop_images/hsc-lint-filter-plinth.jpg",
+        "eyebrow": "Product facts",
+        "heading": "Nothing hidden. <em>Here's exactly what you get.</em>",
+        "lead": "Everything to check before it goes in your machine, and who you're buying from."
+      }
+    },
+    "s16_reviews": {
+      "type": "hsx-story",
+      "settings": {
+        "layout": "image_left",
+        "scheme": "cream",
+        "image": "shopify://shop_images/hsc-lint-filter-detail-sq.jpg",
+        "image_ratio": "1 / 1",
+        "image_tag": "Honest by default",
+        "eyebrow": "Reviews",
+        "heading": "No reviews yet. <em>We won't invent them.</em>",
+        "body": "<p>The Laundry Lint Filter is new in our range, so there are no customer reviews to show you yet. We'd rather show you nothing than invent them.</p><p>Bought one? Email us how it went, good or bad. Real feedback is how we decide what stays in the range.</p>",
+        "note": "We'll only ever show reviews from real customers, with their permission.",
+        "cta_label": "Email us your feedback",
+        "cta_link": "mailto:support@housueioae.com"
+      },
+      "blocks": {},
+      "block_order": []
+    },
+    "s17_dream": {
+      "type": "hsx-story",
+      "settings": {
+        "layout": "image_right",
+        "scheme": "ink",
+        "image": "shopify://shop_images/hsc-lint-filter-dream-sq.jpg",
+        "image_ratio": "1 / 1",
+        "image_tag": "Laundry day, sorted",
+        "eyebrow": "Picture this",
+        "heading": "Out of the machine <em>and straight on.</em>",
+        "body": "<p>Black leggings that look black. A navy shirt you can button up and wear without a sticky roller first. A Saturday where laundry is done when it's done.</p><p>Not perfect clothes. Just one less thing between the wash and your day.</p>",
+        "note": "",
+        "cta_label": "Get the lint filter",
+        "cta_link": "#hsx-buy",
+        "cta_style": "yellow"
+      },
+      "blocks": {},
+      "block_order": []
+    },
+    "s18_kit": {
+      "type": "hsx-kit",
+      "blocks": {
+        "bonus_1": {
+          "type": "bonus",
+          "settings": {
+            "image": "shopify://shop_images/clean-02-white.png",
+            "tier": "In the box",
+            "solves": "The filter itself",
+            "name": "1 × Laundry Lint Filter per unit",
+            "text": "A pink PP frame with a polyester mesh bag, ready for compatible washing-machine cycles.",
+            "mystery": false
+          }
+        },
+        "bonus_2": {
+          "type": "bonus",
+          "settings": {
+            "image": "shopify://shop_images/hsc-lint-filter-detail-sq.jpg",
+            "tier": "Every order",
+            "solves": "For “am I doing this right?”",
+            "name": "Real help by email",
+            "text": "Questions about fit, use or your order? Email support@housueioae.com and a real person on our team answers.",
+            "mystery": false
+          }
+        },
+        "bonus_3": {
+          "type": "bonus",
+          "settings": {
+            "image": "shopify://shop_images/hsc-lint-filter-plinth.jpg",
+            "tier": "Every order",
+            "solves": "For “what if it arrives broken?”",
+            "name": "The Make-It-Right Promise",
+            "text": "Arrives damaged, leaking or wrong? Email a photo within 7 days of delivery and we'll replace or refund it.",
+            "mystery": false
+          }
+        }
+      },
+      "block_order": [
+        "bonus_1",
+        "bonus_2",
+        "bonus_3"
+      ],
+      "settings": {
+        "scheme": "yellow",
+        "eyebrow": "What you get",
+        "heading": "Exactly what's in your order. <em>Nothing hidden.</em>",
+        "lead": "No upsells behind the button and no surprise add-ons. Here's everything your order includes.",
+        "note": "Only the items listed are included. Props in our photos are not.",
+        "cta_label": "Choose your quantity",
+        "cta_link": "#hsx-buy"
+      }
+    },
+    "s19_offer": {
+      "type": "hsc-offer",
+      "blocks": {
+        "offer_1": {
+          "type": "offer",
+          "settings": {
+            "quantity": 1,
+            "image": "shopify://shop_images/hsc-lint-filter-qty1.jpg",
+            "badge": "",
+            "title": "1 filter",
+            "subtitle": "For one machine",
+            "points": "1 laundry lint filter | Empty and rinse after each cycle",
+            "button_label": "Get 1 filter",
+            "featured": false
+          }
+        },
+        "offer_2": {
+          "type": "offer",
+          "settings": {
+            "quantity": 2,
+            "image": "shopify://shop_images/hsc-lint-filter-qty2.jpg",
+            "badge": "Swap & dry",
+            "title": "2 filters",
+            "subtitle": "One in the wash, one drying",
+            "points": "2 laundry lint filters | Always a dry one ready",
+            "button_label": "Get 2 filters",
+            "featured": true
+          }
+        },
+        "offer_3": {
+          "type": "offer",
+          "settings": {
+            "quantity": 3,
+            "image": "shopify://shop_images/hsc-lint-filter-qty3.jpg",
+            "badge": "",
+            "title": "3 filters",
+            "subtitle": "For a busy laundry room",
+            "points": "3 laundry lint filters | One per machine, or keep a spare",
+            "button_label": "Get 3 filters",
+            "featured": false
+          }
+        }
+      },
+      "block_order": [
+        "offer_1",
+        "offer_2",
+        "offer_3"
+      ],
+      "settings": {
+        "scheme": "cream",
+        "checkout_mode": "pick",
+        "eyebrow": "Choose your quantity",
+        "heading": "Ready for <em>your next load?</em>",
+        "lead": "One filter for your machine, or extras so one can dry while another works. The same price per filter, whatever you choose.",
+        "processing_min": 1,
+        "processing_max": 3,
+        "transit_min": 10,
+        "transit_max": 20,
+        "step_1_title": "Order today",
+        "step_1_text": "Choose how many and check out securely.",
+        "step_2_text": "We pack and dispatch your order.",
+        "step_3_text": "Estimated delivery window after dispatch.",
+        "urgency": "<p><strong>Plan ahead:</strong> delivery takes a few weeks, so if you'd like a spare, add it now rather than waiting for the first one to wear out.</p>"
+      }
+    },
+    "s20_promise": {
+      "type": "hsx-guarantee",
+      "blocks": {
+        "point_1": {
+          "type": "point",
+          "settings": {
+            "title": "The Make-It-Right Promise",
+            "text": "Arrives damaged, leaking or wrong? Email a photo within 7 days of delivery and we'll make it right with a replacement or a refund."
+          }
+        },
+        "point_2": {
+          "type": "point",
+          "settings": {
+            "title": "The Ask-First Promise",
+            "text": "Not sure your machine allows floating filters? Email us the make and model before you order and we'll help you check the manual."
+          }
+        },
+        "point_3": {
+          "type": "point",
+          "settings": {
+            "title": "Questions first?",
+            "text": "Real answers at support@housueioae.com or +1 (507) 650-6299."
+          }
+        }
+      },
+      "block_order": [
+        "point_1",
+        "point_2",
+        "point_3"
+      ],
+      "settings": {
+        "scheme": "yellow",
+        "seal_text": "Promises we keep",
+        "eyebrow": "Our promise",
+        "heading": "Promises we'll <em>actually keep.</em>",
+        "body": "<p>Plenty of brands bury their promises in small print. We'd rather make a few we can keep every time, and tell you plainly what they cover.</p><p>Not sure it's right for your home? Ask us before you order. We'll give you an honest answer, even if that answer is \"not this one.\"</p>"
+      }
+    },
+    "s21_scarcity": {
+      "type": "hsx-story",
+      "settings": {
+        "layout": "image_right",
+        "scheme": "paper",
+        "image": "shopify://shop_images/hsc-lint-filter-hero.jpg",
+        "image_ratio": "16 / 10",
+        "image_tag": "Time back",
+        "eyebrow": "What's actually scarce",
+        "heading": "Not lint filters. <em>Your free time.</em>",
+        "body": "<p>Every minute spent picking fluff off clean clothes is a minute of your weekend you don't get back.</p><p>Let the wash do a little more of the work, and spend that time on anything else.</p>",
+        "note": "",
+        "cta_label": "Get the lint filter",
+        "cta_link": "#hsx-buy"
+      },
+      "blocks": {},
+      "block_order": []
+    },
+    "s22_faq": {
+      "type": "hsx-faq",
+      "blocks": {
+        "q_1": {
+          "type": "question",
+          "settings": {
+            "question": "Does it fit every washing machine?",
+            "answer": "No universal compatibility is claimed. Check your machine's instructions to make sure it allows floating lint filters before use."
+          }
+        },
+        "q_2": {
+          "type": "question",
+          "settings": {
+            "question": "Can I use it on dry clothes?",
+            "answer": "No. It's designed for compatible washing-machine cycles, not for brushing dry fabric. For dry touch-ups, a lint roller is the better tool."
+          }
+        },
+        "q_3": {
+          "type": "question",
+          "settings": {
+            "question": "Does it replace my dryer's lint filter?",
+            "answer": "No. Keep cleaning your dryer's lint screen every time you use the dryer, as fire-safety agencies advise."
+          }
+        },
+        "q_4": {
+          "type": "question",
+          "settings": {
+            "question": "Does it catch microfibres or microplastics?",
+            "answer": "We don't make that claim. It's a mesh filter for loose lint and hair, and we only describe what it's designed for."
+          }
+        },
+        "q_5": {
+          "type": "question",
+          "settings": {
+            "question": "How do I keep it working?",
+            "answer": "Empty the collected lint and rinse the mesh after each cycle. Inspect it for damage before reuse."
+          }
+        },
+        "q_6": {
+          "type": "question",
+          "settings": {
+            "question": "What's included?",
+            "answer": "1 pink laundry lint filter per unit. Accessories and display props are not included."
+          }
+        },
+        "q_7": {
+          "type": "question",
+          "settings": {
+            "question": "When will my order arrive?",
+            "answer": "Processing normally takes 1–3 business days, followed by an estimated 10–20 business days in transit. Destinations, shipping charges and final delivery details are shown at checkout."
+          }
+        },
+        "q_8": {
+          "type": "question",
+          "settings": {
+            "question": "What if my order arrives damaged or incorrect?",
+            "answer": "Email <a href=\"mailto:support@housueioae.com\">support@housueioae.com</a> within 7 days of delivery with your order number and a photo, before returning anything, and we'll make it right with a replacement or a refund. Change-of-mind returns are not generally accepted, subject to your rights under applicable law."
+          }
+        }
+      },
+      "block_order": [
+        "q_1",
+        "q_2",
+        "q_3",
+        "q_4",
+        "q_5",
+        "q_6",
+        "q_7",
+        "q_8"
+      ],
+      "settings": {
+        "scheme": "cream",
+        "eyebrow": "Honest answers",
+        "heading": "Questions people <em>ask us first.</em>",
+        "lead": "Still unsure? Email support@housueioae.com. We'd rather answer honestly than sell you the wrong thing.",
+        "image": "shopify://shop_images/hsc-lint-filter-step3.jpg",
+        "image_tag": "Ask us anything",
+        "open_first": true,
+        "schema_markup": true
+      }
+    },
+    "s23_support": {
+      "type": "hsx-support",
+      "settings": {
+        "scheme": "paper",
+        "image": "shopify://shop_images/hsc-lint-filter-inuse-sq.jpg",
+        "image_tag": "Real people",
+        "eyebrow": "Real people, real answers",
+        "heading": "Questions about your order or how to use it? <em>Talk to us.</em>",
+        "body": "<p>Email or call and a real person on our team will help: before you order, while it's on the way, or once it's part of your routine.</p>",
+        "email": "support@housueioae.com",
+        "phone": "+1 (507) 650-6299",
+        "cta_label": "Back to the offer",
+        "cta_link": "#hsx-buy",
+        "legal": "<p>HONGKONG CLOUDSAIL TECHNOLOGY CO., LIMITED<br>ROOM22, 11/F, CHINA UNITED PLAZA, 1008 TAI NAN WEST STREET, LAI CHI KOK, HONG KONG</p>"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "ticker",
+    "s06_problem",
+    "s07_root_cause",
+    "s08_solution",
+    "s09_why",
+    "s10_benefits",
+    "s11_before_after",
+    "s12_how_to",
+    "s13_compare",
+    "s14_experts",
+    "s15_facts",
+    "s16_reviews",
+    "s17_dream",
+    "s18_kit",
+    "s19_offer",
+    "s20_promise",
+    "s21_scarcity",
+    "s22_faq",
+    "s23_support"
+  ]
+}

@@ -1,0 +1,1101 @@
+{
+  "sections": {
+    "main": {
+      "type": "hsx-main-product",
+      "blocks": {
+        "hsx_intro": {
+          "type": "hsx-pdp-intro",
+          "settings": {
+            "show_rating": false,
+            "rating_link": "#hsx-buy",
+            "eyebrow": "Housueioae <span>·</span> Dinosaur Toilet Freshener <span>·</span> Peach",
+            "headline": "Peach-fresh flushes, <em>from inside the tank.</em>",
+            "as_h1": true,
+            "summary": "<p>A pink dinosaur-shaped container holding a peach-scented solid cleaning and freshening refill for compatible toilet tanks. Lift the lid, place it exactly as the package directs, close the lid. It works out of sight, with the flush.</p>",
+            "promise": "<strong>Our promise:</strong> damaged, leaking or wrong? Send a photo within 7 days of delivery and we'll make it right.",
+            "honest_note": "<strong>Please read:</strong> it looks cute, but it's a household cleaning product, not a toy. Keep it up, away and out of sight of children and pets, and never combine it with other tank treatments.",
+            "laurel_badge": "Peach|scent",
+            "laurel_text": "Poison centres warn that bright cleaning products can look like toys to children. Here's what they advise.",
+            "laurel_link_label": "See what the experts say",
+            "laurel_target": "s14_experts",
+            "benefit_1": "<strong>Peach scent</strong> from a solid freshening refill",
+            "benefit_2": "<strong>Sits inside the tank,</strong> out of sight once the lid is on",
+            "benefit_3": "<strong>200 g</strong> in a container about 7.1 × 7.1 × 11.5 cm",
+            "benefit_4": "<strong>Placed in seconds</strong>, exactly as the package directs",
+            "benefit_5": "<strong>Not a toy:</strong> store it up, away and out of children's sight"
+          },
+          "blocks": {}
+        },
+        "hsc_quantity": {
+          "type": "product_quantity-selector",
+          "settings": {
+            "full_width_classic": false,
+            "enable_quantity_discounts": true,
+            "headline": "HOW MANY FRESHENERS?",
+            "style": "normal",
+            "preselected": "option_1",
+            "update_pdp_prices": true,
+            "prices_layout": "price-first-vertical",
+            "display_selected_indicator": true,
+            "border_radius": 16,
+            "border_width": 2,
+            "colors": "theme",
+            "color_scheme": "accent-1",
+            "accent_color": "accent-1",
+            "enable_variant_selectors": false,
+            "update_prices": true,
+            "skip_unavailable": false,
+            "hide_pickers_overlay": true,
+            "indicator_top": true,
+            "scroll_media_gallery": false,
+            "image_width": 70,
+            "vertical_items_align": "center",
+            "space_images": true,
+            "vertical_images_position": "top",
+            "margin_top": 21,
+            "margin_bottom": 12,
+            "option_1_quantity": 1,
+            "option_1_percentage_off_text": "0",
+            "option_1_fixed_amount_off": "0",
+            "option_1_compare_price": "price",
+            "option_1_image": "shopify://shop_images/hsc-dino-freshener-qty1.jpg",
+            "option_1_badge": "",
+            "option_1_badge_style": "1",
+            "option_1_badge_color": "accent-2",
+            "option_1_label": "<strong>1 freshener</strong>",
+            "option_1_benefit": "",
+            "option_1_caption": "One bathroom",
+            "option_1_price_text": "<strong>[price]</strong>",
+            "option_1_compare_price_text": "",
+            "option_2_quantity": 2,
+            "option_2_percentage_off_text": "0",
+            "option_2_fixed_amount_off": "0",
+            "option_2_compare_price": "price",
+            "option_2_image": "shopify://shop_images/hsc-dino-freshener-qty2.jpg",
+            "option_2_badge": "MAIN + GUEST",
+            "option_2_badge_style": "1",
+            "option_2_badge_color": "accent-2",
+            "option_2_label": "<strong>2 fresheners</strong>",
+            "option_2_benefit": "",
+            "option_2_caption": "Main + guest bathroom",
+            "option_2_price_text": "<strong>[price]</strong>",
+            "option_2_compare_price_text": "",
+            "option_3_quantity": 3,
+            "option_3_percentage_off_text": "0",
+            "option_3_fixed_amount_off": "0",
+            "option_3_compare_price": "price",
+            "option_3_image": "shopify://shop_images/hsc-dino-freshener-qty3.jpg",
+            "option_3_badge": "",
+            "option_3_badge_style": "1",
+            "option_3_badge_color": "accent-2",
+            "option_3_label": "<strong>3 fresheners</strong>",
+            "option_3_benefit": "",
+            "option_3_caption": "Every bathroom",
+            "option_3_price_text": "<strong>[price]</strong>",
+            "option_3_compare_price_text": "",
+            "option_4_quantity": 0
+          },
+          "blocks": {}
+        },
+        "hsx_buy_buttons": {
+          "type": "product_buy-buttons",
+          "settings": {
+            "show_dynamic_checkout": false,
+            "skip_cart": false,
+            "uppercase_text": false,
+            "atc_custom_label": "Add to cart",
+            "display_price": true,
+            "price_position": "right",
+            "price_separator": "•",
+            "enable_custom_color": true,
+            "custom_color": "#1A1A1A",
+            "custom_text_color": "#FFFFFF",
+            "enable_secondary_btn": false,
+            "margin_top": 15,
+            "margin_bottom": 15
+          },
+          "blocks": {}
+        },
+        "hsx_assurance": {
+          "type": "hsx-pdp-assurance",
+          "settings": {
+            "line_1": "Ships in 1–3 business days, then an estimated 10–20 business days in transit",
+            "line_4": "One simple price per item. No subscription to cancel",
+            "line_2": "Arrived damaged, leaking or wrong? We'll make it right",
+            "line_3": "Questions before you buy? <a href=\"mailto:support@housueioae.com\">support@housueioae.com</a>"
+          },
+          "blocks": {}
+        },
+        "hsx_row_1": {
+          "type": "collapsible-row",
+          "settings": {
+            "heading": "Specifications",
+            "content": "<p>Colour: pink. Scent: peach. Net content: 200 g. Approximate dimensions: 7.1 × 7.1 × 11.5 cm (L × W × H). Quantity: 1 piece per unit.</p>",
+            "open": false,
+            "heading_size": "medium",
+            "border_type": "bottom",
+            "collapse_icon": "carret"
+          },
+          "blocks": {}
+        },
+        "hsx_row_2": {
+          "type": "collapsible-row",
+          "settings": {
+            "heading": "How to use",
+            "content": "<p>Check toilet-tank compatibility and the package's placement instructions. Prepare and place the product exactly as directed, clear of the flush valve and the float. Close the tank lid.</p>",
+            "open": false,
+            "heading_size": "medium",
+            "border_type": "bottom",
+            "collapse_icon": "carret"
+          },
+          "blocks": {}
+        },
+        "hsx_row_3": {
+          "type": "collapsible-row",
+          "settings": {
+            "heading": "Safety",
+            "content": "<p>Not a toy. Store it up, away and out of sight of children and pets. Do not combine with other tank treatments, bleach or any other cleaning product. If it is swallowed, contact your local poison control centre right away.</p>",
+            "open": false,
+            "heading_size": "medium",
+            "border_type": "bottom",
+            "collapse_icon": "carret"
+          },
+          "blocks": {}
+        },
+        "hsx_row_4": {
+          "type": "collapsible-row",
+          "settings": {
+            "heading": "Shipping & delivery",
+            "content": "<p>Orders are processed in 1–3 business days, then take an estimated 10–20 business days in transit. Destinations, shipping charges and final delivery details are shown at checkout. See our <a href=\"/pages/shipping-policy\">Shipping Policy</a>. We'll email you when your order ships.</p>",
+            "open": false,
+            "heading_size": "medium",
+            "border_type": "bottom",
+            "collapse_icon": "carret"
+          },
+          "blocks": {}
+        },
+        "hsx_row_5": {
+          "type": "collapsible-row",
+          "settings": {
+            "heading": "Returns & order issues",
+            "content": "<p>If your order arrives damaged, leaking or incorrect, email <a href=\"mailto:support@housueioae.com\">support@housueioae.com</a> within 7 days of delivery with your order number and a photo and we'll make it right with a replacement or a refund. Change-of-mind returns are not generally accepted, subject to your rights under applicable law. See our <a href=\"/pages/return-policy\">Return Policy</a>.</p>",
+            "open": false,
+            "heading_size": "medium",
+            "border_type": "bottom",
+            "collapse_icon": "carret"
+          },
+          "blocks": {}
+        },
+        "hsx_sticky_atc": {
+          "type": "product_sticky-atc",
+          "settings": {
+            "function": "scroll_#quantity-breaks-id",
+            "button_label": "Buy now",
+            "enable_custom_btn_color": true,
+            "custom_btn_color": "#1A1A1A",
+            "desktop_show_image": true,
+            "desktop_show_title": true,
+            "desktop_rating_stars": false,
+            "desktop_show_price": true,
+            "mobile_show_image": true,
+            "mobile_show_title": true,
+            "mobile_rating_stars": false,
+            "mobile_show_price": true,
+            "mobile_full_button_width": false
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "hsx_intro",
+        "hsc_quantity",
+        "hsx_buy_buttons",
+        "hsx_assurance",
+        "hsx_row_1",
+        "hsx_row_2",
+        "hsx_row_3",
+        "hsx_row_4",
+        "hsx_row_5",
+        "hsx_sticky_atc"
+      ],
+      "settings": {
+        "enable_sticky_info": true,
+        "color_scheme": "background-1",
+        "pattern_bg": "none",
+        "media_size": "medium",
+        "media_position": "left",
+        "mobile_padding_top": 0,
+        "mobile_padding_bottom": 36,
+        "desktop_padding_top": 28,
+        "desktop_padding_bottom": 64,
+        "hsx_one_time_default": false,
+        "gallery_1": "shopify://shop_images/hsc-dino-freshener-hero.jpg",
+        "gallery_2": "shopify://shop_images/hsc-dino-freshener-slide-why.jpg",
+        "gallery_3": "shopify://shop_images/hsc-dino-freshener-inuse-sq.jpg",
+        "gallery_4": "shopify://shop_images/hsc-dino-freshener-slide-ba.jpg",
+        "gallery_5": "shopify://shop_images/hsc-dino-freshener-detail-sq.jpg",
+        "gallery_6": "shopify://shop_images/hsc-dino-freshener-slide-how.jpg",
+        "gallery_7": "shopify://shop_images/hsc-dino-freshener-plinth.jpg",
+        "gallery_8": "shopify://shop_images/hsc-dino-freshener-macro-sq.jpg",
+        "gallery_9": "shopify://shop_images/hsc-dino-freshener-dream-sq.jpg",
+        "gallery_10": "shopify://shop_images/hsc-dino-freshener-slide-specs.jpg",
+        "gallery_11": "shopify://shop_images/hsc-dino-freshener-step2-sq.jpg",
+        "gallery_12": "shopify://shop_images/clean-18-white.png"
+      }
+    },
+    "ticker": {
+      "type": "hsx-ticker",
+      "settings": {
+        "items": "Peach scent | Works from inside the tank | 200 g | Place it as the package directs | Not a toy | Store up and away",
+        "speed": 50,
+        "size": "large"
+      }
+    },
+    "s06_problem": {
+      "type": "hsx-story",
+      "settings": {
+        "layout": "image_left",
+        "scheme": "paper",
+        "image": "shopify://shop_images/hsc-dino-freshener-problem.jpg",
+        "image_ratio": "4 / 5",
+        "image_tag": "Guests at the door",
+        "eyebrow": "Sound familiar?",
+        "heading": "The doorbell rings. <em>You run for the bathroom window.</em>",
+        "body": "<p>Guests are on the doorstep and you're opening windows, waving the air and hunting for the room spray.</p><p>The bathroom is clean. It just doesn't smell like you'd like it to when someone else walks in.</p>",
+        "note": ""
+      },
+      "blocks": {},
+      "block_order": []
+    },
+    "s07_root_cause": {
+      "type": "hsx-story",
+      "settings": {
+        "layout": "image_right",
+        "scheme": "cream",
+        "image": "shopify://shop_images/hsc-dino-freshener-macro.jpg",
+        "image_ratio": "4 / 5",
+        "image_tag": "Inside the tank",
+        "eyebrow": "Why it happens",
+        "heading": "Room sprays work in the air. <em>The flush starts in the tank.</em>",
+        "body": "<p>A room spray only helps when someone remembers to use it, and it goes into the air rather than where the water comes from.</p><p>Every flush sends water from the tank into the bowl. That's why tank fresheners sit there, working with each flush instead of on demand.</p>",
+        "note": ""
+      },
+      "blocks": {
+        "point_1": {
+          "type": "point",
+          "settings": {
+            "title": "On demand vs. every flush",
+            "text": "A spray needs a hand on the can. A tank freshener is already in place when the handle is pressed."
+          }
+        },
+        "point_2": {
+          "type": "point",
+          "settings": {
+            "title": "Out of sight, not out of mind",
+            "text": "A tank product still needs handling with care: it's a cleaning product, wherever it sits."
+          }
+        }
+      },
+      "block_order": [
+        "point_1",
+        "point_2"
+      ]
+    },
+    "s08_solution": {
+      "type": "hsx-story",
+      "settings": {
+        "layout": "image_left",
+        "scheme": "paper",
+        "image": "shopify://shop_images/hsc-dino-freshener-inuse.jpg",
+        "image_ratio": "4 / 5",
+        "image_tag": "In the tank",
+        "eyebrow": "The simple fix",
+        "heading": "A peach-scented helper <em>that lives in the tank.</em>",
+        "body": "<p>The Dinosaur Toilet Freshener is a pink container holding a solid, peach-scented cleaning and freshening refill. Lift the tank lid, place it exactly as the package directs, and close the lid.</p><p>From then on it sits in the tank, out of sight, adding its peach scent as you flush. No spraying in a hurry when the doorbell rings.</p>",
+        "note": "",
+        "cta_label": "Get the toilet freshener",
+        "cta_link": "#hsx-buy"
+      },
+      "blocks": {},
+      "block_order": []
+    },
+    "s09_why": {
+      "type": "hsx-mechanism",
+      "blocks": {
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "title": "It sits in the tank",
+            "text": "Placed as the package directs, clear of the flush valve and the float."
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "title": "Water surrounds the refill",
+            "text": "The solid peach-scented refill sits in the tank's clear water."
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "title": "Every flush carries it",
+            "text": "When you flush, tank water flows into the bowl with a peach scent."
+          }
+        },
+        "step_4": {
+          "type": "step",
+          "settings": {
+            "title": "The lid stays closed",
+            "text": "It works out of sight, and out of reach, inside a closed tank."
+          }
+        },
+        "ingredient_1": {
+          "type": "ingredient",
+          "settings": {
+            "role": "Scent",
+            "name": "Peach",
+            "text": "A peach-scented solid cleaning and freshening refill.",
+            "key": true,
+            "image": "shopify://shop_images/hsc-dino-freshener-detail-sq.jpg"
+          }
+        },
+        "ingredient_2": {
+          "type": "ingredient",
+          "settings": {
+            "role": "Size",
+            "name": "200 g · 7.1 × 7.1 × 11.5 cm",
+            "text": "The approximate size of the dinosaur-shaped container.",
+            "key": true,
+            "image": "shopify://shop_images/hsc-dino-freshener-plinth.jpg"
+          }
+        },
+        "ingredient_3": {
+          "type": "ingredient",
+          "settings": {
+            "role": "Placement",
+            "name": "Inside the tank",
+            "text": "Lowered by its cord loop, clear of the flush valve and the float.",
+            "key": false,
+            "image": "shopify://shop_images/hsc-dino-freshener-step2-sq.jpg"
+          }
+        },
+        "ingredient_4": {
+          "type": "ingredient",
+          "settings": {
+            "role": "Care",
+            "name": "Not a toy",
+            "text": "Stored up, away and out of sight of children and pets before use.",
+            "key": false,
+            "image": "shopify://shop_images/hsc-dino-freshener-hero.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "step_1",
+        "step_2",
+        "step_3",
+        "step_4",
+        "ingredient_1",
+        "ingredient_2",
+        "ingredient_3",
+        "ingredient_4"
+      ],
+      "settings": {
+        "scheme": "cream",
+        "eyebrow": "How it works",
+        "heading": "Simple by design. <em>Here's what happens in the tank.</em>",
+        "lead": "No batteries, no sprays, no timers. Just a solid refill in the tank water.",
+        "ingredients_title": "What you're getting",
+        "inci_title": "",
+        "inci": "",
+        "callout": "<p><strong>It looks cute. It is not a toy.</strong> Poison centres warn that brightly coloured cleaning products can look like toys or candy to children. Keep it out of sight and reach before use, and if any is swallowed, contact your local poison control centre right away.</p>",
+        "cta_label": "Get the toilet freshener",
+        "cta_link": "#hsx-buy",
+        "cta_aside": "$29.99 each · one simple price · no subscription"
+      }
+    },
+    "s10_benefits": {
+      "type": "hsx-benefits",
+      "blocks": {
+        "benefit_1": {
+          "type": "benefit",
+          "settings": {
+            "icon": "leaf",
+            "title": "Peach scent",
+            "text": "A peach-scented refill instead of a hurried blast of room spray."
+          }
+        },
+        "benefit_2": {
+          "type": "benefit",
+          "settings": {
+            "icon": "drop",
+            "title": "Works with the flush",
+            "text": "It sits in the tank water, so it's in place every time the handle is pressed."
+          }
+        },
+        "benefit_3": {
+          "type": "benefit",
+          "settings": {
+            "icon": "shield",
+            "title": "Out of sight",
+            "text": "Inside a closed tank, not on a shelf or the back of the toilet."
+          }
+        },
+        "benefit_4": {
+          "type": "benefit",
+          "settings": {
+            "icon": "clock",
+            "title": "Seconds to place",
+            "text": "Lid off, place it as directed, lid on."
+          }
+        },
+        "benefit_5": {
+          "type": "benefit",
+          "settings": {
+            "icon": "heart",
+            "title": "A little cheerful",
+            "text": "A pink dino in the tank, even if only you know it's there."
+          }
+        },
+        "benefit_6": {
+          "type": "benefit",
+          "settings": {
+            "icon": "calendar",
+            "title": "Part of the routine",
+            "text": "One small step in your regular bathroom upkeep."
+          }
+        }
+      },
+      "block_order": [
+        "benefit_1",
+        "benefit_2",
+        "benefit_3",
+        "benefit_4",
+        "benefit_5",
+        "benefit_6"
+      ],
+      "settings": {
+        "scheme": "yellow",
+        "eyebrow": "Why you'll like it",
+        "heading": "One less thing <em>to think about before guests arrive.</em>",
+        "lead": "What a tank freshener adds to bathroom upkeep.",
+        "cta_label": "Get the toilet freshener",
+        "cta_link": "#hsx-buy"
+      }
+    },
+    "s11_before_after": {
+      "type": "hsx-before-after",
+      "settings": {
+        "scheme": "paper",
+        "eyebrow": "Before & after",
+        "heading": "From last-minute panic <em>to ready for guests.</em>",
+        "before_image": "shopify://shop_images/hsc-dino-freshener-before.jpg",
+        "before_label": "Before",
+        "before_title": "The five-minute scramble",
+        "before_text": "Spraying the air, towel on the floor, window fogged up.",
+        "after_image": "shopify://shop_images/hsc-dino-freshener-after.jpg",
+        "after_label": "After",
+        "after_title": "Calm before the doorbell",
+        "after_text": "What a settled bathroom routine looks like. Illustrative photos; scent is personal and results vary with the toilet and household.",
+        "cta_label": "Get ready for guests",
+        "cta_link": "#hsx-buy"
+      }
+    },
+    "s12_how_to": {
+      "type": "hsx-steps",
+      "blocks": {
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/hsc-dino-freshener-step1.jpg",
+            "time": "First",
+            "title": "Lift the lid",
+            "text": "Lift the tank lid off and set it down safely on a folded towel."
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/hsc-dino-freshener-step2.jpg",
+            "time": "Then",
+            "title": "Place it as directed",
+            "text": "Lower it by its cord loop into the tank, exactly as the package directs, clear of the flush valve and the float."
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/hsc-dino-freshener-step3.jpg",
+            "time": "Finally",
+            "title": "Close the tank",
+            "text": "Put the lid back on. Store any spares up, away and out of children's sight."
+          }
+        }
+      },
+      "block_order": [
+        "step_1",
+        "step_2",
+        "step_3"
+      ],
+      "settings": {
+        "scheme": "cream",
+        "eyebrow": "How to use",
+        "heading": "Lid off. Place it. <em>Lid on.</em>",
+        "lead": "Check the package's compatibility and placement instructions first.",
+        "tips": "Never combine with other tank treatments | Never mix with bleach or other cleaners | Not a toy: store up and away | Wash your hands after placing it",
+        "cta_label": "Get the toilet freshener",
+        "cta_link": "#hsx-buy"
+      }
+    },
+    "s13_compare": {
+      "type": "hsx-compare",
+      "blocks": {
+        "row_1": {
+          "type": "row",
+          "settings": {
+            "label": "Works with every flush",
+            "v1": "no",
+            "v2": "yes",
+            "v3": "no",
+            "v4": "yes"
+          }
+        },
+        "row_2": {
+          "type": "row",
+          "settings": {
+            "label": "Out of sight once placed",
+            "v1": "no",
+            "v2": "no",
+            "v3": "no",
+            "v4": "yes"
+          }
+        },
+        "row_3": {
+          "type": "row",
+          "settings": {
+            "label": "No open flame",
+            "v1": "yes",
+            "v2": "yes",
+            "v3": "no",
+            "v4": "yes"
+          }
+        },
+        "row_4": {
+          "type": "row",
+          "settings": {
+            "label": "Scents the whole room on demand",
+            "v1": "yes",
+            "v2": "no",
+            "v3": "Partly",
+            "v4": "no"
+          }
+        },
+        "row_5": {
+          "type": "row",
+          "settings": {
+            "label": "Needs safe storage away from children",
+            "v1": "yes",
+            "v2": "yes",
+            "v3": "yes",
+            "v4": "yes"
+          }
+        }
+      },
+      "block_order": [
+        "row_1",
+        "row_2",
+        "row_3",
+        "row_4",
+        "row_5"
+      ],
+      "settings": {
+        "scheme": "paper",
+        "eyebrow": "Compared",
+        "heading": "Where a tank freshener <em>fits in.</em>",
+        "lead": "Every option has its place. Here's an honest look.",
+        "col_1": "Aerosol room spray",
+        "col_2": "Toilet rim block",
+        "col_3": "Scented candle",
+        "col_4": "Dinosaur Toilet Freshener",
+        "col_4_image": "shopify://shop_images/clean-18-white.png",
+        "us_first": true,
+        "swipe_hint": "Swipe to compare →",
+        "footnote": "<p><strong>Honest note:</strong> every one of these needs storing safely. A tank freshener works with the flush; for scenting a room on demand, a spray or candle does a different job. Never combine tank products.</p>"
+      }
+    },
+    "s14_experts": {
+      "type": "hsx-story",
+      "settings": {
+        "layout": "image_left",
+        "scheme": "cream",
+        "image": "shopify://shop_images/hsc-dino-freshener-step1.jpg",
+        "image_ratio": "4 / 5",
+        "image_tag": "Store it safely",
+        "eyebrow": "What the experts say",
+        "heading": "Fun shape, <em>serious storage.</em>",
+        "body": "<p>Poison centres and the cleaning industry agree: the cuter a cleaning product looks, the more carefully it needs storing. We'd rather tell you that up front.</p>",
+        "note": "None of these sources tested, reviewed or endorsed our product. We quote them for the facts behind the problem it's designed for."
+      },
+      "blocks": {
+        "point_1": {
+          "type": "point",
+          "settings": {
+            "title": "Up, away and out of sight",
+            "text": "Poison Control says to keep all types of toilet bowl cleaners up, away and out of sight of children.",
+            "source_label": "Poison Control",
+            "source_url": "https://www.poison.org/articles/toilet-bowl-cleaner-automatic"
+          }
+        },
+        "point_2": {
+          "type": "point",
+          "settings": {
+            "title": "Bright packaging attracts kids",
+            "text": "America's Poison Centers warns that, to a naturally curious child, brightly coloured cleaning products can resemble candy and toys.",
+            "source_label": "America's Poison Centers",
+            "source_url": "https://poisoncenters.org/news-alerts/9202120"
+          }
+        },
+        "point_3": {
+          "type": "point",
+          "settings": {
+            "title": "Containers are not toys",
+            "text": "The American Cleaning Institute reminds families that cleaning product containers are not toys.",
+            "source_label": "American Cleaning Institute",
+            "source_url": "https://www.cleaninginstitute.org/prevent-poisoning-home"
+          }
+        },
+        "point_4": {
+          "type": "point",
+          "settings": {
+            "title": "Don't combine products",
+            "text": "Poison Control says not to combine toilet bowl cleaner and bleach.",
+            "source_label": "Poison Control",
+            "source_url": "https://www.poison.org/articles/toilet-bowl-cleaner-automatic"
+          }
+        }
+      },
+      "block_order": [
+        "point_1",
+        "point_2",
+        "point_3",
+        "point_4"
+      ]
+    },
+    "s15_facts": {
+      "type": "hsx-proof",
+      "blocks": {
+        "fact_1": {
+          "type": "fact",
+          "settings": {
+            "label": "What it is",
+            "value": "Dinosaur-shaped container with a solid cleaning and freshening refill for compatible toilet tanks"
+          }
+        },
+        "fact_2": {
+          "type": "fact",
+          "settings": {
+            "label": "Scent",
+            "value": "Peach"
+          }
+        },
+        "fact_3": {
+          "type": "fact",
+          "settings": {
+            "label": "Colour",
+            "value": "Pink"
+          }
+        },
+        "fact_4": {
+          "type": "fact",
+          "settings": {
+            "label": "Net content",
+            "value": "200 g"
+          }
+        },
+        "fact_5": {
+          "type": "fact",
+          "settings": {
+            "label": "Size",
+            "value": "About 7.1 × 7.1 × 11.5 cm (L × W × H)"
+          }
+        },
+        "fact_6": {
+          "type": "fact",
+          "settings": {
+            "label": "In the box",
+            "value": "1 dinosaur toilet freshener per unit"
+          }
+        },
+        "fact_7": {
+          "type": "fact",
+          "settings": {
+            "label": "Safety",
+            "value": "Not a toy. Store up and away from children and pets; never combine with other tank treatments"
+          }
+        },
+        "fact_8": {
+          "type": "fact",
+          "settings": {
+            "label": "Shipping",
+            "value": "1–3 business days to process + an estimated 10–20 business days in transit"
+          }
+        },
+        "fact_9": {
+          "type": "fact",
+          "settings": {
+            "label": "Who we are",
+            "value": "HONGKONG CLOUDSAIL TECHNOLOGY CO., LIMITED · support@housueioae.com · +1 (507) 650-6299"
+          }
+        }
+      },
+      "block_order": [
+        "fact_1",
+        "fact_2",
+        "fact_3",
+        "fact_4",
+        "fact_5",
+        "fact_6",
+        "fact_7",
+        "fact_8",
+        "fact_9"
+      ],
+      "settings": {
+        "scheme": "paper",
+        "image": "shopify://shop_images/hsc-dino-freshener-plinth.jpg",
+        "eyebrow": "Product facts",
+        "heading": "Nothing hidden. <em>Here's exactly what you get.</em>",
+        "lead": "Everything to check before it goes in your tank, and who you're buying from."
+      }
+    },
+    "s16_reviews": {
+      "type": "hsx-story",
+      "settings": {
+        "layout": "image_left",
+        "scheme": "cream",
+        "image": "shopify://shop_images/hsc-dino-freshener-detail-sq.jpg",
+        "image_ratio": "1 / 1",
+        "image_tag": "Honest by default",
+        "eyebrow": "Reviews",
+        "heading": "No reviews yet. <em>We won't invent them.</em>",
+        "body": "<p>The Dinosaur Toilet Freshener is new in our range, so there are no customer reviews to show you yet. We'd rather show you nothing than invent them.</p><p>Bought one? Email us how it went, good or bad. Real feedback is how we decide what stays in the range.</p>",
+        "note": "We'll only ever show reviews from real customers, with their permission.",
+        "cta_label": "Email us your feedback",
+        "cta_link": "mailto:support@housueioae.com"
+      },
+      "blocks": {},
+      "block_order": []
+    },
+    "s17_dream": {
+      "type": "hsx-story",
+      "settings": {
+        "layout": "image_right",
+        "scheme": "ink",
+        "image": "shopify://shop_images/hsc-dino-freshener-dream-sq.jpg",
+        "image_ratio": "1 / 1",
+        "image_tag": "Dinner party",
+        "eyebrow": "Picture this",
+        "heading": "Dinner with friends, <em>nothing to worry about.</em>",
+        "body": "<p>Pasta on the table, glasses topped up, someone heading to the bathroom mid-story, and you don't give it a second thought.</p><p>Not a perfect home. Just one where the bathroom is quietly ready.</p>",
+        "note": "",
+        "cta_label": "Get the toilet freshener",
+        "cta_link": "#hsx-buy",
+        "cta_style": "yellow"
+      },
+      "blocks": {},
+      "block_order": []
+    },
+    "s18_kit": {
+      "type": "hsx-kit",
+      "blocks": {
+        "bonus_1": {
+          "type": "bonus",
+          "settings": {
+            "image": "shopify://shop_images/clean-18-white.png",
+            "tier": "In the box",
+            "solves": "The freshener itself",
+            "name": "1 × Dinosaur Toilet Freshener per unit",
+            "text": "A pink dinosaur-shaped container with a peach-scented solid refill and a cord loop for placing it, 200 g.",
+            "mystery": false
+          }
+        },
+        "bonus_2": {
+          "type": "bonus",
+          "settings": {
+            "image": "shopify://shop_images/hsc-dino-freshener-detail-sq.jpg",
+            "tier": "Every order",
+            "solves": "For “am I doing this right?”",
+            "name": "Real help by email",
+            "text": "Questions about fit, use or your order? Email support@housueioae.com and a real person on our team answers.",
+            "mystery": false
+          }
+        },
+        "bonus_3": {
+          "type": "bonus",
+          "settings": {
+            "image": "shopify://shop_images/hsc-dino-freshener-plinth.jpg",
+            "tier": "Every order",
+            "solves": "For “what if it arrives broken?”",
+            "name": "The Make-It-Right Promise",
+            "text": "Arrives damaged, leaking or wrong? Email a photo within 7 days of delivery and we'll replace or refund it.",
+            "mystery": false
+          }
+        }
+      },
+      "block_order": [
+        "bonus_1",
+        "bonus_2",
+        "bonus_3"
+      ],
+      "settings": {
+        "scheme": "yellow",
+        "eyebrow": "What you get",
+        "heading": "Exactly what's in your order. <em>Nothing hidden.</em>",
+        "lead": "No upsells behind the button and no surprise add-ons. Here's everything your order includes.",
+        "note": "Only the items listed are included. Props in our photos are not.",
+        "cta_label": "Choose your quantity",
+        "cta_link": "#hsx-buy"
+      }
+    },
+    "s19_offer": {
+      "type": "hsc-offer",
+      "blocks": {
+        "offer_1": {
+          "type": "offer",
+          "settings": {
+            "quantity": 1,
+            "image": "shopify://shop_images/hsc-dino-freshener-qty1.jpg",
+            "badge": "",
+            "title": "1 freshener",
+            "subtitle": "One bathroom",
+            "points": "1 × 200 g peach toilet freshener | Placed as the package directs",
+            "button_label": "Get 1 freshener",
+            "featured": false
+          }
+        },
+        "offer_2": {
+          "type": "offer",
+          "settings": {
+            "quantity": 2,
+            "image": "shopify://shop_images/hsc-dino-freshener-qty2.jpg",
+            "badge": "Main + guest",
+            "title": "2 fresheners",
+            "subtitle": "Two bathrooms",
+            "points": "2 × 200 g | Main bathroom and guest toilet",
+            "button_label": "Get 2 fresheners",
+            "featured": true
+          }
+        },
+        "offer_3": {
+          "type": "offer",
+          "settings": {
+            "quantity": 3,
+            "image": "shopify://shop_images/hsc-dino-freshener-qty3.jpg",
+            "badge": "",
+            "title": "3 fresheners",
+            "subtitle": "Every bathroom",
+            "points": "3 × 200 g | Store spares up and away",
+            "button_label": "Get 3 fresheners",
+            "featured": false
+          }
+        }
+      },
+      "block_order": [
+        "offer_1",
+        "offer_2",
+        "offer_3"
+      ],
+      "settings": {
+        "scheme": "cream",
+        "checkout_mode": "pick",
+        "eyebrow": "Choose your quantity",
+        "heading": "Ready for <em>your next guests?</em>",
+        "lead": "One for your bathroom, or one for every toilet in the house. The same price per freshener, whatever you choose.",
+        "processing_min": 1,
+        "processing_max": 3,
+        "transit_min": 10,
+        "transit_max": 20,
+        "step_1_title": "Order today",
+        "step_1_text": "Choose how many and check out securely.",
+        "step_2_text": "We pack and dispatch your order.",
+        "step_3_text": "Estimated delivery window after dispatch.",
+        "urgency": "<p><strong>Plan ahead:</strong> delivery takes a few weeks, so if you're hosting soon, order now. Store any spares up, away and out of children's sight.</p>"
+      }
+    },
+    "s20_promise": {
+      "type": "hsx-guarantee",
+      "blocks": {
+        "point_1": {
+          "type": "point",
+          "settings": {
+            "title": "The Make-It-Right Promise",
+            "text": "Arrives damaged, leaking or wrong? Email a photo within 7 days of delivery and we'll make it right with a replacement or a refund."
+          }
+        },
+        "point_2": {
+          "type": "point",
+          "settings": {
+            "title": "The Ask-First Promise",
+            "text": "Not sure it suits your toilet tank? Email us before you order and we'll help you check the placement instructions."
+          }
+        },
+        "point_3": {
+          "type": "point",
+          "settings": {
+            "title": "Questions first?",
+            "text": "Real answers at support@housueioae.com or +1 (507) 650-6299."
+          }
+        }
+      },
+      "block_order": [
+        "point_1",
+        "point_2",
+        "point_3"
+      ],
+      "settings": {
+        "scheme": "yellow",
+        "seal_text": "Promises we keep",
+        "eyebrow": "Our promise",
+        "heading": "Promises we'll <em>actually keep.</em>",
+        "body": "<p>Plenty of brands bury their promises in small print. We'd rather make a few we can keep every time, and tell you plainly what they cover.</p><p>Not sure it's right for your home? Ask us before you order. We'll give you an honest answer, even if that answer is \"not this one.\"</p>"
+      }
+    },
+    "s21_scarcity": {
+      "type": "hsx-story",
+      "settings": {
+        "layout": "image_right",
+        "scheme": "paper",
+        "image": "shopify://shop_images/hsc-dino-freshener-hero.jpg",
+        "image_ratio": "16 / 10",
+        "image_tag": "Evenings",
+        "eyebrow": "What's actually scarce",
+        "heading": "Not fresheners. <em>Relaxed evenings.</em>",
+        "body": "<p>Nobody wants to spend the minutes before guests arrive spraying the bathroom.</p><p>Let the tank take care of the peach scent, and spend those minutes on the people coming over.</p>",
+        "note": "",
+        "cta_label": "Get the toilet freshener",
+        "cta_link": "#hsx-buy"
+      },
+      "blocks": {},
+      "block_order": []
+    },
+    "s22_faq": {
+      "type": "hsx-faq",
+      "blocks": {
+        "q_1": {
+          "type": "question",
+          "settings": {
+            "question": "Is this a toy or a decoration?",
+            "answer": "No. Despite its shape, it's a household toilet-care product. Keep it up, away and out of sight of children and pets."
+          }
+        },
+        "q_2": {
+          "type": "question",
+          "settings": {
+            "question": "What size is it?",
+            "answer": "About 7.1 × 7.1 × 11.5 cm (L × W × H), with 200 g net content."
+          }
+        },
+        "q_3": {
+          "type": "question",
+          "settings": {
+            "question": "Can I use it in any toilet tank?",
+            "answer": "Check compatibility and the package's placement directions first, and keep it clear of the flush valve and the float."
+          }
+        },
+        "q_4": {
+          "type": "question",
+          "settings": {
+            "question": "Can I use it with a bleach tablet or another tank product?",
+            "answer": "No. Never combine it with other tank treatments, bleach or any other cleaning product."
+          }
+        },
+        "q_5": {
+          "type": "question",
+          "settings": {
+            "question": "How long does it last?",
+            "answer": "We don't promise a number of weeks or flushes. It depends on your toilet, how often it's flushed and your water."
+          }
+        },
+        "q_6": {
+          "type": "question",
+          "settings": {
+            "question": "What's included?",
+            "answer": "1 pink dinosaur-shaped toilet freshener, peach scent, 200 g, per unit. Accessories and display props are not included."
+          }
+        },
+        "q_7": {
+          "type": "question",
+          "settings": {
+            "question": "When will my order arrive?",
+            "answer": "Processing normally takes 1–3 business days, followed by an estimated 10–20 business days in transit. Destinations, shipping charges and final delivery details are shown at checkout."
+          }
+        },
+        "q_8": {
+          "type": "question",
+          "settings": {
+            "question": "What if my order arrives damaged or incorrect?",
+            "answer": "Email <a href=\"mailto:support@housueioae.com\">support@housueioae.com</a> within 7 days of delivery with your order number and a photo, before returning anything, and we'll make it right with a replacement or a refund. Change-of-mind returns are not generally accepted, subject to your rights under applicable law."
+          }
+        }
+      },
+      "block_order": [
+        "q_1",
+        "q_2",
+        "q_3",
+        "q_4",
+        "q_5",
+        "q_6",
+        "q_7",
+        "q_8"
+      ],
+      "settings": {
+        "scheme": "cream",
+        "eyebrow": "Honest answers",
+        "heading": "Questions people <em>ask us first.</em>",
+        "lead": "Still unsure? Email support@housueioae.com. We'd rather answer honestly than sell you the wrong thing.",
+        "image": "shopify://shop_images/hsc-dino-freshener-step3.jpg",
+        "image_tag": "Ask us anything",
+        "open_first": true,
+        "schema_markup": true
+      }
+    },
+    "s23_support": {
+      "type": "hsx-support",
+      "settings": {
+        "scheme": "paper",
+        "image": "shopify://shop_images/hsc-dino-freshener-inuse-sq.jpg",
+        "image_tag": "Real people",
+        "eyebrow": "Real people, real answers",
+        "heading": "Questions about your order or how to use it? <em>Talk to us.</em>",
+        "body": "<p>Email or call and a real person on our team will help: before you order, while it's on the way, or once it's part of your routine.</p>",
+        "email": "support@housueioae.com",
+        "phone": "+1 (507) 650-6299",
+        "cta_label": "Back to the offer",
+        "cta_link": "#hsx-buy",
+        "legal": "<p>HONGKONG CLOUDSAIL TECHNOLOGY CO., LIMITED<br>ROOM22, 11/F, CHINA UNITED PLAZA, 1008 TAI NAN WEST STREET, LAI CHI KOK, HONG KONG</p>"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "ticker",
+    "s06_problem",
+    "s07_root_cause",
+    "s08_solution",
+    "s09_why",
+    "s10_benefits",
+    "s11_before_after",
+    "s12_how_to",
+    "s13_compare",
+    "s14_experts",
+    "s15_facts",
+    "s16_reviews",
+    "s17_dream",
+    "s18_kit",
+    "s19_offer",
+    "s20_promise",
+    "s21_scarcity",
+    "s22_faq",
+    "s23_support"
+  ]
+}

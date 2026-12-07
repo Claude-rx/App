@@ -1,0 +1,1106 @@
+{
+  "sections": {
+    "main": {
+      "type": "hsx-main-product",
+      "blocks": {
+        "hsx_intro": {
+          "type": "hsx-pdp-intro",
+          "settings": {
+            "show_rating": false,
+            "rating_link": "#hsx-buy",
+            "eyebrow": "Housueioae <span>·</span> Frog Lint Roller <span>·</span> reusable",
+            "headline": "Roll up loose pet hair. <em>No sticky sheets to peel.</em>",
+            "as_h1": true,
+            "summary": "<p>A frog-shaped manual lint roller for sofas, throws and bedding. Roll it back and forth over suitable fabric and loose hair and lint gather in its built-in compartment. Open it, empty it, roll again.</p>",
+            "promise": "<strong>Our promise:</strong> damaged, leaking or wrong? Send a photo within 7 days of delivery and we'll make it right.",
+            "honest_note": "",
+            "laurel_badge": "No sticky|sheets",
+            "laurel_text": "Cleaning experts call shed pet hair the biggest challenge for pet owners. Here's what they recommend.",
+            "laurel_link_label": "See what the experts say",
+            "laurel_target": "s14_experts",
+            "benefit_1": "<strong>Collects loose hair and lint</strong> from suitable fabrics",
+            "benefit_2": "<strong>Built-in compartment</strong> holds what it picks up",
+            "benefit_3": "<strong>Reusable:</strong> no sticky sheets or refills to buy",
+            "benefit_4": "<strong>No batteries, no cord.</strong> Just roll by hand",
+            "benefit_5": "<strong>A cute green frog</strong> in plastic and nylon"
+          },
+          "blocks": {}
+        },
+        "hsc_quantity": {
+          "type": "product_quantity-selector",
+          "settings": {
+            "full_width_classic": false,
+            "enable_quantity_discounts": true,
+            "headline": "HOW MANY ROLLERS?",
+            "style": "normal",
+            "preselected": "option_1",
+            "update_pdp_prices": true,
+            "prices_layout": "price-first-vertical",
+            "display_selected_indicator": true,
+            "border_radius": 16,
+            "border_width": 2,
+            "colors": "theme",
+            "color_scheme": "accent-1",
+            "accent_color": "accent-1",
+            "enable_variant_selectors": false,
+            "update_prices": true,
+            "skip_unavailable": false,
+            "hide_pickers_overlay": true,
+            "indicator_top": true,
+            "scroll_media_gallery": false,
+            "image_width": 70,
+            "vertical_items_align": "center",
+            "space_images": true,
+            "vertical_images_position": "top",
+            "margin_top": 21,
+            "margin_bottom": 12,
+            "option_1_quantity": 1,
+            "option_1_percentage_off_text": "0",
+            "option_1_fixed_amount_off": "0",
+            "option_1_compare_price": "price",
+            "option_1_image": "shopify://shop_images/hsc-frog-roller-qty1.jpg",
+            "option_1_badge": "",
+            "option_1_badge_style": "1",
+            "option_1_badge_color": "accent-2",
+            "option_1_label": "<strong>1 roller</strong>",
+            "option_1_benefit": "",
+            "option_1_caption": "For the sofa",
+            "option_1_price_text": "<strong>[price]</strong>",
+            "option_1_compare_price_text": "",
+            "option_2_quantity": 2,
+            "option_2_percentage_off_text": "0",
+            "option_2_fixed_amount_off": "0",
+            "option_2_compare_price": "price",
+            "option_2_image": "shopify://shop_images/hsc-frog-roller-qty2.jpg",
+            "option_2_badge": "UPSTAIRS + DOWN",
+            "option_2_badge_style": "1",
+            "option_2_badge_color": "accent-2",
+            "option_2_label": "<strong>2 rollers</strong>",
+            "option_2_benefit": "",
+            "option_2_caption": "Living room + bedroom",
+            "option_2_price_text": "<strong>[price]</strong>",
+            "option_2_compare_price_text": "",
+            "option_3_quantity": 3,
+            "option_3_percentage_off_text": "0",
+            "option_3_fixed_amount_off": "0",
+            "option_3_compare_price": "price",
+            "option_3_image": "shopify://shop_images/hsc-frog-roller-qty3.jpg",
+            "option_3_badge": "",
+            "option_3_badge_style": "1",
+            "option_3_badge_color": "accent-2",
+            "option_3_label": "<strong>3 rollers</strong>",
+            "option_3_benefit": "",
+            "option_3_caption": "One for every room",
+            "option_3_price_text": "<strong>[price]</strong>",
+            "option_3_compare_price_text": "",
+            "option_4_quantity": 0
+          },
+          "blocks": {}
+        },
+        "hsx_buy_buttons": {
+          "type": "product_buy-buttons",
+          "settings": {
+            "show_dynamic_checkout": false,
+            "skip_cart": false,
+            "uppercase_text": false,
+            "atc_custom_label": "Add to cart",
+            "display_price": true,
+            "price_position": "right",
+            "price_separator": "•",
+            "enable_custom_color": true,
+            "custom_color": "#1A1A1A",
+            "custom_text_color": "#FFFFFF",
+            "enable_secondary_btn": false,
+            "margin_top": 15,
+            "margin_bottom": 15
+          },
+          "blocks": {}
+        },
+        "hsx_assurance": {
+          "type": "hsx-pdp-assurance",
+          "settings": {
+            "line_1": "Ships in 1–3 business days, then an estimated 10–20 business days in transit",
+            "line_4": "One simple price per item. No subscription to cancel",
+            "line_2": "Arrived damaged, leaking or wrong? We'll make it right",
+            "line_3": "Questions before you buy? <a href=\"mailto:support@housueioae.com\">support@housueioae.com</a>"
+          },
+          "blocks": {}
+        },
+        "hsx_row_1": {
+          "type": "collapsible-row",
+          "settings": {
+            "heading": "Specifications",
+            "content": "<p>Design: frog-shaped manual lint roller with a collection compartment. Material: plastic and nylon. Colour: green. Quantity: 1 piece per unit.</p>",
+            "open": false,
+            "heading_size": "medium",
+            "border_type": "bottom",
+            "collapse_icon": "carret"
+          },
+          "blocks": {}
+        },
+        "hsx_row_2": {
+          "type": "collapsible-row",
+          "settings": {
+            "heading": "How to use",
+            "content": "<p>Check the fabric is suitable and test a hidden area first. Roll gently back and forth without pressing hard. Open the collection compartment and empty the lint after use. Never roll it on your pet.</p>",
+            "open": false,
+            "heading_size": "medium",
+            "border_type": "bottom",
+            "collapse_icon": "carret"
+          },
+          "blocks": {}
+        },
+        "hsx_row_3": {
+          "type": "collapsible-row",
+          "settings": {
+            "heading": "What's included",
+            "content": "<p>1 green frog lint roller per unit. Display props and other items in the photos are not included.</p>",
+            "open": false,
+            "heading_size": "medium",
+            "border_type": "bottom",
+            "collapse_icon": "carret"
+          },
+          "blocks": {}
+        },
+        "hsx_row_4": {
+          "type": "collapsible-row",
+          "settings": {
+            "heading": "Shipping & delivery",
+            "content": "<p>Orders are processed in 1–3 business days, then take an estimated 10–20 business days in transit. Destinations, shipping charges and final delivery details are shown at checkout. See our <a href=\"/pages/shipping-policy\">Shipping Policy</a>. We'll email you when your order ships.</p>",
+            "open": false,
+            "heading_size": "medium",
+            "border_type": "bottom",
+            "collapse_icon": "carret"
+          },
+          "blocks": {}
+        },
+        "hsx_row_5": {
+          "type": "collapsible-row",
+          "settings": {
+            "heading": "Returns & order issues",
+            "content": "<p>If your order arrives damaged, leaking or incorrect, email <a href=\"mailto:support@housueioae.com\">support@housueioae.com</a> within 7 days of delivery with your order number and a photo and we'll make it right with a replacement or a refund. Change-of-mind returns are not generally accepted, subject to your rights under applicable law. See our <a href=\"/pages/return-policy\">Return Policy</a>.</p>",
+            "open": false,
+            "heading_size": "medium",
+            "border_type": "bottom",
+            "collapse_icon": "carret"
+          },
+          "blocks": {}
+        },
+        "hsx_sticky_atc": {
+          "type": "product_sticky-atc",
+          "settings": {
+            "function": "scroll_#quantity-breaks-id",
+            "button_label": "Buy now",
+            "enable_custom_btn_color": true,
+            "custom_btn_color": "#1A1A1A",
+            "desktop_show_image": true,
+            "desktop_show_title": true,
+            "desktop_rating_stars": false,
+            "desktop_show_price": true,
+            "mobile_show_image": true,
+            "mobile_show_title": true,
+            "mobile_rating_stars": false,
+            "mobile_show_price": true,
+            "mobile_full_button_width": false
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "hsx_intro",
+        "hsc_quantity",
+        "hsx_buy_buttons",
+        "hsx_assurance",
+        "hsx_row_1",
+        "hsx_row_2",
+        "hsx_row_3",
+        "hsx_row_4",
+        "hsx_row_5",
+        "hsx_sticky_atc"
+      ],
+      "settings": {
+        "enable_sticky_info": true,
+        "color_scheme": "background-1",
+        "pattern_bg": "none",
+        "media_size": "medium",
+        "media_position": "left",
+        "mobile_padding_top": 0,
+        "mobile_padding_bottom": 36,
+        "desktop_padding_top": 28,
+        "desktop_padding_bottom": 64,
+        "hsx_one_time_default": false,
+        "gallery_1": "shopify://shop_images/hsc-frog-roller-hero.jpg",
+        "gallery_2": "shopify://shop_images/hsc-frog-roller-slide-why.jpg",
+        "gallery_3": "shopify://shop_images/hsc-frog-roller-inuse-sq.jpg",
+        "gallery_4": "shopify://shop_images/hsc-frog-roller-slide-ba.jpg",
+        "gallery_5": "shopify://shop_images/hsc-frog-roller-detail-sq.jpg",
+        "gallery_6": "shopify://shop_images/hsc-frog-roller-slide-how.jpg",
+        "gallery_7": "shopify://shop_images/hsc-frog-roller-plinth.jpg",
+        "gallery_8": "shopify://shop_images/hsc-frog-roller-macro-sq.jpg",
+        "gallery_9": "shopify://shop_images/hsc-frog-roller-dream-sq.jpg",
+        "gallery_10": "shopify://shop_images/hsc-frog-roller-slide-specs.jpg",
+        "gallery_11": "shopify://shop_images/hsc-frog-roller-step2-sq.jpg",
+        "gallery_12": "shopify://shop_images/clean-04-white.png"
+      }
+    },
+    "ticker": {
+      "type": "hsx-ticker",
+      "settings": {
+        "items": "Reusable lint roller | No sticky sheets | Built-in collection compartment | No batteries | Sofas, throws, bedding | Test a hidden area first",
+        "speed": 50,
+        "size": "large"
+      }
+    },
+    "s06_problem": {
+      "type": "hsx-story",
+      "settings": {
+        "layout": "image_left",
+        "scheme": "paper",
+        "image": "shopify://shop_images/hsc-frog-roller-problem.jpg",
+        "image_ratio": "4 / 5",
+        "image_tag": "Every day",
+        "eyebrow": "Sound familiar?",
+        "heading": "You love the pets. <em>Your clothes and sofa show it.</em>",
+        "body": "<p>You're heading out the door and your coat is wearing half the cat. Sit down in dark trousers and stand up covered in dog hair. The throw you washed on Sunday is furry again by Tuesday.</p><p>And the sticky roller in the drawer? Out of sheets, again.</p>",
+        "note": ""
+      },
+      "blocks": {},
+      "block_order": []
+    },
+    "s07_root_cause": {
+      "type": "hsx-story",
+      "settings": {
+        "layout": "image_right",
+        "scheme": "cream",
+        "image": "shopify://shop_images/hsc-frog-roller-macro.jpg",
+        "image_ratio": "4 / 5",
+        "image_tag": "Up close",
+        "eyebrow": "Why it keeps happening",
+        "heading": "Shedding never stops. <em>Fabric holds on to it.</em>",
+        "body": "<p>Dogs and cats shed every day, and woven upholstery and wool grip loose hair. A quick swipe of the hand just moves it around.</p><p>Sticky rollers do work, but every sheet gets used once and thrown away, and they always run out at the wrong moment.</p>",
+        "note": ""
+      },
+      "blocks": {
+        "point_1": {
+          "type": "point",
+          "settings": {
+            "title": "The biggest challenge",
+            "text": "The American Cleaning Institute says managing shed pet hair around the home is the biggest challenge for pet owners.",
+            "source_label": "ACI",
+            "source_url": "https://www.cleaninginstitute.org/cleaning-tips/parents-and-caregivers/pets-and-clean-home"
+          }
+        },
+        "point_2": {
+          "type": "point",
+          "settings": {
+            "title": "Sheets add up",
+            "text": "Every sticky sheet is used once, then binned. A reusable roller has nothing to peel."
+          }
+        }
+      },
+      "block_order": [
+        "point_1",
+        "point_2"
+      ]
+    },
+    "s08_solution": {
+      "type": "hsx-story",
+      "settings": {
+        "layout": "image_left",
+        "scheme": "paper",
+        "image": "shopify://shop_images/hsc-frog-roller-inuse.jpg",
+        "image_ratio": "4 / 5",
+        "image_tag": "Couch, cleared",
+        "eyebrow": "The simple fix",
+        "heading": "Roll, collect, <em>empty, repeat.</em>",
+        "body": "<p>The Frog Lint Roller is a manual roller with a built-in collection compartment. Roll it back and forth over suitable fabric and loose hair and lint gather inside.</p><p>When you're done, open the compartment, empty it into the bin, and it's ready for next time. No sheets, no refills, no batteries.</p>",
+        "note": "",
+        "cta_label": "Get the frog roller",
+        "cta_link": "#hsx-buy"
+      },
+      "blocks": {},
+      "block_order": []
+    },
+    "s09_why": {
+      "type": "hsx-mechanism",
+      "blocks": {
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "title": "Roll it forward and back",
+            "text": "Short back-and-forth strokes over the fabric, without pressing hard."
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "title": "The roller picks up loose hair",
+            "text": "As it moves, it's designed to gather loose hair and lint from suitable fabric."
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "title": "It ends up in the compartment",
+            "text": "What it collects goes into the built-in compartment, not onto your hands."
+          }
+        },
+        "step_4": {
+          "type": "step",
+          "settings": {
+            "title": "Empty it and go again",
+            "text": "Open the compartment over the bin, empty it, and close it for next time."
+          }
+        },
+        "ingredient_1": {
+          "type": "ingredient",
+          "settings": {
+            "role": "Body",
+            "name": "Frog-shaped plastic body",
+            "text": "Green, with frog-ear details and an easy-grip handle.",
+            "key": true,
+            "image": "shopify://shop_images/hsc-frog-roller-plinth.jpg"
+          }
+        },
+        "ingredient_2": {
+          "type": "ingredient",
+          "settings": {
+            "role": "Collection",
+            "name": "Built-in compartment",
+            "text": "Holds the hair and lint you collect until you empty it.",
+            "key": true,
+            "image": "shopify://shop_images/hsc-frog-roller-detail-sq.jpg"
+          }
+        },
+        "ingredient_3": {
+          "type": "ingredient",
+          "settings": {
+            "role": "Roller",
+            "name": "Plastic and nylon",
+            "text": "A reusable roller made for repeated fabric touch-ups.",
+            "key": false,
+            "image": "shopify://shop_images/hsc-frog-roller-step2-sq.jpg"
+          }
+        },
+        "ingredient_4": {
+          "type": "ingredient",
+          "settings": {
+            "role": "Power",
+            "name": "Fully manual",
+            "text": "No batteries, no cord, no charging.",
+            "key": false,
+            "image": "shopify://shop_images/hsc-frog-roller-hero.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "step_1",
+        "step_2",
+        "step_3",
+        "step_4",
+        "ingredient_1",
+        "ingredient_2",
+        "ingredient_3",
+        "ingredient_4"
+      ],
+      "settings": {
+        "scheme": "cream",
+        "eyebrow": "How it works",
+        "heading": "Simple by design. <em>Here's how it collects.</em>",
+        "lead": "No adhesive, no motor. Just a roller, a compartment and your hand.",
+        "ingredients_title": "What it's made of",
+        "inci_title": "",
+        "inci": "",
+        "callout": "<p><strong>What it's not:</strong> a pet grooming tool. Never roll it on your pet. On delicate or snag-prone fabrics, test a hidden area first, or skip it.</p>",
+        "cta_label": "Get the frog roller",
+        "cta_link": "#hsx-buy",
+        "cta_aside": "$29.99 each · one simple price · no subscription"
+      }
+    },
+    "s10_benefits": {
+      "type": "hsx-benefits",
+      "blocks": {
+        "benefit_1": {
+          "type": "benefit",
+          "settings": {
+            "icon": "heart",
+            "title": "Made for pet homes",
+            "text": "Built for the loose hair that lands on sofas, throws, coats and beds."
+          }
+        },
+        "benefit_2": {
+          "type": "benefit",
+          "settings": {
+            "icon": "leaf",
+            "title": "Reusable",
+            "text": "No sticky sheets to buy, peel or throw away."
+          }
+        },
+        "benefit_3": {
+          "type": "benefit",
+          "settings": {
+            "icon": "clock",
+            "title": "Quick touch-ups",
+            "text": "A few strokes before guests sit down or before you head out."
+          }
+        },
+        "benefit_4": {
+          "type": "benefit",
+          "settings": {
+            "icon": "shield",
+            "title": "No batteries",
+            "text": "Fully manual. Nothing to charge, nothing to plug in."
+          }
+        },
+        "benefit_5": {
+          "type": "benefit",
+          "settings": {
+            "icon": "gift",
+            "title": "Cute enough to leave out",
+            "text": "A green frog, not a utility gadget."
+          }
+        },
+        "benefit_6": {
+          "type": "benefit",
+          "settings": {
+            "icon": "calendar",
+            "title": "Every day",
+            "text": "Keep it by the sofa and use it as often as you like."
+          }
+        }
+      },
+      "block_order": [
+        "benefit_1",
+        "benefit_2",
+        "benefit_3",
+        "benefit_4",
+        "benefit_5",
+        "benefit_6"
+      ],
+      "settings": {
+        "scheme": "yellow",
+        "eyebrow": "Why you'll like it",
+        "heading": "Fur-free seats. <em>Nothing to throw away.</em>",
+        "lead": "What a reusable roller changes in a home with pets.",
+        "cta_label": "Get the frog roller",
+        "cta_link": "#hsx-buy"
+      }
+    },
+    "s11_before_after": {
+      "type": "hsx-before-after",
+      "settings": {
+        "scheme": "paper",
+        "eyebrow": "Before & after",
+        "heading": "From furry to <em>sit-down ready.</em>",
+        "before_image": "shopify://shop_images/hsc-frog-roller-before.jpg",
+        "before_label": "Before",
+        "before_title": "A cushion after a week of shedding",
+        "before_text": "Loose golden dog hair across a charcoal sofa cushion.",
+        "after_image": "shopify://shop_images/hsc-frog-roller-after.jpg",
+        "after_label": "After",
+        "after_title": "Same cushion, rolled",
+        "after_text": "What we're aiming for on suitable fabric. Illustrative photos; results vary with the fabric, the hair and how much there is.",
+        "cta_label": "Clear your sofa",
+        "cta_link": "#hsx-buy"
+      }
+    },
+    "s12_how_to": {
+      "type": "hsx-steps",
+      "blocks": {
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/hsc-frog-roller-step1.jpg",
+            "time": "First",
+            "title": "Test a hidden spot",
+            "text": "Check the fabric is suitable by rolling a small hidden area, like the underside of a cushion."
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/hsc-frog-roller-step2.jpg",
+            "time": "Then",
+            "title": "Roll gently",
+            "text": "Back and forth in short strokes, without pressing hard."
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/hsc-frog-roller-step3.jpg",
+            "time": "After",
+            "title": "Empty the compartment",
+            "text": "Open it over the bin, tip out the hair and lint, and close it."
+          }
+        }
+      },
+      "block_order": [
+        "step_1",
+        "step_2",
+        "step_3"
+      ],
+      "settings": {
+        "scheme": "cream",
+        "eyebrow": "How to use",
+        "heading": "Test. Roll. <em>Empty.</em>",
+        "lead": "Test a hidden area first, especially on delicate fabric.",
+        "tips": "Shake throws out first | Short strokes work best | Never roll it on your pet | Empty it after every use",
+        "cta_label": "Get the frog roller",
+        "cta_link": "#hsx-buy"
+      }
+    },
+    "s13_compare": {
+      "type": "hsx-compare",
+      "blocks": {
+        "row_1": {
+          "type": "row",
+          "settings": {
+            "label": "Reusable",
+            "v1": "no",
+            "v2": "yes",
+            "v3": "yes",
+            "v4": "yes"
+          }
+        },
+        "row_2": {
+          "type": "row",
+          "settings": {
+            "label": "No sheets or refills",
+            "v1": "no",
+            "v2": "yes",
+            "v3": "yes",
+            "v4": "yes"
+          }
+        },
+        "row_3": {
+          "type": "row",
+          "settings": {
+            "label": "No power needed",
+            "v1": "yes",
+            "v2": "no",
+            "v3": "yes",
+            "v4": "yes"
+          }
+        },
+        "row_4": {
+          "type": "row",
+          "settings": {
+            "label": "Collects into a compartment",
+            "v1": "no",
+            "v2": "yes",
+            "v3": "no",
+            "v4": "yes"
+          }
+        },
+        "row_5": {
+          "type": "row",
+          "settings": {
+            "label": "Quick to grab for touch-ups",
+            "v1": "yes",
+            "v2": "no",
+            "v3": "Partly",
+            "v4": "yes"
+          }
+        },
+        "row_6": {
+          "type": "row",
+          "settings": {
+            "label": "Deep-cleans upholstery",
+            "v1": "no",
+            "v2": "yes",
+            "v3": "no",
+            "v4": "no"
+          }
+        }
+      },
+      "block_order": [
+        "row_1",
+        "row_2",
+        "row_3",
+        "row_4",
+        "row_5",
+        "row_6"
+      ],
+      "settings": {
+        "scheme": "paper",
+        "eyebrow": "Compared",
+        "heading": "How it stacks up <em>against the usual fixes.</em>",
+        "lead": "Every option has its place. Here's an honest look.",
+        "col_1": "Sticky sheet roller",
+        "col_2": "Vacuum attachment",
+        "col_3": "Damp rubber glove",
+        "col_4": "Frog Lint Roller",
+        "col_4_image": "shopify://shop_images/clean-04-white.png",
+        "us_first": true,
+        "swipe_hint": "Swipe to compare →",
+        "footnote": "<p><strong>Keep vacuuming too.</strong> The American Cleaning Institute recommends vacuuming upholstery regularly. The roller is for the touch-ups in between.</p>"
+      }
+    },
+    "s14_experts": {
+      "type": "hsx-story",
+      "settings": {
+        "layout": "image_left",
+        "scheme": "cream",
+        "image": "shopify://shop_images/hsc-frog-roller-step1.jpg",
+        "image_ratio": "4 / 5",
+        "image_tag": "Test first",
+        "eyebrow": "What the experts say",
+        "heading": "Living with pets means <em>living with hair.</em>",
+        "body": "<p>Cleaning experts are clear that shed hair is part of life with pets, and they have simple advice for keeping fabrics looking their best.</p>",
+        "note": "None of these sources tested, reviewed or endorsed our product. We quote them for the facts behind the problem it's designed for."
+      },
+      "blocks": {
+        "point_1": {
+          "type": "point",
+          "settings": {
+            "title": "Shedding is the big one",
+            "text": "The American Cleaning Institute calls managing shed pet hair around the home the biggest challenge for pet owners.",
+            "source_label": "ACI",
+            "source_url": "https://www.cleaninginstitute.org/cleaning-tips/parents-and-caregivers/pets-and-clean-home"
+          }
+        },
+        "point_2": {
+          "type": "point",
+          "settings": {
+            "title": "Upholstery needs regular care",
+            "text": "ACI recommends vacuuming upholstery regularly to remove small soil and food particles that work into the fabric.",
+            "source_label": "ACI room guide",
+            "source_url": "https://www.cleaninginstitute.org/cleaning-tips/home/room-guide"
+          }
+        },
+        "point_3": {
+          "type": "point",
+          "settings": {
+            "title": "Shake off hair first",
+            "text": "University of Kentucky Extension suggests shaking off excess dirt, debris or pet hair before washing.",
+            "source_label": "UK Extension",
+            "source_url": "https://fcs.mgcafe.uky.edu/sites/fcs.mgcafe.uky.edu/files/Clothing%20Textiles%20Resource%20List.pdf"
+          }
+        },
+        "point_4": {
+          "type": "point",
+          "settings": {
+            "title": "Test a hidden area",
+            "text": "ACI advises always testing on a hidden area before use.",
+            "source_label": "ACI",
+            "source_url": "https://www.cleaninginstitute.org/cleaning-tips/parents-and-caregivers/pets-and-clean-home"
+          }
+        }
+      },
+      "block_order": [
+        "point_1",
+        "point_2",
+        "point_3",
+        "point_4"
+      ]
+    },
+    "s15_facts": {
+      "type": "hsx-proof",
+      "blocks": {
+        "fact_1": {
+          "type": "fact",
+          "settings": {
+            "label": "What it is",
+            "value": "Manual, reusable lint roller"
+          }
+        },
+        "fact_2": {
+          "type": "fact",
+          "settings": {
+            "label": "Design",
+            "value": "Frog-shaped, with a collection compartment"
+          }
+        },
+        "fact_3": {
+          "type": "fact",
+          "settings": {
+            "label": "Materials",
+            "value": "Plastic and nylon"
+          }
+        },
+        "fact_4": {
+          "type": "fact",
+          "settings": {
+            "label": "Colour",
+            "value": "Green"
+          }
+        },
+        "fact_5": {
+          "type": "fact",
+          "settings": {
+            "label": "In the box",
+            "value": "1 frog lint roller per unit"
+          }
+        },
+        "fact_6": {
+          "type": "fact",
+          "settings": {
+            "label": "Not for",
+            "value": "Rolling on pets, or delicate fabrics that snag"
+          }
+        },
+        "fact_7": {
+          "type": "fact",
+          "settings": {
+            "label": "Shipping",
+            "value": "1–3 business days to process + an estimated 10–20 business days in transit"
+          }
+        },
+        "fact_8": {
+          "type": "fact",
+          "settings": {
+            "label": "Who we are",
+            "value": "HONGKONG CLOUDSAIL TECHNOLOGY CO., LIMITED · support@housueioae.com · +1 (507) 650-6299"
+          }
+        }
+      },
+      "block_order": [
+        "fact_1",
+        "fact_2",
+        "fact_3",
+        "fact_4",
+        "fact_5",
+        "fact_6",
+        "fact_7",
+        "fact_8"
+      ],
+      "settings": {
+        "scheme": "paper",
+        "image": "shopify://shop_images/hsc-frog-roller-plinth.jpg",
+        "eyebrow": "Product facts",
+        "heading": "Nothing hidden. <em>Here's exactly what you get.</em>",
+        "lead": "Everything to check before it meets your sofa, and who you're buying from."
+      }
+    },
+    "s16_reviews": {
+      "type": "hsx-story",
+      "settings": {
+        "layout": "image_left",
+        "scheme": "cream",
+        "image": "shopify://shop_images/hsc-frog-roller-detail-sq.jpg",
+        "image_ratio": "1 / 1",
+        "image_tag": "Honest by default",
+        "eyebrow": "Reviews",
+        "heading": "No reviews yet. <em>We won't invent them.</em>",
+        "body": "<p>The Frog Lint Roller is new in our range, so there are no customer reviews to show you yet. We'd rather show you nothing than invent them.</p><p>Bought one? Email us how it went, good or bad. Real feedback is how we decide what stays in the range.</p>",
+        "note": "We'll only ever show reviews from real customers, with their permission.",
+        "cta_label": "Email us your feedback",
+        "cta_link": "mailto:support@housueioae.com"
+      },
+      "blocks": {},
+      "block_order": []
+    },
+    "s17_dream": {
+      "type": "hsx-story",
+      "settings": {
+        "layout": "image_right",
+        "scheme": "ink",
+        "image": "shopify://shop_images/hsc-frog-roller-dream-sq.jpg",
+        "image_ratio": "1 / 1",
+        "image_tag": "Sofa time",
+        "eyebrow": "Picture this",
+        "heading": "Sit anywhere. <em>Stay as long as you like.</em>",
+        "body": "<p>Evenings on the sofa without checking the cushion first. Friends who sit down without hovering. A dog curled up beside you and nobody minds.</p><p>Not a hair-free home. A home where the hair is a five-second job.</p>",
+        "note": "",
+        "cta_label": "Get the frog roller",
+        "cta_link": "#hsx-buy",
+        "cta_style": "yellow"
+      },
+      "blocks": {},
+      "block_order": []
+    },
+    "s18_kit": {
+      "type": "hsx-kit",
+      "blocks": {
+        "bonus_1": {
+          "type": "bonus",
+          "settings": {
+            "image": "shopify://shop_images/clean-04-white.png",
+            "tier": "In the box",
+            "solves": "The roller itself",
+            "name": "1 × Frog Lint Roller per unit",
+            "text": "A green, frog-shaped manual lint roller in plastic and nylon, with a built-in collection compartment.",
+            "mystery": false
+          }
+        },
+        "bonus_2": {
+          "type": "bonus",
+          "settings": {
+            "image": "shopify://shop_images/hsc-frog-roller-detail-sq.jpg",
+            "tier": "Every order",
+            "solves": "For “am I doing this right?”",
+            "name": "Real help by email",
+            "text": "Questions about fit, use or your order? Email support@housueioae.com and a real person on our team answers.",
+            "mystery": false
+          }
+        },
+        "bonus_3": {
+          "type": "bonus",
+          "settings": {
+            "image": "shopify://shop_images/hsc-frog-roller-plinth.jpg",
+            "tier": "Every order",
+            "solves": "For “what if it arrives broken?”",
+            "name": "The Make-It-Right Promise",
+            "text": "Arrives damaged, leaking or wrong? Email a photo within 7 days of delivery and we'll replace or refund it.",
+            "mystery": false
+          }
+        }
+      },
+      "block_order": [
+        "bonus_1",
+        "bonus_2",
+        "bonus_3"
+      ],
+      "settings": {
+        "scheme": "yellow",
+        "eyebrow": "What you get",
+        "heading": "Exactly what's in your order. <em>Nothing hidden.</em>",
+        "lead": "No upsells behind the button and no surprise add-ons. Here's everything your order includes.",
+        "note": "Only the items listed are included. Props in our photos are not.",
+        "cta_label": "Choose your quantity",
+        "cta_link": "#hsx-buy"
+      }
+    },
+    "s19_offer": {
+      "type": "hsc-offer",
+      "blocks": {
+        "offer_1": {
+          "type": "offer",
+          "settings": {
+            "quantity": 1,
+            "image": "shopify://shop_images/hsc-frog-roller-qty1.jpg",
+            "badge": "",
+            "title": "1 roller",
+            "subtitle": "For the sofa",
+            "points": "1 frog lint roller | Reusable, no sheets",
+            "button_label": "Get 1 roller",
+            "featured": false
+          }
+        },
+        "offer_2": {
+          "type": "offer",
+          "settings": {
+            "quantity": 2,
+            "image": "shopify://shop_images/hsc-frog-roller-qty2.jpg",
+            "badge": "Upstairs + down",
+            "title": "2 rollers",
+            "subtitle": "Living room + bedroom",
+            "points": "2 frog lint rollers | One where the shedding happens most",
+            "button_label": "Get 2 rollers",
+            "featured": true
+          }
+        },
+        "offer_3": {
+          "type": "offer",
+          "settings": {
+            "quantity": 3,
+            "image": "shopify://shop_images/hsc-frog-roller-qty3.jpg",
+            "badge": "",
+            "title": "3 rollers",
+            "subtitle": "One for every room",
+            "points": "3 frog lint rollers | Sofa, bedroom and hallway coats",
+            "button_label": "Get 3 rollers",
+            "featured": false
+          }
+        }
+      },
+      "block_order": [
+        "offer_1",
+        "offer_2",
+        "offer_3"
+      ],
+      "settings": {
+        "scheme": "cream",
+        "checkout_mode": "pick",
+        "eyebrow": "Choose your quantity",
+        "heading": "Ready for <em>a fur-free seat?</em>",
+        "lead": "One for the sofa, or one for every room the pets love. The same price per roller, whatever you choose.",
+        "processing_min": 1,
+        "processing_max": 3,
+        "transit_min": 10,
+        "transit_max": 20,
+        "step_1_title": "Order today",
+        "step_1_text": "Choose how many and check out securely.",
+        "step_2_text": "We pack and dispatch your order.",
+        "step_3_text": "Estimated delivery window after dispatch.",
+        "urgency": "<p><strong>Plan ahead:</strong> delivery takes a few weeks, so if you'd like one for each room, add them now in one order.</p>"
+      }
+    },
+    "s20_promise": {
+      "type": "hsx-guarantee",
+      "blocks": {
+        "point_1": {
+          "type": "point",
+          "settings": {
+            "title": "The Make-It-Right Promise",
+            "text": "Arrives damaged, leaking or wrong? Email a photo within 7 days of delivery and we'll make it right with a replacement or a refund."
+          }
+        },
+        "point_2": {
+          "type": "point",
+          "settings": {
+            "title": "The Ask-First Promise",
+            "text": "Not sure it suits your sofa fabric? Email us a photo of the fabric and its care label before you order and we'll give you an honest answer."
+          }
+        },
+        "point_3": {
+          "type": "point",
+          "settings": {
+            "title": "Questions first?",
+            "text": "Real answers at support@housueioae.com or +1 (507) 650-6299."
+          }
+        }
+      },
+      "block_order": [
+        "point_1",
+        "point_2",
+        "point_3"
+      ],
+      "settings": {
+        "scheme": "yellow",
+        "seal_text": "Promises we keep",
+        "eyebrow": "Our promise",
+        "heading": "Promises we'll <em>actually keep.</em>",
+        "body": "<p>Plenty of brands bury their promises in small print. We'd rather make a few we can keep every time, and tell you plainly what they cover.</p><p>Not sure it's right for your home? Ask us before you order. We'll give you an honest answer, even if that answer is \"not this one.\"</p>"
+      }
+    },
+    "s21_scarcity": {
+      "type": "hsx-story",
+      "settings": {
+        "layout": "image_right",
+        "scheme": "paper",
+        "image": "shopify://shop_images/hsc-frog-roller-hero.jpg",
+        "image_ratio": "16 / 10",
+        "image_tag": "Every day counts",
+        "eyebrow": "What's actually scarce",
+        "heading": "Not lint rollers. <em>Sofa time with your pets.</em>",
+        "body": "<p>The years of a dog or cat curled up beside you on the couch go by fast.</p><p>Spend them with the pet, not with a roll of tape. Keep the roller handy and let the fur be a five-second problem.</p>",
+        "note": "",
+        "cta_label": "Get the frog roller",
+        "cta_link": "#hsx-buy"
+      },
+      "blocks": {},
+      "block_order": []
+    },
+    "s22_faq": {
+      "type": "hsx-faq",
+      "blocks": {
+        "q_1": {
+          "type": "question",
+          "settings": {
+            "question": "Can it clean sofa cushions?",
+            "answer": "Use it on suitable fabric surfaces and test a hidden area first. Avoid delicate materials that snag."
+          }
+        },
+        "q_2": {
+          "type": "question",
+          "settings": {
+            "question": "Can I roll it on my pet?",
+            "answer": "No. It's a fabric lint roller, not a pet grooming tool."
+          }
+        },
+        "q_3": {
+          "type": "question",
+          "settings": {
+            "question": "Where does the collected hair go?",
+            "answer": "Into the built-in collection compartment. Empty it after each use."
+          }
+        },
+        "q_4": {
+          "type": "question",
+          "settings": {
+            "question": "Does it need sheets, batteries or charging?",
+            "answer": "No. It's a manual, reusable roller."
+          }
+        },
+        "q_5": {
+          "type": "question",
+          "settings": {
+            "question": "Will it pick up every hair?",
+            "answer": "Results depend on the fabric and the hair. It's designed for loose hair and lint on suitable fabrics; hair worked deep into upholstery may need a vacuum."
+          }
+        },
+        "q_6": {
+          "type": "question",
+          "settings": {
+            "question": "What's included?",
+            "answer": "1 green frog lint roller per unit. Accessories and display props are not included."
+          }
+        },
+        "q_7": {
+          "type": "question",
+          "settings": {
+            "question": "When will my order arrive?",
+            "answer": "Processing normally takes 1–3 business days, followed by an estimated 10–20 business days in transit. Destinations, shipping charges and final delivery details are shown at checkout."
+          }
+        },
+        "q_8": {
+          "type": "question",
+          "settings": {
+            "question": "What if my order arrives damaged or incorrect?",
+            "answer": "Email <a href=\"mailto:support@housueioae.com\">support@housueioae.com</a> within 7 days of delivery with your order number and a photo, before returning anything, and we'll make it right with a replacement or a refund. Change-of-mind returns are not generally accepted, subject to your rights under applicable law."
+          }
+        }
+      },
+      "block_order": [
+        "q_1",
+        "q_2",
+        "q_3",
+        "q_4",
+        "q_5",
+        "q_6",
+        "q_7",
+        "q_8"
+      ],
+      "settings": {
+        "scheme": "cream",
+        "eyebrow": "Honest answers",
+        "heading": "Questions people <em>ask us first.</em>",
+        "lead": "Still unsure? Email support@housueioae.com. We'd rather answer honestly than sell you the wrong thing.",
+        "image": "shopify://shop_images/hsc-frog-roller-step3.jpg",
+        "image_tag": "Ask us anything",
+        "open_first": true,
+        "schema_markup": true
+      }
+    },
+    "s23_support": {
+      "type": "hsx-support",
+      "settings": {
+        "scheme": "paper",
+        "image": "shopify://shop_images/hsc-frog-roller-inuse-sq.jpg",
+        "image_tag": "Real people",
+        "eyebrow": "Real people, real answers",
+        "heading": "Questions about your order or how to use it? <em>Talk to us.</em>",
+        "body": "<p>Email or call and a real person on our team will help: before you order, while it's on the way, or once it's part of your routine.</p>",
+        "email": "support@housueioae.com",
+        "phone": "+1 (507) 650-6299",
+        "cta_label": "Back to the offer",
+        "cta_link": "#hsx-buy",
+        "legal": "<p>HONGKONG CLOUDSAIL TECHNOLOGY CO., LIMITED<br>ROOM22, 11/F, CHINA UNITED PLAZA, 1008 TAI NAN WEST STREET, LAI CHI KOK, HONG KONG</p>"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "ticker",
+    "s06_problem",
+    "s07_root_cause",
+    "s08_solution",
+    "s09_why",
+    "s10_benefits",
+    "s11_before_after",
+    "s12_how_to",
+    "s13_compare",
+    "s14_experts",
+    "s15_facts",
+    "s16_reviews",
+    "s17_dream",
+    "s18_kit",
+    "s19_offer",
+    "s20_promise",
+    "s21_scarcity",
+    "s22_faq",
+    "s23_support"
+  ]
+}

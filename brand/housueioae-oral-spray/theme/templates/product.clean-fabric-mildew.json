@@ -1,0 +1,1097 @@
+{
+  "sections": {
+    "main": {
+      "type": "hsx-main-product",
+      "blocks": {
+        "hsx_intro": {
+          "type": "hsx-pdp-intro",
+          "settings": {
+            "show_rating": false,
+            "rating_link": "#hsx-buy",
+            "eyebrow": "Housueioae <span>·</span> White Fabric Mildew Stain Spray <span>·</span> 300 ml",
+            "headline": "Grey mildew spots on your whites? <em>Treat them before the wash.</em>",
+            "as_h1": true,
+            "summary": "<p>An unscented liquid spray for mildew-related stains on compatible white fabrics. Check the care label, patch-test, spray the spots with the labelled dose, wait the labelled time, then wash or rinse as directed.</p>",
+            "promise": "<strong>Our promise:</strong> damaged, leaking or wrong? Send a photo within 7 days of delivery and we'll make it right.",
+            "honest_note": "",
+            "laurel_badge": "Unscented|300 ml",
+            "laurel_text": "Mildew loves damp laundry. Here's what university extension experts and the FTC's care-label rule say.",
+            "laurel_link_label": "See what the experts say",
+            "laurel_target": "s14_experts",
+            "benefit_1": "<strong>Made for whites:</strong> compatible white fabrics, not mixed colours",
+            "benefit_2": "<strong>Unscented</strong> 300 ml spray with a sprayer for targeted spots",
+            "benefit_3": "<strong>Pre-wash treatment:</strong> dose and contact time are on the label",
+            "benefit_4": "<strong>Check both labels</strong> (the spray's and the garment's) and patch-test first",
+            "benefit_5": "<strong>Honest scope:</strong> results vary with fabric and stain age"
+          },
+          "blocks": {}
+        },
+        "hsc_quantity": {
+          "type": "product_quantity-selector",
+          "settings": {
+            "full_width_classic": false,
+            "enable_quantity_discounts": true,
+            "headline": "HOW MANY BOTTLES?",
+            "style": "normal",
+            "preselected": "option_1",
+            "update_pdp_prices": true,
+            "prices_layout": "price-first-vertical",
+            "display_selected_indicator": true,
+            "border_radius": 16,
+            "border_width": 2,
+            "colors": "theme",
+            "color_scheme": "accent-1",
+            "accent_color": "accent-1",
+            "enable_variant_selectors": false,
+            "update_prices": true,
+            "skip_unavailable": false,
+            "hide_pickers_overlay": true,
+            "indicator_top": true,
+            "scroll_media_gallery": false,
+            "image_width": 70,
+            "vertical_items_align": "center",
+            "space_images": true,
+            "vertical_images_position": "top",
+            "margin_top": 21,
+            "margin_bottom": 12,
+            "option_1_quantity": 1,
+            "option_1_percentage_off_text": "0",
+            "option_1_fixed_amount_off": "0",
+            "option_1_compare_price": "price",
+            "option_1_image": "shopify://shop_images/hsc-fabric-mildew-qty1.jpg",
+            "option_1_badge": "",
+            "option_1_badge_style": "1",
+            "option_1_badge_color": "accent-2",
+            "option_1_label": "<strong>1 bottle</strong>",
+            "option_1_benefit": "",
+            "option_1_caption": "One bottle to start",
+            "option_1_price_text": "<strong>[price]</strong>",
+            "option_1_compare_price_text": "",
+            "option_2_quantity": 2,
+            "option_2_percentage_off_text": "0",
+            "option_2_fixed_amount_off": "0",
+            "option_2_compare_price": "price",
+            "option_2_image": "shopify://shop_images/hsc-fabric-mildew-qty2.jpg",
+            "option_2_badge": "LAUNDRY + LINEN",
+            "option_2_badge_style": "1",
+            "option_2_badge_color": "accent-2",
+            "option_2_label": "<strong>2 bottles</strong>",
+            "option_2_benefit": "",
+            "option_2_caption": "Laundry + linen cupboard",
+            "option_2_price_text": "<strong>[price]</strong>",
+            "option_2_compare_price_text": "",
+            "option_3_quantity": 3,
+            "option_3_percentage_off_text": "0",
+            "option_3_fixed_amount_off": "0",
+            "option_3_compare_price": "price",
+            "option_3_image": "shopify://shop_images/hsc-fabric-mildew-qty3.jpg",
+            "option_3_badge": "",
+            "option_3_badge_style": "1",
+            "option_3_badge_color": "accent-2",
+            "option_3_label": "<strong>3 bottles</strong>",
+            "option_3_benefit": "",
+            "option_3_caption": "Stock the laundry room",
+            "option_3_price_text": "<strong>[price]</strong>",
+            "option_3_compare_price_text": "",
+            "option_4_quantity": 0
+          },
+          "blocks": {}
+        },
+        "hsx_buy_buttons": {
+          "type": "product_buy-buttons",
+          "settings": {
+            "show_dynamic_checkout": false,
+            "skip_cart": false,
+            "uppercase_text": false,
+            "atc_custom_label": "Add to cart",
+            "display_price": true,
+            "price_position": "right",
+            "price_separator": "•",
+            "enable_custom_color": true,
+            "custom_color": "#1A1A1A",
+            "custom_text_color": "#FFFFFF",
+            "enable_secondary_btn": false,
+            "margin_top": 15,
+            "margin_bottom": 15
+          },
+          "blocks": {}
+        },
+        "hsx_assurance": {
+          "type": "hsx-pdp-assurance",
+          "settings": {
+            "line_1": "Ships in 1–3 business days, then an estimated 10–20 business days in transit",
+            "line_4": "One simple price per item. No subscription to cancel",
+            "line_2": "Arrived damaged, leaking or wrong? We'll make it right",
+            "line_3": "Questions before you buy? <a href=\"mailto:support@housueioae.com\">support@housueioae.com</a>"
+          },
+          "blocks": {}
+        },
+        "hsx_row_1": {
+          "type": "collapsible-row",
+          "settings": {
+            "heading": "Specifications",
+            "content": "<p>Format: liquid spray. Volume: 300 ml. Scent: unscented. Quantity: 1 bottle per unit.</p>",
+            "open": false,
+            "heading_size": "medium",
+            "border_type": "bottom",
+            "collapse_icon": "carret"
+          },
+          "blocks": {}
+        },
+        "hsx_row_2": {
+          "type": "collapsible-row",
+          "settings": {
+            "heading": "How to use",
+            "content": "<p>Check that the fabric is white and permitted by both the spray's label and the garment's care label, then patch-test a concealed area. Apply to the stained area using the labelled dose and contact time. Complete the washing or rinsing directions.</p>",
+            "open": false,
+            "heading_size": "medium",
+            "border_type": "bottom",
+            "collapse_icon": "carret"
+          },
+          "blocks": {}
+        },
+        "hsx_row_3": {
+          "type": "collapsible-row",
+          "settings": {
+            "heading": "Safety",
+            "content": "<p>Do not mix with bleach or any other cleaner. Do not use on coloured items unless the label explicitly permits it. Keep the bottle away from children and pets.</p>",
+            "open": false,
+            "heading_size": "medium",
+            "border_type": "bottom",
+            "collapse_icon": "carret"
+          },
+          "blocks": {}
+        },
+        "hsx_row_4": {
+          "type": "collapsible-row",
+          "settings": {
+            "heading": "Shipping & delivery",
+            "content": "<p>Orders are processed in 1–3 business days, then take an estimated 10–20 business days in transit. Destinations, shipping charges and final delivery details are shown at checkout. See our <a href=\"/pages/shipping-policy\">Shipping Policy</a>. We'll email you when your order ships.</p>",
+            "open": false,
+            "heading_size": "medium",
+            "border_type": "bottom",
+            "collapse_icon": "carret"
+          },
+          "blocks": {}
+        },
+        "hsx_row_5": {
+          "type": "collapsible-row",
+          "settings": {
+            "heading": "Returns & order issues",
+            "content": "<p>If your order arrives damaged, leaking or incorrect, email <a href=\"mailto:support@housueioae.com\">support@housueioae.com</a> within 7 days of delivery with your order number and a photo and we'll make it right with a replacement or a refund. Change-of-mind returns are not generally accepted, subject to your rights under applicable law. See our <a href=\"/pages/return-policy\">Return Policy</a>.</p>",
+            "open": false,
+            "heading_size": "medium",
+            "border_type": "bottom",
+            "collapse_icon": "carret"
+          },
+          "blocks": {}
+        },
+        "hsx_sticky_atc": {
+          "type": "product_sticky-atc",
+          "settings": {
+            "function": "scroll_#quantity-breaks-id",
+            "button_label": "Buy now",
+            "enable_custom_btn_color": true,
+            "custom_btn_color": "#1A1A1A",
+            "desktop_show_image": true,
+            "desktop_show_title": true,
+            "desktop_rating_stars": false,
+            "desktop_show_price": true,
+            "mobile_show_image": true,
+            "mobile_show_title": true,
+            "mobile_rating_stars": false,
+            "mobile_show_price": true,
+            "mobile_full_button_width": false
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "hsx_intro",
+        "hsc_quantity",
+        "hsx_buy_buttons",
+        "hsx_assurance",
+        "hsx_row_1",
+        "hsx_row_2",
+        "hsx_row_3",
+        "hsx_row_4",
+        "hsx_row_5",
+        "hsx_sticky_atc"
+      ],
+      "settings": {
+        "enable_sticky_info": true,
+        "color_scheme": "background-1",
+        "pattern_bg": "none",
+        "media_size": "medium",
+        "media_position": "left",
+        "mobile_padding_top": 0,
+        "mobile_padding_bottom": 36,
+        "desktop_padding_top": 28,
+        "desktop_padding_bottom": 64,
+        "hsx_one_time_default": false,
+        "gallery_1": "shopify://shop_images/hsc-fabric-mildew-hero.jpg",
+        "gallery_2": "shopify://shop_images/hsc-fabric-mildew-slide-why.jpg",
+        "gallery_3": "shopify://shop_images/hsc-fabric-mildew-inuse-sq.jpg",
+        "gallery_4": "shopify://shop_images/hsc-fabric-mildew-slide-ba.jpg",
+        "gallery_5": "shopify://shop_images/hsc-fabric-mildew-detail-sq.jpg",
+        "gallery_6": "shopify://shop_images/hsc-fabric-mildew-slide-how.jpg",
+        "gallery_7": "shopify://shop_images/hsc-fabric-mildew-plinth.jpg",
+        "gallery_8": "shopify://shop_images/hsc-fabric-mildew-macro-sq.jpg",
+        "gallery_9": "shopify://shop_images/hsc-fabric-mildew-dream-sq.jpg",
+        "gallery_10": "shopify://shop_images/hsc-fabric-mildew-slide-specs.jpg",
+        "gallery_11": "shopify://shop_images/hsc-fabric-mildew-step2-sq.jpg",
+        "gallery_12": "shopify://shop_images/clean-22-white.png"
+      }
+    },
+    "ticker": {
+      "type": "hsx-ticker",
+      "settings": {
+        "items": "For white fabrics | Unscented | 300 ml spray | Check the care label | Patch-test first | Then wash as directed",
+        "speed": 50,
+        "size": "large"
+      }
+    },
+    "s06_problem": {
+      "type": "hsx-story",
+      "settings": {
+        "layout": "image_left",
+        "scheme": "paper",
+        "image": "shopify://shop_images/hsc-fabric-mildew-problem.jpg",
+        "image_ratio": "4 / 5",
+        "image_tag": "Forgotten load",
+        "eyebrow": "Sound familiar?",
+        "heading": "You forgot the wash in the machine. <em>Now your white towel has spots.</em>",
+        "body": "<p>A load left damp overnight, a towel at the bottom of the hamper, a shirt packed away before it was fully dry.</p><p>Then you find them: small grey-black spots on something white you actually like.</p>",
+        "note": ""
+      },
+      "blocks": {},
+      "block_order": []
+    },
+    "s07_root_cause": {
+      "type": "hsx-story",
+      "settings": {
+        "layout": "image_right",
+        "scheme": "cream",
+        "image": "shopify://shop_images/hsc-fabric-mildew-macro.jpg",
+        "image_ratio": "4 / 5",
+        "image_tag": "Up close",
+        "eyebrow": "Why it happens",
+        "heading": "Mildew loves <em>damp laundry.</em>",
+        "body": "<p>Mildew is a growth produced by mold, and damp fabric gives it exactly what it needs. Spots show up fastest, and most obviously, on whites.</p><p>The stain is what you see. The damp is what caused it.</p>",
+        "note": ""
+      },
+      "blocks": {
+        "point_1": {
+          "type": "point",
+          "settings": {
+            "title": "Mildew is mold growth",
+            "text": "University of Missouri Extension describes mildew as a thin, black or sometimes white growth produced by mold.",
+            "source_label": "MU Extension",
+            "source_url": "https://extension.missouri.edu/publications/gh5928"
+          }
+        },
+        "point_2": {
+          "type": "point",
+          "settings": {
+            "title": "Damp clothing invites it",
+            "text": "UF/IFAS Extension notes that mildew grows well on damp clothing, in bathrooms and other moist places.",
+            "source_label": "UF/IFAS Extension",
+            "source_url": "https://ask.ifas.ufl.edu/publication/FY796/pdf"
+          }
+        }
+      },
+      "block_order": [
+        "point_1",
+        "point_2"
+      ]
+    },
+    "s08_solution": {
+      "type": "hsx-story",
+      "settings": {
+        "layout": "image_left",
+        "scheme": "paper",
+        "image": "shopify://shop_images/hsc-fabric-mildew-inuse.jpg",
+        "image_ratio": "4 / 5",
+        "image_tag": "Pre-wash",
+        "eyebrow": "The simple fix",
+        "heading": "A targeted spray <em>before the wash.</em>",
+        "body": "<p>Our White Fabric Mildew Stain Spray is an unscented 300 ml liquid spray made for mildew-related stains on compatible white fabrics. Spray the spots with the labelled dose, allow the labelled contact time, then wash or rinse as directed.</p><p>It's a pre-wash step for the whites worth saving, used alongside the garment's own care label.</p>",
+        "note": "",
+        "cta_label": "Get the mildew stain spray",
+        "cta_link": "#hsx-buy"
+      },
+      "blocks": {},
+      "block_order": []
+    },
+    "s09_why": {
+      "type": "hsx-mechanism",
+      "blocks": {
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "title": "Check both labels",
+            "text": "Make sure the fabric is white and permitted by the spray's label and the garment's care label."
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "title": "Patch-test",
+            "text": "Try it on a concealed area of the same garment first."
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "title": "Spray the spots",
+            "text": "Apply the labelled dose to the stained area and allow the labelled contact time."
+          }
+        },
+        "step_4": {
+          "type": "step",
+          "settings": {
+            "title": "Wash or rinse",
+            "text": "Complete the washing or rinsing directions on the label."
+          }
+        },
+        "ingredient_1": {
+          "type": "ingredient",
+          "settings": {
+            "role": "Format",
+            "name": "Liquid spray",
+            "text": "For mildew-related stains on compatible white fabrics.",
+            "key": true,
+            "image": "shopify://shop_images/hsc-fabric-mildew-detail-sq.jpg"
+          }
+        },
+        "ingredient_2": {
+          "type": "ingredient",
+          "settings": {
+            "role": "Size",
+            "name": "300 ml bottle",
+            "text": "With a sprayer for controlled application on selected areas.",
+            "key": true,
+            "image": "shopify://shop_images/hsc-fabric-mildew-plinth.jpg"
+          }
+        },
+        "ingredient_3": {
+          "type": "ingredient",
+          "settings": {
+            "role": "Scent",
+            "name": "Unscented",
+            "text": "No added fragrance on your whites.",
+            "key": false,
+            "image": "shopify://shop_images/hsc-fabric-mildew-step2-sq.jpg"
+          }
+        },
+        "ingredient_4": {
+          "type": "ingredient",
+          "settings": {
+            "role": "Finish",
+            "name": "Wash or rinse",
+            "text": "Every treatment ends with the label's washing or rinsing step.",
+            "key": false,
+            "image": "shopify://shop_images/hsc-fabric-mildew-step3.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "step_1",
+        "step_2",
+        "step_3",
+        "step_4",
+        "ingredient_1",
+        "ingredient_2",
+        "ingredient_3",
+        "ingredient_4"
+      ],
+      "settings": {
+        "scheme": "cream",
+        "eyebrow": "How it works",
+        "heading": "Label-led, <em>step by step.</em>",
+        "lead": "Two labels decide everything: the spray's and the garment's.",
+        "ingredients_title": "What you're getting",
+        "inci_title": "",
+        "inci": "",
+        "callout": "<p><strong>Honest scope:</strong> it's for whites only, unless the label says otherwise. Results vary with the fabric, the age of the stain and its care history, and we make no complete-removal guarantee. Old, set-in marks may only lighten.</p>",
+        "cta_label": "Get the mildew stain spray",
+        "cta_link": "#hsx-buy",
+        "cta_aside": "$29.99 each · one simple price · no subscription"
+      }
+    },
+    "s10_benefits": {
+      "type": "hsx-benefits",
+      "blocks": {
+        "benefit_1": {
+          "type": "benefit",
+          "settings": {
+            "icon": "mist",
+            "title": "Targeted spray",
+            "text": "Treat the spots, not the whole garment."
+          }
+        },
+        "benefit_2": {
+          "type": "benefit",
+          "settings": {
+            "icon": "leaf",
+            "title": "Unscented",
+            "text": "No added fragrance on shirts, towels or sheets."
+          }
+        },
+        "benefit_3": {
+          "type": "benefit",
+          "settings": {
+            "icon": "flask",
+            "title": "Label-led",
+            "text": "Dose and contact time are printed on the bottle."
+          }
+        },
+        "benefit_4": {
+          "type": "benefit",
+          "settings": {
+            "icon": "shield",
+            "title": "Care-label first",
+            "text": "Used only where the garment's care label allows."
+          }
+        },
+        "benefit_5": {
+          "type": "benefit",
+          "settings": {
+            "icon": "drop",
+            "title": "Made for whites",
+            "text": "Designed for compatible white fabrics, not mixed colours."
+          }
+        },
+        "benefit_6": {
+          "type": "benefit",
+          "settings": {
+            "icon": "calendar",
+            "title": "Pre-wash habit",
+            "text": "A quick step before the whites go in."
+          }
+        }
+      },
+      "block_order": [
+        "benefit_1",
+        "benefit_2",
+        "benefit_3",
+        "benefit_4",
+        "benefit_5",
+        "benefit_6"
+      ],
+      "settings": {
+        "scheme": "yellow",
+        "eyebrow": "Why you'll like it",
+        "heading": "Give your whites <em>a second chance.</em>",
+        "lead": "What a dedicated pre-wash spray adds to laundry day.",
+        "cta_label": "Get the mildew stain spray",
+        "cta_link": "#hsx-buy"
+      }
+    },
+    "s11_before_after": {
+      "type": "hsx-before-after",
+      "settings": {
+        "scheme": "paper",
+        "eyebrow": "Before & after",
+        "heading": "From spotted collar <em>to a white you'll wear.</em>",
+        "before_image": "shopify://shop_images/hsc-fabric-mildew-before.jpg",
+        "before_label": "Before",
+        "before_title": "Mildew spots on the collar",
+        "before_text": "A white cotton shirt with grey-black mildew spots on the collar and shoulder.",
+        "after_image": "shopify://shop_images/hsc-fabric-mildew-after.jpg",
+        "after_label": "After",
+        "after_title": "Same shirt, treated and washed",
+        "after_text": "What a pre-wash treatment aims for. Illustrative photos; results vary with the fabric, the stain's age and its care history.",
+        "cta_label": "Rescue your whites",
+        "cta_link": "#hsx-buy"
+      }
+    },
+    "s12_how_to": {
+      "type": "hsx-steps",
+      "blocks": {
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/hsc-fabric-mildew-step1.jpg",
+            "time": "First",
+            "title": "Check the care label",
+            "text": "Make sure the item is white and its care label allows the treatment. Patch-test a hidden spot."
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/hsc-fabric-mildew-step2.jpg",
+            "time": "Then",
+            "title": "Spray the spots",
+            "text": "Apply the labelled dose to the stained area and wait the labelled contact time."
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/hsc-fabric-mildew-step3.jpg",
+            "time": "Finally",
+            "title": "Wash or rinse",
+            "text": "Wash or rinse the item as the label directs."
+          }
+        }
+      },
+      "block_order": [
+        "step_1",
+        "step_2",
+        "step_3"
+      ],
+      "settings": {
+        "scheme": "cream",
+        "eyebrow": "How to use",
+        "heading": "Check. Spray. <em>Wash.</em>",
+        "lead": "Read the spray's label and the garment's care label first.",
+        "tips": "Whites only, unless the label says otherwise | Never mix with bleach or other cleaners | Dry laundry fully before the hamper | Don't leave wet loads in the machine",
+        "cta_label": "Get the mildew stain spray",
+        "cta_link": "#hsx-buy"
+      }
+    },
+    "s13_compare": {
+      "type": "hsx-compare",
+      "blocks": {
+        "row_1": {
+          "type": "row",
+          "settings": {
+            "label": "Made for mildew-related stains",
+            "v1": "no",
+            "v2": "no",
+            "v3": "no",
+            "v4": "yes"
+          }
+        },
+        "row_2": {
+          "type": "row",
+          "settings": {
+            "label": "Targets the spots before washing",
+            "v1": "no",
+            "v2": "no",
+            "v3": "no",
+            "v4": "yes"
+          }
+        },
+        "row_3": {
+          "type": "row",
+          "settings": {
+            "label": "Keeps the garment",
+            "v1": "yes",
+            "v2": "yes",
+            "v3": "no",
+            "v4": "yes"
+          }
+        },
+        "row_4": {
+          "type": "row",
+          "settings": {
+            "label": "No product needed",
+            "v1": "yes",
+            "v2": "yes",
+            "v3": "yes",
+            "v4": "no"
+          }
+        },
+        "row_5": {
+          "type": "row",
+          "settings": {
+            "label": "Guaranteed complete removal",
+            "v1": "no",
+            "v2": "no",
+            "v3": "no",
+            "v4": "no"
+          }
+        }
+      },
+      "block_order": [
+        "row_1",
+        "row_2",
+        "row_3",
+        "row_4",
+        "row_5"
+      ],
+      "settings": {
+        "scheme": "paper",
+        "eyebrow": "Compared",
+        "heading": "Where a pre-wash spray <em>fits in.</em>",
+        "lead": "Every option has its place. Here's an honest look.",
+        "col_1": "Normal wash only",
+        "col_2": "Sun-drying",
+        "col_3": "Throwing it out",
+        "col_4": "White Fabric Mildew Stain Spray",
+        "col_4_image": "shopify://shop_images/clean-22-white.png",
+        "us_first": true,
+        "swipe_hint": "Swipe to compare →",
+        "footnote": "<p><strong>Honest note:</strong> no option guarantees every old mark comes out. The best fix is prevention: dry laundry fully and don't leave wet loads sitting.</p>"
+      }
+    },
+    "s14_experts": {
+      "type": "hsx-story",
+      "settings": {
+        "layout": "image_left",
+        "scheme": "cream",
+        "image": "shopify://shop_images/hsc-fabric-mildew-step1.jpg",
+        "image_ratio": "4 / 5",
+        "image_tag": "Read the label",
+        "eyebrow": "What the experts say",
+        "heading": "Mildew starts <em>with damp.</em>",
+        "body": "<p>University extension services agree on where mildew comes from, and the FTC's care-label rule is why we tell you to check the garment's label first.</p>",
+        "note": "None of these sources tested, reviewed or endorsed our product. We quote them for the facts behind the problem it's designed for."
+      },
+      "blocks": {
+        "point_1": {
+          "type": "point",
+          "settings": {
+            "title": "Mildew is mold growth",
+            "text": "University of Missouri Extension describes mildew as a thin, black or sometimes white growth produced by mold.",
+            "source_label": "MU Extension",
+            "source_url": "https://extension.missouri.edu/publications/gh5928"
+          }
+        },
+        "point_2": {
+          "type": "point",
+          "settings": {
+            "title": "Damp clothing invites it",
+            "text": "UF/IFAS Extension notes that mildew grows well on damp clothing, in bathrooms and other moist places.",
+            "source_label": "UF/IFAS Extension",
+            "source_url": "https://ask.ifas.ufl.edu/publication/FY796/pdf"
+          }
+        },
+        "point_3": {
+          "type": "point",
+          "settings": {
+            "title": "Don't leave laundry damp",
+            "text": "UF/IFAS advises not leaving damp or wet clothes lying around, and making sure they're dry before they go in the hamper.",
+            "source_label": "UF/IFAS Extension",
+            "source_url": "https://ask.ifas.ufl.edu/publication/FY796/pdf"
+          }
+        },
+        "point_4": {
+          "type": "point",
+          "settings": {
+            "title": "Follow the care label",
+            "text": "The FTC's Care Labeling Rule requires care instructions on clothing, so check them before any treatment.",
+            "source_label": "FTC",
+            "source_url": "https://www.ftc.gov/business-guidance/resources/clothes-captioning-complying-care-labeling-rule"
+          }
+        }
+      },
+      "block_order": [
+        "point_1",
+        "point_2",
+        "point_3",
+        "point_4"
+      ]
+    },
+    "s15_facts": {
+      "type": "hsx-proof",
+      "blocks": {
+        "fact_1": {
+          "type": "fact",
+          "settings": {
+            "label": "What it is",
+            "value": "Liquid spray for mildew-related stains on compatible white fabrics"
+          }
+        },
+        "fact_2": {
+          "type": "fact",
+          "settings": {
+            "label": "Volume",
+            "value": "300 ml"
+          }
+        },
+        "fact_3": {
+          "type": "fact",
+          "settings": {
+            "label": "Scent",
+            "value": "Unscented"
+          }
+        },
+        "fact_4": {
+          "type": "fact",
+          "settings": {
+            "label": "In the box",
+            "value": "1 bottle with sprayer per unit"
+          }
+        },
+        "fact_5": {
+          "type": "fact",
+          "settings": {
+            "label": "Directions",
+            "value": "Labelled dose and contact time, then wash or rinse"
+          }
+        },
+        "fact_6": {
+          "type": "fact",
+          "settings": {
+            "label": "Not for",
+            "value": "Coloured items, unless the label explicitly permits it"
+          }
+        },
+        "fact_7": {
+          "type": "fact",
+          "settings": {
+            "label": "Shipping",
+            "value": "1–3 business days to process + an estimated 10–20 business days in transit"
+          }
+        },
+        "fact_8": {
+          "type": "fact",
+          "settings": {
+            "label": "Who we are",
+            "value": "HONGKONG CLOUDSAIL TECHNOLOGY CO., LIMITED · support@housueioae.com · +1 (507) 650-6299"
+          }
+        }
+      },
+      "block_order": [
+        "fact_1",
+        "fact_2",
+        "fact_3",
+        "fact_4",
+        "fact_5",
+        "fact_6",
+        "fact_7",
+        "fact_8"
+      ],
+      "settings": {
+        "scheme": "paper",
+        "image": "shopify://shop_images/hsc-fabric-mildew-plinth.jpg",
+        "eyebrow": "Product facts",
+        "heading": "Nothing hidden. <em>Here's exactly what you get.</em>",
+        "lead": "Everything to check before it goes near your whites, and who you're buying from."
+      }
+    },
+    "s16_reviews": {
+      "type": "hsx-story",
+      "settings": {
+        "layout": "image_left",
+        "scheme": "cream",
+        "image": "shopify://shop_images/hsc-fabric-mildew-detail-sq.jpg",
+        "image_ratio": "1 / 1",
+        "image_tag": "Honest by default",
+        "eyebrow": "Reviews",
+        "heading": "No reviews yet. <em>We won't invent them.</em>",
+        "body": "<p>The White Fabric Mildew Stain Spray is new in our range, so there are no customer reviews to show you yet. We'd rather show you nothing than invent them.</p><p>Bought one? Email us how it went, good or bad. Real feedback is how we decide what stays in the range.</p>",
+        "note": "We'll only ever show reviews from real customers, with their permission.",
+        "cta_label": "Email us your feedback",
+        "cta_link": "mailto:support@housueioae.com"
+      },
+      "blocks": {},
+      "block_order": []
+    },
+    "s17_dream": {
+      "type": "hsx-story",
+      "settings": {
+        "layout": "image_right",
+        "scheme": "ink",
+        "image": "shopify://shop_images/hsc-fabric-mildew-dream-sq.jpg",
+        "image_ratio": "1 / 1",
+        "image_tag": "Washing day",
+        "eyebrow": "Picture this",
+        "heading": "White sheets <em>glowing on the line.</em>",
+        "body": "<p>A sunny afternoon, crisp white sheets and shirts on the line, and nothing you need to hide at the back of the cupboard.</p><p>Not brand-new linen. Just whites you're happy to use again.</p>",
+        "note": "",
+        "cta_label": "Get the mildew stain spray",
+        "cta_link": "#hsx-buy",
+        "cta_style": "yellow"
+      },
+      "blocks": {},
+      "block_order": []
+    },
+    "s18_kit": {
+      "type": "hsx-kit",
+      "blocks": {
+        "bonus_1": {
+          "type": "bonus",
+          "settings": {
+            "image": "shopify://shop_images/clean-22-white.png",
+            "tier": "In the box",
+            "solves": "The spray itself",
+            "name": "1 × White Fabric Mildew Stain Spray per unit",
+            "text": "A 300 ml bottle of unscented white-fabric mildew stain spray with a sprayer. Dose and contact time are on the label.",
+            "mystery": false
+          }
+        },
+        "bonus_2": {
+          "type": "bonus",
+          "settings": {
+            "image": "shopify://shop_images/hsc-fabric-mildew-detail-sq.jpg",
+            "tier": "Every order",
+            "solves": "For “am I doing this right?”",
+            "name": "Real help by email",
+            "text": "Questions about fit, use or your order? Email support@housueioae.com and a real person on our team answers.",
+            "mystery": false
+          }
+        },
+        "bonus_3": {
+          "type": "bonus",
+          "settings": {
+            "image": "shopify://shop_images/hsc-fabric-mildew-plinth.jpg",
+            "tier": "Every order",
+            "solves": "For “what if it arrives broken?”",
+            "name": "The Make-It-Right Promise",
+            "text": "Arrives damaged, leaking or wrong? Email a photo within 7 days of delivery and we'll replace or refund it.",
+            "mystery": false
+          }
+        }
+      },
+      "block_order": [
+        "bonus_1",
+        "bonus_2",
+        "bonus_3"
+      ],
+      "settings": {
+        "scheme": "yellow",
+        "eyebrow": "What you get",
+        "heading": "Exactly what's in your order. <em>Nothing hidden.</em>",
+        "lead": "No upsells behind the button and no surprise add-ons. Here's everything your order includes.",
+        "note": "Only the items listed are included. Props in our photos are not.",
+        "cta_label": "Choose your quantity",
+        "cta_link": "#hsx-buy"
+      }
+    },
+    "s19_offer": {
+      "type": "hsc-offer",
+      "blocks": {
+        "offer_1": {
+          "type": "offer",
+          "settings": {
+            "quantity": 1,
+            "image": "shopify://shop_images/hsc-fabric-mildew-qty1.jpg",
+            "badge": "",
+            "title": "1 bottle",
+            "subtitle": "Start with one",
+            "points": "1 × 300 ml unscented spray | Check, spray, wash",
+            "button_label": "Get 1 bottle",
+            "featured": false
+          }
+        },
+        "offer_2": {
+          "type": "offer",
+          "settings": {
+            "quantity": 2,
+            "image": "shopify://shop_images/hsc-fabric-mildew-qty2.jpg",
+            "badge": "Laundry + linen",
+            "title": "2 bottles",
+            "subtitle": "Shirts and towels",
+            "points": "2 × 300 ml | One in the laundry, one spare",
+            "button_label": "Get 2 bottles",
+            "featured": true
+          }
+        },
+        "offer_3": {
+          "type": "offer",
+          "settings": {
+            "quantity": 3,
+            "image": "shopify://shop_images/hsc-fabric-mildew-qty3.jpg",
+            "badge": "",
+            "title": "3 bottles",
+            "subtitle": "Stock the laundry room",
+            "points": "3 × 300 ml | For the whole household's whites",
+            "button_label": "Get 3 bottles",
+            "featured": false
+          }
+        }
+      },
+      "block_order": [
+        "offer_1",
+        "offer_2",
+        "offer_3"
+      ],
+      "settings": {
+        "scheme": "cream",
+        "checkout_mode": "pick",
+        "eyebrow": "Choose your quantity",
+        "heading": "Ready to rescue <em>your whites?</em>",
+        "lead": "One bottle to start, or extras for the linen cupboard. The same price per bottle, whatever you choose.",
+        "processing_min": 1,
+        "processing_max": 3,
+        "transit_min": 10,
+        "transit_max": 20,
+        "step_1_title": "Order today",
+        "step_1_text": "Choose how many and check out securely.",
+        "step_2_text": "We pack and dispatch your order.",
+        "step_3_text": "Estimated delivery window after dispatch.",
+        "urgency": "<p><strong>Plan ahead:</strong> delivery takes a few weeks, so if you have a pile of whites waiting, order enough now.</p>"
+      }
+    },
+    "s20_promise": {
+      "type": "hsx-guarantee",
+      "blocks": {
+        "point_1": {
+          "type": "point",
+          "settings": {
+            "title": "The Make-It-Right Promise",
+            "text": "Arrives damaged, leaking or wrong? Email a photo within 7 days of delivery and we'll make it right with a replacement or a refund."
+          }
+        },
+        "point_2": {
+          "type": "point",
+          "settings": {
+            "title": "The Ask-First Promise",
+            "text": "Not sure it suits your fabric? Email us the care label before you order and we'll give you an honest answer."
+          }
+        },
+        "point_3": {
+          "type": "point",
+          "settings": {
+            "title": "Questions first?",
+            "text": "Real answers at support@housueioae.com or +1 (507) 650-6299."
+          }
+        }
+      },
+      "block_order": [
+        "point_1",
+        "point_2",
+        "point_3"
+      ],
+      "settings": {
+        "scheme": "yellow",
+        "seal_text": "Promises we keep",
+        "eyebrow": "Our promise",
+        "heading": "Promises we'll <em>actually keep.</em>",
+        "body": "<p>Plenty of brands bury their promises in small print. We'd rather make a few we can keep every time, and tell you plainly what they cover.</p><p>Not sure it's right for your home? Ask us before you order. We'll give you an honest answer, even if that answer is \"not this one.\"</p>"
+      }
+    },
+    "s21_scarcity": {
+      "type": "hsx-story",
+      "settings": {
+        "layout": "image_right",
+        "scheme": "paper",
+        "image": "shopify://shop_images/hsc-fabric-mildew-hero.jpg",
+        "image_ratio": "16 / 10",
+        "image_tag": "Worth saving",
+        "eyebrow": "What's actually scarce",
+        "heading": "Not stain spray. <em>The whites you love.</em>",
+        "body": "<p>The shirt you wore to the interview. The towels from your wedding list. Some whites aren't easy to replace.</p><p>Treat the spots early, before they've had time to set.</p>",
+        "note": "",
+        "cta_label": "Get the mildew stain spray",
+        "cta_link": "#hsx-buy"
+      },
+      "blocks": {},
+      "block_order": []
+    },
+    "s22_faq": {
+      "type": "hsx-faq",
+      "blocks": {
+        "q_1": {
+          "type": "question",
+          "settings": {
+            "question": "Can I use it on coloured clothing?",
+            "answer": "It's intended for compatible white fabrics. Don't use it on coloured items unless the label explicitly permits it."
+          }
+        },
+        "q_2": {
+          "type": "question",
+          "settings": {
+            "question": "Is it scented?",
+            "answer": "No. This 300 ml spray is unscented."
+          }
+        },
+        "q_3": {
+          "type": "question",
+          "settings": {
+            "question": "Will it work on every old mildew mark?",
+            "answer": "Results vary with the fabric, the stain's age and its care history. We make no complete-removal guarantee."
+          }
+        },
+        "q_4": {
+          "type": "question",
+          "settings": {
+            "question": "Does it kill mildew?",
+            "answer": "We describe it only as a stain spray, for mildew-related stains on white fabrics. We make no claim that it kills or prevents mildew."
+          }
+        },
+        "q_5": {
+          "type": "question",
+          "settings": {
+            "question": "Can I add bleach?",
+            "answer": "No. Don't mix it with bleach or any other cleaner. Follow the label and the garment's care label."
+          }
+        },
+        "q_6": {
+          "type": "question",
+          "settings": {
+            "question": "What's included?",
+            "answer": "1 bottle of unscented white-fabric mildew stain spray, 300 ml, per unit. Accessories and display props are not included."
+          }
+        },
+        "q_7": {
+          "type": "question",
+          "settings": {
+            "question": "When will my order arrive?",
+            "answer": "Processing normally takes 1–3 business days, followed by an estimated 10–20 business days in transit. Destinations, shipping charges and final delivery details are shown at checkout."
+          }
+        },
+        "q_8": {
+          "type": "question",
+          "settings": {
+            "question": "What if my order arrives damaged or incorrect?",
+            "answer": "Email <a href=\"mailto:support@housueioae.com\">support@housueioae.com</a> within 7 days of delivery with your order number and a photo, before returning anything, and we'll make it right with a replacement or a refund. Change-of-mind returns are not generally accepted, subject to your rights under applicable law."
+          }
+        }
+      },
+      "block_order": [
+        "q_1",
+        "q_2",
+        "q_3",
+        "q_4",
+        "q_5",
+        "q_6",
+        "q_7",
+        "q_8"
+      ],
+      "settings": {
+        "scheme": "cream",
+        "eyebrow": "Honest answers",
+        "heading": "Questions people <em>ask us first.</em>",
+        "lead": "Still unsure? Email support@housueioae.com. We'd rather answer honestly than sell you the wrong thing.",
+        "image": "shopify://shop_images/hsc-fabric-mildew-step3.jpg",
+        "image_tag": "Ask us anything",
+        "open_first": true,
+        "schema_markup": true
+      }
+    },
+    "s23_support": {
+      "type": "hsx-support",
+      "settings": {
+        "scheme": "paper",
+        "image": "shopify://shop_images/hsc-fabric-mildew-inuse-sq.jpg",
+        "image_tag": "Real people",
+        "eyebrow": "Real people, real answers",
+        "heading": "Questions about your order or how to use it? <em>Talk to us.</em>",
+        "body": "<p>Email or call and a real person on our team will help: before you order, while it's on the way, or once it's part of your routine.</p>",
+        "email": "support@housueioae.com",
+        "phone": "+1 (507) 650-6299",
+        "cta_label": "Back to the offer",
+        "cta_link": "#hsx-buy",
+        "legal": "<p>HONGKONG CLOUDSAIL TECHNOLOGY CO., LIMITED<br>ROOM22, 11/F, CHINA UNITED PLAZA, 1008 TAI NAN WEST STREET, LAI CHI KOK, HONG KONG</p>"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "ticker",
+    "s06_problem",
+    "s07_root_cause",
+    "s08_solution",
+    "s09_why",
+    "s10_benefits",
+    "s11_before_after",
+    "s12_how_to",
+    "s13_compare",
+    "s14_experts",
+    "s15_facts",
+    "s16_reviews",
+    "s17_dream",
+    "s18_kit",
+    "s19_offer",
+    "s20_promise",
+    "s21_scarcity",
+    "s22_faq",
+    "s23_support"
+  ]
+}
