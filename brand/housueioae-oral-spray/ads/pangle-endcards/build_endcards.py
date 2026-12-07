@@ -468,8 +468,9 @@ html.gift-open .guides li:nth-child(3){animation-delay:.45s}
 
 
 # ---------------------------------------------------------------- card 02
-AUTO_SPIN_MS = 2500   # an untouched card spins by itself after this many ms (0 = never)
-SPIN_MS = 1800        # spin length; the prize card rises 250 ms after the wheel lands
+AUTO_SPIN_MS = 0      # 0 = the player spins (owner: "like a game, when I click"); >0 = auto-spin after ms
+NUDGE_MS = 3500       # no tap yet: the wheel starts wobbling and the hand presses harder
+SPIN_MS = 2600        # main spin; + 0.28 s wind-back + 0.36 s settle, prize card 0.65 s after landing
 
 # Every segment is a real offer anyone can pick on the store today, so "every
 # spin wins" is true. The wheel always lands on segment 0, the 5-bottle bundle.
@@ -496,8 +497,11 @@ def wheel_svg() -> str:
             f'<g transform="rotate({k * 60 + 30})" fill="{fg}" text-anchor="middle" font-family="Poppins,system-ui,sans-serif">'
             f'<text y="-55" font-size="{size}" font-weight="800" letter-spacing="-.3">{big}</text>'
             f'<text y="-42" font-size="8.6" font-weight="600">{small}</text></g>')
+    a0, a1 = math.radians(-90), math.radians(-30)
+    glow = (f'<path class="win-glow" d="M0 0L{r * math.cos(a0):.2f} {r * math.sin(a0):.2f}'
+            f'A{r} {r} 0 0 1 {r * math.cos(a1):.2f} {r * math.sin(a1):.2f}Z" fill="#fff"/>')
     return ('<svg class="wheel-face" viewBox="-100 -100 200 200" aria-hidden="true">'
-            + "".join(segs) + '<circle r="88" fill="none" stroke="#1A1A1A" stroke-width="3"/></svg>')
+            + "".join(segs) + glow + '<circle r="88" fill="none" stroke="#1A1A1A" stroke-width="3"/></svg>')
 
 
 def wheel_ring_svg() -> str:
@@ -513,10 +517,13 @@ def card_02() -> dict:
     """No brush, no fight, and a wheel that always wins.
 
     Format: spin-to-win, after the owner's reference end card (2freetea_v3):
-    logo drops in, an idling prize wheel with a SPIN hub and a pulsing hand,
-    a 5-turn spin, confetti, then the prize. Made faster than the reference:
-    it spins by itself after 2.5 s, the spin is 1.8 s, and the prize rises
-    0.25 s after it lands (the reference waits 2 s more for its end screen).
+    logo drops in, an idling prize wheel with a SPIN hub and a pulsing hand.
+    v2 (owner: "make the spin like a game when I click, always win"): the
+    player spins it. Tap -> wind-back, a fast blurred 6-turn whip with pin
+    ticks and clicks, a suspenseful slow-down, a small overshoot and settle on
+    2 FREE bottles every time -> YOU WIN! banner, glowing segment, confetti,
+    chime -> the prize card 0.65 s later (the reference waits 2 s). No tap
+    after 3.5 s: the wheel wobbles to invite a play (it never auto-spins).
 
     Offer: the wheel lands on 2 FREE bottles = Buy 3, Get 2 Free, 5 bottles
     $89.97, about $0.60 a day, plus the 3 guides and the mystery gift. Every
@@ -558,6 +565,20 @@ h1 .won em{color:var(--r)}
 @keyframes hsx-bulb{0%{fill:#FFF1C9}50%{fill:var(--y)}}
 html.is-won .bulb{animation-duration:.18s}
 .wheel-rot{will-change:transform}
+html.is-fast .wheel-face{filter:blur(1.3px)}
+html.is-spinning .bulb{animation-duration:.14s}
+.win-glow{opacity:0}html.is-won .win-glow{animation:hsx-glowseg .5s ease-in-out 4 alternate both}
+@keyframes hsx-glowseg{from{opacity:0}to{opacity:.55}}
+html.nudge .wheel{animation:hsx-wobble 1.8s ease-in-out infinite}
+@keyframes hsx-wobble{0%,70%,100%{transform:rotate(0)}76%{transform:rotate(-5deg) scale(1.03)}84%{transform:rotate(4deg) scale(1.03)}92%{transform:rotate(-2deg)}}
+html.nudge .hand{animation-duration:.7s}
+.banner{position:absolute;left:50%;top:50%;z-index:6;transform:translate(-50%,-50%) rotate(-7deg) scale(0);white-space:nowrap;
+  background:var(--r);color:#fff;border:calc(var(--u)*.8) solid var(--ink);border-radius:calc(var(--u)*3);pointer-events:none;
+  padding:calc(var(--u)*2) calc(var(--u)*6);font:800 calc(var(--u)*9)/1 'Poppins';letter-spacing:-.01em;
+  box-shadow:calc(var(--u)*1.2) calc(var(--u)*1.2) 0 var(--ink);text-shadow:0 calc(var(--u)*.5) 0 rgba(0,0,0,.25)}
+html.is-won .banner{animation:hsx-stamp .55s cubic-bezier(.2,1.8,.4,1) forwards}
+@keyframes hsx-stamp{0%{transform:translate(-50%,-50%) rotate(-20deg) scale(2.4);opacity:0}100%{transform:translate(-50%,-50%) rotate(-7deg) scale(1);opacity:1}}
+html.is-still.is-won .banner{transform:translate(-50%,-50%) rotate(-7deg) scale(1)}
 .wheel-pin{position:absolute;left:50%;top:calc(var(--u)*-3.2);width:calc(var(--u)*11);height:calc(var(--u)*13.5);margin-left:calc(var(--u)*-5.5);
   z-index:3;transform-origin:50% 30%}
 .wheel-pin.tick{animation:hsx-tick .12s ease-out}
@@ -567,7 +588,8 @@ html.is-won .bulb{animation-duration:.18s}
   box-shadow:0 0 0 calc(var(--u)*1.4) var(--y),0 0 0 calc(var(--u)*2.2) var(--ink),0 calc(var(--u)*1.6) calc(var(--u)*3) rgba(0,0,0,.35);
   font:800 calc(var(--u)*5.6)/1 'Poppins';letter-spacing:.02em;display:flex;flex-direction:column;align-items:center;justify-content:center;
   animation:hsx-beat 1.1s ease-in-out infinite;transition:transform .12s}
-.wheel-btn .won{display:none}html.is-won .wheel-btn .won{display:block}html.is-won .wheel-btn .pre{display:none}
+.wheel-btn .won,.wheel-btn .go{display:none}html.is-won .wheel-btn .won{display:block}html.is-won .wheel-btn .pre{display:none}
+html.is-spinning .wheel-btn .go{display:block}html.is-spinning .wheel-btn .pre{display:none}
 .wheel-btn small{font:700 calc(var(--u)*2.4)/1 'Poppins';color:#fff;letter-spacing:.1em;margin-top:calc(var(--u)*.8)}
 .wheel-btn:active{transform:scale(.9)}
 @keyframes hsx-beat{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
@@ -577,7 +599,7 @@ html.is-spinning .wheel-btn,html.is-won .wheel-btn{animation:none}
 @keyframes hsx-press{0%,100%{transform:none}50%{transform:translate(calc(var(--u)*-1.6),calc(var(--u)*-1.6)) scale(.86)}}
 html.is-spinning .hand,html.is-won .hand,html.is-still .hand{display:none}
 .honest{font:600 calc(var(--u)*3)/1.3 'Poppins';margin-top:calc(var(--u)*3.2);color:var(--ink)}
-.honest b{font-weight:800}
+.honest b{font-weight:800}html.is-spinning .honest .play,html.is-won .honest .play{display:none}
 .bot .cta{background:#fff}
 .bot .facts{font:600 calc(var(--u)*3)/1.4 'Poppins';margin-top:calc(var(--u)*3);color:var(--ink)}
 .cta .when-won{display:none}html.is-won .cta .when-won{display:inline}html.is-won .cta .when-pre{display:none}
@@ -596,7 +618,7 @@ html.is-won .sparkle{display:block;animation:hsx-twinkle 1.2s ease-in-out infini
   padding:calc(var(--u)*6.4) calc(var(--u)*5.6) max(calc(var(--u)*5),env(safe-area-inset-bottom));
   box-shadow:0 calc(var(--u)*-3) calc(var(--u)*8) rgba(0,0,0,.25);
   transform:translateY(105%);visibility:hidden;transition:transform .55s cubic-bezier(.2,1.25,.35,1),visibility 0s .55s}
-html.is-won .result{transform:none;visibility:visible;transition:transform .55s cubic-bezier(.2,1.25,.35,1),visibility 0s}
+html.is-prize .result{transform:none;visibility:visible;transition:transform .55s cubic-bezier(.2,1.25,.35,1),visibility 0s}
 .res-k{position:absolute;top:0;left:50%;transform:translate(-50%,-55%);display:inline-flex;align-items:center;gap:calc(var(--u)*1.6);
   background:var(--r);color:#fff;border:calc(var(--u)*.6) solid var(--ink);border-radius:999px;white-space:nowrap;
   padding:calc(var(--u)*1.4) calc(var(--u)*3.6);font:800 calc(var(--u)*3.4)/1 'Poppins';letter-spacing:.06em;text-transform:uppercase}
@@ -622,14 +644,15 @@ html.is-won .result{transform:none;visibility:visible;transition:transform .55s 
   <h1><span class="pre">Spin to unlock your <span class="hl-w">fresh-breath bonus</span></span><span class="won">You won <em>2&nbsp;FREE</em> bottles!</span></h1>
 </header>
 <div class="mid">
-  <div class="wheel" data-noclick role="button" aria-label="Spin the wheel">
+  <div class="wheel" data-noclick data-auto-spin="{AUTO_SPIN_MS}" role="button" aria-label="Spin the wheel">
     {wheel_ring_svg()}
     <div class="wheel-rot" data-deco>{wheel_svg()}</div>
     <svg class="wheel-pin" viewBox="0 0 44 54" aria-hidden="true"><path d="M22 52 5 20a17 17 0 1 1 34 0z" fill="#E31C23" stroke="#1A1A1A" stroke-width="4" stroke-linejoin="round"/><circle cx="22" cy="18" r="6" fill="#fff" stroke="#1A1A1A" stroke-width="3"/></svg>
-    <button class="wheel-btn" type="button" data-noclick aria-label="Spin"><span class="pre">SPIN</span><span class="won">WON!</span><small class="pre">TAP ME</small><small class="won">2 FREE</small></button>
+    <button class="wheel-btn" type="button" data-noclick aria-label="Spin"><span class="pre">SPIN</span><span class="go">&middot;&middot;&middot;</span><span class="won">WON!</span><small class="pre">TAP TO PLAY</small><small class="go">GOOD LUCK</small><small class="won">2 FREE</small></button>
+    <div class="banner" aria-hidden="true">YOU WIN!</div>
     <svg class="hand" viewBox="0 0 48 48" aria-hidden="true"><path d="M18 26V9a3.5 3.5 0 0 1 7 0v11l11.5 2.2c2.6.5 4.2 3 3.6 5.5L38 38c-.7 3-3.3 5-6.4 5H24c-2 0-3.9-.9-5.1-2.5L10.6 30a3.3 3.3 0 0 1 5-4.3z" fill="#fff" stroke="#1A1A1A" stroke-width="3" stroke-linejoin="round"/></svg>
   </div>
-  <p class="honest"><b>Every spin wins</b> a real store offer</p>
+  <p class="honest"><b class="play">Tap SPIN to play. </b>Every spin wins a real store offer</p>
 </div>
 <footer class="bot">
   <button class="cta" type="button"><span class="when-pre">Shop Fresh Breath</span><span class="when-won">Claim 2 Free Bottles</span> {ARROW}</button>
@@ -653,64 +676,89 @@ html.is-won .result{transform:none;visibility:visible;transition:transform .55s 
 """
     js = """
 (function(){
-  var d=document, h=d.documentElement, AUTO=%d, SPIN=%d, angle=0, idle=true, spun=false, timer=null, last=performance.now();
+  // A real little game: the player taps, the wheel winds back, whips round,
+  // slows down with suspense, overshoots a hair and settles on the prize.
+  // It always lands on segment 0 (2 FREE bottles). Driven by requestAnimationFrame,
+  // not a CSS transition, so it behaves the same in every ad WebView.
+  var d=document, h=d.documentElement, AUTO=%d, SPIN=%d, NUDGE=%d;
+  var angle=0, idle=true, spun=false, timer=null, nudger=null, last=0;
   var rot=d.querySelector('.wheel-rot'), pin=d.querySelector('.wheel-pin'), ac=null;
   var COLORS=['#F5B400','#E31C23','#1A1A1A','#ffffff','#ff7aa2','#FFF1C9'];
-  function set(a){rot.style.transform='rotate('+a+'deg)'}
-  function loop(t){ if(idle){angle=(angle+(t-last)*0.02)%%360; set(angle)} last=t; if(idle){requestAnimationFrame(loop)} }
-  requestAnimationFrame(loop);
+  var raf=window.requestAnimationFrame||function(f){return setTimeout(function(){f(Date.now())},16)};
+  function now(){return (window.performance&&performance.now)?performance.now():Date.now()}
+  function set(a){var v='rotate('+a.toFixed(2)+'deg)'; rot.style.webkitTransform=v; rot.style.transform=v}
+  function idleLoop(t){ if(!idle){return} if(last){angle=(angle+(t-last)*0.02)%%360} last=t; set(angle); raf(idleLoop) }
+  raf(idleLoop);
+  function audio(){
+    if(!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch(e){ac=null}}
+    if(ac&&ac.state==='suspended'){try{ac.resume()}catch(e){}}
+  }
   function beep(f,dur,vol,type){ if(!ac){return} try{ var o=ac.createOscillator(), g=ac.createGain(), n=ac.currentTime;
     o.type=type||'square'; o.frequency.value=f; g.gain.setValueAtTime(vol,n); g.gain.exponentialRampToValueAtTime(.0001,n+dur);
     o.connect(g); g.connect(ac.destination); o.start(n); o.stop(n+dur+.02);}catch(e){} }
-  function ticks(){ // pointer flicks (and clicks, after a real tap) each time a segment passes it
-    var prev=null; (function step(){ if(!h.classList.contains('is-spinning')){return}
-      var m=new DOMMatrix(getComputedStyle(rot).transform), a=(Math.atan2(m.b,m.a)*180/Math.PI+360)%%360, seg=Math.floor(a/60);
-      if(prev!==null&&seg!==prev){ pin.classList.remove('tick'); void pin.offsetWidth; pin.classList.add('tick'); beep(1400,.03,.035) }
-      prev=seg; requestAnimationFrame(step) })(); }
+  function flick(){ pin.classList.remove('tick'); void pin.offsetWidth; pin.classList.add('tick'); beep(1500,.025,.04) }
+  function easeOut(t){return 1-Math.pow(1-t,4)}
   function confetti(){
     if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){return}
     var host=d.querySelector('.confetti'), W=host.clientWidth, H=host.clientHeight; host.innerHTML='';
-    for(var i=0;i<110;i++){ var p=d.createElement('i');
+    for(var i=0;i<120;i++){ var p=d.createElement('i');
       p.style.left=((i*37)%%100)+'%%'; p.style.background=COLORS[i%%COLORS.length];
       p.style.borderRadius=(i%%3===0)?'50%%':'2px';
       p.style.setProperty('--x',((i*17)%%120-60)*W/400+'px'); p.style.setProperty('--y',H*(.55+(i%%8)*.07)+'px');
       p.style.setProperty('--r',(i%%2?720:-720)+'deg'); p.style.setProperty('--d',(1.6+(i%%5)*.15)+'s'); p.style.setProperty('--w',((i%%15)*.03)+'s');
       host.appendChild(p) }
-    setTimeout(function(){host.innerHTML=''},2600);
+    setTimeout(function(){host.innerHTML=''},2800);
   }
-  function win(){
-    h.classList.remove('is-spinning'); h.classList.add('is-won');
+  function win(still){
+    h.classList.remove('is-spinning'); h.classList.remove('is-fast'); h.classList.add('is-won');
     d.querySelector('.wheel').removeAttribute('data-noclick');       // after the win, the wheel clicks out too
     d.querySelector('.wheel-btn').removeAttribute('data-noclick');
-    d.querySelector('.result').setAttribute('aria-hidden','false');
-    window.hsxLockUntil=Date.now()+450;                             // no accidental click-out as the prize rises
-    confetti(); beep(523,.12,.07,'triangle'); setTimeout(function(){beep(659,.12,.07,'triangle')},110);
-    setTimeout(function(){beep(784,.12,.07,'triangle')},220); setTimeout(function(){beep(1047,.3,.08,'triangle')},330);
+    if(!still){
+      confetti();
+      [523,659,784,1047].forEach(function(f,i){setTimeout(function(){beep(f,i===3?.32:.12,.08,'triangle')},i*110)});
+      try{ if(navigator.vibrate&&h.getAttribute('data-spin')==='tap'){navigator.vibrate([25,40,25])} }catch(e){}
+    }
+    setTimeout(function(){
+      h.classList.add('is-prize');
+      d.querySelector('.result').setAttribute('aria-hidden','false');
+      window.hsxLockUntil=Date.now()+450;                           // no accidental click-out as the prize rises
+    }, still?0:650);
   }
   function spin(auto){
-    if(spun){return} spun=true; clearTimeout(timer); idle=false;
+    if(spun){return} spun=true; clearTimeout(timer); clearInterval(nudger); idle=false;
+    h.classList.remove('nudge');
     h.setAttribute('data-spin',auto?'auto':'tap'); h.classList.add('is-spinning');
-    var jitter=h.classList.contains('is-still')?0:(Math.random()*30-15), target=-30+jitter;              // segment 0 (2 FREE bottles) under the pin
-    var delta=((target-angle)%%360+360)%%360, end=angle+360*5+delta;
-    rot.style.transition='transform '+SPIN+'ms cubic-bezier(.12,.72,.14,1)';
-    requestAnimationFrame(function(){ set(end); ticks() });
-    angle=end%%360;
-    setTimeout(win,SPIN+250);
+    var still=h.classList.contains('is-still');
+    var jitter=still?0:(Math.random()*30-15), target=-30+jitter; // segment 0 (2 FREE bottles) under the pin
+    var start=angle, back=start-16;                                 // wind-back
+    var delta=((target-back)%%360+360)%%360, end=back+360*6+delta, over=6;
+    if(still){ angle=end; set(end); win(true); return }
+    var A=280, O=360, t0=now(), prevSeg=Math.floor((((start%%360)+360)%%360)/60);
+    (function frame(){
+      var t=now()-t0, a;
+      if(t<A){ a=start+(back-start)*Math.sin((t/A)*Math.PI/2) }
+      else if(t<A+SPIN){ a=back+(end+over-back)*easeOut((t-A)/SPIN) }
+      else if(t<A+SPIN+O){ var k=(t-A-SPIN)/O; a=end+over*(1-(1-Math.pow(1-k,2))) }
+      else { a=end }
+      set(a); angle=a;
+      var seg=Math.floor((((a%%360)+360)%%360)/60); if(seg!==prevSeg){flick(); prevSeg=seg}
+      if(t>A&&t<A+SPIN*.42){h.classList.add('is-fast')}else{h.classList.remove('is-fast')}
+      if(t<A+SPIN+O){raf(frame)} else {angle=end; win(false)}
+    })();
   }
   d.addEventListener('click',function(e){
     clearTimeout(timer);
     if(spun){return}
-    if(e.target.closest('.wheel')){
-      e.preventDefault();
-      if(!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch(err){}}   // sound only after a real tap
-      spin(false);
-    }
+    if(e.target.closest&&e.target.closest('.wheel')){ e.preventDefault(); audio(); spin(false) }
   },true);
-  function arm(){ if(AUTO>0&&!spun){timer=setTimeout(function(){spin(true)},AUTO)} }
+  function arm(){
+    if(AUTO>0&&!spun){timer=setTimeout(function(){spin(true)},AUTO)}
+    if(NUDGE>0){ setTimeout(function(){ if(!spun){h.classList.add('nudge')} },NUDGE) }  // "come on, play"
+  }
   if(window.hsxEndcard.isReady()){arm()}else{d.addEventListener('hsx:ready',arm)}
   window.hsxReveal=function(){spin(false)};
 })();
-""" % (AUTO_SPIN_MS, SPIN_MS)
+""" % (AUTO_SPIN_MS, SPIN_MS, NUDGE_MS)
     return {
         "id": "02",
         "slug": "spin-to-win",

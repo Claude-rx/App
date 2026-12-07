@@ -41,34 +41,31 @@ ads/pangle-endcards/01-kiss-distance/
 The gifts are exactly what the store gives with the 3-bottle bundle (`build/content.py`). There is no mystery gift (that's 5 bottles only) and no made-up dollar value on the guides. `prefers-reduced-motion` turns every animation off. The JPG stills are rendered with all motion frozen, and the bubble then reads "Free gifts inside" instead of "Tap to open".
 
 
-## Card 02 interaction: spin to win
+## Card 02 interaction: spin to win (a real little game)
 
-Built from the owner's reference end card. That card is a React app (3.8 MB): its logo drops in, a prize wheel idles, a pulsing hand points at SPIN, the wheel spins 5 turns in 2.1 s to a fixed prize, confetti and sound play, and 2 s later an end screen appears. Ours keeps that flow in plain HTML at **139 KB**, in the Housueioae brand (yellow sunburst, ink rings, Poppins, red pin), and makes it **faster**:
-
-| | Reference | Card 02 |
-|---|---|---|
-| Untouched card | waits for a tap | **spins by itself after 2.5 s** (`AUTO_SPIN_MS`) |
-| Spin | 2.1 s | **1.8 s** (`SPIN_MS`) |
-| Spin lands → prize | + 2 s, then an end-screen video | **+ 0.25 s**: the prize card rises with confetti |
-| Untouched card shows the offer at | never | **about 4.6 s** |
+Built from the owner's reference end card. That card is a React app (3.8 MB): its logo drops in, a prize wheel idles, a pulsing hand points at SPIN, the wheel spins 5 turns to a fixed prize, confetti and sound play, and 2 s later an end screen appears. Ours keeps that flow in plain HTML at **142 KB**, in the Housueioae brand (yellow sunburst, ink rings, Poppins, red pin). **v2** follows the owner's note "make the spin like a game when I click, and always give me the win":
 
 | Moment | What happens | Clicks out? |
 |---|---|---|
-| Card appears | The logo drops in, the headline pops, the wheel grows in and idles, the bulbs chase, the rays turn, and SPIN beats with a pressing hand | no |
-| Tap the wheel or SPIN | A 5-turn spin. The pin flicks at every segment, with a soft click when the spin came from a tap (WebAudio, only after a real tap, low volume). It lands on **2 FREE bottles** | **no** (`data-noclick`) |
-| Landing | The headline becomes "You won 2 FREE bottles!", confetti falls and a 4-note chime plays (tap only). The prize card rises: **Buy 3, Get 2 FREE**, the 5-bottle kit, $89.97, about $0.60 a day, + 3 free guides + a mystery gift | no |
+| Card appears | The logo drops in, the headline pops, the wheel grows in and idles, the bulbs chase and the rays turn. SPIN beats with a pressing hand: "Tap SPIN to play" | no |
+| 3.5 s with no tap | **Nudge:** the wheel wobbles and the hand presses faster. It **never spins by itself**; the player plays (`AUTO_SPIN_MS = 0`, which can be turned back on) | no |
+| Tap the wheel or SPIN | **The game spin:** a 0.28 s wind-back, then a 6-turn whip with motion blur and fast bulbs. The pin flicks at every segment with a click sound. The hub says "··· GOOD LUCK", the wheel slows with suspense, overshoots a hair and settles back (about 3.2 s in all) | **no** (`data-noclick`) |
+| Landing (always on **2 FREE bottles**) | A **YOU WIN!** stamp slams onto the wheel, the winning segment glows, confetti falls, a 4-note chime plays and the phone gives a short vibration (Android, tap only). The headline becomes "You won 2 FREE bottles!" | no |
+| +0.65 s | The prize card rises: **Buy 3, Get 2 FREE**, the 5-bottle kit, $89.97, about $0.60 a day, + 3 free guides + a mystery gift | no |
 | First 450 ms of the prize | Taps are ignored (no accidental click-out) | no |
 | Tap the prize, its CTA, the wheel or anywhere | `mraid.open(url)` | **yes** |
-| Before spinning, tap anywhere but the wheel | `mraid.open(url)` (the "Shop Fresh Breath" CTA) | **yes** |
+| Before playing, tap anywhere but the wheel | `mraid.open(url)` (the "Shop Fresh Breath" CTA) | **yes** |
 
-**The wheel is honest.** Every segment is a real offer anyone can choose on the store today: 2 FREE bottles (Buy 3, Get 2), 1 FREE bottle (Buy 2, Get 1), 20% OFF (subscribe & save), a FREE guide (every order), 3 FREE guides (3 and 5 bottles) and the mystery gift (5 bottles). The card says **"Every spin wins a real store offer"**. The wheel always lands on the 5-bottle bundle, which is also the best value per day, so nobody is shown a prize they can't get. `tests/test_endcards.py` checks the segments, the disclosure and the landing angle. The JPG still shows the won state.
+The spin runs on `requestAnimationFrame` with its own easing, not a CSS transition, so it looks the same in every ad WebView. Sound uses WebAudio and starts only from the player's tap, at low volume. **It always wins.** The verifier spins 5 wheels in parallel and checks that every one stops with segment 0 under the pin.
+
+**The wheel is honest.** Every segment is a real offer anyone can choose on the store today: 2 FREE bottles (Buy 3, Get 2), 1 FREE bottle (Buy 2, Get 1), 20% OFF (subscribe & save), a FREE guide (every order), 3 FREE guides (3 and 5 bottles) and the mystery gift (5 bottles). The card says **"Every spin wins a real store offer"**. The wheel always lands on the 5-bottle bundle, which is also the best value per day, so nobody is shown a prize they can't get. `tests/test_endcards.py` checks the segments, the disclosure and the landing angle. The JPG still shows the won state (the YOU WIN! stamp and the prize).
 
 ## Pangle specs and how each is met
 
 | Spec | How it's met | Checked by |
 |---|---|---|
 | HTML: `.html`, ≤ 5 MB | One file of about 340 KB. Photos are inlined as JPEG data URIs and Poppins as inlined WOFF2 (latin subset, 4 weights) | `tests/test_endcards.py`, and `build_endcards.py` refuses to write a card over 5 MB |
-| Click to the landing page must use `mraid.open()` | Tapping anywhere on the card (except the interactive gift and the × button), or on a CTA, calls `mraid.open(url)`. When the container is still `loading`, the card waits for MRAID `ready`. A second tap within 700 ms is ignored, so one tap opens one page. With no MRAID (a desktop preview), it falls back to `window.open` | `render_and_verify.js` in Chromium with a mock MRAID: the loading→ready path, the CTA path, the fallback path, plus every interactive step: card 01's gift (tap opens without clicking out, the guard, Back, the sheet CTA, idle auto-open) and card 02's wheel (idles, SPIN doesn't click out, lands on the prize segment, the guard, the prize CTA, idle auto-spin) |
+| Click to the landing page must use `mraid.open()` | Tapping anywhere on the card (except the interactive gift and the × button), or on a CTA, calls `mraid.open(url)`. When the container is still `loading`, the card waits for MRAID `ready`. A second tap within 700 ms is ignored, so one tap opens one page. With no MRAID (a desktop preview), it falls back to `window.open` | `render_and_verify.js` in Chromium with a mock MRAID: the loading→ready path, the CTA path, the fallback path, plus every interactive step: card 01's gift (tap opens without clicking out, the guard, Back, the sheet CTA, idle auto-open) and card 02's wheel (idles, SPIN doesn't click out, the game spin lands on the prize 5 out of 5 times, the guard, the prize CTA, an idle card waits for the player with a nudge) |
 | No external requests | The only reference is `<script src="mraid.js">`, which the ad SDK serves (MRAID 2.0 convention, so the container knows it's an MRAID ad) | Both the test and the verifier list every request |
 | Image: `.jpg/.jpeg/.png`, ≤ 10 MB, 9:16, min 270×480, recommended 640×1138 | A JPEG rendered from the same HTML at exactly 640×1138, 160–190 KB (card 01 also has a gift-sheet variant). Each card's `<meta name="hsx:stills">` says which states are rendered | `tests/test_endcards.py` |
 | Fits every screen | The layout uses a `--u` unit (1% of a 9:16 stage), so it scales on any phone. Taller phones get more photo, and wider screens centre the stage | The verifier tests 640×1138, 390×844, 360×640 and 768×1024 for overflow |

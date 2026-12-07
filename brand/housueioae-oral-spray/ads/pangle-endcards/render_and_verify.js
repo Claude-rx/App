@@ -14,9 +14,10 @@
 //   2b. Cards with a gift: tapping it opens the sheet without clicking out,
 //      a tap in the first 450 ms is ignored, Back closes it, the sheet CTA
 //      calls mraid.open, and an idle card opens the gift by itself.
-//   2c. Cards with a wheel: it idles, SPIN starts it without clicking out,
-//      it lands on the prize segment, the prize rises with confetti behind a
-//      450 ms guard, the prize CTA calls mraid.open, and it auto-spins at 2.5 s.
+//   2c. Cards with a wheel: it idles, SPIN starts a game spin without clicking
+//      out, it lands on the prize segment (5 of 5 parallel spins), the prize
+//      rises behind a 450 ms guard, the prize CTA calls mraid.open, and an
+//      idle card waits for the player with a nudge (or auto-spins if data-auto-spin).
 //   5. The JPGs are 640x1138 (9:16 within rounding), <= 10 MB: the card, and
 //      for gift cards a second still with the gift sheet open.
 const { chromium } = require('playwright');
@@ -144,6 +145,11 @@ const MOCK = state => `
     }
     // 2c. spin-to-win wheel (cards that have one)
     if (src.includes('class="wheel"')) {
+      const segUnderPin = () => {
+        const m = new DOMMatrix(getComputedStyle(document.querySelector('.wheel-rot')).transform);
+        const a = ((Math.atan2(m.b, m.a) * 180 / Math.PI) % 360 + 360) % 360;
+        return Math.floor(((360 - a) % 360) / 60);
+      };
       const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
       const page = await ctx.newPage();
       await page.addInitScript(MOCK('default'));
@@ -154,42 +160,56 @@ const MOCK = state => `
       await page.waitForTimeout(300);
       const a1 = await page.evaluate(() => getComputedStyle(document.querySelector('.wheel-rot')).transform);
       if (a0 === a1) fail(dir, 'the wheel does not idle-rotate');
+      const t0 = Date.now();
       await page.tap('.wheel-btn', { force: true });
       await page.waitForTimeout(400);
       let st = await page.evaluate(() => ({ spinning: document.documentElement.classList.contains('is-spinning'), opened: window.__opened.length }));
       if (!st.spinning) fail(dir, 'tapping SPIN did not start the spin');
       if (st.opened) fail(dir, 'tapping SPIN clicked out (it must not)');
       await page.tap('.wheel', { force: true }); // a second tap mid-spin: ignored
-      await page.waitForTimeout(1750);           // 1.8 s spin + 0.25 s
-      st = await page.evaluate(() => {
-        const m = new DOMMatrix(getComputedStyle(document.querySelector('.wheel-rot')).transform);
-        const a = ((Math.atan2(m.b, m.a) * 180 / Math.PI) % 360 + 360) % 360;
-        const top = ((360 - a) % 360);                       // wheel angle under the pin
-        return { won: document.documentElement.classList.contains('is-won'), seg: Math.floor(top / 60),
-                 confetti: document.querySelectorAll('.confetti i').length, opened: window.__opened.length,
-                 resultVisible: getComputedStyle(document.querySelector('.result')).visibility === 'visible' };
-      });
-      if (!st.won || !st.resultVisible) fail(dir, `no prize after the spin: ${JSON.stringify(st)}`);
+      await page.waitForFunction(() => document.documentElement.classList.contains('is-won'), null, { timeout: 8000 });
+      const spinMs = Date.now() - t0;
+      st = await page.evaluate(s => ({ seg: eval(s)(), confetti: document.querySelectorAll('.confetti i').length,
+                                       opened: window.__opened.length,
+                                       banner: getComputedStyle(document.querySelector('.banner')).animationName }), `(${segUnderPin})`);
       if (st.seg !== 0) fail(dir, `the wheel stopped on segment ${st.seg}, not the 2 FREE bottles prize`);
       if (!st.confetti) fail(dir, 'no confetti on the win');
       if (st.opened) fail(dir, `the spin clicked out by itself: ${st.opened}`);
+      await page.waitForFunction(() => document.documentElement.classList.contains('is-prize'), null, { timeout: 3000, polling: 'raf' });
       await page.tap('.result .res-row', { force: true }); // inside the 450 ms guard
       if (await page.evaluate(() => window.__opened.length)) fail(dir, 'accidental tap as the prize rose clicked out');
-      await page.waitForTimeout(600);
+      await page.waitForTimeout(700);
       await page.tap('.result .cta', { force: true });
       const opened = await page.evaluate(() => window.__opened);
       if (opened.length !== 1 || opened[0] !== landing) fail(dir, `prize CTA: mraid.open calls = ${JSON.stringify(opened)}`);
-      if (failures === before) console.log('  ok  wheel idles; SPIN -> lands on 2 FREE bottles in ~2 s, confetti, no click-out; guard; prize CTA -> mraid.open x1');
+      if (failures === before) console.log(`  ok  wheel idles; tap SPIN -> game spin (${(spinMs / 1000).toFixed(1)} s) lands on 2 FREE bottles, YOU WIN + confetti, no click-out; guard; prize CTA -> mraid.open x1`);
       await ctx.close();
+      // always a win: 5 players, 5 spins
+      const ctx3 = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+      const pages = await Promise.all([0, 1, 2, 3, 4].map(async () => {
+        const p = await ctx3.newPage(); await p.addInitScript(MOCK('default'));
+        await p.goto(url, { waitUntil: 'load' }); await p.waitForTimeout(300 + Math.random() * 900);
+        await p.tap('.wheel-btn', { force: true }); return p; }));
+      const segs = await Promise.all(pages.map(async p => {
+        await p.waitForFunction(() => document.documentElement.classList.contains('is-won'), null, { timeout: 9000 });
+        return p.evaluate(s => eval(s)(), `(${segUnderPin})`); }));
+      if (segs.some(x => x !== 0)) fail(dir, `not every spin won: segments ${segs}`);
+      else console.log(`  ok  5 of 5 spins won (segments ${segs.join(',')})`);
+      await ctx3.close();
+      // idle: the player is invited, never auto-spun (unless the card sets data-auto-spin)
+      const auto = Number((src.match(/data-auto-spin="(\d+)"/) || [, '0'])[1]);
       const ctx2 = await browser.newContext({ viewport: { width: 390, height: 844 } });
       const p2 = await ctx2.newPage();
       await p2.addInitScript(MOCK('default'));
       await p2.goto(url, { waitUntil: 'load' });
-      await p2.waitForTimeout(4800); // 2.5 s idle + 2.05 s spin
-      const auto = await p2.evaluate(() => ({ spin: document.documentElement.getAttribute('data-spin'),
-        won: document.documentElement.classList.contains('is-won'), opened: window.__opened.length }));
-      if (auto.spin !== 'auto' || !auto.won || auto.opened) fail(dir, `idle auto-spin: ${JSON.stringify(auto)}`);
-      else console.log('  ok  idle 2.5 s -> spins by itself, prize at ~4.6 s, no click-out');
+      await p2.waitForTimeout(auto ? auto + 4500 : 5000);
+      const idle = await p2.evaluate(() => ({ spin: document.documentElement.getAttribute('data-spin'),
+        won: document.documentElement.classList.contains('is-won'), nudge: document.documentElement.classList.contains('nudge'),
+        opened: window.__opened.length }));
+      if (idle.opened) fail(dir, 'an idle card clicked out');
+      else if (auto && (idle.spin !== 'auto' || !idle.won)) fail(dir, `idle auto-spin: ${JSON.stringify(idle)}`);
+      else if (!auto && (idle.spin || !idle.nudge)) fail(dir, `idle card should wait for the player and nudge: ${JSON.stringify(idle)}`);
+      else console.log(auto ? `  ok  idle ${auto / 1000} s -> spins by itself, no click-out` : '  ok  idle 5 s -> waits for the player (wobble nudge), no auto-spin, no click-out');
       await ctx2.close();
     }
     // 3. no MRAID, fallback
@@ -240,7 +260,7 @@ const MOCK = state => `
       if (vp.width === 390) await page.screenshot({ path: path.join(HERE, dir, 'preview-390x844.png') });
       if (src.includes('window.hsxReveal')) {
         await page.evaluate(() => window.hsxReveal());
-        await page.waitForTimeout(2800);
+        await page.waitForTimeout(4600);
         const bad = await page.evaluate(() => {
           const s = document.querySelector('.stage').getBoundingClientRect(), out = [];
           document.querySelectorAll('[data-parked] *').forEach(el => { const b = el.getBoundingClientRect();
