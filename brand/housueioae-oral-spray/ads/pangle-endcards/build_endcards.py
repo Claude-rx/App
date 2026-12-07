@@ -1313,7 +1313,180 @@ html.is-won .offer .cta{animation:hsx-bounce .6s cubic-bezier(.2,1.8,.4,1),hsx-p
     }
 
 
-CARDS = {"01": card_01, "02": card_02, "03": card_03, "04": card_04}
+def seal_svg() -> str:
+    """Round guarantee seal: a rotating text ring around a fixed centre."""
+    ring = "90-DAY MONEY-BACK GUARANTEE • "  # a bullet, not a star: stars read as a rating
+    return f"""<svg viewBox="0 0 120 120" aria-hidden="true">
+  <circle cx="60" cy="60" r="57" fill="#E31C23" stroke="#1A1A1A" stroke-width="3"/>
+  <circle cx="60" cy="60" r="40" fill="#FFF8E8" stroke="#1A1A1A" stroke-width="2.6"/>
+  <defs><path id="sealring" d="M60 60m-48 0a48 48 0 1 1 96 0a48 48 0 1 1-96 0"/></defs>
+  <g class="seal-ring"><text font-family="Poppins" font-weight="800" font-size="11" fill="#fff">
+    <textPath href="#sealring" textLength="300" lengthAdjust="spacing">{ring}</textPath></text></g>
+  <text x="60" y="58" text-anchor="middle" font-family="Poppins" font-weight="800" font-size="27" fill="#1A1A1A" letter-spacing="-1">90</text>
+  <text x="60" y="73" text-anchor="middle" font-family="Poppins" font-weight="800" font-size="10.5" fill="#E31C23" letter-spacing=".6">DAYS</text>
+  <path d="M60 87.5s-5.6-3.4-7.2-7c-1.1-2.6.5-5.4 3.3-5.4 1.7 0 2.7.9 3.3 1.9.6-1 1.6-1.9 3.3-1.9 2.8 0 4.4 2.8 3.3 5.4-1.6 3.6-6 7-6 7z" fill="#E31C23"/>
+</svg>"""
+
+
+SPARKLE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z" fill="currentColor"/></svg>'
+LEAF_MINT = ('<svg viewBox="0 0 60 40" aria-hidden="true"><path d="M3 34C10 10 34 2 57 6 50 28 30 40 3 34z" fill="#5CC08A" stroke="#1A1A1A" stroke-width="2.6" stroke-linejoin="round"/>'
+             '<path d="M5 33C20 24 36 15 54 8M22 25l-3-8M32 19l-2-9M40 15l1-7M26 22l9 2M37 16l8 2" stroke="#1A1A1A" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>')
+LEAF_TEA = ('<svg viewBox="0 0 60 40" aria-hidden="true"><path d="M2 22C14 4 40 2 58 18 40 36 16 38 2 22z" fill="#3E9B4F" stroke="#1A1A1A" stroke-width="2.6" stroke-linejoin="round"/>'
+            '<path d="M4 22h52M18 22l-6-8M30 22l-5-11M42 22l-3-10M18 22l-5 8M30 22l-4 10M42 22l-2 9" stroke="#1A1A1A" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg>')
+TRUCK = ('<svg viewBox="0 0 40 26" aria-hidden="true"><path d="M2 4h22v15H2zM24 9h8l6 6v4H24z" fill="#fff" stroke="#1A1A1A" stroke-width="2.4" stroke-linejoin="round"/>'
+         '<circle cx="10" cy="21" r="3.6" fill="#1A1A1A"/><circle cx="31" cy="21" r="3.6" fill="#1A1A1A"/></svg>')
+
+
+def card_05() -> dict:
+    """Simple: the product, two promises, one button. No price.
+
+    Owner's brief (with the reference `theloadedteashop_mermaid_..._v4`):
+    "a simple one with just the product and the CTA, no price, just free
+    shipping and 90 days guarantee, under our branding". The reference is a
+    static hero: logo, a 2-line headline, the product with its ingredients
+    around it, a round "guaranteed" seal, a sticker burst and a shining
+    Shop Now button. Ours: the real bottle and carton (cutouts), mint and
+    green-tea leaves, a mint mist that puffs from the nozzle, a rotating
+    90-DAY MONEY-BACK GUARANTEE seal, a FREE SHIPPING sticker, sparkles and
+    a shining Shop Now. The whole card is one link.
+
+    Claims: free standard shipping is live on the store (delivery profile:
+    US and rest-of-world Standard $0.00, checked 2026-12-07). The 90-day
+    money-back guarantee is the store's planned policy (build/policies.py,
+    content.GUARANTEE_TERMS): this card must not run until that refund
+    policy is published (check_live_claims.py).
+    """
+    head = img_rgba("cut-bottle-head.png", width=300)
+    body = img_rgba("cut-bottle-body.png", width=300)
+    carton = img_rgba("cut-carton.png", width=340)
+    css = """
+.stage{background:linear-gradient(180deg,#FFF1C9 0%,#FFF8E8 46%,#FFFCFA 100%);padding:calc(var(--u)*5) calc(var(--u)*6) max(calc(var(--u)*5),env(safe-area-inset-bottom));
+  align-items:center;text-align:center}
+.bg{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.bg .glow{position:absolute;left:50%;top:52%;width:calc(var(--u)*120);height:calc(var(--u)*120);transform:translate(-50%,-50%);border-radius:50%;
+  background:radial-gradient(circle,#fff 0,rgba(255,255,255,.85) 30%,rgba(255,241,201,0) 62%)}
+.bg .rays{position:absolute;left:50%;top:52%;width:calc(var(--u)*170);height:calc(var(--u)*170);margin:calc(var(--u)*-85) 0 0 calc(var(--u)*-85);
+  background:repeating-conic-gradient(from 0deg,rgba(245,180,0,.13) 0 9deg,transparent 9deg 18deg);border-radius:50%;
+  -webkit-mask:radial-gradient(circle,#000 20%,transparent 66%);mask:radial-gradient(circle,#000 20%,transparent 66%);animation:hsx-turn 40s linear infinite}
+@keyframes hsx-turn{to{transform:rotate(360deg)}}
+.bg .cloud{position:absolute;bottom:calc(var(--u)*-8);border-radius:50%;background:#fff;opacity:.95}
+.bg .c1{left:calc(var(--u)*-14);width:calc(var(--u)*64);height:calc(var(--u)*34)}
+.bg .c2{right:calc(var(--u)*-16);width:calc(var(--u)*70);height:calc(var(--u)*38)}
+.bg .c3{left:calc(var(--u)*26);width:calc(var(--u)*52);height:calc(var(--u)*26);bottom:calc(var(--u)*-12)}
+.sp{position:absolute;width:calc(var(--u)*5);height:calc(var(--u)*5);animation:hsx-twinkle 2.4s ease-in-out infinite}
+.sp svg{width:100%;height:100%}
+@keyframes hsx-twinkle{0%,100%{transform:scale(.55) rotate(0);opacity:.55}50%{transform:scale(1.1) rotate(45deg);opacity:1}}
+.dot{position:absolute;width:calc(var(--u)*1.8);height:calc(var(--u)*1.8);border-radius:50%}
+.top,.hero,.bottom{position:relative;z-index:2;width:100%}
+.logo{display:inline-block;background:#fff;border:calc(var(--u)*.6) solid var(--ink);border-radius:999px;padding:calc(var(--u)*1.6) calc(var(--u)*4);
+  box-shadow:calc(var(--u)*.8) calc(var(--u)*.8) 0 var(--ink);animation:hsx-drop .6s cubic-bezier(.2,1.5,.4,1) both}
+.logo svg{display:block;height:calc(var(--u)*6.2);width:auto}
+@keyframes hsx-drop{from{transform:translateY(calc(var(--u)*-16));opacity:0}to{transform:none;opacity:1}}
+h1{font:800 calc(var(--u)*11.2)/1 'Poppins';letter-spacing:-.04em;margin-top:calc(var(--u)*4);color:var(--ink);
+  text-shadow:0 calc(var(--u)*.6) 0 #fff;animation:hsx-pop .6s .12s cubic-bezier(.2,1.6,.4,1) both}
+h1 em{color:var(--r);display:block}
+.sub{display:inline-block;margin-top:calc(var(--u)*2.6);background:var(--ink);color:#fff;border-radius:999px;
+  padding:calc(var(--u)*1.4) calc(var(--u)*3.6);font:700 calc(var(--u)*3.4)/1.2 'Poppins';animation:hsx-pop .6s .22s cubic-bezier(.2,1.6,.4,1) both}
+.sub b{color:var(--y)}
+@keyframes hsx-pop{from{transform:translateY(calc(var(--u)*6)) scale(.92);opacity:0}to{transform:none;opacity:1}}
+/* product hero */
+.hero{flex:1 1 auto;min-height:calc(var(--u)*72)}
+.pack{position:absolute;left:50%;bottom:5%;height:78%;aspect-ratio:1/1.12;transform:translateX(-50%);animation:hsx-in .8s .2s cubic-bezier(.2,1.3,.4,1) both}
+.float{position:absolute;inset:0;animation:hsx-float 3.4s ease-in-out 1s infinite}
+@keyframes hsx-in{from{transform:translateX(-50%) translateY(calc(var(--u)*14)) scale(.86);opacity:0}to{transform:translateX(-50%);opacity:1}}
+@keyframes hsx-float{0%,100%{transform:translateY(0)}50%{transform:translateY(calc(var(--u)*-1.8))}}
+.carton{position:absolute;right:0;bottom:0;height:82%;width:auto;filter:drop-shadow(0 calc(var(--u)*1.6) calc(var(--u)*2.4) rgba(26,26,26,.25))}
+.bottle{position:absolute;left:6%;bottom:0;height:100%;aspect-ratio:312/951;filter:drop-shadow(0 calc(var(--u)*1.8) calc(var(--u)*2.6) rgba(26,26,26,.3))}
+.bottle img{position:absolute;left:0;width:100%;height:auto}
+.bottle .body{top:21.14%;z-index:1}.bottle .head{top:0;z-index:2;animation:hsx-pump 2.8s ease-in-out 1.4s infinite}
+@keyframes hsx-pump{0%,8%,100%{transform:none}4%{transform:translateY(6%)}}
+.mist{position:absolute;left:50%;top:6.7%;width:0;height:0;z-index:3}
+.mist{left:62%;top:5.5%}
+.mist i{position:absolute;left:0;top:0;border-radius:50%;background:radial-gradient(circle,#fff 0,rgba(150,224,184,.95) 40%,rgba(92,192,138,0) 72%);
+  width:calc(var(--s)*2.4);height:calc(var(--s)*2.4);opacity:0;animation:hsx-mist 2.8s ease-out 1.4s infinite}
+@keyframes hsx-mist{0%,3%{opacity:0;transform:translate(-50%,-50%) scale(.3)}5%{opacity:.95}30%,100%{opacity:0;transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(1.6)}}
+.leaf{position:absolute;width:calc(var(--u)*16);z-index:4;filter:drop-shadow(0 calc(var(--u)*.8) calc(var(--u)*1) rgba(26,26,26,.18))}
+.leaf svg{width:100%;height:auto;display:block}
+.l1{left:2%;bottom:3%;transform:rotate(-18deg);animation:hsx-sway 3s ease-in-out infinite}
+.l2{left:14%;bottom:-2%;width:calc(var(--u)*13);transform:rotate(12deg);animation:hsx-sway 3.4s ease-in-out .4s infinite}
+.l3{right:3%;bottom:2%;transform:scaleX(-1) rotate(-14deg);animation:hsx-sway2 3.2s ease-in-out .2s infinite}
+.l4{right:16%;bottom:-3%;width:calc(var(--u)*12);transform:scaleX(-1) rotate(16deg);animation:hsx-sway2 3.6s ease-in-out .6s infinite}
+@keyframes hsx-sway{0%,100%{rotate:0deg}50%{rotate:6deg}}
+@keyframes hsx-sway2{0%,100%{rotate:0deg}50%{rotate:-6deg}}
+.seal{position:absolute;right:-2%;top:0;width:calc(var(--u)*30);height:calc(var(--u)*30);z-index:5;animation:hsx-stampin .6s .7s cubic-bezier(.2,1.8,.4,1) both}
+.seal svg{width:100%;height:100%;display:block;filter:drop-shadow(calc(var(--u)*.8) calc(var(--u)*.8) 0 rgba(26,26,26,.9))}
+.seal-ring{transform-origin:60px 60px;animation:hsx-turn 18s linear infinite}
+@keyframes hsx-stampin{from{transform:scale(1.8) rotate(-30deg);opacity:0}to{transform:rotate(8deg);opacity:1}}
+.ship{position:absolute;left:-2%;top:1%;z-index:5;width:calc(var(--u)*30);height:calc(var(--u)*30);display:flex;flex-direction:column;
+  align-items:center;justify-content:center;transform:rotate(-12deg);animation:hsx-stampin2 .6s .9s cubic-bezier(.2,1.8,.4,1) both}
+.ship:before{content:'';position:absolute;inset:0;background:var(--y);border:calc(var(--u)*.6) solid var(--ink);
+  clip-path:polygon(50% 0,61% 10%,75% 4%,79% 19%,95% 21%,90% 36%,100% 50%,90% 64%,95% 79%,79% 81%,75% 96%,61% 90%,50% 100%,39% 90%,25% 96%,21% 81%,5% 79%,10% 64%,0 50%,10% 36%,5% 21%,21% 19%,25% 4%,39% 10%);
+  -webkit-clip-path:polygon(50% 0,61% 10%,75% 4%,79% 19%,95% 21%,90% 36%,100% 50%,90% 64%,95% 79%,79% 81%,75% 96%,61% 90%,50% 100%,39% 90%,25% 96%,21% 81%,5% 79%,10% 64%,0 50%,10% 36%,5% 21%,21% 19%,25% 4%,39% 10%);
+  animation:hsx-wob 2.6s ease-in-out 1.6s infinite}
+.ship:after{content:'';position:absolute;inset:calc(var(--u)*1.6);border:calc(var(--u)*.4) dashed rgba(26,26,26,.45);border-radius:50%}
+.ship>*{position:relative}
+.ship svg{width:calc(var(--u)*9);height:auto}
+.ship b{font:800 calc(var(--u)*5.2)/.95 'Poppins';letter-spacing:-.02em;color:var(--ink);margin-top:calc(var(--u)*.6)}
+.ship small{font:800 calc(var(--u)*3)/1 'Poppins';letter-spacing:.08em;color:var(--ink)}
+@keyframes hsx-stampin2{from{transform:scale(1.8) rotate(20deg);opacity:0}to{transform:rotate(-12deg);opacity:1}}
+@keyframes hsx-wob{0%,80%,100%{transform:rotate(0)}86%{transform:rotate(-6deg)}93%{transform:rotate(5deg)}}
+/* bottom */
+.bottom .cta{position:relative;overflow:hidden;min-height:calc(var(--u)*16);font-size:calc(var(--u)*6.6);
+  animation:hsx-pulse 2.2s ease-in-out 1.2s infinite,hsx-pop .6s .3s cubic-bezier(.2,1.6,.4,1) both}
+.cta:after{content:'';position:absolute;top:-20%;bottom:-20%;width:30%;left:-40%;transform:skewX(-20deg);
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.85),transparent);animation:hsx-shine 2.4s ease-in-out 1s infinite}
+@keyframes hsx-shine{0%{left:-40%}40%,100%{left:120%}}
+.fine{margin-top:calc(var(--u)*3);font:600 calc(var(--u)*2.8)/1.4 'Poppins';color:var(--muted)}
+.fine b{color:var(--ink)}
+"""
+    rnd = [(-14, 34, 2.6), (8, 4, 3), (-2, 22, 3.2), (14, 30, 2.4), (-10, 18, 3.6), (4, 38, 2.8), (12, 14, 2.2), (-6, 42, 3.4),
+           (2, 10, 2.6), (-16, 26, 3), (10, 24, 2.4), (-4, 36, 3.8)]
+    mist = "".join(f'<i style="--x:calc(var(--u)*{1.6 * x + 30});--y:calc(var(--u)*{-y / 3 + 4});--s:calc(var(--u)*{s});animation-delay:{1.4 + (k % 4) * .02:.2f}s"></i>'
+                   for k, (x, y, s) in enumerate(rnd))
+    sparkles = "".join(f'<span class="sp" style="left:{l}%;top:{t}%;color:{c};animation-delay:{d}s;width:calc(var(--u)*{w});height:calc(var(--u)*{w})">{SPARKLE}</span>'
+                       for l, t, c, d, w in [(6, 9, "#F5B400", 0, 5.4), (88, 6, "#E31C23", .6, 4.2), (9, 34, "#E31C23", 1.1, 3.6),
+                                             (90, 40, "#F5B400", .3, 5), (4, 62, "#F5B400", .9, 4.4), (93, 66, "#E31C23", 1.5, 3.4),
+                                             (20, 22, "#5CC08A", 1.8, 3), (78, 24, "#5CC08A", .4, 3.2)])
+    dots = "".join(f'<span class="dot" style="left:{l}%;top:{t}%;background:{c}"></span>'
+                   for l, t, c in [(14, 14, "#5CC08A"), (82, 16, "#F5B400"), (6, 48, "#5CC08A"), (95, 54, "#E31C23"), (12, 76, "#E31C23"), (86, 78, "#5CC08A")])
+    body_html = f"""
+<div class="bg" data-deco aria-hidden="true"><div class="rays"></div><div class="glow"></div>{sparkles}{dots}
+  <span class="cloud c1"></span><span class="cloud c2"></span><span class="cloud c3"></span></div>
+<header class="top">
+  <div class="logo" aria-label="Housueioae">{logo_svg()}</div>
+  <h1>Fresh Breath, <em>No Brushing</em></h1>
+  <p class="sub">The <b>10-second</b> daily spray for dogs</p>
+</header>
+<div class="hero">
+  <div class="pack"><div class="float">
+    <img class="carton" src="{carton}" alt="Housueioae Pet Tooth Cleaning Spray carton">
+    <div class="bottle"><img class="body" src="{body}" alt="Housueioae Pet Tooth Cleaning Spray, 100 ml bottle"><img class="head" src="{head}" alt="">
+      <div class="mist" aria-hidden="true">{mist}</div></div>
+  </div></div>
+  <span class="leaf l1">{LEAF_MINT}</span><span class="leaf l2">{LEAF_TEA}</span><span class="leaf l3">{LEAF_MINT}</span><span class="leaf l4">{LEAF_TEA}</span>
+  <div class="seal" role="img" aria-label="90-day money-back guarantee">{seal_svg()}</div>
+  <div class="ship" role="img" aria-label="Free shipping">{TRUCK}<b>FREE</b><small>SHIPPING</small></div>
+</div>
+<footer class="bottom">
+  <button class="cta" type="button">Shop Now {ARROW}</button>
+  <p class="fine"><b>Free standard shipping</b> on every order &middot; <b>90-day money-back guarantee</b>: not happy? Email us within 90 days of delivery for a full refund.</p>
+</footer>
+"""
+    return {
+        "id": "05",
+        "slug": "simple-promise",
+        "title": "Fresh Breath, No Brushing",
+        "bundle": None,
+        "no_price": True,
+        "claims": ("free_shipping", "guarantee_90"),
+        "stills": "base",
+        "css": css,
+        "body": body_html,
+        "js": "",
+    }
+
+
+CARDS = {"01": card_01, "02": card_02, "03": card_03, "04": card_04, "05": card_05}
 
 
 def render(c: dict) -> str:

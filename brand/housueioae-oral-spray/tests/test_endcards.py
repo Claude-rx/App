@@ -36,6 +36,15 @@ ALLOWED_PRICES = {
     "19.99", "17.99",                   # per bottle inside the 3 and 5 bundles
 }
 
+# Claims a card may make only if it declares them (card["claims"]), each sourced in the store's copy.
+CLAIM_UNLOCKS = {
+    "free_shipping": (r"free shipping",),
+    "guarantee_90": (r"guarantee", r"money[\s-]*back"),
+}
+# Cards that carry the 90-day guarantee: do not run them until the refund policy (build/policies.py) is live.
+# ads/pangle-endcards/check_live_claims.py checks the live store.
+HOLD_UNTIL_POLICY_LIVE = {"05"}
+
 BANNED = [
     r"vet[\s-]*recommended", r"free shipping", r"guarantee", r"money[\s-]*back",
     r"\bcures?\b", r"removes? tartar", r"\bsold\b", r"★", r"limited time",
@@ -86,7 +95,7 @@ class EndcardFiles(unittest.TestCase):
                 src = self._html(d).read_text()
                 refs = re.findall(r'(?:src|href)\s*=\s*"([^"]+)"', src)
                 refs += re.findall(r"url\(([^)]+)\)", src)
-                external = [r for r in refs if not r.startswith("data:") and r != "mraid.js"]
+                external = [r for r in refs if not r.startswith(("data:", "#")) and r != "mraid.js"]  # "#id": an in-page SVG reference
                 self.assertEqual(external, [], f"{d.name} loads external files")
                 urls = set(re.findall(r"https?://[^\s\"'<>)]+", src))
                 urls = {u for u in urls if not u.startswith("http://www.w3.org/")}
@@ -131,6 +140,10 @@ class EndcardFiles(unittest.TestCase):
             src = self._html(d).read_text()
             text = visible_text(src)
             with self.subTest(card=d.name):
+                if c.get("no_price"):  # a no-price card names no bundle, deal or gift
+                    self.assertNotRegex(text, r"\$\d")
+                    self.assertNotRegex(text.lower(), r"buy \d|bottles|mystery|guide")
+                    continue
                 price, deal = bundles[c["bundle"]] if c.get("plan") != "subscribe" else subscription[c["bundle"]]
                 self.assertIn(f"${price}", text)
                 self.assertIn(deal, text)
@@ -179,10 +192,25 @@ class EndcardFiles(unittest.TestCase):
                 self.assertLess(B.VS_FLIPS[0], B.VS_START)        # nothing is flipped before the player drags
                 self.assertLess(B.VS_FINISH_BELOW, B.VS_START)       # a real drag left is needed to finish by dragging
 
+    def test_live_claims_gate(self):
+        """Publishing build/policies.py's refund policy is exactly what turns check_live_claims.py from HOLD to OK."""
+        import sys
+        sys.path.insert(0, str(ROOT / "build"))
+        import policies
+        gspec = importlib.util.spec_from_file_location("check_live_claims", EC / "check_live_claims.py")
+        G = importlib.util.module_from_spec(gspec)
+        gspec.loader.exec_module(G)
+        planned = re.sub(r"<[^>]+>", " ", policies.refund_policy())
+        self.assertTrue(G.guarantee_is_live(htmlmod.unescape(planned)))
+        today = ("Refund policy Updated November 30, 2026 Change-of-mind purchases Our standard policy does not offer "
+                 "change-of-mind returns or exchanges. Damaged, defective or incorrect items Please contact us within seven days.")
+        self.assertFalse(G.guarantee_is_live(today))
+        self.assertEqual(G.HOLD_CARDS, sorted(f"{d.name}" for d in CARD_DIRS if d.name[:2] in HOLD_UNTIL_POLICY_LIVE))
+
     def test_interactions_never_click_out_by_themselves(self):
         for d in CARD_DIRS:
             src = self._html(d).read_text()
-            if "data-noclick" not in src:
+            if not re.search(r"<[^>]*\sdata-noclick", src):  # only cards with an interactive element
                 continue
             with self.subTest(card=d.name):
                 self.assertIn("hsxLockUntil", src)        # accidental-tap guard after a reveal
@@ -221,6 +249,9 @@ class EndcardFiles(unittest.TestCase):
             with self.subTest(card=d.name):
                 text = visible_text(self._html(d).read_text())
                 prices = set(re.findall(r"\$(\d+\.\d\d)", text))
+                if B.CARDS[d.name[:2]]().get("no_price"):
+                    self.assertFalse(prices, "this card is meant to show no price")
+                    continue
                 self.assertTrue(prices, "an end card should show its price")
                 self.assertLessEqual(prices, ALLOWED_PRICES, prices - ALLOWED_PRICES)
 
@@ -228,8 +259,31 @@ class EndcardFiles(unittest.TestCase):
         for d in CARD_DIRS:
             with self.subTest(card=d.name):
                 text = visible_text(self._html(d).read_text()).lower()
+                declared = B.CARDS[d.name[:2]]().get("claims", ())
                 for pat in BANNED:
+                    if any(pat in CLAIM_UNLOCKS.get(c, ()) for c in declared):
+                        continue  # a declared, sourced claim (see test_declared_claims_are_backed)
                     self.assertIsNone(re.search(pat, text), f"{d.name}: banned claim /{pat}/")
+
+    def test_declared_claims_are_backed(self):
+        """Free shipping and the 90-day guarantee only appear on cards that declare them, worded as the store words them."""
+        content = (ROOT / "build" / "content.py").read_text()
+        policies = (ROOT / "build" / "policies.py").read_text()
+        for d in CARD_DIRS:
+            c = B.CARDS[d.name[:2]]()
+            declared = c.get("claims", ())
+            self.assertLessEqual(set(declared), set(CLAIM_UNLOCKS), f"{d.name}: unknown claim")
+            text = visible_text(self._html(d).read_text())
+            with self.subTest(card=d.name):
+                if "free_shipping" in declared:
+                    self.assertIn("Shipping is free on every order", content)
+                    self.assertIn("Free standard shipping", text)  # Express is paid: the fine print says standard
+                if "guarantee_90" in declared:
+                    self.assertIn("within 90 days of delivery", content)        # content.GUARANTEE_TERMS
+                    self.assertIn("90-day money-back guarantee", policies)      # the refund policy to publish
+                    self.assertIn("90-day money-back guarantee", text)
+                    self.assertIn("within 90 days of delivery", text)           # the terms, not just the badge
+                    self.assertIn(d.name[:2], HOLD_UNTIL_POLICY_LIVE)          # documented gate
 
     def test_build_is_reproducible(self):
         for d in CARD_DIRS:

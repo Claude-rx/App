@@ -7,12 +7,12 @@ Seven end cards, each testing a different **concept, angle, title, CTA, image an
 | 01 | **Kiss distance.** Pain: you turn away from the kiss. Dream: you're close again. **Interactive gift** (v2) | Kissable breath in 10 seconds a day | Buy 2, Get 1 Free: 3 bottles, $59.98, about $0.67 a day, plus 3 free guides | Get My Free Bottle → Claim My Gifts | **Approved** (v2, interaction + gift) |
 | 02 | **No brush, no fight + spin to win.** A prize wheel in the format of the owner's reference (`2freetea_v3`), made faster and in our brand | Spin to unlock your fresh-breath bonus → You won 2 FREE bottles! | Buy 3, Get 2 Free: 5 bottles, $89.97, about $0.60 a day, plus 3 free guides and a mystery gift | Shop Fresh Breath → Claim My 2 Free Bottles | **Approved** (v2, game spin) |
 | 03 | **The product, hands on: tap to spray.** The real bottle on a dark stage. Each tap sprays it, clears the bad-breath cloud and reveals what's inside (green tea, Lactobacillus ferment, mint) | Tap the bottle. Spray the stink away. → Kissable breath in 10 seconds. | 1 bottle, $29.99, about $1.00 a day, plus the free No-Fight Spray Method guide (included with every order) | Get My Bottle → Get It + Free Guide | **Approved** |
-| 04 | **Brush vs spray: the 10-second switch.** The persona's core pain, the nightly toothbrush wrestling match, as a fight-poster **versus slider** over the store's own photos. Drag the VS divider (or tap the photo): the scoreboard flips row by row, a "FIGHT'S OVER!" stamp lands and the Autopilot toggle switches on | Still wrestling a toothbrush every night? → The brush fight is over. | **Subscribe & save 20%**: 1 bottle $23.99, about $0.80 a day, delivered every 30 days, skip or cancel anytime (or $29.99 one time), plus the free No-Fight Spray Method guide | Switch & Save 20% → End the Brush Fight | **Built, waiting for approval** |
-| 05 | Know the signs + what vets say about daily home care (AAHA/AVMA, no endorsement) | planned | Buy 2, Get 1 Free | planned | not started |
+| 04 | **Brush vs spray: the 10-second switch.** The persona's core pain, the nightly toothbrush wrestling match, as a fight-poster **versus slider** over the store's own photos. Drag the VS divider (or tap the photo): the scoreboard flips row by row, a "FIGHT'S OVER!" stamp lands and the Autopilot toggle switches on | Still wrestling a toothbrush every night? → The brush fight is over. | **Subscribe & save 20%**: 1 bottle $23.99, about $0.80 a day, delivered every 30 days, skip or cancel anytime (or $29.99 one time), plus the free No-Fight Spray Method guide | Switch & Save 20% → End the Brush Fight | **Approved** |
+| 05 | **Simple promise.** In the format of the owner's reference (`theloadedteashop_mermaid_..._v4`): logo, a 2-line headline, the real bottle and carton with mint and green-tea leaves, a mint mist puffing from the nozzle, a rotating **90-DAY MONEY-BACK GUARANTEE** seal, a **FREE SHIPPING** sticker, sparkles and a shining button. **No price**, no game: the whole card is one link | Fresh Breath, No Brushing | **No price.** Free standard shipping + 90-day money-back guarantee | Shop Now | **Built, waiting for approval. HOLD: don't run until the 90-day refund policy is live** (`check_live_claims.py`) |
 | 06 | Free gifts (No-Fight Spray Method, Kiss Test Tracker, Vet-Visit Ready Card) | planned | gifts by bundle | planned | not started |
 | 07 | Senior dog / the dental-bill fear | planned | planned | planned | not started |
 
-Rows 05 to 07 are the plan. Each one changes when the owner reviews the card before it.
+Rows 06 and 07 are the plan. The "know the signs + what vets say" idea first planned for 05 is in the backlog. Each one changes when the owner reviews the card before it.
 
 ## Files per card
 
@@ -96,6 +96,28 @@ Owner's brief: "another concept and another angle, always for our buyer persona"
 **The offer is the store's live Subscribe & save plan** (selling plan 8841035992, "Delivered every 30 Days or cancel anytime", 20% off; 1 bottle $29.99 → $23.99, checked against `/products/clean-pet-oral-care-spray.js` on 2026-12-07). The landing page already opens with Subscribe & save selected, so the click lands on the same offer. The card states the recurring terms next to the price ("Delivered every 30 days. Skip or cancel anytime.") and shows the one-time price ($29.99) as the alternative. The free No-Fight Spray Method guide comes with every order. The scoreboard wording comes from the product page's comparison table and problem copy. No other dog-care product is named. `tests/test_endcards.py` checks the terms, the one-time price, the daily figure and the scoreboard source.
 
 **Two JPG stills:** the main one is the split itself (divider at 60%, the first row flipped). It's rendered by the card's own `window.hsxSplit()`, which the verifier calls through `<meta name="hsx:stills" content="hsxSplit:split,reveal:switched">`. `-switched.jpg` is the finished state.
+
+## Card 05: simple promise (no price)
+
+Owner's brief: "a simple one with just the product and the CTA, no price, just free shipping and the 90-day guarantee, like the attached, under our branding". The reference is an AppLovin end card: a looping video hero (a drink splash, the product stick and fruit around it), a "Happiness 100% Guaranteed" seal, a promo-code burst and a shining Shop Now button. Ours does the same with no video, at **194 KB**:
+
+| Element | Ours |
+|---|---|
+| Background | Sunlight gradient (yellow soft → cream → paper), slowly turning yellow rays, a white glow behind the product, soft white clouds at the bottom, twinkling sparkles in the brand colours |
+| Headline | **Fresh Breath, / No Brushing** (ink and red), and an ink pill: "The **10-second** daily spray for dogs" |
+| Product | The real bottle and carton (the cutouts from card 03), floating gently. The pump head presses every 2.8 s and a mint mist puffs from the nozzle. Mint and green-tea leaves (the formula's ingredients) sway at the base |
+| Seal (top right) | Red ring "90-DAY MONEY-BACK GUARANTEE •" turning around a cream centre: **90 DAYS** ♥. It stamps in at 0.7 s |
+| Sticker (top left) | Yellow scalloped burst, truck icon, **FREE SHIPPING**. It stamps in at 0.9 s and wobbles every 2.6 s |
+| CTA | **Shop Now →**: yellow pill, ink border and offset shadow, a pulse and a white shine sweep |
+| Fine print | "**Free standard shipping** on every order · **90-day money-back guarantee**: not happy? Email us within 90 days of delivery for a full refund." |
+
+A tap anywhere opens the product page with `mraid.open()`. There is no interaction to play, by design ("simple"). No price, bundle or gift is named, and the tests check that.
+
+### The two claims, and when this card may run
+
+- **Free shipping: live.** The store's delivery profile charges US Standard **$0.00** (Express is $5.97, so the fine print says "free *standard* shipping"). Checked in the Shopify admin on 2026-12-07.
+- **90-day money-back guarantee: not live yet.** The published refund policy (updated Nov 30, 2026) says "Our standard policy does not offer change-of-mind returns". The 90-day guarantee is in the v9 refund policy (`build/policies.py`, `shopPolicyUpdate REFUND_POLICY`), which is waiting for the owner's go-ahead. **Don't upload card 05 to Pangle until that policy is published.** An ad may only promise what the store honours, and Pangle's review compares the ad with the landing page and policies. `python3 ads/pangle-endcards/check_live_claims.py` reads the live refund policy and prints **HOLD** or **OK** (exit 1 or 0).
+- Every other card still may not say "free shipping" or "guarantee". A card unlocks those words only by declaring the claim (`"claims": ("free_shipping", "guarantee_90")`). `test_declared_claims_are_backed` checks that each declared claim is sourced in `build/content.py` and `build/policies.py`, that the fine print states the terms, and that the card is listed as on hold until the policy is live.
 
 ## Pangle specs and how each is met
 
