@@ -1653,7 +1653,10 @@
   "model": "gpt-image-2.5-sunburst",
   "prompt": "Scene: a candid photo in a real bathroom in the morning. A white woman in her early 30s in a waffle bathrobe, toothbrush in hand, leans over the white bathroom sink and wrinkles her nose at a stale smell rising from the drain. The basin is empty and dry, with a grey ring of soap scum and toothpaste spots around the dull chrome drain. No standing water. No cleaning products anywhere in the photo.\n\nShot on an iPhone 15 Pro main camera (24mm), handheld at eye level, natural available light, slightly imperfect everyday framing. Natural skin texture with pores and fine lines, realistic hands with five fingers and natural nails, real fabric wrinkles and lived-in surroundings. True-to-life colors, no beauty retouching, no CGI, no studio look. No added text, no watermark.",
   "aspect_ratio": "3:4",
-  "reference_images": []
+  "reference_images": [],
+  "result_url": "https://tempfile.aiquickdraw.com/gpt-image-2-5/1796606190445-sfedshjqs8f.png",
+  "verdict": "approved",
+  "reason": "dry basin, nose pinch, no product or claim"
  },
  {
   "slug": "drain-cleaner",
@@ -1665,7 +1668,10 @@
   "aspect_ratio": "3:4",
   "reference_images": [
    "https://cdn.shopify.com/s/files/1/0849/3832/6232/files/clean-05-white.png"
-  ]
+  ],
+  "result_url": "https://tempfile.aiquickdraw.com/gpt-image-2-5/1796606200066-o8c3xz41hks.png",
+  "verdict": "approved",
+  "reason": "gloves on first; label matches ref"
  },
  {
   "slug": "drain-cleaner",
@@ -1677,6 +1683,9 @@
   "aspect_ratio": "3:4",
   "reference_images": [
    "https://cdn.shopify.com/s/files/1/0849/3832/6232/files/clean-05-white.png"
-  ]
+  ],
+  "result_url": "https://tempfile.aiquickdraw.com/gpt-image-2-5/1796606248147-u772z9ka0dc.png",
+  "verdict": "approved",
+  "reason": "rinse with water, bottle capped; no timer"
  }
 ]

@@ -1,0 +1,221 @@
+"""Pink Cleaning Paste: sales page content (v7). Facts: the product listing; experts: research/v7-sources.md §4.
+Guardrails: surfaces only "as the label allows"; patch-test first; gentle application, no aggressive scrubbing;
+residue is always wiped or rinsed away; sponge and cloth are not included; no "removes everything" promise."""
+from .common import SHIP_FACT, WHO_FACT, SHIPPING_ROW, RETURNS_ROW, FAQ_SHIPPING, FAQ_DAMAGED, guarantee
+
+SRC_ACI_HARD = "https://www.cleaninginstitute.org/cleaning-tips/cleaning-hard-surfaces"
+SRC_ACI_SAFE = "https://www.cleaninginstitute.org/understanding-products/ingredients/cleaning-product-safety"
+
+P = {
+    "slug": "pink-paste", "handle": "clean-pink-cleaning-paste", "suffix": "clean-pink-paste",
+    "title": "Pink Cleaning Paste", "product_id": 10453459304664, "variant_id": 53304114217176,
+    "white": "clean-12-white.png", "unit": "tub", "units": "tubs",
+    "badge": "100 g|tub",
+    "hero": {
+        "eyebrow": "Housueioae <span>·</span> Pink Cleaning Paste <span>·</span> 100 g",
+        "headline": "For the marks a spray <em>just slides over.</em>",
+        "summary": ("A pink cleaning paste in a compact 100 g tub, for household surfaces its label allows. A paste stays where you put it, "
+                    "so you can work on one mark at a time: patch-test, apply gently with a damp sponge, then wipe the residue away."),
+        "benefits": [
+            "<strong>Paste format</strong> for controlled application on one spot at a time",
+            "<strong>Compact 100 g tub</strong> that lives with your cleaning supplies",
+            "<strong>Gentle use:</strong> a damp sponge, light pressure, no harsh scrubbing",
+            "<strong>Wipe-off finish:</strong> rinse or wipe the residue away as directed",
+            "<strong>Patch-test first</strong> on a hidden spot, on surfaces the label allows",
+        ],
+        "laurel_text": "Read the label, test a hidden spot, go easy on abrasives: the cleaning experts' rules, and ours.",
+    },
+    "picker": {"headline": "HOW MANY TUBS?", "captions": ["One tub to start", "Kitchen + bathroom", "One for every room"],
+               "badges": ["", "KITCHEN + BATH", ""]},
+    "accordions": [
+        ("Specifications", "<p>Format: paste. Colour: pink. Net content: 100 g. Quantity: 1 tub per unit.</p>"),
+        ("How to use", "<p>Check the label for permitted surfaces and patch-test a concealed area. Apply gently with a suitable damp sponge or cloth, "
+                       "avoiding abrasive scrubbing. Rinse or wipe away all residue as directed. Close the lid after use.</p>"),
+        ("What's included", "<p>1 tub of pink cleaning paste, 100 g, per unit. Sponges, cloths and display props in the photos are not included.</p>"),
+        SHIPPING_ROW, RETURNS_ROW,
+    ],
+    "ticker": "Pink cleaning paste | 100 g tub | Patch-test first | Apply gently | Wipe the residue away | Surfaces the label allows",
+    "problem": {
+        "eyebrow": "Sound familiar?",
+        "heading": "You've sprayed it twice. <em>It's still there.</em>",
+        "body": ["The bottom of your favourite pan. The ring around a burner. That one mark the all-purpose spray just runs straight off.",
+                 "So it sits there, wash after wash, until it starts to feel like part of the kitchen."],
+        "image_tag": "That one pan",
+    },
+    "root": {
+        "eyebrow": "Why it happens",
+        "heading": "Some marks need <em>a different format.</em>",
+        "body": ["A spray is made to spread thin and wipe fast. That's perfect for everyday surfaces, and less helpful on a stubborn spot that needs the cleaner to stay put.",
+                 "A paste sits exactly where you put it, so you can work one mark at a time with a damp sponge and gentle pressure."],
+        "points": [
+            ("Read the label first", "The American Cleaning Institute says to always read and follow label directions on cleaning products for best results.", "American Cleaning Institute", SRC_ACI_HARD),
+            ("Test a hidden spot", "ACI advises testing the surface's washability on an inconspicuous area first.", "American Cleaning Institute", SRC_ACI_HARD),
+        ],
+        "image_tag": "Up close",
+    },
+    "solution": {
+        "eyebrow": "The simple fix",
+        "heading": "A paste that stays <em>where you put it.</em>",
+        "body": ["Our Pink Cleaning Paste comes in a compact 100 g tub. Pick up a little on a damp sponge, work it gently over the mark on a surface its label allows, "
+                 "then wipe or rinse the residue away.",
+                 "It's made for the small, stubborn jobs between bigger cleans: the pan, the burner ring, the spot by the tap."],
+        "cta": "Get the cleaning paste",
+        "image_tag": "Small jobs",
+    },
+    "mech": {
+        "eyebrow": "How it works",
+        "heading": "Controlled, gentle, <em>one mark at a time.</em>",
+        "lead": "No spraying everywhere. Just the paste, a damp sponge and a little patience.",
+        "steps": [
+            ("Check and test", "Confirm on the label that the surface is allowed, then patch-test a hidden spot."),
+            ("Load the sponge", "Pick up a small amount of paste on the corner of a damp sponge or cloth."),
+            ("Work it gently", "Apply with light, even pressure. Avoid abrasive scrubbing on finishes that scratch."),
+            ("Wipe it all away", "Rinse or wipe away every bit of residue, as the label directs."),
+        ],
+        "details_title": "What you're getting",
+        "details": [
+            ("Format", "Pink paste", "A paste consistency for controlled application on permitted surfaces.", "detail", True),
+            ("Size", "100 g tub", "Compact enough to keep with your everyday cleaning supplies.", "plinth", True),
+            ("Method", "Damp sponge, light pressure", "Gentle application with a suitable accessory (not included).", "step2", False),
+            ("Finish", "Wipe-off residue", "Rinse or wipe away all residue as directed.", "step3", False),
+        ],
+        "callout": ("<p><strong>Know its limits:</strong> not for delicate finishes unless the label explicitly allows them. Always patch-test first, "
+                    "and some marks may need more than one gentle go, or may not lift at all.</p>"),
+        "cta": "Get the cleaning paste",
+    },
+    "benefits": {
+        "eyebrow": "Why you'll like it",
+        "heading": "The stubborn-spot tool <em>your cupboard is missing.</em>",
+        "lead": "What a paste adds to your cleaning routine.",
+        "items": [
+            ("drop", "Stays put", "A paste sits on the mark instead of running off it."),
+            ("shield", "Controlled", "Work one spot at a time, with the pressure you choose."),
+            ("heart", "Gentle method", "A damp sponge and light pressure, not harsh scrubbing."),
+            ("flask", "Label-led", "Use it on the surfaces its label allows, after a patch test."),
+            ("gift", "Compact tub", "100 g that fits in a drawer, under the sink or in a caddy."),
+            ("clock", "Quick touch-ups", "For the small jobs between bigger cleans."),
+        ],
+        "cta": "Get the cleaning paste",
+    },
+    "ba": {
+        "eyebrow": "Before & after",
+        "heading": "From baked-on ring <em>to clean steel.</em>",
+        "before": ("Before", "A burnt-on grease ring", "A stainless-steel burner with a ring of baked-on grease and dark spots."),
+        "after": ("After", "Same burner, cleaned", "What a gentle paste clean aims for. Illustrative photos; results vary with the surface, the mark and how long it's been there."),
+        "cta": "Try it on your stove",
+    },
+    "steps": {
+        "eyebrow": "How to use",
+        "heading": "Test. Apply. <em>Wipe.</em>",
+        "lead": "Check the label for permitted surfaces before you start.",
+        "steps": [
+            ("First", "Patch-test", "Dab a little paste on a hidden spot of the same surface and wipe it off before doing the rest."),
+            ("Then", "Apply gently", "Pick up a small amount on a damp sponge and work it over the mark with light pressure."),
+            ("Finally", "Wipe it away", "Rinse or wipe away all the residue with a damp cloth, as the label directs."),
+        ],
+        "tips": "Read the label first | Patch-test every new surface | Avoid abrasive pads on finishes that scratch | Close the lid and store out of children's reach",
+        "cta": "Get the cleaning paste",
+    },
+    "compare": {
+        "eyebrow": "Compared",
+        "heading": "Where a cleaning paste <em>fits in.</em>",
+        "lead": "Every option has its place. Here's an honest look.",
+        "cols": ["All-purpose spray", "Scouring powder", "Steel wool"],
+        "rows": [
+            ("Stays on one spot", "no", "Partly", "no", "yes"),
+            ("Controlled amount", "Partly", "no", "no", "yes"),
+            ("Gentle method", "yes", "no", "no", "yes"),
+            ("Quick everyday wipe-downs", "yes", "no", "no", "no"),
+            ("Patch-test first", "Advised", "Advised", "Advised", "Always"),
+        ],
+        "footnote": ("<p><strong>Keep your spray:</strong> it's the right tool for everyday wipe-downs. The paste is for the stubborn spots in between. "
+                     "And steel wool can scratch many finishes, so check first.</p>"),
+    },
+    "experts": {
+        "eyebrow": "What the experts say",
+        "heading": "Good cleaning <em>starts with the label.</em>",
+        "body": ["The American Cleaning Institute's advice for hard surfaces comes down to four habits, and our directions follow all four."],
+        "points": [
+            ("Read the label first", "ACI says to always read and follow label directions on cleaning products for best results.", "American Cleaning Institute", SRC_ACI_HARD),
+            ("Test an inconspicuous area", "ACI advises testing a surface's washability on an inconspicuous area first.", "American Cleaning Institute", SRC_ACI_HARD),
+            ("Go easy with abrasives", "ACI warns that abrasive cleansers and pads can scratch, discolour or dull some surfaces, such as fibreglass fixtures.", "American Cleaning Institute", SRC_ACI_HARD),
+            ("Close it and store it safely", "ACI says to close containers properly and store them out of sight and reach of children and pets.", "American Cleaning Institute", SRC_ACI_SAFE),
+        ],
+        "image_tag": "Test first",
+    },
+    "facts": {
+        "eyebrow": "Product facts",
+        "heading": "Nothing hidden. <em>Here's exactly what you get.</em>",
+        "lead": "Everything to check before it goes near your surfaces, and who you're buying from.",
+        "facts": [
+            ("What it is", "Pink cleaning paste for household surfaces its label allows"),
+            ("Net content", "100 g"),
+            ("Format", "Paste"),
+            ("Colour", "Pink"),
+            ("In the box", "1 tub per unit. Sponge and cloth not included"),
+            ("Directions", "Patch-test, apply gently, rinse or wipe away residue"),
+            ("Not for", "Delicate finishes, unless the label explicitly allows them"),
+            ("Shipping", SHIP_FACT),
+            ("Who we are", WHO_FACT),
+        ],
+    },
+    "dream": {
+        "eyebrow": "Picture this",
+        "heading": "A Sunday morning <em>in a kitchen you like.</em>",
+        "body": ["Coffee brewing, the stove looking the way it did when you moved in, nothing nagging at the corner of your eye.",
+                 "Not a show kitchen. Just one where the stubborn spots don't stay forever."],
+        "cta": "Get the cleaning paste",
+        "image_tag": "Sunday",
+    },
+    "kit_box_line": "The paste itself",
+    "kit_box_text": "A 100 g tub of pink cleaning paste with a screw-top lid. Use it with your own damp sponge or cloth.",
+    "offer": {
+        "eyebrow": "Choose your quantity",
+        "heading": "Ready for <em>those stubborn spots?</em>",
+        "lead": "One tub to start, or one for each room you clean. The same price per tub, whatever you choose.",
+        "cards": [
+            {"qty": 1, "badge": "", "title": "1 tub", "subtitle": "Start with one", "points": "1 × 100 g pink cleaning paste | Patch-test, apply, wipe", "button": "Get 1 tub", "featured": False},
+            {"qty": 2, "badge": "Kitchen + bath", "title": "2 tubs", "subtitle": "One per room", "points": "2 × 100 g | One in the kitchen, one in the bathroom", "button": "Get 2 tubs", "featured": True},
+            {"qty": 3, "badge": "", "title": "3 tubs", "subtitle": "One for every room", "points": "3 × 100 g | Kitchen, bathroom and utility", "button": "Get 3 tubs", "featured": False},
+        ],
+        "urgency": "<p><strong>Plan ahead:</strong> delivery takes a few weeks, so if you'd like a tub for each room, add them now.</p>",
+    },
+    "guarantee": guarantee(("The Ask-First Promise", "Not sure it suits your surface? Email us what it's made of before you order and we'll give you an honest answer.")),
+    "scarcity": {
+        "eyebrow": "What's actually scarce",
+        "heading": "Not cleaning paste. <em>Your weekend.</em>",
+        "body": ["Every Saturday spent scrubbing the same pan is a Saturday you don't get back.",
+                 "Keep the right tool for the stubborn spots, and get on with your day."],
+        "cta": "Get the cleaning paste",
+        "image_tag": "Weekend",
+    },
+    "faqs": [
+        ("Can I use it on delicate finishes?", "Avoid delicate finishes unless the label explicitly permits them. Always patch-test a hidden spot first."),
+        ("Is a sponge included?", "No. Each unit is one 100 g tub. Sponges, cloths and display props in the photos are not included."),
+        ("Do I need to remove the residue?", "Yes. Rinse or wipe away all residue according to the label."),
+        ("Can I scrub hard with it?", "No. Apply it gently with light pressure. Abrasive scrubbing can scratch, discolour or dull some finishes."),
+        ("Will it remove every mark?", "No cleaner can promise that. Results depend on the surface, the mark and how long it's been there."),
+        ("What's included?", "1 tub of pink cleaning paste, 100 g, per unit. Accessories and display props are not included."),
+        FAQ_SHIPPING, FAQ_DAMAGED,
+    ],
+    "slides": {
+        "why": ("A paste for stubborn spots", ["Stays where you put it", "100 g tub", "Gentle, controlled use", "Wipe the residue away"]),
+        "how": "Test. Apply. Wipe.",
+        "specs_note": "Patch-test first. Use on surfaces the label allows.",
+    },
+    "alts": {
+        "hero": "Open tub of Pink Cleaning Paste on a white quartz kitchen counter with a sponge and a grey microfibre cloth",
+        "inuse": "A woman in a grey sweatshirt gently cleaning a stainless-steel stovetop with a sponge, the Pink Cleaning Paste tub open on the counter",
+        "problem": "A woman in a striped apron frowning at the burnt bottom of a stainless-steel saucepan",
+        "macro": "Close-up of burnt-on brown rings and heat marks on the bottom of a stainless-steel saucepan",
+        "before": "A stainless-steel gas burner with a ring of burnt-on grease and dark baked-on spots",
+        "after": "The same stainless-steel gas burner, now clean",
+        "step1": "A sponge corner dabbing a little pink paste on a hidden spot inside a saucepan rim to patch-test it",
+        "step2": "A damp sponge scooping a small amount of pink paste from the open tub",
+        "step3": "A hand wiping a stainless-steel stovetop with a damp grey cloth, lifting away the last pink residue",
+        "dream": "A man in a white T-shirt pouring coffee in a bright, tidy kitchen on a Sunday morning",
+        "plinth": "Pink Cleaning Paste tub on a travertine stone plinth",
+        "detail": "Close-up of a damp yellow sponge corner loaded with smooth pale-pink paste",
+        "white": "Pink Cleaning Paste 100 g tub on a white background",
+    },
+}
