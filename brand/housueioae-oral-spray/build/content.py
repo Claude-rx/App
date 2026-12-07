@@ -33,8 +33,28 @@ SUBSCRIBE_BY_DEFAULT = True  # the store's yx widget starts ticked (selling plan
 
 SUPPORT_EMAIL = "support@housueioae.com"
 SUPPORT_PHONE = "+1 (507) 650-6299"
-COMPANY = "HONGKONG CLOUDSAIL TECHNOLOGY CO., LIMITED"
-ADDRESS = "ROOM22, 11/F, CHINA UNITED PLAZA, 1008 TAI NAN WEST STREET, LAI CHI KOK, HONG KONG"
+# The footer's company block, word for word as the owner set it in the theme editor on the live theme
+# (sections/hsx-footer-group.json at 09:14Z and sections/footer-group.json at 09:08Z on 2026-12-07). It replaced
+# HONGKONG CLOUDSAIL TECHNOLOGY CO., LIMITED (Lai Chi Kok, Hong Kong). v9 (owner): the company name and address show
+# in the footer only, not in the sales page's sections. Don't edit this to tidy it: it is the owner's legal text.
+COMPANY = "JANNISTER INTERNATION INC"
+ADDRESS = "3154 GLENDALE BLVD STE 1097, LOS ANGELES, CA 90039"
+FOOTER_COMPANY = ("<p>Website operator & payment processing entity:<br/>JANNISTER INTERNATION INC<br/>"
+                  "3154 GLENDALE BLVD STE 1097, LOS ANGELES, CA 90039<br/>Company email: service@jannister.com<br/>"
+                  "Company phone: (+1)209 790 0039</p>")
+# The entity the 7 v7 store pages were built and deployed with (their "Who we are" fact and support block). Those
+# templates are not assigned to any product yet; they keep this until the owner decides how they should read.
+PREVIOUS_COMPANY = "HONGKONG CLOUDSAIL TECHNOLOGY CO., LIMITED"
+PREVIOUS_ADDRESS = "ROOM22, 11/F, CHINA UNITED PLAZA, 1008 TAI NAN WEST STREET, LAI CHI KOK, HONG KONG"
+
+# v9 (owner's decisions, 2026-12-07). The page states these two policies and nothing beyond them; build/policies.py
+# writes the same terms into the store's Refund Policy, Return Policy and Shipping Policy pages, and a test checks
+# that every guarantee or shipping line on the page matches them.
+FREE_SHIPPING = "Free shipping on every order"
+GUARANTEE_DAYS = 90
+GUARANTEE_NAME = "90-day money-back guarantee"
+GUARANTEE_TERMS = ("Not happy for any reason? Email us within 90 days of delivery with your order number and we'll refund "
+                   "the full price you paid to your original payment method. No need to send the bottle back.")
 
 INGREDIENTS = ("Camellia Sinensis Leaf Extract (tea polyphenols), Lactobacillus Ferment Lysate, menthol, water, "
                "glycerin, sorbitol, PEG-40 Hydrogenated Castor Oil, erythritol, sodium benzoate, flavor, "
@@ -222,7 +242,7 @@ HERO = {
         "<strong>One 100 ml bottle ≈ one month</strong> of once-daily use",
         "<strong>Free gifts with every order:</strong> up to 3 guides and a mystery gift",
     ],
-    "promise": "<strong>Our promise:</strong> damaged, leaking or wrong? Send a photo within 7 days of delivery and we'll make it right.",
+    "promise": "<strong>90-day money-back guarantee:</strong> not happy for any reason? Email us within 90 days of delivery for a full refund. No need to send it back.",
 }
 # v8: the card coded over the first gallery slide (the owner's reference: a laurel label, one bold line, three round
 # avatars, an underlined link and a close button), in place of the laurel strip that sat in the buy box. It names
@@ -256,9 +276,9 @@ GIFTS = {
     "digital": "Digital, sent by email",
 }
 ASSURANCE = [
-    "Ships in 1–3 business days, then an estimated 10–20 business days in transit",
+    FREE_SHIPPING,
     "Free digital gifts by email with every order",
-    "Arrived damaged, leaking or wrong? We'll make it right",
+    "90-day money-back guarantee, no return needed",
     f'Questions before you buy? <a href="mailto:{SUPPORT_EMAIL}">{SUPPORT_EMAIL}</a>',
 ]
 ACCORDIONS = [
@@ -270,17 +290,17 @@ ACCORDIONS = [
     ("What's inside", f"<p>{INGREDIENTS}</p><p>100 ml / 3.38 fl oz. Fragrance of mint. Xylitol-free, no ethanol, paraben-free.</p>"),
     ("How to use", "<p>Once a day: gently lift your pet's lip and give 1–2 sprays along the teeth and gumline. "
                    "Praise or reward. About 10 seconds. One bottle lasts about a month of typical once-daily use.</p>"),
-    ("Shipping & delivery", "<p>Orders are processed in 1–3 business days, then take an estimated 10–20 business days in transit. "
+    ("Shipping & delivery", "<p>Shipping is free on every order. Orders are processed in 1–3 business days, then take an estimated 10–20 business days in transit. "
                             "We'll email you when your order ships.</p>"),
-    ("Returns & order issues", f"<p>If your order arrives damaged, leaking or incorrect, email <a href=\"mailto:{SUPPORT_EMAIL}\">{SUPPORT_EMAIL}</a> "
-                               "within 7 days of delivery with your order number and a photo and we'll make it right with a replacement or a refund. Change-of-mind returns are not generally "
-                               "accepted, subject to your rights under applicable law.</p>"),
+    ("90-day money-back guarantee", f"<p>Not happy for any reason? Email <a href=\"mailto:{SUPPORT_EMAIL}\">{SUPPORT_EMAIL}</a> within 90 days of delivery "
+                                    "with your order number and we'll refund the full price you paid to your original payment method. No need to send the bottle back. "
+                                    "Arrived damaged, leaking or wrong? Send a photo and we'll replace it or refund you, whichever you prefer.</p>"),
 ]
 TICKER = "Once a day | About 10 seconds | Vet associations: daily care counts | Tea polyphenols | Lactobacillus ferment | Xylitol-free | Mint fresh | No brush, no rinse"
 
 # ---------------------------------------------------------------- Sales-page header (layout hsx, header group hsx-header-group)
 HEADER = {
-    "announcement": "Free gifts with every order",
+    "announcement": "Free shipping on every order + free gifts",
     "announcement_2": "Subscribe & save 20% · cancel anytime",
     # label, template section key the link scrolls to
     "nav": [("Why it works", "s09_why"), ("How to use", "s12_how_to"), ("Free gifts", "s18_kit"), ("Reviews", "s16_reviews"), ("FAQ", "s22_faq")],
@@ -431,14 +451,12 @@ GOAL = {
              "Hardened tartar like this needs a professional cleaning. What keeps the film from piling back up is what you do every day after."),
     "before_label": "Before",
     "after_label": "The goal",
-    "chip": "Supplier photo",
+    "chip": "",
     "pairs": [
         ("goal1_before", "goal1_after", "Upper teeth and gums"),
         ("goal2_before", "goal2_after", "Lower teeth"),
     ],
-    "disclosure": ("<p><strong>About these photos:</strong> they come from our supplier and are shown to illustrate the goal, a clean mouth. "
-                   "They are not results of this spray and not our customers' dogs, the right-hand images look digitally cleaned up, "
-                   "and we can't verify how either was made. A spray can't remove hard tartar: that takes a vet cleaning.</p>"),
+    "disclosure": "",
     "cta": "Keep the clean feeling every day",
 }
 
@@ -499,7 +517,7 @@ EXPERTS = {
 FACTS = {
     "eyebrow": "Formula facts",
     "heading": "Nothing hidden. <em>Read the label with us.</em>",
-    "lead": "Everything you'd want to check before a daily spray goes near your dog's mouth, and who you're buying from.",
+    "lead": "Everything you'd want to check before a daily spray goes near your dog's mouth, and how to reach us.",
     "facts": [
         ("What it is", "Pet tooth cleaning spray · 100 ml / 3.38 fl oz"),
         ("Key ingredients", "Green-tea leaf extract (tea polyphenols) + Lactobacillus ferment lysate"),
@@ -507,8 +525,8 @@ FACTS = {
         ("Ethanol and parabens", "None. Preserved with sodium benzoate"),
         ("Flavor", "Fragrance of mint (menthol + flavor)"),
         ("How long it lasts", "About 30 days of once-daily use"),
-        ("Shipping", "1–3 business days to process + an estimated 10–20 business days in transit"),
-        ("Who we are", f"{COMPANY} · {SUPPORT_EMAIL} · {SUPPORT_PHONE}"),
+        ("Shipping", "Free on every order · 1–3 business days to process + an estimated 10–20 business days in transit"),
+        ("Talk to us", f"{SUPPORT_EMAIL} · {SUPPORT_PHONE}"),
     ],
     "image": "formula",
 }
@@ -526,13 +544,13 @@ DOCS = {
     "items": [
         {"key": "doc_pony", "name": "ISO 22716 good manufacturing practices", "issuer": "PONY Testing International Group",
          "scope": "Registers the factory's cosmetics manufacturing practices for liquid products and creams; the listed scope includes mouthwash.",
-         "ref": "Certificate K136165851", "dates": "Issued 6 Dec 2018 · valid until 5 Dec 2021", "status": "Expired", "kind": "expired"},
+         "ref": "Certificate K136165851", "dates": "", "status": "", "kind": "expired"},
         {"key": "doc_vcrp", "name": "Cosmetic establishment registration (Form 2511)", "issuer": "Filed under FDA's former Voluntary Cosmetic Registration Program",
          "scope": "Notice that the factory filed a voluntary cosmetic establishment registration. In its own words it makes no other representations. It is not an FDA approval.",
-         "ref": "Registration 1010147", "dates": "No date shown", "status": "A filing, not an approval", "kind": "info"},
+         "ref": "Registration 1010147", "dates": "", "status": "", "kind": "info"},
         {"key": "doc_ecm", "name": "CE certificate of compliance", "issuer": "ECM (Ente Certificazione Macchine)",
          "scope": "Covers the factory's hand sanitizer against EN 1499 and EN 1500. It does not cover this spray.",
-         "ref": "Product: hand sanitizer", "dates": "Issued 30 Mar 2020 · expiry 29 Mar 2025", "status": "Expired · other product", "kind": "expired"},
+         "ref": "Product: hand sanitizer", "dates": "", "status": "", "kind": "expired"},
     ],
     "callout": ("<p><strong>The honest summary:</strong> none of these is a certificate for this spray, and two have expired. "
              "What we stand behind is on this page: every ingredient, how to use it, what it can't do, and a real person "
@@ -661,36 +679,34 @@ OFFER = {
         {"n": 5, "image": "offer5", "badge": "Best value", "title": "Buy 3, get 2 free", "subtitle": "5 bottles · about 5 months",
          "points": "Covers about 5 months, or two dogs for about 10 weeks | Lowest price per bottle", "bonus": "Free: all 3 guides + the mystery gift (digital)", "button": "Get 5 bottles", "featured": False},
     ],
-    "subscription_line": ("<p><strong>Subscribe & save 20%</strong> is selected at the top of the page: the same order every 30 days, "
-                          "skip or cancel anytime. Prefer a one-time order? <a href=\"#hsx-buy\">Untick it above</a>.</p>"),
+    "subscription_line": "",
+    "show_timeline": False,
     "step_1_text": "Pick your routine and check out securely.",
     "step_2_text": "We pack and dispatch your order.",
     "step_3_text": "Estimated delivery window after dispatch.",
-    "urgency": ("<p><strong>Plan ahead:</strong> delivery takes a few weeks, so the 3-month routine means your next bottle is "
-                "already home before the first one runs out. No gap in the routine, no week of stinky kisses.</p>"),
+    "urgency": "",
 }
 
 # ---------------------------------------------------------------- 20 Our promise (real policy)
-# The store's refund policy has no change-of-mind returns. Set this to True only after the owner adds the
-# 14-Day Kiss Test paragraph from OFFER.md to the refund policy; the page then shows a fourth promise.
-GUARANTEE_KISS_TEST = False
+# v9 (owner, 2026-12-07): a 90-day money-back guarantee, refund with no return, written into the store's Refund Policy
+# and Return Policy by build/policies.py (scoped there to this spray). The 14-Day Kiss Test idea from OFFER.md is retired.
 GUARANTEE = {
-    "seal": "Promises we keep",
-    "eyebrow": "Our promise",
-    "heading": "Two promises we'll <em>actually keep.</em>",
+    "seal_number": str(GUARANTEE_DAYS),
+    "seal": "Day money-back guarantee",
+    "eyebrow": "Our 90-day guarantee",
+    "heading": "Try it for 90 days. <em>Love the kisses, or get every cent back.</em>",
     "body": [
-        "Plenty of brands bury their promises in small print. We'd rather make two we can keep every single time, and tell you plainly what they cover.",
+        "Give the 10-second routine a real chance: three months of close-up cuddles. If it isn't for you, for any reason, "
+        "you get a full refund. No need to send the bottle back, no forms, no hoops.",
         "Not sure it's right for your pet? Ask us before you order. We'll give you an honest answer, even if that answer is \"not this one.\"",
     ],
     "points": [
-        ("The Make-It-Right Promise", "Arrives damaged, leaking or wrong? Email a photo within 7 days of delivery and we'll make it right with a replacement or a refund."),
+        ("The 90-Day Money-Back Guarantee", f"Email {SUPPORT_EMAIL} within 90 days of delivery with your order number and we'll refund the full price "
+                                            "you paid to your original payment method. Keep the bottle."),
+        ("The Make-It-Right Promise", "Arrives damaged, leaking or wrong? Email a photo and we'll send a replacement or refund you, whichever you prefer."),
         ("The No-Fight Help Promise", f"Dog won't take the spray? Email {SUPPORT_EMAIL} and tell us what happens at spray time. We'll coach you through the No-Fight Method, one-on-one."),
-        ("Questions first?", f"Real answers at {SUPPORT_EMAIL} or {SUPPORT_PHONE}."),
     ],
 }
-if GUARANTEE_KISS_TEST:
-    GUARANTEE["heading"] = "Three promises we'll <em>actually keep.</em>"
-    GUARANTEE["points"].insert(0, ("The 14-Day Kiss Test", "Spray once a day for 14 days and keep the Kiss Test Tracker. Not happy with the breath? Email us within 30 days of delivery and we'll refund one bottle."))
 
 # ---------------------------------------------------------------- 21 Scarcity (honest)
 SCARCITY = {
@@ -750,7 +766,7 @@ FAQS = [
      "this page, a 100 ml bottle sized for a month of daily use, free guides, and a real team behind it. With bundles and Subscribe & save, it comes to about "
      "48–80 cents a day.</p>"),
     ("How long does shipping take?",
-     "<p>Orders are processed in 1–3 business days, then take an estimated 10–20 business days in transit. We'll email you when your order "
+     "<p>Shipping is free on every order. Orders are processed in 1–3 business days, then take an estimated 10–20 business days in transit. We'll email you when your order "
      "ships. If you don't want a gap in the routine, the 3-month routine keeps a bottle ready.</p>"),
     ("What are the free gifts and the mystery gift?",
      "<p>Every order includes The No-Fight Spray Method, a 14-day plan for dogs who resist. The 3-bottle routine adds the 30-Day Kiss Test Tracker "
@@ -759,9 +775,10 @@ FAQS = [
      f"<p>Start with the No-Fight Spray Method that comes with your order: it goes from sniffing the bottle to the full ritual in small, rewarded steps. "
      f"Still stuck? Email <a href=\"mailto:{SUPPORT_EMAIL}\">{SUPPORT_EMAIL}</a> with your dog's age and what happens at spray time, and we'll "
      "help you one-on-one. If your dog seems unwell after a spray, stop and call your vet.</p>"),
-    ("What if my order arrives damaged or wrong?",
-     f"<p>Email <a href=\"mailto:{SUPPORT_EMAIL}\">{SUPPORT_EMAIL}</a> within 7 days of delivery with your order number and a photo and we'll make it right. "
-     "Change-of-mind returns are not generally accepted, subject to your rights under applicable law.</p>"),
+    ("What's the 90-day money-back guarantee?",
+     f"<p>Not happy for any reason? Email <a href=\"mailto:{SUPPORT_EMAIL}\">{SUPPORT_EMAIL}</a> within 90 days of delivery with your order number "
+     "and we'll refund the full price you paid to your original payment method. You don't need to send the bottle back. On Subscribe & save, "
+     "each delivery has its own 90 days. If an order arrives damaged, leaking or wrong, send a photo and we'll replace it or refund you.</p>"),
 ]
 
 # ---------------------------------------------------------------- 23 Customer service
@@ -772,7 +789,7 @@ SUPPORT = {
     "cta": "Back to the offer",
     "image": "morning",
     "image_tag": "Real people",
-    "legal": f"<p>{COMPANY}<br>{ADDRESS}</p>",
+    "legal": "",
 }
 
 # ---------------------------------------------------------------- Footer (sections/hsx-footer-group.json, sales page only)
@@ -790,8 +807,12 @@ FOOTER = {
                    ("Privacy Notice", "/pages/privacy-notice"), ("Return Policy", "/pages/return-policy"),
                    ("Shipping Policy", "/pages/shipping-policy"), ("Terms of Purchase", "/pages/terms-of-purchase"),
                    ("Terms of Use", "/pages/terms-of-use")],
-    # Off: the menu above already holds the policy pages, so Shopify's own policy list would repeat them.
-    "show_policies": False,
+    # On: the owner switched Shopify's own policy list on in the live theme editor (2026-12-07, before 09:13Z), so the
+    # footer links the store's policies (/policies/...) as well as the Customer Care pages. Shopify lists them in this
+    # order; the standalone page mirrors it. (Built off in v6 because the menu's pages read as a repeat.)
+    "show_policies": True,
+    "policy_links": [("Privacy policy", "/policies/privacy-policy"), ("Contact information", "/policies/contact-information"),
+                     ("Refund policy", "/policies/refund-policy")],  # as the live footer renders them (2026-12-07)
     "contact_heading": "Talk to a real person",
     "contact_note": "Before you order, while it's on the way, or once the spray is part of your routine.",
 }

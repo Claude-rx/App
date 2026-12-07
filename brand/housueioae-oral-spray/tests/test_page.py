@@ -16,6 +16,7 @@ sys.path.insert(0, os.path.join(ROOT, "build"))
 
 import build  # noqa: E402
 import content as C  # noqa: E402
+import policies  # noqa: E402
 
 TEMPLATE_PATH = os.path.join(ROOT, "theme", "templates", "product.oral-care-spray.json")
 PAGE_PATH = os.path.join(ROOT, "page", "index.html")
@@ -484,7 +485,7 @@ class NoDisclaimers(unittest.TestCase):
     def test_honest_facts_kept_as_content(self):
         answers = dict(C.FAQS)
         self.assertIn("can't remove hard tartar", answers["Will it remove my dog's tartar?"])
-        self.assertIn("Change-of-mind returns are not generally accepted", PAGE)
+        self.assertIn("No need to send the bottle back", PAGE)
 
     def test_every_page_image_has_alt(self):
         for tag in re.findall(r"<img\b[^>]*>", PAGE):
@@ -508,10 +509,56 @@ class BusinessFacts(unittest.TestCase):
         for text in (PAGE, COPY):
             self.assertIn("support@housueioae.com", text)
             self.assertIn("+1 (507) 650-6299", text)
-            self.assertIn("HONGKONG CLOUDSAIL TECHNOLOGY CO., LIMITED", text)
+            self.assertIn(C.COMPANY, text)  # in the footer: the owner's company block (JANNISTER, 2026-12-07)
+            self.assertNotIn("CLOUDSAIL", text)  # the earlier entity, gone from the spray page and its footer
             self.assertIn("1–3 business days", text)
             self.assertIn("10–20 business days", text)
-            self.assertIn("Change-of-mind returns are not generally accepted", text)
+            self.assertIn(C.FREE_SHIPPING, text)
+            self.assertIn(C.GUARANTEE_NAME, text.lower())
+            self.assertNotIn("Change-of-mind returns", text)
+
+    def test_company_details_only_in_the_footer(self):
+        """v9 (owner): the company name and address leave the sales page's sections; the footer keeps them."""
+        body = json.dumps(TEMPLATE["sections"], ensure_ascii=False)
+        self.assertNotIn("CLOUDSAIL", body)
+        self.assertNotIn("CHINA UNITED PLAZA", body)
+        footer = json.loads(read(os.path.join(ROOT, "theme", "sections", "hsx-footer-group.json")))
+        self.assertEqual(footer["sections"]["hsx_footer"]["settings"]["company"], C.FOOTER_COMPANY)
+        self.assertIn(C.COMPANY, C.FOOTER_COMPANY)
+        main = PAGE[:PAGE.index('class="hsx-ftr')]
+        self.assertNotIn("CLOUDSAIL", main)
+        self.assertNotIn("CHINA UNITED PLAZA", main)
+
+    def test_store_footer_carries_the_owners_company_block(self):
+        """The owner set the same company block on the store footer (sections/footer-group.json) on 2026-12-07."""
+        store = json.loads(read(os.path.join(ROOT, "theme", "sections", "footer-group.json")))
+        self.assertEqual(store["sections"]["hss_footer"]["settings"]["company"], C.FOOTER_COMPANY)
+        manifest = json.loads(read(MANIFEST_PATH))
+        self.assertIn("sections/footer-group.json", manifest["owner_edits_on_live"]["files"])
+        self.assertIn("sections/hsx-footer-group.json", manifest["owner_edits_on_live"]["files"])
+
+    def test_page_and_store_policies_agree(self):
+        """v9 (owner): free shipping on every order and a 90-day money-back guarantee with no return. The store's
+        Refund Policy, Return Policy page and Shipping Policy page (build/policies.py) say the same."""
+        refund, ship = policies.refund_policy(), policies.shipping_page()
+        self.assertIn("%d-day money-back guarantee: %s" % (C.GUARANTEE_DAYS, policies.PRODUCT), refund)
+        self.assertIn("within %d days of delivery" % C.GUARANTEE_DAYS, refund)
+        self.assertIn("You don't need to send the product back", refund)
+        self.assertIn("refund the full price you paid", refund)
+        self.assertIn("each delivery has its own", refund)
+        self.assertIn("Other products: change-of-mind purchases", refund)  # the other 7 keep the standard terms
+        self.assertIn("Standard shipping is free on every order", ship)
+        self.assertNotRegex(ship, r"\$5\.99|45\.98")
+        for text in (C.GUARANTEE_TERMS, dict(C.FAQS)["What's the 90-day money-back guarantee?"], dict(C.ACCORDIONS)["90-day money-back guarantee"]):
+            plain = strip_html(text)
+            self.assertIn("within 90 days of delivery", plain)
+            self.assertIn("refund the full price you paid", plain)
+            self.assertRegex(plain, r"No need to send the bottle back|don't need to send the bottle back")
+        # every N-day promise on the page is the policy's N
+        for name, text in all_outputs().items():
+            for n in re.findall(r"(\d+)[- ]?day (?:money|guarantee)", strip_html(text), flags=re.I):
+                with self.subTest(output=name):
+                    self.assertEqual(int(n), C.GUARANTEE_DAYS)
 
     def test_experts_section_is_sourced_education(self):
         """Authority comes from named, linked public sources, never from an endorsement."""
@@ -587,11 +634,17 @@ class Compliance(unittest.TestCase):
         "not diagnosing anything",
     ]
 
+    # v9: policy-backed phrases (build/policies.py writes the same terms into the store's policies)
+    ALLOWED_RE = [r"\b90[- ]?day (money[- ]back )?guarantee", r"free shipping on every order",
+                  r'"seal_number": "90", "seal_text": "Day money-back guarantee"']  # the seal: a big 90 over its text
+
     def scrub(self, text):
         text = strip_html(text)
         text = re.sub(r"\s+", " ", text)
         for phrase in self.ALLOWED:
             text = re.sub(re.escape(phrase), " ", text.replace("\u2019", "'"), flags=re.I)
+        for pattern in self.ALLOWED_RE:
+            text = re.sub(pattern, " ", text, flags=re.I)
         return text
 
     def test_no_banned_phrases(self):
@@ -608,12 +661,13 @@ class Compliance(unittest.TestCase):
                    "TODO fix", "Trustpilot", "Made in USA", "30-day money-back guarantee", "Only 3 left",
                    "Offer ends tonight", "Verified Buyer", "Clinically proven", "dissolves tartar",
                    "This spray cures bad breath", "treats gum disease", "prevents plaque", "kills 99.9% of germs",
-                   "#1 vet pick", "Free shipping", "As seen on TV", "1 million customers"]
+                   "#1 vet pick", "Free shipping", "As seen on TV", "1 million customers", "Free shipping over $50",
+                   "60-day money-back guarantee", "Risk-free trial"]
         for sample in samples:
             with self.subTest(sample=sample):
                 text = self.scrub("<p>%s</p>" % sample)
                 self.assertTrue(any(re.search(p, text, flags=re.I) for p, _ in self.BANNED))
-        for sample in self.ALLOWED + ["Follow with a small treat."]:
+        for sample in self.ALLOWED + ["Follow with a small treat.", "90-day money-back guarantee", "Free shipping on every order"]:
             with self.subTest(allowed=sample):
                 text = self.scrub(sample)
                 self.assertFalse(any(re.search(p, text, flags=re.I) for p, _ in self.BANNED))
@@ -939,9 +993,17 @@ class BonusKit(unittest.TestCase):
         for b in kit["blocks"].values():
             self.assertTrue(b["settings"]["image"].startswith("shopify://shop_images/hsx-bonus-"))
 
-    def test_kiss_test_guarantee_is_off_by_default(self):
-        self.assertFalse(C.GUARANTEE_KISS_TEST)
+    def test_guarantee_section_leads_with_the_90_days(self):
+        """v9 (owner): the 14-Day Kiss Test idea is retired; the promise section leads with the 90-day guarantee."""
+        self.assertNotIn("GUARANTEE_KISS_TEST", dir(C))
         self.assertNotIn("Kiss Test Guarantee", PAGE)
+        sec = SECTIONS["s20_promise"]["settings"]
+        self.assertEqual(sec["seal_number"], "90")
+        first = SECTIONS["s20_promise"]["blocks"]["point_1"]["settings"]
+        self.assertEqual(first["title"], "The 90-Day Money-Back Guarantee")
+        self.assertIn("Keep the bottle", first["text"])
+        self.assertIn('class="hsx-seal__num">90<', PAGE)
+        self.assertIn("seal_number", read(os.path.join(ROOT, "theme", "sections", "hsx-guarantee.liquid")))
 
     def test_pdfs_and_covers_exist(self):
         for name in PDFS:
@@ -1165,13 +1227,13 @@ class V5Brief(unittest.TestCase):
                      "render 'hsx-logo'"):
             self.assertIn(hook, self.FOOTER_LIQUID)
         self.assertNotRegex(self.FOOTER_LIQUID.lower(), r"trustpilot|made in usa|money-back|guarantee")
-        # The store's Customer Care menu already links its policy pages; adding shop.policies listed them twice
-        # (found in the live check, 2026-12-06), so this footer turns that list off.
-        self.assertFalse(self.FOOTER_GROUP["sections"]["hsx_footer"]["settings"]["show_policies"])
+        # v6 turned shop.policies off (the Customer Care menu already links the policy pages); the owner turned it
+        # back on in the live editor on 2026-12-07, so the repo keeps the owner's choice.
+        self.assertTrue(self.FOOTER_GROUP["sections"]["hsx_footer"]["settings"]["show_policies"])
         self.assertEqual(C.FOOTER["help_menu"], "footer")
         nav = re.search(r'<nav class="hsx-ftr__col" aria-label="Help">(.*?)</nav>', PAGE, flags=re.S).group(1)
         titles = [strip_html(x) for x in re.findall(r"<a [^>]*>(.*?)</a>", nav)]
-        self.assertEqual(titles, [t for t, _ in C.FOOTER["help_links"]])
+        self.assertEqual(titles, [t for t, _ in C.FOOTER["help_links"] + C.FOOTER["policy_links"]])
         self.assertEqual(len(set(titles)), len(titles))
 
     def test_layout_recipe_swaps_both_groups(self):
@@ -1202,6 +1264,13 @@ class V5Brief(unittest.TestCase):
         self.assertLess(i_rating, i_eyebrow)  # stars sit before the title
         visible = strip_html(re.sub(r"<svg.*?</svg>", " ", PAGE, flags=re.S))
         self.assertNotRegex(visible, r"\b4\.8\b|2,700|\d,\d{3}\+ (sold|happy|customers)")
+        # v9: the owner's reference layout ("4.9 (8.3k reviews)" + round photos), fed only by the reviews app
+        self.assertIn("hsx_short", self.RATING)
+        self.assertIn("avatar_", self.RATING)
+        self.assertLess(self.RATING.index("if hsx_r != blank and hsx_c > 0"), self.RATING.index("avatars[hsx_key]"))
+        self.assertIn("avatars: s", self.INTRO_LIQUID)
+        self.assertNotIn("8.3k", self.RATING + self.INTRO_LIQUID)
+        self.assertNotRegex(PAGE, r'class="[^"]*hsx-rating')  # 0 reviews today, so no row at all
 
     # ---- laurel instead of a clinical badge (v8: on the slides only; the buy box has the coded card instead)
     def test_laurel_states_a_label_fact_not_an_endorsement(self):
@@ -1250,11 +1319,17 @@ class V5Brief(unittest.TestCase):
 
     # ---- ticker: bigger, no association or magazine logos
     def test_ticker_is_large_and_logo_free(self):
+        """v9: the band can show "featured on" logos (owner's brief, logos to come). Until real features are added
+        as logo blocks, it stays the text ticker, and no logo or press line ships with the page."""
         self.assertEqual(SECTIONS["ticker"]["settings"]["size"], "large")
         self.assertIn("Vet associations: daily care counts", C.TICKER)
-        self.assertNotIn("<img", self.TICKER_LIQUID)
-        self.assertNotIn("image_picker", self.TICKER_LIQUID)
+        self.assertFalse(SECTIONS["ticker"].get("blocks"))
         self.assertNotRegex(C.TICKER.lower(), r"as seen|featured in|magazine|award")
+        self.assertIn('"type": "logo"', self.TICKER_LIQUID)
+        self.assertIn('"id": "link"', self.TICKER_LIQUID)
+        self.assertIn("Only outlets that have actually featured Housueioae", self.TICKER_LIQUID)
+        self.assertIn("section.blocks.size > 0", self.TICKER_LIQUID)
+        self.assertNotRegex(PAGE, r'class="[^"]*hsx-feat')
 
     # ---- photos
     def test_before_photo_pinches_her_nose(self):
@@ -1641,13 +1716,13 @@ class V8Brief(unittest.TestCase):
 
     # ---- 3. the supplier teeth photos: "The goal", never "After"
     def test_goal_photos_are_labelled_as_supplier_photos(self):
+        """v9 (owner): the "Supplier photo" chips and the note under the pairs are gone. The pairs are still never
+        an "After": the labels say "The goal", and the heading and lead credit a vet cleaning, not the spray."""
         g = C.GOAL
         self.assertNotEqual(g["after_label"].lower(), "after")
-        self.assertEqual(g["chip"], "Supplier photo")
-        d = g["disclosure"].lower()
-        for phrase in ("from our supplier", "not results of this spray", "not our customers' dogs",
-                       "digitally cleaned up", "can't remove hard tartar"):
-            self.assertIn(phrase, d)
+        self.assertEqual((g["chip"], g["disclosure"]), ("", ""))
+        self.assertIn("Get there with your vet", g["heading"])
+        self.assertIn("needs a professional cleaning", g["lead"])
         self.assertEqual(len(g["pairs"]), 2)
         for before, after, _ in g["pairs"]:
             for key in (before, after):
@@ -1657,10 +1732,12 @@ class V8Brief(unittest.TestCase):
         self.assertEqual((sec["settings"]["before_label"], sec["settings"]["after_label"]), ("Before", "The goal"))
         self.assertIn("Say \\\"After\\\" only for real results", self.GOAL_LIQUID)
         part = self.page_part("hsx-goal")
-        self.assertEqual(part.count('<span class="hsx-goal__chip">Supplier photo</span>'), 2)
-        self.assertEqual(len(re.findall(r'alt="Supplier photo', part)), 4)  # screen readers hear it too
-        self.assertIn("not results of this spray", part)
+        self.assertNotIn("hsx-goal__chip", part)
+        self.assertNotIn("hsx-goal__note", part)
+        self.assertEqual(len(re.findall(r'alt="Supplier photo', part)), 4)  # screen readers still hear where they come from
+        self.assertIn("needs a professional cleaning", part)
         self.assertNotRegex(strip_html(part), r"\bAfter\b")
+        self.assertNotIn('"default": "Supplier photo"', self.GOAL_LIQUID)  # a blank chip stays blank on Shopify
 
     def test_smell_before_after_stays(self):
         order = TEMPLATE["order"]
@@ -1671,7 +1748,6 @@ class V8Brief(unittest.TestCase):
 
     # ---- 4. the documents: shown as they are, with what they don't cover
     def test_documents_say_what_they_are(self):
-        import datetime
         items = C.DOCS["items"]
         self.assertEqual([d["key"] for d in items], ["doc_pony", "doc_vcrp", "doc_ecm"])
         by = {d["key"]: d for d in items}
@@ -1680,20 +1756,21 @@ class V8Brief(unittest.TestCase):
         self.assertIn("hand sanitizer", by["doc_ecm"]["scope"])
         self.assertIn("does not cover this spray", by["doc_ecm"]["scope"])
         self.assertIn("not an FDA approval", by["doc_vcrp"]["scope"])
-        self.assertEqual(by["doc_vcrp"]["status"], "A filing, not an approval")
-        today = datetime.date.today()
+        # v9 (owner): no status chips and no date rows. The scope lines and the callout still say what each
+        # document is and isn't, so none reads as a certificate for this spray.
         for d in items:
             with self.subTest(doc=d["key"]):
                 self.assertIn(d["key"], C.IMG)
                 self.assertIn(d["key"], C.ALT)
-                m = re.search(r"(?:valid until|expiry) (\d{1,2} \w{3} \d{4})", d["dates"])
-                if m:
-                    end = datetime.datetime.strptime(m.group(1), "%d %b %Y").date()
-                    if end < today:
-                        self.assertEqual(d["kind"], "expired")
-                        self.assertIn("Expired", d["status"])
-        self.assertIn("none of these is a certificate for this spray", C.DOCS["callout"])
-        part = strip_html(self.page_part("hsx-docs"))
+                self.assertEqual((d["status"], d["dates"]), ("", ""))
+        self.assertIn("none of these is a certificate for this spray, and two have expired", C.DOCS["callout"])
+        part_html = self.page_part("hsx-docs")
+        self.assertNotIn("hsx-doc__status", part_html)
+        self.assertNotIn("<dt>Dates</dt>", part_html)
+        self.assertIn("It does not cover this spray", part_html)
+        self.assertIn("It is not an FDA approval", part_html)
+        self.assertIn("none of these is a certificate for this spray", part_html)
+        part = strip_html(part_html)
         self.assertNotRegex(re.sub(r"not an (FDA )?approval", "", part, flags=re.I), r"(?i)FDA[- ]approved|approved by")
         self.assertIn(C.MAKER, part)
 
@@ -1758,15 +1835,26 @@ class DeployDrift(unittest.TestCase):
             with self.subTest(section=section_type):
                 self.assertIn("sections/%s.liquid" % section_type, tracked)
 
-    def test_v8_record_names_an_unpublished_copy_of_the_live_theme(self):
+    def test_v9_record_names_an_unpublished_copy_of_the_live_theme(self):
         manifest = json.loads(read(MANIFEST_PATH))
-        v8, live = manifest["v8_spray"], manifest["live_theme_now"]
-        self.assertNotEqual(v8["theme"], live["theme"])
-        self.assertIn("UNPUBLISHED", v8["role"])
-        self.assertIn(live["theme"].rsplit("/", 1)[1], v8["made_with"])
-        self.assertIn("preview_theme_id=" + v8["theme"].rsplit("/", 1)[1], v8["preview"])
-        for path in ("sections/hsx-signs.liquid", "sections/hsx-goal.liquid", "sections/hsx-docs.liquid"):
+        v8, v9, live = manifest["v8_spray"], manifest["v9_spray"], manifest["live_theme_now"]
+        self.assertEqual(v8["theme"], live["theme"])  # v8 went live on 2026-12-07
+        self.assertIn("MAIN", v8["role"])
+        self.assertNotEqual(v9["theme"], live["theme"])
+        self.assertIn("UNPUBLISHED", v9["role"])
+        self.assertIn(live["theme"].rsplit("/", 1)[1], v9["made_with"])
+        self.assertIn("preview_theme_id=" + v9["theme"].rsplit("/", 1)[1], v9["preview"])
+        self.assertIn(v9["theme"].rsplit("/", 1)[1], manifest["note"])
+        for path in ("sections/hsx-signs.liquid", "sections/hsx-goal.liquid", "sections/hsx-docs.liquid",
+                     "sections/hsx-ticker.liquid", "snippets/hsx-rating.liquid", "sections/hsx-footer-group.json"):
             self.assertIn(path, manifest["files"])
+        # every file v9 changed is tracked with the md5 it was uploaded with
+        for path in v9["files_changed"]:
+            self.assertIn(path.split(" ")[0], manifest["files"])
+        # the policy texts wait for the publish (and for $0 shipping at checkout), and the old ones are kept
+        self.assertIn("not yet", v9["policies"]["status"])
+        for name in ("refund-policy.html", "return-policy-page.html", "shipping-policy-page.html"):
+            self.assertTrue(os.path.exists(os.path.join(ROOT, "build", "policies_before_v9", name)))
 
     def test_v6_files_match_the_v6_theme(self):
         v6 = json.loads(read(MANIFEST_PATH))["v6_store_brand"]
@@ -1774,8 +1862,9 @@ class DeployDrift(unittest.TestCase):
             with open(os.path.join(ROOT, "theme", path), "rb") as fh:
                 with self.subTest(path=path):
                     self.assertEqual(hashlib.md5(fh.read()).hexdigest(), md5)
+        superseded = json.loads(read(MANIFEST_PATH))["owner_edits_on_live"]["files"]
         for path, md5 in v6["files_minified"].items():
-            if path == "note":
+            if path == "note" or path in superseded:  # the owner edited it on the live theme after v6
                 continue
             data = json.dumps(json.loads(read(os.path.join(ROOT, "theme", path))), ensure_ascii=False,
                               separators=(",", ":")) + "\n\n"

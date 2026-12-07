@@ -3,9 +3,13 @@
 <section id="hsx-{{ section.id }}" class="hsx hsx--{{ s.scheme }} hsx-pad">
   <div class="hsx-wrap">
     <div class="hsx-promise">
-      <div class="hsx-seal" aria-hidden="true">
+      <div class="hsx-seal{% if s.seal_number != blank %} hsx-seal--num{% endif %}" aria-hidden="true">
         <div>
-          <svg viewBox="0 0 24 24" fill="none"><path d="M12 20.5s-7.5-4.4-7.5-10.1A4.4 4.4 0 0 1 12 7.6a4.4 4.4 0 0 1 7.5 2.8c0 5.7-7.5 10.1-7.5 10.1z" fill="currentColor"/></svg>
+          {%- if s.seal_number != blank -%}
+            <span class="hsx-seal__num">{{ s.seal_number }}</span>
+          {%- else -%}
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 20.5s-7.5-4.4-7.5-10.1A4.4 4.4 0 0 1 12 7.6a4.4 4.4 0 0 1 7.5 2.8c0 5.7-7.5 10.1-7.5 10.1z" fill="currentColor"/></svg>
+          {%- endif -%}
           {{ s.seal_text }}
         </div>
       </div>
@@ -35,6 +39,7 @@
     { "type": "select", "id": "scheme", "label": "Background", "default": "yellow", "options": [
       { "value": "paper", "label": "Paper white" }, { "value": "cream", "label": "Cream" }, { "value": "yellow", "label": "Carton yellow" }
     ] },
+    { "type": "text", "id": "seal_number", "label": "Seal number", "info": "A big number in the seal instead of the heart, e.g. 90 for a 90-day guarantee." },
     { "type": "text", "id": "seal_text", "label": "Seal text", "default": "We make it right" },
     { "type": "inline_richtext", "id": "eyebrow", "label": "Eyebrow" },
     { "type": "inline_richtext", "id": "heading", "label": "Heading" },

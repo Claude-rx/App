@@ -2,7 +2,10 @@
   The product's own star rating, from the reviews.rating and reviews.rating_count metafields that review apps
   (Shopify Product Reviews, Judge.me, Loox, Okendo and others) write. It renders nothing until real reviews
   exist, so the page never shows a rating the store doesn't have.
-  Params: product (required), link (optional anchor for the reviews widget), class (optional).
+  Layout (v9, the owner's reference): five stars, the rating, the count in short form (thousands written with a k) and up to
+  five round photos. The photos only ever show next to a real rating; use photos your reviewers sent you.
+  Params: product (required), link (optional anchor for the reviews widget), class (optional),
+          avatars (optional: an object with avatar_1..avatar_5 image settings, e.g. the intro block's settings).
 {%- endcomment -%}
 {%- liquid
   assign hsx_r = product.metafields.reviews.rating.value
@@ -13,10 +16,33 @@
     assign hsx_v = hsx_r.rating | times: 1.0
     assign hsx_max = hsx_r.scale_max | default: 5 | times: 1.0
     assign hsx_pct = hsx_v | divided_by: hsx_max | times: 100 | round: 1
+    if hsx_c >= 1000
+      assign hsx_h = hsx_c | divided_by: 100
+      assign hsx_k = hsx_h | divided_by: 10
+      assign hsx_d = hsx_h | modulo: 10
+      if hsx_d > 0
+        assign hsx_short = hsx_k | append: '.' | append: hsx_d | append: 'k'
+      else
+        assign hsx_short = hsx_k | append: 'k'
+      endif
+    else
+      assign hsx_short = hsx_c
+    endif
   -%}
   <a class="hsx-rating {{ class }}" href="{{ link | default: '#hsx-buy' }}" aria-label="Rated {{ hsx_v | round: 1 }} out of {{ hsx_max | round }} from {{ hsx_c }} reviews">
     <span class="hsx-starbar" style="--hsx-pct: {{ hsx_pct }}%" aria-hidden="true">★★★★★</span>
     <span class="hsx-rating__num" aria-hidden="true">{{ hsx_v | round: 1 }}</span>
-    <span class="hsx-rating__count" aria-hidden="true">({{ hsx_c }} {% if hsx_c == 1 %}review{% else %}reviews{% endif %})</span>
+    <span class="hsx-rating__count" aria-hidden="true">({{ hsx_short }} {% if hsx_c == 1 %}review{% else %}reviews{% endif %})</span>
+    {%- if avatars -%}
+      {%- capture hsx_av -%}
+        {%- for i in (1..5) -%}
+          {%- assign hsx_key = 'avatar_' | append: i -%}
+          {%- if avatars[hsx_key] != blank -%}
+            <span class="hsx-rating__av">{{ avatars[hsx_key] | image_url: width: 96 | image_tag: loading: 'lazy', alt: '', width: 32, height: 32 }}</span>
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endcapture -%}
+      {%- if hsx_av != blank -%}<span class="hsx-rating__avs" aria-hidden="true">{{ hsx_av }}</span>{%- endif -%}
+    {%- endif -%}
   </a>
 {%- endif -%}

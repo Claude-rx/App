@@ -584,3 +584,27 @@ html:has(.hsx-hdr){scroll-padding-top:84px}
 .hsx-doc__meta dt{font-weight:700;color:var(--hsx-muted)}
 .hsx-doc__meta dd{margin:0}
 .hsx-doc__view{margin-top:auto;font:700 13.5px/1.2 var(--font-body-family);color:var(--hsx-ink);text-decoration:underline;text-decoration-color:var(--hsx-y);text-decoration-thickness:3px;text-underline-offset:3px}
+/* ---- v9: 90-day seal, rating row like the owner's reference, "featured on" logo band ---- */
+.hsx-seal--num{width:148px;height:148px;font-size:11.5px;letter-spacing:.08em;line-height:1.2}
+.hsx-seal__num{display:block;margin:0 auto 2px;font:900 46px/1 var(--font-heading-family);letter-spacing:-.02em;color:var(--hsx-ink)}
+.hsx-rating{flex-wrap:wrap;gap:8px 10px}
+.hsx-rating--intro .hsx-starbar{font-size:22px;letter-spacing:1px}
+.hsx-rating--intro .hsx-rating__num{font-size:17px}
+.hsx-rating--intro .hsx-rating__count{font-size:15px;color:var(--hsx-ink);font-weight:600}
+.hsx-rating__avs{display:inline-flex;align-items:center;padding-left:6px}
+.hsx-rating__av{display:block;width:32px;height:32px;margin-left:-8px;border-radius:50%;overflow:hidden;border:2px solid #fff;box-shadow:0 0 0 1px rgba(26,26,26,.15);background:var(--hsx-y)}
+.hsx-rating__av img{display:block;width:100%;height:100%;object-fit:cover}
+.hsx-feat{display:flex;align-items:center}
+.hsx-feat__label{flex:none;margin:0;padding:0 22px;align-self:stretch;display:flex;align-items:center;background:var(--hsx-ink);color:var(--hsx-y);font:800 13px/1.1 var(--font-heading-family);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.hsx-feat__track{flex:1;min-width:0;overflow:hidden}
+.hsx-feat__item{display:flex;align-items:center;padding:16px 30px}
+.hsx-feat__item a{display:block;line-height:0}
+.hsx-feat__logo{display:block;max-width:180px;object-fit:contain}
+.hsx-feat--ink .hsx-feat__logo{filter:grayscale(1) brightness(0)}
+.hsx-ticker--large.hsx-feat{--hsx-logo-h:38px}
+@media (max-width:749px){.hsx-feat__label{padding:0 14px;font-size:11px;white-space:normal;max-width:96px}.hsx-feat__item{padding:12px 20px}.hsx-ticker--large.hsx-feat{--hsx-logo-h:28px}}
+/* v9: support cards. Side by side only when each can be 340px wide; otherwise they stack, so the email and phone
+   stay on one line (at 1440 the text column fits one card per row). Break inside the address only as a last resort. */
+.hsx-help{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.hsx-help__v{word-break:normal;overflow-wrap:anywhere}
+@media (max-width:749px){.hsx-help__v{font-size:15px}}

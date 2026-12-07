@@ -6,13 +6,14 @@ A long-form sales page (hero plus 19 story sections) for **Housueioae Pet Tooth 
 |---|---|
 | Store | `1trtar-qv.myshopify.com` |
 | Product | `/products/clean-pet-oral-care-spray` (product 10453459697880) |
-| **Live theme** | **Housueioae – v6 store-wide branding**, `gid://shopify/OnlineStoreTheme/169200320728`. Published 2026-12-07 07:09Z (outside this repo's sessions). The sales page on it is the v5 page |
+| **Live theme** | **Housueioae – v8 signs, goal photos + paperwork**, `gid://shopify/OnlineStoreTheme/169231024344`. Published 2026-12-07 (found live at 09:13Z, published outside this repo's sessions). The sales page on it is the v8 page |
 | Template | `product.oral-care-spray`, **assigned to the product** (templateSuffix `oral-care-spray`), so the page is live at the product URL |
-| **v8 (ready, unpublished)** | **Housueioae – v8 signs, goal photos + paperwork**, `169231024344`, a copy of live v6 with the new sales page: a coded **Vet Guidance** card on gallery slide 1 (replaces the laurel strip), the 8 signs of a sore mouth inside the problem section, the supplier's teeth photos as "the goal", the factory paperwork with what each document really covers, and the emotional copy rewrite. **Preview:** https://1trtar-qv.myshopify.com/products/clean-pet-oral-care-spray?preview_theme_id=169231024344. Publishing waits for the owner's yes. See "Sales page v8" below |
+| **v9 (ready, unpublished)** | **Housueioae – v9 guarantee, free shipping + cleanup**, `169233023192`, a copy of live v8 with the owner's v9 edits: the wording the owner listed is gone, a **90-day money-back guarantee** (refund, keep the bottle), **free shipping on every order**, the company block in the footer only, a star row that appears only with real reviews, and a yellow band that turns into a "featured in" logo band once real logos are added. **Preview:** https://1trtar-qv.myshopify.com/products/clean-pet-oral-care-spray?preview_theme_id=169233023192. Publishing waits for the owner's yes. See "Sales page v9" below |
+| v8 (live) | `169231024344`: the Vet Guidance card, the 8 signs, the goal photos, the factory paperwork and the emotional copy. Live since 2026-12-07. See "Sales page v8" below |
 | v5 | A copy of the v4 theme with: the brand footer, a laurel strip and laurel slide badge ("Xylitol-free formula"), a star rating that appears only once real reviews exist, a bigger ticker, Buy 1 / Buy 2 + Get 1 Free / Buy 3 + Get 2 Free in the picker, real photos for the 5 science steps and the 4 ingredients, the vet photo back in the experts section, a dog in the FAQ photo, review photos back (each marked "Illustrative photo"), the nose-pinch before photo, and Housueioae first in the comparison on every screen. |
-| **v6 (live)** | **Housueioae – v6 store-wide branding**, `169200320728`. The brand on the whole store: home page, ranges, every default product page, cart drawer, cart, search, pages and 404. The sales page renders exactly as on v5. Live since 2026-12-07 |
+| v6 | **Housueioae – v6 store-wide branding**, `169200320728`. The brand on the whole store. Live from 2026-12-07 07:09Z until v8; now unpublished, untouched |
 | **v7 store sales pages (on v6 and v8)** | Full sales pages for the other 7 products, in the spray page's 20-section order with their own Kie photos. They live on the v6 theme (and its v8 copy) as `product.clean-*` templates; **no product uses them yet** (assigning a template is a product change: owner's yes). Preview links in "Store sales pages (v7)" below |
-| **Roll back** | From v6: republish **Housueioae – v5 footer, laurel + real photos**, `169197207768` (unpublished, untouched). From v8 once published: republish v6 |
+| **Roll back** | From v8: republish v6 (`169200320728`). From v9 once published: republish v8 (`169231024344`), and send back the three policy texts in `build/policies_before_v9/` |
 | Older themes | Housueioae – v5 footer, laurel + real photos `169197207768` (live until v6), Housueioae – v4 story, gifts + subscribe `169196323032` (live until v5), Housueioae – carousel, kit + header `169194127576` (v3), Housueioae – buy-now buttons `169192325336`, Shrine + Housueioae sales page (preview) `169191014616` and Shrine 1.6.1 -clean `169094512856`, all unpublished |
 
 ## Find it in Shopify
@@ -147,7 +148,33 @@ All copy is in editable settings and blocks.
 
 **Layout, header and footer: `layout/hsx.liquid`.** Generated on the theme from `layout/theme.liquid` by `tools/make_hsx_layout.sh`: the only changes are `{% sections 'header-group' %}` becoming `{% sections 'hsx-header-group' %}` and (v5) `{% sections 'footer-group' %}` becoming `{% sections 'hsx-footer-group' %}`. The template sets `"layout": "hsx"`, so only this page gets the sales header and brand footer; the rest of the store keeps its own. The header is sticky (the announcement bar scrolls away, the logo row stays), its nav links scroll to the template sections, and it carries the hooks Shrine's cart drawer expects (`#cart-icon-bubble` inside `.header__icons`, with a `form[data-modal]`). That also fixes a JavaScript error the store's own header throws on every page.
 
-## Sales page v8 (unpublished)
+## Sales page v9 (unpublished)
+
+The owner's v9 brief, built on `169233023192`, a `themeDuplicate` of live v8. Screens: `screens/v9-*`. Preview: https://1trtar-qv.myshopify.com/products/clean-pet-oral-care-spray?preview_theme_id=169233023192
+
+| Asked | Shipped |
+|---|---|
+| Remove "Ships in 1–3 business days, then an estimated 10–20 business days in transit" (and say free shipping) | The buy box's first line reads **Free shipping on every order**; the offer's 3-step delivery timeline is off (`show_timeline`), and the FAQ and the shipping accordion start "Shipping is free on every order." Transit times stay in the FAQ and the facts table, because buyers still need them |
+| Remove "Expired", "A filing, not an approval", "Expired · other product" and the "Dates" lines | The 3 documents show no status chip and no dates. Each still names its issuer, real scope and reference, and the callout above them still says none of them is a certificate for this spray and two have expired (CLAIMS-CHECKLIST "v9") |
+| Remove "Supplier photo" and the "About these photos" note | Gone from view. The photos keep their "Before / The goal" labels and the heading **"Get there with your vet. Stay there with 10 seconds a day."**, and the lead says hardened tartar needs a professional cleaning. The alt text (for screen readers) still says supplier photo |
+| Remove the "Subscribe & save 20% is selected at the top of the page…" line and the urgency line | Both gone from the offer. The subscription terms stay in the buy-box accordion, the FAQ and checkout: the law on automatic renewals requires them before payment |
+| Company name and address on the sales page, not the footer | Gone from the support section and the facts table (its row is now "Talk to us"). The footer keeps the company block **exactly as you set it on the live theme**: "Website operator & payment processing entity: JANNISTER INTERNATION INC…" |
+| Remove the shipping-timeline section (image 1) | The offer's timeline block is off (above) |
+| Add the 90-day guarantee | Hero promise box, buy-box line, the guarantee section (seal **90**, "Try it for 90 days. Love the kisses, or get every cent back."), the FAQ and the returns accordion. Terms: email within 90 days of delivery for a full refund to the original payment method, no need to send the bottle back |
+| Featured-in logos in the yellow band (image 2) | `hsx-ticker` turns into a logo band ("As featured in" + scrolling logos, ink or original colours) **as soon as you add logo blocks** in Customize (Ticker → Add block → Logo: image, outlet name, link to the feature). With no logo blocks it stays the text ticker. Only outlets that really featured Housueioae |
+| Stars under the title (image 3) | `hsx-rating` above the title: stars, rating and count (e.g. "(1.2k reviews)"), and up to 5 round reviewer photos (`avatar_1`–`avatar_5` on the intro block). Fed only by the product's real review metafields, so **it shows nothing while the product has 0 reviews** |
+| (found) Support email broke mid-address | Support cards stack when they can't each be 340 px wide; email and phone stay on one line at 1440 and 390 px |
+| (kept, your answer) "Amazon review of" and "Illustrative photo" | Unchanged: they keep the category reviews from reading as reviews of this spray (FTC 16 CFR 465) |
+
+**Owner edits found on live and carried into v9.** After v8 went live you changed both footers in the editor: the company block now names JANNISTER INTERNATION INC (Los Angeles), and the sales footer lists Shopify's policy pages too. The sales-footer edit landed a minute after v9 was copied, so it was written to v9 as you left it. The rendered footer reads the same on live and on the v9 preview (compared in Chromium). The repo copies and `build/content.py` (`FOOTER_COMPANY`) follow it.
+
+**Policies.** `build/policies.py` builds the Refund policy (90-day guarantee on the spray by name, the store's standard terms for the other products), the Return Policy page (same text) and the Shipping Policy page (free standard shipping on every order). They are **not sent yet**: they go live in the same step as publishing v9, after checkout charges $0 shipping (Shopify's own rates only cover Hong Kong, so the US rate lives in the external checkout). The texts they replace are in `build/policies_before_v9/`.
+
+**Verify:** `node tools/verify_clean_pages.js --theme 169233023192 --spray-only --no-live --out <dir>`. It runs the v8 checks plus the v9 ones: none of the removed wording visible, offer without timeline or extra lines, the buy-box lines, the 90 seal, the support block without company, the footer company block and CLOUDSAIL nowhere, the announcement, no stars at 0 reviews, the band still text, email and phone on one line. Last run, 2026-12-07: passed at both widths, no JS errors. Against live v8 the same checks fail on every removed item (negative control).
+
+**Deploy record:** `theme/DEPLOYED.json` → `v9_spray` and `owner_edits_on_live`.
+
+## Sales page v8 (live)
 
 The owner's v8 brief, built on `169231024344`, a `themeDuplicate` of live v6 (the store brand and the v7 templates come along unchanged). Screens: `screens/v8-*`.
 
@@ -296,7 +323,11 @@ See ART-DIRECTION.md for how to generate the image first.
 
 ## Launch: owner decisions needed
 
-0. **Publish v8** (`169231024344`, preview link above): the v8 sales page. It is a copy of live v6 plus the spray files only, so nothing else on the store changes. Needs your explicit yes. To roll back, republish v6 (`169200320728`).
+0. **Publish v9** (`169233023192`, preview link above): a copy of live v8 plus the v9 spray files and your footer edit, so nothing else on the store changes. Needs your explicit yes. In the same step: (a) set **$0 shipping** in your checkout first, (b) then the Refund policy, Return Policy page and Shipping Policy page switch to the v9 texts. To roll back, republish v8 (`169231024344`) and send back `build/policies_before_v9/`.
+   - **Featured-in logos:** send the logos and the link to each real feature (article, episode, post); they go in as logo blocks and the yellow band switches by itself.
+   - **Stars:** install a review app (Judge.me, Loox, Okendo or Shopify Product Reviews). The star row and reviewer photos appear with the first real review.
+   - **Company name on other places:** your footers and policies now name JANNISTER INTERNATION INC. The 7 v7 templates (not on any product yet) still say "Who we are · HONGKONG CLOUDSAIL…" in their facts and support blocks, and the 4 bonus PDFs print CLOUDSAIL in their footer line. Say how they should read and they get updated. Also check the spelling "INTERNATION" (not "INTERNATIONAL") is the registered name.
+0. ~~Publish v8~~ **Done 2026-12-07** (published outside this repo's sessions).
 0. ~~Publish v6~~ **Done 2026-12-07 07:09Z.** (`169200320728`) It brings the brand to the whole store, leaves the sales page as it is, and **removes the invented star ratings that live v5 still shows on the other 7 products** (B1). To roll back, republish v5 (`169197207768`).
    - Optional, your call: publish the 4 range collections (Odor Removal, Stain Removal, Hair & Lint, Mold & Mildew) to the Online Store. Range links already work without this, through tag views. Once published, they get their own collection URLs and SEO.
    - The **Shipping Policy page** says "free standard shipping" over $45.98, but Shopify delivery has only a Hong Kong zone, so it can't be confirmed (CLAIMS-CHECKLIST). Place a US test checkout in Ouyify, then keep or change the page.

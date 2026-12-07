@@ -24,7 +24,7 @@ They don't know why you turn your face away. They just keep leaning in. A mint-f
 - **One 100 ml bottle ≈ one month** of once-daily use
 - **Free gifts with every order:** up to 3 guides and a mystery gift
 
-**Our promise:** damaged, leaking or wrong? Send a photo within 7 days of delivery and we'll make it right.
+**90-day money-back guarantee:** not happy for any reason? Email us within 90 days of delivery for a full refund. No need to send it back.
 
 Card on the first gallery slide (top-left, slide 1 only, closable): laurel [Vet Guidance] · **Vet associations agree:** daily home dental care counts. This is the 10-second version. · round icons: tooth, stethoscope, paw · link: See what AAHA & AVMA say (section 14). No laurel strip in the buy box.
 
@@ -48,9 +48,9 @@ The subscription terms (what renews, how often, cancel anytime) are shown by the
 CTA: **Add to cart**
 
 Under the button:
-- Ships in 1–3 business days, then an estimated 10–20 business days in transit
+- Free shipping on every order
 - Free digital gifts by email with every order
-- Arrived damaged, leaking or wrong? We'll make it right
+- 90-day money-back guarantee, no return needed
 - Questions before you buy? support@housueioae.com
 
 Accordions:
@@ -60,8 +60,8 @@ Accordions:
 
 100 ml / 3.38 fl oz. Fragrance of mint. Xylitol-free, no ethanol, paraben-free.
 - **How to use**: Once a day: gently lift your pet's lip and give 1–2 sprays along the teeth and gumline. Praise or reward. About 10 seconds. One bottle lasts about a month of typical once-daily use.
-- **Shipping & delivery**: Orders are processed in 1–3 business days, then take an estimated 10–20 business days in transit. We'll email you when your order ships.
-- **Returns & order issues**: If your order arrives damaged, leaking or incorrect, email support@housueioae.com within 7 days of delivery with your order number and a photo and we'll make it right with a replacement or a refund. Change-of-mind returns are not generally accepted, subject to your rights under applicable law.
+- **Shipping & delivery**: Shipping is free on every order. Orders are processed in 1–3 business days, then take an estimated 10–20 business days in transit. We'll email you when your order ships.
+- **90-day money-back guarantee**: Not happy for any reason? Email support@housueioae.com within 90 days of delivery with your order number and we'll refund the full price you paid to your original payment method. No need to send the bottle back. Arrived damaged, leaking or wrong? Send a photo and we'll replace it or refund you, whichever you prefer.
 
 Ticker: Once a day | About 10 seconds | Vet associations: daily care counts | Tea polyphenols | Lactobacillus ferment | Xylitol-free | Mint fresh | No brush, no rinse
 
@@ -191,10 +191,8 @@ _The goal for their teeth_
 
 Left: the crust and red gums that make a mouth sore. Right: the clean, pink, comfortable mouth every dog deserves. Hardened tartar like this needs a professional cleaning. What keeps the film from piling back up is what you do every day after.
 
-- Upper teeth and gums: **Before** hsx-v8-supplier-1-before.jpg → **The goal** hsx-v8-supplier-1-after.jpg [Supplier photo]
-- Lower teeth: **Before** hsx-v8-supplier-2-before.jpg → **The goal** hsx-v8-supplier-2-after.jpg [Supplier photo]
-
-**About these photos:** they come from our supplier and are shown to illustrate the goal, a clean mouth. They are not results of this spray and not our customers' dogs, the right-hand images look digitally cleaned up, and we can't verify how either was made. A spray can't remove hard tartar: that takes a vet cleaning.
+- Upper teeth and gums: **Before** hsx-v8-supplier-1-before.jpg → **The goal** hsx-v8-supplier-1-after.jpg
+- Lower teeth: **Before** hsx-v8-supplier-2-before.jpg → **The goal** hsx-v8-supplier-2-after.jpg
 
 CTA: **Keep the clean feeling every day**
 
@@ -253,7 +251,7 @@ _Formula facts_
 
 ### Nothing hidden. Read the label with us.
 
-Everything you'd want to check before a daily spray goes near your dog's mouth, and who you're buying from.
+Everything you'd want to check before a daily spray goes near your dog's mouth, and how to reach us.
 
 - **What it is**: Pet tooth cleaning spray · 100 ml / 3.38 fl oz
 - **Key ingredients**: Green-tea leaf extract (tea polyphenols) + Lactobacillus ferment lysate
@@ -261,8 +259,8 @@ Everything you'd want to check before a daily spray goes near your dog's mouth, 
 - **Ethanol and parabens**: None. Preserved with sodium benzoate
 - **Flavor**: Fragrance of mint (menthol + flavor)
 - **How long it lasts**: About 30 days of once-daily use
-- **Shipping**: 1–3 business days to process + an estimated 10–20 business days in transit
-- **Who we are**: HONGKONG CLOUDSAIL TECHNOLOGY CO., LIMITED · support@housueioae.com · +1 (507) 650-6299
+- **Shipping**: Free on every order · 1–3 business days to process + an estimated 10–20 business days in transit
+- **Talk to us**: support@housueioae.com · +1 (507) 650-6299
 
 Image: hsx-v4-formula-facts.jpg
 
@@ -271,9 +269,9 @@ _The factory paperwork_
 
 Plenty of pet products wear a row of seals. We'd rather show you the paperwork our supplier sent us for its factory, Guangzhou Haishi Biological Technology Co., Ltd., and say plainly what each document does and doesn't mean.
 
-- **ISO 22716 good manufacturing practices** [Expired] PONY Testing International Group. Registers the factory's cosmetics manufacturing practices for liquid products and creams; the listed scope includes mouthwash. Certificate K136165851 · Issued 6 Dec 2018 · valid until 5 Dec 2021 (scan: hsx-v8-doc-pony.jpg)
-- **Cosmetic establishment registration (Form 2511)** [A filing, not an approval] Filed under FDA's former Voluntary Cosmetic Registration Program. Notice that the factory filed a voluntary cosmetic establishment registration. In its own words it makes no other representations. It is not an FDA approval. Registration 1010147 · No date shown (scan: hsx-v8-doc-vcrp.jpg)
-- **CE certificate of compliance** [Expired · other product] ECM (Ente Certificazione Macchine). Covers the factory's hand sanitizer against EN 1499 and EN 1500. It does not cover this spray. Product: hand sanitizer · Issued 30 Mar 2020 · expiry 29 Mar 2025 (scan: hsx-v8-doc-ecm.jpg)
+- **ISO 22716 good manufacturing practices** PONY Testing International Group. Registers the factory's cosmetics manufacturing practices for liquid products and creams; the listed scope includes mouthwash. Certificate K136165851 (scan: hsx-v8-doc-pony.jpg)
+- **Cosmetic establishment registration (Form 2511)** Filed under FDA's former Voluntary Cosmetic Registration Program. Notice that the factory filed a voluntary cosmetic establishment registration. In its own words it makes no other representations. It is not an FDA approval. Registration 1010147 (scan: hsx-v8-doc-vcrp.jpg)
+- **CE certificate of compliance** ECM (Ente Certificazione Macchine). Covers the factory's hand sanitizer against EN 1499 and EN 1500. It does not cover this spray. Product: hand sanitizer (scan: hsx-v8-doc-ecm.jpg)
 
 **The honest summary:** none of these is a certificate for this spray, and two have expired. What we stand behind is on this page: every ingredient, how to use it, what it can't do, and a real person at support@housueioae.com if you want to ask anything before you order.
 
@@ -351,25 +349,19 @@ One bottle covers about a month of once-daily use. Bundles bring the daily cost 
 - **Buy 2, get 1 free** [3-month routine] · 3 bottles · about 3 months · $59.98 (was $112.47) · about $0.67/day · Covers about 3 months; Your next bottle is home before the last runs out · Free: Method + Kiss Test Tracker + Vet-Visit Ready Card · button: Get the 3-month routine
 - **Buy 3, get 2 free** [Best value] · 5 bottles · about 5 months · $89.97 (was $187.45) · about $0.60/day · Covers about 5 months, or two dogs for about 10 weeks; Lowest price per bottle · Free: all 3 guides + the mystery gift (digital) · button: Get 5 bottles
 
-**Subscribe & save 20%** is selected at the top of the page: the same order every 30 days, skip or cancel anytime. Prefer a one-time order? Untick it above.
-
-Timeline: Order today → Ships in 1–3 business days → Arrives in about 10–20 business days (the page shows the estimated dates).
-
-**Plan ahead:** delivery takes a few weeks, so the 3-month routine means your next bottle is already home before the first one runs out. No gap in the routine, no week of stinky kisses.
-
 ## 20. Our promise (real policy)
-Seal: Promises we keep
-_Our promise_
+Seal: 90 Day money-back guarantee
+_Our 90-day guarantee_
 
-### Two promises we'll actually keep.
+### Try it for 90 days. Love the kisses, or get every cent back.
 
-Plenty of brands bury their promises in small print. We'd rather make two we can keep every single time, and tell you plainly what they cover.
+Give the 10-second routine a real chance: three months of close-up cuddles. If it isn't for you, for any reason, you get a full refund. No need to send the bottle back, no forms, no hoops.
 
 Not sure it's right for your pet? Ask us before you order. We'll give you an honest answer, even if that answer is "not this one."
 
-- **The Make-It-Right Promise** Arrives damaged, leaking or wrong? Email a photo within 7 days of delivery and we'll make it right with a replacement or a refund.
+- **The 90-Day Money-Back Guarantee** Email support@housueioae.com within 90 days of delivery with your order number and we'll refund the full price you paid to your original payment method. Keep the bottle.
+- **The Make-It-Right Promise** Arrives damaged, leaking or wrong? Email a photo and we'll send a replacement or refund you, whichever you prefer.
 - **The No-Fight Help Promise** Dog won't take the spray? Email support@housueioae.com and tell us what happens at spray time. We'll coach you through the No-Fight Method, one-on-one.
-- **Questions first?** Real answers at support@housueioae.com or +1 (507) 650-6299.
 
 ## 21. Why today
 _What's actually scarce_
@@ -421,7 +413,7 @@ It's selected for you at the top of the page: 20% off, and the same order (1, 3 
 Fair question. You're paying for a named daily formula (tea polyphenols plus a Lactobacillus ferment) with every ingredient listed on this page, a 100 ml bottle sized for a month of daily use, free guides, and a real team behind it. With bundles and Subscribe & save, it comes to about 48–80 cents a day.
 
 **How long does shipping take?**
-Orders are processed in 1–3 business days, then take an estimated 10–20 business days in transit. We'll email you when your order ships. If you don't want a gap in the routine, the 3-month routine keeps a bottle ready.
+Shipping is free on every order. Orders are processed in 1–3 business days, then take an estimated 10–20 business days in transit. We'll email you when your order ships. If you don't want a gap in the routine, the 3-month routine keeps a bottle ready.
 
 **What are the free gifts and the mystery gift?**
 Every order includes The No-Fight Spray Method, a 14-day plan for dogs who resist. The 3-bottle routine adds the 30-Day Kiss Test Tracker and the Vet-Visit Ready Card. The 5-bottle routine adds a mystery gift too. They're all digital PDFs, sent by email after you order.
@@ -429,8 +421,8 @@ Every order includes The No-Fight Spray Method, a 14-day plan for dogs who resis
 **My dog won't take the spray. Now what?**
 Start with the No-Fight Spray Method that comes with your order: it goes from sniffing the bottle to the full ritual in small, rewarded steps. Still stuck? Email support@housueioae.com with your dog's age and what happens at spray time, and we'll help you one-on-one. If your dog seems unwell after a spray, stop and call your vet.
 
-**What if my order arrives damaged or wrong?**
-Email support@housueioae.com within 7 days of delivery with your order number and a photo and we'll make it right. Change-of-mind returns are not generally accepted, subject to your rights under applicable law.
+**What's the 90-day money-back guarantee?**
+Not happy for any reason? Email support@housueioae.com within 90 days of delivery with your order number and we'll refund the full price you paid to your original payment method. You don't need to send the bottle back. On Subscribe & save, each delivery has its own 90 days. If an order arrives damaged, leaking or wrong, send a photo and we'll replace it or refund you.
 
 ## 23. Customer service
 _Real people, real answers_
@@ -441,7 +433,6 @@ Email or call and a real person on our team will help: before you order, while i
 
 - Email: support@housueioae.com
 - Phone: +1 (507) 650-6299
-- HONGKONG CLOUDSAIL TECHNOLOGY CO., LIMITED, ROOM22, 11/F, CHINA UNITED PLAZA, 1008 TAI NAN WEST STREET, LAI CHI KOK, HONG KONG
 
 CTA: **Back to the offer**
 
@@ -450,5 +441,5 @@ Yellow band: **Kissable breath in 10 seconds a day. Without the brushing fight.*
 
 Tagline: A mint-fresh daily spray for the dogs who won't sit still for a brush, and the people who want to be close to them again.
 Fact badges: Xylitol-free · No brush, no rinse · About 10 seconds a day
-Columns: On this page (Why it works, How to use, Us vs. the usual fixes, Reviews, Free gifts, FAQ), Help (the store's footer menu and policy pages), Talk to a real person (support@housueioae.com, +1 (507) 650-6299; Before you order, while it's on the way, or once the spray is part of your routine. HONGKONG CLOUDSAIL TECHNOLOGY CO., LIMITED, ROOM22, 11/F, CHINA UNITED PLAZA, 1008 TAI NAN WEST STREET, LAI CHI KOK, HONG KONG).
+Columns: On this page (Why it works, How to use, Us vs. the usual fixes, Reviews, Free gifts, FAQ), Help (the store's footer menu and policy pages), Talk to a real person (support@housueioae.com, +1 (507) 650-6299; Before you order, while it's on the way, or once the spray is part of your routine.). Company block: Website operator & payment processing entity: JANNISTER INTERNATION INC · 3154 GLENDALE BLVD STE 1097, LOS ANGELES, CA 90039 · Company email: service@jannister.com · Company phone: (+1)209 790 0039.
 Bottom row: © year and store name, payment icons.

@@ -21,8 +21,10 @@ STORE = C.STORE
 CDN = C.CDN
 SUPPORT_EMAIL = C.SUPPORT_EMAIL
 SUPPORT_PHONE = C.SUPPORT_PHONE
-COMPANY = C.COMPANY
-ADDRESS = C.ADDRESS
+# As deployed in v7. The owner moved the store to JANNISTER INTERNATION INC on 2026-12-07 (footers and policies);
+# these unassigned templates still name the earlier entity until the owner says how they should read (README, v9).
+COMPANY = C.PREVIOUS_COMPANY
+ADDRESS = C.PREVIOUS_ADDRESS
 PRICE = 29.99
 MAIL = f'<a href="mailto:{SUPPORT_EMAIL}">{SUPPORT_EMAIL}</a>'
 

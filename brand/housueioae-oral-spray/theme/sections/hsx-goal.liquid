@@ -1,6 +1,6 @@
 {%- comment -%}
-  The goal for their teeth (v8). Pairs of photos labelled "Before" and "The goal", each with a chip that says where the
-  photo comes from, and a disclosure under them. Built for supplier images that are not results of the product.
+  The goal for their teeth (v8). Pairs of photos labelled "Before" and "The goal", with an optional chip that says where the
+  photos come from and an optional note under them. Built for supplier images that are not results of the product.
 {%- endcomment -%}
 {{ 'hsx-pdp.css' | asset_url | stylesheet_tag }}
 {%- assign s = section.settings -%}
@@ -56,7 +56,7 @@
     { "type": "inline_richtext", "id": "lead", "label": "Lead line" },
     { "type": "text", "id": "before_label", "label": "Left label", "default": "Before" },
     { "type": "text", "id": "after_label", "label": "Right label", "default": "The goal", "info": "Say \"After\" only for real results of this product." },
-    { "type": "text", "id": "chip", "label": "Where the photos come from", "default": "Supplier photo" },
+    { "type": "text", "id": "chip", "label": "Where the photos come from", "info": "Optional chip on each pair, e.g. Supplier photo." },
     { "type": "richtext", "id": "disclosure", "label": "About these photos", "info": "Say who took them, that they are not results of this product, and what the product can't do." },
     { "type": "text", "id": "cta_label", "label": "Button label" },
     { "type": "text", "id": "cta_link", "label": "Button link", "default": "#hsx-buy" }

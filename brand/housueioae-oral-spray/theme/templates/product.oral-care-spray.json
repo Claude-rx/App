@@ -13,7 +13,7 @@
             "headline": "Kissable breath in 10 seconds a day. <em>Without the brushing fight.</em>",
             "as_h1": true,
             "summary": "<p>They don't know why you turn your face away. They just keep leaning in. A mint-fresh, 10-second daily spray with green-tea polyphenols and a Lactobacillus ferment, so the next kiss is one you lean into too.</p>",
-            "promise": "<strong>Our promise:</strong> damaged, leaking or wrong? Send a photo within 7 days of delivery and we'll make it right.",
+            "promise": "<strong>90-day money-back guarantee:</strong> not happy for any reason? Email us within 90 days of delivery for a full refund. No need to send it back.",
             "card_label": "Vet|Guidance",
             "card_text": "<strong>Vet associations agree:</strong> daily home dental care counts. <em>This is the 10-second version.</em>",
             "card_link_label": "See what AAHA & AVMA say",
@@ -104,9 +104,9 @@
         "hsx_assurance": {
           "type": "hsx-pdp-assurance",
           "settings": {
-            "line_1": "Ships in 1–3 business days, then an estimated 10–20 business days in transit",
+            "line_1": "Free shipping on every order",
             "line_4": "Free digital gifts by email with every order",
-            "line_2": "Arrived damaged, leaking or wrong? We'll make it right",
+            "line_2": "90-day money-back guarantee, no return needed",
             "line_3": "Questions before you buy? <a href=\"mailto:support@housueioae.com\">support@housueioae.com</a>"
           },
           "blocks": {}
@@ -163,7 +163,7 @@
           "type": "collapsible-row",
           "settings": {
             "heading": "Shipping & delivery",
-            "content": "<p>Orders are processed in 1–3 business days, then take an estimated 10–20 business days in transit. We'll email you when your order ships.</p>",
+            "content": "<p>Shipping is free on every order. Orders are processed in 1–3 business days, then take an estimated 10–20 business days in transit. We'll email you when your order ships.</p>",
             "open": false,
             "heading_size": "medium",
             "border_type": "bottom",
@@ -174,8 +174,8 @@
         "hsx_row_6": {
           "type": "collapsible-row",
           "settings": {
-            "heading": "Returns & order issues",
-            "content": "<p>If your order arrives damaged, leaking or incorrect, email <a href=\"mailto:support@housueioae.com\">support@housueioae.com</a> within 7 days of delivery with your order number and a photo and we'll make it right with a replacement or a refund. Change-of-mind returns are not generally accepted, subject to your rights under applicable law.</p>",
+            "heading": "90-day money-back guarantee",
+            "content": "<p>Not happy for any reason? Email <a href=\"mailto:support@housueioae.com\">support@housueioae.com</a> within 90 days of delivery with your order number and we'll refund the full price you paid to your original payment method. No need to send the bottle back. Arrived damaged, leaking or wrong? Send a photo and we'll replace it or refund you, whichever you prefer.</p>",
             "open": false,
             "heading_size": "medium",
             "border_type": "bottom",
@@ -713,8 +713,8 @@
         "lead": "Left: the crust and red gums that make a mouth sore. Right: the clean, pink, comfortable mouth every dog deserves. Hardened tartar like this needs a professional cleaning. What keeps the film from piling back up is what you do every day after.",
         "before_label": "Before",
         "after_label": "The goal",
-        "chip": "Supplier photo",
-        "disclosure": "<p><strong>About these photos:</strong> they come from our supplier and are shown to illustrate the goal, a clean mouth. They are not results of this spray and not our customers' dogs, the right-hand images look digitally cleaned up, and we can't verify how either was made. A spray can't remove hard tartar: that takes a vet cleaning.</p>",
+        "chip": "",
+        "disclosure": "",
         "cta_label": "Keep the clean feeling every day",
         "cta_link": "#hsx-buy"
       }
@@ -959,14 +959,14 @@
           "type": "fact",
           "settings": {
             "label": "Shipping",
-            "value": "1–3 business days to process + an estimated 10–20 business days in transit"
+            "value": "Free on every order · 1–3 business days to process + an estimated 10–20 business days in transit"
           }
         },
         "fact_8": {
           "type": "fact",
           "settings": {
-            "label": "Who we are",
-            "value": "HONGKONG CLOUDSAIL TECHNOLOGY CO., LIMITED · support@housueioae.com · +1 (507) 650-6299"
+            "label": "Talk to us",
+            "value": "support@housueioae.com · +1 (507) 650-6299"
           }
         }
       },
@@ -985,7 +985,7 @@
         "image": "shopify://shop_images/hsx-v4-formula-facts.jpg",
         "eyebrow": "Formula facts",
         "heading": "Nothing hidden. <em>Read the label with us.</em>",
-        "lead": "Everything you'd want to check before a daily spray goes near your dog's mouth, and who you're buying from."
+        "lead": "Everything you'd want to check before a daily spray goes near your dog's mouth, and how to reach us."
       }
     },
     "s15_docs": {
@@ -999,8 +999,8 @@
             "issuer": "PONY Testing International Group",
             "scope": "Registers the factory's cosmetics manufacturing practices for liquid products and creams; the listed scope includes mouthwash.",
             "ref": "Certificate K136165851",
-            "dates": "Issued 6 Dec 2018 · valid until 5 Dec 2021",
-            "status": "Expired",
+            "dates": "",
+            "status": "",
             "kind": "expired"
           }
         },
@@ -1012,8 +1012,8 @@
             "issuer": "Filed under FDA's former Voluntary Cosmetic Registration Program",
             "scope": "Notice that the factory filed a voluntary cosmetic establishment registration. In its own words it makes no other representations. It is not an FDA approval.",
             "ref": "Registration 1010147",
-            "dates": "No date shown",
-            "status": "A filing, not an approval",
+            "dates": "",
+            "status": "",
             "kind": "info"
           }
         },
@@ -1025,8 +1025,8 @@
             "issuer": "ECM (Ente Certificazione Macchine)",
             "scope": "Covers the factory's hand sanitizer against EN 1499 and EN 1500. It does not cover this spray.",
             "ref": "Product: hand sanitizer",
-            "dates": "Issued 30 Mar 2020 · expiry 29 Mar 2025",
-            "status": "Expired · other product",
+            "dates": "",
+            "status": "",
             "kind": "expired"
           }
         }
@@ -1485,7 +1485,8 @@
         "eyebrow": "Choose your routine",
         "heading": "Start tonight's <em>kiss test.</em>",
         "lead": "One bottle covers about a month of once-daily use. Bundles bring the daily cost down, and Subscribe & save takes 20% off on top.",
-        "subscription_line": "<p><strong>Subscribe & save 20%</strong> is selected at the top of the page: the same order every 30 days, skip or cancel anytime. Prefer a one-time order? <a href=\"#hsx-buy\">Untick it above</a>.</p>",
+        "subscription_line": "",
+        "show_timeline": false,
         "processing_min": 1,
         "processing_max": 3,
         "transit_min": 10,
@@ -1494,7 +1495,7 @@
         "step_1_text": "Pick your routine and check out securely.",
         "step_2_text": "We pack and dispatch your order.",
         "step_3_text": "Estimated delivery window after dispatch.",
-        "urgency": "<p><strong>Plan ahead:</strong> delivery takes a few weeks, so the 3-month routine means your next bottle is already home before the first one runs out. No gap in the routine, no week of stinky kisses.</p>"
+        "urgency": ""
       }
     },
     "s20_promise": {
@@ -1503,22 +1504,22 @@
         "point_1": {
           "type": "point",
           "settings": {
-            "title": "The Make-It-Right Promise",
-            "text": "Arrives damaged, leaking or wrong? Email a photo within 7 days of delivery and we'll make it right with a replacement or a refund."
+            "title": "The 90-Day Money-Back Guarantee",
+            "text": "Email support@housueioae.com within 90 days of delivery with your order number and we'll refund the full price you paid to your original payment method. Keep the bottle."
           }
         },
         "point_2": {
           "type": "point",
           "settings": {
-            "title": "The No-Fight Help Promise",
-            "text": "Dog won't take the spray? Email support@housueioae.com and tell us what happens at spray time. We'll coach you through the No-Fight Method, one-on-one."
+            "title": "The Make-It-Right Promise",
+            "text": "Arrives damaged, leaking or wrong? Email a photo and we'll send a replacement or refund you, whichever you prefer."
           }
         },
         "point_3": {
           "type": "point",
           "settings": {
-            "title": "Questions first?",
-            "text": "Real answers at support@housueioae.com or +1 (507) 650-6299."
+            "title": "The No-Fight Help Promise",
+            "text": "Dog won't take the spray? Email support@housueioae.com and tell us what happens at spray time. We'll coach you through the No-Fight Method, one-on-one."
           }
         }
       },
@@ -1529,10 +1530,11 @@
       ],
       "settings": {
         "scheme": "yellow",
-        "seal_text": "Promises we keep",
-        "eyebrow": "Our promise",
-        "heading": "Two promises we'll <em>actually keep.</em>",
-        "body": "<p>Plenty of brands bury their promises in small print. We'd rather make two we can keep every single time, and tell you plainly what they cover.</p><p>Not sure it's right for your pet? Ask us before you order. We'll give you an honest answer, even if that answer is \"not this one.\"</p>"
+        "seal_number": "90",
+        "seal_text": "Day money-back guarantee",
+        "eyebrow": "Our 90-day guarantee",
+        "heading": "Try it for 90 days. <em>Love the kisses, or get every cent back.</em>",
+        "body": "<p>Give the 10-second routine a real chance: three months of close-up cuddles. If it isn't for you, for any reason, you get a full refund. No need to send the bottle back, no forms, no hoops.</p><p>Not sure it's right for your pet? Ask us before you order. We'll give you an honest answer, even if that answer is \"not this one.\"</p>"
       }
     },
     "s21_scarcity": {
@@ -1630,7 +1632,7 @@
           "type": "question",
           "settings": {
             "question": "How long does shipping take?",
-            "answer": "<p>Orders are processed in 1–3 business days, then take an estimated 10–20 business days in transit. We'll email you when your order ships. If you don't want a gap in the routine, the 3-month routine keeps a bottle ready.</p>"
+            "answer": "<p>Shipping is free on every order. Orders are processed in 1–3 business days, then take an estimated 10–20 business days in transit. We'll email you when your order ships. If you don't want a gap in the routine, the 3-month routine keeps a bottle ready.</p>"
           }
         },
         "q_12": {
@@ -1650,8 +1652,8 @@
         "q_14": {
           "type": "question",
           "settings": {
-            "question": "What if my order arrives damaged or wrong?",
-            "answer": "<p>Email <a href=\"mailto:support@housueioae.com\">support@housueioae.com</a> within 7 days of delivery with your order number and a photo and we'll make it right. Change-of-mind returns are not generally accepted, subject to your rights under applicable law.</p>"
+            "question": "What's the 90-day money-back guarantee?",
+            "answer": "<p>Not happy for any reason? Email <a href=\"mailto:support@housueioae.com\">support@housueioae.com</a> within 90 days of delivery with your order number and we'll refund the full price you paid to your original payment method. You don't need to send the bottle back. On Subscribe & save, each delivery has its own 90 days. If an order arrives damaged, leaking or wrong, send a photo and we'll replace it or refund you.</p>"
           }
         }
       },
@@ -1695,7 +1697,7 @@
         "phone": "+1 (507) 650-6299",
         "cta_label": "Back to the offer",
         "cta_link": "#hsx-buy",
-        "legal": "<p>HONGKONG CLOUDSAIL TECHNOLOGY CO., LIMITED<br>ROOM22, 11/F, CHINA UNITED PLAZA, 1008 TAI NAN WEST STREET, LAI CHI KOK, HONG KONG</p>"
+        "legal": ""
       }
     }
   },

@@ -5,11 +5,16 @@
  * usage: node tools/verify_clean_pages.js [--theme 169200320728] [--out DIR] [--only lint-filter,frog-roller]
  *                                         [--gap 8000] [--no-cart] [--no-spray] [--spray-only] [--no-live]
  *
- * The spray page (v8) on the preview, at 1440 and 390 px: the common checks below, plus the slide-1 card (coded, on
- * slide 1 only, closes and stays closed), no laurel strip in the buy column, 8 sign cards (1 daily care, 7 call your
- * vet), 2 goal pairs labelled "Before" / "The goal" with a supplier chip, 3 documents whose full-size links answer
- * with an image, and the card's link landing on the AAHA / AVMA section. --spray-only skips the 7 store pages;
- * --no-live skips the live spray load (it shows the published theme, which may be a version behind the repo).
+ * The spray page (v8 + v9) on the preview, at 1440 and 390 px: the common checks below, plus the slide-1 card (coded,
+ * on slide 1 only, closes and stays closed), no laurel strip in the buy column, 8 sign cards (1 daily care, 7 call your
+ * vet), 2 goal pairs labelled "Before" / "The goal" with no chip, 3 documents with no status chip or dates whose
+ * full-size links answer with an image, and the card's link landing on the AAHA / AVMA section. v9: none of the
+ * wording the owner removed is visible, the offer has no delivery timeline, subscription line or urgency line, the
+ * buy box leads with free shipping and the 90-day guarantee, the guarantee seal reads 90, the company name and
+ * address show in the footer only (the owner's JANNISTER block; CLOUDSAIL nowhere), the announcement says free shipping on every order, no star row renders while the
+ * product has no reviews, and the yellow band stays text until real "featured in" logos are added.
+ * --spray-only skips the 7 store pages; --no-live skips the live spray load (it shows the published theme, which may
+ * be a version behind the repo).
  *
  * For every page in build/clean/pages.json, at 390 px (phone) and 1440 px (desktop):
  *   - the preview theme is the one rendering (Shopify.theme.id) and the page is the product's own template
@@ -65,9 +70,21 @@ const BANNED = [
   [/best[- ]?sell(er|ing)/i, 'best seller'],
   [/\b\d(\.\d)?\s*(\/|out of)\s*5\b/i, 'rating figure'],
   [/\b\d[\d,.]*\s*k?\+?\s+(sold|happy customers|customers|reviews|orders)\b/i, 'sales or review count'],
-  [/money[- ]back/i, 'money-back promise'],
-  [/free shipping/i, 'free-shipping claim'],
+  [/money[- ]back/i, 'money-back promise (the 90-day guarantee covers the spray only)'],
+  [/free shipping(?! on every order)/i, 'free-shipping claim other than the policy (free on every order, v9)'],
   [/Liquid error|Translation missing/i, 'template error'],
+];
+// The spray page carries the 90-day money-back guarantee (Refund Policy, v9): only that exact promise is allowed.
+const SPRAY_BANNED = BANNED.filter(([re]) => !/money/.test(re.source)).concat([
+  [/(?<!90-day )money[- ]back(?! guarantee)/i, 'money-back promise other than the 90-day guarantee'],
+  [/\b(?!90\b)\d+[- ]day (money[- ]back|guarantee)/i, 'guarantee length other than 90 days'],
+  [/risk[- ]free/i, 'risk-free claim'],
+]);
+// Wording the owner asked to remove from the spray page in v9 (visible text; the footer keeps the company details).
+const V9_REMOVED = [
+  /Ships in 1–3 business days, then/, /\bExpired\b/, /Supplier photo/, /About these photos/, /A filing, not an approval/,
+  /\bDates\b/, /Issued \d+ \w+ \d{4}/, /No date shown/, /Subscribe & save 20% is selected at the top of the page/,
+  /CLOUDSAIL/, /CHINA UNITED PLAZA/,
 ];
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -107,7 +124,7 @@ function sectionOrder(templateFile) {
 }
 
 // Checks shared by the store pages and the spray page.
-async function common(page, expectOrder) {
+async function common(page, expectOrder, bannedList = BANNED) {
   return page.evaluate(({ expectOrder, banned }) => {
     const out = { fails: [], notes: [] };
     const themeId = window.Shopify && Shopify.theme && String(Shopify.theme.id);
@@ -143,7 +160,7 @@ async function common(page, expectOrder) {
       if (s.color === s.backgroundColor) out.fails.push(`"${out.pill.text}" badge is unreadable: text and background are both ${s.color} ${JSON.stringify(out.pill.vars)} ${out.pill.schemes.join(' < ')}`);
     }
     return out;
-  }, { expectOrder, banned: BANNED.map(([re, why]) => [re.source, re.flags, why]) }).then(async out => {
+  }, { expectOrder, banned: bannedList.map(([re, why]) => [re.source, re.flags, why]) }).then(async out => {
     // Images not loaded yet (lazy, off-screen in a carousel) are fetched directly: each must answer 200 with an image.
     const urls = [...new Set([...out.decodeFailed, ...out.notLoaded])];
     const bad = await page.evaluate(async urls => {
@@ -310,8 +327,8 @@ async function storePage(browser, p, vp, doCart) {
   return r;
 }
 
-// v8 parts of the spray page: the slide-1 card and the three new sections.
-async function sprayV8(page, r, vp) {
+// v8 and v9 parts of the spray page: the slide-1 card, the three v8 sections and the owner's v9 edits.
+async function sprayChecks(page, r, vp) {
   const tag = `spray-${vp.width}`;
   const facts = await page.evaluate(() => {
     const q = s => document.querySelector(s);
@@ -332,7 +349,7 @@ async function sprayV8(page, r, vp) {
       pairs: pairs.length, labels: [...document.querySelectorAll('.hsx-goal__label')].map(e => e.textContent.trim()),
       chips: [...document.querySelectorAll('.hsx-goal__chip')].map(e => e.textContent.trim()),
       docs: docs.length, docLinks: docs.map(d => (d.querySelector('.hsx-doc__scan a') || {}).href).filter(Boolean),
-      docStatus: docs.map(d => (d.querySelector('.hsx-doc__status') || {}).textContent),
+      docStatus: docs.map(d => (d.querySelector('.hsx-doc__status') || {}).textContent || ''),
       link: card && (card.querySelector('.hsx-gcard__link') || {}).getAttribute('href'),
     };
   });
@@ -345,9 +362,10 @@ async function sprayV8(page, r, vp) {
   if (vp.width < 750 && !facts.counterHidden) r.fails.push('slide counter shows under the card on a phone');
   if (facts.proofstrip) r.fails.push('the "Xylitol-free formula" strip is still in the buy column');
   if (facts.signs !== 8 || JSON.stringify(facts.daily) !== '["Bad breath"]' || facts.vetChips !== 7) r.fails.push(`signs ${facts.signs}, daily ${JSON.stringify(facts.daily)}, vet chips ${facts.vetChips}`);
-  if (facts.pairs !== 2 || facts.labels.join('|') !== 'Before|The goal|Before|The goal' || facts.chips.join('|') !== 'Supplier photo|Supplier photo') r.fails.push(`goal photos ${facts.pairs} ${facts.labels.join('|')} ${facts.chips.join('|')}`);
+  if (facts.pairs !== 2 || facts.labels.join('|') !== 'Before|The goal|Before|The goal' || facts.chips.length) r.fails.push(`goal photos ${facts.pairs} ${facts.labels.join('|')} chips: ${facts.chips.join('|')}`);
+  if (facts.docStatus.some(Boolean)) r.fails.push(`document status chips still show: ${facts.docStatus.join(' / ')}`);
   if (facts.docs !== 3 || facts.docLinks.length !== 3) r.fails.push(`documents ${facts.docs}, full-size links ${facts.docLinks.length}`);
-  r.notes.push(`card ${facts.cardH}px tall; docs ${facts.docStatus.join(' / ')}`);
+  r.notes.push(`card ${facts.cardH}px tall; 3 documents, no status chips or dates`);
   const badDocs = await page.evaluate(async urls => {
     const out = [];
     for (const u of urls) { const x = await fetch(u, { cache: 'no-store' }).catch(() => null); if (!(x && x.ok && /^image\//.test(x.headers.get('content-type') || ''))) out.push(u); }
@@ -378,11 +396,60 @@ async function sprayV8(page, r, vp) {
   await visit(page, page.url());
   if (!(await page.evaluate(() => document.querySelector('[data-hsx-gcard]').hidden))) r.fails.push('a closed card comes back on reload in the same visit');
   else r.notes.push('card: shows on slide 1, steps aside on slide 2, closes and stays closed for the visit');
-  for (const key of ['s06_signs', 's11_goal', 's15_docs']) {
+  await sprayV9(page, r, vp);
+  for (const key of ['s06_signs', 's11_goal', 's15_docs', 's19_offer', 's20_promise', 's23_support']) {
     const el = await page.$(`[id$="__${key}"]`);
     if (el) await el.screenshot({ path: path.join(OUT, `${tag}-${key}.jpg`), type: 'jpeg', quality: 70 });
     else r.fails.push(`section ${key} not on the page`);
   }
+}
+
+// v9: the owner's removals and additions (README "Sales page v9").
+async function sprayV9(page, r, vp) {
+  const f = await page.evaluate(removed => {
+    const q = s => document.querySelector(s);
+    const main = q('main') || q('#MainContent');
+    const sec = key => q(`[id$="__${key}"]`);
+    const txt = e => (e ? e.innerText.replace(/\s+/g, ' ').trim() : '');
+    const vis = e => { if (!e) return false; const b = e.getBoundingClientRect(); return b.width > 0 && b.height > 0 && getComputedStyle(e).display !== 'none'; };
+    const offer = sec('s19_offer'), promise = sec('s20_promise'), support = sec('s23_support');
+    const footer = q('footer.hsx-ftr');
+    const hdr = q('.hsx-hdr') || q('[id*="hsx_header"]') || q('header');
+    const mainText = txt(main);
+    return {
+      removedHits: removed.map(([src, flags]) => { const m = new RegExp(src, flags).exec(mainText); return m ? mainText.slice(Math.max(0, m.index - 40), m.index + m[0].length + 40) : null; }).filter(Boolean),
+      ship: offer ? offer.querySelectorAll('.hsx-ship').length : -1,
+      sublines: offer ? [...offer.querySelectorAll('.hsx-subline')].map(txt) : null,
+      assure: [...document.querySelectorAll('.hsx-assure__row')].filter(vis).map(txt),
+      seal: promise ? txt(promise.querySelector('.hsx-seal__num')) : null,
+      promiseHead: promise ? txt(promise.querySelector('h2')) : '',
+      legal: support ? support.querySelectorAll('.hsx-legal').length : -1,
+      footerCompany: txt(footer && footer.querySelector('.hsx-ftr__legal')),
+      cloudsailAnywhere: /CLOUDSAIL|CHINA UNITED PLAZA/.test(document.body.innerText),
+      announce: txt(hdr),
+      ratings: [...document.querySelectorAll('.hsx-rating')].filter(vis).length,
+      feat: document.querySelectorAll('.hsx-feat').length,
+      tickerItems: document.querySelectorAll('.hsx-ticker__item').length,
+      // each support value (email, phone) on one line: its box is no taller than 1.5 lines
+      helpLines: [...(support ? support.querySelectorAll('.hsx-help__v') : [])].map(e => Math.round(e.getBoundingClientRect().height / parseFloat(getComputedStyle(e).lineHeight))),
+    };
+  }, V9_REMOVED.map(re => [re.source, re.flags]));
+  r.v9 = f;
+  if (f.removedHits.length) r.fails.push(`removed wording still visible: ${f.removedHits.map(h => `"…${h}…"`).join(' , ')}`);
+  if (f.ship !== 0) r.fails.push(`the delivery timeline still shows in the offer (${f.ship})`);
+  if (!f.sublines || f.sublines.length) r.fails.push(`offer lines still show: ${JSON.stringify(f.sublines)}`);
+  if (f.assure[0] !== 'Free shipping on every order' || !f.assure.some(t => /^90-day money-back guarantee/.test(t))) r.fails.push(`buy-box lines: ${JSON.stringify(f.assure)}`);
+  if (f.seal !== '90') r.fails.push(`guarantee seal reads "${f.seal}", expected 90`);
+  if (!/90 days/.test(f.promiseHead)) r.fails.push(`guarantee heading: ${f.promiseHead}`);
+  if (f.legal !== 0) r.fails.push('company name and address still show in the support section');
+  // The owner's company block (build/content.py FOOTER_COMPANY), set on the live theme on 2026-12-07.
+  if (!/JANNISTER INTERNATION INC/.test(f.footerCompany) || !/3154 GLENDALE BLVD/.test(f.footerCompany)) r.fails.push(`footer company block: "${f.footerCompany}"`);
+  if (f.cloudsailAnywhere) r.fails.push('the previous company (CLOUDSAIL, Hong Kong) still shows on the page');
+  if (!/Free shipping on every order/.test(f.announce)) r.fails.push(`announcement: ${f.announce.slice(0, 120)}`);
+  if (!f.helpLines.length || f.helpLines.some(n => n > 1)) r.fails.push(`support email / phone wrap onto ${JSON.stringify(f.helpLines)} lines`);
+  if (f.ratings) r.fails.push(`${f.ratings} star row(s) render, but the product has no reviews yet`);
+  if (f.feat || !f.tickerItems) r.fails.push(`yellow band: ${f.feat} featured-logo band(s), ${f.tickerItems} ticker items (expected text until real logos are added)`);
+  if (!r.fails.length) r.notes.push(`v9: removed wording gone; offer without timeline; buy box "${f.assure.slice(0, 2).join('" + "')}"; seal 90; company in footer only; no stars at 0 reviews; band stays text`);
 }
 
 async function sprayPage(browser, vp, preview) {
@@ -396,10 +463,10 @@ async function sprayPage(browser, vp, preview) {
     await page.waitForSelector('.yx-subscription-component', { timeout: 25000 }).catch(() => {});
     await page.waitForTimeout(1500);
     await settle(page);
-    Object.assign(r, await common(page, sectionOrder(SPRAY.template)));
+    Object.assign(r, await common(page, sectionOrder(SPRAY.template), SPRAY_BANNED));
     if (preview && r.themeId !== THEME) r.fails.push(`rendered by theme ${r.themeId}, not the preview ${THEME}`);
     await page.screenshot({ path: path.join(OUT, `spray-${preview ? 'preview' : 'live'}-${vp.width}-top.jpg`), type: 'jpeg', quality: 60 });
-    if (preview) await sprayV8(page, r, vp);
+    if (preview) await sprayChecks(page, r, vp);
     if (errors.length) r.fails.push(`JS errors: ${errors.slice(0, 3).join(' | ')}`);
   } catch (e) {
     r.fails.push('error: ' + e.message.split('\n')[0]);

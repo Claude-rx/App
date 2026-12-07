@@ -1,39 +1,39 @@
 {
   "store": "1trtar-qv.myshopify.com",
-  "note": "md5 of each file as uploaded to the v8 theme 169231024344 (see v8_spray); files v8 did not touch are the v5 uploads, carried unchanged through v6 into v8. JSON files (the template and the section groups) are uploaded minified: json.dumps(ensure_ascii=False, separators=(',', ':')). Shopify re-serialises templates when it saves them, so its own checksumMd5 for the template differs (see v8_spray.shopify_checksum_template); the section groups keep the uploaded bytes.",
+  "note": "md5 of each file as uploaded to the v9 theme 169233023192 (see v9_spray); files v9 did not touch are as uploaded in earlier versions (v5 to v8) and carried unchanged into v9. JSON files (the template and the section groups) are uploaded minified: json.dumps(ensure_ascii=False, separators=(',', ':')). Shopify re-serialises templates when it saves them, so its own checksumMd5 for the template differs (see v9_spray.shopify_checksum_template); the section groups keep the uploaded bytes.",
   "files": {
-    "assets/hsx-pdp.css": "fa6db4b1cb4518f9f5d54413a5fd0ebf",
+    "assets/hsx-pdp.css": "b641fbe4620493e462755a3cfb87fd59",
     "blocks/hsx-pdp-assurance.liquid": "b1a08210283558a0946c8e2c391f9afc",
     "blocks/hsx-pdp-gifts.liquid": "25d7abda924eced0ef3ab5ffb1ed7f0c",
-    "blocks/hsx-pdp-intro.liquid": "28eb3b22430c5ac5cca6f7a4691ec804",
+    "blocks/hsx-pdp-intro.liquid": "3c8bf65680752e988282cbcfb7a6a6c7",
     "sections/hsx-before-after.liquid": "05d2f005ba93b29f7f0e9137308bdac3",
     "sections/hsx-benefits.liquid": "2805283589142d60d3adb387227b272a",
     "sections/hsx-compare.liquid": "9bdd80f12288b089cb63d906014fe3e1",
     "sections/hsx-docs.liquid": "1d2d8f469735fd0e0d7c9c551c264136",
     "sections/hsx-faq.liquid": "3ce8cc9ac33a43817637ade287b38b15",
-    "sections/hsx-footer-group.json": "09d4755bc874446e7890ec5abbabee18",
+    "sections/hsx-footer-group.json": "9be21fc8f68b2e7a85dbd5bc9549796e",
     "sections/hsx-footer.liquid": "740b1514fd53746186cd879b07cdcf32",
-    "sections/hsx-goal.liquid": "e7a76923152496a4a23193a70fa71f5d",
-    "sections/hsx-guarantee.liquid": "873df1accd9cf1115509a3887f43f166",
-    "sections/hsx-header-group.json": "f66054d7eb5ac2367c8b6ece73d43b1a",
+    "sections/hsx-goal.liquid": "e1141083f9600e612f87f1e748462442",
+    "sections/hsx-guarantee.liquid": "4373fd55e54e959c7b5398174bf1a6d1",
+    "sections/hsx-header-group.json": "60c51ac6e528499901817b46b58bd4a8",
     "sections/hsx-header.liquid": "55f0e90dd1603751ec22232a04f1c4af",
     "sections/hsx-kit.liquid": "b5ab41821cb33e6ce23291d1d2047feb",
     "sections/hsx-mechanism.liquid": "5e57fcd8f2b0c1f8e476e0c96c01a502",
-    "sections/hsx-offer.liquid": "d886c29d5336090adf1698b075c2d69f",
+    "sections/hsx-offer.liquid": "8b4391334480b4d34d8832934384d00c",
     "sections/hsx-proof.liquid": "dde1573878c661a61e1c9e4c9ff184f7",
     "sections/hsx-reviews.liquid": "9f9f58066994811c82e9581250f6405b",
     "sections/hsx-signs.liquid": "aea26c8b05cee88aa664c09b84f08bd0",
     "sections/hsx-steps.liquid": "67c8ae62937b3cc20e9d07ec3463821c",
     "sections/hsx-story.liquid": "1bf26658e8cc96a65dfc66be45b78db4",
     "sections/hsx-support.liquid": "f976bf028254b909f95fc6100e2831d3",
-    "sections/hsx-ticker.liquid": "be9f319e93884ee24131d836ef70ff51",
+    "sections/hsx-ticker.liquid": "87a568e6632b0e728c2ed0a45713a711",
     "snippets/hsx-gallery.liquid": "57caf353697e4dcee461205666de777f",
     "snippets/hsx-icon.liquid": "86a1f4ed52db25761105dd49bca485ad",
     "snippets/hsx-laurel.liquid": "483d385435f170f1230f282690109cfc",
     "snippets/hsx-logo.liquid": "addd4580584f5e9ca55d9c46f93003d2",
     "snippets/hsx-one-time-default.liquid": "5c791d00ed2ebff7cac53f7e5c8e123d",
-    "snippets/hsx-rating.liquid": "1b006b0bc362b3208a45c2d70b5236dd",
-    "templates/product.oral-care-spray.json": "6bc1cf25f465cc1dc966f47c027b9fc5"
+    "snippets/hsx-rating.liquid": "e2ab6449b80e3645cf0c5967a1837413",
+    "templates/product.oral-care-spray.json": "d2ce23209ef17e0a309e5526192256ec"
   },
   "generated_on_theme": {
     "layout/hsx.liquid": {
@@ -48,11 +48,11 @@
     }
   },
   "live_theme_now": {
-    "theme": "gid://shopify/OnlineStoreTheme/169200320728",
-    "theme_name": "Housueioae – v6 store-wide branding",
-    "role": "MAIN since 2026-12-07 07:09:53Z. Published from outside this repo's sessions (this repo's only theme_publish call was v5 on 2026-12-06).",
-    "previous": "gid://shopify/OnlineStoreTheme/169197207768 (v5), now UNPUBLISHED and untouched; republish it to roll back",
-    "note": "Admin API writes go to unpublished themes only, so the v8 sales-page work went to a fresh duplicate of v6 (v8_spray)."
+    "theme": "gid://shopify/OnlineStoreTheme/169231024344",
+    "theme_name": "Housueioae – v8 signs, goal photos + paperwork",
+    "role": "MAIN on 2026-12-07, found published at 09:13Z. Published from outside this repo's sessions (this repo's only theme_publish call was v5 on 2026-12-06).",
+    "previous": "gid://shopify/OnlineStoreTheme/169200320728 (v6), now UNPUBLISHED and untouched; republish it to roll back",
+    "note": "Admin API writes go to unpublished themes only, so the v9 sales-page work went to a fresh duplicate of live v8 (v9_spray)."
   },
   "target": {
     "theme": "gid://shopify/OnlineStoreTheme/169197207768",
@@ -151,7 +151,7 @@
   "v8_spray": {
     "theme": "gid://shopify/OnlineStoreTheme/169231024344",
     "theme_name": "Housueioae – v8 signs, goal photos + paperwork",
-    "role": "UNPUBLISHED. Waiting for the owner's explicit yes before theme_publish.",
+    "role": "MAIN since 2026-12-07 (see live_theme_now). Before that: unpublished, waiting for the owner's yes.",
     "preview": "https://1trtar-qv.myshopify.com/products/clean-pet-oral-care-spray?preview_theme_id=169231024344",
     "made_with": "themeDuplicate of the live v6 theme 169200320728 on 2026-12-07; liquid and CSS by stagedUploadsCreate (PUT) + themeFilesUpsert (URL); the template as a staged asset (assets/*.txt) + themeFilesCopy; staging asset blanked with theme_bash + theme_commit (d23418b8), then removed with rm + theme_commit (e429389b); the Admin API confirms it is gone.",
     "files_changed": [
@@ -169,5 +169,43 @@
     "finding_css": "Before the upload, the live hsx-pdp.css (checksum fc47de67…, 46801 bytes) was the committed CSS minus one rule: a mobile .hsx-proofstrip rule (line 431) that had never been deployed. Overwriting it was safe; v8 includes it.",
     "home_image": "Product media 1 of clean-pet-oral-care-spray is hsx-v8-home-pack-kitchen.jpg (a realistic kitchen-counter photo of the pack). It is product data, not theme data, so it is already live on the home page and collection cards.",
     "verified": "2026-12-07, tools/verify_clean_pages.js --spray-only on the v8 preview at 1440 and 390 px: card is HTML (no image) on slide 1, reads 'Vet Guidance … AAHA & AVMA', links to the experts section, hides on slide 2, comes back on slide 1, stays closed after the close button and a reload (sessionStorage); 8 signs, only 'Bad breath' marked daily care, 7 'call your vet' chips; goal photos labelled Before / The goal with a supplier chip each; 3 documents whose full-size links load as images; smell before/after kept; no JS errors. The 7 v7 store pages re-checked on the v8 preview (--no-spray --no-cart --gap 25000): 14/14 at 1440 and 390 px."
+  },
+  "owner_edits_on_live": {
+    "note": "Edits the owner made in the theme editor on the live theme (v8). The repo copies follow them; v9 carries them.",
+    "files": {
+      "sections/footer-group.json": "2026-12-07 09:08:38Z, store footer: company block set to the operator entity JANNISTER INTERNATION INC (Los Angeles), replacing HONGKONG CLOUDSAIL TECHNOLOGY CO., LIMITED. Saved before the v9 duplicate, so v9 has it as the owner left it (Shopify checksum e89f0915ab96d3d63fa98831f4b089ad on both themes).",
+      "sections/hsx-footer-group.json": "2026-12-07 09:14:56Z, sales footer: the same company block (build/content.py FOOTER_COMPANY); earlier the same day, before 09:13Z, Shopify's policy links were switched on (show_policies true). Saved one minute after the v9 duplicate, so it was written to v9 with theme_bash + theme_commit (a717e390); the rendered footer reads the same on live v8 and the v9 preview (text and links compared in Chromium)."
+    },
+    "also_changed_by_the_owner": "Shop policies CONTACT_INFORMATION (09:12:47Z) and PRIVACY_POLICY (09:13:52Z) name JANNISTER INTERNATION INC as the website operator, payment processing entity and data controller.",
+    "not_changed": "The 7 v7 store templates still name HONGKONG CLOUDSAIL in their 'Who we are' fact and support block (content.PREVIOUS_COMPANY). No product uses them yet (templateSuffix null on all 7). The bonus PDFs (build/bonuses.py) also print the earlier entity in their footer line."
+  },
+  "v9_spray": {
+    "theme": "gid://shopify/OnlineStoreTheme/169233023192",
+    "theme_name": "Housueioae – v9 guarantee, free shipping + cleanup",
+    "role": "UNPUBLISHED. Waiting for the owner's explicit yes before theme_publish.",
+    "preview": "https://1trtar-qv.myshopify.com/products/clean-pet-oral-care-spray?preview_theme_id=169233023192",
+    "made_with": "themeDuplicate of the live v8 theme 169231024344 on 2026-12-07 (09:13:42Z). Before overwriting, the 9 target files on the copy were checked against the v8 uploads (equal), so no editor change was lost. Liquid and CSS by stagedUploadsCreate (PUT) + themeFilesUpsert (URL); the template and the header group as staged assets (assets/hsx-v9-template.txt, assets/hsx-v9-header-group.txt) + themeFilesCopy; both staging assets removed with theme_bash rm + theme_commit (aefbdfee) and the Admin API no longer lists them. The sales footer group was written with theme_bash + theme_commit (a717e390) to carry the owner's live edit. hsx-pdp.css was uploaded a second time at 09:38Z (support cards stack so the email and phone stay on one line).",
+    "files_changed": [
+      "assets/hsx-pdp.css",
+      "blocks/hsx-pdp-intro.liquid",
+      "sections/hsx-goal.liquid",
+      "sections/hsx-guarantee.liquid",
+      "sections/hsx-offer.liquid",
+      "sections/hsx-ticker.liquid",
+      "snippets/hsx-rating.liquid",
+      "sections/hsx-header-group.json",
+      "sections/hsx-footer-group.json (owner's live edit)",
+      "templates/product.oral-care-spray.json"
+    ],
+    "shopify_checksum_template": "27cb3a76c9ace804f35e461497cdf1e2",
+    "shopify_template_note": "Shopify re-serialises the template (54920 bytes); the uploaded minified copy is 54548 bytes with md5 d2ce23209ef17e0a309e5526192256ec.",
+    "policies": {
+      "status": "not yet sent. The three bodies are built (python3 build/policies.py <dir>) and go live in the same step as theme_publish of v9, once the owner confirms checkout charges $0 shipping. The store's own shipping rates (General profile) only cover Hong Kong (HKD 26 / 78); the $5.99 / free-over-$45.98 rate lives in the external checkout, which the Admin API cannot read.",
+      "REFUND_POLICY": "gid://shopify/ShopPolicy/48495788248 via shopPolicyUpdate(type REFUND_POLICY, body policies.refund_policy())",
+      "Return Policy page": "gid://shopify/Page/162366718168 via pageUpdate(body policies.refund_policy())",
+      "Shipping Policy page": "gid://shopify/Page/162366652632 via pageUpdate(body policies.shipping_page())",
+      "rollback": "build/policies_before_v9/ holds the three bodies as they stood on 2026-12-07 before v9."
+    },
+    "verified": "2026-12-07, tools/verify_clean_pages.js --theme 169233023192 --spray-only --no-live at 1440 and 390 px: 2/2 passed, no JS errors. None of the wording the owner removed is visible; the offer has no delivery timeline, subscription line or urgency line; the buy box reads 'Free shipping on every order', gifts, '90-day money-back guarantee, no return needed', email; the guarantee seal reads 90; no company block in the support section; the footer carries the owner's JANNISTER block and CLOUDSAIL appears nowhere; the support email and phone each sit on one line; the announcement says free shipping on every order; no star row while the product has 0 reviews; the yellow band stays text (no logos added). v8 checks still pass (Vet Guidance card, 8 signs, goal pairs now without chips, 3 documents without status chips or dates). Negative control: the same checks against live v8 fail on every removed item. Re-run after the 09:38Z CSS upload: 2/2 passed."
   }
 }

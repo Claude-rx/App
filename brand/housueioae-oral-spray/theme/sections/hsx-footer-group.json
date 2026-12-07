@@ -65,12 +65,12 @@
         "page_heading": "On this page",
         "help_heading": "Help",
         "menu": "footer",
-        "show_policies": false,
+        "show_policies": true,
         "contact_heading": "Talk to a real person",
         "email": "support@housueioae.com",
         "phone": "+1 (507) 650-6299",
         "contact_note": "Before you order, while it's on the way, or once the spray is part of your routine.",
-        "company": "<p>HONGKONG CLOUDSAIL TECHNOLOGY CO., LIMITED<br>ROOM22, 11/F, CHINA UNITED PLAZA, 1008 TAI NAN WEST STREET, LAI CHI KOK, HONG KONG</p>",
+        "company": "<p>Website operator & payment processing entity:<br/>JANNISTER INTERNATION INC<br/>3154 GLENDALE BLVD STE 1097, LOS ANGELES, CA 90039<br/>Company email: service@jannister.com<br/>Company phone: (+1)209 790 0039</p>",
         "copyright_note": "",
         "show_payment": true
       }

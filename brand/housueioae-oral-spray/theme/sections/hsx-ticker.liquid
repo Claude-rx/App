@@ -1,4 +1,35 @@
+{%- comment -%}
+  The yellow band. With no logo blocks it scrolls the text items. Add logo blocks (v9, the owner's "featured on"
+  band) and the same band scrolls those logos instead, under a short label. Only add outlets that have actually
+  featured Housueioae, and link each logo to that article or video.
+{%- endcomment -%}
 {{ 'hsx-pdp.css' | asset_url | stylesheet_tag }}
+{%- assign s = section.settings -%}
+{%- if section.blocks.size > 0 -%}
+  <section class="hsx hsx-ticker hsx-ticker--{{ s.size | default: 'large' }} hsx-feat hsx-feat--{{ s.logo_style | default: 'ink' }}" aria-label="{{ s.featured_label | default: 'As featured in' | escape }}" style="--hsx-speed: {{ s.speed }}s">
+    <p class="hsx-feat__label">{{ s.featured_label | default: 'As featured in' }}</p>
+    <div class="hsx-feat__track">
+      <div class="hsx-ticker__row">
+        {%- for n in (1..2) -%}
+          <ul class="hsx-ticker__list hsx-feat__list" role="list"{% if n == 2 %} aria-hidden="true"{% endif %}>
+            {%- for r in (1..3) -%}
+              {%- for block in section.blocks -%}
+                {%- assign b = block.settings -%}
+                {%- if b.logo != blank -%}
+                  {%- assign hsx_first = false -%}{%- if n == 1 and r == 1 -%}{%- assign hsx_first = true -%}{%- endif -%}
+                  <li class="hsx-feat__item"{% if hsx_first %} {{ block.shopify_attributes }}{% else %} aria-hidden="true"{% endif %}>
+                    {%- capture hsx_img -%}{{ b.logo | image_url: height: 96 | image_tag: loading: 'lazy', alt: b.name, class: 'hsx-feat__logo', height: 40, style: 'height:var(--hsx-logo-h,34px);width:auto' }}{%- endcapture -%}
+                    {%- if b.link != blank and hsx_first -%}<a href="{{ b.link }}" target="_blank" rel="noopener">{{ hsx_img }}</a>{%- else -%}{{ hsx_img }}{%- endif -%}
+                  </li>
+                {%- endif -%}
+              {%- endfor -%}
+            {%- endfor -%}
+          </ul>
+        {%- endfor -%}
+      </div>
+    </div>
+  </section>
+{%- else -%}
 {%- assign items = section.settings.items | split: '|' -%}
 <section class="hsx hsx-ticker hsx-ticker--{{ section.settings.size | default: 'large' }}" aria-label="{{ section.settings.items | replace: '|', ', ' | escape }}" style="--hsx-speed: {{ section.settings.speed }}s">
   <div class="hsx-ticker__row" aria-hidden="true">
@@ -14,13 +45,28 @@
     {%- endfor -%}
   </div>
 </section>
+{%- endif -%}
 {% schema %}
 {
   "name": "Housueioae ticker",
   "settings": [
     { "type": "textarea", "id": "items", "label": "Items", "info": "Separate items with |", "default": "Once a day | About 10 seconds | Tea polyphenols | Lactobacillus ferment | Mint fresh | 100 ml ≈ 1 month" },
     { "type": "range", "id": "speed", "label": "Loop duration", "min": 15, "max": 90, "step": 5, "unit": "s", "default": 40 },
-    { "type": "select", "id": "size", "label": "Size", "default": "large", "options": [ { "value": "regular", "label": "Regular" }, { "value": "large", "label": "Large" } ] }
+    { "type": "select", "id": "size", "label": "Size", "default": "large", "options": [ { "value": "regular", "label": "Regular" }, { "value": "large", "label": "Large" } ] },
+    { "type": "header", "content": "Featured on (logos)", "info": "Add a Logo block and the band shows logos instead of the text items." },
+    { "type": "text", "id": "featured_label", "label": "Label", "default": "As featured in" },
+    { "type": "select", "id": "logo_style", "label": "Logo colour", "default": "ink", "options": [ { "value": "ink", "label": "One colour (ink)" }, { "value": "original", "label": "Original colours" } ] }
+  ],
+  "blocks": [
+    {
+      "type": "logo",
+      "name": "Logo",
+      "settings": [
+        { "type": "image_picker", "id": "logo", "label": "Logo", "info": "Only outlets that have actually featured Housueioae. A transparent PNG or SVG works best." },
+        { "type": "text", "id": "name", "label": "Outlet name", "info": "Read by screen readers, e.g. The Dodo." },
+        { "type": "url", "id": "link", "label": "Link to the feature", "info": "The article or video that features Housueioae." }
+      ]
+    }
   ],
   "presets": [{ "name": "Housueioae ticker" }]
 }

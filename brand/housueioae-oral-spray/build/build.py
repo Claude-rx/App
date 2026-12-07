@@ -314,7 +314,7 @@ def template():
         oo.append(f"offer_{i}")
     secs["s19_offer"] = {"type": "hsx-offer", "blocks": ob, "block_order": oo, "settings": {
         "scheme": "cream", "checkout_mode": "pick", "eyebrow": o["eyebrow"], "heading": o["heading"], "lead": o["lead"],
-        "subscription_line": o["subscription_line"], "processing_min": 1, "processing_max": 3,
+        "subscription_line": o["subscription_line"], "show_timeline": o["show_timeline"], "processing_min": 1, "processing_max": 3,
         "transit_min": 10, "transit_max": 20, "step_1_title": "Order today", "step_1_text": o["step_1_text"],
         "step_2_text": o["step_2_text"], "step_3_text": o["step_3_text"], "urgency": o["urgency"]}}
 
@@ -324,7 +324,7 @@ def template():
         gb[f"point_{i}"] = {"type": "point", "settings": {"title": t, "text": d}}
         go.append(f"point_{i}")
     secs["s20_promise"] = {"type": "hsx-guarantee", "blocks": gb, "block_order": go, "settings": {
-        "scheme": "yellow", "seal_text": g["seal"], "eyebrow": g["eyebrow"], "heading": g["heading"], "body": paras(g["body"])}}
+        "scheme": "yellow", "seal_number": g.get("seal_number", ""), "seal_text": g["seal"], "eyebrow": g["eyebrow"], "heading": g["heading"], "body": paras(g["body"])}}
 
     secs["s21_scarcity"] = story(C.SCARCITY, "image_right", "paper", ratio="16 / 10", cta=C.SCARCITY["cta"])
 
@@ -365,7 +365,7 @@ def footer_group():
             "cta_heading": f["cta_heading"], "cta_label": f["cta"], "cta_link": "#hsx-buy", "tagline": f["tagline"],
             "badges": f["badges"], "page_heading": "On this page", "help_heading": "Help", "menu": f["help_menu"],
             "show_policies": f["show_policies"], "contact_heading": f["contact_heading"], "email": C.SUPPORT_EMAIL, "phone": C.SUPPORT_PHONE,
-            "contact_note": f["contact_note"], "company": f"<p>{C.COMPANY}<br>{C.ADDRESS}</p>", "copyright_note": "",
+            "contact_note": f["contact_note"], "company": C.FOOTER_COMPANY, "copyright_note": "",
             "show_payment": True}}}, "order": ["hsx_footer"]}
 
 
@@ -636,10 +636,10 @@ def page_html():
     pairs = "".join(
         f'<figure class="hsx-goal__pair"><div class="hsx-goal__imgs">{goal_img(b, gl["before_label"])}{goal_img(a, gl["after_label"], True)}'
         f'<span class="hsx-goal__arrow" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="M4 10h11m-4.5-5L15 10l-4.5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>'
-        f'<figcaption class="hsx-goal__cap"><span>{e(cap)}</span><span class="hsx-goal__chip">{e(gl["chip"])}</span></figcaption></figure>'
+        f'<figcaption class="hsx-goal__cap"><span>{e(cap)}</span>{f'<span class="hsx-goal__chip">{e(gl["chip"])}</span>' if gl["chip"] else ""}</figcaption></figure>'
         for b, a, cap in gl["pairs"])
     goal = (f'<section class="hsx hsx--paper hsx-pad" id="hsx-goal"><div class="hsx-wrap">{head(gl["eyebrow"], gl["heading"], gl["lead"])}'
-            f'<div class="hsx-goal">{pairs}</div><div class="hsx-callout hsx-goal__note">{gl["disclosure"]}</div>'
+            f'<div class="hsx-goal">{pairs}</div>{f'<div class="hsx-callout hsx-goal__note">{gl["disclosure"]}</div>' if gl["disclosure"] else ""}'
             f'<div class="hsx-cta" style="justify-content:center">{btn(gl["cta"])}</div></div></section>')
 
     sg = C.SIGNS
@@ -654,12 +654,15 @@ def page_html():
              f'<div class="hsx-cta" style="justify-content:center">{btn(sg["cta"])}</div></div></section>')
 
     dc = C.DOCS
+
+    def doc_dates(d):
+        return f'<div><dt>Dates</dt><dd>{e(d["dates"])}</dd></div>' if d["dates"] else ""
     doc_items = "".join(
         f'<li class="hsx-doc"><div class="hsx-doc__scan"><a href="{cdn(d["key"])}" target="_blank" rel="noopener" aria-label="{e(dc["view"])}: {e(d["name"])}">'
-        f'{img_tag(d["key"], 600, "(min-width: 990px) 300px, 80vw")}</a><span class="hsx-doc__status hsx-doc__status--{d["kind"]}">{e(d["status"])}</span></div>'
+        f'{img_tag(d["key"], 600, "(min-width: 990px) 300px, 80vw")}</a>{f'<span class="hsx-doc__status hsx-doc__status--{d["kind"]}">{e(d["status"])}</span>' if d["status"] else ""}</div>'
         f'<div class="hsx-doc__body"><h3 class="hsx-doc__name">{e(d["name"])}</h3><p class="hsx-doc__issuer">{e(d["issuer"])}</p>'
         f'<p class="hsx-doc__scope">{e(d["scope"])}</p><dl class="hsx-doc__meta"><div><dt>Reference</dt><dd>{e(d["ref"])}</dd></div>'
-        f'<div><dt>Dates</dt><dd>{e(d["dates"])}</dd></div></dl><a class="hsx-doc__view" href="{cdn(d["key"])}" target="_blank" rel="noopener">{e(dc["view"])}</a></div></li>'
+        f'{doc_dates(d)}</dl><a class="hsx-doc__view" href="{cdn(d["key"])}" target="_blank" rel="noopener">{e(dc["view"])}</a></div></li>'
         for d in dc["items"])
     docs = (f'<section class="hsx hsx--paper hsx-pad" id="hsx-docs"><div class="hsx-wrap">{head(dc["eyebrow"], dc["heading"], dc["lead"])}'
             f'<ul class="hsx-docs" role="list">{doc_items}</ul><div class="hsx-callout hsx-docs__note">{dc["callout"]}</div></div></section>')
@@ -694,7 +697,7 @@ def page_html():
     gp = "".join(f'<li class="hsx-point"><span class="hsx-point__n" aria-hidden="true">✓</span><div><p class="hsx-point__t">{t}</p>'
                  f'<p class="hsx-point__d">{d}</p></div></li>' for t, d in g["points"])
     guarantee = (f'<section class="hsx hsx--yellow hsx-pad"><div class="hsx-wrap"><div class="hsx-promise">'
-                 f'<div class="hsx-seal" aria-hidden="true"><div><svg viewBox="0 0 24 24" fill="none"><path d="M12 20.5s-7.5-4.4-7.5-10.1A4.4 4.4 0 0 1 12 7.6a4.4 4.4 0 0 1 7.5 2.8c0 5.7-7.5 10.1-7.5 10.1z" fill="currentColor"/></svg>{g["seal"]}</div></div>'
+                 f'<div class="hsx-seal{" hsx-seal--num" if g.get("seal_number") else ""}" aria-hidden="true"><div>{f'<span class="hsx-seal__num">{g["seal_number"]}</span>' if g.get("seal_number") else '<svg viewBox="0 0 24 24" fill="none"><path d="M12 20.5s-7.5-4.4-7.5-10.1A4.4 4.4 0 0 1 12 7.6a4.4 4.4 0 0 1 7.5 2.8c0 5.7-7.5 10.1-7.5 10.1z" fill="currentColor"/></svg>'}{g["seal"]}</div></div>'
                  f'<div><p class="hsx-eyebrow">{g["eyebrow"]}</p><h2 class="hsx-h2">{g["heading"]}</h2><div class="hsx-body">{paras(g["body"])}</div>'
                  f'<ul class="hsx-points" role="list">{gp}</ul></div></div></div></section>')
 
@@ -725,12 +728,13 @@ def page_html():
             f'<p class="hsx-offer__bonus">{GIFT}<span>{e(card["bonus"])}</span></p>'
             f'<a class="hsx-btn hsx-btn--block{"" if card["featured"] else " hsx-btn--y"}" href="{C.PRODUCT_URL}?variant={v["id"]}">{card["button"]}</a></article>')
     offer = (f'<section class="hsx hsx--cream hsx-pad" id="hsx-offer"><div class="hsx-wrap">{head(o["eyebrow"], o["heading"], o["lead"])}'
-             f'<div class="hsx-offers">{"".join(cards)}</div><div class="hsx-subline">{o["subscription_line"]}</div>'
-             f'<div class="hsx-ship" data-hsx-ship data-min="11" data-max="23">'
+             f'<div class="hsx-offers">{"".join(cards)}</div>'
+             + (f'<div class="hsx-subline">{o["subscription_line"]}</div>' if o["subscription_line"] else "")
+             + ((f'<div class="hsx-ship" data-hsx-ship data-min="11" data-max="23">'
              f'<div class="hsx-ship__step"><span class="hsx-ship__ico" aria-hidden="true">✓</span><div><p class="hsx-ship__t">Order today</p><p class="hsx-ship__d">{o["step_1_text"]}</p></div></div>'
              f'<div class="hsx-ship__step"><span class="hsx-ship__ico" aria-hidden="true">📦</span><div><p class="hsx-ship__t">Ships in 1–3 business days</p><p class="hsx-ship__d">{o["step_2_text"]}</p></div></div>'
-             f'<div class="hsx-ship__step"><span class="hsx-ship__ico" aria-hidden="true">🏠</span><div><p class="hsx-ship__t">Arrives in about 10–20 business days</p><p class="hsx-ship__d" data-hsx-eta>{o["step_3_text"]}</p></div></div>'
-             f'</div><div class="hsx-subline">{o["urgency"]}</div></div></section>')
+             f'<div class="hsx-ship__step"><span class="hsx-ship__ico" aria-hidden="true">🏠</span><div><p class="hsx-ship__t">Arrives in about 10–20 business days</p><p class="hsx-ship__d" data-hsx-eta>{o["step_3_text"]}</p></div></div>' + '</div>') if o["show_timeline"] else "")
+             + (f'<div class="hsx-subline">{o["urgency"]}</div>' if o["urgency"] else "") + '</div></section>')
 
     r = C.REVIEWS_HEAD
     revs = []
@@ -767,14 +771,15 @@ def page_html():
                f'<div class="hsx-split__text"><p class="hsx-eyebrow">{sp["eyebrow"]}</p><h2 class="hsx-h2">{sp["heading"]}</h2><div class="hsx-body">{"".join(sp["body"])}</div>'
                f'<div class="hsx-help"><a class="hsx-help__card" href="mailto:{C.SUPPORT_EMAIL}"><span class="hsx-help__ico" aria-hidden="true">✉</span><span><span class="hsx-help__k">Email</span><span class="hsx-help__v">{C.SUPPORT_EMAIL}</span></span></a>'
                f'<a class="hsx-help__card" href="tel:{tel}"><span class="hsx-help__ico" aria-hidden="true">☎</span><span><span class="hsx-help__k">Phone</span><span class="hsx-help__v">{C.SUPPORT_PHONE}</span></span></a></div>'
-               f'<div class="hsx-cta">{btn(sp["cta"])}</div><div class="hsx-legal">{sp["legal"]}</div></div></div></div></section>')
+               f'<div class="hsx-cta">{btn(sp["cta"])}</div>' + (f'<div class="hsx-legal">{sp["legal"]}</div>' if sp["legal"] else "") + '</div></div></div></section>')
 
     ft = C.FOOTER
     ft_ids = {"s09_why": "hsx-how", "s12_how_to": "hsx-steps", "s13_compare": "hsx-compare", "s16_reviews": "hsx-reviews",
               "s18_kit": "hsx-kit", "s22_faq": "hsx-faq"}
     ft_links = "".join(f'<li><a href="#{ft_ids[key]}">{e(lab)}</a></li>' for lab, key in ft["page_links"])
     ft_badges = "".join(f"<li>{e(b.strip())}</li>" for b in ft["badges"].split("|"))
-    ft_help = "".join(f'<li><a href="{C.STORE}{path}">{e(lab)}</a></li>' for lab, path in ft["help_links"])
+    ft_help = "".join(f'<li><a href="{C.STORE}{path}">{e(lab)}</a></li>'
+                      for lab, path in ft["help_links"] + (ft["policy_links"] if ft["show_policies"] else []))
     footer = (f'<footer class="hsx hsx-ftr"><div class="hsx-ftr__cta"><div class="hsx-wrap hsx-ftr__cta-in"><p class="hsx-ftr__cta-h">{ft["cta_heading"]}</p>'
               f'{btn(ft["cta"])}</div></div><div class="hsx-ftr__main"><div class="hsx-wrap"><div class="hsx-ftr__grid">'
               f'<div class="hsx-ftr__brand"><a class="hsx-ftr__logo" href="{C.STORE}" aria-label="Housueioae, home">{logo}</a>'
@@ -783,7 +788,7 @@ def page_html():
               f'<nav class="hsx-ftr__col" aria-label="Help"><p class="hsx-ftr__h">Help</p><ul role="list">{ft_help}</ul></nav>'
               f'<div class="hsx-ftr__col hsx-ftr__contact"><p class="hsx-ftr__h">{e(ft["contact_heading"])}</p><ul role="list">'
               f'<li><a href="mailto:{C.SUPPORT_EMAIL}">{C.SUPPORT_EMAIL}</a></li><li><a href="tel:{tel}">{C.SUPPORT_PHONE}</a></li></ul>'
-              f'<p class="hsx-ftr__note">{e(ft["contact_note"])}</p><div class="hsx-ftr__legal"><p>{C.COMPANY}<br>{C.ADDRESS}</p></div></div></div>'
+              f'<p class="hsx-ftr__note">{e(ft["contact_note"])}</p><div class="hsx-ftr__legal">{C.FOOTER_COMPANY}</div></div></div>'
               f'<div class="hsx-ftr__bottom"><p class="hsx-ftr__copy">© 2026 Housueioae</p></div></div></div></footer>')
 
     sticky = (f'<div class="hx-sticky" data-hx-sticky aria-hidden="true"><div class="hx-sticky__in"><img src="{cdn("plinth", 120)}" alt="" width="48" height="48">'
@@ -994,8 +999,8 @@ def copy_md():
           f"- **{ba['after'][0]} · {ba['after'][1]}**: {ba['after'][2]} (image: {C.IMG['after']})", "", f"CTA: **{ba['cta']}**", ""]
     gl = C.GOAL
     L += [f"### Part of 11: {strip(gl['heading'])}", f"_{gl['eyebrow']}_", "", gl["lead"], ""]
-    L += [f"- {cap}: **{gl['before_label']}** {C.IMG[b]} → **{gl['after_label']}** {C.IMG[a]} [{gl['chip']}]" for b, a, cap in gl["pairs"]]
-    L += ["", strip(gl["disclosure"]), "", f"CTA: **{gl['cta']}**", ""]
+    L += [f"- {cap}: **{gl['before_label']}** {C.IMG[b]} → **{gl['after_label']}** {C.IMG[a]}" + (f" [{gl['chip']}]" if gl["chip"] else "") for b, a, cap in gl["pairs"]]
+    L += ([""] + [strip(gl["disclosure"])] if gl["disclosure"] else []) + ["", f"CTA: **{gl['cta']}**", ""]
     st = C.STEPS
     L += ["## 12. How to use", f"_{st['eyebrow']}_", "", f"### {strip(st['heading'])}", "", st["lead"], ""]
     L += [f"{i}. **{t}** ({tm}): {d} (close-up: {C.IMG[img]})" for i, (img, tm, t, d) in enumerate(st["steps"], start=1)]
@@ -1012,7 +1017,7 @@ def copy_md():
     L += [f"- **{k}**: {v}" for k, v in p["facts"]] + ["", f"Image: {C.IMG[p['image']]}", ""]
     dc = C.DOCS
     L += [f"### Part of 15: {strip(dc['heading'])}", f"_{dc['eyebrow']}_", "", strip(dc["lead"]), ""]
-    L += [f"- **{d['name']}** [{d['status']}] {d['issuer']}. {d['scope']} {d['ref']} · {d['dates']} (scan: {C.IMG[d['key']]})" for d in dc["items"]]
+    L += [f"- **{d['name']}** " + (f"[{d['status']}] " if d["status"] else "") + f"{d['issuer']}. {d['scope']} {d['ref']}" + (f" · {d['dates']}" if d["dates"] else "") + f" (scan: {C.IMG[d['key']]})" for d in dc["items"]]
     L += ["", strip(dc["callout"]), ""]
     r = C.REVIEWS_HEAD
     L += ["## 16. Reviews (verbatim, each card names its platform and product)", f"_{r['eyebrow']}_", "", f"### {strip(r['heading'])}", "", r["lead"], ""]
@@ -1034,11 +1039,12 @@ def copy_md():
         v = C.VARIANTS[card["n"]]
         L.append(f"- **{card['title']}** {('[' + card['badge'] + '] ') if card['badge'] else ''}· {card['subtitle']} · {money(v['price'])} "
                  f"(was {money(v['compare'])}) · about {money(round(per_day(v), 2))}/day · {card['points'].replace(' | ', '; ')} · {card['bonus']} · button: {card['button']}")
-    L += ["", strip(o["subscription_line"]), "",
-          "Timeline: Order today → Ships in 1–3 business days → Arrives in about 10–20 business days (the page shows the estimated dates).", "",
-          strip(o["urgency"]), ""]
+    L += [""] + ([strip(o["subscription_line"]), ""] if o["subscription_line"] else [])
+    L += (["Timeline: Order today → Ships in 1–3 business days → Arrives in about 10–20 business days (the page shows the estimated dates).", ""]
+          if o["show_timeline"] else [])
+    L += ([strip(o["urgency"]), ""] if o["urgency"] else [])
     gu = C.GUARANTEE
-    L += ["## 20. Our promise (real policy)", f"Seal: {gu['seal']}", f"_{gu['eyebrow']}_", "", f"### {strip(gu['heading'])}", ""]
+    L += ["## 20. Our promise (real policy)", f"Seal: {(gu.get('seal_number', '') + ' ' + gu['seal']).strip()}", f"_{gu['eyebrow']}_", "", f"### {strip(gu['heading'])}", ""]
     L += [strip(x) + "\n" for x in gu["body"]] + [f"- **{t}** {d}" for t, d in gu["points"]] + [""]
     L += story_md(21, "Why today", C.SCARCITY, cta=C.SCARCITY["cta"])
     f = C.FAQ_HEAD
@@ -1047,12 +1053,12 @@ def copy_md():
         L += [f"**{q}**", strip(a), ""]
     sp = C.SUPPORT
     L += ["## 23. Customer service", f"_{sp['eyebrow']}_", "", f"### {strip(sp['heading'])}", "", strip("".join(sp["body"])), "",
-          f"- Email: {C.SUPPORT_EMAIL}", f"- Phone: {C.SUPPORT_PHONE}", f"- {C.COMPANY}, {C.ADDRESS}", "", f"CTA: **{sp['cta']}**", ""]
+          f"- Email: {C.SUPPORT_EMAIL}", f"- Phone: {C.SUPPORT_PHONE}"] + ([f"- {strip(sp['legal'])}"] if sp["legal"] else []) + ["", f"CTA: **{sp['cta']}**", ""]
     ft = C.FOOTER
     L += ["## Footer (sales page only)", f"Yellow band: **{strip(ft['cta_heading'])}** · button: **{ft['cta']}**", "",
           f"Tagline: {ft['tagline']}", f"Fact badges: {ft['badges'].replace(' | ', ' · ')}",
           "Columns: On this page (" + ", ".join(l for l, _ in ft["page_links"]) + "), Help (the store's footer menu and policy pages), "
-          f"{ft['contact_heading']} ({C.SUPPORT_EMAIL}, {C.SUPPORT_PHONE}; {ft['contact_note']} {C.COMPANY}, {C.ADDRESS}).",
+          f"{ft['contact_heading']} ({C.SUPPORT_EMAIL}, {C.SUPPORT_PHONE}; {ft['contact_note']}). Company block: " + strip(C.FOOTER_COMPANY.replace(':<br/>', ': ').replace('<br/>', ' · ')) + ".",
           "Bottom row: © year and store name, payment icons.", ""]
     return "\n".join(L)
 

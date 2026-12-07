@@ -73,6 +73,7 @@
       </div>
     {%- endif -%}
     {%- if s.subscription_line != blank -%}<div class="hsx-subline">{{ s.subscription_line }}</div>{%- endif -%}
+    {%- if s.show_timeline -%}
     <div class="hsx-ship" data-hsx-ship data-min="{{ s.processing_min | plus: s.transit_min }}" data-max="{{ s.processing_max | plus: s.transit_max }}">
       <div class="hsx-ship__step">
         <span class="hsx-ship__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
@@ -87,6 +88,7 @@
         <div><p class="hsx-ship__t">Arrives in about {{ s.transit_min }}–{{ s.transit_max }} business days</p><p class="hsx-ship__d" data-hsx-eta>{{ s.step_3_text }}</p></div>
       </div>
     </div>
+    {%- endif -%}
     {%- if s.urgency != blank -%}<div class="hsx-subline">{{ s.urgency }}</div>{%- endif -%}
   </div>
   <script>
@@ -147,6 +149,7 @@
     { "type": "inline_richtext", "id": "lead", "label": "Lead line" },
     { "type": "richtext", "id": "subscription_line", "label": "Subscription line" },
     { "type": "header", "content": "Delivery timeline" },
+    { "type": "checkbox", "id": "show_timeline", "label": "Show the delivery timeline", "default": true },
     { "type": "range", "id": "processing_min", "label": "Processing, fewest business days", "min": 0, "max": 10, "step": 1, "default": 1 },
     { "type": "range", "id": "processing_max", "label": "Processing, most business days", "min": 0, "max": 10, "step": 1, "default": 3 },
     { "type": "range", "id": "transit_min", "label": "Transit, fewest business days", "min": 1, "max": 40, "step": 1, "default": 10 },
