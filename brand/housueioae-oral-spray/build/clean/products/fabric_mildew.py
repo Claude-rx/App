@@ -13,6 +13,7 @@ P = {
     "title": "White Fabric Mildew Stain Spray", "product_id": 10453460058328, "variant_id": 53304117592280,
     "white": "clean-22-white.png", "unit": "bottle", "units": "bottles",
     "badge": "Unscented|300 ml",
+    "subscribe_default": True,
     "hero": {
         "eyebrow": "Housueioae <span>·</span> White Fabric Mildew Stain Spray <span>·</span> 300 ml",
         "headline": "Grey mildew spots on your whites? <em>Treat them before the wash.</em>",

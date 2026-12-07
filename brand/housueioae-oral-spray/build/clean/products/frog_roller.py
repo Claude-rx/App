@@ -11,6 +11,7 @@ P = {
     "title": "Frog Lint Roller", "product_id": 10453458747608, "variant_id": 53304111005912,
     "white": "clean-04-white.png", "unit": "roller", "units": "rollers",
     "badge": "No sticky|sheets",
+    "subscribe_default": False,
     "hero": {
         "eyebrow": "Housueioae <span>·</span> Frog Lint Roller <span>·</span> reusable",
         "headline": "Roll up loose pet hair. <em>No sticky sheets to peel.</em>",

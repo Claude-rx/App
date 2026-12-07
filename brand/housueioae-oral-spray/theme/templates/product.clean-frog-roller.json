@@ -120,7 +120,7 @@
           "type": "hsx-pdp-assurance",
           "settings": {
             "line_1": "Ships in 1–3 business days, then an estimated 10–20 business days in transit",
-            "line_4": "One simple price per item. No subscription to cancel",
+            "line_4": "One-time order selected. Subscribe & save (20% off, every 30 days) is optional",
             "line_2": "Arrived damaged, leaking or wrong? We'll make it right",
             "line_3": "Questions before you buy? <a href=\"mailto:support@housueioae.com\">support@housueioae.com</a>"
           },
@@ -228,7 +228,7 @@
         "mobile_padding_bottom": 36,
         "desktop_padding_top": 28,
         "desktop_padding_bottom": 64,
-        "hsx_one_time_default": false,
+        "hsx_one_time_default": true,
         "gallery_1": "shopify://shop_images/hsc-frog-roller-hero.jpg",
         "gallery_2": "shopify://shop_images/hsc-frog-roller-slide-why.jpg",
         "gallery_3": "shopify://shop_images/hsc-frog-roller-inuse-sq.jpg",
@@ -414,7 +414,7 @@
         "callout": "<p><strong>What it's not:</strong> a pet grooming tool. Never roll it on your pet. On delicate or snag-prone fabrics, test a hidden area first, or skip it.</p>",
         "cta_label": "Get the frog roller",
         "cta_link": "#hsx-buy",
-        "cta_aside": "$29.99 each · one simple price · no subscription"
+        "cta_aside": "$29.99 each · or $23.99 with Subscribe & save"
       }
     },
     "s10_benefits": {
@@ -913,6 +913,7 @@
       "settings": {
         "scheme": "cream",
         "checkout_mode": "pick",
+        "subscribe_first": false,
         "eyebrow": "Choose your quantity",
         "heading": "Ready for <em>a fur-free seat?</em>",
         "lead": "One for the sofa, or one for every room the pets love. The same price per roller, whatever you choose.",
@@ -924,7 +925,8 @@
         "step_1_text": "Choose how many and check out securely.",
         "step_2_text": "We pack and dispatch your order.",
         "step_3_text": "Estimated delivery window after dispatch.",
-        "urgency": "<p><strong>Plan ahead:</strong> delivery takes a few weeks, so if you'd like one for each room, add them now in one order.</p>"
+        "urgency": "<p><strong>Plan ahead:</strong> delivery takes a few weeks, so if you'd like one for each room, add them now in one order.</p>",
+        "subscription_line": "<p>A <strong>one-time order</strong> is selected at the top of the page. Want the same order every 30 days at 20% off? <a href=\"#hsx-buy\">Tick Subscribe & save above</a>; skip or cancel anytime.</p>"
       }
     },
     "s20_promise": {
@@ -1031,11 +1033,18 @@
         "q_7": {
           "type": "question",
           "settings": {
+            "question": "How does Subscribe & save work?",
+            "answer": "<p>It's optional. A one-time order is selected, because the roller is reusable. If you'd like the same order every 30 days at 20% off ($23.99 instead of $29.99 per roller), tick Subscribe & save before you pay. Skip or cancel anytime by emailing <a href=\"mailto:support@housueioae.com\">support@housueioae.com</a>.</p>"
+          }
+        },
+        "q_8": {
+          "type": "question",
+          "settings": {
             "question": "When will my order arrive?",
             "answer": "<p>Processing normally takes 1–3 business days, followed by an estimated 10–20 business days in transit. Destinations, shipping charges and final delivery details are shown at checkout.</p>"
           }
         },
-        "q_8": {
+        "q_9": {
           "type": "question",
           "settings": {
             "question": "What if my order arrives damaged or incorrect?",
@@ -1051,7 +1060,8 @@
         "q_5",
         "q_6",
         "q_7",
-        "q_8"
+        "q_8",
+        "q_9"
       ],
       "settings": {
         "scheme": "cream",

@@ -101,5 +101,41 @@
       "sections/hsx-footer-group.json": "af67fe3914d463ebdc0e026a42c7c37a"
     },
     "verified": "2026-12-06, Chromium on the preview. Sales page vs live v5 at 390 and 1440: same text, same page height (35382 / 28841 px), same section heights, same :root variables and the same computed style on all 2155 / 2183 visible elements, except the hidden cart drawer's heading ('Your cart (n)' instead of 'Cart • n items') and the favicon (dog mark instead of v5's green H). Store pages (home, /collections, /collections/all, 4 range views, 7 default products, cart, search, 9 pages, 404) at 390 and 1440: status 200 (404 page 404), brand header and footer on each, Poppins body (Harmonia never downloaded), ink text on #FFFCFA, pill buttons, yx card button sunflower pill and PayPal white pill on every product page, drawer and cart page, assurance block on all 7 default products, no horizontal scroll, no broken images, no JS errors (only Google Pay's config log), no old-palette colour (#183f36, #163f38, #527365, #50765e, #6d388b, #dd1d1d, #FAF9F5, #E9EEE3) on any visible element, no sale badge on any card. Banned-phrase scan hits only: the sales page's FDA xylitol line (accurate), 'guarantee' in the legal pages, and the Shipping Policy page's own 'free standard shipping' text (store content, flagged)."
+  },
+  "v7_store_pages": {
+    "theme": "gid://shopify/OnlineStoreTheme/169200320728",
+    "theme_name": "Housueioae – v6 store-wide branding",
+    "role": "UNPUBLISHED (same theme as v6). The 7 templates are not assigned to their products yet: that needs the owner's yes, like publishing v6.",
+    "deployed": "2026-12-07, stagedUploadsCreate (PUT) → themeFilesUpsert to assets/clean-<slug>-v7.txt → themeFilesCopy into templates/ (sections/hsc-offer.liquid directly)",
+    "note": "files: md5 of each file as uploaded (templates minified with json.dumps(ensure_ascii=False, separators=(',', ':')), no trailing newline). shopify_checksums: Shopify's own checksumMd5 after it re-serialised the templates.",
+    "files": {
+      "sections/hsc-offer.liquid": "cec661908acb1aac3ad26e0d76070c05",
+      "templates/product.clean-dino-freshener.json": "5dd5e60a7cfdb7c29af40e7d350bf124",
+      "templates/product.clean-drain-cleaner.json": "8276b43b88349664c813b8ca91192600",
+      "templates/product.clean-fabric-mildew.json": "2372716cc84d358a64490c98a3d55895",
+      "templates/product.clean-frog-roller.json": "0127e1305c4196cd764487f100cb20ec",
+      "templates/product.clean-lint-filter.json": "ef09c78e6867d43f728bf83842acb837",
+      "templates/product.clean-pink-paste.json": "40e901f375ec026588b2d8bc08ae39d8",
+      "templates/product.clean-wall-mold.json": "f4235c320ef035168bca7765512665b5"
+    },
+    "shopify_checksums": {
+      "sections/hsc-offer.liquid": "cec661908acb1aac3ad26e0d76070c05",
+      "templates/product.clean-dino-freshener.json": "aa5664d9ea94f2c6cff77a1155cecc60",
+      "templates/product.clean-drain-cleaner.json": "c3c589b4222eb45811eec78000bcf39e",
+      "templates/product.clean-fabric-mildew.json": "0d88ae57808bf83a14fe94f442813ebe",
+      "templates/product.clean-frog-roller.json": "c16379cc7c71d291005b81ca831d73df",
+      "templates/product.clean-lint-filter.json": "611359d66a120ca551deea17b7a5632c",
+      "templates/product.clean-pink-paste.json": "0d468ac62a16f3bb648b9ee392f514cc",
+      "templates/product.clean-wall-mold.json": "cb1542621e1c9930822ba7480e5d74a4"
+    },
+    "staging_assets_to_remove": [
+      "assets/clean-dino-freshener-v7.txt",
+      "assets/clean-drain-cleaner-v7.txt",
+      "assets/clean-fabric-mildew-v7.txt",
+      "assets/clean-frog-roller-v7.txt",
+      "assets/clean-lint-filter-v7.txt",
+      "assets/clean-pink-paste-v7.txt",
+      "assets/clean-wall-mold-v7.txt"
+    ]
   }
 }

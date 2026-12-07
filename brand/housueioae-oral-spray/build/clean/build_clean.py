@@ -6,14 +6,17 @@ For every content module in build/clean/products it writes:
   theme/templates/product.<suffix>.json   the page (store header and footer: no "layout" key)
   build/clean/copy/<slug>.md              the page copy in reading order, for review
   build/clean/uploads.json                every image the pages reference, with its alt text
+  build/clean/pages.json                  the page list tools/verify_clean_pages.js checks in a browser
 
 The pages reuse the spray page's sections (hsx-*) without changing them, plus one new section,
 hsc-offer, because these products sell one variant in quantities 1, 2 or 3 rather than variants.
 The buy box uses the theme's own quantity cards (product_quantity-selector with quantity breaks),
-priced at quantity × the live price with no discount, compare-at price or "save" line.
+priced at quantity × the live price with no compare-at price. The store's Subscribe & save plan (20% off, every 30 days)
+is the only discount, and the theme's subscription widget shows it under the cards.
 
 Differences from the spray page, and why:
-- no free gifts block and no subscription: these products have neither;
+- no free gifts block: these products have no gifts;
+- reusable tools (lint filter, frog roller) open on a one-time order, consumables on Subscribe & save like the spray;
 - no star rating and no review cards: the store has no reviews, so section 16 says so plainly;
 - no ingredient list: the listings don't publish one, so section 9 shows what you get instead.
 
@@ -136,10 +139,17 @@ def quantity_cards(p, im):
     return s
 
 
+def faqs(p):
+    """The product's questions, with the Subscribe & save question placed before the shipping questions."""
+    out = list(p["faqs"])
+    at = out.index(K.FAQ_SHIPPING) if K.FAQ_SHIPPING in out else len(out)
+    return out[:at] + [K.faq_subscribe(p)] + out[at:]
+
+
 def main_section(p, im):
     s = {"enable_sticky_info": True, "color_scheme": "background-1", "pattern_bg": "none", "media_size": "medium",
          "media_position": "left", "mobile_padding_top": 0, "mobile_padding_bottom": 36,
-         "desktop_padding_top": 28, "desktop_padding_bottom": 64, "hsx_one_time_default": False}
+         "desktop_padding_top": 28, "desktop_padding_bottom": 64, "hsx_one_time_default": not p["subscribe_default"]}
     for i, key in enumerate(GALLERY, start=1):
         s[f"gallery_{i}"] = im.ref(key, square=True)
 
@@ -163,7 +173,7 @@ def main_section(p, im):
         "display_price": True, "price_position": "right", "price_separator": "•", "enable_custom_color": True,
         "custom_color": "#1A1A1A", "custom_text_color": "#FFFFFF", "enable_secondary_btn": False,
         "margin_top": 15, "margin_bottom": 15})
-    a = K.ASSURANCE
+    a = K.assurance(p)
     add("hsx_assurance", "hsx-pdp-assurance", {"line_1": a[0], "line_4": a[1], "line_2": a[2], "line_3": a[3]})
     for i, (head, body) in enumerate(p["accordions"], start=1):
         add(f"hsx_row_{i}", "collapsible-row", {"heading": head, "content": body, "open": False,
@@ -195,7 +205,7 @@ def template(p, im):
     secs["s09_why"] = {"type": "hsx-mechanism", "blocks": mb, "block_order": mo, "settings": {
         "scheme": "cream", "eyebrow": m["eyebrow"], "heading": m["heading"], "lead": m["lead"],
         "ingredients_title": m["details_title"], "inci_title": "", "inci": "",
-        "callout": m["callout"], "cta_label": m["cta"], "cta_link": "#hsx-buy", "cta_aside": K.PRICE_ASIDE}}
+        "callout": m["callout"], "cta_label": m["cta"], "cta_link": "#hsx-buy", "cta_aside": K.price_aside(p)}}
 
     b = p["benefits"]
     bb = {f"benefit_{i}": {"type": "benefit", "settings": {"icon": ic, "title": t, "text": d}} for i, (ic, t, d) in enumerate(b["items"], start=1)}
@@ -263,9 +273,9 @@ def template(p, im):
             "subtitle": card["subtitle"], "points": card["points"], "button_label": card["button"], "featured": card["featured"]}}
         oo.append(f"offer_{i}")
     secs["s19_offer"] = {"type": "hsc-offer", "blocks": ob, "block_order": oo, "settings": {
-        "scheme": "cream", "checkout_mode": "pick", "eyebrow": o["eyebrow"], "heading": o["heading"], "lead": o["lead"],
+        "scheme": "cream", "checkout_mode": "pick", "subscribe_first": p["subscribe_default"], "eyebrow": o["eyebrow"], "heading": o["heading"], "lead": o["lead"],
         "processing_min": 1, "processing_max": 3, "transit_min": 10, "transit_max": 20,
-        **K.OFFER_STEPS, "urgency": o["urgency"]}}
+        **K.OFFER_STEPS, "urgency": o["urgency"], "subscription_line": K.subline(p)}}
 
     g = p["guarantee"]
     gb = {f"point_{i}": {"type": "point", "settings": {"title": t, "text": d}} for i, (t, d) in enumerate(g["points"], start=1)}
@@ -275,7 +285,7 @@ def template(p, im):
     secs["s21_scarcity"] = story(p["scarcity"], im.ref("hero"), "image_right", "paper", ratio="16 / 10", cta=p["scarcity"]["cta"])
 
     fh = K.FAQ_HEAD
-    qb = {f"q_{i}": {"type": "question", "settings": {"question": q, "answer": paras([a] if isinstance(a, str) else a)}} for i, (q, a) in enumerate(p["faqs"], start=1)}
+    qb = {f"q_{i}": {"type": "question", "settings": {"question": q, "answer": paras([a] if isinstance(a, str) else a)}} for i, (q, a) in enumerate(faqs(p), start=1)}
     secs["s22_faq"] = {"type": "hsx-faq", "blocks": qb, "block_order": list(qb), "settings": {
         "scheme": "cream", "eyebrow": fh["eyebrow"], "heading": fh["heading"], "lead": fh["lead"],
         "image": im.ref("step3"), "image_tag": fh["image_tag"], "open_first": True, "schema_markup": True}}
@@ -303,7 +313,7 @@ def copy_md(p, t):
         sec = t["sections"][sid]
         s = sec["settings"]
         out.append(f"## {sid} ({sec['type']})")
-        for k in ("eyebrow", "heading", "headline", "lead", "body", "items", "callout", "tips", "footnote", "note", "urgency", "cta_label"):
+        for k in ("eyebrow", "heading", "headline", "lead", "body", "items", "callout", "tips", "footnote", "note", "urgency", "subscription_line", "cta_label", "cta_aside"):
             if s.get(k):
                 out.append(f"- **{k}:** {strip(str(s[k]))}")
         for bid in sec.get("block_order", []):
@@ -335,6 +345,14 @@ def main(img_dir):
         json.dump(dict(sorted(uploads.items())), fh, indent=1, ensure_ascii=False)
         fh.write("\n")
     print(f"{len(uploads)} images to upload (build/clean/uploads.json)")
+    pages = [{"slug": p["slug"], "handle": p["handle"], "suffix": p["suffix"], "title": p["title"],
+              "product_id": p["product_id"], "variant_id": p["variant_id"], "unit": p["unit"], "units": p["units"],
+              "subscribe_default": p["subscribe_default"], "price": K.PRICE, "sub_price": K.SUB_PRICE}
+             for p in ALL]
+    with open(os.path.join(HERE, "pages.json"), "w", encoding="utf-8") as fh:
+        json.dump(pages, fh, indent=1, ensure_ascii=False)
+        fh.write("\n")
+    print(f"{len(pages)} pages listed for tools/verify_clean_pages.js (build/clean/pages.json)")
 
 
 if __name__ == "__main__":

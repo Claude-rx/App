@@ -12,6 +12,7 @@ P = {
     "title": "Wall Mold Stain Remover", "product_id": 10453459894488, "variant_id": 53304117461208,
     "white": "clean-20-white.png", "unit": "bottle", "units": "bottles",
     "badge": "500 ml|spray",
+    "subscribe_default": True,
     "hero": {
         "eyebrow": "Housueioae <span>·</span> Wall Mold Stain Remover <span>·</span> 500 ml",
         "headline": "Black stains in the corner? <em>Treat the marks, then fix the damp.</em>",

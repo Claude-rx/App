@@ -10,6 +10,7 @@ A long-form sales page (hero plus 19 story sections) for **Housueioae Pet Tooth 
 | Template | `product.oral-care-spray`, **assigned to the product** (templateSuffix `oral-care-spray`), so the page is live at the product URL |
 | **v5 (live)** | A copy of the v4 theme with: the brand footer, a laurel strip and laurel slide badge ("Xylitol-free formula"), a star rating that appears only once real reviews exist, a bigger ticker, Buy 1 / Buy 2 + Get 1 Free / Buy 3 + Get 2 Free in the picker, real photos for the 5 science steps and the 4 ingredients, the vet photo back in the experts section, a dog in the FAQ photo, review photos back (each marked "Illustrative photo"), the nose-pinch before photo, and Housueioae first in the comparison on every screen. |
 | **v6 (ready, unpublished)** | **Housueioae – v6 store-wide branding**, `169200320728`. The brand on the whole store: home page, ranges, every default product page, cart drawer, cart, search, pages and 404. The sales page renders exactly as on v5. **Preview:** https://1trtar-qv.myshopify.com/?preview_theme_id=169200320728. Publishing waits for the owner's yes |
+| **v7 store sales pages (on v6, unpublished)** | Full sales pages for the other 7 products, in the spray page's 20-section order with their own Kie photos. They live on the v6 theme as `product.clean-*` templates; **no product uses them yet** (assigning a template is a product change: owner's yes). Preview links in "Store sales pages (v7)" below |
 | **Roll back** | Republish **Housueioae – v4 story, gifts + subscribe**, `169196323032` (unpublished, untouched) |
 | Older themes | Housueioae – v4 story, gifts + subscribe `169196323032` (live until v5), Housueioae – carousel, kit + header `169194127576` (v3), Housueioae – buy-now buttons `169192325336`, Shrine + Housueioae sales page (preview) `169191014616` and Shrine 1.6.1 -clean `169094512856`, all unpublished |
 
@@ -161,6 +162,46 @@ v6 puts the Housueioae brand on every page of the store: sunflower `#F5B400`/`#F
 | Newsletter (7 templates) | "Occasional emails about new products and offers. Unsubscribe anytime." instead of the stock "exclusive offers" line |
 
 Edits made on the theme itself (templates and settings) are recorded in `build/v6/theme-edits.json`. Liquid and CSS files are in `theme/`, with md5s in `theme/DEPLOYED.json` under `v6_store_brand`.
+
+## Store sales pages (v7)
+
+Long-form sales pages for the 7 other products, built like the spray page: same 20 sections in the same order, a buy box with 1/2/3 quantity cards, real Kie photos of each real product, carousel slides, compare table, experts, kit, offer, promise, FAQ and support. They sit on the **v6 theme** (`169200320728`, unpublished) next to the store brand, so they use the store header and footer.
+
+| Product | Template | Preview | Opens on |
+|---|---|---|---|
+| Laundry Lint Filter | `product.clean-lint-filter` | [preview](https://1trtar-qv.myshopify.com/products/clean-laundry-lint-filter?view=clean-lint-filter&preview_theme_id=169200320728) | One-time (reusable) |
+| Frog Lint Roller | `product.clean-frog-roller` | [preview](https://1trtar-qv.myshopify.com/products/clean-frog-lint-roller?view=clean-frog-roller&preview_theme_id=169200320728) | One-time (reusable) |
+| Foaming Drain Cleaner | `product.clean-drain-cleaner` | [preview](https://1trtar-qv.myshopify.com/products/clean-foaming-drain-cleaner?view=clean-drain-cleaner&preview_theme_id=169200320728) | Subscribe & save |
+| Pink Cleaning Paste | `product.clean-pink-paste` | [preview](https://1trtar-qv.myshopify.com/products/clean-pink-cleaning-paste?view=clean-pink-paste&preview_theme_id=169200320728) | Subscribe & save |
+| Dinosaur Toilet Freshener | `product.clean-dino-freshener` | [preview](https://1trtar-qv.myshopify.com/products/clean-dinosaur-toilet-freshener?view=clean-dino-freshener&preview_theme_id=169200320728) | Subscribe & save |
+| Wall Mold Stain Remover | `product.clean-wall-mold` | [preview](https://1trtar-qv.myshopify.com/products/clean-wall-mold-stain-remover?view=clean-wall-mold&preview_theme_id=169200320728) | Subscribe & save |
+| White Fabric Mildew Stain Spray | `product.clean-fabric-mildew` | [preview](https://1trtar-qv.myshopify.com/products/clean-white-fabric-mildew-stain-spray?view=clean-fabric-mildew&preview_theme_id=169200320728) | Subscribe & save |
+
+**How it differs from the spray page, and why**
+- **One variant, sold in quantities.** The buy box uses the theme's quantity cards (1, 2, 3 at quantity × $29.99) instead of bundle variants, and section 19 is a new section, `sections/hsc-offer.liquid`, whose cards pick the same quantity in the buy box. No compare-at price, no "save" figure, no free gifts.
+- **Subscribe & save is real on every product** (the store's plan: 20% off, $23.99, every 30 days, skip or cancel anytime). Consumables open on it like the spray; the lint filter and frog roller are reusable, so they open on a one-time order and offer the plan as an option. The assurance line, the offer cards, the line under them and a FAQ answer all say which mode is selected and how to switch.
+- **No reviews section with cards:** the store has none, so section 16 says "No reviews yet. We won't invent them." and asks buyers to email feedback. No star rating anywhere.
+- **No ingredient list:** the listings don't publish one; section 9 shows what each part does.
+
+**Files**
+```
+build/clean/products/*.py   one content module per page (copy, image keys, compare rows, FAQ…) + common.py (shared copy)
+build/clean/build_clean.py  writes theme/templates/product.clean-*.json, build/clean/copy/<slug>.md, uploads.json, pages.json
+build/clean/export.py       picks each shot's approved Kie take and writes hsc-<slug>-<key>.jpg (+ -sq crops)
+build/clean/slides_clean.py renders the 4 carousel slides and the 3 quantity-card images per page
+build/clean/kie-ledger.json every Kie task: page, shot, take, model, prompt, reference, verdict and reason
+theme/sections/hsc-offer.liquid  the quantity offer (section 19)
+tools/verify_clean_pages.js the browser check (below)
+tests/test_clean_pages.py   build, structure, claims, prices, subscription, images, schemas, drift
+```
+
+**Change a page:** edit its module, then `python3 build/clean/build_clean.py <export dir>` (the folder export.py and slides_clean.py wrote) and `python3 -m pytest tests/test_clean_pages.py`. The tests rebuild every page from the modules without the JPGs and fail on any banned claim, wrong subscription wording, unknown setting or unwrapped rich text (Shopify rejects those at upload).
+
+**Deploy** (v6 is unpublished, so the Admin API can write to it): stage each template minified (`json.dumps(…, ensure_ascii=False, separators=(',', ':'))`) with `stagedUploadsCreate` (PUT, `Content-Type: text/plain` only), `themeFilesUpsert` it to `assets/clean-<slug>-v7.txt`, check `checksumMd5`, then `themeFilesCopy` it to `templates/` (that step reports Shopify's validation errors). `sections/hsc-offer.liquid` goes straight to its path. Record the md5s in `theme/DEPLOYED.json` under `v7_store_pages`.
+
+**Check in a browser:** `node tools/verify_clean_pages.js --out <dir>` loads each page at 390 and 1440 px on the preview and checks section order, images, overflow, banned text, the quantity cards, the Subscribe & save mode and toggle, the offer cards and their "pick", the sticky bar, and (desktop) that the buy-box form puts the right quantity and plan in the cart. It also loads the spray page (preview and live). Shopify answers bursts of page loads with a bot check (HTTP 429), so loads are spaced (`--gap`, default 8 s) and retried; a full run takes about 15 minutes.
+
+**To make a page live:** publish v6, then set the product's template (`templateSuffix`) to its `clean-*` suffix. Both need the owner's yes.
 
 ## Hero carousel (12 slides)
 

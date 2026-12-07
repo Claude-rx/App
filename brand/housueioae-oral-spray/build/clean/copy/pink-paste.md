@@ -5,7 +5,7 @@ Template `product.clean-pink-paste.json` · product `clean-pink-cleaning-paste` 
 ## main (hsx-main-product)
   - hsx_intro: Housueioae · Pink Cleaning Paste · 100 g · For the marks a spray just slides over. · A pink cleaning paste in a compact 100 g tub, for household surfaces its label allows. A paste stays where you put it, so you can work on one mark at a time: patch-test, apply gently with a damp sponge, then wipe the residue away. · Our promise: damaged, leaking or wrong? Send a photo within 7 days of delivery and we'll make it right. · 100 g|tub · Read the label, test a hidden spot, go easy on abrasives: the cleaning experts' rules, and ours. · See what the experts say · Paste format for controlled application on one spot at a time · Compact 100 g tub that lives with your cleaning supplies · Gentle use: a damp sponge, light pressure, no harsh scrubbing · Wipe-off finish: rinse or wipe the residue away as directed · Patch-test first on a hidden spot, on surfaces the label allows
   - hsc_quantity: HOW MANY TUBS? · 1 tub · One tub to start · KITCHEN + BATH · 2 tubs · Kitchen + bathroom · 3 tubs · One for every room
-  - hsx_assurance: Ships in 1–3 business days, then an estimated 10–20 business days in transit · One simple price per item. No subscription to cancel · Arrived damaged, leaking or wrong? We'll make it right · Questions before you buy? support@housueioae.com
+  - hsx_assurance: Ships in 1–3 business days, then an estimated 10–20 business days in transit · Subscribe & save 20% is selected: delivered every 30 days, skip or cancel anytime · Arrived damaged, leaking or wrong? We'll make it right · Questions before you buy? support@housueioae.com
   - hsx_row_1: Specifications · Format: paste. Colour: pink. Net content: 100 g. Quantity: 1 tub per unit.
   - hsx_row_2: How to use · Check the label for permitted surfaces and patch-test a concealed area. Apply gently with a suitable damp sponge or cloth, avoiding abrasive scrubbing. Rinse or wipe away all residue as directed. Close the lid after use.
   - hsx_row_3: What's included · 1 tub of pink cleaning paste, 100 g, per unit. Sponges, cloths and display props in the photos are not included.
@@ -40,6 +40,7 @@ Template `product.clean-pink-paste.json` · product `clean-pink-cleaning-paste` 
 - **lead:** No spraying everywhere. Just the paste, a damp sponge and a little patience.
 - **callout:** Know its limits: not for delicate finishes unless the label explicitly allows them. Always patch-test first, and some marks may need more than one gentle go, or may not lift at all.
 - **cta_label:** Get the cleaning paste
+- **cta_aside:** $23.99 each with Subscribe & save · $29.99 one-time
   - step_1: Check and test · Confirm on the label that the surface is allowed, then patch-test a hidden spot.
   - step_2: Load the sponge · Pick up a small amount of paste on the corner of a damp sponge or cloth.
   - step_3: Work it gently · Apply with light, even pressure. Avoid abrasive scrubbing on finishes that scratch.
@@ -139,6 +140,7 @@ Template `product.clean-pink-paste.json` · product `clean-pink-cleaning-paste` 
 - **heading:** Ready for those stubborn spots?
 - **lead:** One tub to start, or one for each room you clean. The same price per tub, whatever you choose.
 - **urgency:** Plan ahead: delivery takes a few weeks, so if you'd like a tub for each room, add them now.
+- **subscription_line:** Subscribe & save 20% is selected at the top of the page: the same order every 30 days, skip or cancel anytime. Prefer a one-time order? Untick it above.
   - offer_1: 1 tub · Start with one · 1 × 100 g pink cleaning paste | Patch-test, apply, wipe · Get 1 tub
   - offer_2: Kitchen + bath · 2 tubs · One per room · 2 × 100 g | One in the kitchen, one in the bathroom · Get 2 tubs
   - offer_3: 3 tubs · One for every room · 3 × 100 g | Kitchen, bathroom and utility · Get 3 tubs
@@ -167,8 +169,9 @@ Template `product.clean-pink-paste.json` · product `clean-pink-cleaning-paste` 
   - q_4: Can I scrub hard with it? · No. Apply it gently with light pressure. Abrasive scrubbing can scratch, discolour or dull some finishes.
   - q_5: Will it remove every mark? · No cleaner can promise that. Results depend on the surface, the mark and how long it's been there.
   - q_6: What's included? · 1 tub of pink cleaning paste, 100 g, per unit. Accessories and display props are not included.
-  - q_7: When will my order arrive? · Processing normally takes 1–3 business days, followed by an estimated 10–20 business days in transit. Destinations, shipping charges and final delivery details are shown at checkout.
-  - q_8: What if my order arrives damaged or incorrect? · Email support@housueioae.com within 7 days of delivery with your order number and a photo, before returning anything, and we'll make it right with a replacement or a refund. Change-of-mind returns are not generally accepted, subject to your rights under applicable law.
+  - q_7: How does Subscribe & save work? · It's selected for you at the top of the page: 20% off ($23.99 instead of $29.99 per tub), and the same order (1, 2 or 3 tubs) arrives every 30 days. Skip or cancel anytime by emailing support@housueioae.com. Want a single order instead? Untick Subscribe & save before you pay.
+  - q_8: When will my order arrive? · Processing normally takes 1–3 business days, followed by an estimated 10–20 business days in transit. Destinations, shipping charges and final delivery details are shown at checkout.
+  - q_9: What if my order arrives damaged or incorrect? · Email support@housueioae.com within 7 days of delivery with your order number and a photo, before returning anything, and we'll make it right with a replacement or a refund. Change-of-mind returns are not generally accepted, subject to your rights under applicable law.
 
 ## s23_support (hsx-support)
 - **eyebrow:** Real people, real answers

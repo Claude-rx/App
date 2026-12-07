@@ -120,7 +120,7 @@
           "type": "hsx-pdp-assurance",
           "settings": {
             "line_1": "Ships in 1–3 business days, then an estimated 10–20 business days in transit",
-            "line_4": "One simple price per item. No subscription to cancel",
+            "line_4": "Subscribe & save 20% is selected: delivered every 30 days, skip or cancel anytime",
             "line_2": "Arrived damaged, leaking or wrong? We'll make it right",
             "line_3": "Questions before you buy? <a href=\"mailto:support@housueioae.com\">support@housueioae.com</a>"
           },
@@ -416,7 +416,7 @@
         "callout": "<p><strong>Honest scope:</strong> this is a stain treatment, not a cure for damp. A faint trace may remain on some finishes, and if the moisture isn't fixed, staining can come back. Large areas or damp behind the wall need a professional.</p>",
         "cta_label": "Get the stain remover",
         "cta_link": "#hsx-buy",
-        "cta_aside": "$29.99 each · one simple price · no subscription"
+        "cta_aside": "$23.99 each with Subscribe & save · $29.99 one-time"
       }
     },
     "s10_benefits": {
@@ -904,6 +904,7 @@
       "settings": {
         "scheme": "cream",
         "checkout_mode": "pick",
+        "subscribe_first": true,
         "eyebrow": "Choose your quantity",
         "heading": "Ready to treat <em>those corners?</em>",
         "lead": "One bottle for one room, or enough for every damp-prone corner. The same price per bottle, whatever you choose.",
@@ -915,7 +916,8 @@
         "step_1_text": "Choose how many and check out securely.",
         "step_2_text": "We pack and dispatch your order.",
         "step_3_text": "Estimated delivery window after dispatch.",
-        "urgency": "<p><strong>Plan ahead:</strong> delivery takes a few weeks, and damp seasons don't wait. If you have more than one problem room, add a second bottle now.</p>"
+        "urgency": "<p><strong>Plan ahead:</strong> delivery takes a few weeks, and damp seasons don't wait. If you have more than one problem room, add a second bottle now.</p>",
+        "subscription_line": "<p><strong>Subscribe & save 20%</strong> is selected at the top of the page: the same order every 30 days, skip or cancel anytime. Prefer a one-time order? <a href=\"#hsx-buy\">Untick it above</a>.</p>"
       }
     },
     "s20_promise": {
@@ -1022,11 +1024,18 @@
         "q_7": {
           "type": "question",
           "settings": {
+            "question": "How does Subscribe & save work?",
+            "answer": "<p>It's selected for you at the top of the page: 20% off ($23.99 instead of $29.99 per bottle), and the same order (1, 2 or 3 bottles) arrives every 30 days. Skip or cancel anytime by emailing <a href=\"mailto:support@housueioae.com\">support@housueioae.com</a>. Want a single order instead? Untick Subscribe & save before you pay.</p>"
+          }
+        },
+        "q_8": {
+          "type": "question",
+          "settings": {
             "question": "When will my order arrive?",
             "answer": "<p>Processing normally takes 1–3 business days, followed by an estimated 10–20 business days in transit. Destinations, shipping charges and final delivery details are shown at checkout.</p>"
           }
         },
-        "q_8": {
+        "q_9": {
           "type": "question",
           "settings": {
             "question": "What if my order arrives damaged or incorrect?",
@@ -1042,7 +1051,8 @@
         "q_5",
         "q_6",
         "q_7",
-        "q_8"
+        "q_8",
+        "q_9"
       ],
       "settings": {
         "scheme": "cream",

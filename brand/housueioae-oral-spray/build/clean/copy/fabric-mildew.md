@@ -5,7 +5,7 @@ Template `product.clean-fabric-mildew.json` · product `clean-white-fabric-milde
 ## main (hsx-main-product)
   - hsx_intro: Housueioae · White Fabric Mildew Stain Spray · 300 ml · Grey mildew spots on your whites? Treat them before the wash. · An unscented liquid spray for mildew-related stains on compatible white fabrics. Check the care label, patch-test, spray the spots with the labelled dose, wait the labelled time, then wash or rinse as directed. · Our promise: damaged, leaking or wrong? Send a photo within 7 days of delivery and we'll make it right. · Unscented|300 ml · Mildew loves damp laundry. Here's what university extension experts and the FTC's care-label rule say. · See what the experts say · Made for whites: compatible white fabrics, not mixed colours · Unscented 300 ml spray with a sprayer for targeted spots · Pre-wash treatment: dose and contact time are on the label · Check both labels (the spray's and the garment's) and patch-test first · Honest scope: results vary with fabric and stain age
   - hsc_quantity: HOW MANY BOTTLES? · 1 bottle · One bottle to start · LAUNDRY + LINEN · 2 bottles · Laundry + linen cupboard · 3 bottles · Stock the laundry room
-  - hsx_assurance: Ships in 1–3 business days, then an estimated 10–20 business days in transit · One simple price per item. No subscription to cancel · Arrived damaged, leaking or wrong? We'll make it right · Questions before you buy? support@housueioae.com
+  - hsx_assurance: Ships in 1–3 business days, then an estimated 10–20 business days in transit · Subscribe & save 20% is selected: delivered every 30 days, skip or cancel anytime · Arrived damaged, leaking or wrong? We'll make it right · Questions before you buy? support@housueioae.com
   - hsx_row_1: Specifications · Format: liquid spray. Volume: 300 ml. Scent: unscented. Quantity: 1 bottle per unit.
   - hsx_row_2: How to use · Check that the fabric is white and permitted by both the spray's label and the garment's care label, then patch-test a concealed area. Apply to the stained area using the labelled dose and contact time. Complete the washing or rinsing directions.
   - hsx_row_3: Safety · Do not mix with bleach or any other cleaner. Do not use on coloured items unless the label explicitly permits it. Keep the bottle away from children and pets.
@@ -40,6 +40,7 @@ Template `product.clean-fabric-mildew.json` · product `clean-white-fabric-milde
 - **lead:** Two labels decide everything: the spray's and the garment's.
 - **callout:** Honest scope: it's for whites only, unless the label says otherwise. Results vary with the fabric, the age of the stain and its care history, and we make no complete-removal guarantee. Old, set-in marks may only lighten.
 - **cta_label:** Get the mildew stain spray
+- **cta_aside:** $23.99 each with Subscribe & save · $29.99 one-time
   - step_1: Check both labels · Make sure the fabric is white and permitted by the spray's label and the garment's care label.
   - step_2: Patch-test · Try it on a concealed area of the same garment first.
   - step_3: Spray the spots · Apply the labelled dose to the stained area and allow the labelled contact time.
@@ -138,6 +139,7 @@ Template `product.clean-fabric-mildew.json` · product `clean-white-fabric-milde
 - **heading:** Ready to rescue your whites?
 - **lead:** One bottle to start, or extras for the linen cupboard. The same price per bottle, whatever you choose.
 - **urgency:** Plan ahead: delivery takes a few weeks, so if you have a pile of whites waiting, order enough now.
+- **subscription_line:** Subscribe & save 20% is selected at the top of the page: the same order every 30 days, skip or cancel anytime. Prefer a one-time order? Untick it above.
   - offer_1: 1 bottle · Start with one · 1 × 300 ml unscented spray | Check, spray, wash · Get 1 bottle
   - offer_2: Laundry + linen · 2 bottles · Shirts and towels · 2 × 300 ml | One in the laundry, one spare · Get 2 bottles
   - offer_3: 3 bottles · Stock the laundry room · 3 × 300 ml | For the whole household's whites · Get 3 bottles
@@ -166,8 +168,9 @@ Template `product.clean-fabric-mildew.json` · product `clean-white-fabric-milde
   - q_4: Does it kill mildew? · We describe it only as a stain spray, for mildew-related stains on white fabrics. We make no claim that it kills or prevents mildew.
   - q_5: Can I add bleach? · No. Don't mix it with bleach or any other cleaner. Follow the label and the garment's care label.
   - q_6: What's included? · 1 bottle of unscented white-fabric mildew stain spray, 300 ml, per unit. Accessories and display props are not included.
-  - q_7: When will my order arrive? · Processing normally takes 1–3 business days, followed by an estimated 10–20 business days in transit. Destinations, shipping charges and final delivery details are shown at checkout.
-  - q_8: What if my order arrives damaged or incorrect? · Email support@housueioae.com within 7 days of delivery with your order number and a photo, before returning anything, and we'll make it right with a replacement or a refund. Change-of-mind returns are not generally accepted, subject to your rights under applicable law.
+  - q_7: How does Subscribe & save work? · It's selected for you at the top of the page: 20% off ($23.99 instead of $29.99 per bottle), and the same order (1, 2 or 3 bottles) arrives every 30 days. Skip or cancel anytime by emailing support@housueioae.com. Want a single order instead? Untick Subscribe & save before you pay.
+  - q_8: When will my order arrive? · Processing normally takes 1–3 business days, followed by an estimated 10–20 business days in transit. Destinations, shipping charges and final delivery details are shown at checkout.
+  - q_9: What if my order arrives damaged or incorrect? · Email support@housueioae.com within 7 days of delivery with your order number and a photo, before returning anything, and we'll make it right with a replacement or a refund. Change-of-mind returns are not generally accepted, subject to your rights under applicable law.
 
 ## s23_support (hsx-support)
 - **eyebrow:** Real people, real answers

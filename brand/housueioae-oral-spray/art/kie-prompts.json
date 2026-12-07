@@ -1162,5 +1162,37 @@
       "pipeline": "v1 generations, see 'generations'",
       "prompt": null
     }
-  ]
+  ],
+  "v7_store_pages": {
+    "note": "Every v7 Kie task (prompt, model, aspect ratio, reference image, verdict, reason) is in build/clean/kie-ledger.json; export.py uses the latest approved take per page and shot.",
+    "model": "gpt-image-2.5-sunburst (Kie), reference image = the product's white photo in Shopify Files",
+    "bakeoff_models": [
+      "gpt-image-2.5-flare",
+      "gpt-image-2.5-sunburst",
+      "nano-banana-2",
+      "seedream-5-pro"
+    ],
+    "takes": 119,
+    "verdicts": {
+      "rejected": 12,
+      "approved": 82,
+      "lost": 22,
+      "failed": 3
+    },
+    "shots_per_page": [
+      "after",
+      "before",
+      "detail",
+      "dream",
+      "hero",
+      "inuse",
+      "macro",
+      "plinth",
+      "problem",
+      "step1",
+      "step2",
+      "step3"
+    ],
+    "files": "hsc-<slug>-<key>.jpg (+ -sq crops, -slide-why/ba/how/specs, -qty1..3) in Shopify Files; alt text in build/clean/uploads.json"
+  }
 }

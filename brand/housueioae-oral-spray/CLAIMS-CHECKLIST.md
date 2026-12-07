@@ -152,3 +152,35 @@ Full prompts and the pipeline: [`ART-DIRECTION.md`](ART-DIRECTION.md), [`art/kie
 | Custom badge list (global setting) | "BEST DEAL, NEW, [percentage] OFF" | ✅ "BEST SELLER" removed (no sales yet). No product carries a custom-badge tag, so none shows today |
 | Free shipping | Not claimed anywhere in v6 | ✅ The Shipping Policy page's own text is flagged above |
 | Sales page | Unchanged from v5 | ✅ Compared in Chromium against live v5 (text, heights, computed styles); only the hidden drawer heading and the favicon differ |
+
+## v7 store pages (2026-12-07, unpublished)
+
+Seven sales pages on the v6 theme (`product.clean-*` templates, not yet assigned to the products). Every line is built from `build/clean/products/*.py`; `tests/test_clean_pages.py` scans the built pages for the rules below on every run, and `tools/verify_clean_pages.js` scans the rendered pages.
+
+**Rules every page follows**
+
+| Area | What the pages say or show | Evidence / status |
+|---|---|---|
+| Product facts | Only what the product listing and pack say: size, material, what's in the box, how to use it | ✅ Listings and white pack photos (`clean-NN-white.png`) |
+| Experts (section 14) | Short paraphrases of public guidance from the sources in `research/v7-sources.md` (fire-safety, poison-control, water-utility, cleaning-institute, CDC pages) | ✅ Each page says the sources did not test or endorse the product |
+| Reviews and ratings | "No reviews yet. We won't invent them." No stars, no counts, no quotes | ✅ The store has 0 orders |
+| Before/after (section 11) | Captioned as illustrative photos; results vary | ✅ Generated photos, labelled as such |
+| Price | $29.99 per item, quantity × price on every card; no compare-at, no "save" figure | ✅ Live variant price; test checks there is no `compare_at_price` in `hsc-offer` |
+| Subscribe & save | The store's real plan: 20% off ($23.99), the same order every 30 days, skip or cancel anytime by email. Consumables open on it (like the spray); the reusable lint filter and frog roller open on one-time | ✅ Selling plan "Delivered every 30 Days or cancel anytime" (20%) is on all 7 products. ⚠️ Same open item as the spray: self-serve cancellation (README, owner decisions 5) |
+| Promise | Damaged, leaking or wrong item reported within 7 days of delivery: replacement or refund. No money-back or change-of-mind promise | ✅ Return Policy page |
+| Shipping | 1–3 business days to process, then an estimated 10–20 business days in transit. No free-shipping claim | ✅ Shipping Policy page (its own "free shipping" line is flagged in v6) |
+| Urgency | None invented: no countdowns, stock counters or "selling fast" | ✅ |
+
+**Per product**
+
+| Page | Claims kept out (and how the page handles the question) | Status |
+|---|---|---|
+| Laundry Lint Filter | No microfibre or microplastic claim ("we don't make that claim"); says it **does not replace the dryer's lint screen** and repeats fire-safety advice to keep cleaning it | ✅ |
+| Frog Lint Roller | Reusable, no sheets; "test a hidden area first"; "never roll it on your pet"; not a substitute for regular vacuuming | ✅ |
+| Foaming Drain Cleaner | No "unclogs" and no septic-safe claim; dose and contact time only "as the label directs"; gloves and eye protection; never mix with other cleaners or bleach; keep away from children and pets | ✅ |
+| Pink Cleaning Paste | Patch-test first; no "removes everything" or "like new" promise | ✅ |
+| Dinosaur Toilet Freshener | Says plainly **it is not a toy**; placement only as the package directs, clear of the flush valve and float; no promise of a number of weeks or flushes; never combine with other tank treatments | ⚠️ The product carries the tag `needs-ip-review` (a character-like shape): check the design before selling it |
+| Wall Mold Stain Remover | **Stain wording only**: for visible mold-related staining; "we make no claim that it kills or prevents mold"; fixing moisture sources is separate; gloves, mask and goggles as the CDC advises; patch-test | ✅ |
+| White Fabric Mildew Stain Spray | **Stain wording only**: mildew-related stains on white fabrics; "we make no claim that it kills or prevents mildew"; no complete-removal guarantee; check the care label; never mix with bleach | ✅ |
+
+**Images.** Every photo is a Kie generation of the real pack (reference image: the white product photo), checked shot by shot; 37 takes were rejected or lost, among them an invented hazard pictogram, a phone timer showing a contact time the label never states, standing water that implied an unclogging claim, a real university's name on a sweatshirt, and a mold-cleaning scene without the mask the page itself recommends (ART-DIRECTION.md, "v7").

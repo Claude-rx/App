@@ -6,7 +6,8 @@ Rules every page follows (see CLAIMS-CHECKLIST.md, "v7 store pages"):
 - Experts are quoted only from research/v7-sources.md, and every source line says the source did
   not test or endorse the product.
 - Before/after photos are always captioned as illustrative, with results that vary.
-- One price per unit ($29.99), no compare-at price, no "save" claim, no free-shipping claim.
+- One price per unit ($29.99), no compare-at price and no free-shipping claim. The only discount is the store's
+  real Subscribe & save plan (20% off, delivered every 30 days, skip or cancel anytime), named as exactly that.
 - The refund promise covers damaged, leaking or incorrect items reported within 7 days of delivery.
 """
 import os
@@ -28,13 +29,56 @@ MAIL = f'<a href="mailto:{SUPPORT_EMAIL}">{SUPPORT_EMAIL}</a>'
 SHIP_FACT = "1–3 business days to process + an estimated 10–20 business days in transit"
 WHO_FACT = f"{COMPANY} · {SUPPORT_EMAIL} · {SUPPORT_PHONE}"
 
-ASSURANCE = [
-    "Ships in 1–3 business days, then an estimated 10–20 business days in transit",
-    "One simple price per item. No subscription to cancel",
-    "Arrived damaged, leaking or wrong? We'll make it right",
-    f"Questions before you buy? {MAIL}",
-]
-PRICE_ASIDE = f"${PRICE:.2f} each · one simple price · no subscription"
+# The store's own selling plan on every product ("Delivered every 30 Days or cancel anytime", 20% off).
+# Consumables open on Subscribe & save, as the spray page does; reusable tools open on a one-time order,
+# because few people want a second lint filter or roller every month (P["subscribe_default"]).
+SUB_PCT = 20
+SUB_PRICE = round(PRICE * (100 - SUB_PCT) / 100, 2)  # $23.99, the price Shopify charges on the plan
+
+
+def money(x):
+    return f"${x:,.2f}"
+
+
+def assurance(p):
+    sub = (f"Subscribe & save {SUB_PCT}% is selected: delivered every 30 days, skip or cancel anytime"
+           if p["subscribe_default"] else
+           f"One-time order selected. Subscribe & save ({SUB_PCT}% off, every 30 days) is optional")
+    return [
+        "Ships in 1–3 business days, then an estimated 10–20 business days in transit",
+        sub,
+        "Arrived damaged, leaking or wrong? We'll make it right",
+        f"Questions before you buy? {MAIL}",
+    ]
+
+
+def price_aside(p):
+    if p["subscribe_default"]:
+        return f"{money(SUB_PRICE)} each with Subscribe & save · {money(PRICE)} one-time"
+    return f"{money(PRICE)} each · or {money(SUB_PRICE)} with Subscribe & save"
+
+
+def subline(p):
+    """The line under the offer cards, as on the spray page."""
+    if p["subscribe_default"]:
+        return (f"<p><strong>Subscribe & save {SUB_PCT}%</strong> is selected at the top of the page: the same order every 30 days, "
+                "skip or cancel anytime. Prefer a one-time order? <a href=\"#hsx-buy\">Untick it above</a>.</p>")
+    return (f"<p>A <strong>one-time order</strong> is selected at the top of the page. Want the same order every 30 days at "
+            f"{SUB_PCT}% off? <a href=\"#hsx-buy\">Tick Subscribe & save above</a>; skip or cancel anytime.</p>")
+
+
+def faq_subscribe(p):
+    """The Subscribe & save question, placed before the shipping questions."""
+    u = p["units"]
+    if p["subscribe_default"]:
+        a = (f"It's selected for you at the top of the page: {SUB_PCT}% off ({money(SUB_PRICE)} instead of {money(PRICE)} per {p['unit']}), "
+             f"and the same order (1, 2 or 3 {u}) arrives every 30 days. Skip or cancel anytime by emailing {MAIL}. "
+             "Want a single order instead? Untick Subscribe & save before you pay.")
+    else:
+        a = (f"It's optional. A one-time order is selected, because the {p['unit']} is reusable. If you'd like the same order "
+             f"every 30 days at {SUB_PCT}% off ({money(SUB_PRICE)} instead of {money(PRICE)} per {p['unit']}), tick Subscribe & save "
+             f"before you pay. Skip or cancel anytime by emailing {MAIL}.")
+    return ("How does Subscribe & save work?", a)
 PROMISE = ("<strong>Our promise:</strong> damaged, leaking or wrong? Send a photo within 7 days of delivery "
            "and we'll make it right.")
 

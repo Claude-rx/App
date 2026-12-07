@@ -5,7 +5,7 @@ Template `product.clean-drain-cleaner.json` · product `clean-foaming-drain-clea
 ## main (hsx-main-product)
   - hsx_intro: Housueioae · Foaming Drain Cleaner · 500 ml · You clean the sink every day. Now give the drain a turn. · A foaming cleaner in a 500 ml bottle, made for routine cleaning of compatible kitchen and bathroom drains. Gloves on, invert the bottle over the drain, apply the dose on the label, wait the label's contact time, rinse. Drain care becomes a planned job instead of a nasty surprise. · Our promise: damaged, leaking or wrong? Send a photo within 7 days of delivery and we'll make it right. · 500 ml|foam · Poison Control's advice: gloves, goggles, follow the label and never mix cleaners. Here's what the experts say. · See what the experts say · Foam format for routine drain cleaning · Wide foaming nozzle that sits over the drain opening · 500 ml bottle to keep with your cleaning supplies · Label-led: the dose and contact time are printed on the bottle · Maintenance, not plumbing: a full blockage may need a plumber
   - hsc_quantity: HOW MANY BOTTLES? · 1 bottle · One bottle to start · KITCHEN + BATH · 2 bottles · Kitchen + bathroom · 3 bottles · Stock the cupboard
-  - hsx_assurance: Ships in 1–3 business days, then an estimated 10–20 business days in transit · One simple price per item. No subscription to cancel · Arrived damaged, leaking or wrong? We'll make it right · Questions before you buy? support@housueioae.com
+  - hsx_assurance: Ships in 1–3 business days, then an estimated 10–20 business days in transit · Subscribe & save 20% is selected: delivered every 30 days, skip or cancel anytime · Arrived damaged, leaking or wrong? We'll make it right · Questions before you buy? support@housueioae.com
   - hsx_row_1: Specifications · Format: foam. Volume: 500 ml. Quantity: 1 bottle per unit.
   - hsx_row_2: How to use · Read the label and confirm your drain and fittings are compatible. Wear rubber gloves and eye protection and open a window. Apply only the dose stated on the label and allow the contact time printed there. Complete the rinsing steps on the label.
   - hsx_row_3: Safety · Never mix with bleach, other drain cleaners or any other cleaning product. Keep the bottle away from children and pets. A complete blockage or plumbing fault may need a plumber.
@@ -40,6 +40,7 @@ Template `product.clean-drain-cleaner.json` · product `clean-foaming-drain-clea
 - **lead:** No guesswork: the label on the bottle sets the dose and the timing.
 - **callout:** Know its limits: this is for routine maintenance of compatible drains. A complete blockage or a plumbing fault may need a plumber. Never mix it with bleach or another drain product.
 - **cta_label:** Get the drain cleaner
+- **cta_aside:** $23.99 each with Subscribe & save · $29.99 one-time
   - step_1: Check the drain · Confirm on the label that your drain and fittings are compatible.
   - step_2: Protect yourself · Gloves and eye protection on, a window open, and no other cleaners nearby.
   - step_3: Apply the foam · Invert the bottle over the drain and apply the dose stated on the label.
@@ -139,6 +140,7 @@ Template `product.clean-drain-cleaner.json` · product `clean-foaming-drain-clea
 - **heading:** Give your drains a routine.
 - **lead:** One bottle to start, or one for each sink you look after. The same price per bottle, whatever you choose.
 - **urgency:** Plan ahead: delivery takes a few weeks, so if you look after more than one drain, add a second bottle now.
+- **subscription_line:** Subscribe & save 20% is selected at the top of the page: the same order every 30 days, skip or cancel anytime. Prefer a one-time order? Untick it above.
   - offer_1: 1 bottle · Start the routine · 1 × 500 ml foaming drain cleaner | Dose and timing on the label · Get 1 bottle
   - offer_2: Kitchen + bath · 2 bottles · One per room · 2 × 500 ml | One under each sink · Get 2 bottles
   - offer_3: 3 bottles · Stock the cupboard · 3 × 500 ml | Ready for the next round · Get 3 bottles
@@ -167,8 +169,9 @@ Template `product.clean-drain-cleaner.json` · product `clean-foaming-drain-clea
   - q_4: Is it septic-safe? · We don't make that claim. Check the label and your system's own guidance before use.
   - q_5: What should I wear? · Rubber gloves and eye protection, as Poison Control advises for drain cleaners. Open a window while you work.
   - q_6: What's included? · 1 bottle of foaming drain cleaner, 500 ml, per unit. Accessories and display props are not included.
-  - q_7: When will my order arrive? · Processing normally takes 1–3 business days, followed by an estimated 10–20 business days in transit. Destinations, shipping charges and final delivery details are shown at checkout.
-  - q_8: What if my order arrives damaged or incorrect? · Email support@housueioae.com within 7 days of delivery with your order number and a photo, before returning anything, and we'll make it right with a replacement or a refund. Change-of-mind returns are not generally accepted, subject to your rights under applicable law.
+  - q_7: How does Subscribe & save work? · It's selected for you at the top of the page: 20% off ($23.99 instead of $29.99 per bottle), and the same order (1, 2 or 3 bottles) arrives every 30 days. Skip or cancel anytime by emailing support@housueioae.com. Want a single order instead? Untick Subscribe & save before you pay.
+  - q_8: When will my order arrive? · Processing normally takes 1–3 business days, followed by an estimated 10–20 business days in transit. Destinations, shipping charges and final delivery details are shown at checkout.
+  - q_9: What if my order arrives damaged or incorrect? · Email support@housueioae.com within 7 days of delivery with your order number and a photo, before returning anything, and we'll make it right with a replacement or a refund. Change-of-mind returns are not generally accepted, subject to your rights under applicable law.
 
 ## s23_support (hsx-support)
 - **eyebrow:** Real people, real answers

@@ -1,0 +1,93 @@
+[
+ {
+  "slug": "lint-filter",
+  "handle": "clean-laundry-lint-filter",
+  "suffix": "clean-lint-filter",
+  "title": "Laundry Lint Filter",
+  "product_id": 10453458616536,
+  "variant_id": 53304110874840,
+  "unit": "filter",
+  "units": "filters",
+  "subscribe_default": false,
+  "price": 29.99,
+  "sub_price": 23.99
+ },
+ {
+  "slug": "frog-roller",
+  "handle": "clean-frog-lint-roller",
+  "suffix": "clean-frog-roller",
+  "title": "Frog Lint Roller",
+  "product_id": 10453458747608,
+  "variant_id": 53304111005912,
+  "unit": "roller",
+  "units": "rollers",
+  "subscribe_default": false,
+  "price": 29.99,
+  "sub_price": 23.99
+ },
+ {
+  "slug": "drain-cleaner",
+  "handle": "clean-foaming-drain-cleaner",
+  "suffix": "clean-drain-cleaner",
+  "title": "Foaming Drain Cleaner",
+  "product_id": 10453458845912,
+  "variant_id": 53304111988952,
+  "unit": "bottle",
+  "units": "bottles",
+  "subscribe_default": true,
+  "price": 29.99,
+  "sub_price": 23.99
+ },
+ {
+  "slug": "pink-paste",
+  "handle": "clean-pink-cleaning-paste",
+  "suffix": "clean-pink-paste",
+  "title": "Pink Cleaning Paste",
+  "product_id": 10453459304664,
+  "variant_id": 53304114217176,
+  "unit": "tub",
+  "units": "tubs",
+  "subscribe_default": true,
+  "price": 29.99,
+  "sub_price": 23.99
+ },
+ {
+  "slug": "dino-freshener",
+  "handle": "clean-dinosaur-toilet-freshener",
+  "suffix": "clean-dino-freshener",
+  "title": "Dinosaur Toilet Freshener",
+  "product_id": 10453459730648,
+  "variant_id": 53304116412632,
+  "unit": "freshener",
+  "units": "fresheners",
+  "subscribe_default": true,
+  "price": 29.99,
+  "sub_price": 23.99
+ },
+ {
+  "slug": "wall-mold",
+  "handle": "clean-wall-mold-stain-remover",
+  "suffix": "clean-wall-mold",
+  "title": "Wall Mold Stain Remover",
+  "product_id": 10453459894488,
+  "variant_id": 53304117461208,
+  "unit": "bottle",
+  "units": "bottles",
+  "subscribe_default": true,
+  "price": 29.99,
+  "sub_price": 23.99
+ },
+ {
+  "slug": "fabric-mildew",
+  "handle": "clean-white-fabric-mildew-stain-spray",
+  "suffix": "clean-fabric-mildew",
+  "title": "White Fabric Mildew Stain Spray",
+  "product_id": 10453460058328,
+  "variant_id": 53304117592280,
+  "unit": "bottle",
+  "units": "bottles",
+  "subscribe_default": true,
+  "price": 29.99,
+  "sub_price": 23.99
+ }
+]

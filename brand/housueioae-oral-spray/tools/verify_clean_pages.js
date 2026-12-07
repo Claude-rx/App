@@ -1,0 +1,334 @@
+#!/usr/bin/env node
+/*
+ * Browser check of the 7 store sales pages (v7) on a theme preview, plus a no-change check of the spray page.
+ *
+ * usage: node tools/verify_clean_pages.js [--theme 169200320728] [--out DIR] [--only lint-filter,frog-roller]
+ *                                         [--gap 8000] [--no-cart] [--no-spray]
+ *
+ * For every page in build/clean/pages.json, at 390 px (phone) and 1440 px (desktop):
+ *   - the preview theme is the one rendering (Shopify.theme.id) and the page is the product's own template
+ *   - the sections appear in the template's order (theme/templates/product.<suffix>.json)
+ *   - every visible image loads, nothing overflows sideways, no visible "Liquid error" / "Translation missing"
+ *   - no banned claim in the visible text (CLAIMS-CHECKLIST.md, "v7 store pages")
+ *   - the quantity cards: 1, 2 and 3, quantity 1 picked first, prices = quantity × the live price
+ *   - the Subscribe & save widget starts in the page's mode (subscribe_default) and flips the card prices
+ *   - the offer cards lead with the same mode's prices, and "pick" selects the same quantity at the top
+ *   - the sticky bar shows once the buy box is out of view
+ * Desktop only: the buy-box form, submitted as the browser would (FormData to /cart/add.js), puts the variant in
+ * the cart with the chosen quantity and the plan when it is selected; the cart is emptied afterwards. The visible
+ * button is the payment app's checkout button, so the check stops at the cart instead of opening a checkout.
+ *
+ * Shopify answers fast repeated loads with a bot check ("... before you can proceed"): loads are spaced by --gap
+ * and a challenged load waits and retries. Screenshots and report.json go to --out (default: OS temp dir).
+ * Exit code 1 when any check fails.
+ */
+const fs = require('fs');
+const os = require('os');
+const path = require('path');
+const { chromium } = require('playwright');
+
+const ROOT = path.resolve(__dirname, '..');
+const STORE = 'https://1trtar-qv.myshopify.com';
+const SPRAY = { handle: 'clean-pet-oral-care-spray', template: 'product.oral-care-spray.json' };
+
+function parse(argv) {
+  const a = {};
+  for (let i = 0; i < argv.length; i++) {
+    const k = argv[i].replace(/^--/, '');
+    if (k.startsWith('no-')) a[k] = true;
+    else a[k] = argv[++i];
+  }
+  return a;
+}
+const args = parse(process.argv.slice(2));
+const THEME = String(args.theme || '169200320728');
+const OUT = args.out || fs.mkdtempSync(path.join(os.tmpdir(), 'verify-clean-'));
+const GAP = Number(args.gap || 8000);
+const ONLY = args.only ? args.only.split(',') : null;
+fs.mkdirSync(OUT, { recursive: true });
+
+const pages = JSON.parse(fs.readFileSync(path.join(ROOT, 'build/clean/pages.json'), 'utf8'))
+  .filter(p => !ONLY || ONLY.includes(p.slug));
+
+// Visible-text patterns that must never appear, whatever the sentence around them says. Claims a page may deny
+// honestly ("We make no claim that it kills mold") are checked with sentence context in tests/test_clean_pages.py.
+const BANNED = [
+  [/no subscription/i, 'false: every page has Subscribe & save'],
+  [/as seen (on|in)\b/i, 'as seen in'],
+  [/best[- ]?sell(er|ing)/i, 'best seller'],
+  [/\b\d(\.\d)?\s*(\/|out of)\s*5\b/i, 'rating figure'],
+  [/\b\d[\d,.]*\s*k?\+?\s+(sold|happy customers|customers|reviews|orders)\b/i, 'sales or review count'],
+  [/money[- ]back/i, 'money-back promise'],
+  [/free shipping/i, 'free-shipping claim'],
+  [/Liquid error|Translation missing/i, 'template error'],
+];
+
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const money = cents => '$' + (cents / 100).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+const cents = x => Math.round(x * 100);
+let lastLoad = 0;
+
+async function visit(page, url) {
+  for (let attempt = 1; attempt <= 4; attempt++) {
+    const wait = lastLoad + GAP - Date.now();
+    if (wait > 0) await sleep(wait);
+    lastLoad = Date.now();
+    const r = await page.goto(url, { waitUntil: 'load', timeout: 90000 }).catch(e => ({ status: () => 'error: ' + e.message.split('\n')[0] }));
+    const challenged = await page.evaluate(() => /before you can proceed|verify you are (a )?human|just a moment/i
+      .test(document.body ? document.body.innerText.slice(0, 3000) : '')).catch(() => true);
+    if (r.status() === 200 && !challenged) return;
+    const pause = 75000 * attempt;
+    console.log(`    load ${attempt}: status ${r.status()}${challenged ? ', bot check' : ''}; waiting ${pause / 1000}s`);
+    await sleep(pause);
+  }
+  throw new Error('could not load ' + url);
+}
+
+async function settle(page) {
+  // Cookie banner off the screenshots; then scroll the page through once so lazy images load.
+  await page.evaluate(() => document.querySelectorAll('#shopify-pc__banner, .shopify-pc__banner__dialog').forEach(e => e.remove()));
+  await page.evaluate(async () => {
+    const step = Math.round(innerHeight * 0.8);
+    for (let y = 0; y < document.documentElement.scrollHeight; y += step) { scrollTo(0, y); await new Promise(r => setTimeout(r, 220)); }
+    scrollTo(0, 0);
+  });
+  await page.waitForTimeout(1500);
+}
+
+function sectionOrder(templateFile) {
+  return JSON.parse(fs.readFileSync(path.join(ROOT, 'theme/templates', templateFile), 'utf8')).order;
+}
+
+// Checks shared by the store pages and the spray page.
+async function common(page, expectOrder) {
+  return page.evaluate(({ expectOrder, banned }) => {
+    const out = { fails: [], notes: [] };
+    const themeId = window.Shopify && Shopify.theme && String(Shopify.theme.id);
+    out.themeId = themeId;
+    const ids = [...document.querySelectorAll('[id^="shopify-section-template--"]')]
+      .map(s => s.id.replace(/^shopify-section-template--\d+__/, ''));
+    out.sections = ids.length;
+    if (JSON.stringify(ids) !== JSON.stringify(expectOrder)) out.fails.push(`section order ${JSON.stringify(ids)} != template ${JSON.stringify(expectOrder)}`);
+    const vis = e => { const r = e.getBoundingClientRect(); const s = getComputedStyle(e); return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none'; };
+    const imgs = [...document.querySelectorAll('main img, #MainContent img')];
+    out.decodeFailed = imgs.filter(i => i.complete && i.naturalWidth === 0 && (i.currentSrc || i.src)).map(i => i.currentSrc || i.src);
+    out.notLoaded = imgs.filter(i => !i.complete).map(i => i.currentSrc || i.src).filter(Boolean);
+    out.images = imgs.length;
+    const over = document.documentElement.scrollWidth - innerWidth;
+    if (over > 1) out.fails.push(`page overflows sideways by ${over}px`);
+    const main = document.querySelector('main') || document.querySelector('#MainContent') || document.body;
+    const text = main.innerText;
+    for (const [src, flags, why] of banned) {
+      const re = new RegExp(src, flags.replace('g', '') + 'g');
+      let m; while ((m = re.exec(text))) out.fails.push(`banned text (${why}): "…${text.slice(Math.max(0, m.index - 50), m.index + m[0].length + 50).replace(/\s+/g, ' ')}…"`);
+    }
+    let hiddenErr = 0;
+    const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    let n; while ((n = tw.nextNode())) if (/Liquid error/i.test(n.nodeValue) && !vis(n.parentElement)) hiddenErr++;
+    if (hiddenErr) out.notes.push(`${hiddenErr} hidden "Liquid error" text node(s) (stock price snippet, sale badge)`);
+    const pill = document.querySelector('.yx-subscription-component .save-badge');
+    if (pill) {
+      const s = getComputedStyle(pill);
+      const v = n => s.getPropertyValue(n).trim();
+      const chain = []; for (let e = pill; e && chain.length < 12; e = e.parentElement) if (e.className && typeof e.className === 'string' && /color-|accent|scheme/.test(e.className)) chain.push(e.tagName + '.' + e.className.split(' ').filter(c => /color-|accent|scheme/.test(c)).join('.'));
+      out.pill = { text: pill.textContent.trim(), color: s.color, background: s.backgroundColor,
+        vars: { button: v('--color-button'), buttonText: v('--color-button-text'), primaryBg: v('--color-primary-button-background'), primaryText: v('--color-primary-button-text'), accent1: v('--color-base-accent-1'), labels: v('--color-base-solid-button-labels') }, schemes: chain };
+      if (s.color === s.backgroundColor) out.fails.push(`"${out.pill.text}" badge is unreadable: text and background are both ${s.color} ${JSON.stringify(out.pill.vars)} ${out.pill.schemes.join(' < ')}`);
+    }
+    return out;
+  }, { expectOrder, banned: BANNED.map(([re, why]) => [re.source, re.flags, why]) }).then(async out => {
+    // Images not loaded yet (lazy, off-screen in a carousel) are fetched directly: each must answer 200 with an image.
+    const urls = [...new Set([...out.decodeFailed, ...out.notLoaded])];
+    const bad = await page.evaluate(async urls => {
+      const res = [];
+      for (const u of urls) {
+        const r = await fetch(u, { cache: 'no-store' }).catch(() => null);
+        const ok = r && r.ok && /^image\//.test(r.headers.get('content-type') || '');
+        if (!ok) res.push(`${u} (${r ? r.status + ' ' + r.headers.get('content-type') : 'network error'})`);
+      }
+      return res;
+    }, urls);
+    if (bad.length) out.fails.push(`images that do not load: ${bad.slice(0, 6).join(' , ')}`);
+    if (out.decodeFailed.length && !bad.length) out.notes.push(`${out.decodeFailed.length} image(s) reported 0 px wide but load fine when fetched`);
+    out.notes.push(`${out.images} images, ${out.notLoaded.length} lazy ones checked over HTTP`);
+    delete out.decodeFailed; delete out.notLoaded;
+    return out;
+  });
+}
+
+async function storePage(browser, p, vp, doCart) {
+  const r = { slug: p.slug, viewport: vp.width, fails: [], notes: [] };
+  const ctx = await browser.newContext({ viewport: vp, deviceScaleFactor: 1, isMobile: vp.width < 500, hasTouch: vp.width < 500 });
+  const page = await ctx.newPage();
+  const errors = [];
+  page.on('pageerror', e => errors.push(e.message.split('\n')[0]));
+  try {
+    await visit(page, `${STORE}/products/${p.handle}?view=${p.suffix}&preview_theme_id=${THEME}`);
+    const yx = await page.waitForSelector('.yx-subscription-component', { timeout: 25000 }).then(() => true).catch(() => false);
+    await page.waitForTimeout(1500);  // the one-time default script unticks the widget once on load
+    await settle(page);
+    Object.assign(r, await common(page, sectionOrder(`product.${p.suffix}.json`)));
+    if (r.themeId !== THEME) r.fails.push(`rendered by theme ${r.themeId}, not the preview ${THEME}`);
+    if (!yx) r.fails.push('Subscribe & save widget did not render');
+
+    const unit = { true: cents(p.sub_price), false: cents(p.price) };
+    const firstPrice = async () => page.evaluate(() => {
+      const l = document.querySelector('.hsx-pdp .quantity-breaks label[data-quantity="1"] .quantity-break__price, .hsx-pdp .quantity-breaks .quantity-break__price');
+      const m = l && l.textContent.match(/\$[\d,]+\.\d\d/);
+      return m ? m[0] : null;
+    });
+    const qb = await page.evaluate(() => [...document.querySelectorAll('.hsx-pdp .quantity-breaks input[type=radio][name=quantity]')].map(i => [i.value, i.checked]));
+    if (JSON.stringify(qb.map(x => x[0])) !== '["1","2","3"]') r.fails.push(`quantity cards ${JSON.stringify(qb)}`);
+    if (!(qb[0] && qb[0][1])) r.fails.push('quantity 1 is not picked first');
+    const startSub = await page.evaluate(() => !!document.querySelector('.yx-subscription-component .yx-subscription-checkbox.checked, .yx-subscription-component input[type=checkbox]:checked, .yx-subscription-ui.active, .yx-subscription-component .purchase-option.selected[data-type*=sub], .yx-subscription-component [aria-checked=true]'));
+    const fp = await firstPrice();
+    r.notes.push(`opens on ${fp} for 1 ${p.unit} (widget ${startSub ? 'ticked' : 'unticked'})`);
+    if (fp !== money(unit[p.subscribe_default])) r.fails.push(`first card shows ${fp}, expected ${money(unit[p.subscribe_default])} (${p.subscribe_default ? 'Subscribe & save' : 'one-time'} first)`);
+
+    // Flip the widget and back: the card price must follow.
+    const flip = await page.$('.yx-subscription-component .yx-subscription-checkbox, .yx-subscription-component .purchase-option');
+    if (flip) {
+      await flip.click(); await page.waitForTimeout(900);
+      const fp2 = await firstPrice();
+      if (fp2 !== money(unit[!p.subscribe_default])) r.fails.push(`after toggling Subscribe & save the first card shows ${fp2}, expected ${money(unit[!p.subscribe_default])}`);
+      await flip.click(); await page.waitForTimeout(900);
+      const fp3 = await firstPrice();
+      if (fp3 !== fp) r.fails.push(`toggling back shows ${fp3}, expected ${fp}`);
+    }
+
+    // Pick 3 at the top; the cards' totals.
+    await page.click('.hsx-pdp .quantity-breaks label[data-quantity="3"]');
+    await page.waitForTimeout(700);
+    const q3 = await page.evaluate(() => {
+      const c = document.querySelector('.hsx-pdp .quantity-breaks input[value="3"]');
+      const l = document.querySelector('.hsx-pdp .quantity-breaks label[data-quantity="3"]');
+      return { checked: c && c.checked, text: l && l.textContent.replace(/\s+/g, ' ').trim() };
+    });
+    if (!q3.checked) r.fails.push('could not pick quantity 3 at the top');
+    r.notes.push(`card 3 reads: ${q3.text}`);
+
+    if (doCart) {
+      // Submit the buy-box form the way the browser would, then read the cart.
+      const cart = await page.evaluate(async () => {
+        const wait = ms => new Promise(r => setTimeout(r, ms));
+        async function call(url, opts) {  // Shopify rate-limits quick cart calls with 429 + an HTML page
+          for (let i = 0; i < 4; i++) {
+            const r = await fetch(url, Object.assign({ headers: { 'X-Requested-With': 'XMLHttpRequest', Accept: 'application/json' } }, opts));
+            const t = await r.text();
+            try { return { status: r.status, json: JSON.parse(t) }; } catch (e) { await wait(20000 * (i + 1)); }
+          }
+          return { status: 'no JSON after retries', json: null };
+        }
+        const radio = document.querySelector('.hsx-pdp .quantity-breaks input[name=quantity]:checked');
+        const form = document.getElementById(radio.getAttribute('form'));
+        const sent = [...new FormData(form).entries()].filter(([k]) => ['id', 'quantity', 'selling_plan'].includes(k));
+        await call('/cart/clear.js', { method: 'POST' });
+        const add = await call('/cart/add.js', { method: 'POST', body: new FormData(form) });
+        const c = await call('/cart.js');
+        await call('/cart/clear.js', { method: 'POST' });
+        if (!c.json) return { status: add.status, sent, items: [], error: 'cart.js gave no JSON' };
+        return { status: add.status, sent, items: c.json.items.map(i => ({ variant_id: i.variant_id, quantity: i.quantity, plan: i.selling_plan_allocation ? i.selling_plan_allocation.selling_plan.name : null, line: i.final_line_price })) };
+      });
+      r.cart = cart;
+      const it = cart.items.find(i => i.variant_id === p.variant_id);
+      if (cart.status !== 200 || !it) r.fails.push(`add to cart failed: ${JSON.stringify(cart)}`);
+      else {
+        if (it.quantity !== 3) r.fails.push(`cart quantity ${it.quantity}, expected 3`);
+        if (!!it.plan !== p.subscribe_default) r.fails.push(`cart plan ${it.plan}, expected ${p.subscribe_default ? 'Subscribe & save' : 'none'}`);
+        const shown = (q3.text.match(/\$[\d,]+\.\d\d/) || [])[0];
+        r.notes.push(`cart: 3 × ${p.unit}, ${money(it.line)}${it.plan ? ' on "' + it.plan + '"' : ' one-time'}; card 3 showed ${shown}`);
+        if (shown !== money(it.line)) r.notes.push(`card 3 shows ${shown} but the cart charges ${money(it.line)} (theme rounds the percentage on the total)`);
+      }
+    }
+
+    // Offer cards: lead price per mode, and "pick" selects the quantity at the top.
+    const offer = await page.evaluate(() => [...document.querySelectorAll('.hsc-offer .hsx-offer')].map(o => ({
+      now: (o.querySelector('.hsx-offer__now') || {}).textContent, day: ((o.querySelector('.hsx-offer__day') || {}).textContent || '').replace(/\s+/g, ' ').trim() })));
+    const lead = [1, 2, 3].map(q => money(unit[p.subscribe_default] * q));
+    if (JSON.stringify(offer.map(o => o.now)) !== JSON.stringify(lead)) r.fails.push(`offer cards lead with ${JSON.stringify(offer.map(o => o.now))}, expected ${JSON.stringify(lead)}`);
+    r.notes.push(`offer card 2: ${offer[1] && offer[1].now} · ${offer[1] && offer[1].day}`);
+    const sub = await page.$eval('.hsc-offer .hsx-subline', e => e.textContent.trim()).catch(() => '');
+    if (!/Subscribe & save/.test(sub)) r.fails.push('no Subscribe & save line under the offer cards');
+    await page.click('.hsc-offer .hsx-offer:nth-child(2) .hsx-offer__form button');
+    await page.waitForTimeout(400);
+    await page.evaluate(async () => {  // until the smooth scroll stops (max 6 s)
+      let last = -1, still = 0;
+      for (let i = 0; i < 60 && still < 4; i++) { await new Promise(r => setTimeout(r, 100)); still = scrollY === last ? still + 1 : 0; last = scrollY; }
+    });
+    const picked = await page.evaluate(() => {
+      const c = document.querySelector('.hsx-pdp .quantity-breaks input[name=quantity]:checked');
+      const box = document.querySelector('.hsx-pdp .quantity-breaks').getBoundingClientRect();
+      return { qty: c && c.value, inView: box.bottom > 0 && box.top < innerHeight };
+    });
+    if (picked.qty !== '2') r.fails.push(`offer card 2 picked quantity ${picked.qty} at the top`);
+    if (!picked.inView) r.fails.push('offer card 2 did not bring the buy box into view');
+
+    // Sticky bar once the buy box is out of view.
+    await page.evaluate(() => scrollTo(0, document.querySelector('.hsx-pdp').getBoundingClientRect().bottom + scrollY + 600));
+    await page.waitForTimeout(1200);
+    const sticky = await page.evaluate(() => {
+      const s = document.querySelector('sticky-atc, .sticky-atc');
+      if (!s) return null;
+      const b = s.getBoundingClientRect(), cs = getComputedStyle(s);
+      return { shown: b.top < innerHeight && b.bottom > 0 && cs.visibility !== 'hidden' && Number(cs.opacity) > 0.5, label: (s.querySelector('button') || {}).textContent };
+    });
+    if (!sticky || !sticky.shown) r.fails.push(`sticky bar not shown below the buy box: ${JSON.stringify(sticky)}`);
+
+    await page.evaluate(() => scrollTo(0, 0));
+    await page.waitForTimeout(400);
+    const tag = `${p.slug}-${vp.width}`;
+    await page.screenshot({ path: path.join(OUT, `${tag}-top.jpg`), type: 'jpeg', quality: 60 });
+    await page.screenshot({ path: path.join(OUT, `${tag}-full.jpg`), type: 'jpeg', quality: 45, fullPage: true });
+    if (errors.length) r.notes.push(`page script errors: ${[...new Set(errors)].slice(0, 4).join(' | ')}`);
+  } catch (e) {
+    r.fails.push('error: ' + e.message.split('\n')[0]);
+  }
+  await ctx.close();
+  return r;
+}
+
+async function sprayPage(browser, vp, preview) {
+  const r = { slug: preview ? 'spray (preview)' : 'spray (live)', viewport: vp.width, fails: [], notes: [] };
+  const ctx = await browser.newContext({ viewport: vp, deviceScaleFactor: 1 });
+  const page = await ctx.newPage();
+  try {
+    await visit(page, `${STORE}/products/${SPRAY.handle}${preview ? `?preview_theme_id=${THEME}` : ''}`);
+    await page.waitForSelector('.yx-subscription-component', { timeout: 25000 }).catch(() => {});
+    await page.waitForTimeout(1500);
+    await settle(page);
+    Object.assign(r, await common(page, sectionOrder(SPRAY.template)));
+    if (preview && r.themeId !== THEME) r.fails.push(`rendered by theme ${r.themeId}, not the preview ${THEME}`);
+    await page.screenshot({ path: path.join(OUT, `spray-${preview ? 'preview' : 'live'}-${vp.width}-top.jpg`), type: 'jpeg', quality: 60 });
+  } catch (e) {
+    r.fails.push('error: ' + e.message.split('\n')[0]);
+  }
+  await ctx.close();
+  return r;
+}
+
+(async () => {
+  const browser = await chromium.launch();
+  const results = [];
+  const phone = { width: 390, height: 844 }, desk = { width: 1440, height: 900 };
+  if (!args['no-spray']) {
+    for (const preview of [true, false]) {
+      const r = await sprayPage(browser, desk, preview);
+      results.push(r); console.log(`${r.fails.length ? 'FAIL' : 'ok  '} ${r.slug} @${r.viewport}`);
+    }
+  }
+  for (const p of pages) {
+    for (const vp of [desk, phone]) {
+      const r = await storePage(browser, p, vp, vp === desk && !args['no-cart']);
+      results.push(r);
+      console.log(`${r.fails.length ? 'FAIL' : 'ok  '} ${p.slug} @${vp.width}`);
+      for (const f of r.fails) console.log('       x ' + f);
+      for (const n of r.notes) console.log('       - ' + n);
+    }
+  }
+  await browser.close();
+  fs.writeFileSync(path.join(OUT, 'report.json'), JSON.stringify(results, null, 1));
+  const bad = results.filter(r => r.fails.length);
+  console.log(`\n${results.length - bad.length}/${results.length} passed · screenshots and report.json in ${OUT}`);
+  for (const r of bad.filter(r => r.slug.startsWith('spray'))) for (const f of r.fails) console.log(`  ${r.slug}: ${f}`);
+  process.exit(bad.length ? 1 : 0);
+})();

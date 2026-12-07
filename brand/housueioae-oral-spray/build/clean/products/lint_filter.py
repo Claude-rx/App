@@ -12,6 +12,7 @@ P = {
     "title": "Laundry Lint Filter", "product_id": 10453458616536, "variant_id": 53304110874840,
     "white": "clean-02-white.png", "unit": "filter", "units": "filters",
     "badge": "Rinse &|reuse",
+    "subscribe_default": False,
     "hero": {
         "eyebrow": "Housueioae <span>·</span> Laundry Lint Filter <span>·</span> floating mesh",
         "headline": "Give loose lint somewhere to go <em>in the wash.</em>",

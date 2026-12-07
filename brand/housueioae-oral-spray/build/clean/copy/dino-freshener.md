@@ -5,7 +5,7 @@ Template `product.clean-dino-freshener.json` · product `clean-dinosaur-toilet-f
 ## main (hsx-main-product)
   - hsx_intro: Housueioae · Dinosaur Toilet Freshener · Peach · Peach-fresh flushes, from inside the tank. · A pink dinosaur-shaped container holding a peach-scented solid cleaning and freshening refill for compatible toilet tanks. Lift the lid, place it exactly as the package directs, close the lid. It works out of sight, with the flush. · Our promise: damaged, leaking or wrong? Send a photo within 7 days of delivery and we'll make it right. · Please read: it looks cute, but it's a household cleaning product, not a toy. Keep it up, away and out of sight of children and pets, and never combine it with other tank treatments. · Peach|scent · Poison centres warn that bright cleaning products can look like toys to children. Here's what they advise. · See what the experts say · Peach scent from a solid freshening refill · Sits inside the tank, out of sight once the lid is on · 200 g in a container about 7.1 × 7.1 × 11.5 cm · Placed in seconds, exactly as the package directs · Not a toy: store it up, away and out of children's sight
   - hsc_quantity: HOW MANY FRESHENERS? · 1 freshener · One bathroom · MAIN + GUEST · 2 fresheners · Main + guest bathroom · 3 fresheners · Every bathroom
-  - hsx_assurance: Ships in 1–3 business days, then an estimated 10–20 business days in transit · One simple price per item. No subscription to cancel · Arrived damaged, leaking or wrong? We'll make it right · Questions before you buy? support@housueioae.com
+  - hsx_assurance: Ships in 1–3 business days, then an estimated 10–20 business days in transit · Subscribe & save 20% is selected: delivered every 30 days, skip or cancel anytime · Arrived damaged, leaking or wrong? We'll make it right · Questions before you buy? support@housueioae.com
   - hsx_row_1: Specifications · Colour: pink. Scent: peach. Net content: 200 g. Approximate dimensions: 7.1 × 7.1 × 11.5 cm (L × W × H). Quantity: 1 piece per unit.
   - hsx_row_2: How to use · Check toilet-tank compatibility and the package's placement instructions. Prepare and place the product exactly as directed, clear of the flush valve and the float. Close the tank lid.
   - hsx_row_3: Safety · Not a toy. Store it up, away and out of sight of children and pets. Do not combine with other tank treatments, bleach or any other cleaning product. If it is swallowed, contact your local poison control centre right away.
@@ -40,6 +40,7 @@ Template `product.clean-dino-freshener.json` · product `clean-dinosaur-toilet-f
 - **lead:** No batteries, no sprays, no timers. Just a solid refill in the tank water.
 - **callout:** It looks cute. It is not a toy. Poison centres warn that brightly coloured cleaning products can look like toys or candy to children. Keep it out of sight and reach before use, and if any is swallowed, contact your local poison control centre right away.
 - **cta_label:** Get the toilet freshener
+- **cta_aside:** $23.99 each with Subscribe & save · $29.99 one-time
   - step_1: It sits in the tank · Placed as the package directs, clear of the flush valve and the float.
   - step_2: Water surrounds the refill · The solid peach-scented refill sits in the tank's clear water.
   - step_3: Every flush carries it · When you flush, tank water flows into the bowl with a peach scent.
@@ -139,6 +140,7 @@ Template `product.clean-dino-freshener.json` · product `clean-dinosaur-toilet-f
 - **heading:** Ready for your next guests?
 - **lead:** One for your bathroom, or one for every toilet in the house. The same price per freshener, whatever you choose.
 - **urgency:** Plan ahead: delivery takes a few weeks, so if you're hosting soon, order now. Store any spares up, away and out of children's sight.
+- **subscription_line:** Subscribe & save 20% is selected at the top of the page: the same order every 30 days, skip or cancel anytime. Prefer a one-time order? Untick it above.
   - offer_1: 1 freshener · One bathroom · 1 × 200 g peach toilet freshener | Placed as the package directs · Get 1 freshener
   - offer_2: Main + guest · 2 fresheners · Two bathrooms · 2 × 200 g | Main bathroom and guest toilet · Get 2 fresheners
   - offer_3: 3 fresheners · Every bathroom · 3 × 200 g | Store spares up and away · Get 3 fresheners
@@ -167,8 +169,9 @@ Template `product.clean-dino-freshener.json` · product `clean-dinosaur-toilet-f
   - q_4: Can I use it with a bleach tablet or another tank product? · No. Never combine it with other tank treatments, bleach or any other cleaning product.
   - q_5: How long does it last? · We don't promise a number of weeks or flushes. It depends on your toilet, how often it's flushed and your water.
   - q_6: What's included? · 1 pink dinosaur-shaped toilet freshener, peach scent, 200 g, per unit. Accessories and display props are not included.
-  - q_7: When will my order arrive? · Processing normally takes 1–3 business days, followed by an estimated 10–20 business days in transit. Destinations, shipping charges and final delivery details are shown at checkout.
-  - q_8: What if my order arrives damaged or incorrect? · Email support@housueioae.com within 7 days of delivery with your order number and a photo, before returning anything, and we'll make it right with a replacement or a refund. Change-of-mind returns are not generally accepted, subject to your rights under applicable law.
+  - q_7: How does Subscribe & save work? · It's selected for you at the top of the page: 20% off ($23.99 instead of $29.99 per freshener), and the same order (1, 2 or 3 fresheners) arrives every 30 days. Skip or cancel anytime by emailing support@housueioae.com. Want a single order instead? Untick Subscribe & save before you pay.
+  - q_8: When will my order arrive? · Processing normally takes 1–3 business days, followed by an estimated 10–20 business days in transit. Destinations, shipping charges and final delivery details are shown at checkout.
+  - q_9: What if my order arrives damaged or incorrect? · Email support@housueioae.com within 7 days of delivery with your order number and a photo, before returning anything, and we'll make it right with a replacement or a refund. Change-of-mind returns are not generally accepted, subject to your rights under applicable law.
 
 ## s23_support (hsx-support)
 - **eyebrow:** Real people, real answers

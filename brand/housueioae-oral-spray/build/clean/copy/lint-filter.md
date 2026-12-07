@@ -5,7 +5,7 @@ Template `product.clean-lint-filter.json` · product `clean-laundry-lint-filter`
 ## main (hsx-main-product)
   - hsx_intro: Housueioae · Laundry Lint Filter · floating mesh · Give loose lint somewhere to go in the wash. · A pink floating filter for washing machines that allow one. It rides along with the load, and its polyester mesh net gives loose lint and hair a place to collect during the cycle. Empty it, rinse it, use it again. · Our promise: damaged, leaking or wrong? Send a photo within 7 days of delivery and we'll make it right. · Rinse &|reuse · Lint has to go somewhere. Here's what laundry and fire-safety experts say about it. · See what the experts say · Floating mesh net that rides along with the load · Collects loose lint and hair during the wash cycle · Empty, rinse, reuse. No sheets or refills to buy · PP frame + polyester mesh in a soft pink · Check first: for machines that allow floating accessories
   - hsc_quantity: HOW MANY FILTERS? · 1 filter · One for your machine · SWAP & DRY · 2 filters · One in the wash, one drying · 3 filters · One per machine, or a spare
-  - hsx_assurance: Ships in 1–3 business days, then an estimated 10–20 business days in transit · One simple price per item. No subscription to cancel · Arrived damaged, leaking or wrong? We'll make it right · Questions before you buy? support@housueioae.com
+  - hsx_assurance: Ships in 1–3 business days, then an estimated 10–20 business days in transit · One-time order selected. Subscribe & save (20% off, every 30 days) is optional · Arrived damaged, leaking or wrong? We'll make it right · Questions before you buy? support@housueioae.com
   - hsx_row_1: Specifications · Material: PP frame and polyester mesh bag. Colour: pink. Quantity: 1 piece per unit.
   - hsx_row_2: How to use · Check that your washing machine allows floating lint filters. Place and use the filter according to your machine's instructions. After each cycle, empty the collected lint and rinse the mesh. Check it for damage before reuse.
   - hsx_row_3: What's included · 1 pink laundry lint filter per unit. Display props and other items in the photos are not included.
@@ -40,6 +40,7 @@ Template `product.clean-lint-filter.json` · product `clean-laundry-lint-filter`
 - **lead:** No motor, no chemicals. Just a floating net that's in the water while the loose lint is.
 - **callout:** What it doesn't do: it doesn't replace your dryer's lint screen, and it isn't a brush for dry clothes. Keep cleaning your dryer's own filter every time you use it.
 - **cta_label:** Get the lint filter
+- **cta_aside:** $29.99 each · or $23.99 with Subscribe & save
   - step_1: It floats with the load · The light frame lets the filter move with the water and the clothes through the cycle.
   - step_2: Water flows through the mesh · As the drum turns, water passes through the polyester mesh bag.
   - step_3: Loose lint has a net to collect in · Loose lint and hair carried in that water have somewhere to catch besides your clothes.
@@ -139,6 +140,7 @@ Template `product.clean-lint-filter.json` · product `clean-laundry-lint-filter`
 - **heading:** Ready for your next load?
 - **lead:** One filter for your machine, or extras so one can dry while another works. The same price per filter, whatever you choose.
 - **urgency:** Plan ahead: delivery takes a few weeks, so if you'd like a spare, add it now rather than waiting for the first one to wear out.
+- **subscription_line:** A one-time order is selected at the top of the page. Want the same order every 30 days at 20% off? Tick Subscribe & save above; skip or cancel anytime.
   - offer_1: 1 filter · For one machine · 1 laundry lint filter | Empty and rinse after each cycle · Get 1 filter
   - offer_2: Swap & dry · 2 filters · One in the wash, one drying · 2 laundry lint filters | Always a dry one ready · Get 2 filters
   - offer_3: 3 filters · For a busy laundry room · 3 laundry lint filters | One per machine, or keep a spare · Get 3 filters
@@ -167,8 +169,9 @@ Template `product.clean-lint-filter.json` · product `clean-laundry-lint-filter`
   - q_4: Does it catch microfibres or microplastics? · We don't make that claim. It's a mesh filter for loose lint and hair, and we only describe what it's designed for.
   - q_5: How do I keep it working? · Empty the collected lint and rinse the mesh after each cycle. Inspect it for damage before reuse.
   - q_6: What's included? · 1 pink laundry lint filter per unit. Accessories and display props are not included.
-  - q_7: When will my order arrive? · Processing normally takes 1–3 business days, followed by an estimated 10–20 business days in transit. Destinations, shipping charges and final delivery details are shown at checkout.
-  - q_8: What if my order arrives damaged or incorrect? · Email support@housueioae.com within 7 days of delivery with your order number and a photo, before returning anything, and we'll make it right with a replacement or a refund. Change-of-mind returns are not generally accepted, subject to your rights under applicable law.
+  - q_7: How does Subscribe & save work? · It's optional. A one-time order is selected, because the filter is reusable. If you'd like the same order every 30 days at 20% off ($23.99 instead of $29.99 per filter), tick Subscribe & save before you pay. Skip or cancel anytime by emailing support@housueioae.com.
+  - q_8: When will my order arrive? · Processing normally takes 1–3 business days, followed by an estimated 10–20 business days in transit. Destinations, shipping charges and final delivery details are shown at checkout.
+  - q_9: What if my order arrives damaged or incorrect? · Email support@housueioae.com within 7 days of delivery with your order number and a photo, before returning anything, and we'll make it right with a replacement or a refund. Change-of-mind returns are not generally accepted, subject to your rights under applicable law.
 
 ## s23_support (hsx-support)
 - **eyebrow:** Real people, real answers

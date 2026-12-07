@@ -13,6 +13,7 @@ P = {
     "title": "Dinosaur Toilet Freshener", "product_id": 10453459730648, "variant_id": 53304116412632,
     "white": "clean-18-white.png", "unit": "freshener", "units": "fresheners",
     "badge": "Peach|scent",
+    "subscribe_default": True,
     "hero": {
         "eyebrow": "Housueioae <span>·</span> Dinosaur Toilet Freshener <span>·</span> Peach",
         "headline": "Peach-fresh flushes, <em>from inside the tank.</em>",

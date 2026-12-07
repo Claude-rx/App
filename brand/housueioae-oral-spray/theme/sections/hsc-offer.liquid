@@ -1,8 +1,10 @@
 {%- comment -%}
   Housueioae quantity offer (v7 store pages). A copy of hsx-offer for single-variant products:
   each card is a quantity of the same variant, priced at quantity × the live price, with no compare-at
-  price and no per-day line. Cards either pick the matching quantity in the buy box at the top
-  (checkout_mode "pick") or add that quantity straight to the cart.
+  price and no per-day line. When the product has a selling plan (the store's Subscribe & save), each
+  card names both real prices; "subscribe_first" decides which one leads, matching the buy box at the top.
+  Cards either pick the matching quantity in the buy box (checkout_mode "pick") or add that quantity
+  straight to the cart (with the plan when subscribe_first is on).
   The spray page keeps using hsx-offer, which this file does not change.
 {%- endcomment -%}
 {{ 'hsx-pdp.css' | asset_url | stylesheet_tag }}
@@ -21,13 +23,20 @@
       {%- if s.lead != blank -%}<p class="hsx-lead">{{ s.lead }}</p>{%- endif -%}
     </div>
     {%- if p != blank -%}
-      {%- assign v = p.selected_or_first_available_variant -%}
+      {%- liquid
+        assign v = p.selected_or_first_available_variant
+        assign alloc = v.selling_plan_allocations | first
+      -%}
       <div class="hsx-offers">
         {%- for block in section.blocks -%}
           {%- liquid
             assign b = block.settings
             assign qty = b.quantity | at_least: 1
             assign total = v.price | times: qty
+            assign sub_total = 0
+            if alloc
+              assign sub_total = alloc.price | times: qty
+            endif
           -%}
           <article class="hsx-offer{% if b.featured %} hsx-offer--feat{% endif %}" {{ block.shopify_attributes }}>
             {%- if b.badge != blank -%}<span class="hsx-offer__badge">{{ b.badge }}</span>{%- endif -%}
@@ -38,12 +47,18 @@
             </div>
             <h3 class="hsx-offer__title">{{ b.title }}</h3>
             {%- if b.subtitle != blank -%}<p class="hsx-offer__sub">{{ b.subtitle }}</p>{%- endif -%}
-            <div class="hsx-offer__price">
-              <span class="hsx-offer__now">{{ total | money }}</span>
-            </div>
-            <p class="hsx-offer__day">
-              {%- if qty > 1 -%}{{ qty }} × {{ v.price | money }} each{%- else -%}One price per item{%- endif -%}
-            </p>
+            {%- if alloc and s.subscribe_first -%}
+              <div class="hsx-offer__price"><span class="hsx-offer__now">{{ sub_total | money }}</span></div>
+              <p class="hsx-offer__day">
+                {%- if qty > 1 -%}{{ qty }} × {{ alloc.price | money }} {% endif -%}with Subscribe & save · {{ total | money }} one-time
+              </p>
+            {%- else -%}
+              <div class="hsx-offer__price"><span class="hsx-offer__now">{{ total | money }}</span></div>
+              <p class="hsx-offer__day">
+                {%- if qty > 1 -%}{{ qty }} × {{ v.price | money }} one-time{%- else -%}One-time{%- endif -%}
+                {%- if alloc %} · {{ sub_total | money }} with Subscribe & save{%- endif -%}
+              </p>
+            {%- endif -%}
             {%- if b.points != blank -%}
               {%- assign points = b.points | split: '|' -%}
               <ul class="hsx-offer__list" role="list">
@@ -53,6 +68,7 @@
             {%- form 'product', p, class: 'hsx-offer__form', data-hsc-qty: qty -%}
               <input type="hidden" name="id" value="{{ v.id }}">
               <input type="hidden" name="quantity" value="{{ qty }}">
+              {%- if alloc and s.subscribe_first -%}<input type="hidden" name="selling_plan" value="{{ alloc.selling_plan.id }}">{%- endif -%}
               <button type="submit" name="add" class="hsx-btn hsx-btn--block{% unless b.featured %} hsx-btn--y{% endunless %}"{% unless v.available %} disabled{% endunless %}>
                 {%- if v.available -%}{{ b.button_label | default: 'Add to cart' }}{%- else -%}Sold out{%- endif -%}
               </button>
@@ -61,6 +77,7 @@
         {%- endfor -%}
       </div>
     {%- endif -%}
+    {%- if s.subscription_line != blank -%}<div class="hsx-subline">{{ s.subscription_line }}</div>{%- endif -%}
     <div class="hsx-ship" data-hsx-ship data-min="{{ s.processing_min | plus: s.transit_min }}" data-max="{{ s.processing_max | plus: s.transit_max }}">
       <div class="hsx-ship__step">
         <span class="hsx-ship__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
@@ -126,6 +143,8 @@
       { "value": "paper", "label": "Paper white" }, { "value": "cream", "label": "Cream" }
     ] },
     { "type": "select", "id": "checkout_mode", "label": "Card buttons", "default": "pick", "options": [ { "value": "pick", "label": "Pick the quantity above, then add to cart" }, { "value": "cart", "label": "Add to cart" } ], "info": "With the first option, the card selects the same quantity in the buy box at the top. If the buy box is missing, the card adds to cart instead." },
+    { "type": "checkbox", "id": "subscribe_first", "label": "Lead with the Subscribe & save price", "default": true, "info": "Match the buy box: on when Subscribe & save starts selected there. Only used when the product has a selling plan." },
+    { "type": "richtext", "id": "subscription_line", "label": "Subscription line" },
     { "type": "inline_richtext", "id": "eyebrow", "label": "Eyebrow" },
     { "type": "inline_richtext", "id": "heading", "label": "Heading" },
     { "type": "inline_richtext", "id": "lead", "label": "Lead line" },

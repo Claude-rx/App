@@ -11,6 +11,7 @@ P = {
     "title": "Pink Cleaning Paste", "product_id": 10453459304664, "variant_id": 53304114217176,
     "white": "clean-12-white.png", "unit": "tub", "units": "tubs",
     "badge": "100 g|tub",
+    "subscribe_default": True,
     "hero": {
         "eyebrow": "Housueioae <span>·</span> Pink Cleaning Paste <span>·</span> 100 g",
         "headline": "For the marks a spray <em>just slides over.</em>",

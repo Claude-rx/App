@@ -186,6 +186,29 @@ Two were rejected and redone: **v5_step1_mist** (the lifted lip read as a snarl,
 
 Full prompts, settings and task ids: `art/kie-prompts.json` → `generations_v5`, `composites_v5`.
 
+## v7: store product pages (2026-12-07)
+
+Twelve photographs per product for the 7 store sales pages, plus 4 carousel slides and 3 quantity-card images, all made from the **real pack**.
+
+**Model.** A bake-off on two scenes (drain cleaner in a sink, paste on a stove) compared `nano-banana-2`, `seedream-5-pro`, `gpt-image-2.5-flare` and `gpt-image-2.5-sunburst` on Kie. `gpt-image-2.5-sunburst` (Kie's top GPT image model) kept the label text and pack shape most faithfully and produced the most natural light, so every page shot uses it, with the product's white photo (`clean-NN-white.png` in Shopify Files) as the reference image.
+
+**Prompt pattern** (every prompt is in `build/clean/kie-ledger.json`):
+1. *Product lock:* "Use the product in the reference image exactly as it is: <pack described in words, every label word quoted>. Reproduce its shape, colors, proportions … and every word of label text exactly as in the reference; do not redesign, restyle, translate or misspell anything, and do not add any other bottle, brand or product."
+2. *Scene:* one plain sentence of place, props, action and camera height.
+3. *Camera:* "Shot on a full-frame camera, 50mm lens, f/2.8, soft window daylight …, physically correct soft shadows … dark contact shadow where the product meets the surface. Photorealistic editorial still-life photography, true-to-life materials and colors, subtle film grain, no CGI look. No added text, no watermark."
+
+**Shots per page** (key → where it appears): `hero` (gallery 1, scarcity), `inuse` (gallery, solution story, support), `detail` (gallery, mechanism, reviews, kit), `plinth` (gallery, facts, kit), `macro` (gallery, root cause), `dream` (gallery, dream), `problem` (problem story), `before` / `after` (section 11, captioned illustrative), `step1`–`step3` (how-to; step1 also experts, step3 also FAQ). `export.py` writes the approved take as `hsc-<slug>-<key>.jpg` and a 1:1 crop (`-sq`) for 3:4 shots used in square slots.
+
+**Reject rules used in review** (37 of 119 takes rejected or lost; reasons are in the ledger):
+- physics: a cone balanced on its point, a filter floating in mid-air, a bottle upside-down in the drain;
+- invented text: back labels, hazard pictograms, instruction cards, any garbled print;
+- claims the copy doesn't make: standing water (implies "unclogs"), a phone timer showing a contact time the label never states;
+- safety the page itself recommends: a mold-cleaning scene without a mask;
+- third-party marks: a real university's name on a sweatshirt;
+- a second product or container in frame.
+
+**Slides and quantity images** (`build/clean/slides_clean.py`): the 4 carousel slides (why, before/after, how, specs) are 1080 px HTML canvases rendered by Chromium at 1.5x, in Poppins with the laurel badge carrying each page's honest badge line (`P["badge"]`), the ink bar and balanced headings; the render fails on any overflow or broken image. The quantity-card images tile the trimmed white pack photo 1, 2 or 3 times on a 1200 px white square.
+
 ## Adding a new image
 
 1. Write the prompt in the house look above. Product scenes always start with the master instruction from prompt 1.

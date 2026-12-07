@@ -5,7 +5,7 @@ Template `product.clean-wall-mold.json` · product `clean-wall-mold-stain-remove
 ## main (hsx-main-product)
   - hsx_intro: Housueioae · Wall Mold Stain Remover · 500 ml · Black stains in the corner? Treat the marks, then fix the damp. · A liquid spray cleaner for visible mold-related staining on wall surfaces its label allows. Patch-test, open a window, gear up as the label directs, spray the stain, wipe as directed. Then deal with the moisture behind it. · Our promise: damaged, leaking or wrong? Send a photo within 7 days of delivery and we'll make it right. · 500 ml|spray · The EPA's first rule for mold is moisture control. Here's what the EPA and CDC advise, and where our spray fits. · See what the experts say · Made for visible staining on compatible wall surfaces · 500 ml bottle with a spray head for targeted application · Label-led: ventilation, protection, dose and contact time · Patch-test first, especially on painted finishes · Honest scope: it treats the stain; leaks and condensation need fixing separately
   - hsc_quantity: HOW MANY BOTTLES? · 1 bottle · One room to treat · TWO ROOMS · 2 bottles · Bathroom + bedroom · 3 bottles · The whole house
-  - hsx_assurance: Ships in 1–3 business days, then an estimated 10–20 business days in transit · One simple price per item. No subscription to cancel · Arrived damaged, leaking or wrong? We'll make it right · Questions before you buy? support@housueioae.com
+  - hsx_assurance: Ships in 1–3 business days, then an estimated 10–20 business days in transit · Subscribe & save 20% is selected: delivered every 30 days, skip or cancel anytime · Arrived damaged, leaking or wrong? We'll make it right · Questions before you buy? support@housueioae.com
   - hsx_row_1: Specifications · Format: liquid spray. Volume: 500 ml. Package includes: 1 bottle and spray head.
   - hsx_row_2: How to use · Confirm on the label that your wall surface is compatible and patch-test a concealed area. Open windows and wear the protection the label lists. Apply the stated dose to the stained area and allow the labelled contact time. Complete the cleanup directions on the label.
   - hsx_row_3: Safety · Never mix with bleach, ammonia or any other cleaning product. Keep the bottle away from children and pets. Address leaks, condensation or other moisture sources separately.
@@ -40,6 +40,7 @@ Template `product.clean-wall-mold.json` · product `clean-wall-mold-stain-remove
 - **lead:** The label on the bottle sets the surfaces, the protection, the dose and the timing.
 - **callout:** Honest scope: this is a stain treatment, not a cure for damp. A faint trace may remain on some finishes, and if the moisture isn't fixed, staining can come back. Large areas or damp behind the wall need a professional.
 - **cta_label:** Get the stain remover
+- **cta_aside:** $23.99 each with Subscribe & save · $29.99 one-time
   - step_1: Check the surface · Confirm the wall is a surface the label allows, then patch-test a hidden spot.
   - step_2: Ventilate and protect · Open windows and put on the protection the label lists.
   - step_3: Spray the stain · Apply the stated dose to the visibly stained area only.
@@ -138,6 +139,7 @@ Template `product.clean-wall-mold.json` · product `clean-wall-mold-stain-remove
 - **heading:** Ready to treat those corners?
 - **lead:** One bottle for one room, or enough for every damp-prone corner. The same price per bottle, whatever you choose.
 - **urgency:** Plan ahead: delivery takes a few weeks, and damp seasons don't wait. If you have more than one problem room, add a second bottle now.
+- **subscription_line:** Subscribe & save 20% is selected at the top of the page: the same order every 30 days, skip or cancel anytime. Prefer a one-time order? Untick it above.
   - offer_1: 1 bottle · One room · 1 × 500 ml wall stain remover | Patch-test, spray, wipe · Get 1 bottle
   - offer_2: Two rooms · 2 bottles · Bathroom + bedroom · 2 × 500 ml | For the usual damp spots · Get 2 bottles
   - offer_3: 3 bottles · The whole house · 3 × 500 ml | Ready for when spots return · Get 3 bottles
@@ -166,8 +168,9 @@ Template `product.clean-wall-mold.json` · product `clean-wall-mold-stain-remove
   - q_4: Will the stain disappear completely? · Not always. A faint trace may remain on some finishes, and results vary with the surface and the stain.
   - q_5: Can I mix it with bleach or another cleaner? · Never mix cleaning products. Follow the label for ventilation and protective equipment.
   - q_6: What's included? · 1 bottle, 500 ml, with spray head, per unit. Accessories and display props are not included.
-  - q_7: When will my order arrive? · Processing normally takes 1–3 business days, followed by an estimated 10–20 business days in transit. Destinations, shipping charges and final delivery details are shown at checkout.
-  - q_8: What if my order arrives damaged or incorrect? · Email support@housueioae.com within 7 days of delivery with your order number and a photo, before returning anything, and we'll make it right with a replacement or a refund. Change-of-mind returns are not generally accepted, subject to your rights under applicable law.
+  - q_7: How does Subscribe & save work? · It's selected for you at the top of the page: 20% off ($23.99 instead of $29.99 per bottle), and the same order (1, 2 or 3 bottles) arrives every 30 days. Skip or cancel anytime by emailing support@housueioae.com. Want a single order instead? Untick Subscribe & save before you pay.
+  - q_8: When will my order arrive? · Processing normally takes 1–3 business days, followed by an estimated 10–20 business days in transit. Destinations, shipping charges and final delivery details are shown at checkout.
+  - q_9: What if my order arrives damaged or incorrect? · Email support@housueioae.com within 7 days of delivery with your order number and a photo, before returning anything, and we'll make it right with a replacement or a refund. Change-of-mind returns are not generally accepted, subject to your rights under applicable law.
 
 ## s23_support (hsx-support)
 - **eyebrow:** Real people, real answers

@@ -13,6 +13,7 @@ P = {
     "title": "Foaming Drain Cleaner", "product_id": 10453458845912, "variant_id": 53304111988952,
     "white": "clean-05-white.png", "unit": "bottle", "units": "bottles",
     "badge": "500 ml|foam",
+    "subscribe_default": True,
     "hero": {
         "eyebrow": "Housueioae <span>·</span> Foaming Drain Cleaner <span>·</span> 500 ml",
         "headline": "You clean the sink every day. <em>Now give the drain a turn.</em>",

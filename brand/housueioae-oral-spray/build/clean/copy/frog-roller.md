@@ -5,7 +5,7 @@ Template `product.clean-frog-roller.json` · product `clean-frog-lint-roller` ·
 ## main (hsx-main-product)
   - hsx_intro: Housueioae · Frog Lint Roller · reusable · Roll up loose pet hair. No sticky sheets to peel. · A frog-shaped manual lint roller for sofas, throws and bedding. Roll it back and forth over suitable fabric and loose hair and lint gather in its built-in compartment. Open it, empty it, roll again. · Our promise: damaged, leaking or wrong? Send a photo within 7 days of delivery and we'll make it right. · No sticky|sheets · Cleaning experts call shed pet hair the biggest challenge for pet owners. Here's what they recommend. · See what the experts say · Collects loose hair and lint from suitable fabrics · Built-in compartment holds what it picks up · Reusable: no sticky sheets or refills to buy · No batteries, no cord. Just roll by hand · A cute green frog in plastic and nylon
   - hsc_quantity: HOW MANY ROLLERS? · 1 roller · For the sofa · UPSTAIRS + DOWN · 2 rollers · Living room + bedroom · 3 rollers · One for every room
-  - hsx_assurance: Ships in 1–3 business days, then an estimated 10–20 business days in transit · One simple price per item. No subscription to cancel · Arrived damaged, leaking or wrong? We'll make it right · Questions before you buy? support@housueioae.com
+  - hsx_assurance: Ships in 1–3 business days, then an estimated 10–20 business days in transit · One-time order selected. Subscribe & save (20% off, every 30 days) is optional · Arrived damaged, leaking or wrong? We'll make it right · Questions before you buy? support@housueioae.com
   - hsx_row_1: Specifications · Design: frog-shaped manual lint roller with a collection compartment. Material: plastic and nylon. Colour: green. Quantity: 1 piece per unit.
   - hsx_row_2: How to use · Check the fabric is suitable and test a hidden area first. Roll gently back and forth without pressing hard. Open the collection compartment and empty the lint after use. Never roll it on your pet.
   - hsx_row_3: What's included · 1 green frog lint roller per unit. Display props and other items in the photos are not included.
@@ -40,6 +40,7 @@ Template `product.clean-frog-roller.json` · product `clean-frog-lint-roller` ·
 - **lead:** No adhesive, no motor. Just a roller, a compartment and your hand.
 - **callout:** What it's not: a pet grooming tool. Never roll it on your pet. On delicate or snag-prone fabrics, test a hidden area first, or skip it.
 - **cta_label:** Get the frog roller
+- **cta_aside:** $29.99 each · or $23.99 with Subscribe & save
   - step_1: Roll it forward and back · Short back-and-forth strokes over the fabric, without pressing hard.
   - step_2: The roller picks up loose hair · As it moves, it's designed to gather loose hair and lint from suitable fabric.
   - step_3: It ends up in the compartment · What it collects goes into the built-in compartment, not onto your hands.
@@ -139,6 +140,7 @@ Template `product.clean-frog-roller.json` · product `clean-frog-lint-roller` ·
 - **heading:** Ready for a fur-free seat?
 - **lead:** One for the sofa, or one for every room the pets love. The same price per roller, whatever you choose.
 - **urgency:** Plan ahead: delivery takes a few weeks, so if you'd like one for each room, add them now in one order.
+- **subscription_line:** A one-time order is selected at the top of the page. Want the same order every 30 days at 20% off? Tick Subscribe & save above; skip or cancel anytime.
   - offer_1: 1 roller · For the sofa · 1 frog lint roller | Reusable, no sheets · Get 1 roller
   - offer_2: Upstairs + down · 2 rollers · Living room + bedroom · 2 frog lint rollers | One where the shedding happens most · Get 2 rollers
   - offer_3: 3 rollers · One for every room · 3 frog lint rollers | Sofa, bedroom and hallway coats · Get 3 rollers
@@ -167,8 +169,9 @@ Template `product.clean-frog-roller.json` · product `clean-frog-lint-roller` ·
   - q_4: Does it need sheets, batteries or charging? · No. It's a manual, reusable roller.
   - q_5: Will it pick up every hair? · Results depend on the fabric and the hair. It's designed for loose hair and lint on suitable fabrics; hair worked deep into upholstery may need a vacuum.
   - q_6: What's included? · 1 green frog lint roller per unit. Accessories and display props are not included.
-  - q_7: When will my order arrive? · Processing normally takes 1–3 business days, followed by an estimated 10–20 business days in transit. Destinations, shipping charges and final delivery details are shown at checkout.
-  - q_8: What if my order arrives damaged or incorrect? · Email support@housueioae.com within 7 days of delivery with your order number and a photo, before returning anything, and we'll make it right with a replacement or a refund. Change-of-mind returns are not generally accepted, subject to your rights under applicable law.
+  - q_7: How does Subscribe & save work? · It's optional. A one-time order is selected, because the roller is reusable. If you'd like the same order every 30 days at 20% off ($23.99 instead of $29.99 per roller), tick Subscribe & save before you pay. Skip or cancel anytime by emailing support@housueioae.com.
+  - q_8: When will my order arrive? · Processing normally takes 1–3 business days, followed by an estimated 10–20 business days in transit. Destinations, shipping charges and final delivery details are shown at checkout.
+  - q_9: What if my order arrives damaged or incorrect? · Email support@housueioae.com within 7 days of delivery with your order number and a photo, before returning anything, and we'll make it right with a replacement or a refund. Change-of-mind returns are not generally accepted, subject to your rights under applicable law.
 
 ## s23_support (hsx-support)
 - **eyebrow:** Real people, real answers
