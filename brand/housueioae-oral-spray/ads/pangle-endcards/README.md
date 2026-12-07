@@ -13,7 +13,7 @@ Seven end cards, each testing a different **concept, angle, title, CTA, image an
 | 07 | **Before / the goal.** The owner's collage photos (the supplier's two teeth pairs, already on the product page), each in a frame where a divider sweeps across, wiping between **Before** and **The goal**, the second half a beat later. Framed the way the product page frames them | Get there with your vet. Stay there with 10 seconds a day. | No price. Free standard shipping (live) | Start the Daily Spray | **Built, waiting for approval** |
 | 08 | **Lift. Spray. Done.** A new photo of a calm beagle getting the spray (the real yellow bottle), with the routine looping over it: **1 Lift the lip → 2 Spray** (a mint mist puffs from the nozzle) **→ 3 Praise** (a heart pops), 3.6 s a beat, and an "About 10 sec" chip | Lift. Spray. Done. | No price. Free standard shipping (live) | Try the 10-Second Spray | **Built, waiting for approval** |
 | 09 | **Why dog parents switch.** The product page's slide 11 as an end card: three real reviews of daily dental sprays (from Amazon and Chewy; Amazon not named on the card), word for word, dropping in one by one, a yellow highlighter sweeping the key phrase in each ("without a fuss", "no problem", "associate it with happiness"), then each card glows in turn | Why dog parents switch to a daily spray. | No price. Free standard shipping (live) | Try the Daily Spray | **Built, waiting for approval. Legal review advised (CLAIMS-CHECKLIST B2)** |
-| 10 | **Kissable breath at home.** From the owner's reference (a vet in a clinic holding the bottle): the same idea, regenerated **at home**: a smiling dog parent hugging a golden retriever, holding up the real yellow bottle. Brand, a bold name, a hand-written line with a yellow swoosh that draws itself, the three label ingredients with round yellow icons popping in, burst strokes and a glint at the bottle, a heart floating up | Pet Tooth Spray for Fresh Breath | No price. Free standard shipping (live) | Get Kissable Breath | **Built, waiting for approval** |
+| 10 | **Kissable breath, the owner's image.** The owner's own picture (a smiling woman holding the yellow bottle by a happy golden retriever, the three label ingredients baked in), used as supplied. The misspelled baked header and the "Veterinary Care" sign are covered by a soft wall-coloured panel; our live header sits there instead: logo, a bold name, a hand-written line with a yellow swoosh that draws itself. A glint on the bottle, a heart floating up from the dog | Pet Tooth Spray for Fresh Breath | No price. Free standard shipping (live) | Get Kissable Breath | **Built, waiting for approval** |
 
 Row 07 is the plan. The "know the signs + what vets say" idea first planned for 05 is in the backlog. Each one changes when the owner reviews the card before it.
 
@@ -219,17 +219,22 @@ Every quote is pulled from `build/content.py` at build time (sources and full te
 
 Motion: the cards drop in at 0.5/1.1/1.7 s, the highlighter sweeps at 1.2/1.8/2.4 s, then each card glows in turn (7.2 s loop). The whole card is one link. HTML 72 KB.
 
-## Card 10: Kissable breath at home
+## Card 10: Kissable breath, the owner's image
 
-Owner's brief: "generate another one with this image": an AI image of a woman in **vet scrubs with a stethoscope**, under a "Veterinary Care" sign, holding the bottle next to a golden retriever, with baked-in text ("HOUSEUEIOAE", "Pet Tooth Cleaning Spray", "Keep Your Pet's Smile Healthy!") and three ingredient icons.
+Owner's brief, in two steps: "generate another one with this image" (an AI image of a woman in **vet scrubs with a stethoscope**, under a "Veterinary Care" sign, holding the bottle next to a golden retriever, with baked-in text "HOUSEUEIOAE", "Pet Tooth Cleaning Spray", "Keep Your Pet's Smile Healthy!" and three ingredient icons). A first version regenerated the scene at home; the owner then asked: **"use our image"**. So the card now uses `assets/hsx-10-owner-vet-image.jpg` exactly as supplied (1254x1254, placed full width).
 
-**Why the photo was regenerated.** A person in scrubs, in a clinic, holding the product reads as a veterinary endorsement, and no vet has endorsed the spray (FTC Endorsement Guides, 16 CFR 255; CLAIMS-CHECKLIST "Vet authority": keep the product out of a vet's hands). The baked-in text also misspells the brand, and "Keep your pet's smile healthy" is a health claim. So the same scene was generated **at home** (`assets/hsx-10-owner-retriever.jpg`, Nano Banana 2 via Kie.ai, the store's pack photo as the reference): a smiling dog parent in a cream sweater hugging a happy golden retriever, holding the real yellow bottle up to the camera, with no clinic, uniform or text. All text is live HTML.
+**What is covered, and why.** One wall-coloured SVG path (`#eee9e6`, sampled from the image, blurred so it has no edge) hides two things without redrawing anything:
+
+* the baked header: "HOUSEUEIOAE" misspells the brand, and "Keep your pet's smile healthy!" is a health claim. Our live header replaces it;
+* the "Veterinary Care" sign, traced around her hair.
+
+**The risk the owner accepted.** Scrubs and a stethoscope next to the product can still read as a veterinary endorsement nobody has given (FTC Endorsement Guides, 16 CFR 255; CLAIMS-CHECKLIST "Vet authority"). The owner chose this image knowing that. What we control: no vet, clinic, doctor, "recommended" or "healthy" word anywhere on the card, and the clinic sign out of the frame. The at-home version stays in git history if the network or legal pushes back.
 
 | Element | What it does |
 |---|---|
 | Header | Logo, **Pet Tooth Spray / for Fresh Breath**, the hand-written line *"Closer kisses, no brushing!"* with a yellow swoosh that draws itself |
-| Ingredients | Green tea (polyphenols), Lactobacillus (ferment), Fresh mint (menthol): the label's three, with round yellow icons popping in at 0.9/1.15/1.4 s |
-| On the photo | Yellow burst strokes pulsing by the bottle, a white glint on the nozzle, a red heart floating up between them |
-| Bottom | **Get Kissable Breath →** with a shine; "Free standard shipping on every order · Xylitol-free" |
+| Photo | The owner's image; its three baked ingredient icons (green tea polyphenols, Lactobacillus ferment, fresh mint menthol: the label's own) stay. A white glint on the bottle, a red heart floating up from the dog |
+| Bottom | Chips *Xylitol-free · No brushing · About 10 sec a day*, **Get Kissable Breath →** with a pulse and a shine, "Free standard shipping on every order" |
 
-A test keeps vet, clinic, doctor and "healthy" off this card. The whole card is one link. HTML 294 KB.
+Every word is on screen from the first frame (only the swoosh, glint, heart and CTA move). A test keeps vet, clinic, doctor, "recommend" and "healthy" off this card and checks the cover is in place. The whole card is one link. HTML 311 KB.
+

@@ -347,13 +347,18 @@ class EndcardFiles(unittest.TestCase):
                     self.assertIn(f'aria-label="{r["stars"]} out of 5 stars from this reviewer"', src)  # the reviewer's real stars
                     self.assertIn(r, cmod.REVIEWS)
 
-    def test_people_holding_the_product_are_not_vets(self):
-        """A person holding the bottle is a dog parent, never a vet or a clinic (FTC 16 CFR 255; CLAIMS-CHECKLIST "Vet authority")."""
+    def test_owner_vet_image_carries_no_vet_claim(self):
+        """Card 10 uses the owner's image of a woman in scrubs. Nothing on the card may call her a vet
+        or the product vet-backed, the clinic sign and the misspelled baked header stay covered, and
+        the owner's decision is written down (FTC 16 CFR 255; CLAIMS-CHECKLIST "Vet authority")."""
         d = next(d for d in CARD_DIRS if d.name.startswith("10"))
-        text = visible_text(self._html(d).read_text())
-        self.assertNotRegex(text, r"(?i)\bvet|veterinar|clinic|doctor|dvm|healthy")
-        doc = B.card_10.__doc__
-        self.assertIn("regenerated at home", doc)
+        html = self._html(d).read_text()
+        self.assertNotRegex(visible_text(html), r"(?i)\bvet|veterinar|clinic|doctor|dvm|healthy|recommend")
+        self.assertIn('class="cover"', html)
+        self.assertEqual(B.PHOTO_10, "hsx-10-owner-vet-image.jpg")
+        doc = " ".join(B.card_10.__doc__.split())
+        for phrase in ("use our image", "Veterinary Care", "HOUSEUEIOAE", "16 CFR 255"):
+            self.assertIn(phrase, doc)
 
     def test_build_is_reproducible(self):
         for d in CARD_DIRS:

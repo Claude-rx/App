@@ -1931,98 +1931,99 @@ html.is-still .rev mark{background-size:100% 100%}
     }
 
 
-PHOTO_10 = "hsx-10-owner-retriever.jpg"  # AI scene (Nano Banana 2 via Kie.ai, the real pack photo as reference), 1080x1935
+PHOTO_10 = "hsx-10-owner-vet-image.jpg"  # the owner's own image, used as supplied (1254x1254)
+BG_10 = "#eee9e6"  # sampled from the image's wall, so the cover blends in
 
 
 def card_10() -> dict:
-    """Kissable breath at home: a dog parent, her golden retriever and the bottle, plus the three ingredients.
+    """Kissable breath: the owner's own image of a smiling woman, a golden retriever and the bottle.
 
-    Owner's brief: "generate another one with this image" (an AI image of a
-    woman in vet scrubs, in a "Veterinary Care" clinic, holding the bottle by
-    a golden retriever, with "Keep your pet's smile healthy!" and three
-    ingredient icons). A person in scrubs holding the product in a clinic
-    reads as a veterinary endorsement nobody has given (FTC Endorsement
-    Guides, 16 CFR 255; CLAIMS-CHECKLIST "Vet authority": keep the product
-    out of a vet's hands), and its baked-in text misspells the brand. So the
-    scene was regenerated at home: the same idea (a smiling woman, a happy
-    golden retriever, the real yellow bottle held up to camera) with a dog
-    parent in a sweater, no clinic, no text. The layout keeps the
-    reference's structure: brand, a bold name, a hand-written line with a
-    yellow swoosh, and the three ingredients with round yellow icons
-    (green tea polyphenols, Lactobacillus ferment, fresh mint/menthol: the
-    label's own). Motion: the ingredients pop in, yellow burst strokes and a
-    light glint at the bottle, a heart floats up from the dog. No price;
-    free standard shipping (live).
+    Owner's brief, in two steps: "generate another one with this image",
+    then, after seeing a version regenerated at home, "fr the last one use
+    our image". So the photo is the owner's, as supplied: a woman in scrubs
+    with a stethoscope holding the bottle by a happy golden retriever, with
+    three ingredient icons baked in (green tea polyphenols, Lactobacillus
+    ferment, fresh mint/menthol: the label's own, kept as they are).
+
+    Two things in the picture are covered, not redrawn, by a soft panel the
+    colour of the wall (one blurred SVG path, so its edges vanish):
+      * the baked header: "HOUSEUEIOAE" misspells the brand, and "Keep your
+        pet's smile healthy!" is a health claim. Our live header replaces it
+        (real logo, "Pet Tooth Spray / for Fresh Breath", the hand-written
+        line with a yellow swoosh);
+      * the "Veterinary Care" sign behind her. Scrubs in a clinic read as a
+        veterinary endorsement nobody has given (FTC Endorsement Guides,
+        16 CFR 255; CLAIMS-CHECKLIST "Vet authority"). The owner chose this
+        image knowing that; taking the sign out and keeping every vet,
+        clinic and doctor word off the card is the part we control.
+    Motion: the swoosh draws itself, a glint on the bottle, a heart floats up
+    from the dog, the CTA pulses and shines. Nothing else animates, so every
+    word is on screen from the first frame. No price; free standard shipping
+    (live).
     """
-    photo = img_data_uri(PHOTO_10, width=900, quality=80)
+    photo = img_data_uri(PHOTO_10, width=1000, quality=82)
     css = """
-.stage{background:#f3f1ec;color:var(--ink);padding:0}
-.photo{position:absolute;top:0;bottom:0;left:50%;height:100%;aspect-ratio:1080/1935;transform:translateX(-50%)}
-.photo>img{width:100%;height:100%;object-fit:cover}
-.scrim-t{position:absolute;left:0;right:0;top:0;height:46%;background:linear-gradient(rgba(250,248,243,.92),rgba(250,248,243,.78) 55%,rgba(250,248,243,0));pointer-events:none}
-.scrim-b{position:absolute;left:0;right:0;bottom:0;height:24%;background:linear-gradient(rgba(26,26,26,0),rgba(26,26,26,.6) 50%,rgba(26,26,26,.85));pointer-events:none}
-.top,.bottom{position:absolute;left:calc(var(--u)*6);right:calc(var(--u)*6);z-index:3}
-.top{top:calc(var(--u)*5)}
-.logo{width:calc(var(--u)*36)}.logo svg{width:100%;height:auto;display:block}
-h1{margin-top:calc(var(--u)*3.4);font:800 calc(var(--u)*9.6)/1 'Poppins';letter-spacing:-.04em;animation:hsx-rise .6s .1s both}
-.script{position:relative;display:inline-block;margin-top:calc(var(--u)*2.4);font:italic 700 calc(var(--u)*5.2)/1.1 'Poppins';letter-spacing:-.02em;
-  transform:rotate(-3deg);transform-origin:left;animation:hsx-rise .6s .25s both}
-.script svg{position:absolute;left:0;bottom:calc(var(--u)*-3);width:100%;height:calc(var(--u)*3.2);overflow:visible}
-.script path{stroke-dasharray:120;stroke-dashoffset:120;animation:hsx-draw .7s .7s ease-out forwards}
-html.is-still .script path{stroke-dashoffset:0}
+.stage{background:BG;color:var(--ink);padding:0}
+.photo{position:absolute;left:0;top:calc(var(--u)*33);width:calc(var(--u)*100);height:calc(var(--u)*100)}
+.photo>img{width:100%;height:100%;display:block}
+.cover{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.fade-t,.fade-b{position:absolute;left:0;right:0;pointer-events:none}
+.fade-t{top:-1px;height:8%;background:linear-gradient(BG,rgba(238,233,230,0))}
+.fade-b{bottom:-1px;height:18%;background:linear-gradient(rgba(238,233,230,0),BG 92%)}
+.top{position:absolute;left:calc(var(--u)*6);right:calc(var(--u)*6);top:calc(var(--u)*5);z-index:3}
+.logo{width:calc(var(--u)*32)}.logo svg{width:100%;height:auto;display:block}
+h1{margin-top:calc(var(--u)*2.8);font:800 calc(var(--u)*8.8)/1.02 'Poppins';letter-spacing:-.04em}
+.script{position:absolute;left:calc(var(--u)*6);top:calc(var(--u)*40);width:calc(var(--u)*40);z-index:3;
+  font:italic 700 calc(var(--u)*5.3)/1.12 'Poppins';letter-spacing:-.02em;transform:rotate(-3deg);transform-origin:left}
+.script svg{display:block;margin-top:calc(var(--u)*1.2);width:86%;height:calc(var(--u)*3.2);overflow:visible}
+.script path{stroke-dasharray:120;stroke-dashoffset:120;animation:hsx-draw .7s .5s ease-out forwards}
+html.is-still .script path{stroke-dashoffset:0;animation:none}
 @keyframes hsx-draw{to{stroke-dashoffset:0}}
-.ingr{margin-top:calc(var(--u)*5.4);display:grid;gap:calc(var(--u)*1.8);width:max-content}
-.ingr li{list-style:none;display:flex;align-items:center;gap:calc(var(--u)*2.2);font:700 calc(var(--u)*3.4)/1.12 'Poppins';
-  animation:hsx-in .5s cubic-bezier(.2,1.6,.4,1) both}
-.ingr li:nth-child(1){animation-delay:.9s}.ingr li:nth-child(2){animation-delay:1.15s}.ingr li:nth-child(3){animation-delay:1.4s}
-html.is-still .ingr li{opacity:1}
-@keyframes hsx-in{from{opacity:0;transform:translateX(calc(var(--u)*-8)) scale(.8)}to{opacity:1;transform:none}}
-.ingr .ic{flex:none;width:calc(var(--u)*10);height:calc(var(--u)*10);border-radius:50%;background:var(--y);border:calc(var(--u)*.55) solid var(--ink);
-  display:flex;align-items:center;justify-content:center;box-shadow:0 calc(var(--u)*.6) calc(var(--u)*1.4) rgba(0,0,0,.18)}
-.ingr .ic svg{width:58%;height:auto}
-.ingr span small{display:block;font-weight:600;font-size:.86em;color:var(--muted)}
-.burst{position:absolute;left:70%;top:45.5%;width:calc(var(--u)*10);z-index:2;animation:hsx-burst 1.6s ease-in-out 1.6s infinite}
-.burst svg{width:100%;height:auto;display:block}
-@keyframes hsx-burst{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.25) rotate(-6deg);opacity:.75}}
-.glint{position:absolute;left:84.5%;top:50.5%;width:calc(var(--u)*7);height:calc(var(--u)*7);z-index:2;color:#fff;
-  filter:drop-shadow(0 0 calc(var(--u)*1) rgba(255,200,60,.9));animation:hsx-glint 2.8s ease-in-out 2s infinite}
+.glint{position:absolute;left:76%;top:45%;width:calc(var(--u)*7);height:calc(var(--u)*7);color:#fff;
+  filter:drop-shadow(0 0 calc(var(--u)*1) rgba(255,200,60,.9));animation:hsx-glint 2.8s ease-in-out 1.2s infinite}
 .glint svg{width:100%;height:100%;display:block}
 @keyframes hsx-glint{0%,60%,100%{transform:scale(0) rotate(0);opacity:0}75%{transform:scale(1) rotate(60deg);opacity:1}}
-.heart{position:absolute;left:44%;top:44%;width:calc(var(--u)*9);color:var(--r);z-index:2;opacity:0;animation:hsx-heart 3.6s ease-out 2.4s infinite}
+.heart{position:absolute;left:46%;top:38%;width:calc(var(--u)*8);color:var(--r);opacity:0;animation:hsx-heart 3.6s ease-out 1.8s infinite}
 .heart svg{width:100%;height:auto;display:block;filter:drop-shadow(0 calc(var(--u)*.5) calc(var(--u)*1) rgba(0,0,0,.25))}
 @keyframes hsx-heart{0%{opacity:0;transform:translateY(calc(var(--u)*3)) scale(.4)}12%{opacity:1;transform:scale(1.1)}60%{opacity:1;transform:translateY(calc(var(--u)*-6)) scale(1)}80%,100%{opacity:0;transform:translateY(calc(var(--u)*-9))}}
-.bottom{bottom:max(calc(var(--u)*5),env(safe-area-inset-bottom))}
-.cta{position:relative;overflow:hidden;animation:hsx-pulse 2.2s ease-in-out 1.6s infinite,hsx-rise .6s .5s both}
+.bottom{position:absolute;left:calc(var(--u)*6);right:calc(var(--u)*6);bottom:max(calc(var(--u)*5),env(safe-area-inset-bottom));z-index:3}
+.chips{display:flex;justify-content:center;gap:calc(var(--u)*1.6);margin-bottom:calc(var(--u)*3)}
+.chips li{list-style:none;padding:calc(var(--u)*1.1) calc(var(--u)*2.4);border-radius:999px;background:#fff;
+  border:calc(var(--u)*.4) solid var(--ink);font:700 calc(var(--u)*2.9)/1 'Poppins';white-space:nowrap}
+.cta{position:relative;overflow:hidden;animation:hsx-pulse 2.2s ease-in-out 1.2s infinite}
 .cta:after{content:'';position:absolute;top:-20%;bottom:-20%;width:30%;left:-40%;transform:skewX(-20deg);
-  background:linear-gradient(90deg,transparent,rgba(255,255,255,.85),transparent);animation:hsx-shine 2.4s ease-in-out 1s infinite}
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.85),transparent);animation:hsx-shine 2.4s ease-in-out .8s infinite}
 @keyframes hsx-shine{0%{left:-40%}40%,100%{left:120%}}
-.fine{margin-top:calc(var(--u)*2.6);text-align:center;font:600 calc(var(--u)*2.9)/1.4 'Poppins';color:#f1ead9}
-.fine b{color:var(--y)}
-"""
+.fine{margin-top:calc(var(--u)*2.6);text-align:center;font:600 calc(var(--u)*2.9)/1.4 'Poppins';color:var(--muted)}
+.fine b{color:var(--ink)}
+""".replace("BG", BG_10)
+    # Wall-coloured panel over the baked header (left) and the clinic sign (top
+    # centre), traced around her hair; blurred so it has no edge.
+    cover = (f'<svg class="cover" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">'
+             f'<defs><filter id="soft10" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation=".6"/></filter></defs>'
+             f'<path filter="url(#soft10)" fill="{BG_10}" d="M-6 -6H61.4V8L60.8 13 59.8 17 58.6 20.4 57 23.4 54.4 25.6 49.4 26.6 '
+             f'48.8 30 48.6 38.2H-6Z"/></svg>')
     swoosh = ('<svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 7C30 2 62 1 98 5" fill="none" stroke="#F5B400" '
               'stroke-width="3.4" stroke-linecap="round" pathLength="120"/></svg>')
-    burst = ('<svg viewBox="0 0 40 40" aria-hidden="true"><g stroke="#F5B400" stroke-width="4.2" stroke-linecap="round">'
-             '<path d="M6 30 15 22"/><path d="M14 8l5 11"/><path d="M30 4l-3 13"/></g></svg>')
-    ingr = "".join(f'<li><span class="ic">{icon}</span><span>{name}<small>{sub}</small></span></li>' for icon, name, sub in INGREDIENTS)
     body_html = f"""
-<div class="photo" aria-hidden="true"><img src="{photo}" alt="">
-  <span class="burst">{burst}</span><span class="glint">{SPARKLE}</span><span class="heart">{HEART}</span>
+<div class="photo" aria-hidden="true"><img src="{photo}" alt="">{cover}
+  <span class="fade-t"></span><span class="fade-b"></span>
+  <span class="glint">{SPARKLE}</span><span class="heart">{HEART}</span>
 </div>
-<div class="scrim-t" aria-hidden="true"></div><div class="scrim-b" aria-hidden="true"></div>
 <header class="top">
   <div class="logo" aria-label="Housueioae">{logo_svg()}</div>
   <h1>Pet Tooth Spray<br>for Fresh Breath</h1>
-  <p class="script">Closer kisses, no brushing!{swoosh}</p>
-  <ul class="ingr" aria-label="What's inside">{ingr}</ul>
 </header>
+<p class="script">Closer kisses, no brushing!{swoosh}</p>
 <footer class="bottom">
+  <ul class="chips"><li>Xylitol-free</li><li>No brushing</li><li>About 10 sec a day</li></ul>
   <button class="cta" type="button">Get Kissable Breath {ARROW}</button>
-  <p class="fine"><b>Free standard shipping</b> on every order &middot; Xylitol-free</p>
+  <p class="fine"><b>Free standard shipping</b> on every order</p>
 </footer>
 """
     return {
         "id": "10",
-        "slug": "kissable-at-home",
+        "slug": "kissable-breath",
         "title": "Pet Tooth Spray for Fresh Breath",
         "bundle": None,
         "no_price": True,
