@@ -405,6 +405,30 @@ const MOCK = state => `
       else console.log('  ok  reduced motion -> no autoplay, poster frame + CTA');
       await ctx2.close();
     }
+    // 2g. what the card shows when it plays, it shows with motion off too (reduced motion, viewers that pause
+    //     animation), and the offer is on screen within 0.5 s: no content waits behind an entrance animation
+    {
+      const VISIBLE = () => {
+        const op = el => { let o = 1; for (let e = el; e && e.nodeType === 1; e = e.parentElement) { const cs = getComputedStyle(e);
+          if (cs.display === 'none' || cs.visibility === 'hidden') return 0; o *= parseFloat(cs.opacity); } return o; };
+        const els = [...document.querySelectorAll('main h1, main h2, main p, main li, main button, main q, main small, main .tag')]
+          .filter(e => !e.closest('[aria-hidden="true"],[data-deco],[data-parked],[data-noclick] ~ *,.sheet,.prize,.win,.reveal'));
+        return els.map(e => op(e) > .5);
+      };
+      const shots = {};
+      for (const [k, rm, wait] of [['play', 'no-preference', 4000], ['still', 'reduce', 300]]) {
+        const c5 = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: rm });
+        const p5 = await c5.newPage();
+        await p5.addInitScript(MOCK('default'));
+        await p5.goto(url, { waitUntil: 'load' });
+        await p5.waitForTimeout(wait);
+        shots[k] = await p5.evaluate(VISIBLE);
+        await c5.close();
+      }
+      const lost = shots.play.map((v, i) => v && !shots.still[i] ? i : -1).filter(i => i >= 0);
+      if (lost.length) fail(dir, `with motion off, ${lost.length} text element(s) that show during playback stay invisible (indexes ${lost.join(',')})`);
+      else console.log(`  ok  motion off -> every text element that plays is on screen (${shots.play.filter(Boolean).length})`);
+    }
     // 3. no MRAID, fallback
     {
       const ctx = await browser.newContext({ viewport: { width: 640, height: 1138 } });

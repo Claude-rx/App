@@ -1348,7 +1348,7 @@ def card_05() -> dict:
     each order really includes: the 100 ml bottle (about 30 days of daily
     use, as the product page says), the free No-Fight Spray Method guide
     (PDF, with its real cover), free standard shipping and the 90-day
-    money-back guarantee, each row ticking in. The rotating guarantee seal
+    money-back guarantee. Everything is on screen from the first frame (owner, 2026-12-07: "display everything directly"); only decoration moves. The rotating guarantee seal
     stays; a shining Shop Now. The whole card is one link.
 
     Claims: free standard shipping is live (delivery profile: Standard
@@ -1375,12 +1375,11 @@ def card_05() -> dict:
 .logo{width:calc(var(--u)*36);background:#fff;border:calc(var(--u)*.6) solid var(--ink);border-radius:999px;padding:calc(var(--u)*1.6) calc(var(--u)*4);
   box-shadow:calc(var(--u)*.8) calc(var(--u)*.8) 0 var(--ink)}
 .logo svg{width:100%;height:auto;display:block}
-h1{margin-top:calc(var(--u)*2.8);font:800 calc(var(--u)*9.4)/.98 'Poppins';letter-spacing:-.045em;animation:hsx-pop .6s .1s cubic-bezier(.2,1.6,.4,1) both}
+h1{margin-top:calc(var(--u)*2.8);font:800 calc(var(--u)*9.4)/.98 'Poppins';letter-spacing:-.045em}
 h1 em{display:block;color:var(--r)}
 .sub{margin-top:calc(var(--u)*2);display:inline-block;background:var(--ink);color:#fff;border-radius:999px;padding:calc(var(--u)*1.5) calc(var(--u)*4);
-  font:700 calc(var(--u)*3.6)/1 'Poppins';animation:hsx-pop .6s .25s cubic-bezier(.2,1.6,.4,1) both}
+  font:700 calc(var(--u)*3.6)/1 'Poppins'}
 .sub b{color:var(--y)}
-@keyframes hsx-pop{from{transform:translateY(calc(var(--u)*5)) scale(.9);opacity:0}to{transform:none;opacity:1}}
 .hero{position:absolute;left:50%;top:calc(var(--u)*37);width:calc(var(--u)*84);aspect-ratio:1;transform:translateX(-50%);z-index:1}
 .hero .ph{position:absolute;inset:0;overflow:hidden;
   -webkit-mask-image:radial-gradient(closest-side,#000 70%,transparent 100%);mask-image:radial-gradient(closest-side,#000 70%,transparent 100%)}
@@ -1389,14 +1388,12 @@ h1 em{display:block;color:var(--r)}
 .hero .ph:after{content:'';position:absolute;top:-10%;bottom:-10%;width:26%;left:-40%;transform:skewX(-18deg);
   background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent);animation:hsx-sweep 4.5s ease-in-out 1.4s infinite}
 @keyframes hsx-sweep{0%{left:-40%}35%,100%{left:130%}}
-.seal{position:absolute;left:calc(var(--u)*-3);top:calc(var(--u)*6);width:calc(var(--u)*25);height:calc(var(--u)*25);z-index:4;
-  animation:hsx-stampin .6s .7s cubic-bezier(.2,1.8,.4,1) both}
+.seal{position:absolute;left:calc(var(--u)*-3);top:calc(var(--u)*6);width:calc(var(--u)*25);height:calc(var(--u)*25);z-index:4;transform:rotate(8deg)}
 .seal svg{width:100%;height:100%;display:block;filter:drop-shadow(calc(var(--u)*.8) calc(var(--u)*.8) 0 rgba(26,26,26,.9))}
 .seal-ring{transform-origin:60px 60px;animation:hsx-turn 18s linear infinite}
 @keyframes hsx-turn{to{transform:rotate(360deg)}}
-@keyframes hsx-stampin{from{transform:scale(1.8) rotate(-30deg);opacity:0}to{transform:rotate(8deg);opacity:1}}
 .bottom{position:absolute;left:calc(var(--u)*5);right:calc(var(--u)*5);bottom:max(calc(var(--u)*4.5),env(safe-area-inset-bottom));z-index:3}
-.value{position:relative;animation:hsx-pop .6s .4s cubic-bezier(.2,1.4,.4,1) both}
+.value{position:relative}
 .value h2{display:table;margin:0 auto calc(var(--u)*-2.2);position:relative;z-index:2;background:var(--ink);color:var(--y);
   border-radius:999px;padding:calc(var(--u)*1.2) calc(var(--u)*3.6);font:800 calc(var(--u)*3)/1 'Poppins';letter-spacing:.1em;text-transform:uppercase}
 .value ul{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*2);background:rgba(255,255,255,.55);border:calc(var(--u)*.5) solid var(--ink);
@@ -1404,10 +1401,10 @@ h1 em{display:block;color:var(--r)}
   -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .value li{list-style:none;position:relative;display:grid;grid-template-columns:calc(var(--u)*8.4) 1fr;align-items:center;gap:calc(var(--u)*1.8);
   background:#fff;border:calc(var(--u)*.45) solid var(--ink);border-radius:calc(var(--u)*3);padding:calc(var(--u)*1.6) calc(var(--u)*1.8);
-  font:800 calc(var(--u)*3.6)/1.05 'Poppins';letter-spacing:-.01em;opacity:0;animation:hsx-row .45s cubic-bezier(.2,1.5,.4,1) forwards}
-.value li:nth-child(1){animation-delay:1s}.value li:nth-child(2){animation-delay:1.2s}.value li:nth-child(3){animation-delay:1.4s}.value li:nth-child(4){animation-delay:1.6s}
-html.is-still .value li{opacity:1}
-@keyframes hsx-row{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}
+  font:800 calc(var(--u)*3.6)/1.05 'Poppins';letter-spacing:-.01em}
+.value li .ic{animation:hsx-nudge 3.2s ease-in-out infinite}
+.value li:nth-child(2) .ic{animation-delay:.8s}.value li:nth-child(3) .ic{animation-delay:1.6s}.value li:nth-child(4) .ic{animation-delay:2.4s}
+@keyframes hsx-nudge{0%,20%,100%{transform:none}8%{transform:scale(1.12) rotate(-6deg)}14%{transform:scale(1.04) rotate(3deg)}}
 .value li small{display:block;margin-top:calc(var(--u)*.6);font:600 calc(var(--u)*2.45)/1.15 'Poppins';color:var(--muted);letter-spacing:0}
 .ic{width:calc(var(--u)*8.4);height:calc(var(--u)*8.4);border-radius:calc(var(--u)*2.2);background:var(--ys);border:calc(var(--u)*.4) solid var(--ink);
   display:flex;align-items:center;justify-content:center;overflow:hidden}
@@ -1416,7 +1413,7 @@ html.is-still .value li{opacity:1}
 .tag{position:absolute;right:calc(var(--u)*-1.2);top:calc(var(--u)*-1.8);font:800 calc(var(--u)*2.4)/1 'Poppins';letter-spacing:.05em;
   padding:calc(var(--u)*.9) calc(var(--u)*1.6);border-radius:999px;background:var(--r);color:#fff;border:calc(var(--u)*.35) solid var(--ink);transform:rotate(6deg)}
 .bottom .cta{margin-top:calc(var(--u)*3.4);position:relative;overflow:hidden;min-height:calc(var(--u)*15);font-size:calc(var(--u)*6.6);
-  animation:hsx-pulse 2.2s ease-in-out 2.4s infinite,hsx-pop .6s .55s cubic-bezier(.2,1.6,.4,1) both}
+  animation:hsx-pulse 2.2s ease-in-out 1s infinite}
 .cta:after{content:'';position:absolute;top:-20%;bottom:-20%;width:30%;left:-40%;transform:skewX(-20deg);
   background:linear-gradient(90deg,transparent,rgba(255,255,255,.85),transparent);animation:hsx-shine 2.4s ease-in-out 1s infinite}
 @keyframes hsx-shine{0%{left:-40%}40%,100%{left:120%}}
@@ -1527,7 +1524,7 @@ h1 em{color:var(--y);display:block}
 .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:calc(var(--u)*1.8);margin-bottom:calc(var(--u)*5)}
 .chips li{list-style:none;display:flex;align-items:center;gap:calc(var(--u)*1.6);background:#fff;color:var(--ink);border:calc(var(--u)*.5) solid var(--ink);
   border-radius:999px;padding:calc(var(--u)*1.2) calc(var(--u)*2.4) calc(var(--u)*1.2) calc(var(--u)*1.2);font:800 calc(var(--u)*3.3)/1 'Poppins';
-  box-shadow:calc(var(--u)*.7) calc(var(--u)*.7) 0 var(--y);opacity:0;animation:hsx-chip .5s cubic-bezier(.2,1.7,.4,1) forwards}
+  box-shadow:calc(var(--u)*.7) calc(var(--u)*.7) 0 var(--y);animation:hsx-chip .5s cubic-bezier(.2,1.7,.4,1) both}
 .chips li:nth-child(1){animation-delay:.9s}.chips li:nth-child(2){animation-delay:1.3s}.chips li:nth-child(3){animation-delay:1.7s}
 .chips svg{width:calc(var(--u)*5);height:calc(var(--u)*5);flex:none}
 html.is-still .chips li{opacity:1}
@@ -1976,7 +1973,7 @@ html.is-still .script path{stroke-dashoffset:0}
 @keyframes hsx-draw{to{stroke-dashoffset:0}}
 .ingr{margin-top:calc(var(--u)*5.4);display:grid;gap:calc(var(--u)*1.8);width:max-content}
 .ingr li{list-style:none;display:flex;align-items:center;gap:calc(var(--u)*2.2);font:700 calc(var(--u)*3.4)/1.12 'Poppins';
-  opacity:0;animation:hsx-in .5s cubic-bezier(.2,1.6,.4,1) forwards}
+  animation:hsx-in .5s cubic-bezier(.2,1.6,.4,1) both}
 .ingr li:nth-child(1){animation-delay:.9s}.ingr li:nth-child(2){animation-delay:1.15s}.ingr li:nth-child(3){animation-delay:1.4s}
 html.is-still .ingr li{opacity:1}
 @keyframes hsx-in{from{opacity:0;transform:translateX(calc(var(--u)*-8)) scale(.8)}to{opacity:1;transform:none}}

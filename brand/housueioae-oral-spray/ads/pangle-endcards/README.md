@@ -110,9 +110,11 @@ Owner's briefs: (1) "a simple one with just the product and the CTA, no price, j
 | Headline | **Fresh Breath, / No Brushing** (ink and red), and an ink pill: "The **10-second** daily spray for dogs" |
 | Product | The store's studio photo (`hsx-pack-plinth.jpg`: bottle and carton on a travertine plinth, leaf shadows, mint and green tea), feathered into the background, breathing slowly, with a light sweep every 4.5 s |
 | Seal (left of the bottle) | Red ring "90-DAY MONEY-BACK GUARANTEE •" turning around **90 DAYS** ♥, stamping in at 0.7 s |
-| **In every order** (perceived value, no price) | Four tiles popping in: **100 ml**, about 30 days of daily use (the product page's figure) · **Bonus guide** No-Fight Spray Method (PDF), with its real cover and a **FREE** tag · **Shipping**, standard, every order, **FREE** · **90 days** money-back guarantee |
+| **In every order** (perceived value, no price) | Four tiles, on screen from the start: **100 ml**, about 30 days of daily use (the product page's figure) · **Bonus guide** No-Fight Spray Method (PDF), with its real cover and a **FREE** tag · **Shipping**, standard, every order, **FREE** · **90 days** money-back guarantee |
 | CTA | **Shop Now →**: yellow pill, pulse and shine |
 | Fine print | "**Free standard shipping** on every order · **90-day money-back guarantee**: email us within 90 days of delivery for a full refund · Guide emailed with your order" |
+
+**Everything is on screen from the first frame** (owner: "display everything directly"): no headline, tile or button waits behind an entrance animation, so the card reads the same in a viewer that turns motion off. Only decoration moves: the seal turns, the photo breathes and catches a light sweep, the tile icons nudge in turn, sparkles twinkle, the CTA pulses and shines. The verifier now checks every card for this (2g): any text that shows during playback must also show with motion off.
 
 Everything in the value grid is something every order really gets: the guide is the one gift on every order ("Every order: The No-Fight Spray Method", `build/content.py`), and the test allows "guide" on a no-price card only for that guide, said as emailed. v1 (the cutout bottle and carton, leaves, rays and a FREE SHIPPING sticker) is in git history.
 
