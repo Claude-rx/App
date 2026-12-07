@@ -270,9 +270,25 @@ async function storePage(browser, p, vp, doCart) {
       const s = document.querySelector('sticky-atc, .sticky-atc');
       if (!s) return null;
       const b = s.getBoundingClientRect(), cs = getComputedStyle(s);
-      return { shown: b.top < innerHeight && b.bottom > 0 && cs.visibility !== 'hidden' && Number(cs.opacity) > 0.5, label: (s.querySelector('button') || {}).textContent };
+      // The button's fill is often painted by a pseudo-element, so read it from there or from --color-button.
+      const btn = s.querySelector('button, .button');
+      let contrast = null, ink = null, fill = null;
+      if (btn) {
+        const rgb = v => (v.match(/[\d.]+/g) || []).slice(0, 4).map(Number);
+        const opaque = v => { const a = rgb(v); return a.length >= 3 && (a.length < 4 || a[3] > 0.5); };
+        const lum = ([r, g, b]) => [r, g, b].map(c => { c /= 255; return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); }).reduce((t, c, i) => t + c * [0.2126, 0.7152, 0.0722][i], 0);
+        const bc = getComputedStyle(btn);
+        const label = btn.querySelector('span') || btn;
+        ink = getComputedStyle(label).color;
+        fill = [bc.backgroundColor, getComputedStyle(btn, '::after').backgroundColor, getComputedStyle(btn, '::before').backgroundColor].find(opaque)
+          || (bc.getPropertyValue('--color-button').trim() ? `rgb(${bc.getPropertyValue('--color-button').trim()})` : null);
+        if (fill) { const a = lum(rgb(ink)), b2 = lum(rgb(fill)); contrast = Math.round(((Math.max(a, b2) + 0.05) / (Math.min(a, b2) + 0.05)) * 10) / 10; }
+      }
+      return { shown: b.top < innerHeight && b.bottom > 0 && cs.visibility !== 'hidden' && Number(cs.opacity) > 0.5, label: btn && btn.textContent.trim(), ink, fill, contrast };
     });
     if (!sticky || !sticky.shown) r.fails.push(`sticky bar not shown below the buy box: ${JSON.stringify(sticky)}`);
+    else if (sticky.contrast === null || sticky.contrast < 4.5) r.fails.push(`sticky bar button "${sticky.label}" is hard to read: ${sticky.ink} on ${sticky.fill} (contrast ${sticky.contrast})`);
+    else r.notes.push(`sticky bar: "${sticky.label}", ${sticky.ink} on ${sticky.fill} (contrast ${sticky.contrast}:1)`);
 
     await page.evaluate(() => scrollTo(0, 0));
     await page.waitForTimeout(400);

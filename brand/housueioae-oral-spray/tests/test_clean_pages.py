@@ -369,7 +369,8 @@ class StorePageReadability(unittest.TestCase):
         # hsx-pdp.css paints buttons ink; the store palette's solid-button labels are ink too, so without
         # this the "SAVE 20%" pill and the sticky bar's button are ink on ink on the 7 store pages.
         css = read(os.path.join(ROOT, "theme", "assets", "hsx-store.css"))
-        self.assertRegex(css, r"\.hsx\.hsx-pdp\{--color-button-text:253,251,247\}")
+        # The sticky bar has its own colour-scheme class, which re-derives the label colour, so it is named too.
+        self.assertIn(".hsx.hsx-pdp,.hsx.hsx-pdp .sticky-atc{--color-button-text:253,251,247}", css)
         self.assertIn(".hsx.hsx-pdp .hsx-help__v{font-size:15px", css)
         # The fix lives in the store stylesheet only; the sales page's own stylesheet is unchanged.
         self.assertNotIn("--color-button-text:253,251,247", read(os.path.join(ROOT, "theme", "assets", "hsx-pdp.css")))

@@ -72,7 +72,7 @@
     "preview": "https://1trtar-qv.myshopify.com/?preview_theme_id=169200320728",
     "made_with": "themeDuplicate of live v5; liquid and CSS by stagedUploadsCreate (PUT) + themeFilesUpsert (URL); JSON templates, section groups and settings_data edited in theme_bash with jq, then theme_commit. Staging file assets/hsx-stage-bundle.txt blanked, committed, then removed with theme_bash rm + theme_commit.",
     "files": {
-      "assets/hsx-store.css": "0b05528989ec76b0832da15a56039001",
+      "assets/hsx-store.css": "b435fcaa224c759d4f11076e214a55b4",
       "sections/hsx-store-header.liquid": "17b120b17d68fe774c5285f3615fa018",
       "sections/hsx-store-footer.liquid": "d0a86c00ad69af3416d932e0fe8d08fd",
       "sections/hsx-home-hero.liquid": "de54dc5210d6c41c5d60d229cd7ab4d6",
@@ -102,7 +102,7 @@
     },
     "verified": "2026-12-06, Chromium on the preview. Sales page vs live v5 at 390 and 1440: same text, same page height (35382 / 28841 px), same section heights, same :root variables and the same computed style on all 2155 / 2183 visible elements, except the hidden cart drawer's heading ('Your cart (n)' instead of 'Cart • n items') and the favicon (dog mark instead of v5's green H). Store pages (home, /collections, /collections/all, 4 range views, 7 default products, cart, search, 9 pages, 404) at 390 and 1440: status 200 (404 page 404), brand header and footer on each, Poppins body (Harmonia never downloaded), ink text on #FFFCFA, pill buttons, yx card button sunflower pill and PayPal white pill on every product page, drawer and cart page, assurance block on all 7 default products, no horizontal scroll, no broken images, no JS errors (only Google Pay's config log), no old-palette colour (#183f36, #163f38, #527365, #50765e, #6d388b, #dd1d1d, #FAF9F5, #E9EEE3) on any visible element, no sale badge on any card. Banned-phrase scan hits only: the sales page's FDA xylitol line (accurate), 'guarantee' in the legal pages, and the Shipping Policy page's own 'free standard shipping' text (store content, flagged).",
     "changes_after_v6": [
-      "2026-12-07: assets/hsx-store.css gained two store-only rules for the v7 sales pages (.hsx.hsx-pdp): cream button labels, so the Subscribe & save 'SAVE 20%' pill and the sticky bar's button are readable, and a one-line support email on phones. The sales page never loads hsx-store.css."
+      "2026-12-07: assets/hsx-store.css gained two store-only rules for the v7 sales pages (.hsx.hsx-pdp): cream button labels (also on the sticky bar, which sets its own colour scheme), so the Subscribe & save 'SAVE 20%' pill and the sticky bar's button are readable, and a one-line support email on phones. The sales page never loads hsx-store.css."
     ]
   },
   "v7_store_pages": {
@@ -131,14 +131,17 @@
       "templates/product.clean-pink-paste.json": "ab6a6aafcef5a7b0bbd60cd46f6fe1d0",
       "templates/product.clean-wall-mold.json": "bb4e26064a516d8fd586f0de9ccd6b83"
     },
-    "staging_assets_to_remove": [
-      "assets/clean-dino-freshener-v7.txt",
-      "assets/clean-drain-cleaner-v7.txt",
-      "assets/clean-fabric-mildew-v7.txt",
-      "assets/clean-frog-roller-v7.txt",
-      "assets/clean-lint-filter-v7.txt",
-      "assets/clean-pink-paste-v7.txt",
-      "assets/clean-wall-mold-v7.txt"
-    ]
+    "staging_assets_removed": {
+      "when": "2026-12-07, theme_bash blank + theme_commit, then rm + theme_commit; Admin API confirms they are gone",
+      "files": [
+        "assets/clean-dino-freshener-v7.txt",
+        "assets/clean-drain-cleaner-v7.txt",
+        "assets/clean-fabric-mildew-v7.txt",
+        "assets/clean-frog-roller-v7.txt",
+        "assets/clean-lint-filter-v7.txt",
+        "assets/clean-pink-paste-v7.txt",
+        "assets/clean-wall-mold-v7.txt"
+      ]
+    }
   }
 }
