@@ -371,7 +371,7 @@ class StorePageReadability(unittest.TestCase):
         css = read(os.path.join(ROOT, "theme", "assets", "hsx-store.css"))
         # The sticky bar has its own colour-scheme class, which re-derives the label colour, so it is named too.
         self.assertIn(".hsx.hsx-pdp,.hsx.hsx-pdp .sticky-atc{--color-button-text:253,251,247}", css)
-        self.assertIn(".hsx.hsx-pdp .hsx-help__v{font-size:15px", css)
+        self.assertIn(".hsx .hsx-help__v{font-size:15px", css)
         # The fix lives in the store stylesheet only; the sales page's own stylesheet is unchanged.
         self.assertNotIn("--color-button-text:253,251,247", read(os.path.join(ROOT, "theme", "assets", "hsx-pdp.css")))
 

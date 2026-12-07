@@ -200,7 +200,7 @@ tests/test_clean_pages.py   build, structure, claims, prices, subscription, imag
 
 **Deploy** (v6 is unpublished, so the Admin API can write to it): stage each template minified (`json.dumps(…, ensure_ascii=False, separators=(',', ':'))`) with `stagedUploadsCreate` (PUT, `Content-Type: text/plain` only), `themeFilesUpsert` it to `assets/clean-<slug>-v7.txt`, check `checksumMd5`, then `themeFilesCopy` it to `templates/` (that step reports Shopify's validation errors). `sections/hsc-offer.liquid` goes straight to its path. Record the md5s in `theme/DEPLOYED.json` under `v7_store_pages`.
 
-**Check in a browser:** `node tools/verify_clean_pages.js --out <dir>` loads each page at 390 and 1440 px on the preview and checks section order, images, overflow, banned text, the quantity cards, the Subscribe & save mode and toggle, the offer cards and their "pick", the sticky bar, and (desktop) that the buy-box form puts the right quantity and plan in the cart. It also loads the spray page (preview and live). Shopify answers bursts of page loads with a bot check (HTTP 429), so loads are spaced (`--gap`, default 8 s) and retried; a full run takes about 15 minutes.
+**Check in a browser:** `node tools/verify_clean_pages.js --out <dir>` loads each page at 390 and 1440 px on the preview and checks section order, images, overflow, banned text, the quantity cards, the Subscribe & save mode and toggle, the offer cards and their "pick", the sticky bar, and (desktop) that the buy-box form puts the right quantity and plan in the cart. It also loads the spray page (preview and live). Shopify answers bursts of page loads with a bot check (HTTP 429), so loads are spaced (`--gap`, default 8 s) and retried; a full run takes about 15 minutes (40 with `--gap 25000`, which avoids the bot check). Last full run, 2026-12-07: **16/16**; carts confirmed on all 7 (3 units: $89.97 one-time, $71.97 on Subscribe & save).
 
 **To make a page live:** publish v6, then set the product's template (`templateSuffix`) to its `clean-*` suffix. Both need the owner's yes.
 
@@ -295,6 +295,13 @@ See ART-DIRECTION.md for how to generate the image first.
    - enable self-serve cancellation.
 6. **Compare-at prices:** substantiate them or remove them.
 7. **Supplier facts:** confirm pump output, so the "about a month per bottle" claim is right, and get safe-if-swallowed documentation.
+8. **v7 store pages** (on v6; see "Store sales pages (v7)"):
+   - **Assign the templates:** after publishing v6, set each product's `templateSuffix` to its `clean-*` suffix (table above). Nothing changes on the live store until then.
+   - **Dinosaur Toilet Freshener** carries the tag `needs-ip-review` (a character-like shape). Check the design before you sell it.
+   - **Subscription mode:** consumables open on Subscribe & save, the reusable lint filter and frog roller on one-time. Say if you want all 7 the same.
+   - **1¢ display rounding in the buy box:** with Subscribe & save ticked, the theme's subscription widget takes 20% off the quantity card's total, so 3 units show $71.98 while the cart charges $71.97 (3 × $23.99, in the buyer's favour). The offer cards lower on the page show $71.97. The fix is in the shared widget (`snippets/yx-sub-14dkw9.liquid`), which the spray page also uses, so it waits for your go-ahead.
+   - **Stock theme Liquid error (every product without a compare-at price):** `snippets/price.liquid` divides by the compare-at price to work out the sale percentage, which renders a hidden "Liquid error" text node when there is none. Invisible to shoppers; the fix is a one-line guard in a snippet the spray page also uses, so it waits for your go-ahead.
+   - **Spray support card:** on phones the email wraps mid-address ("…co / m") in `hsx-support`. Fixed on the 7 store pages through `hsx-store.css`; on the spray page it needs your go-ahead, since that page is off-limits without it.
 
 ## Sources used on the page
 

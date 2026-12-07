@@ -72,7 +72,7 @@
     "preview": "https://1trtar-qv.myshopify.com/?preview_theme_id=169200320728",
     "made_with": "themeDuplicate of live v5; liquid and CSS by stagedUploadsCreate (PUT) + themeFilesUpsert (URL); JSON templates, section groups and settings_data edited in theme_bash with jq, then theme_commit. Staging file assets/hsx-stage-bundle.txt blanked, committed, then removed with theme_bash rm + theme_commit.",
     "files": {
-      "assets/hsx-store.css": "b435fcaa224c759d4f11076e214a55b4",
+      "assets/hsx-store.css": "ffd5cd5b40213b8e873ee0a9ad82b4a3",
       "sections/hsx-store-header.liquid": "17b120b17d68fe774c5285f3615fa018",
       "sections/hsx-store-footer.liquid": "d0a86c00ad69af3416d932e0fe8d08fd",
       "sections/hsx-home-hero.liquid": "de54dc5210d6c41c5d60d229cd7ab4d6",
@@ -142,6 +142,7 @@
         "assets/clean-pink-paste-v7.txt",
         "assets/clean-wall-mold-v7.txt"
       ]
-    }
+    },
+    "verified": "2026-12-07, tools/verify_clean_pages.js on the v6 preview: 16/16 (7 pages at 1440 and 390 px, spray preview and live). Carts checked in Chromium on all 7: 3 units = $89.97 one-time (lint filter, frog roller), $71.97 on Subscribe & save (the other 5). Sticky bar button 16.8:1 contrast; offer-card pick lands the buy box 90 px from the top at both widths."
   }
 }
