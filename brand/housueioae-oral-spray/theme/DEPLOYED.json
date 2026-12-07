@@ -1,17 +1,19 @@
 {
   "store": "1trtar-qv.myshopify.com",
-  "note": "md5 of each file as uploaded to the target theme. JSON files (the template and the section groups) are uploaded minified: json.dumps(ensure_ascii=False, separators=(',', ':')). Shopify re-serialises templates when it saves them, so its own checksumMd5 for the template differs (see target.shopify_checksum_template); the section groups keep the uploaded bytes.",
+  "note": "md5 of each file as uploaded to the v8 theme 169231024344 (see v8_spray); files v8 did not touch are the v5 uploads, carried unchanged through v6 into v8. JSON files (the template and the section groups) are uploaded minified: json.dumps(ensure_ascii=False, separators=(',', ':')). Shopify re-serialises templates when it saves them, so its own checksumMd5 for the template differs (see v8_spray.shopify_checksum_template); the section groups keep the uploaded bytes.",
   "files": {
-    "assets/hsx-pdp.css": "670667d9d45f53f2849a1f5f04d7ff63",
+    "assets/hsx-pdp.css": "fa6db4b1cb4518f9f5d54413a5fd0ebf",
     "blocks/hsx-pdp-assurance.liquid": "b1a08210283558a0946c8e2c391f9afc",
     "blocks/hsx-pdp-gifts.liquid": "25d7abda924eced0ef3ab5ffb1ed7f0c",
-    "blocks/hsx-pdp-intro.liquid": "5119fa242e06753579ba8cbdd3f04801",
+    "blocks/hsx-pdp-intro.liquid": "28eb3b22430c5ac5cca6f7a4691ec804",
     "sections/hsx-before-after.liquid": "05d2f005ba93b29f7f0e9137308bdac3",
     "sections/hsx-benefits.liquid": "2805283589142d60d3adb387227b272a",
     "sections/hsx-compare.liquid": "9bdd80f12288b089cb63d906014fe3e1",
+    "sections/hsx-docs.liquid": "1d2d8f469735fd0e0d7c9c551c264136",
     "sections/hsx-faq.liquid": "3ce8cc9ac33a43817637ade287b38b15",
     "sections/hsx-footer-group.json": "09d4755bc874446e7890ec5abbabee18",
     "sections/hsx-footer.liquid": "740b1514fd53746186cd879b07cdcf32",
+    "sections/hsx-goal.liquid": "e7a76923152496a4a23193a70fa71f5d",
     "sections/hsx-guarantee.liquid": "873df1accd9cf1115509a3887f43f166",
     "sections/hsx-header-group.json": "f66054d7eb5ac2367c8b6ece73d43b1a",
     "sections/hsx-header.liquid": "55f0e90dd1603751ec22232a04f1c4af",
@@ -20,17 +22,18 @@
     "sections/hsx-offer.liquid": "d886c29d5336090adf1698b075c2d69f",
     "sections/hsx-proof.liquid": "dde1573878c661a61e1c9e4c9ff184f7",
     "sections/hsx-reviews.liquid": "9f9f58066994811c82e9581250f6405b",
+    "sections/hsx-signs.liquid": "aea26c8b05cee88aa664c09b84f08bd0",
     "sections/hsx-steps.liquid": "67c8ae62937b3cc20e9d07ec3463821c",
     "sections/hsx-story.liquid": "1bf26658e8cc96a65dfc66be45b78db4",
     "sections/hsx-support.liquid": "f976bf028254b909f95fc6100e2831d3",
     "sections/hsx-ticker.liquid": "be9f319e93884ee24131d836ef70ff51",
-    "snippets/hsx-gallery.liquid": "c5ce3245191183690f5847c8205996c0",
+    "snippets/hsx-gallery.liquid": "57caf353697e4dcee461205666de777f",
     "snippets/hsx-icon.liquid": "86a1f4ed52db25761105dd49bca485ad",
     "snippets/hsx-laurel.liquid": "483d385435f170f1230f282690109cfc",
     "snippets/hsx-logo.liquid": "addd4580584f5e9ca55d9c46f93003d2",
     "snippets/hsx-one-time-default.liquid": "5c791d00ed2ebff7cac53f7e5c8e123d",
     "snippets/hsx-rating.liquid": "1b006b0bc362b3208a45c2d70b5236dd",
-    "templates/product.oral-care-spray.json": "b7d7e5538fe915ab3a2d176cafb4b0f0"
+    "templates/product.oral-care-spray.json": "6bc1cf25f465cc1dc966f47c027b9fc5"
   },
   "generated_on_theme": {
     "layout/hsx.liquid": {
@@ -45,11 +48,11 @@
     }
   },
   "live_theme_now": {
-    "theme": "gid://shopify/OnlineStoreTheme/169197207768",
-    "theme_name": "Housueioae – v5 footer, laurel + real photos",
-    "role": "MAIN (v5, published 2026-12-06 with theme_publish on the owner's explicit yes)",
-    "previous": "gid://shopify/OnlineStoreTheme/169196323032 (Housueioae – v4 story, gifts + subscribe), now UNPUBLISHED and untouched; republish it to roll back",
-    "note": "Before publishing, the v5 files were read back from Shopify and matched this manifest."
+    "theme": "gid://shopify/OnlineStoreTheme/169200320728",
+    "theme_name": "Housueioae – v6 store-wide branding",
+    "role": "MAIN since 2026-12-07 07:09:53Z. Published from outside this repo's sessions (this repo's only theme_publish call was v5 on 2026-12-06).",
+    "previous": "gid://shopify/OnlineStoreTheme/169197207768 (v5), now UNPUBLISHED and untouched; republish it to roll back",
+    "note": "Admin API writes go to unpublished themes only, so the v8 sales-page work went to a fresh duplicate of v6 (v8_spray)."
   },
   "target": {
     "theme": "gid://shopify/OnlineStoreTheme/169197207768",
@@ -68,7 +71,7 @@
   "v6_store_brand": {
     "theme": "gid://shopify/OnlineStoreTheme/169200320728",
     "theme_name": "Housueioae – v6 store-wide branding",
-    "role": "UNPUBLISHED. Waiting for the owner's explicit yes before theme_publish.",
+    "role": "MAIN since 2026-12-07 07:09:53Z (see live_theme_now). Before that: unpublished, waiting for the owner's yes.",
     "preview": "https://1trtar-qv.myshopify.com/?preview_theme_id=169200320728",
     "made_with": "themeDuplicate of live v5; liquid and CSS by stagedUploadsCreate (PUT) + themeFilesUpsert (URL); JSON templates, section groups and settings_data edited in theme_bash with jq, then theme_commit. Staging file assets/hsx-stage-bundle.txt blanked, committed, then removed with theme_bash rm + theme_commit.",
     "files": {
@@ -108,7 +111,7 @@
   "v7_store_pages": {
     "theme": "gid://shopify/OnlineStoreTheme/169200320728",
     "theme_name": "Housueioae – v6 store-wide branding",
-    "role": "UNPUBLISHED (same theme as v6). The 7 templates are not assigned to their products yet: that needs the owner's yes, like publishing v6.",
+    "role": "On v6, which is MAIN since 2026-12-07 07:09:53Z, and carried into v8. The 7 templates are only live for a product once it is assigned its template suffix: that needs the owner's yes.",
     "deployed": "2026-12-07, stagedUploadsCreate (PUT) → themeFilesUpsert to assets/clean-<slug>-v7.txt → themeFilesCopy into templates/ (sections/hsc-offer.liquid directly); redeployed 2026-12-07 05:10Z (copy fixes, kit card email line); hsc-offer.liquid 05:52Z (pick scrolls to the visible checkout panel)",
     "note": "files: md5 of each file as uploaded (templates minified with json.dumps(ensure_ascii=False, separators=(',', ':')), no trailing newline). shopify_checksums: Shopify's own checksumMd5 after it re-serialised the templates.",
     "files": {
@@ -144,5 +147,27 @@
       ]
     },
     "verified": "2026-12-07, tools/verify_clean_pages.js on the v6 preview: 16/16 (7 pages at 1440 and 390 px, spray preview and live). Carts checked in Chromium on all 7: 3 units = $89.97 one-time (lint filter, frog roller), $71.97 on Subscribe & save (the other 5). Sticky bar button 16.8:1 contrast; offer-card pick lands the buy box 90 px from the top at both widths."
+  },
+  "v8_spray": {
+    "theme": "gid://shopify/OnlineStoreTheme/169231024344",
+    "theme_name": "Housueioae – v8 signs, goal photos + paperwork",
+    "role": "UNPUBLISHED. Waiting for the owner's explicit yes before theme_publish.",
+    "preview": "https://1trtar-qv.myshopify.com/products/clean-pet-oral-care-spray?preview_theme_id=169231024344",
+    "made_with": "themeDuplicate of the live v6 theme 169200320728 on 2026-12-07; liquid and CSS by stagedUploadsCreate (PUT) + themeFilesUpsert (URL); the template as a staged asset (assets/*.txt) + themeFilesCopy; staging asset blanked with theme_bash + theme_commit (d23418b8), then removed with rm + theme_commit (e429389b); the Admin API confirms it is gone.",
+    "files_changed": [
+      "assets/hsx-pdp.css",
+      "blocks/hsx-pdp-intro.liquid",
+      "snippets/hsx-gallery.liquid",
+      "sections/hsx-signs.liquid (new)",
+      "sections/hsx-goal.liquid (new)",
+      "sections/hsx-docs.liquid (new)",
+      "templates/product.oral-care-spray.json"
+    ],
+    "shopify_checksum_template": "f671d29f7f2ef01a23d76f64d0931dcb",
+    "shopify_template_note": "Shopify re-serialises the template (55545 bytes); the uploaded minified copy is 55164 bytes with md5 6bc1cf25f465cc1dc966f47c027b9fc5.",
+    "finding_theme_blocks": "A section cannot read its theme blocks' settings: section.blocks lists them as type '@theme' with empty settings. So the gallery card ('Vet Guidance' on slide 1) is rendered by the hsx-pdp-intro block itself, inside a <template>, and its script moves the card into the gallery of the same section.",
+    "finding_css": "Before the upload, the live hsx-pdp.css (checksum fc47de67…, 46801 bytes) was the committed CSS minus one rule: a mobile .hsx-proofstrip rule (line 431) that had never been deployed. Overwriting it was safe; v8 includes it.",
+    "home_image": "Product media 1 of clean-pet-oral-care-spray is hsx-v8-home-pack-kitchen.jpg (a realistic kitchen-counter photo of the pack). It is product data, not theme data, so it is already live on the home page and collection cards.",
+    "verified": "2026-12-07, tools/verify_clean_pages.js --spray-only on the v8 preview at 1440 and 390 px: card is HTML (no image) on slide 1, reads 'Vet Guidance … AAHA & AVMA', links to the experts section, hides on slide 2, comes back on slide 1, stays closed after the close button and a reload (sessionStorage); 8 signs, only 'Bad breath' marked daily care, 7 'call your vet' chips; goal photos labelled Before / The goal with a supplier chip each; 3 documents whose full-size links load as images; smell before/after kept; no JS errors. The 7 v7 store pages re-checked on the v8 preview (--no-spray --no-cart --gap 25000): 14/14 at 1440 and 390 px."
   }
 }

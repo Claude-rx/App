@@ -10,6 +10,12 @@ Edit copy here, then run:  python3 build/build.py
 Page story (v4): problem -> root problem -> solution -> why it works -> benefits -> before/after
 -> how to use -> us vs them -> what the experts say -> formula facts -> reviews -> dream -> kit
 -> offer -> promise -> scarcity -> FAQ -> support.
+
+v8 (owner's brief, 2026-12-07): a coded vet-guidance card over the first gallery slide replaces the laurel strip
+in the buy box; the problem section gains the eight signs a sore mouth leaves (sections/hsx-signs); the smell
+before/after gains the supplier's teeth photos, shown as "the goal" with a plain disclosure (sections/hsx-goal);
+the formula facts gain the factory paperwork exactly as it is (sections/hsx-docs); and the copy leans into what
+the dog goes through and the closeness the owner wants back (persona report, 2026-12-05).
 """
 
 STORE = "https://1trtar-qv.myshopify.com"
@@ -91,7 +97,7 @@ IMG = {
     "offer3": "hsx-offer-kit-3-bottles.jpg",
     "offer5": "hsx-offer-kit-5-bottles.jpg",
     # v4 hero carousel (build/slides.py)
-    "slide1": "hsx-v5-slide-01-kissable-breath.jpg",
+    "slide1": "hsx-v8-slide-01-kissable-breath.jpg",
     "slide2": "hsx-v5-slide-02-kiss-distance.jpg",
     "slide3": "hsx-v5-slide-03-root-problem.jpg",
     "slide4": "hsx-v5-slide-04-meet-the-spray.jpg",
@@ -103,6 +109,26 @@ IMG = {
     "slide10": "hsx-v5-slide-10-experts.jpg",
     "slide11": "hsx-v5-slide-11-reviews.jpg",
     "slide12": "hsx-v5-slide-12-offer.jpg",
+    # v8: the signs a sore mouth leaves (Kie, from the owner's reference cards; see art/kie-prompts.json)
+    "sign_breath": "hsx-v8-sign-breath.jpg",
+    "sign_bleeding": "hsx-v8-sign-bleeding.jpg",
+    "sign_drool": "hsx-v8-sign-drool.jpg",
+    "sign_noeat": "hsx-v8-sign-noeat.jpg",
+    "sign_noplay": "hsx-v8-sign-noplay.jpg",
+    "sign_loose": "hsx-v8-sign-loose.jpg",
+    "sign_swelling": "hsx-v8-sign-swelling.jpg",
+    "sign_tartar": "hsx-v8-sign-tartar.jpg",
+    # v8: the supplier's teeth photos, cropped from its composite as they are (no retouching by us)
+    "goal1_before": "hsx-v8-supplier-1-before.jpg",
+    "goal1_after": "hsx-v8-supplier-1-after.jpg",
+    "goal2_before": "hsx-v8-supplier-2-before.jpg",
+    "goal2_after": "hsx-v8-supplier-2-after.jpg",
+    # v8: the factory paperwork the supplier sent, as received
+    "doc_pony": "hsx-v8-doc-pony.jpg",
+    "doc_vcrp": "hsx-v8-doc-vcrp.jpg",
+    "doc_ecm": "hsx-v8-doc-ecm.jpg",
+    # v8: the product's first image in the store (home page, collection cards, link previews)
+    "home_pack": "hsx-v8-home-pack-kitchen.jpg",
 }
 ALT = {
     "hero": "Housueioae Pet Tooth Cleaning Spray bottle and yellow carton on a linen towel in a sunlit kitchen, with fresh mint and green tea leaves",
@@ -162,6 +188,22 @@ ALT = {
     "slide9": "Comparison of the Housueioae spray with a toothbrush, dental chews and water additives on fighting, reach, time, chews and picky drinkers.",
     "slide10": "What the experts say about daily dental care: AAHA, AVMA, VCA Animal Hospitals and the AAHA 2019 dental care guidelines.",
     "slide11": "Word-for-word Amazon and Chewy reviews of daily dental sprays, each labelled with the product it reviews.",
+    "sign_breath": "A woman on her couch pinching her nose and wincing as her scruffy terrier mix leans in to lick her face",
+    "sign_bleeding": "Close-up of a hand lifting a golden retriever's lip to show red, sore-looking gums along the teeth",
+    "sign_drool": "A chocolate labrador with a string of drool hanging from its mouth as a hand reaches in with a cloth",
+    "sign_noeat": "A grey tabby cat sitting beside a full food bowl while its worried owner kneels on the kitchen floor",
+    "sign_noplay": "A golden retriever lying flat on a rug beside its rope toy while its owner kneels next to it, worried",
+    "sign_loose": "Close-up of hands lifting a dog's lip to show red gums and a loose, out-of-line tooth",
+    "sign_swelling": "A woman gently touching the swollen cheek under her senior golden retriever's eye",
+    "sign_tartar": "Close-up of hands lifting a dog's lip to show yellow-brown tartar on the back teeth at the gumline",
+    "goal1_before": "Supplier photo: a dog's upper teeth with yellow-brown tartar and red gums, the lip held back by two fingers",
+    "goal1_after": "Supplier photo, the goal: the same view with white teeth and pink gums",
+    "goal2_before": "Supplier photo: a dog's lower teeth with brown tartar on the canine and a front tooth",
+    "goal2_after": "Supplier photo, the goal: the same view with clean white teeth",
+    "doc_pony": "Certificate of Registration from PONY Testing International Group: Guangzhou Haishi Biological Technology Co., Ltd. complies with ISO 22716:2007 cosmetics good manufacturing practices. Certificate K136165851, issued 6 December 2018, valid until 5 December 2021.",
+    "doc_vcrp": "Voluntary Cosmetic Registration Program Form 2511 document: Guangzhou Haishi Biological Technology Co., Ltd., registration number 1010147, status registered. It states it is only notice that the establishment registration was filed and makes no other representations.",
+    "doc_ecm": "ECM Certificate of Compliance for Guangzhou Haishi Biological Technology Co., Ltd., product: hand sanitizer, standards EN 1499 and EN 1500. Issued 30 March 2020, expiry 29 March 2025.",
+    "home_pack": "Housueioae Pet Tooth Cleaning Spray bottle and yellow carton on a sunny oak kitchen counter, a golden retriever watching",
     "slide12": "Pick your routine: buy 1, buy 2 get 1 free, or buy 3 get 2 free, at Subscribe and save prices with the cost per day, and 1, 3 or 4 free digital gifts, including a mystery gift at 5 bottles. Skip or cancel anytime.",
 }
 GALLERY = [f"slide{i}" for i in range(1, 13)]  # 12 slides; alt text for each lives in ALT
@@ -170,8 +212,9 @@ GALLERY = [f"slide{i}" for i in range(1, 13)]  # 12 slides; alt text for each li
 HERO = {
     "eyebrow": "Housueioae <span>·</span> Pet Tooth Cleaning Spray <span>·</span> 100 ml",
     "headline": "Kissable breath in 10 seconds a day. <em>Without the brushing fight.</em>",
-    "summary": ("A mint-fresh daily spray made with green-tea polyphenols and a Lactobacillus ferment. "
-                "Lift the lip, spray, praise. Then stop holding your breath when your dog leans in for a kiss."),
+    "summary": ("They don't know why you turn your face away. They just keep leaning in. "
+                "A mint-fresh, 10-second daily spray with green-tea polyphenols and a Lactobacillus ferment, "
+                "so the next kiss is one you lean into too."),
     "benefits": [
         "<strong>Helps freshen stinky breath</strong> in about 10 seconds a day",
         "<strong>No brush, no rinse, no wrestling match.</strong> Just lift, spray, praise",
@@ -180,11 +223,17 @@ HERO = {
         "<strong>Free gifts with every order:</strong> up to 3 guides and a mystery gift",
     ],
     "promise": "<strong>Our promise:</strong> damaged, leaking or wrong? Send a photo within 7 days of delivery and we'll make it right.",
-    # The laurel names a fact about the formula: never an award, a ranking or an endorsement.
-    "laurel_badge": "Xylitol-free|formula",
-    "laurel_text": "Vet associations agree: daily care counts. Here's the 10-second habit for no-brush days.",
-    "laurel_link": "See what the experts say",
-    "laurel_target": "s14_experts",
+}
+# v8: the card coded over the first gallery slide (the owner's reference: a laurel label, one bold line, three round
+# avatars, an underlined link and a close button), in place of the laurel strip that sat in the buy box. It names
+# published guidance from veterinary associations; it never claims they reviewed, approved or chose this spray.
+# The avatars are icons, not faces: there is no panel of vets behind this brand.
+HERO_CARD = {
+    "label": "Vet|Guidance",
+    "text": "<strong>Vet associations agree:</strong> daily home dental care counts. <em>This is the 10-second version.</em>",
+    "icons": ["tooth", "stethoscope", "paw"],
+    "link": "See what AAHA & AVMA say",
+    "target": "s14_experts",
 }
 OFFER_PICKER = {
     "headline": "CHOOSE YOUR ROUTINE",
@@ -241,19 +290,48 @@ HEADER = {
 # ---------------------------------------------------------------- 6 Problem
 PROBLEM = {
     "eyebrow": "The moment you know too well",
-    "heading": "You love that face. <em>You just can't breathe near it.</em>",
+    "heading": "They lean in for love. <em>You turn your face away.</em>",
     "body": [
-        "They climb into your lap, push their nose into your neck, and you turn your head. You don't want to. But that breath hits like a wall.",
-        "Then the guilt shows up. You know their teeth matter. You bought the brush and watched the videos. And every night it turns into the same wrestling match: lips clamped, head twisting, both of you walking away upset.",
-        "Meanwhile the vet mentions a dental cleaning under anesthesia, and the estimate makes your stomach drop.",
+        "They climb into your lap, tail going, nose pushed into your neck. And you flinch. You don't want to. But that breath hits like a wall, and they see you turn away.",
+        "Here's the part that stings: bad breath is often the first thing you notice when a mouth needs care. Dogs hide discomfort well. They keep wagging, keep leaning in, keep forgiving you for the brush you can't get past their lips.",
+        "So you try. Brushes, finger brushes, chews, water additives. Every night it's the same wrestling match: lips clamped, head twisting, both of you walking away upset. Then the vet mentions a dental under anesthesia, and the estimate makes your stomach drop.",
     ],
     "points": [
-        ("Kiss distance", "You hold your breath when they lean in for a kiss."),
-        ("The brush fight", "The toothbrush comes out. Your dog disappears."),
-        ("The dental worry", "Anesthesia, the bill, and the fear of what comes next."),
+        ("Kiss distance", "You hold your breath when they lean in. They notice."),
+        ("The brush fight", "The toothbrush comes out. Your dog disappears under the bed."),
+        ("The quiet worry", "Is their mouth sore? Are you letting them down? The guilt follows you to bed."),
     ],
     "image": "brush_fight",
     "image_tag": "The nightly brush fight",
+}
+
+# ---------------------------------------------------------------- 6b The signs a sore mouth leaves (v8, sections/hsx-signs)
+# From the owner's eight reference cards, redrawn as realistic photos in the brand frame. Only bad breath is the
+# spray's daily job; the other seven send the reader to a vet, never to a product. VCA Animal Hospitals lists
+# dropping food, chewing with discomfort and excessive drooling among the signs of dental disease in dogs.
+SRC_VCA_DENTAL = "https://vcahospitals.com/know-your-pet/dental-disease-in-dogs"
+SIGNS = {
+    "eyebrow": "Know the signs",
+    "heading": "They can't tell you their mouth hurts. <em>So it leaves signs.</em>",
+    "lead": ("Dogs are wired to hide pain. They keep wagging, keep showing up for dinner, keep bringing you the toy. "
+             "So the signs show up quietly: in their breath, their bowl and their bed. Here are eight to watch for."),
+    "daily_label": "Daily care",
+    "vet_label": "Call your vet",
+    "items": [
+        ("sign_breath", "Bad breath", "The first sign most of us notice: a smell that hits at kiss distance. It comes from bacteria in the film on their teeth.", "daily"),
+        ("sign_bleeding", "Bleeding gums", "Pink on the chew toy, or red along the gumline. Gums that bleed are sore gums.", "vet"),
+        ("sign_drool", "Drooling", "More drool than usual, or drool that smells, can mean the mouth is uncomfortable.", "vet"),
+        ("sign_noeat", "Not eating", "Dropping food, chewing on one side, walking away from a full bowl. Eating hurts, so they stop trying.", "vet"),
+        ("sign_noplay", "Not playing", "The favorite toy sits untouched. A sore mouth can make a happy dog quiet.", "vet"),
+        ("sign_loose", "Loose teeth", "A tooth that moves, or sits out of line, needs a vet's eyes. Don't wait it out.", "vet"),
+        ("sign_swelling", "Facial swelling", "A puffy cheek or a lump under the eye can come from a tooth. Call the vet today.", "vet"),
+        ("sign_tartar", "Yellow teeth & tartar", "Brown-yellow crust at the gumline is film that has hardened. A spray can't remove it; a vet cleaning can.", "vet"),
+    ],
+    "callout": ("<p><strong>Bad breath on its own?</strong> That's where 10 seconds a day comes in. <strong>Any of the other seven?</strong> "
+             "Please call your vet first, not another product. We'd rather lose a sale than have your dog wait. Once their mouth has been "
+             "checked, ask whether a daily spray fits their home care.</p>"),
+    "source": ("VCA Animal Hospitals: signs of dental disease in dogs", SRC_VCA_DENTAL),
+    "cta": "Start the daily care",
 }
 
 # ---------------------------------------------------------------- 7 Root problem
@@ -278,7 +356,7 @@ SOLUTION = {
     "eyebrow": "The solution",
     "heading": "A 10-second daily spray <em>that goes where the film builds.</em>",
     "body": [
-        "Housueioae Pet Tooth Cleaning Spray puts daily care exactly where it's missing: on the teeth and gumline, every single day, without a brush in your dog's mouth.",
+        "Housueioae Pet Tooth Cleaning Spray puts daily care exactly where it's missing: on the teeth and gumline, every single day, without forcing a brush into a mouth that dreads it.",
         "Lift the lip, give 1–2 sprays from the side, praise. A fine mint mist with green-tea polyphenols and a Lactobacillus ferment coats the teeth and gumline, and your dog gets on with dinner.",
     ],
     "points": [
@@ -322,7 +400,7 @@ MECHANISM = {
 BENEFITS = {
     "eyebrow": "What you get",
     "heading": "Fresh breath, <em>minus the fight.</em>",
-    "lead": "What changes when 10 seconds a day replaces the nightly wrestling match.",
+    "lead": "What changes, for both of you, when 10 seconds a day replaces the nightly wrestling match.",
     "items": [
         ("breath", "Kissable breath", "A mint-fresh mouth right after the spray, right at kiss distance."),
         ("clock", "10 seconds a day", "Lift, spray, praise. Done before the food bowl hits the floor."),
@@ -338,9 +416,30 @@ BENEFITS = {
 BEFORE_AFTER = {
     "eyebrow": "Picture the difference",
     "heading": "From turning away… <em>to leaning in.</em>",
-    "before": ("Before the routine", "The grimace", "She leans in for a kiss and you flinch, hold your breath and hope it's over fast."),
-    "after": ("With the daily spray", "The lean-in", "Sunshine, a sloppy cheek kiss, and you're laughing instead of pulling away."),
+    "before": ("Before the routine", "The grimace", "She leans in for a kiss and you flinch, hold your breath and hope it's over fast. She doesn't understand why."),
+    "after": ("With the daily spray", "The lean-in", "Sunshine, a sloppy cheek kiss, and you're laughing instead of pulling away. She gets all of you again."),
     "cta": "Get kissable breath back",
+}
+
+# ---------------------------------------------------------------- 11b The goal for their teeth (v8, sections/hsx-goal)
+# The owner's before/after teeth photos come from the supplier. Each "after" is visibly the same photo cleaned up
+# (same fingers, same lips), so they are shown as the goal a vet cleaning gets you to, never as a result of the spray.
+GOAL = {
+    "eyebrow": "The goal for their teeth",
+    "heading": "Get there with your vet. <em>Stay there with 10 seconds a day.</em>",
+    "lead": ("Left: the crust and red gums that make a mouth sore. Right: the clean, pink, comfortable mouth every dog deserves. "
+             "Hardened tartar like this needs a professional cleaning. What keeps the film from piling back up is what you do every day after."),
+    "before_label": "Before",
+    "after_label": "The goal",
+    "chip": "Supplier photo",
+    "pairs": [
+        ("goal1_before", "goal1_after", "Upper teeth and gums"),
+        ("goal2_before", "goal2_after", "Lower teeth"),
+    ],
+    "disclosure": ("<p><strong>About these photos:</strong> they come from our supplier and are shown to illustrate the goal, a clean mouth. "
+                   "They are not results of this spray and not our customers' dogs, the right-hand images look digitally cleaned up, "
+                   "and we can't verify how either was made. A spray can't remove hard tartar: that takes a vet cleaning.</p>"),
+    "cta": "Keep the clean feeling every day",
 }
 
 # ---------------------------------------------------------------- 12 How to use
@@ -412,6 +511,33 @@ FACTS = {
         ("Who we are", f"{COMPANY} · {SUPPORT_EMAIL} · {SUPPORT_PHONE}"),
     ],
     "image": "formula",
+}
+
+# ---------------------------------------------------------------- 15b The factory paperwork (v8, sections/hsx-docs)
+# The owner asked for "the certification of our product". What the supplier sent are three factory documents: none
+# is a certificate for this spray, two have expired, and one covers a different product. They are shown as received,
+# with each one's real scope, number and dates read off the document, so nobody mistakes them for product approval.
+MAKER = "Guangzhou Haishi Biological Technology Co., Ltd."
+DOCS = {
+    "eyebrow": "The factory paperwork",
+    "heading": "No shiny badges. <em>The real documents, as they are.</em>",
+    "lead": ("Plenty of pet products wear a row of seals. We'd rather show you the paperwork our supplier sent us for its factory, "
+             f"{MAKER}, and say plainly what each document does and doesn't mean."),
+    "items": [
+        {"key": "doc_pony", "name": "ISO 22716 good manufacturing practices", "issuer": "PONY Testing International Group",
+         "scope": "Registers the factory's cosmetics manufacturing practices for liquid products and creams; the listed scope includes mouthwash.",
+         "ref": "Certificate K136165851", "dates": "Issued 6 Dec 2018 · valid until 5 Dec 2021", "status": "Expired", "kind": "expired"},
+        {"key": "doc_vcrp", "name": "Cosmetic establishment registration (Form 2511)", "issuer": "Filed under FDA's former Voluntary Cosmetic Registration Program",
+         "scope": "Notice that the factory filed a voluntary cosmetic establishment registration. In its own words it makes no other representations. It is not an FDA approval.",
+         "ref": "Registration 1010147", "dates": "No date shown", "status": "A filing, not an approval", "kind": "info"},
+        {"key": "doc_ecm", "name": "CE certificate of compliance", "issuer": "ECM (Ente Certificazione Macchine)",
+         "scope": "Covers the factory's hand sanitizer against EN 1499 and EN 1500. It does not cover this spray.",
+         "ref": "Product: hand sanitizer", "dates": "Issued 30 Mar 2020 · expiry 29 Mar 2025", "status": "Expired · other product", "kind": "expired"},
+    ],
+    "callout": ("<p><strong>The honest summary:</strong> none of these is a certificate for this spray, and two have expired. "
+             "What we stand behind is on this page: every ingredient, how to use it, what it can't do, and a real person "
+             f"at {SUPPORT_EMAIL} if you want to ask anything before you order.</p>"),
+    "view": "View full size",
 }
 
 # ---------------------------------------------------------------- 16 Reviews (category reviews, each card names its product)
@@ -495,6 +621,7 @@ DREAM = {
     "heading": "Face-to-fur, <em>every single day.</em>",
     "body": [
         "Morning kisses before coffee. A nose tucked under your chin on movie night. Your kid's giggle when the dog licks their cheek, and nobody says \"ew.\"",
+        "No more flinching. No more guilt at bedtime. No more \"I'll try the brush again tomorrow.\" Just ten calm seconds after dinner, a wagging tail, and a dog you can hold close for every year you get together.",
         "That's what fresh breath gives back. Not a perfect mouth. A closer life with the dog you love.",
     ],
     "cta": "Get kissable breath back",
@@ -593,6 +720,15 @@ FAQS = [
     ("Does it replace brushing or a vet dental cleaning?",
      "<p>No. Brushing is still the gold standard when your dog allows it, and regular vet checkups matter. If you can brush, keep brushing and use "
      "the spray too. If brushing is a daily battle, the spray gives you a routine you can actually keep. It's not a replacement for brushing, it's the daily part that actually happens.</p>"),
+    ("My dog has bleeding gums, a loose tooth or a swollen face. Will the spray help?",
+     "<p>Not with that, and we won't pretend it can. Bleeding gums, loose teeth, facial swelling, heavy drooling or going off food "
+     "are signs your vet needs to see. Please book that visit first. Once their mouth has been checked, ask whether a daily "
+     "no-rinse spray fits their home care.</p>"),
+    ("Is the spray FDA approved? What are the documents on this page?",
+     "<p>No, it isn't, and you won't see an \"FDA approved\" badge from us. The documents in the paperwork section are the ones our "
+     "supplier sent for its factory: an expired ISO 22716 manufacturing registration, a filing under FDA's former voluntary cosmetic "
+     "registration program (a filing, not an approval) and an expired certificate for the factory's hand sanitizer. None of them "
+     "certifies this spray. We show them as they are so you can judge for yourself.</p>"),
     ("My dog is fussy. Will they accept a minty spray?",
      "<p>Many dogs accept a quick mist more easily than a brush, but every dog is different. Let them sniff the bottle first, spray from the side "
      "of the mouth rather than straight in, and follow with praise or a small treat. If your dog clearly dislikes it, stop and contact us.</p>"),
@@ -613,9 +749,6 @@ FAQS = [
      "<p>Fair question. You're paying for a named daily formula (tea polyphenols plus a Lactobacillus ferment) with every ingredient listed on "
      "this page, a 100 ml bottle sized for a month of daily use, free guides, and a real team behind it. With bundles and Subscribe & save, it comes to about "
      "48–80 cents a day.</p>"),
-    ("How long does one bottle last?",
-     "<p>About one month of typical once-daily use for one dog. Bigger dogs or two-dog homes will go through it faster, which is what the 3- and "
-     "5-bottle routines are for.</p>"),
     ("How long does shipping take?",
      "<p>Orders are processed in 1–3 business days, then take an estimated 10–20 business days in transit. We'll email you when your order "
      "ships. If you don't want a gap in the routine, the 3-month routine keeps a bottle ready.</p>"),

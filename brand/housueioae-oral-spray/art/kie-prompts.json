@@ -1194,5 +1194,112 @@
       "step3"
     ],
     "files": "hsc-<slug>-<key>.jpg (+ -sq crops, -slide-why/ba/how/specs, -qty1..3) in Shopify Files; alt text in build/clean/uploads.json"
+  },
+  "generations_v8": {
+    "note": "v8 (2026-12-07): the eight tooth-trouble sign photos for the problem section, restyled from the owner's references into the page's warm, real-home look (no green brand text baked in; titles are coded in the section), and a realistic kitchen photo of the real bottle and carton that is now the product's first image (home page, collection cards). Slide 1 (hsx-v8-slide-01-kissable-breath) is not a new generation: build/slides.py re-renders it from the v5 hero photo with the headline lowered to clear the coded card. The supplier teeth photos and the three factory documents are the owner's files, cropped and uploaded as they are (hsx-v8-supplier-*, hsx-v8-doc-*).",
+    "generations": [
+      {
+        "key": "home_hero",
+        "file": "hsx-v8-home-pack-kitchen.jpg",
+        "task_id": "d111d973a9edbb0f764fd62365ec52e9",
+        "tool": "gpt_image_2",
+        "model": "sunburst",
+        "resolution": "2K",
+        "aspect_ratio": "1:1",
+        "prompt": "Use the product in the reference image exactly as it is: a white plastic spray bottle with a clear dome cap over a white pump, wrapped in a sunflower-yellow label, standing next to its matching sunflower-yellow carton. Both carry the brand name \"HOUSUEIOAE\" in thin white capitals, a white cat-head-shaped panel with \"PET\" in red bold letters and \"TOOTH CLEANING SPRAY\" in black bold letters, a cute cartoon group of dogs and a cat, and \"100ml /3.38 fl.oz\"; the carton also has two white bone-shaped tags reading \"FRESHEN BREATH\" and \"FRAGRANCE OF MINT\". Reproduce their shape, colors, proportions, illustration and every word of label text exactly as in the reference; do not redesign, restyle, translate, blur or misspell anything, and do not add any other bottle, brand or product.\n\nScene: the bottle stands in front at the left and the carton just behind it at the right, both facing the camera, on a light natural-oak kitchen counter in a bright, real family home. Beside them on the counter: a folded cream linen tea towel, a small stoneware bowl of dog kibble and a leather dog leash loosely coiled. In the soft-focus background, a happy golden retriever sits on the kitchen floor looking up toward the counter, tongue relaxed, and a window with morning sun throws warm light across the scene. The product pair fills about 60 percent of the frame height, centered, labels sharp and fully readable.\n\nShot on a full-frame camera, 50mm lens, f/2.8, soft window daylight from the left, physically correct soft shadows falling to the right and a dark contact shadow where the bottle and carton meet the counter. Photorealistic editorial lifestyle product photography, true-to-life materials and colors, subtle film grain, no CGI look. No added text, no watermark.",
+        "reference": [
+          "https://cdn.shopify.com/s/files/1/0849/3832/6232/files/clean-17-white.png"
+        ],
+        "verdict": "approved (first take)"
+      },
+      {
+        "key": "sign_breath",
+        "file": "hsx-v8-sign-breath.jpg",
+        "task_id": "feff1992c0d5a8f714ccc35fd1b7ff49",
+        "tool": "gpt_image_2",
+        "model": "sunburst",
+        "resolution": "2K",
+        "aspect_ratio": "1:1",
+        "prompt": "Scene: a candid photo in a warm, sunlit living room with cream walls, a cream boucle sofa and a mustard-yellow cushion. A woman in her early 30s with wavy brown hair in a loose bun and an oatmeal knit sweater sits on the sofa holding a scruffy white-and-tan terrier mix in her arm. The dog leans in happily toward her face with its mouth open and tongue out, and she turns her head away, eyes squeezed, wrinkling her nose and pinching it shut with two fingers: half laughing, half grimacing at the smell of its breath. Both faces in frame, square composition.\n\nShot on an iPhone 15 Pro main camera (24mm), handheld at eye level, natural available light, slightly imperfect everyday framing. Natural skin texture with pores and fine lines, realistic hands with five fingers and natural nails, real fabric wrinkles and lived-in surroundings. True-to-life colors, no beauty retouching, no CGI, no studio look. No added text, no watermark.",
+        "verdict": "approved (first take)"
+      },
+      {
+        "key": "sign_bleeding",
+        "file": "hsx-v8-sign-bleeding.jpg",
+        "task_id": "a1e0b887c3cdd369d33c66ba9a4b953f",
+        "tool": "gpt_image_2",
+        "model": "sunburst",
+        "resolution": "2K",
+        "aspect_ratio": "1:1",
+        "prompt": "Scene: a tight close-up of a golden retriever's muzzle in profile, facing right, in a warm home. An adult's fingers gently lift the dog's upper lip to check its mouth. The gumline along the canine and the premolars is swollen and dark red, with a thin line of fresh blood at the edge of the gum where it meets the teeth and a little pinkish blood on one tooth, and a soft yellowish film of plaque at the gumline. Calm, realistic, not gory: the dog is relaxed. Soft cream and warm wood background out of focus.\n\nTight candid close-up shot on an iPhone 15 Pro 2x telephoto, only the hands and the dog's muzzle in frame, natural daylight, realistic hands with five fingers, natural skin texture and nails, real dog fur, wet nose texture and real teeth, small real-life imperfections. True-to-life colors, no CGI, no studio look. No added text, no watermark.",
+        "verdict": "approved (first take)"
+      },
+      {
+        "key": "sign_drool",
+        "file": "hsx-v8-sign-drool.jpg",
+        "task_id": "c8cf0ed8ff9efa92a4ddf6fb9d38d29a",
+        "tool": "gpt_image_2",
+        "model": "sunburst",
+        "resolution": "2K",
+        "aspect_ratio": "1:1",
+        "prompt": "Scene: a candid photo in a bright, cosy living room with cream walls, a cream knitted throw and a vase of yellow flowers. A chocolate Labrador retriever sits on a cream rug facing the camera, mouth slightly open, with a long string of thick drool hanging from one side of its lower lip and a damp patch of fur on its chin. Its eyes look a little uneasy. At the right edge of the frame, the owner's hand holds a folded white cloth ready to wipe its chin. The dog fills most of the frame.\n\nShot on an iPhone 15 Pro main camera (24mm), handheld at eye level, natural available light, slightly imperfect everyday framing. Realistic dog fur, wet nose and saliva, realistic hand with five fingers and natural nails, lived-in surroundings. True-to-life colors, no CGI, no studio look. No added text, no watermark.",
+        "verdict": "approved (first take)"
+      },
+      {
+        "key": "sign_noeat",
+        "file": "hsx-v8-sign-noeat.jpg",
+        "task_id": "63d6035389a5dc7f1f3321825738452f",
+        "tool": "gpt_image_2",
+        "model": "sunburst",
+        "resolution": "2K",
+        "aspect_ratio": "1:1",
+        "prompt": "Scene: a candid photo on the light oak floor of a sunny kitchen. A grey tabby cat sits beside a full cream ceramic bowl of dry kibble, its body turned away from the food and its eyes half closed, ignoring it. Behind it, a man in his early 40s with short dark hair, light stubble and a grey sweatshirt kneels on the floor, one hand gesturing toward the bowl, his brow creased with worry. A woven rug, a window with sheer curtains, a small plant. The cat and the bowl in the front, the man slightly behind.\n\nShot on an iPhone 15 Pro main camera (24mm), handheld low, near floor level, natural available light, slightly imperfect everyday framing. Natural skin texture with pores and fine lines, realistic hands with five fingers and natural nails, real cat fur and whiskers, lived-in surroundings. True-to-life colors, no beauty retouching, no CGI, no studio look. No added text, no watermark.",
+        "verdict": "approved (first take)"
+      },
+      {
+        "key": "sign_noplay",
+        "file": "hsx-v8-sign-noplay.jpg",
+        "task_id": "3a5840dfa0e9c9d575acca51833df6a1",
+        "tool": "gpt_image_2",
+        "model": "sunburst",
+        "resolution": "2K",
+        "aspect_ratio": "1:1",
+        "prompt": "Scene: a candid photo in a warm living room with a cream sofa, a mustard throw pillow and a shaggy cream rug. A golden retriever lies flat on the rug with its chin resting on its front paws, eyes open but listless, ignoring a bright knotted rope toy lying right in front of its nose. A Black woman in her early 50s with short natural curls, small gold hoop earrings and a beige sweater kneels beside the dog, holding one end of the rope toy out toward it, her face worried. Dog in the front left, woman at the right.\n\nShot on an iPhone 15 Pro main camera (24mm), handheld low, natural available light, slightly imperfect everyday framing. Natural skin texture with pores and fine lines, realistic hands with five fingers and natural nails, real dog fur, real fabric wrinkles and lived-in surroundings. True-to-life colors, no beauty retouching, no CGI, no studio look. No added text, no watermark.",
+        "verdict": "approved (first take)"
+      },
+      {
+        "key": "sign_loose",
+        "file": "hsx-v8-sign-loose.jpg",
+        "task_id": "b2f7f2864619eeda32232851811af467",
+        "tool": "gpt_image_2",
+        "model": "sunburst",
+        "resolution": "2K",
+        "aspect_ratio": "1:1",
+        "prompt": "Scene: a tight close-up of an older reddish-brown dog's muzzle in profile, facing right, with a little grey around the lips. An adult's fingers gently lift the upper lip and hold the chin. The gums have receded and are pink-red and puffy; one premolar sits crooked in its socket and leans outward, there is a visible gap where a small tooth is missing, and a light brown tartar crust lines the back teeth. Realistic veterinary-check feel, not gory. Warm cream home background out of focus.\n\nTight candid close-up shot on an iPhone 15 Pro 2x telephoto, only the hands and the dog's muzzle in frame, natural daylight, realistic hands with five fingers, natural skin texture and nails, real dog fur, real teeth and gums, small real-life imperfections. True-to-life colors, no CGI, no studio look. No added text, no watermark.",
+        "verdict": "approved (first take)"
+      },
+      {
+        "key": "sign_swelling",
+        "file": "hsx-v8-sign-swelling.jpg",
+        "task_id": "81d6ba313b2f2ac8b7aa377046cde565",
+        "tool": "gpt_image_2",
+        "model": "sunburst",
+        "resolution": "2K",
+        "aspect_ratio": "1:1",
+        "prompt": "Scene: a candid photo in a bright living room with a cream sofa and a green houseplant. A senior golden retriever with a pale grey muzzle sits facing the camera; its right cheek, just below the eye, is visibly swollen and puffy compared with the left side, so the face looks lopsided, and the dog looks subdued. A woman in her late 30s with wavy blonde hair and a cream cardigan kneels beside it and touches the swollen cheek very gently with two fingertips, looking at it with concern. Square composition, the dog's face clearly showing the asymmetry.\n\nShot on an iPhone 15 Pro main camera (24mm), handheld at eye level, natural available light, slightly imperfect everyday framing. Natural skin texture with pores and fine lines, realistic hands with five fingers and natural nails, real dog fur, real fabric wrinkles and lived-in surroundings. True-to-life colors, no beauty retouching, no CGI, no studio look. No added text, no watermark.",
+        "verdict": "approved (first take)"
+      },
+      {
+        "key": "sign_tartar",
+        "file": "hsx-v8-sign-tartar.jpg",
+        "task_id": "d894ce054421f5b2834bd0b6abd29966",
+        "tool": "gpt_image_2",
+        "model": "sunburst",
+        "resolution": "2K",
+        "aspect_ratio": "1:1",
+        "prompt": "Scene: a tight close-up of a mixed-breed dog's muzzle with tan and white fur, in profile facing right. An adult's fingers lift the upper lip and hold the chin, showing the side teeth. The canine and the back teeth are stained yellow-brown, with a thick, rough tan-brown crust of tartar built up along the gumline, and the gum edge above them is red. Realistic, like a photo an owner takes to show the vet. Warm cream home background out of focus.\n\nTight candid close-up shot on an iPhone 15 Pro 2x telephoto, only the hands and the dog's muzzle in frame, natural daylight, realistic hands with five fingers, natural skin texture and nails, real dog fur, real teeth and tartar texture, small real-life imperfections. True-to-life colors, no CGI, no studio look. No added text, no watermark.",
+        "verdict": "approved (first take)"
+      }
+    ]
   }
 }

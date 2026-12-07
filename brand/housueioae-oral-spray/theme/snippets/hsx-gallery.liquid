@@ -1,4 +1,9 @@
-{%- comment -%} Product hero gallery for the Housueioae product hero section. Images come from the section's gallery settings. {%- endcomment -%}
+{%- comment -%}
+  Product hero gallery for the Housueioae product hero section. Images come from the section's gallery settings.
+  v8: the gallery keeps data-at = the slide in view. The slide-1 proof card is rendered by the hsx-pdp-intro block
+  (a section can't read its theme blocks' settings: they show as type "@theme" with no settings) and moved in here by
+  that block's script; CSS shows it on slide 1 only.
+{%- endcomment -%}
 {%- liquid
   assign hsx_count = 0
   for i in (1..12)
@@ -9,7 +14,7 @@
   endfor
 -%}
 {%- if hsx_count > 0 -%}
-  <div class="hsx-gal" data-hsx-gal aria-roledescription="carousel" aria-label="{{ product.title | escape }} images">
+  <div class="hsx-gal" data-hsx-gal data-at="0" aria-roledescription="carousel" aria-label="{{ product.title | escape }} images">
     <div class="hsx-gal__track" data-hsx-track tabindex="0">
       {%- assign hsx_n = 0 -%}
       {%- for i in (1..12) -%}
@@ -62,6 +67,7 @@
         }
         function sync() {
           var i = Math.round(track.scrollLeft / track.clientWidth);
+          gal.setAttribute('data-at', i);
           if (i === index && current && current.textContent == i + 1) return;
           index = i;
           if (current) current.textContent = i + 1;

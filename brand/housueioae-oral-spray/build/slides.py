@@ -7,6 +7,7 @@ and the free gifts.
 
 v5: no logo on the slides. The top-left corner carries a laurel badge with a true formula fact
 ("Xylitol-free formula", from the label), never a clinical or vet endorsement the brand doesn't hold.
+v8: slide 1 leaves its top-left corner to the page's coded vet-guidance card (hsx-gallery), so it has no laurel.
 
 Each slide is a 1080x1080 HTML canvas (Poppins, brand colours, hand-drawn art from build/art.py)
 rendered by Chromium at 1.5x to a 1620x1620 JPG. Photos are the Kie.ai scenes logged in
@@ -163,17 +164,19 @@ def compose(photos, cut):
         return (f'<span class="chip2" style="width:{width}px"><span style="flex:0 0 54px;display:grid">{art.icon(ic, 54)}</span>'
                 f'<span>{a}<small>{b}</small></span></span>')
 
-    # 1 Hook: kissable breath in 10 seconds
+    # 1 Hook: kissable breath in 10 seconds. v8: no laurel here and the copy sits lower, because the page lays its
+    # coded vet-guidance card over this slide's top-left corner (the card shows on slide 1 only). The photo moves down
+    # 30px; a second copy under it fills the strip above with the photo's own plain backdrop, so there is no seam.
     pages.append(page(f"""
-<img src="{P('n1b_hero_sun_fix.jpg')}" style="position:absolute;inset:0;width:1080px;height:1080px;object-fit:cover">
-{mark}
-<h1 style="position:absolute;left:56px;top:158px;width:980px;font-size:86px">Kissable breath in<br><span style="color:#fff;background:{INK};padding:0 18px;border-radius:14px;display:inline-block;margin-top:10px">10 seconds a day.</span></h1>
-<div style="position:absolute;left:40px;top:430px;display:flex;flex-direction:column;gap:16px">
+<img src="{P('n1b_hero_sun_fix.jpg')}" style="position:absolute;left:0;top:0;width:1080px;height:1080px;object-fit:cover">
+<img src="{P('n1b_hero_sun_fix.jpg')}" style="position:absolute;left:0;top:30px;width:1080px;height:1080px;object-fit:cover">
+<h1 style="position:absolute;left:56px;top:204px;width:980px;font-size:74px">Kissable breath in<br><span style="color:#fff;background:{INK};padding:0 18px;border-radius:14px;display:inline-block;margin-top:10px">10 seconds a day.</span></h1>
+<div style="position:absolute;left:40px;top:490px;display:flex;flex-direction:column;gap:16px">
   {ichip('leaf', 'Green tea', 'polyphenols')}
   {ichip('flask', 'Lactobacillus', 'ferment')}
   {ichip('breath', 'Fresh mint', 'menthol')}
 </div>
-<div style="position:absolute;right:40px;top:452px;width:230px;height:230px;border-radius:50%;background:{RED};color:#fff;display:grid;place-items:center;text-align:center;transform:rotate(8deg);border:5px solid {INK};box-shadow:6px 6px 0 {INK}">
+<div style="position:absolute;right:40px;top:512px;width:230px;height:230px;border-radius:50%;background:{RED};color:#fff;display:grid;place-items:center;text-align:center;transform:rotate(8deg);border:5px solid {INK};box-shadow:6px 6px 0 {INK}">
   <div style="font-weight:800;font-size:30px;line-height:1.1">NO BRUSH<br><span style="font-size:22px;font-weight:600;opacity:.9">no rinse<br>no fight</span></div>
 </div>
 <div style="position:absolute;left:0;right:0;bottom:0;height:86px;background:{INK};color:{CREAM};display:flex;align-items:center;justify-content:center;gap:26px;font-weight:700;font-size:30px;letter-spacing:.02em">

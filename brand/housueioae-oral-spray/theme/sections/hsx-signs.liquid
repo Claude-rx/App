@@ -1,0 +1,82 @@
+{%- comment -%}
+  The signs a sore mouth leaves (v8). A card per sign: photo, a chip that says what to do (daily care or call your vet),
+  a title and one line. The note sends every sign but bad breath to a vet, never to a product.
+{%- endcomment -%}
+{{ 'hsx-pdp.css' | asset_url | stylesheet_tag }}
+{%- assign s = section.settings -%}
+<section id="hsx-{{ section.id }}" class="hsx hsx--{{ s.scheme }} hsx-pad" aria-label="{{ s.heading | strip_html | escape }}">
+  <div class="hsx-wrap">
+    <div class="hsx-head hsx-center">
+      {%- if s.eyebrow != blank -%}<p class="hsx-eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
+      {%- if s.heading != blank -%}<h2 class="hsx-h2">{{ s.heading }}</h2>{%- endif -%}
+      {%- if s.lead != blank -%}<p class="hsx-lead">{{ s.lead }}</p>{%- endif -%}
+    </div>
+    <ul class="hsx-signs" role="list">
+      {%- for block in section.blocks -%}
+        {%- assign b = block.settings -%}
+        <li class="hsx-sign hsx-sign--{{ b.kind }}" {{ block.shopify_attributes }}>
+          <div class="hsx-sign__img">
+            {%- if b.image != blank -%}
+              {{ b.image | image_url: width: 600 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 280px, 46vw', widths: '300, 450, 600', alt: b.image.alt }}
+            {%- else -%}
+              {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' }}
+            {%- endif -%}
+            {%- if b.kind == 'daily' -%}
+              {%- if s.daily_label != blank -%}<span class="hsx-sign__chip">{{ s.daily_label }}</span>{%- endif -%}
+            {%- elsif s.vet_label != blank -%}
+              <span class="hsx-sign__chip">{{ s.vet_label }}</span>
+            {%- endif -%}
+          </div>
+          <div class="hsx-sign__body">
+            <h3 class="hsx-sign__t">{{ b.title }}</h3>
+            {%- if b.text != blank -%}<p class="hsx-sign__d">{{ b.text }}</p>{%- endif -%}
+          </div>
+        </li>
+      {%- endfor -%}
+    </ul>
+    {%- if s.callout != blank -%}<div class="hsx-callout hsx-signs__note">{{ s.callout }}</div>{%- endif -%}
+    {%- if s.source_label != blank and s.source_url != blank -%}
+      <p class="hsx-note hsx-center">Source: <a class="hsx-src" href="{{ s.source_url }}" target="_blank" rel="noopener">{{ s.source_label }}</a></p>
+    {%- endif -%}
+    {%- if s.cta_label != blank -%}
+      <div class="hsx-cta" style="justify-content:center">
+        <a class="hsx-btn" href="{{ s.cta_link | default: '#hsx-buy' }}">{{ s.cta_label }}<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4.5-5L15 10l-4.5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Housueioae signs",
+  "settings": [
+    { "type": "select", "id": "scheme", "label": "Background", "default": "cream", "options": [
+      { "value": "paper", "label": "Paper white" }, { "value": "cream", "label": "Cream" }, { "value": "yellow", "label": "Carton yellow" }
+    ] },
+    { "type": "inline_richtext", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading" },
+    { "type": "inline_richtext", "id": "lead", "label": "Lead line" },
+    { "type": "text", "id": "daily_label", "label": "Chip on daily-care signs", "default": "Daily care" },
+    { "type": "text", "id": "vet_label", "label": "Chip on see-your-vet signs", "default": "Call your vet" },
+    { "type": "richtext", "id": "callout", "label": "Callout under the cards" },
+    { "type": "text", "id": "source_label", "label": "Source label" },
+    { "type": "url", "id": "source_url", "label": "Source link" },
+    { "type": "text", "id": "cta_label", "label": "Button label" },
+    { "type": "text", "id": "cta_link", "label": "Button link", "default": "#hsx-buy" }
+  ],
+  "blocks": [
+    {
+      "type": "sign",
+      "name": "Sign",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Photo" },
+        { "type": "text", "id": "title", "label": "Title" },
+        { "type": "textarea", "id": "text", "label": "Text" },
+        { "type": "select", "id": "kind", "label": "What to do", "default": "vet", "options": [
+          { "value": "daily", "label": "Daily care helps" }, { "value": "vet", "label": "Call your vet" }
+        ] }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Housueioae signs" }]
+}
+{% endschema %}

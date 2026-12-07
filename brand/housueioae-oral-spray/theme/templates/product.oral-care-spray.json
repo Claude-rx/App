@@ -12,12 +12,15 @@
             "eyebrow": "Housueioae <span>·</span> Pet Tooth Cleaning Spray <span>·</span> 100 ml",
             "headline": "Kissable breath in 10 seconds a day. <em>Without the brushing fight.</em>",
             "as_h1": true,
-            "summary": "<p>A mint-fresh daily spray made with green-tea polyphenols and a Lactobacillus ferment. Lift the lip, spray, praise. Then stop holding your breath when your dog leans in for a kiss.</p>",
+            "summary": "<p>They don't know why you turn your face away. They just keep leaning in. A mint-fresh, 10-second daily spray with green-tea polyphenols and a Lactobacillus ferment, so the next kiss is one you lean into too.</p>",
             "promise": "<strong>Our promise:</strong> damaged, leaking or wrong? Send a photo within 7 days of delivery and we'll make it right.",
-            "laurel_badge": "Xylitol-free|formula",
-            "laurel_text": "Vet associations agree: daily care counts. Here's the 10-second habit for no-brush days.",
-            "laurel_link_label": "See what the experts say",
-            "laurel_target": "s14_experts",
+            "card_label": "Vet|Guidance",
+            "card_text": "<strong>Vet associations agree:</strong> daily home dental care counts. <em>This is the 10-second version.</em>",
+            "card_link_label": "See what AAHA & AVMA say",
+            "card_target": "s14_experts",
+            "card_icon_1": "tooth",
+            "card_icon_2": "stethoscope",
+            "card_icon_3": "paw",
             "benefit_1": "<strong>Helps freshen stinky breath</strong> in about 10 seconds a day",
             "benefit_2": "<strong>No brush, no rinse, no wrestling match.</strong> Just lift, spray, praise",
             "benefit_3": "<strong>Tea polyphenols + Lactobacillus ferment</strong>, xylitol-free",
@@ -224,7 +227,7 @@
         "mobile_padding_bottom": 36,
         "desktop_padding_top": 28,
         "desktop_padding_bottom": 64,
-        "gallery_1": "shopify://shop_images/hsx-v5-slide-01-kissable-breath.jpg",
+        "gallery_1": "shopify://shop_images/hsx-v8-slide-01-kissable-breath.jpg",
         "gallery_2": "shopify://shop_images/hsx-v5-slide-02-kiss-distance.jpg",
         "gallery_3": "shopify://shop_images/hsx-v5-slide-03-root-problem.jpg",
         "gallery_4": "shopify://shop_images/hsx-v5-slide-04-meet-the-spray.jpg",
@@ -256,8 +259,8 @@
         "image_ratio": "4 / 5",
         "image_tag": "The nightly brush fight",
         "eyebrow": "The moment you know too well",
-        "heading": "You love that face. <em>You just can't breathe near it.</em>",
-        "body": "<p>They climb into your lap, push their nose into your neck, and you turn your head. You don't want to. But that breath hits like a wall.</p><p>Then the guilt shows up. You know their teeth matter. You bought the brush and watched the videos. And every night it turns into the same wrestling match: lips clamped, head twisting, both of you walking away upset.</p><p>Meanwhile the vet mentions a dental cleaning under anesthesia, and the estimate makes your stomach drop.</p>",
+        "heading": "They lean in for love. <em>You turn your face away.</em>",
+        "body": "<p>They climb into your lap, tail going, nose pushed into your neck. And you flinch. You don't want to. But that breath hits like a wall, and they see you turn away.</p><p>Here's the part that stings: bad breath is often the first thing you notice when a mouth needs care. Dogs hide discomfort well. They keep wagging, keep leaning in, keep forgiving you for the brush you can't get past their lips.</p><p>So you try. Brushes, finger brushes, chews, water additives. Every night it's the same wrestling match: lips clamped, head twisting, both of you walking away upset. Then the vet mentions a dental under anesthesia, and the estimate makes your stomach drop.</p>",
         "note": ""
       },
       "blocks": {
@@ -265,21 +268,21 @@
           "type": "point",
           "settings": {
             "title": "Kiss distance",
-            "text": "You hold your breath when they lean in for a kiss."
+            "text": "You hold your breath when they lean in. They notice."
           }
         },
         "point_2": {
           "type": "point",
           "settings": {
             "title": "The brush fight",
-            "text": "The toothbrush comes out. Your dog disappears."
+            "text": "The toothbrush comes out. Your dog disappears under the bed."
           }
         },
         "point_3": {
           "type": "point",
           "settings": {
-            "title": "The dental worry",
-            "text": "Anesthesia, the bill, and the fear of what comes next."
+            "title": "The quiet worry",
+            "text": "Is their mouth sore? Are you letting them down? The guilt follows you to bed."
           }
         }
       },
@@ -288,6 +291,106 @@
         "point_2",
         "point_3"
       ]
+    },
+    "s06_signs": {
+      "type": "hsx-signs",
+      "blocks": {
+        "sign_1": {
+          "type": "sign",
+          "settings": {
+            "image": "shopify://shop_images/hsx-v8-sign-breath.jpg",
+            "title": "Bad breath",
+            "text": "The first sign most of us notice: a smell that hits at kiss distance. It comes from bacteria in the film on their teeth.",
+            "kind": "daily"
+          }
+        },
+        "sign_2": {
+          "type": "sign",
+          "settings": {
+            "image": "shopify://shop_images/hsx-v8-sign-bleeding.jpg",
+            "title": "Bleeding gums",
+            "text": "Pink on the chew toy, or red along the gumline. Gums that bleed are sore gums.",
+            "kind": "vet"
+          }
+        },
+        "sign_3": {
+          "type": "sign",
+          "settings": {
+            "image": "shopify://shop_images/hsx-v8-sign-drool.jpg",
+            "title": "Drooling",
+            "text": "More drool than usual, or drool that smells, can mean the mouth is uncomfortable.",
+            "kind": "vet"
+          }
+        },
+        "sign_4": {
+          "type": "sign",
+          "settings": {
+            "image": "shopify://shop_images/hsx-v8-sign-noeat.jpg",
+            "title": "Not eating",
+            "text": "Dropping food, chewing on one side, walking away from a full bowl. Eating hurts, so they stop trying.",
+            "kind": "vet"
+          }
+        },
+        "sign_5": {
+          "type": "sign",
+          "settings": {
+            "image": "shopify://shop_images/hsx-v8-sign-noplay.jpg",
+            "title": "Not playing",
+            "text": "The favorite toy sits untouched. A sore mouth can make a happy dog quiet.",
+            "kind": "vet"
+          }
+        },
+        "sign_6": {
+          "type": "sign",
+          "settings": {
+            "image": "shopify://shop_images/hsx-v8-sign-loose.jpg",
+            "title": "Loose teeth",
+            "text": "A tooth that moves, or sits out of line, needs a vet's eyes. Don't wait it out.",
+            "kind": "vet"
+          }
+        },
+        "sign_7": {
+          "type": "sign",
+          "settings": {
+            "image": "shopify://shop_images/hsx-v8-sign-swelling.jpg",
+            "title": "Facial swelling",
+            "text": "A puffy cheek or a lump under the eye can come from a tooth. Call the vet today.",
+            "kind": "vet"
+          }
+        },
+        "sign_8": {
+          "type": "sign",
+          "settings": {
+            "image": "shopify://shop_images/hsx-v8-sign-tartar.jpg",
+            "title": "Yellow teeth & tartar",
+            "text": "Brown-yellow crust at the gumline is film that has hardened. A spray can't remove it; a vet cleaning can.",
+            "kind": "vet"
+          }
+        }
+      },
+      "block_order": [
+        "sign_1",
+        "sign_2",
+        "sign_3",
+        "sign_4",
+        "sign_5",
+        "sign_6",
+        "sign_7",
+        "sign_8"
+      ],
+      "settings": {
+        "scheme": "paper",
+        "eyebrow": "Know the signs",
+        "heading": "They can't tell you their mouth hurts. <em>So it leaves signs.</em>",
+        "lead": "Dogs are wired to hide pain. They keep wagging, keep showing up for dinner, keep bringing you the toy. So the signs show up quietly: in their breath, their bowl and their bed. Here are eight to watch for.",
+        "daily_label": "Daily care",
+        "vet_label": "Call your vet",
+        "callout": "<p><strong>Bad breath on its own?</strong> That's where 10 seconds a day comes in. <strong>Any of the other seven?</strong> Please call your vet first, not another product. We'd rather lose a sale than have your dog wait. Once their mouth has been checked, ask whether a daily spray fits their home care.</p>",
+        "source_label": "VCA Animal Hospitals: signs of dental disease in dogs",
+        "source_url": "https://vcahospitals.com/know-your-pet/dental-disease-in-dogs",
+        "cta_label": "Start the daily care",
+        "cta_link": "#hsx-buy"
+      }
     },
     "s07_root_cause": {
       "type": "hsx-story",
@@ -345,7 +448,7 @@
         "image_tag": "",
         "eyebrow": "The solution",
         "heading": "A 10-second daily spray <em>that goes where the film builds.</em>",
-        "body": "<p>Housueioae Pet Tooth Cleaning Spray puts daily care exactly where it's missing: on the teeth and gumline, every single day, without a brush in your dog's mouth.</p><p>Lift the lip, give 1–2 sprays from the side, praise. A fine mint mist with green-tea polyphenols and a Lactobacillus ferment coats the teeth and gumline, and your dog gets on with dinner.</p>",
+        "body": "<p>Housueioae Pet Tooth Cleaning Spray puts daily care exactly where it's missing: on the teeth and gumline, every single day, without forcing a brush into a mouth that dreads it.</p><p>Lift the lip, give 1–2 sprays from the side, praise. A fine mint mist with green-tea polyphenols and a Lactobacillus ferment coats the teeth and gumline, and your dog gets on with dinner.</p>",
         "note": "",
         "cta_label": "Start the daily spray",
         "cta_link": "#hsx-buy"
@@ -556,7 +659,7 @@
         "scheme": "yellow",
         "eyebrow": "What you get",
         "heading": "Fresh breath, <em>minus the fight.</em>",
-        "lead": "What changes when 10 seconds a day replaces the nightly wrestling match.",
+        "lead": "What changes, for both of you, when 10 seconds a day replaces the nightly wrestling match.",
         "cta_label": "Get kissable breath back",
         "cta_link": "#hsx-buy"
       }
@@ -570,12 +673,49 @@
         "before_image": "shopify://shop_images/hsx-v5-before-pinch.jpg",
         "before_label": "Before the routine",
         "before_title": "The grimace",
-        "before_text": "She leans in for a kiss and you flinch, hold your breath and hope it's over fast.",
+        "before_text": "She leans in for a kiss and you flinch, hold your breath and hope it's over fast. She doesn't understand why.",
         "after_image": "shopify://shop_images/hsx-v4-after-porch.jpg",
         "after_label": "With the daily spray",
         "after_title": "The lean-in",
-        "after_text": "Sunshine, a sloppy cheek kiss, and you're laughing instead of pulling away.",
+        "after_text": "Sunshine, a sloppy cheek kiss, and you're laughing instead of pulling away. She gets all of you again.",
         "cta_label": "Get kissable breath back",
+        "cta_link": "#hsx-buy"
+      }
+    },
+    "s11_goal": {
+      "type": "hsx-goal",
+      "blocks": {
+        "pair_1": {
+          "type": "pair",
+          "settings": {
+            "before_image": "shopify://shop_images/hsx-v8-supplier-1-before.jpg",
+            "after_image": "shopify://shop_images/hsx-v8-supplier-1-after.jpg",
+            "caption": "Upper teeth and gums"
+          }
+        },
+        "pair_2": {
+          "type": "pair",
+          "settings": {
+            "before_image": "shopify://shop_images/hsx-v8-supplier-2-before.jpg",
+            "after_image": "shopify://shop_images/hsx-v8-supplier-2-after.jpg",
+            "caption": "Lower teeth"
+          }
+        }
+      },
+      "block_order": [
+        "pair_1",
+        "pair_2"
+      ],
+      "settings": {
+        "scheme": "paper",
+        "eyebrow": "The goal for their teeth",
+        "heading": "Get there with your vet. <em>Stay there with 10 seconds a day.</em>",
+        "lead": "Left: the crust and red gums that make a mouth sore. Right: the clean, pink, comfortable mouth every dog deserves. Hardened tartar like this needs a professional cleaning. What keeps the film from piling back up is what you do every day after.",
+        "before_label": "Before",
+        "after_label": "The goal",
+        "chip": "Supplier photo",
+        "disclosure": "<p><strong>About these photos:</strong> they come from our supplier and are shown to illustrate the goal, a clean mouth. They are not results of this spray and not our customers' dogs, the right-hand images look digitally cleaned up, and we can't verify how either was made. A spray can't remove hard tartar: that takes a vet cleaning.</p>",
+        "cta_label": "Keep the clean feeling every day",
         "cta_link": "#hsx-buy"
       }
     },
@@ -846,6 +986,63 @@
         "eyebrow": "Formula facts",
         "heading": "Nothing hidden. <em>Read the label with us.</em>",
         "lead": "Everything you'd want to check before a daily spray goes near your dog's mouth, and who you're buying from."
+      }
+    },
+    "s15_docs": {
+      "type": "hsx-docs",
+      "blocks": {
+        "doc_1": {
+          "type": "document",
+          "settings": {
+            "image": "shopify://shop_images/hsx-v8-doc-pony.jpg",
+            "name": "ISO 22716 good manufacturing practices",
+            "issuer": "PONY Testing International Group",
+            "scope": "Registers the factory's cosmetics manufacturing practices for liquid products and creams; the listed scope includes mouthwash.",
+            "ref": "Certificate K136165851",
+            "dates": "Issued 6 Dec 2018 · valid until 5 Dec 2021",
+            "status": "Expired",
+            "kind": "expired"
+          }
+        },
+        "doc_2": {
+          "type": "document",
+          "settings": {
+            "image": "shopify://shop_images/hsx-v8-doc-vcrp.jpg",
+            "name": "Cosmetic establishment registration (Form 2511)",
+            "issuer": "Filed under FDA's former Voluntary Cosmetic Registration Program",
+            "scope": "Notice that the factory filed a voluntary cosmetic establishment registration. In its own words it makes no other representations. It is not an FDA approval.",
+            "ref": "Registration 1010147",
+            "dates": "No date shown",
+            "status": "A filing, not an approval",
+            "kind": "info"
+          }
+        },
+        "doc_3": {
+          "type": "document",
+          "settings": {
+            "image": "shopify://shop_images/hsx-v8-doc-ecm.jpg",
+            "name": "CE certificate of compliance",
+            "issuer": "ECM (Ente Certificazione Macchine)",
+            "scope": "Covers the factory's hand sanitizer against EN 1499 and EN 1500. It does not cover this spray.",
+            "ref": "Product: hand sanitizer",
+            "dates": "Issued 30 Mar 2020 · expiry 29 Mar 2025",
+            "status": "Expired · other product",
+            "kind": "expired"
+          }
+        }
+      },
+      "block_order": [
+        "doc_1",
+        "doc_2",
+        "doc_3"
+      ],
+      "settings": {
+        "scheme": "paper",
+        "eyebrow": "The factory paperwork",
+        "heading": "No shiny badges. <em>The real documents, as they are.</em>",
+        "lead": "Plenty of pet products wear a row of seals. We'd rather show you the paperwork our supplier sent us for its factory, Guangzhou Haishi Biological Technology Co., Ltd., and say plainly what each document does and doesn't mean.",
+        "view_label": "View full size",
+        "callout": "<p><strong>The honest summary:</strong> none of these is a certificate for this spray, and two have expired. What we stand behind is on this page: every ingredient, how to use it, what it can't do, and a real person at support@housueioae.com if you want to ask anything before you order.</p>"
       }
     },
     "s16_reviews": {
@@ -1155,7 +1352,7 @@
         "image_tag": "Face-to-fur",
         "eyebrow": "The dream is simple",
         "heading": "Face-to-fur, <em>every single day.</em>",
-        "body": "<p>Morning kisses before coffee. A nose tucked under your chin on movie night. Your kid's giggle when the dog licks their cheek, and nobody says \"ew.\"</p><p>That's what fresh breath gives back. Not a perfect mouth. A closer life with the dog you love.</p>",
+        "body": "<p>Morning kisses before coffee. A nose tucked under your chin on movie night. Your kid's giggle when the dog licks their cheek, and nobody says \"ew.\"</p><p>No more flinching. No more guilt at bedtime. No more \"I'll try the brush again tomorrow.\" Just ten calm seconds after dinner, a wagging tail, and a dog you can hold close for every year you get together.</p><p>That's what fresh breath gives back. Not a perfect mouth. A closer life with the dog you love.</p>",
         "note": "",
         "cta_label": "Get kissable breath back",
         "cta_link": "#hsx-buy",
@@ -1376,74 +1573,81 @@
         "q_3": {
           "type": "question",
           "settings": {
+            "question": "My dog has bleeding gums, a loose tooth or a swollen face. Will the spray help?",
+            "answer": "<p>Not with that, and we won't pretend it can. Bleeding gums, loose teeth, facial swelling, heavy drooling or going off food are signs your vet needs to see. Please book that visit first. Once their mouth has been checked, ask whether a daily no-rinse spray fits their home care.</p>"
+          }
+        },
+        "q_4": {
+          "type": "question",
+          "settings": {
+            "question": "Is the spray FDA approved? What are the documents on this page?",
+            "answer": "<p>No, it isn't, and you won't see an \"FDA approved\" badge from us. The documents in the paperwork section are the ones our supplier sent for its factory: an expired ISO 22716 manufacturing registration, a filing under FDA's former voluntary cosmetic registration program (a filing, not an approval) and an expired certificate for the factory's hand sanitizer. None of them certifies this spray. We show them as they are so you can judge for yourself.</p>"
+          }
+        },
+        "q_5": {
+          "type": "question",
+          "settings": {
             "question": "My dog is fussy. Will they accept a minty spray?",
             "answer": "<p>Many dogs accept a quick mist more easily than a brush, but every dog is different. Let them sniff the bottle first, spray from the side of the mouth rather than straight in, and follow with praise or a small treat. If your dog clearly dislikes it, stop and contact us.</p>"
           }
         },
-        "q_4": {
+        "q_6": {
           "type": "question",
           "settings": {
             "question": "Is it xylitol-free?",
             "answer": "<p>Yes. There's no xylitol in the formula. <a href=\"https://www.fda.gov/consumers/consumer-updates/paws-xylitol-its-dangerous-dogs\">The FDA warns</a> that xylitol is dangerous for dogs, so we left it out. The light sweetness comes from sorbitol, erythritol and sodium saccharin. The full ingredient list is on this page.</p>"
           }
         },
-        "q_5": {
+        "q_7": {
           "type": "question",
           "settings": {
             "question": "Can I use it on my cat?",
             "answer": "<p>The carton shows dogs and a cat, but our launch routine is made with dogs in mind. Cats can be more sensitive to strong scents like mint, and many cats dislike sprays near their face. Please ask your vet before using it on your cat, start with a tiny amount, and stop if your cat shows any discomfort.</p>"
           }
         },
-        "q_6": {
+        "q_8": {
           "type": "question",
           "settings": {
             "question": "Is it okay if my dog swallows it?",
             "answer": "<p>It's a no-rinse spray, so a small amount is swallowed in normal use. Use as directed: 1–2 sprays, once a day. If your pet has a health condition or shows any upset stomach, stop and ask your vet.</p>"
           }
         },
-        "q_7": {
+        "q_9": {
           "type": "question",
           "settings": {
             "question": "How does Subscribe & save work?",
             "answer": "<p>It's selected for you at the top of the page: 20% off, and the same order (1, 3 or 5 bottles) arrives every 30 days. Skip or cancel anytime by emailing support@housueioae.com. Want a single order instead? Untick Subscribe & save before you pay.</p>"
           }
         },
-        "q_8": {
+        "q_10": {
           "type": "question",
           "settings": {
             "question": "Why $29.99 when some sprays cost $6–$15?",
             "answer": "<p>Fair question. You're paying for a named daily formula (tea polyphenols plus a Lactobacillus ferment) with every ingredient listed on this page, a 100 ml bottle sized for a month of daily use, free guides, and a real team behind it. With bundles and Subscribe & save, it comes to about 48–80 cents a day.</p>"
           }
         },
-        "q_9": {
-          "type": "question",
-          "settings": {
-            "question": "How long does one bottle last?",
-            "answer": "<p>About one month of typical once-daily use for one dog. Bigger dogs or two-dog homes will go through it faster, which is what the 3- and 5-bottle routines are for.</p>"
-          }
-        },
-        "q_10": {
+        "q_11": {
           "type": "question",
           "settings": {
             "question": "How long does shipping take?",
             "answer": "<p>Orders are processed in 1–3 business days, then take an estimated 10–20 business days in transit. We'll email you when your order ships. If you don't want a gap in the routine, the 3-month routine keeps a bottle ready.</p>"
           }
         },
-        "q_11": {
+        "q_12": {
           "type": "question",
           "settings": {
             "question": "What are the free gifts and the mystery gift?",
             "answer": "<p>Every order includes The No-Fight Spray Method, a 14-day plan for dogs who resist. The 3-bottle routine adds the 30-Day Kiss Test Tracker and the Vet-Visit Ready Card. The 5-bottle routine adds a mystery gift too. They're all digital PDFs, sent by email after you order.</p>"
           }
         },
-        "q_12": {
+        "q_13": {
           "type": "question",
           "settings": {
             "question": "My dog won't take the spray. Now what?",
             "answer": "<p>Start with the No-Fight Spray Method that comes with your order: it goes from sniffing the bottle to the full ritual in small, rewarded steps. Still stuck? Email <a href=\"mailto:support@housueioae.com\">support@housueioae.com</a> with your dog's age and what happens at spray time, and we'll help you one-on-one. If your dog seems unwell after a spray, stop and call your vet.</p>"
           }
         },
-        "q_13": {
+        "q_14": {
           "type": "question",
           "settings": {
             "question": "What if my order arrives damaged or wrong?",
@@ -1464,7 +1668,8 @@
         "q_10",
         "q_11",
         "q_12",
-        "q_13"
+        "q_13",
+        "q_14"
       ],
       "settings": {
         "scheme": "cream",
@@ -1498,15 +1703,18 @@
     "main",
     "ticker",
     "s06_problem",
+    "s06_signs",
     "s07_root_cause",
     "s08_solution",
     "s09_why",
     "s10_benefits",
     "s11_before_after",
+    "s11_goal",
     "s12_how_to",
     "s13_compare",
     "s14_experts",
     "s15_facts",
+    "s15_docs",
     "s16_reviews",
     "s17_dream",
     "s18_kit",

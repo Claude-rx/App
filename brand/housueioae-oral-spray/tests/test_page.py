@@ -70,10 +70,12 @@ class SectionStructure(unittest.TestCase):
     """v4 story order: problem, root problem, solution, why it works, benefits, proof, how-to, us vs them,
     authority, facts, reviews, dream, gifts, offer, promise, FAQ, support. No disclaimer section."""
 
+    # v8 adds three parts to existing sections: the signs (part of the problem), the goal photos (part of the
+    # before/after) and the factory paperwork (part of the formula facts). COPY.md keeps 23 numbered sections.
     EXPECTED_ORDER = [
-        "main", "ticker", "s06_problem", "s07_root_cause", "s08_solution", "s09_why", "s10_benefits",
-        "s11_before_after", "s12_how_to", "s13_compare", "s14_experts", "s15_facts", "s16_reviews", "s17_dream",
-        "s18_kit", "s19_offer", "s20_promise", "s21_scarcity", "s22_faq", "s23_support",
+        "main", "ticker", "s06_problem", "s06_signs", "s07_root_cause", "s08_solution", "s09_why", "s10_benefits",
+        "s11_before_after", "s11_goal", "s12_how_to", "s13_compare", "s14_experts", "s15_facts", "s15_docs",
+        "s16_reviews", "s17_dream", "s18_kit", "s19_offer", "s20_promise", "s21_scarcity", "s22_faq", "s23_support",
     ]
 
     def test_section_order(self):
@@ -99,9 +101,9 @@ class SectionStructure(unittest.TestCase):
         self.assertEqual(pos, sorted(pos))
 
     def test_standalone_page_follows_the_same_order(self):
-        markers = [C.PROBLEM["eyebrow"], C.ROOT_CAUSE["eyebrow"], "goes where the film builds", 'id="hsx-how"',
-                   'class="hsx-bens"', 'class="hsx-ba"', 'id="hsx-steps"', "hsx-cmp", C.EXPERTS["eyebrow"],
-                   C.FACTS["eyebrow"], 'id="hsx-reviews"', 'id="hsx-kit"', 'id="hsx-faq"']
+        markers = [C.PROBLEM["eyebrow"], 'id="hsx-signs"', C.ROOT_CAUSE["eyebrow"], "goes where the film builds", 'id="hsx-how"',
+                   'class="hsx-bens"', 'class="hsx-ba"', 'id="hsx-goal"', 'id="hsx-steps"', "hsx-cmp", C.EXPERTS["eyebrow"],
+                   C.FACTS["eyebrow"], 'id="hsx-docs"', 'id="hsx-reviews"', 'id="hsx-kit"', 'id="hsx-faq"']
         start = PAGE.index('class="hx-acc"')  # end of the hero (its gallery alt text names later sections)
         pos = [PAGE.index(m, start) for m in markers]
         self.assertEqual(pos, sorted(pos), list(zip(markers, pos)))
@@ -142,7 +144,9 @@ class HeroAndBuyBox(unittest.TestCase):
         self.assertNotRegex(PAGE, r'<input type="radio" name="hx-type" value="once" checked>')
 
     def test_gallery_has_twelve_new_slides(self):
-        for i in range(1, 13):
+        # v8 re-rendered slide 1 (its top-left corner is left to the coded card); slides 2-12 are the v5 renders
+        self.assertTrue(MAIN["settings"]["gallery_1"].startswith("shopify://shop_images/hsx-v8-slide-01-"))
+        for i in range(2, 13):
             self.assertTrue(MAIN["settings"]["gallery_%d" % i].startswith("shopify://shop_images/hsx-v5-slide-%02d-" % i))
         self.assertRegex(read(os.path.join(ROOT, "theme", "snippets", "hsx-gallery.liquid")), r"\(1\.\.12\)")
 
@@ -445,7 +449,10 @@ class Reviews(unittest.TestCase):
 
 
 class NoDisclaimers(unittest.TestCase):
-    """v4 brief: remove every disclaimer. Honest facts stay as content (FAQ, policies, sources)."""
+    """v4 brief: remove every disclaimer. Honest facts stay as content (FAQ, policies, sources).
+
+    v8: the signs, goal photos and paperwork carry their facts in full-size callouts (setting "callout" or
+    "disclosure", styled like the mechanism callout), never as small-print notes."""
 
     # "Illustrative photo" left this list in v5: it is now the chip on each review photo (see Reviews).
     GONE = ["Illustrative scenes", "not reviews of Housueioae", "not Housueioae",
@@ -880,8 +887,11 @@ class Carousel(unittest.TestCase):
         """No repeated photo: the how-to close-ups and the before/after are all different scenes."""
         pages = slides.compose("/photos", {"bottle": "/nonexistent/b.png", "carton": "/nonexistent/c.png"})
         used = re.findall(r'src="file:///photos/([^"]+)"', "".join(pages))
-        self.assertEqual(sorted(used), sorted(slides.REQUIRED_PHOTOS))
-        self.assertEqual(len(set(used)), len(used))
+        self.assertEqual(sorted(set(used)), sorted(slides.REQUIRED_PHOTOS))
+        # v8: slide 1 lays its hero photo over a copy of itself (shifted down 30px to make room for the coded card),
+        # so that one photo appears twice on the same slide; no photo is reused across slides.
+        self.assertEqual({u for u in used if used.count(u) > 1}, {"n1b_hero_sun_fix.jpg"})
+        self.assertEqual(re.findall(r'src="file:///photos/([^"]+)"', pages[0]), ["n1b_hero_sun_fix.jpg"] * 2)
         for p in ("v4_lift2.jpg", "v4_spray2_fix.jpg", "v4_reward.jpg", "v5_before_pinch.jpg", "v4_after.jpg"):
             self.assertIn(p, used)
 
@@ -1193,16 +1203,19 @@ class V5Brief(unittest.TestCase):
         visible = strip_html(re.sub(r"<svg.*?</svg>", " ", PAGE, flags=re.S))
         self.assertNotRegex(visible, r"\b4\.8\b|2,700|\d,\d{3}\+ (sold|happy|customers)")
 
-    # ---- laurel instead of a clinical badge
+    # ---- laurel instead of a clinical badge (v8: on the slides only; the buy box has the coded card instead)
     def test_laurel_states_a_label_fact_not_an_endorsement(self):
         it = self.intro()
-        for text in (it["laurel_badge"], it["laurel_text"], it["laurel_link_label"], slides.BADGE, C.TICKER):
+        for text in (it["card_label"], strip_html(it["card_text"]), it["card_link_label"], slides.BADGE, C.TICKER):
             with self.subTest(text=text):
                 self.assertNotRegex(text.lower(), self.ENDORSEMENT)
-        self.assertEqual(it["laurel_badge"], "Xylitol-free|formula")
-        self.assertIn("xylitol", " ".join(C.FACTS_TEXT).lower() if hasattr(C, "FACTS_TEXT") else COPY.lower())
-        self.assertEqual(it["laurel_target"], "s14_experts")
-        self.assertIn(it["laurel_target"], SECTIONS)
+        self.assertEqual(slides.BADGE, "Xylitol-free|formula")
+        self.assertIn("xylitol", COPY.lower())
+        for k in ("laurel_badge", "laurel_text", "laurel_link_label", "laurel_target"):
+            self.assertNotIn(k, it)  # owner, v8: no "Xylitol-free formula" strip in the right-hand column
+        self.assertNotIn('class="hsx-proofstrip"', PAGE)  # the CSS stays for the v7 pages' laurel strips
+        self.assertEqual(it["card_target"], "s14_experts")
+        self.assertIn(it["card_target"], SECTIONS)
         self.assertIn("never for an award, a ranking or an endorsement", self.LAUREL)
         self.assertIn('href="#hsx-experts"', PAGE)
         self.assertIn('id="hsx-experts"', PAGE)
@@ -1210,7 +1223,8 @@ class V5Brief(unittest.TestCase):
     def test_slides_carry_the_laurel_not_the_logo(self):
         pages = slides.compose("/x", {"bottle": "/b.png", "carton": "/c.png"})
         with_badge = [i for i, d in enumerate(pages, 1) if 'class="laurel"' in d]
-        self.assertEqual(with_badge, [i for i in range(1, 13) if i != 2])  # slide 2 never had a logo
+        # slide 2 never had a logo; v8: slide 1's corner belongs to the coded card on the page
+        self.assertEqual(with_badge, list(range(3, 13)))
         for d in pages:
             self.assertNotIn('class="logo"', d)
             self.assertNotIn('class="mark"', d)
@@ -1502,6 +1516,220 @@ class StoreBrandV6(unittest.TestCase):
                 self.assertEqual(len([n for n in shots if n.startswith("v6-%s-" % dev)]), 17)
 
 
+class V8Brief(unittest.TestCase):
+    """The owner's v8 brief (2026-12-07), implemented honestly. See CLAIMS-CHECKLIST "v8 brief: what was asked, what shipped".
+
+    1. The "Xylitol-free formula" strip leaves the buy column; a coded card (not an image) sits on slide 1 instead.
+    2. The problem section gains the eight tooth-trouble signs, in the brand's design.
+    3. The supplier's before/after teeth photos join the smell before/after, labelled as what they are.
+    4. The factory paperwork is shown, with what each document does and doesn't cover.
+    5. The copy leans on the dog's discomfort and the owner's dream outcome (persona report), with no new claims.
+    6. The product's first image (home page and cards) is a realistic photo.
+    """
+
+    GALLERY = read(os.path.join(ROOT, "theme", "snippets", "hsx-gallery.liquid"))
+    INTRO_LIQUID = read(os.path.join(ROOT, "theme", "blocks", "hsx-pdp-intro.liquid"))
+    SIGNS_LIQUID = read(os.path.join(ROOT, "theme", "sections", "hsx-signs.liquid"))
+    GOAL_LIQUID = read(os.path.join(ROOT, "theme", "sections", "hsx-goal.liquid"))
+    DOCS_LIQUID = read(os.path.join(ROOT, "theme", "sections", "hsx-docs.liquid"))
+
+    def intro(self):
+        return next(b for b in MAIN["blocks"].values() if b["type"] == "hsx-pdp-intro")["settings"]
+
+    def page_part(self, el_id):
+        m = re.search(r'<section[^>]* id="%s"[^>]*>(.*?)</section>' % el_id, PAGE, flags=re.S)
+        self.assertIsNotNone(m, el_id)
+        return m.group(1)
+
+    # ---- 1. the card on slide 1: real markup, the same on Shopify and in the standalone page
+    def test_card_is_code_not_an_image(self):
+        for hook in ('class="hsx-gcard" data-hsx-gcard', 'class="hsx-gcard__in"', "class: 'hsx-laurel--serif'",
+                     'class="hsx-gcard__text"', 'class="hsx-gcard__avs" aria-hidden="true"', 'class="hsx-gcard__link"',
+                     'class="hsx-gcard__x" data-hsx-gcard-close aria-label="Close"'):
+            self.assertIn(hook, self.INTRO_LIQUID)
+        card_liquid = self.INTRO_LIQUID[self.INTRO_LIQUID.index("<template data-hsx-gcard-src>"):]
+        self.assertNotIn("<img", card_liquid.split("</template>")[0])
+        card = re.search(r'<aside class="hsx-gcard".*?</aside>', PAGE, flags=re.S).group(0)
+        self.assertNotIn("<img", card)
+        self.assertIn("hsx-laurel--serif", card)
+        self.assertIn(C.HERO_CARD["text"], card)
+        self.assertEqual(card.count('class="hsx-gcard__av"'), 3)
+        self.assertIn('data-hsx-gcard-close aria-label="Close"', card)
+        # it sits inside the gallery, over the first slide, not in the buy column
+        gal = PAGE.index('data-hsx-gal data-at="0"')
+        self.assertLess(gal, PAGE.index('<aside class="hsx-gcard"'))
+        self.assertLess(PAGE.index('<aside class="hsx-gcard"'), PAGE.index('class="hsx-intro'))
+
+    def test_card_icons_match_the_block(self):
+        for name, svg in build.CARD_ICONS.items():
+            with self.subTest(icon=name):
+                self.assertIn(svg, self.INTRO_LIQUID)
+        self.assertIn(build.CLOSE_X, self.INTRO_LIQUID)
+        for i in (1, 2, 3):
+            self.assertIn(self.intro()["card_icon_%d" % i], build.CARD_ICONS)
+
+    def test_card_is_rendered_by_the_block_and_moved_onto_slide_1(self):
+        # Found on Shopify 2026-12-07: a section sees its theme blocks as type "@theme" with no settings, so the
+        # gallery snippet could never read the card. The intro block renders it and its own script moves it.
+        self.assertNotIn("section.blocks", self.GALLERY)
+        self.assertNotIn("hsx-gcard", self.GALLERY)
+        self.assertIn("{%- if s.card_text != blank -%}", self.INTRO_LIQUID)
+        self.assertIn("<template data-hsx-gcard-src>", self.INTRO_LIQUID)
+        self.assertIn("me.closest('.shopify-section')", self.INTRO_LIQUID)
+        self.assertIn("gal.insertBefore(card, gal.querySelector('.hsx-gal__count'))", self.INTRO_LIQUID)
+        self.assertIn("if (old) old.remove();", self.INTRO_LIQUID)  # the theme editor re-renders blocks
+
+    def test_card_shows_on_slide_1_only_and_closes(self):
+        self.assertIn(".hsx-gal[data-at]:not([data-at=\"0\"]) .hsx-gcard", CSS)
+        self.assertIn("gal.setAttribute('data-at', i)", self.GALLERY)
+        for src in (self.INTRO_LIQUID, PAGE):  # the standalone page's script is minified
+            self.assertRegex(src, r"card\.hidden\s*=\s*true")
+            self.assertRegex(src, r"sessionStorage\.setItem\('hsx-gcard-closed',\s*'1'\)")
+        self.assertRegex(PAGE, r"gal\.setAttribute\('data-at',\s*i\)")
+        self.assertIn("hsx-gcard-closed", PAGE)
+        # on a phone the slide counter steps aside while the card is up, so the two never overlap
+        self.assertIn('.hsx-gal[data-at="0"]:has(.hsx-gcard:not([hidden])) .hsx-gal__count{display:none}', CSS)
+
+    def test_card_settings_and_link(self):
+        it = self.intro()
+        self.assertEqual(it["card_label"], C.HERO_CARD["label"])
+        self.assertEqual(it["card_text"], C.HERO_CARD["text"])
+        self.assertEqual(it["card_link_label"], C.HERO_CARD["link"])
+        self.assertIn('"id": "card_text"', self.INTRO_LIQUID)
+        self.assertIn("Leave empty to hide the card.", self.INTRO_LIQUID)
+        # the card points at the section that quotes AAHA and AVMA, which must still say so
+        experts = json.dumps(SECTIONS[it["card_target"]], ensure_ascii=False)
+        for org in ("AAHA", "AVMA"):
+            self.assertIn(org, experts)
+
+    def test_slide_1_has_no_laurel_and_clears_the_card(self):
+        first = slides.compose("/x", {"bottle": "/b.png", "carton": "/c.png"})[0]
+        self.assertNotIn('class="laurel"', first)
+        top = int(re.search(r'<h1 style="[^"]*top:(\d+)px', first).group(1))
+        self.assertGreaterEqual(top, 200)  # the card covers the top-left corner of slide 1
+        self.assertTrue(C.IMG["slide1"].startswith("hsx-v8-slide-01-"))
+
+    # ---- 2. the signs: only bad breath is a daily-care job, the rest go to a vet
+    def test_signs_are_eight_and_only_bad_breath_is_daily(self):
+        items = C.SIGNS["items"]
+        self.assertEqual(len(items), 8)
+        self.assertEqual([t for _, t, _, k in items if k == "daily"], ["Bad breath"])
+        for key, title, text, kind in items:
+            with self.subTest(sign=title):
+                self.assertIn(key, C.IMG)
+                self.assertIn(key, C.ALT)
+                self.assertTrue(C.IMG[key].startswith("hsx-v8-sign-"))
+                self.assertIn(kind, ("daily", "vet"))
+        sec = SECTIONS["s06_signs"]
+        self.assertEqual(sec["type"], "hsx-signs")
+        self.assertEqual(len(sec["block_order"]), 8)
+        self.assertEqual([sec["blocks"][k]["settings"]["kind"] for k in sec["block_order"]], [k for *_, k in items])
+        self.assertIn("call your vet first, not another product", C.SIGNS["callout"].lower())
+        self.assertEqual(C.SIGNS["source"][1], C.SRC_VCA_DENTAL)
+        self.assertTrue(C.SRC_VCA_DENTAL.startswith("https://vcahospitals.com/"))
+        tartar = next(t for k, _, t, _ in items if k == "sign_tartar")
+        self.assertIn("can't remove it", tartar)
+        part = self.page_part("hsx-signs")
+        self.assertEqual(part.count('class="hsx-sign '), 8)
+        self.assertEqual(part.count(C.SIGNS["vet_label"]), 7)
+
+    def test_signs_sit_inside_the_problem(self):
+        order = TEMPLATE["order"]
+        self.assertEqual(order.index("s06_signs"), order.index("s06_problem") + 1)
+        self.assertLess(PAGE.index(C.PROBLEM["heading"]), PAGE.index('id="hsx-signs"'))
+        self.assertLess(PAGE.index('id="hsx-signs"'), PAGE.index('id="hsx-how"'))  # before the solution
+
+    # ---- 3. the supplier teeth photos: "The goal", never "After"
+    def test_goal_photos_are_labelled_as_supplier_photos(self):
+        g = C.GOAL
+        self.assertNotEqual(g["after_label"].lower(), "after")
+        self.assertEqual(g["chip"], "Supplier photo")
+        d = g["disclosure"].lower()
+        for phrase in ("from our supplier", "not results of this spray", "not our customers' dogs",
+                       "digitally cleaned up", "can't remove hard tartar"):
+            self.assertIn(phrase, d)
+        self.assertEqual(len(g["pairs"]), 2)
+        for before, after, _ in g["pairs"]:
+            for key in (before, after):
+                self.assertTrue(C.IMG[key].startswith("hsx-v8-supplier-"))
+                self.assertIn(key, C.ALT)
+        sec = SECTIONS["s11_goal"]
+        self.assertEqual((sec["settings"]["before_label"], sec["settings"]["after_label"]), ("Before", "The goal"))
+        self.assertIn("Say \\\"After\\\" only for real results", self.GOAL_LIQUID)
+        part = self.page_part("hsx-goal")
+        self.assertEqual(part.count('<span class="hsx-goal__chip">Supplier photo</span>'), 2)
+        self.assertEqual(len(re.findall(r'alt="Supplier photo', part)), 4)  # screen readers hear it too
+        self.assertIn("not results of this spray", part)
+        self.assertNotRegex(strip_html(part), r"\bAfter\b")
+
+    def test_smell_before_after_stays(self):
+        order = TEMPLATE["order"]
+        self.assertEqual(order.index("s11_goal"), order.index("s11_before_after") + 1)
+        self.assertIn(C.BEFORE_AFTER["heading"], PAGE)
+        self.assertLess(PAGE.index(C.BEFORE_AFTER["heading"]), PAGE.index('id="hsx-goal"'))
+        self.assertIn("before_after", "".join(SECTIONS))
+
+    # ---- 4. the documents: shown as they are, with what they don't cover
+    def test_documents_say_what_they_are(self):
+        import datetime
+        items = C.DOCS["items"]
+        self.assertEqual([d["key"] for d in items], ["doc_pony", "doc_vcrp", "doc_ecm"])
+        by = {d["key"]: d for d in items}
+        self.assertIn("K136165851", by["doc_pony"]["ref"])
+        self.assertIn("1010147", by["doc_vcrp"]["ref"])
+        self.assertIn("hand sanitizer", by["doc_ecm"]["scope"])
+        self.assertIn("does not cover this spray", by["doc_ecm"]["scope"])
+        self.assertIn("not an FDA approval", by["doc_vcrp"]["scope"])
+        self.assertEqual(by["doc_vcrp"]["status"], "A filing, not an approval")
+        today = datetime.date.today()
+        for d in items:
+            with self.subTest(doc=d["key"]):
+                self.assertIn(d["key"], C.IMG)
+                self.assertIn(d["key"], C.ALT)
+                m = re.search(r"(?:valid until|expiry) (\d{1,2} \w{3} \d{4})", d["dates"])
+                if m:
+                    end = datetime.datetime.strptime(m.group(1), "%d %b %Y").date()
+                    if end < today:
+                        self.assertEqual(d["kind"], "expired")
+                        self.assertIn("Expired", d["status"])
+        self.assertIn("none of these is a certificate for this spray", C.DOCS["callout"])
+        part = strip_html(self.page_part("hsx-docs"))
+        self.assertNotRegex(re.sub(r"not an (FDA )?approval", "", part, flags=re.I), r"(?i)FDA[- ]approved|approved by")
+        self.assertIn(C.MAKER, part)
+
+    def test_documents_follow_the_facts_and_link_full_size(self):
+        order = TEMPLATE["order"]
+        self.assertEqual(order.index("s15_docs"), order.index("s15_facts") + 1)
+        self.assertIn('href="{{ b.image | image_url }}" target="_blank" rel="noopener"', self.DOCS_LIQUID)
+        self.assertEqual(len(SECTIONS["s15_docs"]["block_order"]), 3)
+        faq = json.dumps(SECTIONS["s22_faq"], ensure_ascii=False)
+        self.assertIn("Is the spray FDA approved?", faq)
+
+    def test_new_sections_use_callouts_not_small_print(self):
+        for liquid, key in ((self.SIGNS_LIQUID, "callout"), (self.GOAL_LIQUID, "disclosure"), (self.DOCS_LIQUID, "callout")):
+            self.assertIn('class="hsx-callout', liquid)
+            self.assertIn('"id": "%s"' % key, liquid)
+            self.assertNotIn('"id": "note"', liquid)
+
+    # ---- 5. emotional copy, persona words, no new claims
+    def test_copy_leans_on_the_dog_and_the_dream(self):
+        self.assertIn("turn your face away", C.PROBLEM["heading"])
+        self.assertIn("can't tell you their mouth hurts", C.SIGNS["heading"])
+        self.assertIn("They don't know why you turn your face away", strip_html(C.HERO["summary"]))
+        for phrase in ("kissable", "kiss distance", "between dentals", "stinky breath"):
+            with self.subTest(phrase=phrase):
+                self.assertIn(phrase, PAGE.lower())
+                self.assertIn(phrase, COPY.lower())
+        dream = json.dumps(C.DREAM, ensure_ascii=False)
+        self.assertIn("No more flinching", dream)
+
+    # ---- 6. the product's first image
+    def test_home_image_is_the_realistic_photo(self):
+        self.assertEqual(C.IMG["home_pack"], "hsx-v8-home-pack-kitchen.jpg")
+        self.assertIn("kitchen counter", C.ALT["home_pack"])
+        self.assertIn('<meta property="og:image" content="' + build.cdn("home_pack", 1200), PAGE)
+
+
 class DeployDrift(unittest.TestCase):
     """Local theme files must equal what is on the Shopify theme (see theme/DEPLOYED.json).
 
@@ -1519,6 +1747,26 @@ class DeployDrift(unittest.TestCase):
                 data = json.dumps(json.loads(data), ensure_ascii=False, separators=(",", ":")).encode("utf-8")
             with self.subTest(path=path):
                 self.assertEqual(hashlib.md5(data).hexdigest(), md5)
+
+    def test_every_template_section_is_tracked(self):
+        """A section the spray template uses must be in the manifest, so a new one (v8: signs, goal, docs)
+        can't ship without its deployed md5 on record."""
+        manifest = json.loads(read(MANIFEST_PATH))
+        tracked = set(manifest["files"]) | set(manifest["generated_on_theme"])
+        tpl = json.loads(read(os.path.join(ROOT, "theme", "templates", "product.oral-care-spray.json")))
+        for section_type in sorted({s["type"] for s in tpl["sections"].values()}):
+            with self.subTest(section=section_type):
+                self.assertIn("sections/%s.liquid" % section_type, tracked)
+
+    def test_v8_record_names_an_unpublished_copy_of_the_live_theme(self):
+        manifest = json.loads(read(MANIFEST_PATH))
+        v8, live = manifest["v8_spray"], manifest["live_theme_now"]
+        self.assertNotEqual(v8["theme"], live["theme"])
+        self.assertIn("UNPUBLISHED", v8["role"])
+        self.assertIn(live["theme"].rsplit("/", 1)[1], v8["made_with"])
+        self.assertIn("preview_theme_id=" + v8["theme"].rsplit("/", 1)[1], v8["preview"])
+        for path in ("sections/hsx-signs.liquid", "sections/hsx-goal.liquid", "sections/hsx-docs.liquid"):
+            self.assertIn(path, manifest["files"])
 
     def test_v6_files_match_the_v6_theme(self):
         v6 = json.loads(read(MANIFEST_PATH))["v6_store_brand"]

@@ -1,11 +1,11 @@
-# Housueioae Pet Tooth Cleaning Spray: sales page copy (v5, 23 sections + footer)
+# Housueioae Pet Tooth Cleaning Spray: sales page copy (v8, 23 sections + footer)
 
 Live product (CTA URL): https://1trtar-qv.myshopify.com/products/clean-pet-oral-care-spray
 
 Story order: problem → root problem → solution → why it works → benefits → proof you can see → how to use → us vs them → what experts say → formula facts → reviews → dream → gifts → offer → promise → FAQ → support.
 
 ## 1. Hero image
-Gallery, in order: hsx-v5-slide-01-kissable-breath.jpg, hsx-v5-slide-02-kiss-distance.jpg, hsx-v5-slide-03-root-problem.jpg, hsx-v5-slide-04-meet-the-spray.jpg, hsx-v5-slide-05-why-it-works.jpg, hsx-v5-slide-06-benefits.jpg, hsx-v5-slide-07-how-to-use.jpg, hsx-v5-slide-08-before-after.jpg, hsx-v5-slide-09-compare.jpg, hsx-v5-slide-10-experts.jpg, hsx-v5-slide-11-reviews.jpg, hsx-v5-slide-12-offer.jpg.
+Gallery, in order: hsx-v8-slide-01-kissable-breath.jpg, hsx-v5-slide-02-kiss-distance.jpg, hsx-v5-slide-03-root-problem.jpg, hsx-v5-slide-04-meet-the-spray.jpg, hsx-v5-slide-05-why-it-works.jpg, hsx-v5-slide-06-benefits.jpg, hsx-v5-slide-07-how-to-use.jpg, hsx-v5-slide-08-before-after.jpg, hsx-v5-slide-09-compare.jpg, hsx-v5-slide-10-experts.jpg, hsx-v5-slide-11-reviews.jpg, hsx-v5-slide-12-offer.jpg.
 
 ## 2. Headline
 Star rating above the headline: shown automatically once the product has real reviews (reviews app metafields); hidden until then.
@@ -15,7 +15,7 @@ Star rating above the headline: shown automatically once the product has real re
 Eyebrow: Housueioae · Pet Tooth Cleaning Spray · 100 ml
 
 ## 3. Summary
-A mint-fresh daily spray made with green-tea polyphenols and a Lactobacillus ferment. Lift the lip, spray, praise. Then stop holding your breath when your dog leans in for a kiss.
+They don't know why you turn your face away. They just keep leaning in. A mint-fresh, 10-second daily spray with green-tea polyphenols and a Lactobacillus ferment, so the next kiss is one you lean into too.
 
 ## 4. Key benefits
 - **Helps freshen stinky breath** in about 10 seconds a day
@@ -26,7 +26,7 @@ A mint-fresh daily spray made with green-tea polyphenols and a Lactobacillus fer
 
 **Our promise:** damaged, leaking or wrong? Send a photo within 7 days of delivery and we'll make it right.
 
-Laurel strip: [Xylitol-free formula] Vet associations agree: daily care counts. Here's the 10-second habit for no-brush days. → See what the experts say (links to section 14)
+Card on the first gallery slide (top-left, slide 1 only, closable): laurel [Vet Guidance] · **Vet associations agree:** daily home dental care counts. This is the 10-second version. · round icons: tooth, stethoscope, paw · link: See what AAHA & AVMA say (section 14). No laurel strip in the buy box.
 
 ## 5. Offer picker, free gifts and Subscribe & save (default)
 Picker title: CHOOSE YOUR ROUTINE
@@ -68,19 +68,38 @@ Ticker: Once a day | About 10 seconds | Vet associations: daily care counts | Te
 ## 6. The problem
 _The moment you know too well_
 
-### You love that face. You just can't breathe near it.
+### They lean in for love. You turn your face away.
 
-They climb into your lap, push their nose into your neck, and you turn your head. You don't want to. But that breath hits like a wall.
+They climb into your lap, tail going, nose pushed into your neck. And you flinch. You don't want to. But that breath hits like a wall, and they see you turn away.
 
-Then the guilt shows up. You know their teeth matter. You bought the brush and watched the videos. And every night it turns into the same wrestling match: lips clamped, head twisting, both of you walking away upset.
+Here's the part that stings: bad breath is often the first thing you notice when a mouth needs care. Dogs hide discomfort well. They keep wagging, keep leaning in, keep forgiving you for the brush you can't get past their lips.
 
-Meanwhile the vet mentions a dental cleaning under anesthesia, and the estimate makes your stomach drop.
+So you try. Brushes, finger brushes, chews, water additives. Every night it's the same wrestling match: lips clamped, head twisting, both of you walking away upset. Then the vet mentions a dental under anesthesia, and the estimate makes your stomach drop.
 
-- **Kiss distance**: You hold your breath when they lean in for a kiss.
-- **The brush fight**: The toothbrush comes out. Your dog disappears.
-- **The dental worry**: Anesthesia, the bill, and the fear of what comes next.
+- **Kiss distance**: You hold your breath when they lean in. They notice.
+- **The brush fight**: The toothbrush comes out. Your dog disappears under the bed.
+- **The quiet worry**: Is their mouth sore? Are you letting them down? The guilt follows you to bed.
 
 Image: hsx-brushing-fight.jpg (sticker "The nightly brush fight")
+
+### Part of 6: They can't tell you their mouth hurts. So it leaves signs.
+_Know the signs_
+
+Dogs are wired to hide pain. They keep wagging, keep showing up for dinner, keep bringing you the toy. So the signs show up quietly: in their breath, their bowl and their bed. Here are eight to watch for.
+
+- **Bad breath** [Daily care]: The first sign most of us notice: a smell that hits at kiss distance. It comes from bacteria in the film on their teeth. (photo: hsx-v8-sign-breath.jpg)
+- **Bleeding gums** [Call your vet]: Pink on the chew toy, or red along the gumline. Gums that bleed are sore gums. (photo: hsx-v8-sign-bleeding.jpg)
+- **Drooling** [Call your vet]: More drool than usual, or drool that smells, can mean the mouth is uncomfortable. (photo: hsx-v8-sign-drool.jpg)
+- **Not eating** [Call your vet]: Dropping food, chewing on one side, walking away from a full bowl. Eating hurts, so they stop trying. (photo: hsx-v8-sign-noeat.jpg)
+- **Not playing** [Call your vet]: The favorite toy sits untouched. A sore mouth can make a happy dog quiet. (photo: hsx-v8-sign-noplay.jpg)
+- **Loose teeth** [Call your vet]: A tooth that moves, or sits out of line, needs a vet's eyes. Don't wait it out. (photo: hsx-v8-sign-loose.jpg)
+- **Facial swelling** [Call your vet]: A puffy cheek or a lump under the eye can come from a tooth. Call the vet today. (photo: hsx-v8-sign-swelling.jpg)
+- **Yellow teeth & tartar** [Call your vet]: Brown-yellow crust at the gumline is film that has hardened. A spray can't remove it; a vet cleaning can. (photo: hsx-v8-sign-tartar.jpg)
+
+**Bad breath on its own?** That's where 10 seconds a day comes in. **Any of the other seven?** Please call your vet first, not another product. We'd rather lose a sale than have your dog wait. Once their mouth has been checked, ask whether a daily spray fits their home care.
+
+Source: VCA Animal Hospitals: signs of dental disease in dogs (https://vcahospitals.com/know-your-pet/dental-disease-in-dogs)
+CTA: **Start the daily care**
 
 ## 7. The root problem
 _The root problem_
@@ -104,7 +123,7 @@ _The solution_
 
 ### A 10-second daily spray that goes where the film builds.
 
-Housueioae Pet Tooth Cleaning Spray puts daily care exactly where it's missing: on the teeth and gumline, every single day, without a brush in your dog's mouth.
+Housueioae Pet Tooth Cleaning Spray puts daily care exactly where it's missing: on the teeth and gumline, every single day, without forcing a brush into a mouth that dreads it.
 
 Lift the lip, give 1–2 sprays from the side, praise. A fine mint mist with green-tea polyphenols and a Lactobacillus ferment coats the teeth and gumline, and your dog gets on with dinner.
 
@@ -146,7 +165,7 @@ _What you get_
 
 ### Fresh breath, minus the fight.
 
-What changes when 10 seconds a day replaces the nightly wrestling match.
+What changes, for both of you, when 10 seconds a day replaces the nightly wrestling match.
 
 - [breath] **Kissable breath**: A mint-fresh mouth right after the spray, right at kiss distance.
 - [clock] **10 seconds a day**: Lift, spray, praise. Done before the food bowl hits the floor.
@@ -162,10 +181,22 @@ _Picture the difference_
 
 ### From turning away… to leaning in.
 
-- **Before the routine · The grimace**: She leans in for a kiss and you flinch, hold your breath and hope it's over fast. (image: hsx-v5-before-pinch.jpg)
-- **With the daily spray · The lean-in**: Sunshine, a sloppy cheek kiss, and you're laughing instead of pulling away. (image: hsx-v4-after-porch.jpg)
+- **Before the routine · The grimace**: She leans in for a kiss and you flinch, hold your breath and hope it's over fast. She doesn't understand why. (image: hsx-v5-before-pinch.jpg)
+- **With the daily spray · The lean-in**: Sunshine, a sloppy cheek kiss, and you're laughing instead of pulling away. She gets all of you again. (image: hsx-v4-after-porch.jpg)
 
 CTA: **Get kissable breath back**
+
+### Part of 11: Get there with your vet. Stay there with 10 seconds a day.
+_The goal for their teeth_
+
+Left: the crust and red gums that make a mouth sore. Right: the clean, pink, comfortable mouth every dog deserves. Hardened tartar like this needs a professional cleaning. What keeps the film from piling back up is what you do every day after.
+
+- Upper teeth and gums: **Before** hsx-v8-supplier-1-before.jpg → **The goal** hsx-v8-supplier-1-after.jpg [Supplier photo]
+- Lower teeth: **Before** hsx-v8-supplier-2-before.jpg → **The goal** hsx-v8-supplier-2-after.jpg [Supplier photo]
+
+**About these photos:** they come from our supplier and are shown to illustrate the goal, a clean mouth. They are not results of this spray and not our customers' dogs, the right-hand images look digitally cleaned up, and we can't verify how either was made. A spray can't remove hard tartar: that takes a vet cleaning.
+
+CTA: **Keep the clean feeling every day**
 
 ## 12. How to use
 _How to use_
@@ -235,6 +266,17 @@ Everything you'd want to check before a daily spray goes near your dog's mouth, 
 
 Image: hsx-v4-formula-facts.jpg
 
+### Part of 15: No shiny badges. The real documents, as they are.
+_The factory paperwork_
+
+Plenty of pet products wear a row of seals. We'd rather show you the paperwork our supplier sent us for its factory, Guangzhou Haishi Biological Technology Co., Ltd., and say plainly what each document does and doesn't mean.
+
+- **ISO 22716 good manufacturing practices** [Expired] PONY Testing International Group. Registers the factory's cosmetics manufacturing practices for liquid products and creams; the listed scope includes mouthwash. Certificate K136165851 · Issued 6 Dec 2018 · valid until 5 Dec 2021 (scan: hsx-v8-doc-pony.jpg)
+- **Cosmetic establishment registration (Form 2511)** [A filing, not an approval] Filed under FDA's former Voluntary Cosmetic Registration Program. Notice that the factory filed a voluntary cosmetic establishment registration. In its own words it makes no other representations. It is not an FDA approval. Registration 1010147 · No date shown (scan: hsx-v8-doc-vcrp.jpg)
+- **CE certificate of compliance** [Expired · other product] ECM (Ente Certificazione Macchine). Covers the factory's hand sanitizer against EN 1499 and EN 1500. It does not cover this spray. Product: hand sanitizer · Issued 30 Mar 2020 · expiry 29 Mar 2025 (scan: hsx-v8-doc-ecm.jpg)
+
+**The honest summary:** none of these is a certificate for this spray, and two have expired. What we stand behind is on this page: every ingredient, how to use it, what it can't do, and a real person at support@housueioae.com if you want to ask anything before you order.
+
 ## 16. Reviews (verbatim, each card names its platform and product)
 _Real reviews of daily dental sprays_
 
@@ -275,6 +317,8 @@ _The dream is simple_
 ### Face-to-fur, every single day.
 
 Morning kisses before coffee. A nose tucked under your chin on movie night. Your kid's giggle when the dog licks their cheek, and nobody says "ew."
+
+No more flinching. No more guilt at bedtime. No more "I'll try the brush again tomorrow." Just ten calm seconds after dinner, a wagging tail, and a dog you can hold close for every year you get together.
 
 That's what fresh breath gives back. Not a perfect mouth. A closer life with the dog you love.
 
@@ -352,6 +396,12 @@ No, and we won't pretend otherwise: a spray can't remove hard tartar. Once soft 
 **Does it replace brushing or a vet dental cleaning?**
 No. Brushing is still the gold standard when your dog allows it, and regular vet checkups matter. If you can brush, keep brushing and use the spray too. If brushing is a daily battle, the spray gives you a routine you can actually keep. It's not a replacement for brushing, it's the daily part that actually happens.
 
+**My dog has bleeding gums, a loose tooth or a swollen face. Will the spray help?**
+Not with that, and we won't pretend it can. Bleeding gums, loose teeth, facial swelling, heavy drooling or going off food are signs your vet needs to see. Please book that visit first. Once their mouth has been checked, ask whether a daily no-rinse spray fits their home care.
+
+**Is the spray FDA approved? What are the documents on this page?**
+No, it isn't, and you won't see an "FDA approved" badge from us. The documents in the paperwork section are the ones our supplier sent for its factory: an expired ISO 22716 manufacturing registration, a filing under FDA's former voluntary cosmetic registration program (a filing, not an approval) and an expired certificate for the factory's hand sanitizer. None of them certifies this spray. We show them as they are so you can judge for yourself.
+
 **My dog is fussy. Will they accept a minty spray?**
 Many dogs accept a quick mist more easily than a brush, but every dog is different. Let them sniff the bottle first, spray from the side of the mouth rather than straight in, and follow with praise or a small treat. If your dog clearly dislikes it, stop and contact us.
 
@@ -369,9 +419,6 @@ It's selected for you at the top of the page: 20% off, and the same order (1, 3 
 
 **Why $29.99 when some sprays cost $6–$15?**
 Fair question. You're paying for a named daily formula (tea polyphenols plus a Lactobacillus ferment) with every ingredient listed on this page, a 100 ml bottle sized for a month of daily use, free guides, and a real team behind it. With bundles and Subscribe & save, it comes to about 48–80 cents a day.
-
-**How long does one bottle last?**
-About one month of typical once-daily use for one dog. Bigger dogs or two-dog homes will go through it faster, which is what the 3- and 5-bottle routines are for.
 
 **How long does shipping take?**
 Orders are processed in 1–3 business days, then take an estimated 10–20 business days in transit. We'll email you when your order ships. If you don't want a gap in the routine, the 3-month routine keeps a bottle ready.

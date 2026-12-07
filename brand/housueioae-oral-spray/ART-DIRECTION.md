@@ -209,6 +209,16 @@ Twelve photographs per product for the 7 store sales pages, plus 4 carousel slid
 
 **Slides and quantity images** (`build/clean/slides_clean.py`): the 4 carousel slides (why, before/after, how, specs) are 1080 px HTML canvases rendered by Chromium at 1.5x, in Poppins with the laurel badge carrying each page's honest badge line (`P["badge"]`), the ink bar and balanced headings; the render fails on any overflow or broken image. The quantity-card images tile the trimmed white pack photo 1, 2 or 3 times on a 1200 px white square.
 
+## v8: tooth-trouble signs and a realistic home image (2026-12-07)
+
+**Signs** (1:1 · 2K, `gpt_image_2` sunburst on Kie, all approved on the first take): the owner's eight reference cards redrawn as candid phone photos in the page's warm home palette (cream walls, sunflower and mustard accents), with no text baked in; the titles are coded in `hsx-signs`. Each prompt ends with the same realism lock: "Shot on an iPhone 15 Pro main camera (24mm), handheld … natural available light, slightly imperfect everyday framing. Natural skin texture …, realistic hands with five fingers …, real fur and whiskers, lived-in surroundings. True-to-life colors, no beauty retouching, no CGI, no studio look. No added text, no watermark." Mouth close-ups (bleeding gums, loose teeth, tartar) show a gentle adult hand lifting the lip, never an open snarl. The product is in none of them.
+
+**Home image** (`hsx-v8-home-pack-kitchen`): the real bottle and carton on a kitchen counter, made with the white pack photo (`clean-17-white.png`) as the reference and the v7 product lock (every label word quoted, nothing redesigned). It is the product's first media, so it shows on the home page, collection cards and link previews.
+
+**Not generated:** the supplier's teeth photos and the three factory documents are the owner's files, cropped and uploaded as they are (`hsx-v8-supplier-*`, `hsx-v8-doc-*`). Slide 1 (`hsx-v8-slide-01-kissable-breath`) is the v5 hero re-rendered by `build/slides.py` without the laurel and with the headline lower, to clear the coded Vet Guidance card.
+
+Full prompts, settings and task ids: `art/kie-prompts.json` → `generations_v8`.
+
 ## Adding a new image
 
 1. Write the prompt in the house look above. Product scenes always start with the master instruction from prompt 1.

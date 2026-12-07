@@ -52,6 +52,65 @@
       </div>
     </div>
   {%- endif -%}
+  {%- if s.card_text != blank -%}
+    {%- comment -%}
+      v8: the proof card on the first gallery slide. A section can't read its theme blocks' settings, so this block
+      renders the card in a <template> and moves it onto the gallery; CSS shows it on slide 1 only and a close is
+      remembered for the visit (sessionStorage).
+    {%- endcomment -%}
+    {%- liquid
+      assign hsx_tpl = section.id | split: '__' | first
+      assign hsx_chref = '#hsx-buy'
+      if s.card_target != blank
+        assign hsx_chref = '#shopify-section-' | append: hsx_tpl | append: '__' | append: s.card_target
+      endif
+    -%}
+    <template data-hsx-gcard-src>
+      <aside class="hsx-gcard" data-hsx-gcard aria-label="{{ s.card_label | replace: '|', ' ' | escape }}">
+        <div class="hsx-gcard__in">
+          {%- if s.card_label != blank -%}{%- render 'hsx-laurel', text: s.card_label, class: 'hsx-laurel--serif' -%}{%- endif -%}
+          <div class="hsx-gcard__body">
+            <p class="hsx-gcard__text">{{ s.card_text }}</p>
+            <p class="hsx-gcard__row">
+              <span class="hsx-gcard__avs" aria-hidden="true">
+                {%- for i in (1..3) -%}
+                  {%- assign hsx_ik = 'card_icon_' | append: i -%}
+                  {%- assign hsx_icon = s[hsx_ik] | default: 'paw' -%}
+                  <span class="hsx-gcard__av">
+                    {%- case hsx_icon -%}
+                    {%- when 'tooth' -%}<svg viewBox="0 0 24 24" fill="none" focusable="false"><path d="M7.4 3.6c-2.3 0-3.9 1.8-3.9 4.4 0 1.9.7 3.2 1.4 4.9.7 1.6.9 3.5 1.3 5.3.3 1.5.9 2.3 1.8 2.3 1.1 0 1.5-1.2 1.8-2.6.3-1.5.6-3.3 2.2-3.3s1.9 1.8 2.2 3.3c.3 1.4.7 2.6 1.8 2.6.9 0 1.5-.8 1.8-2.3.4-1.8.6-3.7 1.3-5.3.7-1.7 1.4-3 1.4-4.9 0-2.6-1.6-4.4-3.9-4.4-1.9 0-2.8 1.1-4.6 1.1S9.3 3.6 7.4 3.6z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+                    {%- when 'stethoscope' -%}<svg viewBox="0 0 24 24" fill="none" focusable="false"><path d="M5.5 3.5h-1v5a4.5 4.5 0 0 0 9 0v-5h-1M9 13v2.5a5 5 0 0 0 10 0v-2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="19" cy="11.5" r="2" stroke="currentColor" stroke-width="2"/></svg>
+                    {%- when 'heart' -%}<svg viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="M12 20.5s-7.5-4.4-7.5-10.1A4.4 4.4 0 0 1 12 7.6a4.4 4.4 0 0 1 7.5 2.8c0 5.7-7.5 10.1-7.5 10.1z"/></svg>
+                    {%- else -%}<svg viewBox="0 0 24 24" fill="currentColor" focusable="false"><ellipse cx="12" cy="16.2" rx="5.2" ry="4.4"/><ellipse cx="5.6" cy="10.6" rx="2.2" ry="2.8" transform="rotate(-18 5.6 10.6)"/><ellipse cx="9.6" cy="6.4" rx="2.2" ry="2.9" transform="rotate(-6 9.6 6.4)"/><ellipse cx="14.4" cy="6.4" rx="2.2" ry="2.9" transform="rotate(6 14.4 6.4)"/><ellipse cx="18.4" cy="10.6" rx="2.2" ry="2.8" transform="rotate(18 18.4 10.6)"/></svg>
+                    {%- endcase -%}
+                  </span>
+                {%- endfor -%}
+              </span>
+              {%- if s.card_link_label != blank -%}<a class="hsx-gcard__link" href="{{ hsx_chref }}">{{ s.card_link_label | escape }}</a>{%- endif -%}
+            </p>
+          </div>
+          <button type="button" class="hsx-gcard__x" data-hsx-gcard-close aria-label="Close"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M4.5 4.5l7 7m0-7l-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        </div>
+      </aside>
+    </template>
+    <script>
+      (function () {
+        var me = document.currentScript, tpl = me && me.previousElementSibling;
+        var root = (me && me.closest('.shopify-section')) || document;
+        var gal = root.querySelector('[data-hsx-gal]');
+        if (!tpl || !tpl.content || !gal) return;
+        var old = gal.querySelector('[data-hsx-gcard]');
+        if (old) old.remove();
+        var card = tpl.content.firstElementChild.cloneNode(true);
+        try { if (sessionStorage.getItem('hsx-gcard-closed')) card.hidden = true; } catch (e) {}
+        card.querySelector('[data-hsx-gcard-close]').addEventListener('click', function () {
+          card.hidden = true;
+          try { sessionStorage.setItem('hsx-gcard-closed', '1'); } catch (e) {}
+        });
+        gal.insertBefore(card, gal.querySelector('.hsx-gal__count'));
+      })();
+    </script>
+  {%- endif -%}
 </div>
 
 {% schema %}
@@ -76,7 +135,21 @@
     { "type": "text", "id": "laurel_badge", "label": "Laurel label", "info": "A fact about the product, e.g. Xylitol-free|formula (| starts a second line). Never an award, a ranking or an endorsement." },
     { "type": "inline_richtext", "id": "laurel_text", "label": "Text" },
     { "type": "text", "id": "laurel_link_label", "label": "Link label" },
-    { "type": "text", "id": "laurel_target", "label": "Link to section", "info": "The section's key in the template, e.g. s14_experts." }
+    { "type": "text", "id": "laurel_target", "label": "Link to section", "info": "The section's key in the template, e.g. s14_experts." },
+    { "type": "header", "content": "Card on the first gallery image", "info": "Shows over the top-left corner of slide 1 only. Name published guidance or a label fact, never an award or an endorsement the brand doesn't hold." },
+    { "type": "text", "id": "card_label", "label": "Laurel label", "info": "e.g. Vet|Guidance (| starts a second line)." },
+    { "type": "inline_richtext", "id": "card_text", "label": "Text", "info": "Leave empty to hide the card." },
+    { "type": "select", "id": "card_icon_1", "label": "Round icon 1", "default": "tooth", "options": [
+      { "value": "tooth", "label": "Tooth" }, { "value": "stethoscope", "label": "Stethoscope" }, { "value": "paw", "label": "Paw" }, { "value": "heart", "label": "Heart" }
+    ] },
+    { "type": "select", "id": "card_icon_2", "label": "Round icon 2", "default": "stethoscope", "options": [
+      { "value": "tooth", "label": "Tooth" }, { "value": "stethoscope", "label": "Stethoscope" }, { "value": "paw", "label": "Paw" }, { "value": "heart", "label": "Heart" }
+    ] },
+    { "type": "select", "id": "card_icon_3", "label": "Round icon 3", "default": "paw", "options": [
+      { "value": "tooth", "label": "Tooth" }, { "value": "stethoscope", "label": "Stethoscope" }, { "value": "paw", "label": "Paw" }, { "value": "heart", "label": "Heart" }
+    ] },
+    { "type": "text", "id": "card_link_label", "label": "Link label" },
+    { "type": "text", "id": "card_target", "label": "Link to section", "info": "The section's key in the template, e.g. s14_experts." }
   ],
   "presets": [{ "name": "Housueioae intro" }]
 }

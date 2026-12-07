@@ -104,10 +104,14 @@ class Structure(unittest.TestCase):
     """Same 20 sections, in the spray page's order, as the spray page (two swapped for these products)."""
 
     SWAPS = {"s16_reviews": ("hsx-reviews", "hsx-story"), "s19_offer": ("hsx-offer", "hsc-offer")}
+    # v8 parts the owner asked for on the spray page only (tooth signs, supplier teeth photos, factory paperwork)
+    SPRAY_ONLY = {"s06_signs": "hsx-signs", "s11_goal": "hsx-goal", "s15_docs": "hsx-docs"}
 
     def test_same_order_and_types_as_the_spray_page(self):
         spray = json.loads(read(SPRAY))
-        expect = [(k, self.SWAPS.get(k, (None, spray["sections"][k]["type"]))[1]) for k in spray["order"]]
+        for k, typ in self.SPRAY_ONLY.items():
+            self.assertEqual(spray["sections"][k]["type"], typ)
+        expect = [(k, self.SWAPS.get(k, (None, spray["sections"][k]["type"]))[1]) for k in spray["order"] if k not in self.SPRAY_ONLY]
         for p in ALL:
             t = tpl(p)
             with self.subTest(page=p["slug"]):

@@ -3,7 +3,13 @@
  * Browser check of the 7 store sales pages (v7) on a theme preview, plus a no-change check of the spray page.
  *
  * usage: node tools/verify_clean_pages.js [--theme 169200320728] [--out DIR] [--only lint-filter,frog-roller]
- *                                         [--gap 8000] [--no-cart] [--no-spray]
+ *                                         [--gap 8000] [--no-cart] [--no-spray] [--spray-only] [--no-live]
+ *
+ * The spray page (v8) on the preview, at 1440 and 390 px: the common checks below, plus the slide-1 card (coded, on
+ * slide 1 only, closes and stays closed), no laurel strip in the buy column, 8 sign cards (1 daily care, 7 call your
+ * vet), 2 goal pairs labelled "Before" / "The goal" with a supplier chip, 3 documents whose full-size links answer
+ * with an image, and the card's link landing on the AAHA / AVMA section. --spray-only skips the 7 store pages;
+ * --no-live skips the live spray load (it shows the published theme, which may be a version behind the repo).
  *
  * For every page in build/clean/pages.json, at 390 px (phone) and 1440 px (desktop):
  *   - the preview theme is the one rendering (Shopify.theme.id) and the page is the product's own template
@@ -35,7 +41,8 @@ function parse(argv) {
   const a = {};
   for (let i = 0; i < argv.length; i++) {
     const k = argv[i].replace(/^--/, '');
-    if (k.startsWith('no-')) a[k] = true;
+    // a flag (--no-cart, --spray-only) has no value: the next word is missing or is another option
+    if (k.startsWith('no-') || i + 1 >= argv.length || argv[i + 1].startsWith('--')) a[k] = true;
     else a[k] = argv[++i];
   }
   return a;
@@ -47,7 +54,7 @@ const GAP = Number(args.gap || 8000);
 const ONLY = args.only ? args.only.split(',') : null;
 fs.mkdirSync(OUT, { recursive: true });
 
-const pages = JSON.parse(fs.readFileSync(path.join(ROOT, 'build/clean/pages.json'), 'utf8'))
+const pages = args['spray-only'] ? [] : JSON.parse(fs.readFileSync(path.join(ROOT, 'build/clean/pages.json'), 'utf8'))
   .filter(p => !ONLY || ONLY.includes(p.slug));
 
 // Visible-text patterns that must never appear, whatever the sentence around them says. Claims a page may deny
@@ -303,10 +310,87 @@ async function storePage(browser, p, vp, doCart) {
   return r;
 }
 
+// v8 parts of the spray page: the slide-1 card and the three new sections.
+async function sprayV8(page, r, vp) {
+  const tag = `spray-${vp.width}`;
+  const facts = await page.evaluate(() => {
+    const q = s => document.querySelector(s);
+    const vis = e => { if (!e) return false; const b = e.getBoundingClientRect(); const s = getComputedStyle(e); return b.width > 0 && b.height > 0 && s.visibility !== 'hidden' && s.display !== 'none' && +s.opacity > 0.05; };
+    const gal = q('[data-hsx-gal]'), card = q('[data-hsx-gcard]');
+    const slide1 = q('[data-hsx-slide]');
+    const cb = card && card.getBoundingClientRect(), sb = slide1 && slide1.getBoundingClientRect();
+    const signs = [...document.querySelectorAll('.hsx-sign')];
+    const pairs = [...document.querySelectorAll('.hsx-goal__pair')];
+    const docs = [...document.querySelectorAll('.hsx-doc')];
+    return {
+      at: gal && gal.getAttribute('data-at'), cardVisible: vis(card), cardImg: card ? card.querySelectorAll('img').length : -1,
+      cardInSlide1: !!(cb && sb && cb.left >= sb.left - 1 && cb.top >= sb.top - 1 && cb.right <= sb.right + 1),
+      cardH: cb ? Math.round(cb.height) : 0, cardText: card ? card.textContent.replace(/\s+/g, ' ').trim() : '',
+      counterHidden: !vis(q('.hsx-gal__count')), proofstrip: !!q('.hsx-pdp .hsx-proofstrip'),
+      signs: signs.length, daily: signs.filter(e => e.classList.contains('hsx-sign--daily')).map(e => e.querySelector('.hsx-sign__t').textContent.trim()),
+      vetChips: signs.filter(e => /call your vet/i.test(e.querySelector('.hsx-sign__chip').textContent)).length,
+      pairs: pairs.length, labels: [...document.querySelectorAll('.hsx-goal__label')].map(e => e.textContent.trim()),
+      chips: [...document.querySelectorAll('.hsx-goal__chip')].map(e => e.textContent.trim()),
+      docs: docs.length, docLinks: docs.map(d => (d.querySelector('.hsx-doc__scan a') || {}).href).filter(Boolean),
+      docStatus: docs.map(d => (d.querySelector('.hsx-doc__status') || {}).textContent),
+      link: card && (card.querySelector('.hsx-gcard__link') || {}).getAttribute('href'),
+    };
+  });
+  r.v8 = facts;
+  if (facts.at !== '0') r.fails.push(`gallery data-at is ${facts.at}, expected 0 on load`);
+  if (!facts.cardVisible) r.fails.push('slide-1 card not visible on load');
+  if (facts.cardImg !== 0) r.fails.push('slide-1 card contains an image; it must be coded');
+  if (!facts.cardInSlide1) r.fails.push('slide-1 card is not inside the first slide');
+  if (!/Vet\s*Guidance/.test(facts.cardText) || !/AAHA & AVMA/.test(facts.cardText)) r.fails.push(`card text: ${facts.cardText}`);
+  if (vp.width < 750 && !facts.counterHidden) r.fails.push('slide counter shows under the card on a phone');
+  if (facts.proofstrip) r.fails.push('the "Xylitol-free formula" strip is still in the buy column');
+  if (facts.signs !== 8 || JSON.stringify(facts.daily) !== '["Bad breath"]' || facts.vetChips !== 7) r.fails.push(`signs ${facts.signs}, daily ${JSON.stringify(facts.daily)}, vet chips ${facts.vetChips}`);
+  if (facts.pairs !== 2 || facts.labels.join('|') !== 'Before|The goal|Before|The goal' || facts.chips.join('|') !== 'Supplier photo|Supplier photo') r.fails.push(`goal photos ${facts.pairs} ${facts.labels.join('|')} ${facts.chips.join('|')}`);
+  if (facts.docs !== 3 || facts.docLinks.length !== 3) r.fails.push(`documents ${facts.docs}, full-size links ${facts.docLinks.length}`);
+  r.notes.push(`card ${facts.cardH}px tall; docs ${facts.docStatus.join(' / ')}`);
+  const badDocs = await page.evaluate(async urls => {
+    const out = [];
+    for (const u of urls) { const x = await fetch(u, { cache: 'no-store' }).catch(() => null); if (!(x && x.ok && /^image\//.test(x.headers.get('content-type') || ''))) out.push(u); }
+    return out;
+  }, facts.docLinks);
+  if (badDocs.length) r.fails.push(`document links that do not answer with an image: ${badDocs.join(' , ')}`);
+  const target = facts.link && facts.link.slice(1);
+  const experts = await page.evaluate(id => { const e = id && document.getElementById(id); return e ? /AAHA/.test(e.innerText) && /AVMA/.test(e.innerText) : false; }, target);
+  if (!experts) r.fails.push(`card link ${facts.link} does not land on the AAHA / AVMA section`);
+
+  await page.evaluate(() => scrollTo(0, 0));
+  await page.waitForTimeout(400);
+  await page.screenshot({ path: path.join(OUT, `${tag}-slide1.jpg`), type: 'jpeg', quality: 70 });
+  // Slide 2: the card steps aside; back on slide 1 it returns.
+  await page.evaluate(() => { const t = document.querySelector('[data-hsx-track]'); t.scrollTo({ left: t.clientWidth, behavior: 'instant' }); });
+  await page.waitForTimeout(700);
+  const on2 = await page.evaluate(() => { const c = document.querySelector('[data-hsx-gcard]'); return [document.querySelector('[data-hsx-gal]').getAttribute('data-at'), getComputedStyle(c).visibility, getComputedStyle(c).opacity]; });
+  if (on2[0] !== '1' || (on2[1] !== 'hidden' && +on2[2] > 0.05)) r.fails.push(`on slide 2 the card is still showing (${on2.join(', ')})`);
+  await page.screenshot({ path: path.join(OUT, `${tag}-slide2.jpg`), type: 'jpeg', quality: 70 });
+  await page.evaluate(() => { const t = document.querySelector('[data-hsx-track]'); t.scrollTo({ left: 0, behavior: 'instant' }); });
+  await page.waitForTimeout(700);
+  const back = await page.evaluate(() => { const c = document.querySelector('[data-hsx-gcard]'); return getComputedStyle(c).visibility === 'visible' && +getComputedStyle(c).opacity > 0.9; });
+  if (!back) r.fails.push('back on slide 1 the card does not return');
+  // Close: hidden now, and still hidden after a reload in the same visit.
+  await page.click('[data-hsx-gcard-close]');
+  await page.waitForTimeout(300);
+  if (!(await page.evaluate(() => document.querySelector('[data-hsx-gcard]').hidden))) r.fails.push('close does not hide the card');
+  await visit(page, page.url());
+  if (!(await page.evaluate(() => document.querySelector('[data-hsx-gcard]').hidden))) r.fails.push('a closed card comes back on reload in the same visit');
+  else r.notes.push('card: shows on slide 1, steps aside on slide 2, closes and stays closed for the visit');
+  for (const key of ['s06_signs', 's11_goal', 's15_docs']) {
+    const el = await page.$(`[id$="__${key}"]`);
+    if (el) await el.screenshot({ path: path.join(OUT, `${tag}-${key}.jpg`), type: 'jpeg', quality: 70 });
+    else r.fails.push(`section ${key} not on the page`);
+  }
+}
+
 async function sprayPage(browser, vp, preview) {
   const r = { slug: preview ? 'spray (preview)' : 'spray (live)', viewport: vp.width, fails: [], notes: [] };
-  const ctx = await browser.newContext({ viewport: vp, deviceScaleFactor: 1 });
+  const ctx = await browser.newContext({ viewport: vp, deviceScaleFactor: 1, isMobile: vp.width < 500, hasTouch: vp.width < 500 });
   const page = await ctx.newPage();
+  const errors = [];
+  page.on('pageerror', e => errors.push(e.message.split('\n')[0]));
   try {
     await visit(page, `${STORE}/products/${SPRAY.handle}${preview ? `?preview_theme_id=${THEME}` : ''}`);
     await page.waitForSelector('.yx-subscription-component', { timeout: 25000 }).catch(() => {});
@@ -315,6 +399,8 @@ async function sprayPage(browser, vp, preview) {
     Object.assign(r, await common(page, sectionOrder(SPRAY.template)));
     if (preview && r.themeId !== THEME) r.fails.push(`rendered by theme ${r.themeId}, not the preview ${THEME}`);
     await page.screenshot({ path: path.join(OUT, `spray-${preview ? 'preview' : 'live'}-${vp.width}-top.jpg`), type: 'jpeg', quality: 60 });
+    if (preview) await sprayV8(page, r, vp);
+    if (errors.length) r.fails.push(`JS errors: ${errors.slice(0, 3).join(' | ')}`);
   } catch (e) {
     r.fails.push('error: ' + e.message.split('\n')[0]);
   }
@@ -327,9 +413,12 @@ async function sprayPage(browser, vp, preview) {
   const results = [];
   const phone = { width: 390, height: 844 }, desk = { width: 1440, height: 900 };
   if (!args['no-spray']) {
-    for (const preview of [true, false]) {
-      const r = await sprayPage(browser, desk, preview);
+    const runs = [[desk, true], [phone, true]].concat(args['no-live'] ? [] : [[desk, false]]);
+    for (const [vp, preview] of runs) {
+      const r = await sprayPage(browser, vp, preview);
       results.push(r); console.log(`${r.fails.length ? 'FAIL' : 'ok  '} ${r.slug} @${r.viewport}`);
+      for (const f of r.fails) console.log('       x ' + f);
+      for (const n of r.notes) console.log('       - ' + n);
     }
   }
   for (const p of pages) {

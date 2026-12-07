@@ -6,17 +6,19 @@ A long-form sales page (hero plus 19 story sections) for **Housueioae Pet Tooth 
 |---|---|
 | Store | `1trtar-qv.myshopify.com` |
 | Product | `/products/clean-pet-oral-care-spray` (product 10453459697880) |
-| **Live theme** | **Housueioae – v5 footer, laurel + real photos**, `gid://shopify/OnlineStoreTheme/169197207768`. Published 2026-12-06 on the owner's yes, and checked on the public URL right after |
+| **Live theme** | **Housueioae – v6 store-wide branding**, `gid://shopify/OnlineStoreTheme/169200320728`. Published 2026-12-07 07:09Z (outside this repo's sessions). The sales page on it is the v5 page |
 | Template | `product.oral-care-spray`, **assigned to the product** (templateSuffix `oral-care-spray`), so the page is live at the product URL |
-| **v5 (live)** | A copy of the v4 theme with: the brand footer, a laurel strip and laurel slide badge ("Xylitol-free formula"), a star rating that appears only once real reviews exist, a bigger ticker, Buy 1 / Buy 2 + Get 1 Free / Buy 3 + Get 2 Free in the picker, real photos for the 5 science steps and the 4 ingredients, the vet photo back in the experts section, a dog in the FAQ photo, review photos back (each marked "Illustrative photo"), the nose-pinch before photo, and Housueioae first in the comparison on every screen. |
-| **v6 (ready, unpublished)** | **Housueioae – v6 store-wide branding**, `169200320728`. The brand on the whole store: home page, ranges, every default product page, cart drawer, cart, search, pages and 404. The sales page renders exactly as on v5. **Preview:** https://1trtar-qv.myshopify.com/?preview_theme_id=169200320728. Publishing waits for the owner's yes |
-| **v7 store sales pages (on v6, unpublished)** | Full sales pages for the other 7 products, in the spray page's 20-section order with their own Kie photos. They live on the v6 theme as `product.clean-*` templates; **no product uses them yet** (assigning a template is a product change: owner's yes). Preview links in "Store sales pages (v7)" below |
-| **Roll back** | Republish **Housueioae – v4 story, gifts + subscribe**, `169196323032` (unpublished, untouched) |
-| Older themes | Housueioae – v4 story, gifts + subscribe `169196323032` (live until v5), Housueioae – carousel, kit + header `169194127576` (v3), Housueioae – buy-now buttons `169192325336`, Shrine + Housueioae sales page (preview) `169191014616` and Shrine 1.6.1 -clean `169094512856`, all unpublished |
+| **v8 (ready, unpublished)** | **Housueioae – v8 signs, goal photos + paperwork**, `169231024344`, a copy of live v6 with the new sales page: a coded **Vet Guidance** card on gallery slide 1 (replaces the laurel strip), the 8 signs of a sore mouth inside the problem section, the supplier's teeth photos as "the goal", the factory paperwork with what each document really covers, and the emotional copy rewrite. **Preview:** https://1trtar-qv.myshopify.com/products/clean-pet-oral-care-spray?preview_theme_id=169231024344. Publishing waits for the owner's yes. See "Sales page v8" below |
+| v5 | A copy of the v4 theme with: the brand footer, a laurel strip and laurel slide badge ("Xylitol-free formula"), a star rating that appears only once real reviews exist, a bigger ticker, Buy 1 / Buy 2 + Get 1 Free / Buy 3 + Get 2 Free in the picker, real photos for the 5 science steps and the 4 ingredients, the vet photo back in the experts section, a dog in the FAQ photo, review photos back (each marked "Illustrative photo"), the nose-pinch before photo, and Housueioae first in the comparison on every screen. |
+| **v6 (live)** | **Housueioae – v6 store-wide branding**, `169200320728`. The brand on the whole store: home page, ranges, every default product page, cart drawer, cart, search, pages and 404. The sales page renders exactly as on v5. Live since 2026-12-07 |
+| **v7 store sales pages (on v6 and v8)** | Full sales pages for the other 7 products, in the spray page's 20-section order with their own Kie photos. They live on the v6 theme (and its v8 copy) as `product.clean-*` templates; **no product uses them yet** (assigning a template is a product change: owner's yes). Preview links in "Store sales pages (v7)" below |
+| **Roll back** | From v6: republish **Housueioae – v5 footer, laurel + real photos**, `169197207768` (unpublished, untouched). From v8 once published: republish v6 |
+| Older themes | Housueioae – v5 footer, laurel + real photos `169197207768` (live until v6), Housueioae – v4 story, gifts + subscribe `169196323032` (live until v5), Housueioae – carousel, kit + header `169194127576` (v3), Housueioae – buy-now buttons `169192325336`, Shrine + Housueioae sales page (preview) `169191014616` and Shrine 1.6.1 -clean `169094512856`, all unpublished |
 
 ## Find it in Shopify
 
-- **Live page:** https://1trtar-qv.myshopify.com/products/clean-pet-oral-care-spray (v5)
+- **Live page:** https://1trtar-qv.myshopify.com/products/clean-pet-oral-care-spray (the v5 page, on the v6 theme)
+- **v8 preview:** https://1trtar-qv.myshopify.com/products/clean-pet-oral-care-spray?preview_theme_id=169231024344
 - **Edit:** Online Store → Themes → current theme → **Customize**, then **Products → oral-care-spray** in the top page selector. Every section and block is editable there.
 
 ## What's here
@@ -145,7 +147,26 @@ All copy is in editable settings and blocks.
 
 **Layout, header and footer: `layout/hsx.liquid`.** Generated on the theme from `layout/theme.liquid` by `tools/make_hsx_layout.sh`: the only changes are `{% sections 'header-group' %}` becoming `{% sections 'hsx-header-group' %}` and (v5) `{% sections 'footer-group' %}` becoming `{% sections 'hsx-footer-group' %}`. The template sets `"layout": "hsx"`, so only this page gets the sales header and brand footer; the rest of the store keeps its own. The header is sticky (the announcement bar scrolls away, the logo row stays), its nav links scroll to the template sections, and it carries the hooks Shrine's cart drawer expects (`#cart-icon-bubble` inside `.header__icons`, with a `form[data-modal]`). That also fixes a JavaScript error the store's own header throws on every page.
 
-## Store-wide brand (v6)
+## Sales page v8 (unpublished)
+
+The owner's v8 brief, built on `169231024344`, a `themeDuplicate` of live v6 (the store brand and the v7 templates come along unchanged). Screens: `screens/v8-*`.
+
+| Asked | Shipped |
+|---|---|
+| Remove the "Xylitol-free formula" laurel from the buy box; code a card like the reference on the slider, not an image | `HERO_CARD` in `build/content.py`: a laurel label "Vet Guidance", one bold line ("Vet associations agree: daily home dental care counts. This is the 10-second version."), three round icon avatars (tooth, stethoscope, paw), an underlined link "See what AAHA & AVMA say" to the experts section, and a close button. HTML and CSS, no image. It sits flush in the top-left corner of slide 1 with the slanted right edge of the reference, hides on every other slide, and stays closed for the visit once closed (`sessionStorage`). Slide 1 lost its laurel and its headline moved down to clear the card |
+| Tooth issues in the problem section, in brand style | `sections/hsx-signs.liquid`, right after the problem story: 8 realistic photos (Kie, `generations_v8`) with coded titles. Only **Bad breath** is tagged "Daily care"; the other seven say **"Call your vet"**, and a callout says so in words |
+| Before/after teeth photos, keep the smell before/after | `sections/hsx-goal.liquid`: the supplier's two pairs, labelled **Before / The goal**, each photo chipped "Supplier photo", with a disclosure. The smell before/after section is unchanged |
+| Add the product's certification | `sections/hsx-docs.liquid`: the three documents the supplier sent, each with its issuer, real scope, number, dates and status (two expired, one covers hand sanitizer, one is a filing, not an approval), and a "View full size" link. See CLAIMS-CHECKLIST "v8" |
+| More emotional copy from the persona report | Rewritten around the dog's hidden discomfort and the owner's dream (close, kissable cuddles), with the copywriting and marketing-psychology skills; every claim kept within the evidence. Full copy: `COPY.md` |
+| New realistic first image on the home page | `hsx-v8-home-pack-kitchen.jpg` (the real bottle and carton on a kitchen counter, Kie with the real pack as reference) is the product's first media. That is product data, so it is **already live** on the home page and collection cards; the sales page gallery doesn't use it |
+
+**How the card gets onto the slider.** A section can't read its theme blocks' settings: `section.blocks` lists them as type `@theme` with empty settings. So the card can't be rendered by the gallery snippet. The `hsx-pdp-intro` block (where the card's settings live, editable in Customize) renders it in a `<template>`, and a small script clones it into the gallery of the same section, before the slide counter. The gallery sets `data-at` to the current slide, and the CSS shows the card only at `data-at="0"`.
+
+**Verify:** `node tools/verify_clean_pages.js --theme 169231024344 --spray-only --no-live --out <dir>` loads the spray page at 1440 and 390 px and checks the card (HTML, slide 1 only, text, link target, close and reload), the 8 signs and their tags, the goal labels and chips, that the 3 document links load as images, and screenshots slide 1, slide 2 and the three new sections. Last run, 2026-12-07: passed at both widths, no JS errors. The 7 v7 pages were re-checked on the same theme (`--no-spray --no-cart`).
+
+**Deploy record:** `theme/DEPLOYED.json` → `files` (md5s as uploaded) and `v8_spray` (Shopify's template checksum, the staging-asset cleanup, findings).
+
+## Store-wide brand (v6, live)
 
 v6 puts the Housueioae brand on every page of the store: sunflower `#F5B400`/`#F0A000`, light sunflower `#FFF1C9`, ink `#1A1A1A`, cream `#FFF8E8`/`#FFFCFA`, muted `#5E574E`, red `#E31C23` only for the cart count, Poppins, pill buttons, and the dog-mark logo. The sales page does not change.
 
@@ -165,7 +186,7 @@ Edits made on the theme itself (templates and settings) are recorded in `build/v
 
 ## Store sales pages (v7)
 
-Long-form sales pages for the 7 other products, built like the spray page: same 20 sections in the same order, a buy box with 1/2/3 quantity cards, real Kie photos of each real product, carousel slides, compare table, experts, kit, offer, promise, FAQ and support. They sit on the **v6 theme** (`169200320728`, unpublished) next to the store brand, so they use the store header and footer.
+Long-form sales pages for the 7 other products, built like the spray page: same 20 sections in the same order, a buy box with 1/2/3 quantity cards, real Kie photos of each real product, carousel slides, compare table, experts, kit, offer, promise, FAQ and support. They sit on the **v6 theme** (`169200320728`, live since 2026-12-07, and its v8 copy) next to the store brand, so they use the store header and footer.
 
 | Product | Template | Preview | Opens on |
 |---|---|---|---|
@@ -202,7 +223,7 @@ tests/test_clean_pages.py   build, structure, claims, prices, subscription, imag
 
 **Check in a browser:** `node tools/verify_clean_pages.js --out <dir>` loads each page at 390 and 1440 px on the preview and checks section order, images, overflow, banned text, the quantity cards, the Subscribe & save mode and toggle, the offer cards and their "pick", the sticky bar, and (desktop) that the buy-box form puts the right quantity and plan in the cart. It also loads the spray page (preview and live). Shopify answers bursts of page loads with a bot check (HTTP 429), so loads are spaced (`--gap`, default 8 s) and retried; a full run takes about 15 minutes (40 with `--gap 25000`, which avoids the bot check). Last full run, 2026-12-07: **16/16**; carts confirmed on all 7 (3 units: $89.97 one-time, $71.97 on Subscribe & save).
 
-**To make a page live:** publish v6, then set the product's template (`templateSuffix`) to its `clean-*` suffix. Both need the owner's yes.
+**To make a page live:** v6 is live, so set the product's template (`templateSuffix`) to its `clean-*` suffix. Both need the owner's yes.
 
 ## Hero carousel (12 slides)
 
@@ -275,7 +296,8 @@ See ART-DIRECTION.md for how to generate the image first.
 
 ## Launch: owner decisions needed
 
-0. **Publish v6** (`169200320728`, preview link above). It brings the brand to the whole store, leaves the sales page as it is, and **removes the invented star ratings that live v5 still shows on the other 7 products** (B1). It needs your explicit yes. To roll back, republish v5 (`169197207768`).
+0. **Publish v8** (`169231024344`, preview link above): the v8 sales page. It is a copy of live v6 plus the spray files only, so nothing else on the store changes. Needs your explicit yes. To roll back, republish v6 (`169200320728`).
+0. ~~Publish v6~~ **Done 2026-12-07 07:09Z.** (`169200320728`) It brings the brand to the whole store, leaves the sales page as it is, and **removes the invented star ratings that live v5 still shows on the other 7 products** (B1). To roll back, republish v5 (`169197207768`).
    - Optional, your call: publish the 4 range collections (Odor Removal, Stain Removal, Hair & Lint, Mold & Mildew) to the Online Store. Range links already work without this, through tag views. Once published, they get their own collection URLs and SEO.
    - The **Shipping Policy page** says "free standard shipping" over $45.98, but Shopify delivery has only a Hong Kong zone, so it can't be confirmed (CLAIMS-CHECKLIST). Place a US test checkout in Ouyify, then keep or change the page.
    - `/pages/track-order` doesn't exist (the theme has the template). The v6 menus don't link to it; create the page only if you want order tracking.
@@ -296,7 +318,7 @@ See ART-DIRECTION.md for how to generate the image first.
 6. **Compare-at prices:** substantiate them or remove them.
 7. **Supplier facts:** confirm pump output, so the "about a month per bottle" claim is right, and get safe-if-swallowed documentation.
 8. **v7 store pages** (on v6; see "Store sales pages (v7)"):
-   - **Assign the templates:** after publishing v6, set each product's `templateSuffix` to its `clean-*` suffix (table above). Nothing changes on the live store until then.
+   - **Assign the templates:** v6 is live, so set each product's `templateSuffix` to its `clean-*` suffix (table above). Nothing changes on the live store until then.
    - **Dinosaur Toilet Freshener** carries the tag `needs-ip-review` (a character-like shape). Check the design before you sell it.
    - **Subscription mode:** consumables open on Subscribe & save, the reusable lint filter and frog roller on one-time. Say if you want all 7 the same.
    - **1¢ display rounding in the buy box:** with Subscribe & save ticked, the theme's subscription widget takes 20% off the quantity card's total, so 3 units show $71.98 while the cart charges $71.97 (3 × $23.99, in the buyer's favour). The offer cards lower on the page show $71.97. The fix is in the shared widget (`snippets/yx-sub-14dkw9.liquid`), which the spray page also uses, so it waits for your go-ahead.

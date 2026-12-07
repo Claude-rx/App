@@ -1,0 +1,78 @@
+{%- comment -%}
+  The factory paperwork (v8). A card per document: the scan (links to the full-size file), its name, who issued it, what
+  it covers, its number, its dates and a status chip (expired, or what kind of document it is). The note says plainly
+  what the documents are not.
+{%- endcomment -%}
+{{ 'hsx-pdp.css' | asset_url | stylesheet_tag }}
+{%- assign s = section.settings -%}
+<section id="hsx-{{ section.id }}" class="hsx hsx--{{ s.scheme }} hsx-pad" aria-label="{{ s.heading | strip_html | escape }}">
+  <div class="hsx-wrap">
+    <div class="hsx-head hsx-center">
+      {%- if s.eyebrow != blank -%}<p class="hsx-eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
+      {%- if s.heading != blank -%}<h2 class="hsx-h2">{{ s.heading }}</h2>{%- endif -%}
+      {%- if s.lead != blank -%}<p class="hsx-lead">{{ s.lead }}</p>{%- endif -%}
+    </div>
+    <ul class="hsx-docs" role="list">
+      {%- for block in section.blocks -%}
+        {%- assign b = block.settings -%}
+        <li class="hsx-doc" {{ block.shopify_attributes }}>
+          <div class="hsx-doc__scan">
+            {%- if b.image != blank -%}
+              <a href="{{ b.image | image_url }}" target="_blank" rel="noopener" aria-label="{{ s.view_label | default: 'View full size' | escape }}: {{ b.name | escape }}">
+                {{ b.image | image_url: width: 600 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 300px, 80vw', widths: '300, 450, 600', alt: b.image.alt }}
+              </a>
+            {%- else -%}
+              {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+            {%- endif -%}
+            {%- if b.status != blank -%}<span class="hsx-doc__status hsx-doc__status--{{ b.kind }}">{{ b.status }}</span>{%- endif -%}
+          </div>
+          <div class="hsx-doc__body">
+            <h3 class="hsx-doc__name">{{ b.name }}</h3>
+            {%- if b.issuer != blank -%}<p class="hsx-doc__issuer">{{ b.issuer }}</p>{%- endif -%}
+            {%- if b.scope != blank -%}<p class="hsx-doc__scope">{{ b.scope }}</p>{%- endif -%}
+            <dl class="hsx-doc__meta">
+              {%- if b.ref != blank -%}<div><dt>Reference</dt><dd>{{ b.ref }}</dd></div>{%- endif -%}
+              {%- if b.dates != blank -%}<div><dt>Dates</dt><dd>{{ b.dates }}</dd></div>{%- endif -%}
+            </dl>
+            {%- if b.image != blank and s.view_label != blank -%}<a class="hsx-doc__view" href="{{ b.image | image_url }}" target="_blank" rel="noopener">{{ s.view_label }}</a>{%- endif -%}
+          </div>
+        </li>
+      {%- endfor -%}
+    </ul>
+    {%- if s.callout != blank -%}<div class="hsx-callout hsx-docs__note">{{ s.callout }}</div>{%- endif -%}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Housueioae documents",
+  "settings": [
+    { "type": "select", "id": "scheme", "label": "Background", "default": "paper", "options": [
+      { "value": "paper", "label": "Paper white" }, { "value": "cream", "label": "Cream" }, { "value": "yellow", "label": "Carton yellow" }
+    ] },
+    { "type": "inline_richtext", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading" },
+    { "type": "inline_richtext", "id": "lead", "label": "Lead line" },
+    { "type": "text", "id": "view_label", "label": "Full-size link label", "default": "View full size" },
+    { "type": "richtext", "id": "callout", "label": "Callout under the documents", "info": "Say what the documents are not, e.g. not a certificate for this product." }
+  ],
+  "blocks": [
+    {
+      "type": "document",
+      "name": "Document",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Scan" },
+        { "type": "text", "id": "name", "label": "Name" },
+        { "type": "text", "id": "issuer", "label": "Issued by" },
+        { "type": "textarea", "id": "scope", "label": "What it covers" },
+        { "type": "text", "id": "ref", "label": "Reference" },
+        { "type": "text", "id": "dates", "label": "Dates" },
+        { "type": "text", "id": "status", "label": "Status chip", "info": "e.g. Expired, or A filing, not an approval." },
+        { "type": "select", "id": "kind", "label": "Chip colour", "default": "info", "options": [
+          { "value": "info", "label": "Neutral" }, { "value": "expired", "label": "Expired (red)" }, { "value": "current", "label": "Current (green)" }
+        ] }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Housueioae documents" }]
+}
+{% endschema %}
