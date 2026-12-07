@@ -2,11 +2,11 @@
   "store": "1trtar-qv.myshopify.com",
   "note": "md5 of each file as uploaded to the v9 theme 169233023192 (see v9_spray); files v9 did not touch are as uploaded in earlier versions (v5 to v8) and carried unchanged into v9. JSON files (the template and the section groups) are uploaded minified: json.dumps(ensure_ascii=False, separators=(',', ':')). Shopify re-serialises templates when it saves them, so its own checksumMd5 for the template differs (see v9_spray.shopify_checksum_template); the section groups keep the uploaded bytes.",
   "files": {
-    "assets/hsx-pdp.css": "b641fbe4620493e462755a3cfb87fd59",
+    "assets/hsx-pdp.css": "7d87dec1af281d6071c6037b9efd1960",
     "blocks/hsx-pdp-assurance.liquid": "b1a08210283558a0946c8e2c391f9afc",
     "blocks/hsx-pdp-gifts.liquid": "25d7abda924eced0ef3ab5ffb1ed7f0c",
     "blocks/hsx-pdp-intro.liquid": "3c8bf65680752e988282cbcfb7a6a6c7",
-    "sections/hsx-before-after.liquid": "05d2f005ba93b29f7f0e9137308bdac3",
+    "sections/hsx-before-after.liquid": "6f72f8bd22a0d8236dbe0c20a1e0f5f6",
     "sections/hsx-benefits.liquid": "2805283589142d60d3adb387227b272a",
     "sections/hsx-compare.liquid": "9bdd80f12288b089cb63d906014fe3e1",
     "sections/hsx-docs.liquid": "1d2d8f469735fd0e0d7c9c551c264136",
@@ -188,13 +188,14 @@
     "files_changed": [
       "assets/hsx-pdp.css",
       "blocks/hsx-pdp-intro.liquid",
+      "sections/hsx-before-after.liquid",
+      "sections/hsx-footer-group.json (owner's live edit)",
       "sections/hsx-goal.liquid",
       "sections/hsx-guarantee.liquid",
+      "sections/hsx-header-group.json",
       "sections/hsx-offer.liquid",
       "sections/hsx-ticker.liquid",
       "snippets/hsx-rating.liquid",
-      "sections/hsx-header-group.json",
-      "sections/hsx-footer-group.json (owner's live edit)",
       "templates/product.oral-care-spray.json"
     ],
     "shopify_checksum_template": "27cb3a76c9ace804f35e461497cdf1e2",
@@ -206,6 +207,9 @@
       "Shipping Policy page": "gid://shopify/Page/162366652632 via pageUpdate(body policies.shipping_page())",
       "rollback": "build/policies_before_v9/ holds the three bodies as they stood on 2026-12-07 before v9."
     },
-    "verified": "2026-12-07, tools/verify_clean_pages.js --theme 169233023192 --spray-only --no-live at 1440 and 390 px: 2/2 passed, no JS errors. None of the wording the owner removed is visible; the offer has no delivery timeline, subscription line or urgency line; the buy box reads 'Free shipping on every order', gifts, '90-day money-back guarantee, no return needed', email; the guarantee seal reads 90; no company block in the support section; the footer carries the owner's JANNISTER block and CLOUDSAIL appears nowhere; the support email and phone each sit on one line; the announcement says free shipping on every order; no star row while the product has 0 reviews; the yellow band stays text (no logos added). v8 checks still pass (Vet Guidance card, 8 signs, goal pairs now without chips, 3 documents without status chips or dates). Negative control: the same checks against live v8 fail on every removed item. Re-run after the 09:38Z CSS upload: 2/2 passed."
+    "verified": "2026-12-07, tools/verify_clean_pages.js --theme 169233023192 --spray-only --no-live at 1440 and 390 px: 2/2 passed, no JS errors. None of the wording the owner removed is visible; the offer has no delivery timeline, subscription line or urgency line; the buy box reads 'Free shipping on every order', gifts, '90-day money-back guarantee, no return needed', email; the guarantee seal reads 90; no company block in the support section; the footer carries the owner's JANNISTER block and CLOUDSAIL appears nowhere; the support email and phone each sit on one line; the announcement says free shipping on every order; no star row while the product has 0 reviews; the yellow band stays text (no logos added). v8 checks still pass (Vet Guidance card, 8 signs, goal pairs now without chips, 3 documents without status chips or dates). Negative control: the same checks against live v8 fail on every removed item. Re-run after the 09:38Z CSS upload: 2/2 passed.",
+    "made_with_followups": [
+      "2026-12-07 10:18Z v9.1 (owner's phone screenshot): sections/hsx-before-after.liquid (chip under each photo) and assets/hsx-pdp.css (under 750px the label moves under the photo, the theme's floating back-to-top button hides). Checksums verified; Chromium at iPhone SE, 13, 14 Pro Max, 13 at 115% zoom and 1440: chips one line (two on SE), photos clear, desktop unchanged."
+    ]
   }
 }

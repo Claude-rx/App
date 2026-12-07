@@ -623,7 +623,7 @@ def page_html():
     def bafig(key, side, after=False):
         return (f'<figure class="hsx-ba__fig{" hsx-ba__fig--after" if after else ""}"><div class="hsx-media">'
                 f'{img_tag(key, 1200, "(min-width: 990px) 560px, 50vw")}<span class="hsx-ba__label">{side[0]}</span></div>'
-                f'<figcaption class="hsx-ba__cap"><strong>{side[1]}</strong>{side[2]}</figcaption></figure>')
+                f'<figcaption class="hsx-ba__cap"><span class="hsx-ba__chip" aria-hidden="true">{side[0]}</span><strong>{side[1]}</strong>{side[2]}</figcaption></figure>')
     before_after = (f'<section class="hsx hsx--paper hsx-pad"><div class="hsx-wrap">{head(ba["eyebrow"], ba["heading"])}'
                     f'<div class="hsx-ba">{bafig("before", ba["before"])}{bafig("after", ba["after"], True)}</div>'
                     f'<div class="hsx-cta" style="justify-content:center">{btn(ba["cta"])}</div></div></section>')

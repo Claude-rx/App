@@ -23,7 +23,7 @@
             {%- endif -%}
             {%- if label != blank -%}<span class="hsx-ba__label">{{ label }}</span>{%- endif -%}
           </div>
-          <figcaption class="hsx-ba__cap">{%- if title != blank -%}<strong>{{ title }}</strong>{%- endif -%}{{ text }}</figcaption>
+          <figcaption class="hsx-ba__cap">{%- if label != blank -%}<span class="hsx-ba__chip" aria-hidden="true">{{ label }}</span>{%- endif -%}{%- if title != blank -%}<strong>{{ title }}</strong>{%- endif -%}{{ text }}</figcaption>
         </figure>
       {%- endfor -%}
     </div>

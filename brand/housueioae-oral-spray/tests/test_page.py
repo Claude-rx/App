@@ -1807,6 +1807,30 @@ class V8Brief(unittest.TestCase):
         self.assertIn('<meta property="og:image" content="' + build.cdn("home_pack", 1200), PAGE)
 
 
+class V91PhoneBeforeAfter(unittest.TestCase):
+    """Owner's phone screenshot (2026-12-07): the before/after pills wrapped and covered the photos, and the theme's
+    floating back-to-top button sat on the copy. Under 750px the label moves under the photo and the button hides."""
+
+    def test_section_renders_the_label_twice_photo_and_chip(self):
+        liquid = read(os.path.join(ROOT, "theme", "sections", "hsx-before-after.liquid"))
+        self.assertIn('<span class="hsx-ba__label">{{ label }}</span>', liquid)
+        self.assertIn('<span class="hsx-ba__chip" aria-hidden="true">{{ label }}</span>', liquid)
+
+    def test_css_swaps_them_under_750px_only(self):
+        css = read(os.path.join(ROOT, "theme", "assets", "hsx-pdp.css"))
+        self.assertIn(".hsx-ba__chip{display:none}", css)
+        block = css[css.index("/* v9.1: before/after on phones"):]
+        mobile = block[block.index("@media (max-width:749px){"):]
+        for rule in (".hsx-ba__label{position:absolute!important;width:1px", ".hsx-ba__chip{display:inline-block",
+                     ".scroll-to-top-btn{display:none!important}"):
+            with self.subTest(rule=rule):
+                self.assertIn(rule, mobile)
+
+    def test_standalone_page_has_the_chips(self):
+        page = read(os.path.join(ROOT, "page", "index.html"))
+        self.assertEqual(page.count('class="hsx-ba__chip"'), 2)
+
+
 class DeployDrift(unittest.TestCase):
     """Local theme files must equal what is on the Shopify theme (see theme/DEPLOYED.json).
 

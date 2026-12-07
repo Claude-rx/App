@@ -431,6 +431,9 @@ async function sprayV9(page, r, vp) {
       feat: document.querySelectorAll('.hsx-feat').length,
       tickerItems: document.querySelectorAll('.hsx-ticker__item').length,
       // each support value (email, phone) on one line: its box is no taller than 1.5 lines
+      // v9.1: on phones the before/after label sits under the photo (chip), never over it; no floating top button
+      baChips: [...document.querySelectorAll('.hsx-ba__fig')].map(fg => { const m = fg.querySelector('.hsx-media').getBoundingClientRect(), c = fg.querySelector('.hsx-ba__chip'), l = fg.querySelector('.hsx-ba__label'); return { label: vis(l) && l.getBoundingClientRect().width > 2, chip: !!c && vis(c), below: !!c && c.getBoundingClientRect().top >= m.bottom - 1 }; }),
+      topBtn: [...document.querySelectorAll('.scroll-to-top-btn')].filter(vis).length,
       helpLines: [...(support ? support.querySelectorAll('.hsx-help__v') : [])].map(e => Math.round(e.getBoundingClientRect().height / parseFloat(getComputedStyle(e).lineHeight))),
     };
   }, V9_REMOVED.map(re => [re.source, re.flags]));
@@ -447,6 +450,10 @@ async function sprayV9(page, r, vp) {
   if (f.cloudsailAnywhere) r.fails.push('the previous company (CLOUDSAIL, Hong Kong) still shows on the page');
   if (!/Free shipping on every order/.test(f.announce)) r.fails.push(`announcement: ${f.announce.slice(0, 120)}`);
   if (!f.helpLines.length || f.helpLines.some(n => n > 1)) r.fails.push(`support email / phone wrap onto ${JSON.stringify(f.helpLines)} lines`);
+  if (vp.width < 750) {
+    if (f.baChips.length !== 2 || f.baChips.some(b => b.label || !b.chip || !b.below)) r.fails.push(`before/after labels on phones: ${JSON.stringify(f.baChips)} (expected chips under the photos)`);
+    if (f.topBtn) r.fails.push('the floating back-to-top button shows on phones, over the copy');
+  } else if (f.baChips.some(b => !b.label || b.chip)) r.fails.push(`before/after labels on desktop: ${JSON.stringify(f.baChips)} (expected on the photo)`);
   if (f.ratings) r.fails.push(`${f.ratings} star row(s) render, but the product has no reviews yet`);
   if (f.feat || !f.tickerItems) r.fails.push(`yellow band: ${f.feat} featured-logo band(s), ${f.tickerItems} ticker items (expected text until real logos are added)`);
   if (!r.fails.length) r.notes.push(`v9: removed wording gone; offer without timeline; buy box "${f.assure.slice(0, 2).join('" + "')}"; seal 90; company in footer only; no stars at 0 reviews; band stays text`);
