@@ -1562,9 +1562,9 @@ html.is-still .hand{display:none}
     body_html = f"""
 <div class="vid" aria-hidden="true">
   <img class="poster" src="{poster}" alt="">
-  <video muted playsinline webkit-playsinline autoplay loop preload="auto" disablepictureinpicture poster="{poster}"></video>
+  <video muted playsinline webkit-playsinline autoplay loop preload="auto" disablepictureinpicture poster="{poster}"
+    src="data:video/mp4;base64,{clip}"></video>
 </div>
-<script type="text/plain" id="clip">{clip}</script>
 <div class="scrim-t" aria-hidden="true"></div><div class="scrim-b" aria-hidden="true"></div>
 <div class="bar" aria-hidden="true"><i></i></div>
 <header class="top">
@@ -1583,24 +1583,26 @@ html.is-still .hand{display:none}
 (function(){
   var d=document, h=d.documentElement, v=d.querySelector('.vid video'), bar=d.querySelector('.bar i'), raf=0;
   function calm(){return h.classList.contains('is-still')||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)}
-  // The clip ships inside the page as base64; a Blob URL plays everywhere a data: URL might not (older iOS WebViews).
-  function source(){
-    var b64=(d.getElementById('clip').textContent||'').trim(), url='data:video/mp4;base64,'+b64;
-    try{ var bin=atob(b64), n=bin.length, u8=new Uint8Array(n); for(var i=0;i<n;i++){u8[i]=bin.charCodeAt(i)}
-      url=URL.createObjectURL(new Blob([u8],{type:'video/mp4'})) }catch(e){}
-    return url;
+  // The clip is the <video>'s own src (a data: URL), so it autoplays and loops even where scripts never run.
+  // A WebView that refuses data: video (some older iOS) gets the same bytes again as a Blob URL.
+  var DATA=v.getAttribute('src')||'', swapped=false;
+  function blobURL(){
+    var b64=DATA.slice(DATA.indexOf(',')+1), bin=atob(b64), n=bin.length, u8=new Uint8Array(n);
+    for(var i=0;i<n;i++){u8[i]=bin.charCodeAt(i)}
+    return URL.createObjectURL(new Blob([u8],{type:'video/mp4'}));
   }
+  function play(){ var p=v.play(); if(p&&p.catch){p.catch(function(){})} }   // autoplay refused: the poster stays, the card still works
+  v.addEventListener('error',function(){ if(swapped||calm()||!DATA){return} swapped=true; try{v.src=blobURL(); play()}catch(e){} });
   function tick(){ if(v.duration){bar.style.width=(v.currentTime/v.duration*100).toFixed(1)+'%'} raf=requestAnimationFrame(tick) }
   function start(){
-    if(calm()){return}                        // reduced motion / still render: the poster frame stays
-    v.muted=true; v.src=source();
-    var p=v.play(); if(p&&p.catch){p.catch(function(){})}   // autoplay refused: the poster stays, the card still works
+    if(calm()){ v.pause(); v.removeAttribute('src'); v.load(); return }   // reduced motion / still render: the poster frame stays
+    v.muted=true; play();
     v.addEventListener('playing',function(){h.classList.add('is-playing')});
     cancelAnimationFrame(raf); tick();
   }
   if(window.hsxEndcard.isReady()){start()}else{d.addEventListener('hsx:ready',start)}
   // Pangle may hide and show the card: pause off-screen, resume on return.
-  d.addEventListener('visibilitychange',function(){ if(!v.src){return} if(d.hidden){v.pause()}else{var p=v.play(); if(p&&p.catch){p.catch(function(){})}} });
+  d.addEventListener('visibilitychange',function(){ if(!v.src){return} if(d.hidden){v.pause()}else{play()} });
 })();
 """
     return {

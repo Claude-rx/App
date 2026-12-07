@@ -125,12 +125,12 @@ Owner's brief: "use this one with animation and CTA", with a 3.8 s, 720x1280 cli
 
 | Layer | What it does |
 |---|---|
-| The clip | Re-encoded to 576x1024 H.264 (main profile, no audio, 251 KB; `assets/vid-06-spray-clip-576.mp4`) and embedded in the HTML as base64. At `ready` it becomes a **Blob URL** (plays in WebViews where a `data:` video won't), autoplays **muted, inline and looping** (the combination every iOS and Android WebView allows) and pauses when the card is hidden. A yellow story progress bar runs along the top |
+| The clip | Re-encoded to 576x1024 H.264 (main profile, no audio, 251 KB; `assets/vid-06-spray-clip-576.mp4`) and embedded in the HTML as the `<video>`'s own `src` (a base64 `data:` URL), so **it plays even where scripts are blocked** (e.g. a sandboxed preview). If a WebView refuses `data:` video, the script replays the same bytes from a **Blob URL**. It autoplays **muted, inline and looping** (the combination every iOS and Android WebView allows) and pauses when the card is hidden. A yellow story progress bar runs along the top |
 | Poster | The clip's frame at 1.3 s (`assets/vid-06-poster.jpg`): shown until the clip plays, when autoplay is refused, with reduced motion, and in the JPG still |
 | Top | Logo, a "● 10-SEC ROUTINE" chip, **No brush. / Just spray.**, "Helps freshen dog breath in about 10 seconds a day" |
 | Bottom | **No brush · No rinse · Mint fresh** chips pop up in a row at 0.9/1.3/1.7 s (the product page's own words); **Get Fresh Breath →** pulses with a shine, and a hand taps it from 3 s; "Free standard shipping on every order · Xylitol-free" |
 
-A tap anywhere opens the product page with `mraid.open()`. The HTML is 561 KB. The verifier checks that the clip really plays (time advancing, Blob source, muted, inline), that it loops past 3.8 s, that the progress bar moves, that a tap on the video clicks out exactly once, and that with reduced motion it stays on the poster.
+A tap anywhere opens the product page with `mraid.open()`. The HTML is 471 KB. The verifier checks that the clip really plays (time advancing, embedded source, muted, inline), that it still plays with scripts blocked, that it loops past 3.8 s, that the progress bar moves, that a tap on the video clicks out exactly once, and that with reduced motion it stays on the poster.
 
 **Owner's decision (2026-12-07): the clip is used as supplied.** It shows a different bottle (white and orange, "PET ORAL CARE SPRAY", not the yellow Housueioae pack) and a foam, while the product page describes a fine mist. The owner was told and chose to keep it. Our overlay makes no cleaning, plaque or tartar claim. **Owner's second decision (same day): no product image on this card**; the video carries the product, so the overlay is copy, chips and CTA only, and more of the clip stays visible. The banned-claims test runs on this card like every other. The JPG still uses the 1.3 s frame, so the other bottle isn't in the static image.
 

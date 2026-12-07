@@ -26,7 +26,7 @@
 //      on the photo also completes, none of it clicks out; 450 ms guard; the
 //      CTA calls mraid.open; idle, the hand demos the drag but never finishes.
 //   2f. Video cards: the embedded clip autoplays muted, inline and looping from
-//      a Blob URL, the progress bar runs, a tap on it calls mraid.open once;
+//      the copy embedded in the file (Blob URL fallback), the progress bar runs, a tap on it calls mraid.open once;
 //      with reduced motion the poster frame stays.
 //   5. The JPGs are 640x1138 (9:16 within rounding), <= 10 MB: the card, and
 //      for gift cards a second still with the gift sheet open.
@@ -354,10 +354,10 @@ const MOCK = state => `
       await page.waitForTimeout(1600);
       const a = await page.evaluate(() => { const v = document.querySelector('video');
         return { paused: v.paused, muted: v.muted, loop: v.loop, inline: v.playsInline, t: v.currentTime, rs: v.readyState,
-                 blob: v.src.startsWith('blob:'), bar: parseFloat(document.querySelector('.bar i').style.width) || 0, opened: window.__opened.length }; });
+                 embedded: /^(data:video\/mp4|blob:)/.test(v.currentSrc), bar: parseFloat(document.querySelector('.bar i').style.width) || 0, opened: window.__opened.length }; });
       if (a.paused || a.t < .4 || a.rs < 2) fail(dir, `the clip is not playing: ${JSON.stringify(a)}`);
       if (!a.muted || !a.loop || !a.inline) fail(dir, `the clip must be muted, looping and inline: ${JSON.stringify(a)}`);
-      if (!a.blob) fail(dir, 'the clip should play from a Blob URL built from the embedded base64');
+      if (!a.embedded) fail(dir, 'the clip should play from the copy embedded in the file');
       if (a.bar <= 0) fail(dir, 'the progress bar does not move');
       if (a.opened) fail(dir, 'the card clicked out by itself');
       await page.waitForTimeout(3200); // past the 3.8 s end: it loops
@@ -366,8 +366,19 @@ const MOCK = state => `
       await page.touchscreen.tap(195, 420);
       const opened = await page.evaluate(() => window.__opened);
       if (opened.length !== 1 || opened[0] !== landing) fail(dir, `tap on the video: mraid.open calls = ${JSON.stringify(opened)}`);
-      if (failures === before) console.log(`  ok  video: autoplays muted inline from a Blob URL (t=${a.t.toFixed(2)} s), progress bar ${a.bar.toFixed(0)}%, loops, tap -> mraid.open x1`);
+      if (failures === before) console.log(`  ok  video: autoplays muted inline from the embedded clip (t=${a.t.toFixed(2)} s), progress bar ${a.bar.toFixed(0)}%, loops, tap -> mraid.open x1`);
       await ctx.close();
+      // scripts blocked (a sandboxed preview): the clip still autoplays and loops from the file
+      const ctx3 = await browser.newContext({ viewport: { width: 390, height: 844 }, javaScriptEnabled: false });
+      const p3 = await ctx3.newPage();
+      await p3.goto(url, { waitUntil: 'load' });
+      await p3.waitForTimeout(1600);
+      const shot1 = await p3.screenshot({ clip: { x: 0, y: 300, width: 390, height: 200 } });
+      await p3.waitForTimeout(700);
+      const shot2 = await p3.screenshot({ clip: { x: 0, y: 300, width: 390, height: 200 } });
+      if (shot1.equals(shot2)) fail(dir, 'with scripts blocked the clip does not play');
+      else console.log('  ok  scripts blocked -> the clip still autoplays from the file');
+      await ctx3.close();
       // reduced motion: the clip does not start, the poster frame and CTA stay
       const ctx2 = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
       const p2 = await ctx2.newPage();

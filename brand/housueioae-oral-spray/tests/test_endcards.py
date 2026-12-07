@@ -218,9 +218,8 @@ class EndcardFiles(unittest.TestCase):
                 for attr in ("muted", "playsinline", "webkit-playsinline", "autoplay", "loop", 'poster="data:image/jpeg;base64,'):
                     self.assertIn(attr, tag)
                 self.assertNotIn("controls", tag)
-                self.assertNotIn(" src=", tag)                      # the source is set from the embedded clip, at ready
-                self.assertRegex(src, r'<script type="text/plain" id="clip">[A-Za-z0-9+/=]{1000,}</script>')
-                self.assertIn("URL.createObjectURL(new Blob(", src)  # Blob URL for older iOS WebViews
+                self.assertRegex(tag, r'\ssrc="data:video/mp4;base64,[A-Za-z0-9+/=]{1000,}"')  # the clip is inside the file and plays without scripts
+                self.assertIn("URL.createObjectURL(new Blob(", src)  # fallback for WebViews that refuse data: video
                 self.assertIn("prefers-reduced-motion", src)
                 c = B.CARDS[d.name[:2]]()
                 with Image.open(B.ASSETS / B.POSTER_06) as im:
