@@ -347,6 +347,14 @@ class EndcardFiles(unittest.TestCase):
                     self.assertIn(f'aria-label="{r["stars"]} out of 5 stars from this reviewer"', src)  # the reviewer's real stars
                     self.assertIn(r, cmod.REVIEWS)
 
+    def test_people_holding_the_product_are_not_vets(self):
+        """A person holding the bottle is a dog parent, never a vet or a clinic (FTC 16 CFR 255; CLAIMS-CHECKLIST "Vet authority")."""
+        d = next(d for d in CARD_DIRS if d.name.startswith("10"))
+        text = visible_text(self._html(d).read_text())
+        self.assertNotRegex(text, r"(?i)\bvet|veterinar|clinic|doctor|dvm|healthy")
+        doc = B.card_10.__doc__
+        self.assertIn("regenerated at home", doc)
+
     def test_build_is_reproducible(self):
         for d in CARD_DIRS:
             with self.subTest(card=d.name):
