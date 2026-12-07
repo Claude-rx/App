@@ -9,10 +9,10 @@ Seven end cards, each testing a different **concept, angle, title, CTA, image an
 | 03 | **The product, hands on: tap to spray.** The real bottle on a dark stage. Each tap sprays it, clears the bad-breath cloud and reveals what's inside (green tea, Lactobacillus ferment, mint) | Tap the bottle. Spray the stink away. → Kissable breath in 10 seconds. | 1 bottle, $29.99, about $1.00 a day, plus the free No-Fight Spray Method guide (included with every order) | Get My Bottle → Get It + Free Guide | **Approved** |
 | 04 | **Brush vs spray: the 10-second switch.** The persona's core pain, the nightly toothbrush wrestling match, as a fight-poster **versus slider** over the store's own photos. Drag the VS divider (or tap the photo): the scoreboard flips row by row, a "FIGHT'S OVER!" stamp lands and the Autopilot toggle switches on | Still wrestling a toothbrush every night? → The brush fight is over. | **Subscribe & save 20%**: 1 bottle $23.99, about $0.80 a day, delivered every 30 days, skip or cancel anytime (or $29.99 one time), plus the free No-Fight Spray Method guide | Switch & Save 20% → End the Brush Fight | **Approved** |
 | 05 | **Simple promise.** In the format of the owner's reference (`theloadedteashop_mermaid_..._v4`): logo, a 2-line headline, the real bottle and carton with mint and green-tea leaves, a mint mist puffing from the nozzle, a rotating **90-DAY MONEY-BACK GUARANTEE** seal, a **FREE SHIPPING** sticker, sparkles and a shining button. **No price**, no game: the whole card is one link | Fresh Breath, No Brushing | **No price.** Free standard shipping + 90-day money-back guarantee | Shop Now | **Built, waiting for approval. HOLD: don't run until the 90-day refund policy is live** (`check_live_claims.py`) |
-| 06 | Free gifts (No-Fight Spray Method, Kiss Test Tracker, Vet-Visit Ready Card) | planned | gifts by bundle | planned | not started |
-| 07 | Senior dog / the dental-bill fear | planned | planned | planned | not started |
+| 06 | **The owner's video + our brand.** The owner's 3.8 s clip (golden retriever, lip lifted, spray, foam) loops full screen, muted, with a story progress bar. On top: the logo, a headline, three benefit chips popping in turn, a shining CTA and a tapping hand. **No product image** (owner's call: the clip carries it). **No price** | No brush. Just spray. | No price. Free standard shipping (live) | Get Fresh Breath | **Built, waiting for approval** |
+| 07 | Free gifts (No-Fight Spray Method, Kiss Test Tracker, Vet-Visit Ready Card), or senior dog / the dental-bill fear | planned | planned | planned | not started |
 
-Rows 06 and 07 are the plan. The "know the signs + what vets say" idea first planned for 05 is in the backlog. Each one changes when the owner reviews the card before it.
+Row 07 is the plan. The "know the signs + what vets say" idea first planned for 05 is in the backlog. Each one changes when the owner reviews the card before it.
 
 ## Files per card
 
@@ -118,6 +118,21 @@ A tap anywhere opens the product page with `mraid.open()`. There is no interacti
 - **Free shipping: live.** The store's delivery profile charges US Standard **$0.00** (Express is $5.97, so the fine print says "free *standard* shipping"). Checked in the Shopify admin on 2026-12-07.
 - **90-day money-back guarantee: not live yet.** The published refund policy (updated Nov 30, 2026) says "Our standard policy does not offer change-of-mind returns". The 90-day guarantee is in the v9 refund policy (`build/policies.py`, `shopPolicyUpdate REFUND_POLICY`), which is waiting for the owner's go-ahead. **Don't upload card 05 to Pangle until that policy is published.** An ad may only promise what the store honours, and Pangle's review compares the ad with the landing page and policies. `python3 ads/pangle-endcards/check_live_claims.py` reads the live refund policy and prints **HOLD** or **OK** (exit 1 or 0).
 - Every other card still may not say "free shipping" or "guarantee". A card unlocks those words only by declaring the claim (`"claims": ("free_shipping", "guarantee_90")`). `test_declared_claims_are_backed` checks that each declared claim is sourced in `build/content.py` and `build/policies.py`, that the fine print states the terms, and that the card is listed as on hold until the policy is live.
+
+## Card 06: the owner's video, with our animation and CTA
+
+Owner's brief: "use this one with animation and CTA", with a 3.8 s, 720x1280 clip: a golden retriever's lip lifted, a spray, a thick foam on the teeth that melts away.
+
+| Layer | What it does |
+|---|---|
+| The clip | Re-encoded to 576x1024 H.264 (main profile, no audio, 251 KB; `assets/vid-06-spray-clip-576.mp4`) and embedded in the HTML as base64. At `ready` it becomes a **Blob URL** (plays in WebViews where a `data:` video won't), autoplays **muted, inline and looping** (the combination every iOS and Android WebView allows) and pauses when the card is hidden. A yellow story progress bar runs along the top |
+| Poster | The clip's frame at 1.3 s (`assets/vid-06-poster.jpg`): shown until the clip plays, when autoplay is refused, with reduced motion, and in the JPG still |
+| Top | Logo, a "● 10-SEC ROUTINE" chip, **No brush. / Just spray.**, "Helps freshen dog breath in about 10 seconds a day" |
+| Bottom | **No brush · No rinse · Mint fresh** chips pop up in a row at 0.9/1.3/1.7 s (the product page's own words); **Get Fresh Breath →** pulses with a shine, and a hand taps it from 3 s; "Free standard shipping on every order · Xylitol-free" |
+
+A tap anywhere opens the product page with `mraid.open()`. The HTML is 561 KB. The verifier checks that the clip really plays (time advancing, Blob source, muted, inline), that it loops past 3.8 s, that the progress bar moves, that a tap on the video clicks out exactly once, and that with reduced motion it stays on the poster.
+
+**Owner's decision (2026-12-07): the clip is used as supplied.** It shows a different bottle (white and orange, "PET ORAL CARE SPRAY", not the yellow Housueioae pack) and a foam, while the product page describes a fine mist. The owner was told and chose to keep it. Our overlay makes no cleaning, plaque or tartar claim. **Owner's second decision (same day): no product image on this card**; the video carries the product, so the overlay is copy, chips and CTA only, and more of the clip stays visible. The banned-claims test runs on this card like every other. The JPG still uses the 1.3 s frame, so the other bottle isn't in the static image.
 
 ## Pangle specs and how each is met
 

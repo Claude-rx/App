@@ -25,6 +25,9 @@
 //      flips the 3 scoreboard rows one by one and completes on release, a tap
 //      on the photo also completes, none of it clicks out; 450 ms guard; the
 //      CTA calls mraid.open; idle, the hand demos the drag but never finishes.
+//   2f. Video cards: the embedded clip autoplays muted, inline and looping from
+//      a Blob URL, the progress bar runs, a tap on it calls mraid.open once;
+//      with reduced motion the poster frame stays.
 //   5. The JPGs are 640x1138 (9:16 within rounding), <= 10 MB: the card, and
 //      for gift cards a second still with the gift sheet open.
 const { chromium } = require('playwright');
@@ -81,7 +84,7 @@ const MOCK = state => `
       await page.tap('h1', { force: true }); // double tap, must be ignored
       const opened = await page.evaluate(() => window.__opened);
       if (opened.length !== 1 || opened[0] !== landing) fail(dir, `headline tap: mraid.open calls = ${JSON.stringify(opened)}`);
-      const stray = reqs.filter(u => !/\/mraid\.js$/.test(u));
+      const stray = reqs.filter(u => !/\/mraid\.js$/.test(u) && !u.startsWith('blob:')); // blob: = the page's own embedded clip, not the network
       if (stray.length) fail(dir, `external requests: ${stray.join(', ')}`);
       console.log(`  ok  loading->ready, headline tap -> mraid.open x${opened.length}`);
       await ctx.close();
@@ -339,6 +342,42 @@ const MOCK = state => `
         flips: document.querySelectorAll('.score li.on').length, offer: getComputedStyle(document.querySelector('.ticket')).visibility, opened: window.__opened.length }));
       if (idle.won || !idle.nudge || idle.flips || idle.opened || idle.offer !== 'visible' || minPos > 75) fail(dir, `idle versus card: ${JSON.stringify(idle)} minPos=${minPos}`);
       else console.log(`  ok  idle 5 s -> ghost drag demo (divider to ${Math.round(minPos)}%), never completes, offer + CTA on screen, no click-out`);
+      await ctx2.close();
+    }
+    // 2f. video cards: the embedded clip autoplays muted and loops, the progress bar runs, a tap on the video clicks out once
+    if (src.includes('<video')) {
+      const before = failures;
+      const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+      const page = await ctx.newPage();
+      await page.addInitScript(MOCK('default'));
+      await page.goto(url, { waitUntil: 'load' });
+      await page.waitForTimeout(1600);
+      const a = await page.evaluate(() => { const v = document.querySelector('video');
+        return { paused: v.paused, muted: v.muted, loop: v.loop, inline: v.playsInline, t: v.currentTime, rs: v.readyState,
+                 blob: v.src.startsWith('blob:'), bar: parseFloat(document.querySelector('.bar i').style.width) || 0, opened: window.__opened.length }; });
+      if (a.paused || a.t < .4 || a.rs < 2) fail(dir, `the clip is not playing: ${JSON.stringify(a)}`);
+      if (!a.muted || !a.loop || !a.inline) fail(dir, `the clip must be muted, looping and inline: ${JSON.stringify(a)}`);
+      if (!a.blob) fail(dir, 'the clip should play from a Blob URL built from the embedded base64');
+      if (a.bar <= 0) fail(dir, 'the progress bar does not move');
+      if (a.opened) fail(dir, 'the card clicked out by itself');
+      await page.waitForTimeout(3200); // past the 3.8 s end: it loops
+      const b = await page.evaluate(() => { const v = document.querySelector('video'); return { paused: v.paused, t: v.currentTime }; });
+      if (b.paused) fail(dir, `the clip stopped instead of looping: ${JSON.stringify(b)}`);
+      await page.touchscreen.tap(195, 420);
+      const opened = await page.evaluate(() => window.__opened);
+      if (opened.length !== 1 || opened[0] !== landing) fail(dir, `tap on the video: mraid.open calls = ${JSON.stringify(opened)}`);
+      if (failures === before) console.log(`  ok  video: autoplays muted inline from a Blob URL (t=${a.t.toFixed(2)} s), progress bar ${a.bar.toFixed(0)}%, loops, tap -> mraid.open x1`);
+      await ctx.close();
+      // reduced motion: the clip does not start, the poster frame and CTA stay
+      const ctx2 = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
+      const p2 = await ctx2.newPage();
+      await p2.addInitScript(MOCK('default'));
+      await p2.goto(url, { waitUntil: 'load' });
+      await p2.waitForTimeout(800);
+      const c = await p2.evaluate(() => ({ src: document.querySelector('video').getAttribute('src'),
+        poster: getComputedStyle(document.querySelector('.vid .poster')).display }));
+      if (c.src || c.poster === 'none') fail(dir, `reduced motion should keep the poster: ${JSON.stringify(c)}`);
+      else console.log('  ok  reduced motion -> no autoplay, poster frame + CTA');
       await ctx2.close();
     }
     // 3. no MRAID, fallback

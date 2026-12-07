@@ -207,6 +207,25 @@ class EndcardFiles(unittest.TestCase):
         self.assertFalse(G.guarantee_is_live(today))
         self.assertEqual(G.HOLD_CARDS, sorted(f"{d.name}" for d in CARD_DIRS if d.name[:2] in HOLD_UNTIL_POLICY_LIVE))
 
+    def test_video_cards_are_autoplay_safe(self):
+        """A video end card plays muted, inline and looping in any WebView, with the clip inside the file."""
+        for d in CARD_DIRS:
+            src = self._html(d).read_text()
+            if "<video" not in src:
+                continue
+            with self.subTest(card=d.name):
+                tag = re.search(r"<video\b[^>]*>", src).group(0)
+                for attr in ("muted", "playsinline", "webkit-playsinline", "autoplay", "loop", 'poster="data:image/jpeg;base64,'):
+                    self.assertIn(attr, tag)
+                self.assertNotIn("controls", tag)
+                self.assertNotIn(" src=", tag)                      # the source is set from the embedded clip, at ready
+                self.assertRegex(src, r'<script type="text/plain" id="clip">[A-Za-z0-9+/=]{1000,}</script>')
+                self.assertIn("URL.createObjectURL(new Blob(", src)  # Blob URL for older iOS WebViews
+                self.assertIn("prefers-reduced-motion", src)
+                c = B.CARDS[d.name[:2]]()
+                with Image.open(B.ASSETS / B.POSTER_06) as im:
+                    self.assertAlmostEqual(im.width / im.height, 9 / 16, delta=0.01)
+
     def test_interactions_never_click_out_by_themselves(self):
         for d in CARD_DIRS:
             src = self._html(d).read_text()

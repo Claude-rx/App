@@ -1486,7 +1486,138 @@ h1 em{color:var(--r);display:block}
     }
 
 
-CARDS = {"01": card_01, "02": card_02, "03": card_03, "04": card_04, "05": card_05}
+VIDEO_06 = "vid-06-spray-clip-576.mp4"   # the owner's clip, re-encoded 576x1024 H.264 main, no audio (see README)
+POSTER_06 = "vid-06-poster.jpg"           # its frame at 1.3 s (foam, no bottle): shown until the clip plays, and when it can't
+
+
+def card_06() -> dict:
+    """The owner's video, with our brand, animation and CTA on top.
+
+    Owner's brief: "use this one with animation and CTA" (a 3.8 s 9:16 clip:
+    a golden retriever's lip lifted, the spray, foam on the teeth). The clip
+    loops full-bleed and muted (autoplay-safe in every WebView), with a story
+    progress bar on top. Over it: the logo, a headline, and at the bottom
+    three benefit chips popping in turn (No brush / No rinse / Mint fresh,
+    the product page's own wording), a shining "Get Fresh Breath" CTA and a
+    tapping hand. The whole card is one
+    link. No price; free standard shipping (live) is the only promise.
+
+    Owner's decisions (2026-12-07): no product image on this card, the
+    clip carries it. The clip is used as supplied, with its
+    white/orange "PET ORAL CARE SPRAY" bottle and the foam effect. Our copy
+    makes no cleaning, plaque or tartar claim (the banned-claims test runs on
+    it like every card).
+    """
+    import base64 as _b64
+    clip = _b64.b64encode((ASSETS / VIDEO_06).read_bytes()).decode()
+    poster = "data:image/jpeg;base64," + _b64.b64encode((ASSETS / POSTER_06).read_bytes()).decode()
+    css = """
+.stage{background:var(--ink);color:#fff;padding:0}
+.vid{position:absolute;inset:0;overflow:hidden;background:#2b2520}
+.vid video,.vid .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.vid .poster{z-index:0}.vid video{z-index:1}
+.scrim-t{position:absolute;left:0;right:0;top:0;height:34%;background:linear-gradient(rgba(26,26,26,.82),rgba(26,26,26,.45) 55%,transparent);z-index:2;pointer-events:none}
+.scrim-b{position:absolute;left:0;right:0;bottom:0;height:46%;background:linear-gradient(transparent,rgba(26,26,26,.55) 30%,rgba(26,26,26,.92) 72%);z-index:2;pointer-events:none}
+.top,.bottom,.bar{position:absolute;left:calc(var(--u)*5);right:calc(var(--u)*5);z-index:3}
+.bar{top:calc(var(--u)*3);height:calc(var(--u)*1);border-radius:999px;background:rgba(255,255,255,.3);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--y);border-radius:999px}
+.top{top:calc(var(--u)*7);text-align:center}
+.t-row{display:flex;align-items:center;justify-content:space-between}
+.logo{display:inline-block;background:var(--paper);border-radius:999px;padding:calc(var(--u)*1.2) calc(var(--u)*3);
+  animation:hsx-drop .6s cubic-bezier(.2,1.5,.4,1) both}
+.logo svg{display:block;height:calc(var(--u)*5);width:auto}
+.live{display:flex;align-items:center;gap:calc(var(--u)*1.4);background:rgba(26,26,26,.6);border:calc(var(--u)*.4) solid rgba(255,255,255,.5);
+  border-radius:999px;padding:calc(var(--u)*1.1) calc(var(--u)*2.4);font:800 calc(var(--u)*2.7)/1 'Poppins';letter-spacing:.08em;text-transform:uppercase}
+.live b{width:calc(var(--u)*2);height:calc(var(--u)*2);border-radius:50%;background:var(--r);animation:hsx-blink 1.2s ease-in-out infinite}
+@keyframes hsx-blink{50%{opacity:.25}}
+@keyframes hsx-drop{from{transform:translateY(calc(var(--u)*-16));opacity:0}to{transform:none;opacity:1}}
+h1{font:800 calc(var(--u)*10.4)/1 'Poppins';letter-spacing:-.04em;margin-top:calc(var(--u)*4);
+  text-shadow:0 calc(var(--u)*.5) calc(var(--u)*2.4) rgba(0,0,0,.55);animation:hsx-pop .6s .15s cubic-bezier(.2,1.6,.4,1) both}
+h1 em{color:var(--y);display:block}
+.sub{margin-top:calc(var(--u)*2);font:700 calc(var(--u)*3.5)/1.3 'Poppins';text-shadow:0 calc(var(--u)*.3) calc(var(--u)*1.6) rgba(0,0,0,.7);
+  animation:hsx-pop .6s .3s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes hsx-pop{from{transform:translateY(calc(var(--u)*6)) scale(.92);opacity:0}to{transform:none;opacity:1}}
+.bottom{bottom:max(calc(var(--u)*5),env(safe-area-inset-bottom))}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:calc(var(--u)*1.8);margin-bottom:calc(var(--u)*5)}
+.chips li{list-style:none;display:flex;align-items:center;gap:calc(var(--u)*1.6);background:#fff;color:var(--ink);border:calc(var(--u)*.5) solid var(--ink);
+  border-radius:999px;padding:calc(var(--u)*1.2) calc(var(--u)*2.4) calc(var(--u)*1.2) calc(var(--u)*1.2);font:800 calc(var(--u)*3.3)/1 'Poppins';
+  box-shadow:calc(var(--u)*.7) calc(var(--u)*.7) 0 var(--y);opacity:0;animation:hsx-chip .5s cubic-bezier(.2,1.7,.4,1) forwards}
+.chips li:nth-child(1){animation-delay:.9s}.chips li:nth-child(2){animation-delay:1.3s}.chips li:nth-child(3){animation-delay:1.7s}
+.chips svg{width:calc(var(--u)*5);height:calc(var(--u)*5);flex:none}
+html.is-still .chips li{opacity:1}
+@keyframes hsx-chip{from{opacity:0;transform:translateY(calc(var(--u)*6)) scale(.8)}to{opacity:1;transform:none}}
+.cta{position:relative;overflow:visible;animation:hsx-pulse 2.2s ease-in-out 2.4s infinite,hsx-pop .6s .5s cubic-bezier(.2,1.6,.4,1) both}
+.cta .shine{position:absolute;inset:0;border-radius:999px;overflow:hidden;pointer-events:none}
+.cta .shine:after{content:'';position:absolute;top:-20%;bottom:-20%;width:30%;left:-40%;transform:skewX(-20deg);
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.85),transparent);animation:hsx-shine 2.4s ease-in-out 1.2s infinite}
+@keyframes hsx-shine{0%{left:-40%}40%,100%{left:120%}}
+.cta .hand{position:absolute;right:calc(var(--u)*8);top:calc(var(--u)*5);width:calc(var(--u)*13);height:calc(var(--u)*13);pointer-events:none;
+  opacity:0;animation:hsx-tap 1.6s ease-in-out 3s infinite}
+@keyframes hsx-tap{0%{opacity:0;transform:translate(calc(var(--u)*4),calc(var(--u)*4))}25%{opacity:1;transform:none}40%{transform:scale(.85)}55%{transform:none;opacity:1}100%{opacity:0}}
+html.is-still .hand{display:none}
+.fine{margin-top:calc(var(--u)*2.6);text-align:center;font:600 calc(var(--u)*2.9)/1.4 'Poppins';color:#e8e1d3}
+.fine b{color:var(--y)}
+"""
+    chips = "".join(f"<li>{ICON_OK}{t}</li>" for t in ("No brush", "No rinse", "Mint fresh"))
+    body_html = f"""
+<div class="vid" aria-hidden="true">
+  <img class="poster" src="{poster}" alt="">
+  <video muted playsinline webkit-playsinline autoplay loop preload="auto" disablepictureinpicture poster="{poster}"></video>
+</div>
+<script type="text/plain" id="clip">{clip}</script>
+<div class="scrim-t" aria-hidden="true"></div><div class="scrim-b" aria-hidden="true"></div>
+<div class="bar" aria-hidden="true"><i></i></div>
+<header class="top">
+  <div class="t-row"><div class="logo" aria-label="Housueioae">{logo_svg()}</div><span class="live"><b></b>10-sec routine</span></div>
+  <h1>No brush. <em>Just spray.</em></h1>
+  <p class="sub">Helps freshen dog breath<br>in about 10 seconds a day</p>
+</header>
+<footer class="bottom">
+  <ul class="chips" aria-label="Why dog parents switch">{chips}</ul>
+  <button class="cta" type="button"><span class="shine" aria-hidden="true"></span>Get Fresh Breath {ARROW}
+    <svg class="hand" viewBox="0 0 48 48" aria-hidden="true"><path d="M18 26V9a3.5 3.5 0 0 1 7 0v11l11.5 2.2c2.6.5 4.2 3 3.6 5.5L38 38c-.7 3-3.3 5-6.4 5H24c-2 0-3.9-.9-5.1-2.5L10.6 30a3.3 3.3 0 0 1 5-4.3z" fill="#fff" stroke="#1A1A1A" stroke-width="3" stroke-linejoin="round"/></svg></button>
+  <p class="fine"><b>Free standard shipping</b> on every order &middot; Xylitol-free</p>
+</footer>
+"""
+    js = """
+(function(){
+  var d=document, h=d.documentElement, v=d.querySelector('.vid video'), bar=d.querySelector('.bar i'), raf=0;
+  function calm(){return h.classList.contains('is-still')||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)}
+  // The clip ships inside the page as base64; a Blob URL plays everywhere a data: URL might not (older iOS WebViews).
+  function source(){
+    var b64=(d.getElementById('clip').textContent||'').trim(), url='data:video/mp4;base64,'+b64;
+    try{ var bin=atob(b64), n=bin.length, u8=new Uint8Array(n); for(var i=0;i<n;i++){u8[i]=bin.charCodeAt(i)}
+      url=URL.createObjectURL(new Blob([u8],{type:'video/mp4'})) }catch(e){}
+    return url;
+  }
+  function tick(){ if(v.duration){bar.style.width=(v.currentTime/v.duration*100).toFixed(1)+'%'} raf=requestAnimationFrame(tick) }
+  function start(){
+    if(calm()){return}                        // reduced motion / still render: the poster frame stays
+    v.muted=true; v.src=source();
+    var p=v.play(); if(p&&p.catch){p.catch(function(){})}   // autoplay refused: the poster stays, the card still works
+    v.addEventListener('playing',function(){h.classList.add('is-playing')});
+    cancelAnimationFrame(raf); tick();
+  }
+  if(window.hsxEndcard.isReady()){start()}else{d.addEventListener('hsx:ready',start)}
+  // Pangle may hide and show the card: pause off-screen, resume on return.
+  d.addEventListener('visibilitychange',function(){ if(!v.src){return} if(d.hidden){v.pause()}else{var p=v.play(); if(p&&p.catch){p.catch(function(){})}} });
+})();
+"""
+    return {
+        "id": "06",
+        "slug": "video-spray",
+        "title": "No brush. Just spray.",
+        "bundle": None,
+        "no_price": True,
+        "claims": ("free_shipping",),
+        "stills": "base",
+        "css": css,
+        "body": body_html,
+        "js": js,
+    }
+
+
+CARDS = {"01": card_01, "02": card_02, "03": card_03, "04": card_04, "05": card_05, "06": card_06}
 
 
 def render(c: dict) -> str:
