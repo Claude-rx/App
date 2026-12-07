@@ -1809,7 +1809,137 @@ html.is-still .steps li:nth-child(2){background:var(--y);transform:scale(1.08);b
     }
 
 
-CARDS = {"01": card_01, "02": card_02, "03": card_03, "04": card_04, "05": card_05, "06": card_06, "07": card_07, "08": card_08}
+def _store_content():
+    """build/content.py: the product page's own copy and its category-review bank (one source of truth)."""
+    import importlib.util as _iu
+    spec = _iu.spec_from_file_location("hsx_content", HERE.parent.parent / "build" / "content.py")
+    mod = _iu.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+# The product page's slide 11 picks: index into content.REVIEWS and a word-for-word excerpt ("…" marks a cut).
+REVIEW_PICKS_09 = (
+    (0, "…my dog actually lets me spray it directly into his mouth without a fuss… I can finally enjoy close-up snuggles again without holding my breath!",
+     "without a fuss"),
+    (3, "Took my dog about 3 days to get used to this spray. Now she let's me spray her teeth no problem. She likes the taste and it helps her bad breath.",
+     "no problem"),
+    (8, "Great support between dentals. I use it right before their dinner so they associate it with happiness…",
+     "associate it with happiness"),
+)
+
+
+def review_picks_09():
+    C = _store_content()
+    out = []
+    for i, excerpt, mark in REVIEW_PICKS_09:
+        r = C.REVIEWS[i]
+        for part in excerpt.strip("…").split("…"):  # every excerpt is verbatim from the stored review
+            assert part.strip() in r["quote"], (part, r["quote"])
+        assert mark in excerpt
+        out.append((r, excerpt, mark))
+    return out
+
+
+def stars_svg(n: int) -> str:
+    star = "M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"
+    return "".join(f'<svg viewBox="0 0 24 24" class="st{"" if k < n else " off"}" aria-hidden="true"><path d="{star}"/></svg>' for k in range(5))
+
+
+LAUREL = ('<svg viewBox="0 0 40 80" aria-hidden="true"><g fill="none" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round">'
+          '<path d="M30 76C12 62 8 38 18 8"/><path d="M14 22c-6-2-9-7-8-12 6 1 9 6 8 12zM12 36c-7-1-10-6-10-11 6 0 10 5 10 11zM13 50c-7 0-11-4-12-10 7-1 11 4 12 10zM18 63c-6 1-11-2-13-8 6-2 11 2 13 8z"/>'
+          '<path d="M18 22c4-4 9-5 12-3-2 5-7 6-12 3zM17 37c4-4 9-5 12-2-3 5-8 5-12 2zM19 51c4-3 9-3 12 0-3 4-8 4-12 0z"/></g></svg>')
+
+
+def card_09() -> dict:
+    """Why dog parents switch: real category reviews, word for word, each naming its product.
+
+    Owner's brief: "another one with review concept", with the product page's
+    slide 11 as the reference. Housueioae has no reviews of its own yet (0
+    orders), so, like the slide and section 16 of the product page, the card
+    quotes real Amazon and Chewy reviews of OTHER brands' daily sprays, word
+    for word ("…" marks a cut), each with its reviewer's real stars, platform,
+    year and the product it reviews, under the eyebrow "Real reviews of
+    daily dental sprays", and the fine print says they're not of Housueioae.
+    Quotes come from build/content.py REVIEWS (sources in
+    research/review-sources.csv); a test checks every excerpt.
+
+    Motion: the three cards drop in one after another, a yellow highlighter
+    sweeps the key phrase in each, then the cards glow in turn (loop).
+    No price; free standard shipping (live).
+    """
+    picks = review_picks_09()
+    css = """
+.stage{background:var(--y);padding:calc(var(--u)*5) calc(var(--u)*5.5) 0}
+.top{display:flex;align-items:center;justify-content:space-between;gap:calc(var(--u)*3)}
+.logo{width:calc(var(--u)*30);background:var(--cream);border:calc(var(--u)*.5) solid var(--ink);border-radius:999px;padding:calc(var(--u)*1.2) calc(var(--u)*2.4)}
+.logo svg{width:100%;height:auto;display:block}
+.laurel{display:flex;align-items:center;gap:calc(var(--u)*.6)}
+.laurel svg{width:calc(var(--u)*4.6);height:auto}.laurel svg+span+svg{transform:scaleX(-1)}
+.laurel span{font:800 calc(var(--u)*2.7)/1.15 'Poppins';letter-spacing:.08em;text-align:center}
+.eb{margin-top:calc(var(--u)*3.2);font:800 calc(var(--u)*3.2)/1 'Poppins';letter-spacing:.12em;text-transform:uppercase}
+h1{margin-top:calc(var(--u)*1.8);font:800 calc(var(--u)*7.4)/1.02 'Poppins';letter-spacing:-.04em;animation:hsx-rise .6s .1s both}
+.revs{margin-top:calc(var(--u)*3);display:grid;gap:calc(var(--u)*2.4)}
+.rev{background:#fff;border:calc(var(--u)*.6) solid var(--ink);border-radius:calc(var(--u)*4);padding:calc(var(--u)*2.4) calc(var(--u)*3.4);
+  box-shadow:calc(var(--u)*1.1) calc(var(--u)*1.1) 0 var(--ink);animation:hsx-drop .55s cubic-bezier(.2,1.5,.4,1) both,hsx-glow 7.2s ease-in-out infinite}
+.rev:nth-child(1){animation-delay:.5s,3.2s}.rev:nth-child(2){animation-delay:1.1s,5.6s}.rev:nth-child(3){animation-delay:1.7s,8s}
+@keyframes hsx-drop{from{opacity:0;transform:translateY(calc(var(--u)*-8)) rotate(-2deg)}to{opacity:1;transform:none}}
+@keyframes hsx-glow{0%,100%{box-shadow:calc(var(--u)*1.1) calc(var(--u)*1.1) 0 var(--ink)}8%,24%{box-shadow:calc(var(--u)*1.1) calc(var(--u)*1.1) 0 var(--ink),0 0 0 calc(var(--u)*1.4) rgba(255,255,255,.7)}33%{box-shadow:calc(var(--u)*1.1) calc(var(--u)*1.1) 0 var(--ink)}}
+.rev .meta{display:flex;align-items:center;justify-content:space-between}
+.stars{display:flex;gap:calc(var(--u)*.6)}
+.st{width:calc(var(--u)*4);height:calc(var(--u)*4);fill:var(--y)}.st.off{fill:#ddd6c7}
+.rev .src{font:700 calc(var(--u)*2.8)/1 'Poppins';color:var(--muted)}
+.rev q{display:block;margin-top:calc(var(--u)*1.3);font:700 calc(var(--u)*3.3)/1.25 'Poppins';letter-spacing:-.01em;quotes:'\\201C' '\\201D'}
+.rev mark{background:linear-gradient(transparent 58%,var(--y) 58%,var(--y) 92%,transparent 92%) no-repeat 0 0/0 100%;color:inherit;
+  animation:hsx-mark .7s ease-out both}
+.rev:nth-child(1) mark{animation-delay:1.2s}.rev:nth-child(2) mark{animation-delay:1.8s}.rev:nth-child(3) mark{animation-delay:2.4s}
+@keyframes hsx-mark{to{background-size:100% 100%}}
+html.is-still .rev mark{background-size:100% 100%}
+.rev .who{margin-top:calc(var(--u)*1);font:700 calc(var(--u)*2.6)/1.25 'Poppins';color:var(--muted)}
+.bottom{margin-top:auto;padding-top:calc(var(--u)*2.4);padding-bottom:max(calc(var(--u)*4),env(safe-area-inset-bottom))}
+.cta{background:var(--ink);color:var(--y);border-color:var(--ink);box-shadow:calc(var(--u)*1) calc(var(--u)*1) 0 #fff;position:relative;overflow:hidden;
+  animation:hsx-pulse 2.2s ease-in-out 2.6s infinite,hsx-rise .6s .4s both}
+.cta:after{content:'';position:absolute;top:-20%;bottom:-20%;width:30%;left:-40%;transform:skewX(-20deg);
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.4),transparent);animation:hsx-shine 2.4s ease-in-out 2.2s infinite}
+@keyframes hsx-shine{0%{left:-40%}40%,100%{left:120%}}
+.fine{margin-top:calc(var(--u)*2);text-align:center;font:600 calc(var(--u)*2.5)/1.35 'Poppins';color:var(--ink)}
+"""
+    import html as _h
+    cards = []
+    for r, excerpt, mark in picks:
+        q = _h.escape(excerpt).replace(_h.escape(mark), f"<mark>{_h.escape(mark)}</mark>", 1)
+        cards.append(
+            f'<article class="rev"><div class="meta"><span class="stars" role="img" aria-label="{r["stars"]} out of 5 stars from this reviewer">{stars_svg(r["stars"])}</span>'
+            f'<span class="src">{r["platform"]} &middot; {r["date"][-4:]}</span></div>'
+            f'<q>{q}</q><p class="who">{r["platform"]} review of {_h.escape(r["product"])}</p></article>')
+    body_html = f"""
+<header class="top">
+  <div class="logo" aria-label="Housueioae">{logo_svg()}</div>
+  <div class="laurel">{LAUREL}<span>XYLITOL-FREE<br>FORMULA</span>{LAUREL}</div>
+</header>
+<p class="eb">Real reviews of daily dental sprays</p>
+<h1>Why dog parents switch<br>to a daily spray.</h1>
+<div class="revs">{"".join(cards)}</div>
+<footer class="bottom">
+  <button class="cta" type="button">Try the Daily Spray {ARROW}</button>
+  <p class="fine">Word-for-word reviews of other brands&rsquo; sprays, not of Housueioae. &middot; <b>Free standard shipping</b></p>
+</footer>
+"""
+    return {
+        "id": "09",
+        "slug": "why-they-switch",
+        "title": "Why dog parents switch to a daily spray.",
+        "bundle": None,
+        "no_price": True,
+        "claims": ("free_shipping", "category_reviews"),
+        "stills": "base",
+        "css": css,
+        "body": body_html,
+        "js": "",
+    }
+
+
+CARDS = {"01": card_01, "02": card_02, "03": card_03, "04": card_04, "05": card_05, "06": card_06, "07": card_07, "08": card_08, "09": card_09}
 
 
 def render(c: dict) -> str:

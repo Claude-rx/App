@@ -40,6 +40,7 @@ ALLOWED_PRICES = {
 CLAIM_UNLOCKS = {
     "free_shipping": (r"free shipping",),
     "guarantee_90": (r"guarantee", r"money[\s-]*back"),
+    "category_reviews": (r"\breviews?\b", r"★"),
 }
 # Cards that carry the 90-day guarantee: do not run them until the refund policy (build/policies.py) is live.
 # ads/pangle-endcards/check_live_claims.py checks the live store.
@@ -317,6 +318,26 @@ class EndcardFiles(unittest.TestCase):
                     self.assertIn("90-day money-back guarantee", text)
                     self.assertIn("within 90 days of delivery", text)           # the terms, not just the badge
                     self.assertIn(d.name[:2], HOLD_UNTIL_POLICY_LIVE)          # documented gate
+
+    def test_category_reviews_are_verbatim_and_disclosed(self):
+        """Review cards quote real reviews of OTHER brands, word for word, and say so (FTC 16 CFR 465)."""
+        cmod = B._store_content()
+        for d in CARD_DIRS:
+            c = B.CARDS[d.name[:2]]()
+            if "category_reviews" not in c.get("claims", ()):
+                continue
+            src = self._html(d).read_text()
+            text = visible_text(src)
+            with self.subTest(card=d.name):
+                self.assertIn("Real reviews of daily dental sprays", text)
+                self.assertIn("reviews of other brands", text)
+                self.assertIn("not of Housueioae", text)
+                for r, excerpt, _mark in B.review_picks_09():
+                    self.assertIn(f"{r['platform']} review of {r['product']}", text)   # names the product it reviews
+                    for part in excerpt.strip("…").split("…"):
+                        self.assertIn(part.strip(), r["quote"])                       # verbatim
+                    self.assertIn(f'aria-label="{r["stars"]} out of 5 stars from this reviewer"', src)  # the reviewer's real stars
+                    self.assertIn(r, cmod.REVIEWS)
 
     def test_build_is_reproducible(self):
         for d in CARD_DIRS:

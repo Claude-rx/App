@@ -12,6 +12,7 @@ Seven end cards, each testing a different **concept, angle, title, CTA, image an
 | 06 | **The owner's video + our brand.** The owner's 3.8 s clip (golden retriever, lip lifted, spray, foam) loops full screen, muted, with a story progress bar. On top: the logo, a headline, three benefit chips popping in turn, a shining CTA and a tapping hand. **No product image** (owner's call: the clip carries it). **No price** | No brush. Just spray. | No price. Free standard shipping (live) | Get Fresh Breath | **Built, waiting for approval** |
 | 07 | **Before / the goal.** The owner's collage photos (the supplier's two teeth pairs, already on the product page), each in a frame where a divider sweeps across, wiping between **Before** and **The goal**, the second half a beat later. Framed the way the product page frames them | Get there with your vet. Stay there with 10 seconds a day. | No price. Free standard shipping (live) | Start the Daily Spray | **Built, waiting for approval** |
 | 08 | **Lift. Spray. Done.** A new photo of a calm beagle getting the spray (the real yellow bottle), with the routine looping over it: **1 Lift the lip → 2 Spray** (a mint mist puffs from the nozzle) **→ 3 Praise** (a heart pops), 3.6 s a beat, and an "About 10 sec" chip | Lift. Spray. Done. | No price. Free standard shipping (live) | Try the 10-Second Spray | **Built, waiting for approval** |
+| 09 | **Why dog parents switch.** The product page's slide 11 as an end card: three real Amazon/Chewy reviews of daily dental sprays, word for word, dropping in one by one, a yellow highlighter sweeping the key phrase in each ("without a fuss", "no problem", "associate it with happiness"), then each card glows in turn | Why dog parents switch to a daily spray. | No price. Free standard shipping (live) | Try the Daily Spray | **Built, waiting for approval. Legal review advised (CLAIMS-CHECKLIST B2)** |
 
 Row 07 is the plan. The "know the signs + what vets say" idea first planned for 05 is in the backlog. Each one changes when the owner reviews the card before it.
 
@@ -194,3 +195,21 @@ Owner's brief: "now with an image of a dog using the spray".
 | Bottom | **Try the 10-Second Spray →** with a shine; "Free standard shipping on every order · Xylitol-free" |
 
 The photo keeps its own proportions and is cropped only at the sides on taller screens, so the mist and heart stay on the nozzle and the dog at every size. The JPG still shows step 2 lit. The whole card is one link. HTML 284 KB.
+
+## Card 09: Why dog parents switch (category reviews)
+
+Owner's brief: "another one with review concept", with the product page's slide 11 as the reference.
+
+**Housueioae has no reviews of its own yet**, so, exactly like slide 11 and section 16 of the product page, the card quotes real reviews of **other brands'** daily sprays:
+
+| Card | Reviewer's stars | Platform · year | Product reviewed | Source |
+|---|---|---|---|---|
+| "…my dog actually lets me spray it directly into his mouth **without a fuss**… I can finally enjoy close-up snuggles again without holding my breath!" | 5 | Amazon · 2026 | Dental Fresh Oral Spray | `content.REVIEWS[0]` |
+| "Took my dog about 3 days to get used to this spray. Now she let's me spray her teeth **no problem**. She likes the taste and it helps her bad breath." | 5 | Amazon · 2026 | Arm & Hammer Complete Care Dog Dental Spray | `content.REVIEWS[3]` |
+| "Great support between dentals. I use it right before their dinner so they **associate it with happiness**…" | 4 | Chewy · 2026 | TropiClean Fresh Breath Oral Care | `content.REVIEWS[8]` |
+
+Every quote is pulled from `build/content.py` at build time (sources and full text in `research/review-sources.csv`), with "…" marking each cut; the build fails if an excerpt isn't verbatim. Each card names the platform and the product it reviews and shows that reviewer's real stars. The eyebrow says "Real reviews of daily dental sprays" and the fine print says "Word-for-word reviews of other brands' sprays, not of Housueioae." `tests/test_endcards.py` checks all of it (`test_category_reviews_are_verbatim_and_disclosed`); "review" and star ratings are allowed only on a card that declares `category_reviews`.
+
+**Before running it:** this carries the same open item as the product page (CLAIMS-CHECKLIST **B2**: legal review of using other brands' reviews, and their brand names, in an ad). Ad review may also reject competitor brand names. Once Housueioae has its own reviews, swap them in here.
+
+Motion: the cards drop in at 0.5/1.1/1.7 s, the highlighter sweeps at 1.2/1.8/2.4 s, then each card glows in turn (7.2 s loop). The whole card is one link. HTML 72 KB.
