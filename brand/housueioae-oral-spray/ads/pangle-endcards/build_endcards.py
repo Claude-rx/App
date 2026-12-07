@@ -1625,7 +1625,97 @@ html.is-still .hand{display:none}
     }
 
 
-CARDS = {"01": card_01, "02": card_02, "03": card_03, "04": card_04, "05": card_05, "06": card_06}
+PAIRS_07 = (("hsx-07-pair1-before.jpg", "hsx-07-pair1-goal.jpg"), ("hsx-07-pair2-before.jpg", "hsx-07-pair2-goal.jpg"))
+
+
+def card_07() -> dict:
+    """Before / the goal: the owner's teeth photos, framed the way the sales page frames them.
+
+    Owner's brief (with `pet-oral-comparison-collage.avif`): "make a new one
+    with before and after". The collage's two pairs are the supplier's photos
+    already on the product page (`hsx-goal`, v8). Each "after" is the same
+    photo cleaned up, and a spray can't take off hardened tartar, so showing
+    them as the spray's results would be a false performance claim (FTC Act
+    §5). The card keeps the product page's framing: "Before" / "The goal",
+    "Get there with your vet. Stay there with 10 seconds a day.", and a
+    fine-print line that says whose photos they are and what the spray can't do.
+
+    Motion: in each frame a divider sweeps across, wiping between Before and
+    The goal (the second frame half a beat later), then rests at the middle,
+    which is also the still. No price; free standard shipping (live).
+    """
+    imgs = [(img_data_uri(b, width=640, quality=82), img_data_uri(g, width=640, quality=82)) for b, g in PAIRS_07]
+    css = """
+.stage{background:var(--cream);padding:calc(var(--u)*5) calc(var(--u)*6) 0}
+.top{display:flex;align-items:center;justify-content:space-between}
+.logo{width:calc(var(--u)*34)}.logo svg{width:100%;height:auto;display:block}
+.eb{font:800 calc(var(--u)*2.8)/1 'Poppins';letter-spacing:.08em;text-transform:uppercase;background:var(--ink);color:var(--y);
+  padding:calc(var(--u)*1.5) calc(var(--u)*2.4);border-radius:999px}
+h1{margin-top:calc(var(--u)*4);font:800 calc(var(--u)*7.4)/1.06 'Poppins';letter-spacing:-.035em;animation:hsx-rise .6s .1s both}
+h1 em{display:block;font-size:.74em;margin-top:calc(var(--u)*1.2)}
+h1 em b{font-weight:800}
+.pairs{margin-top:calc(var(--u)*4);display:grid;gap:calc(var(--u)*3.4)}
+.ba{position:relative;height:calc(var(--u)*50);border:calc(var(--u)*.7) solid var(--ink);border-radius:calc(var(--u)*4);overflow:hidden;
+  box-shadow:calc(var(--u)*1.2) calc(var(--u)*1.2) 0 var(--y);animation:hsx-rise .6s .3s both;background:#ddd}
+.ba+.ba{animation-delay:.45s}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ba .goal{clip-path:inset(0 0 0 50%);-webkit-clip-path:inset(0 0 0 50%);animation:hsx-wipe 5s ease-in-out 1.2s infinite}
+.ba .line{position:absolute;top:0;bottom:0;left:50%;width:calc(var(--u)*.9);margin-left:calc(var(--u)*-.45);background:#fff;
+  box-shadow:0 0 calc(var(--u)*1.6) rgba(0,0,0,.35);animation:hsx-line 5s ease-in-out 1.2s infinite}
+.ba .knob{position:absolute;top:50%;left:50%;width:calc(var(--u)*9);height:calc(var(--u)*9);margin:calc(var(--u)*-4.5) 0 0 calc(var(--u)*-4.05);
+  border-radius:50%;background:var(--y);border:calc(var(--u)*.6) solid var(--ink);display:flex;align-items:center;justify-content:center}
+.ba .knob svg{width:68%;height:auto}
+.ba+.ba .goal,.ba+.ba .line{animation-delay:1.8s}
+@keyframes hsx-wipe{0%,12%{clip-path:inset(0 0 0 50%);-webkit-clip-path:inset(0 0 0 50%)}35%,47%{clip-path:inset(0 0 0 4%);-webkit-clip-path:inset(0 0 0 4%)}
+  70%,80%{clip-path:inset(0 0 0 96%);-webkit-clip-path:inset(0 0 0 96%)}100%{clip-path:inset(0 0 0 50%);-webkit-clip-path:inset(0 0 0 50%)}}
+@keyframes hsx-line{0%,12%{left:50%}35%,47%{left:4%}70%,80%{left:96%}100%{left:50%}}
+.tag{position:absolute;bottom:calc(var(--u)*2.4);font:800 calc(var(--u)*3.4)/1 'Poppins';padding:calc(var(--u)*1.4) calc(var(--u)*2.6);
+  border-radius:999px;border:calc(var(--u)*.5) solid var(--ink);z-index:3}
+.tag.b{left:calc(var(--u)*2.4);background:#fff;color:var(--ink)}
+.tag.g{right:calc(var(--u)*2.4);background:var(--y);color:var(--ink)}
+.bottom{margin-top:auto;padding-bottom:max(calc(var(--u)*5),env(safe-area-inset-bottom))}
+.cta{position:relative;overflow:hidden;animation:hsx-pulse 2.2s ease-in-out 1.2s infinite,hsx-rise .6s .55s both}
+.cta:after{content:'';position:absolute;top:-20%;bottom:-20%;width:30%;left:-40%;transform:skewX(-20deg);
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.85),transparent);animation:hsx-shine 2.4s ease-in-out 1s infinite}
+@keyframes hsx-shine{0%{left:-40%}40%,100%{left:120%}}
+.fine{margin-top:calc(var(--u)*2.6);font:600 calc(var(--u)*2.7)/1.4 'Poppins';color:var(--muted);text-align:center}
+.fine b{color:var(--ink)}
+"""
+    knob = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6 3 12l6 6M15 6l6 6-6 6" fill="none" stroke="#1A1A1A" '
+            'stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+    frames = "".join(
+        f'<div class="ba"><img src="{b}" alt="Before: a dog\'s teeth with yellow-brown tartar and red gums (supplier photo)">'
+        f'<img class="goal" src="{g}" alt="The goal: the same mouth with clean teeth and pink gums (supplier photo)">'
+        f'<span class="line" aria-hidden="true"><span class="knob">{knob}</span></span>'
+        f'<span class="tag b">Before</span><span class="tag g">The goal</span></div>'
+        for b, g in imgs)
+    body_html = f"""
+<header class="top">
+  <div class="logo" aria-label="Housueioae">{logo_svg()}</div>
+  <span class="eb">The goal for their teeth</span>
+</header>
+<h1>Get there with your vet. <em>Stay there with <span class="hl">10 seconds a day.</span></em></h1>
+<div class="pairs">{frames}</div>
+<footer class="bottom">
+  <button class="cta" type="button">Start the Daily Spray {ARROW}</button>
+  <p class="fine">Supplier photos, not results of this spray. Hardened tartar needs a professional cleaning; the spray is the daily part. &middot; <b>Free standard shipping</b></p>
+</footer>
+"""
+    return {
+        "id": "07",
+        "slug": "before-goal",
+        "title": "Get there with your vet. Stay there with 10 seconds a day.",
+        "bundle": None,
+        "no_price": True,
+        "claims": ("free_shipping",),
+        "stills": "base",
+        "css": css,
+        "body": body_html,
+        "js": "",
+    }
+
+
+CARDS = {"01": card_01, "02": card_02, "03": card_03, "04": card_04, "05": card_05, "06": card_06, "07": card_07}
 
 
 def render(c: dict) -> str:

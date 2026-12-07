@@ -230,6 +230,16 @@ class EndcardFiles(unittest.TestCase):
                 with Image.open(B.ASSETS / B.POSTER_06) as im:
                     self.assertAlmostEqual(im.width / im.height, 9 / 16, delta=0.01)
 
+    def test_before_goal_card_frames_the_photos_honestly(self):
+        """The teeth photos are the supplier's, cleaned up: never shown as the spray's results (FTC Act s.5)."""
+        d = next(d for d in CARD_DIRS if d.name.startswith("07"))
+        text = visible_text(self._html(d).read_text())
+        self.assertIn("The goal", text)
+        self.assertIn("Get there with your vet", text)                 # the product page's own framing (hsx-goal)
+        self.assertIn("Supplier photos, not results of this spray", text)
+        self.assertIn("Hardened tartar needs a professional cleaning", text)
+        self.assertNotRegex(text, r"(?i)\bafter\b|\bresults? in\b|\bwhiter\b|\bin \d+ (days|weeks)\b")
+
     def test_interactions_never_click_out_by_themselves(self):
         for d in CARD_DIRS:
             src = self._html(d).read_text()

@@ -10,7 +10,7 @@ Seven end cards, each testing a different **concept, angle, title, CTA, image an
 | 04 | **Brush vs spray: the 10-second switch.** The persona's core pain, the nightly toothbrush wrestling match, as a fight-poster **versus slider** over the store's own photos. Drag the VS divider (or tap the photo): the scoreboard flips row by row, a "FIGHT'S OVER!" stamp lands and the Autopilot toggle switches on | Still wrestling a toothbrush every night? → The brush fight is over. | **Subscribe & save 20%**: 1 bottle $23.99, about $0.80 a day, delivered every 30 days, skip or cancel anytime (or $29.99 one time), plus the free No-Fight Spray Method guide | Switch & Save 20% → End the Brush Fight | **Approved** |
 | 05 | **Simple promise.** In the format of the owner's reference (`theloadedteashop_mermaid_..._v4`): logo, a 2-line headline, the real bottle and carton with mint and green-tea leaves, a mint mist puffing from the nozzle, a rotating **90-DAY MONEY-BACK GUARANTEE** seal, a **FREE SHIPPING** sticker, sparkles and a shining button. **No price**, no game: the whole card is one link | Fresh Breath, No Brushing | **No price.** Free standard shipping + 90-day money-back guarantee | Shop Now | **Built, waiting for approval. HOLD: don't run until the 90-day refund policy is live** (`check_live_claims.py`) |
 | 06 | **The owner's video + our brand.** The owner's 3.8 s clip (golden retriever, lip lifted, spray, foam) loops full screen, muted, with a story progress bar. On top: the logo, a headline, three benefit chips popping in turn, a shining CTA and a tapping hand. **No product image** (owner's call: the clip carries it). **No price** | No brush. Just spray. | No price. Free standard shipping (live) | Get Fresh Breath | **Built, waiting for approval** |
-| 07 | Free gifts (No-Fight Spray Method, Kiss Test Tracker, Vet-Visit Ready Card), or senior dog / the dental-bill fear | planned | planned | planned | not started |
+| 07 | **Before / the goal.** The owner's collage photos (the supplier's two teeth pairs, already on the product page), each in a frame where a divider sweeps across, wiping between **Before** and **The goal**, the second half a beat later. Framed the way the product page frames them | Get there with your vet. Stay there with 10 seconds a day. | No price. Free standard shipping (live) | Start the Daily Spray | **Built, waiting for approval** |
 
 Row 07 is the plan. The "know the signs + what vets say" idea first planned for 05 is in the backlog. Each one changes when the owner reviews the card before it.
 
@@ -163,3 +163,18 @@ python3 -m unittest tests.test_endcards -v             # spec, claims and reprod
 ```
 
 Brand assets used: `logo/housueioae-logo.svg`, and the store photos copied into `ads/pangle-endcards/assets/` (the same files as on the Shopify CDN). Poppins is from Google Fonts under the SIL Open Font License, which allows embedding.
+
+## Card 07: Before / the goal
+
+Owner's brief: "make a new one with before and after", with `pet-oral-comparison-collage.avif`. The collage's two before/after pairs are the **supplier's photos**, the same ones on the product page (`hsx-goal`, v8), cropped here into `assets/hsx-07-pair*-{before,goal}.jpg`.
+
+| Element | What it does |
+|---|---|
+| Header | Logo and an ink chip "THE GOAL FOR THEIR TEETH" |
+| Headline | **Get there with your vet.** / Stay there with **10 seconds a day.** (the product page's own heading) |
+| Two frames | Before on the left, The goal on the right, split by a white divider with a yellow knob. From 1.2 s the divider sweeps to show nearly all goal, then nearly all before, then rests at the middle (5 s loop; the second frame starts 0.6 s later). The JPG still is the middle split |
+| Bottom | **Start the Daily Spray →** with a shine; fine print: "Supplier photos, not results of this spray. Hardened tartar needs a professional cleaning; the spray is the daily part. · Free standard shipping" |
+
+**Why "The goal", not "After".** Each "after" is visibly the same photo cleaned up (same fingers, same lips), and a spray can't take off hardened tartar. Labelled "After" next to our product, it would read as the spray's result: a false performance claim under FTC Act §5, and a likely Pangle/TikTok ad-review rejection. So the card keeps the product page's framing: the goal is reached with a **vet cleaning**, and the spray is the daily habit that keeps it. `tests/test_endcards.py` checks the framing and the disclosure, and fails if the card says "after", "whiter" or a timeline.
+
+The whole card is one link. HTML 280 KB.
