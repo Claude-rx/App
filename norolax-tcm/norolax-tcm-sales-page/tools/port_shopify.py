@@ -622,7 +622,7 @@ def gallery_settings(fig_html):
     f = BeautifulSoup(fig_html, 'html.parser')
     alts = [b['data-alt'] for b in f.select('.gal__thumb')]
     chip = f.select_one('.gal__chip').get_text(strip=True)
-    out = [{'type': 'header', 'content': 'Gallery (product media replace these when Zed adds photos)'},
+    out = [{'type': 'header', 'content': 'Gallery: product photos replace the art'},
            {'type': 'text', 'id': 'gallery_chip', 'label': 'Image chip', 'default': chip}]
     for i, (a, what) in enumerate(zip(alts, ('packaging', 'botanicals plate', 'flower cloth', 'placement map')), 1):
         out.append({'type': 'text', 'id': f'gallery_alt_{i}', 'label': f'Alt text: {what}', 'default': a})
