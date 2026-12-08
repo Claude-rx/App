@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code | default: 'en' }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{ page_title }}{% unless page_title contains shop.name %} · {{ shop.name }}{% endunless %}</title>
+{%- if page_description %}<meta name="description" content="{{ page_description | escape }}">{% endif %}
+<link rel="canonical" href="{{ canonical_url }}">
+<meta name="theme-color" content="#1F3552">
+<meta property="og:type" content="product">
+<meta property="og:title" content="{{ page_title | escape }}">
+<meta property="og:description" content="{{ page_description | escape }}">
+<meta property="og:url" content="{{ canonical_url }}">
+{%- if product.featured_image %}<meta property="og:image" content="https:{{ product.featured_image | image_url: width: 1200 }}">{% else %}<meta property="og:image" content="https:{{ 'tcm-hero-hero-composition-1240.webp' | asset_url }}">{% endif %}
+<link rel="icon" href="{{ 'tcm-logo-favicon.ico' | asset_url }}">
+<link rel="apple-touch-icon" href="{{ 'tcm-logo-norolax-seal-180.png' | asset_url }}">
+{%- assign tcm_media = product.media | where: 'media_type', 'image' -%}{%- if tcm_media.size == 0 -%}<link rel="preload" as="image" href="{{ 'tcm-hero-hero-composition-1240.webp' | asset_url }}" imagesrcset="{{ 'tcm-hero-hero-composition-620.webp' | asset_url }} 620w, {{ 'tcm-hero-hero-composition-860.webp' | asset_url }} 860w, {{ 'tcm-hero-hero-composition-1240.webp' | asset_url }} 1240w" imagesizes="(min-width: 1024px) 640px, 100vw" fetchpriority="high">{%- endif %}
+<link rel="preload" as="font" type="font/woff2" href="{{ 'tcm-font-nx-cormorant-garamond-500-normal-latin.woff2' | asset_url }}" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="{{ 'tcm-font-nx-source-serif-4-400-normal-latin.woff2' | asset_url }}" crossorigin>
+<link rel="stylesheet" href="{{ 'tcm-page.css' | asset_url }}">
+<script>
+  document.documentElement.classList.add('js');
+  window.NX_SHOPIFY = {
+    variants: { {%- for v in product.variants limit: 3 -%}"{{ forloop.index }}-box": {{ v.id }}{% unless forloop.last %}, {% endunless %}{%- endfor -%} },
+    after_add: {{ routes.cart_url | json }}
+  };
+</script>
+{{ content_for_header }}
+</head>
+<body class="tcm">
+{% section 'tcm-header' %}
+<main id="main">
+{{ content_for_layout }}
+</main>
+{% section 'tcm-footer' %}
+<script src="{{ 'tcm-page.js' | asset_url }}" defer></script>
+</body>
+</html>

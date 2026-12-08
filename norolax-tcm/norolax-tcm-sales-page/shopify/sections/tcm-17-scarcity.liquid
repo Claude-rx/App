@@ -1,0 +1,84 @@
+{%- liquid
+  assign tcm_dv = product.selected_variant | default: product.variants[1] | default: product.selected_or_first_available_variant
+  assign tcm_v2 = product.variants[1] | default: product.selected_or_first_available_variant
+  assign tcm_inv = product.selected_or_first_available_variant.inventory_quantity | default: 0
+-%}
+
+<section class="band band--tight scarcity" data-section="17-scarcity" id="batch">
+<div class="wrap scarcity__in">
+<p class="mono scarcity__h">{{ section.settings.t001 }}</p>
+    {% if section.settings.scarcity_mode == 'live_inventory' and tcm_inv > 0 and tcm_inv < section.settings.scarcity_threshold %}<p class="scarcity__line"><b>{{ section.settings.t002 }}</b> {{ tcm_inv }} {{ section.settings.t003 }}</p>{% endif %}
+    {% if section.settings.scarcity_mode == 'batch_restock' %}<p class="scarcity__line">{{ section.settings.t004 }}</p>{% endif %}
+    {% if section.settings.scarcity_mode == 'off' %}<p class="scarcity__line">{{ section.settings.t005 }}</p>{% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+ "name": "TCM 17 scarcity",
+ "tag": "div",
+ "class": "tcm-section",
+ "settings": [
+  {
+   "type": "select",
+   "id": "scarcity_mode",
+   "label": "Scarcity (true statements only)",
+   "default": "off",
+   "options": [
+    {
+     "value": "off",
+     "label": "Off: origin line only"
+    },
+    {
+     "value": "live_inventory",
+     "label": "Live inventory (below threshold)"
+    },
+    {
+     "value": "batch_restock",
+     "label": "Batch restock time (only if true)"
+    }
+   ]
+  },
+  {
+   "type": "number",
+   "id": "scarcity_threshold",
+   "label": "Show the live count below",
+   "default": 300
+  },
+  {
+   "type": "header",
+   "content": "Copy (docs/03, word for word)"
+  },
+  {
+   "type": "text",
+   "id": "t001",
+   "label": "SMALL BATCHES FROM GUIZHOU",
+   "default": "SMALL BATCHES FROM GUIZHOU"
+  },
+  {
+   "type": "text",
+   "id": "t002",
+   "label": "Batch [batch]:",
+   "default": "Batch [batch]:"
+  },
+  {
+   "type": "text",
+   "id": "t003",
+   "label": "boxes left in our US warehouse.",
+   "default": "boxes left in our US warehouse."
+  },
+  {
+   "type": "text",
+   "id": "t004",
+   "label": "Each batch is made in Guizhou. When this one is gone…",
+   "default": "Each batch is made in Guizhou. When this one is gone, the next reaches the US in about [weeks] weeks."
+  },
+  {
+   "type": "text",
+   "id": "t005",
+   "label": "Every box comes from Qiandongnan, Guizhou.",
+   "default": "Every box comes from Qiandongnan, Guizhou."
+  }
+ ]
+}
+{% endschema %}

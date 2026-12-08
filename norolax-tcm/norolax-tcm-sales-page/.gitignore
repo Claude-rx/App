@@ -7,3 +7,4 @@ reference/moodboard-do-not-publish/
 reference/persona-sources/
 # test build output
 site/_test-toggles.html
+shopify/_preview/

@@ -1,0 +1,45 @@
+{%- liquid
+  assign tcm_dv = product.selected_variant | default: product.variants[1] | default: product.selected_or_first_available_variant
+  assign tcm_v2 = product.variants[1] | default: product.selected_or_first_available_variant
+  assign tcm_inv = product.selected_or_first_available_variant.inventory_quantity | default: 0
+-%}
+
+<section class="band reviews" data-section="18-reviews" id="reviews">
+<div class="wrap">
+<div class="mf-title">
+<p class="mf-title__cn" lang="zh-Hans">口碑</p>
+<div>
+<h2 class="mf-title__h h2">{{ section.settings.t001 }}</h2>
+<p class="mf-title__lede">{{ section.settings.t002 }}</p>
+</div>
+</div>
+<ul class="revs" id="reviews-list">
+</ul>
+</div>
+</section>
+
+{% schema %}
+{
+ "name": "TCM 18 reviews",
+ "tag": "div",
+ "class": "tcm-section",
+ "settings": [
+  {
+   "type": "header",
+   "content": "Copy (docs/03, word for word)"
+  },
+  {
+   "type": "text",
+   "id": "t001",
+   "label": "From the people wearing it",
+   "default": "From the people wearing it"
+  },
+  {
+   "type": "text",
+   "id": "t002",
+   "label": "Every review here is from a verified buyer, with the…",
+   "default": "Every review here is from a verified buyer, with their own photo, unedited, at every star level."
+  }
+ ]
+}
+{% endschema %}

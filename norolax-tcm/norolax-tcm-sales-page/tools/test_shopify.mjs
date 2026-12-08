@@ -1,0 +1,329 @@
+// test_shopify.mjs: checks the Shopify port (shopify/) before it is uploaded to a duplicated theme.
+//
+// Run:   node tools/test_shopify.mjs [filter]      (or: npm run test:shopify)
+// Needs: Playwright + Chromium, liquidjs and axe-core (npm install), Python 3 (builds the prototype to compare with).
+//
+// What it covers
+//   Schema     every section's {% schema %} is valid for Shopify: unique ids, no blank defaults, known setting types,
+//              inline rich text limited to b/i/em/strong/a, block names <= 25 characters, <= 50 blocks; the JSON
+//              template keeps the docs/02 order, uses the tcm layout, hides step 18 and only sets settings that exist.
+//   Liquid     every file parses; no converter markers, prototype paths or hard-coded prices are left in the theme.
+//   Parity     the rendered theme (tools/render_shopify.mjs, mock product from the config) shows exactly the
+//              prototype's text, step by step and in the header, footer and sticky bar, and every step sits at
+//              the same place with the same height at 390 and 1440 px.
+//   Commerce   prices, per-day figures and struck single-box prices come from the variants; the cart posts the
+//              chosen variant id; the no-JS form posts the default variant; a sold-out pack cannot be chosen.
+//   Toggles    with every real-only setting on, each hidden line renders (cutoff, gift, verify lines, narrator,
+//              scarcity modes); live inventory shows only under the threshold.
+//   Media      once the product has images, the gallery shows them (main image + thumbnails) instead of the art.
+//   a11y       axe-core WCAG 2.1 A/AA at 390 and 1440 on the rendered theme; no horizontal scroll 360 to 1920.
+import { createRequire } from 'node:module';
+import { spawnSync } from 'node:child_process';
+import http from 'node:http';
+import fs from 'node:fs';
+import path from 'node:path';
+import assert from 'node:assert/strict';
+import { fileURLToPath } from 'node:url';
+
+const require = createRequire(import.meta.url);
+let chromium;
+try { ({ chromium } = await import('playwright')); } catch { ({ chromium } = require('playwright')); }
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const SHOP = path.join(ROOT, 'shopify');
+const CFG = JSON.parse(fs.readFileSync(path.join(ROOT, 'config', 'page.config.json'), 'utf8'));
+const AXE = fs.readFileSync(require.resolve('axe-core/axe.min.js', { paths: [ROOT] }), 'utf8');
+const { Liquid } = require(require.resolve('liquidjs', { paths: [ROOT] }));
+
+const ORDER = ['first-screen', 'problem', 'problem-mechanism', 'solution-mechanism', 'others-fall-short', 'why-effective',
+  'before-after', 'proof', 'big-promise', 'usage', 'guarantee', 'offer', 'scarcity', 'reviews', 'faq', 'customer-service'];
+const TYPES = new Set(['text', 'textarea', 'html', 'inline_richtext', 'richtext', 'checkbox', 'number', 'select', 'radio', 'range',
+  'image_picker', 'video', 'video_url', 'url', 'header', 'paragraph', 'color', 'product', 'collection', 'page', 'link_list']);
+const BANNED = [/\bcountdown\b/i, /\bhurry\b/i, /\bcure[sd]?\b/i, /\bheals?\b/i, /\bhealing\b/i, /\bfix(es|ed)?\b/i, /\brepair/i,
+  /\bpermanent/i, /\bdetox/i, /\bFDA[- ]approved\b/i, /\bclinically\b/i, /\bmiracle\b/i, /\bmifang\b/i, /秘方/,
+  /\bsciatica\b/i, /\barthritis\b/i, /\bherniat/i, /\bfibromyalgia\b/i, /\bneuropathy\b/i, /\bonly \d+ left\b/i, /\bselling out\b/i];
+const VID = n => 50000000000 + n;            // mock variant ids from tools/render_shopify.mjs
+
+const SCHEMA_RE = /\{%-?\s*schema\s*-?%\}([\s\S]*?)\{%-?\s*endschema\s*-?%\}/;
+const sectionFiles = fs.readdirSync(path.join(SHOP, 'sections')).filter(f => f.endsWith('.liquid'));
+const schemaOf = f => JSON.parse(fs.readFileSync(path.join(SHOP, 'sections', f), 'utf8').match(SCHEMA_RE)[1]);
+const template = JSON.parse(fs.readFileSync(path.join(SHOP, 'templates', 'product.tcm.json'), 'utf8').replace(/^\/\*[\s\S]*?\*\//, ''));
+const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? (e.name.startsWith('_') ? [] : walk(path.join(d, e.name))) : [path.join(d, e.name)]);
+
+// ---------------------------------------------------------------- harness
+const tests = [], warn = [];
+const test = (name, fn) => tests.push({ name, fn });
+const run = (cmd, args) => { const r = spawnSync(cmd, args, { cwd: ROOT, encoding: 'utf8' }); return { code: r.status, out: (r.stdout || '') + (r.stderr || '') }; };
+const render = (out, ...flags) => { const r = run('node', ['tools/render_shopify.mjs', '--out', `shopify/_preview/${out}`, ...flags]); assert.equal(r.code, 0, r.out); };
+
+const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml',
+  '.webp': 'image/webp', '.png': 'image/png', '.ico': 'image/x-icon', '.woff2': 'font/woff2', '.mp4': 'video/mp4' };
+const server = http.createServer((req, res) => {
+  const url = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+  const file = path.join(ROOT, url);
+  if (!file.startsWith(ROOT) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) { res.writeHead(404); return res.end('not found'); }
+  res.writeHead(200, { 'Content-Type': MIME[path.extname(file)] || 'application/octet-stream' });
+  fs.createReadStream(file).pipe(res);
+});
+await new Promise(r => server.listen(0, '127.0.0.1', r));
+const BASE = `http://127.0.0.1:${server.address().port}`;
+const browser = await chromium.launch();
+async function open(file, w = 390, h = 844) {
+  const ctx = await browser.newContext({ viewport: { width: w, height: h }, reducedMotion: 'reduce' });
+  const page = await ctx.newPage();
+  page.errors = []; page.failed = [];
+  page.on('pageerror', e => page.errors.push(String(e)));
+  page.on('console', m => { if (m.type() === 'error') page.errors.push('console: ' + m.text()); });
+  page.on('response', r => { if (r.url().startsWith(BASE) && r.status() >= 400) page.failed.push(r.status() + ' ' + r.url()); });
+  await page.route('**/cart/add.js', route => route.fulfill({ status: 200, contentType: 'application/json', body: '{"items":[]}' }));
+  await page.route('**/cart', route => route.fulfill({ status: 200, contentType: 'text/html', body: '<h1>cart</h1>' }));
+  await page.goto(`${BASE}/${file}`);
+  await page.waitForLoadState('networkidle');
+  return page;
+}
+const close = p => p.context().close();
+const snapshot = p => p.evaluate(() => ({
+  steps: [...document.querySelectorAll('[data-section]')].map(e => {
+    const r = e.getBoundingClientRect();
+    return { id: e.dataset.section, y: Math.round(r.top + scrollY), h: Math.round(r.height), text: e.innerText.replace(/\s+/g, ' ').trim() };
+  }),
+  chrome: ['.skip', '.ann', '.hdr', '.foot', '#sticky'].map(s => [s, (document.querySelector(s)?.textContent || '').replace(/\s+/g, ' ').trim()]),
+  body: document.body.innerText.replace(/\s+/g, ' ').trim(),
+  H: document.documentElement.scrollHeight, W: document.documentElement.scrollWidth,
+}));
+
+// ================================================================= SCHEMA + LIQUID
+test('schema: every section schema is valid for Shopify', () => {
+  const problems = [];
+  for (const f of sectionFiles) {
+    let s;
+    try { s = schemaOf(f); } catch (e) { problems.push(`${f}: schema is not JSON (${e.message})`); continue; }
+    if (!s.name || s.name.length > 25) problems.push(`${f}: name "${s.name}" missing or over 25 characters`);
+    const check = (list, where) => {
+      const ids = new Set();
+      for (const st of list || []) {
+        if (!TYPES.has(st.type)) problems.push(`${where}: unknown setting type ${st.type}`);
+        if (['header', 'paragraph'].includes(st.type)) continue;
+        if (!st.id || ids.has(st.id)) problems.push(`${where}: missing or duplicate id ${st.id}`);
+        ids.add(st.id);
+        if (!st.label) problems.push(`${where}.${st.id}: no label`);
+        if ('default' in st && (st.default === '' || st.default === null)) problems.push(`${where}.${st.id}: blank default`);
+        if (st.type === 'inline_richtext' && st.default && (/\n/.test(st.default) || /<(?!\/?(b|i|em|strong|a)\b)[^>]+>/.test(st.default)))
+          problems.push(`${where}.${st.id}: inline_richtext default has tags Shopify strips`);
+        if (st.type === 'select' && !st.options?.some(o => o.value === st.default)) problems.push(`${where}.${st.id}: select default not an option`);
+      }
+    };
+    check(s.settings, f);
+    for (const b of s.blocks || []) {
+      if (!b.name || b.name.length > 25) problems.push(`${f} block ${b.type}: name over 25 characters`);
+      check(b.settings, `${f} block ${b.type}`);
+    }
+    if ((s.max_blocks || 0) > 50) problems.push(`${f}: max_blocks over 50`);
+  }
+  assert.deepEqual(problems, []);
+});
+
+test('template: docs/02 order, tcm layout, step 18 hidden, only known settings and blocks', () => {
+  assert.equal(template.layout, 'tcm');
+  assert.deepEqual(template.order, ORDER);
+  assert.ok(template.order.length <= 25, 'more than 25 sections');
+  assert.equal(!!template.sections.reviews.disabled, !CFG.toggles.reviews_wall, 'step 18 must stay hidden until real reviews exist');
+  for (const [key, entry] of Object.entries(template.sections)) {
+    const schema = schemaOf(`${entry.type}.liquid`);
+    const known = new Set((schema.settings || []).map(s => s.id));
+    for (const k of Object.keys(entry.settings || {})) assert.ok(known.has(k), `${key}: unknown setting ${k}`);
+    const order = entry.block_order || [];
+    assert.ok(order.length <= 50, `${key}: more than 50 blocks`);
+    for (const bid of order) {
+      const b = entry.blocks[bid];
+      const def = (schema.blocks || []).find(x => x.type === b.type);
+      assert.ok(def, `${key}: block type ${b.type} not in the schema`);
+      const bknown = new Set(def.settings.map(s => s.id));
+      for (const k of Object.keys(b.settings)) assert.ok(bknown.has(k), `${key}/${bid}: unknown block setting ${k}`);
+    }
+  }
+});
+
+test('liquid: every file parses; no markers, prototype paths or hard-coded prices left', () => {
+  const engine = new Liquid();
+  const files = walk(SHOP).filter(f => /\.(liquid|json)$/.test(f));
+  for (const f of files) {
+    const src = fs.readFileSync(f, 'utf8');
+    const rel = path.relative(SHOP, f);
+    assert.ok(!/[⟦⟧]/.test(src), `${rel}: converter marker left`);
+    assert.ok(!/(src|href|srcset)="assets\//.test(src), `${rel}: prototype asset path left`);
+    if (f.endsWith('.liquid')) {
+      const body = src.replace(SCHEMA_RE, '');
+      assert.doesNotThrow(() => engine.parse(body.replace(/\{%-?\s*section\s+'[\w-]+'\s*-?%\}/g, '')), `${rel} does not parse`);
+      for (const p of CFG.offer.packs) assert.ok(!body.includes(p.price + '<') && !body.includes(p.per_day), `${rel}: hard-coded price ${p.price}`);
+    }
+  }
+  const layout = fs.readFileSync(path.join(SHOP, 'layout', 'tcm.liquid'), 'utf8');
+  assert.match(layout, /\{\{\s*content_for_header\s*\}\}/);
+  assert.match(layout, /\{\{\s*content_for_layout\s*\}\}/);
+  assert.ok(!/fonts\.googleapis/.test(fs.readFileSync(path.join(SHOP, 'assets', 'tcm-page.css'), 'utf8')), 'theme CSS still imports Google Fonts');
+});
+
+test('copy: every schema default is compliant (banned words, no em or en dashes)', () => {
+  const bad = [];
+  for (const f of sectionFiles) {
+    const s = schemaOf(f);
+    const all = [...(s.settings || []), ...(s.blocks || []).flatMap(b => b.settings)];
+    for (const st of all) {
+      if (typeof st.default !== 'string') continue;
+      const text = st.default.replace(/<[^>]+>/g, ' ');
+      for (const re of BANNED) if (re.test(text)) bad.push(`${f}.${st.id}: ${re} in "${text.slice(0, 80)}"`);
+      if (/[–—]/.test(text)) bad.push(`${f}.${st.id}: dash in "${text.slice(0, 80)}"`);
+    }
+  }
+  assert.deepEqual(bad, []);
+});
+
+// ================================================================= PARITY with the prototype
+test('parity: build the prototype and render the theme', () => {
+  const b = run('python3', ['tools/build_sections.py']);
+  assert.equal(b.code, 0, b.out);
+  render('index.html');
+});
+
+for (const w of [390, 1440]) {
+  test(`parity ${w}px: same text in every step, header, footer and sticky bar; same positions and heights`, async () => {
+    const a = await open('site/index.html', w, 900), s = await open('shopify/_preview/index.html', w, 900);
+    const A = await snapshot(a), S = await snapshot(s);
+    assert.deepEqual(s.errors, [], 'script errors on the theme render');
+    assert.deepEqual(s.failed, [], 'requests failed on the theme render');
+    assert.deepEqual(S.steps.map(x => x.id), A.steps.map(x => x.id), 'steps differ');
+    for (const x of A.steps) {
+      const y = S.steps.find(z => z.id === x.id);
+      assert.equal(y.text, x.text, `text differs in ${x.id}`);
+      assert.ok(Math.abs(y.y - x.y) <= 2 && Math.abs(y.h - x.h) <= 2, `${x.id} moved: prototype y=${x.y} h=${x.h}, theme y=${y.y} h=${y.h}`);
+    }
+    assert.deepEqual(S.chrome, A.chrome, 'header, footer or sticky bar text differs');
+    assert.equal(S.body, A.body, 'page text differs');
+    assert.equal(S.H, A.H, 'page height differs');
+    assert.equal(S.W, w, 'horizontal scroll');
+    await close(a); await close(s);
+  });
+}
+
+// ================================================================= COMMERCE
+test('commerce: prices, per-day figures and struck prices come from the variants', async () => {
+  const p = await open('shopify/_preview/index.html', 1440, 900);
+  const packs = await p.$$eval('#packs-5 .pack', els => els.map(e => ({
+    title: e.querySelector('.pack__title').textContent.trim(), per: e.querySelector('.pack__per').textContent.trim(),
+    now: e.querySelector('.pack__now').textContent.trim(), was: e.querySelector('.pack__was')?.textContent.replace('Bought as single boxes: ', '').trim() || null,
+    flag: e.querySelector('.pack__flag')?.textContent.trim() || null, lines: [...e.querySelectorAll('.pack__lines span')].map(s => s.textContent),
+    variant: e.querySelector('input').dataset.variant })));
+  assert.deepEqual(packs, CFG.offer.packs.map(c => {
+    const n = parseInt(c.id, 10);
+    return { title: `${n} book box${n > 1 ? 'es' : ''}`, per: c.per_day, now: c.price, was: c.compare_at, flag: c.flag, lines: c.lines, variant: String(VID(n)) };
+  }));
+  assert.equal(await p.$eval('#atc', b => b.textContent.replace(/\s+/g, ' ').trim()), `Add to cart · ${CFG.offer.packs.find(x => x.id === CFG.offer.default_pack).price}`);
+  await close(p);
+});
+
+test('commerce: the cart gets the chosen variant id, then the cart page opens', async () => {
+  const p = await open('shopify/_preview/index.html', 390, 844);
+  let body = null;
+  p.on('request', r => { if (r.url().endsWith('/cart/add.js')) body = r.postDataJSON(); });
+  await p.click('#packs-16 .pack[data-pack="3-box"]');
+  assert.equal(await p.$eval('#packs-5 .pack__radio:checked', r => r.value), '3-box', 'step 16 choice did not sync to step 5');
+  await p.click('#atc');
+  await p.waitForURL('**/cart');
+  assert.deepEqual(body, { items: [{ id: VID(3), quantity: 1 }] });
+  await close(p);
+});
+
+test('commerce: without JavaScript the form posts the default variant to /cart/add', () => {
+  const html = fs.readFileSync(path.join(SHOP, '_preview', 'index.html'), 'utf8');
+  const form = html.match(/<form[^>]*id="buy-form"[^>]*>[\s\S]*?<\/form>/)[0];
+  assert.match(form, /action="\/cart\/add"/);
+  const n = parseInt(CFG.offer.default_pack, 10);
+  assert.match(form, new RegExp(`<input[^>]*name="id"[^>]*value="${VID(n)}"`));
+});
+
+test('commerce: a sold-out pack cannot be chosen', async () => {
+  render('soldout.html', '--unavailable', '3-box');
+  const p = await open('shopify/_preview/soldout.html', 390, 844);
+  assert.deepEqual(await p.$$eval('.pack__radio[value="3-box"]', rs => rs.map(r => r.disabled)), [true, true]);
+  await close(p);
+});
+
+// ================================================================= TOGGLES + MEDIA
+test('toggles: every real-only line renders when switched on', async () => {
+  render('toggles.html', '--toggles-on');
+  const p = await open('shopify/_preview/toggles.html', 1440, 900);
+  const text = await p.evaluate(() => document.body.innerText);
+  assert.deepEqual(p.errors, []);
+  assert.ok(text.includes(CFG.urgency.urgency_cutoff_line), 'shipping cutoff line missing');
+  const steps = await p.$$eval('[data-section]', els => els.map(e => e.dataset.section));
+  assert.ok(steps.includes('18-reviews'), 'step 18 did not render');
+  const html = fs.readFileSync(path.join(SHOP, '_preview', 'toggles.html'), 'utf8');
+  assert.ok(!/Liquid error/i.test(html), 'Liquid error in the toggles render');
+  await close(p);
+});
+
+test('scarcity: live inventory shows only below the threshold', async () => {
+  render('scarce.html', '--scarcity', 'live_inventory', '--inventory', '42');
+  render('plenty.html', '--scarcity', 'live_inventory', '--inventory', String(CFG.scarcity.threshold + 1));
+  const a = fs.readFileSync(path.join(SHOP, '_preview', 'scarce.html'), 'utf8');
+  const b = fs.readFileSync(path.join(SHOP, '_preview', 'plenty.html'), 'utf8');
+  const line = h => (h.match(/<p class="scarcity__line">([\s\S]*?)<\/p>/g) || []).join(' ').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ');
+  assert.match(line(a), /\b42\b/, 'live count missing under the threshold');
+  assert.equal(line(b), '', 'a scarcity line showed above the threshold');
+});
+
+test('media: product images replace the art in the gallery', async () => {
+  render('media.html', '--media');
+  const p = await open('shopify/_preview/media.html', 390, 844);
+  const g = await p.evaluate(() => ({
+    main: document.querySelector('#gal-img').getAttribute('src'), alt: document.querySelector('#gal-img').alt,
+    thumbs: [...document.querySelectorAll('.gal__thumb')].map(t => t.dataset.alt),
+  }));
+  assert.match(g.main, /hero-composition-1240/);
+  assert.equal(g.alt, 'Model test image one');
+  assert.deepEqual(g.thumbs, ['Model test image one', 'Model test image two']);
+  await p.click('.gal__thumb:nth-child(2)');
+  assert.equal(await p.$eval('#gal-img', i => i.alt), 'Model test image two');
+  await close(p);
+});
+
+// ================================================================= LAYOUT + a11y
+test('layout: no horizontal scroll from 360 to 1920 on the theme render', async () => {
+  for (const w of [360, 390, 768, 1024, 1280, 1440, 1920]) {
+    const p = await open('shopify/_preview/index.html', w, 900);
+    const sw = await p.evaluate(() => document.documentElement.scrollWidth);
+    assert.equal(sw, w, `horizontal scroll at ${w}px (${sw})`);
+    await close(p);
+  }
+});
+
+for (const [w, h] of [[390, 844], [1440, 900]]) {
+  test(`a11y ${w}px: axe-core WCAG 2.1 A/AA on the theme render`, async () => {
+    const p = await open('shopify/_preview/index.html', w, h);
+    await p.addScriptTag({ content: AXE });
+    const res = await p.evaluate(async () => {
+      const r = await window.axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] }, resultTypes: ['violations'] });
+      return r.violations.map(v => ({ id: v.id, impact: v.impact, n: v.nodes.length, nodes: v.nodes.slice(0, 3).map(n => n.target.join(' ')) }));
+    });
+    const bad = res.filter(v => v.impact === 'serious' || v.impact === 'critical');
+    for (const v of res.filter(v => !bad.includes(v))) warn.push(`axe ${w}px ${v.impact}: ${v.id} (${v.n})`);
+    assert.deepEqual(bad, [], JSON.stringify(bad, null, 2));
+    await close(p);
+  });
+}
+
+// ================================================================= RUN
+const only = process.argv.slice(2).join(' ');
+let failed = 0, ran = 0;
+for (const t of tests) {
+  if (only && !t.name.includes(only) && !t.name.startsWith('parity: build')) continue;
+  ran++;
+  const t0 = Date.now();
+  try { await t.fn(); console.log(`  ok    ${t.name}  (${Date.now() - t0} ms)`); }
+  catch (e) { failed++; console.log(`  FAIL  ${t.name}\n        ${String(e && e.message || e).split('\n').slice(0, 30).join('\n        ')}`); }
+}
+for (const w of warn) console.log(`  note  ${w}`);
+console.log(`\n${ran - failed} passed, ${failed} failed`);
+await browser.close();
+server.close();
+process.exit(failed ? 1 : 0);

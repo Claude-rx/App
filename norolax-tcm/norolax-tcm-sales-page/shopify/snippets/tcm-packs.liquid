@@ -1,0 +1,27 @@
+{%- comment -%}
+  Pack cards (steps 5 and 16) from the product's variants: 1, 2 and 3 book boxes.
+  Variant metafields: norolax.plasters (integer), norolax.pack_flag (text), norolax.pack_lines (list of text).
+  The struck price is the same boxes bought one at a time (first variant price x boxes), shown only when higher.
+{%- endcomment -%}
+{%- for variant in product.variants limit: 3 -%}
+  {%- liquid
+    assign n = forloop.index
+    assign pid = n | append: '-box'
+    assign checked = false
+    if name == 'pack' and variant.id == default_variant.id
+      assign checked = true
+    endif
+    assign flag = variant.metafields.norolax.pack_flag.value
+    assign lines = variant.metafields.norolax.pack_lines.value
+    assign single = product.variants.first.price | times: n
+    assign price = variant.price | money_without_trailing_zeros
+  -%}
+  <label class="pack{% if checked %} is-on{% endif %}" data-pack="{{ pid }}">
+    <input class="pack__radio" type="radio" name="{{ name }}" value="{{ pid }}" data-price="{{ price }}" data-title="{{ variant.title | escape }}" data-variant="{{ variant.id }}"{% if checked %} checked{% endif %}{% unless variant.available %} disabled{% endunless %}>
+    {%- if flag != blank %}<span class="pack__flag">{{ flag | escape }}</span>{% endif %}
+    <span class="pack__title">{{ variant.title | escape }}</span>
+    <span class="pack__lines">{%- for line in lines -%}<span>{{ line | escape }}</span>{%- endfor -%}</span>
+    <span class="pack__per">{% render 'tcm-per-day', variant: variant %} a day</span>
+    <span class="pack__price"><span class="pack__now">{{ price }}</span>{%- if n > 1 and single > variant.price -%}<s class="pack__was"><span class="vh">Bought as single boxes: </span>{{ single | money_without_trailing_zeros }}</s>{%- endif -%}</span>
+  </label>
+{%- endfor -%}

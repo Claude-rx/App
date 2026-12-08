@@ -1,0 +1,218 @@
+{%- liquid
+  assign tcm_dv = product.selected_variant | default: product.variants[1] | default: product.selected_or_first_available_variant
+  assign tcm_v2 = product.variants[1] | default: product.selected_or_first_available_variant
+  assign tcm_inv = product.selected_or_first_available_variant.inventory_quantity | default: 0
+-%}
+{%- assign tcm_pack_name = 'pack' -%}
+
+<section aria-label="Norolax Herbal Back Plaster" class="atf">
+<img alt="" class="atf__leaves" src="{{ 'tcm-print-leaves-1440x900.svg' | asset_url }}"/>
+<span class="frame frame--t"></span><span class="frame frame--b"></span><span class="frame frame--l"></span><span class="frame frame--r"></span>
+<img alt="" class="fc fc--tl" src="{{ 'tcm-print-fret-corner.svg' | asset_url }}"/><img alt="" class="fc fc--tr" src="{{ 'tcm-print-fret-corner.svg' | asset_url }}"/><img alt="" class="fc fc--bl" src="{{ 'tcm-print-fret-corner.svg' | asset_url }}"/><img alt="" class="fc fc--br" src="{{ 'tcm-print-fret-corner.svg' | asset_url }}"/>
+<div class="wrap atf__grid">
+<div class="atf__hero" data-section="01-hero" id="hero">
+      {%- render 'tcm-gallery', product: product, section: section -%}
+    </div>
+<div class="atf__head" data-section="02-headline" id="headline">
+<p class="persona">{{ section.settings.t001 }}</p>
+<p class="eyebrow">{{ section.settings.t002 }}</p>
+<h1 class="h1">{{ section.settings.t003 }}</h1>
+</div>
+<div class="atf__sum" data-section="03-summary" id="summary">
+<p class="lede">{{ section.settings.t004 }}</p>
+</div>
+<div class="atf__ben" data-section="04-benefits" id="benefits">
+<ul class="checks">
+{%- for block in section.blocks -%}{%- if block.type == 'checks-li' %}<li {{ block.shopify_attributes }}><span><b>{{ block.settings.b001 }}</b> {{ block.settings.b002 }}</span></li>
+{% endif -%}{%- endfor -%}
+
+
+
+</ul>
+<p class="promise-line"><img alt="" height="40" src="{{ 'tcm-logo-norolax-seal.svg' | asset_url }}" width="40"/><span><b>{{ section.settings.t005 }}</b> {{ section.settings.t006 }}</span></p>
+</div>
+<div class="atf__offer buy" data-section="05-cta-offer" id="buy">
+<form action="{{ routes.cart_add_url }}" class="buy__form" id="buy-form" method="post" novalidate=""><input name="id" type="hidden" value="{{ tcm_dv.id }}"/>
+<fieldset class="packs" id="packs-5">
+<legend class="mono buy__legend">{{ section.settings.t007 }}</legend>
+<div class="packs__row">
+          {%- render 'tcm-packs', product: product, name: tcm_pack_name, default_variant: tcm_dv -%}
+          </div>
+</fieldset>
+<button class="mf-btn buy__atc" data-cta="primary" id="atc" type="submit">{{ section.settings.t008 }} <span data-bind="price">{{ tcm_dv.price | money_without_trailing_zeros }}</span></button>
+<p aria-live="polite" class="buy__note" id="buy-note" role="status"></p>
+<div class="buy__foot">
+<p class="buy__under">{% if section.settings.show_cutoff %}<span>{{ section.settings.opt_urgency_cutoff_line }}</span><span aria-hidden="true"> · </span>{% endif %}<span>{{ section.settings.t009 }}</span></p>
+<div aria-label="Payment methods" class="buy__pay">{%- for block in section.blocks -%}{%- if block.type == 'buy-span' %}<span {{ block.shopify_attributes }}>{{ block.settings.b001 }}</span>
+{% endif -%}{%- endfor -%}</div>
+</div>
+<p class="mono buy__trust">{{ section.settings.t010 }}</p>
+</form>
+</div>
+</div>
+</section>
+
+{% schema %}
+{
+ "name": "TCM 01 05 first screen",
+ "tag": "div",
+ "class": "tcm-section",
+ "settings": [
+  {
+   "type": "header",
+   "content": "Gallery (product media replace these when Zed adds photos)"
+  },
+  {
+   "type": "text",
+   "id": "gallery_chip",
+   "label": "Image chip",
+   "default": "11 MIAO BOTANICALS · WORN 24 HOURS"
+  },
+  {
+   "type": "text",
+   "id": "gallery_alt_1",
+   "label": "Alt text: packaging",
+   "default": "The Norolax book box and pouch"
+  },
+  {
+   "type": "text",
+   "id": "gallery_alt_2",
+   "label": "Alt text: botanicals plate",
+   "default": "The eleven botanicals, engraved"
+  },
+  {
+   "type": "text",
+   "id": "gallery_alt_3",
+   "label": "Alt text: flower cloth",
+   "default": "The indigo flower cloth"
+  },
+  {
+   "type": "text",
+   "id": "gallery_alt_4",
+   "label": "Alt text: placement map",
+   "default": "Where the plaster goes"
+  },
+  {
+   "type": "video",
+   "id": "hero_video",
+   "label": "Hero video (muted loop, under 1.5 MB)",
+   "info": "Shown only with \"Show: hero video\" on. Until then the packaging composition leads."
+  },
+  {
+   "type": "checkbox",
+   "id": "show_hero_video",
+   "label": "Show: hero video (real only)",
+   "default": false
+  },
+  {
+   "type": "checkbox",
+   "id": "show_cutoff",
+   "label": "Show the shipping cutoff (only if true)",
+   "default": false
+  },
+  {
+   "type": "text",
+   "id": "opt_urgency_cutoff_line",
+   "label": "Shipping cutoff line (confirm the time first)",
+   "default": "Order before 2 PM ET and it ships the same business day"
+  },
+  {
+   "type": "header",
+   "content": "Copy (docs/03, word for word)"
+  },
+  {
+   "type": "text",
+   "id": "t001",
+   "label": "Can't sit, can't sleep, tired of pills?",
+   "default": "Can't sit, can't sleep, tired of pills?"
+  },
+  {
+   "type": "html",
+   "id": "t002",
+   "label": "TRADITIONAL CHINESE MEDICINE · 祖传 PASSED DOWN, NEVER…",
+   "default": "TRADITIONAL CHINESE MEDICINE · <span lang=\"zh-Hans\">祖传</span> PASSED DOWN, NEVER WRITTEN DOWN"
+  },
+  {
+   "type": "text",
+   "id": "t003",
+   "label": "The old Miao secret for a back that aches all day. Y…",
+   "default": "The old Miao secret for a back that aches all day. You wear it. You don't swallow it."
+  },
+  {
+   "type": "textarea",
+   "id": "t004",
+   "label": "In the mountains of Guizhou, Miao healers treated th…",
+   "default": "In the mountains of Guizhou, Miao healers treated the body from the outside, with herbs on the skin, and passed the know-how down by memory, not by book. Norolax puts their eleven-botanical formula into a modern plaster: the cool of menthol, then a gentle warmth, right where your back aches, worn up to 24 hours."
+  },
+  {
+   "type": "text",
+   "id": "t005",
+   "label": "The 90-Night Promise.",
+   "default": "The 90-Night Promise."
+  },
+  {
+   "type": "text",
+   "id": "t006",
+   "label": "Judge it on your own back, or your money back.",
+   "default": "Judge it on your own back, or your money back."
+  },
+  {
+   "type": "text",
+   "id": "t007",
+   "label": "CHOOSE YOUR BOOK BOX",
+   "default": "CHOOSE YOUR BOOK BOX"
+  },
+  {
+   "type": "text",
+   "id": "t008",
+   "label": "Add to cart ·",
+   "default": "Add to cart ·"
+  },
+  {
+   "type": "text",
+   "id": "t009",
+   "label": "Free US shipping on 2 boxes or more",
+   "default": "Free US shipping on 2 boxes or more"
+  },
+  {
+   "type": "inline_richtext",
+   "id": "t010",
+   "label": "MADE IN GUIZHOU · DRUG FACTS ON EVERY BOX · THE 90-N…",
+   "default": "MADE IN GUIZHOU <i>·</i> DRUG FACTS ON EVERY BOX <i>·</i> THE 90-NIGHT PROMISE"
+  }
+ ],
+ "blocks": [
+  {
+   "type": "checks-li",
+   "name": "Checks li",
+   "settings": [
+    {
+     "type": "text",
+     "id": "b001",
+     "label": "Right where it aches.",
+     "default": "Right where it aches."
+    },
+    {
+     "type": "text",
+     "id": "b002",
+     "label": "Camphor and menthol: cool first, then a gentle warmth",
+     "default": "Camphor and menthol: cool first, then a gentle warmth"
+    }
+   ]
+  },
+  {
+   "type": "buy-span",
+   "name": "Buy span",
+   "settings": [
+    {
+     "type": "text",
+     "id": "b001",
+     "label": "VISA",
+     "default": "VISA"
+    }
+   ]
+  }
+ ],
+ "max_blocks": 50
+}
+{% endschema %}

@@ -1,0 +1,107 @@
+{%- liquid
+  assign tcm_dv = product.selected_variant | default: product.variants[1] | default: product.selected_or_first_available_variant
+  assign tcm_v2 = product.variants[1] | default: product.selected_or_first_available_variant
+  assign tcm_inv = product.selected_or_first_available_variant.inventory_quantity | default: 0
+-%}
+
+<section class="band band--deep problem" data-section="06-problem" id="problem">
+<div class="wrap problem__grid">
+<div class="problem__text">
+<p class="eyebrow">{{ section.settings.t001 }}</p>
+<h2 class="h2">{{ section.settings.t002 }}</h2>
+<div class="prose">
+{%- for block in section.blocks -%}{%- if block.type == 'prose-p' %}<p {{ block.shopify_attributes }}>{{ block.settings.b001 }}</p>
+{% endif -%}{%- endfor -%}
+
+
+</div>
+</div>
+<div class="problem__list plate">
+<h3 class="h3">{{ section.settings.t003 }}</h3>
+<ol class="numlist">
+<li>{{ section.settings.t004 }}</li>
+<li>{{ section.settings.t005 }}</li>
+<li>{{ section.settings.t006 }}</li>
+<li>{{ section.settings.t007 }}</li>
+<li>{{ section.settings.t008 }}</li>
+</ol>
+</div>
+</div>
+</section>
+
+{% schema %}
+{
+ "name": "TCM 06 problem",
+ "tag": "div",
+ "class": "tcm-section",
+ "settings": [
+  {
+   "type": "header",
+   "content": "Copy (docs/03, word for word)"
+  },
+  {
+   "type": "text",
+   "id": "t001",
+   "label": "SOUND FAMILIAR?",
+   "default": "SOUND FAMILIAR?"
+  },
+  {
+   "type": "text",
+   "id": "t002",
+   "label": "Sitting hurts. Lying down hurts. And the pills only …",
+   "default": "Sitting hurts. Lying down hurts. And the pills only last so long."
+  },
+  {
+   "type": "text",
+   "id": "t003",
+   "label": "If two of these are you, keep reading.",
+   "default": "If two of these are you, keep reading."
+  },
+  {
+   "type": "html",
+   "id": "t004",
+   "label": "一You plan your day around sitting: the drive, the de…",
+   "default": "<i aria-hidden=\"true\" lang=\"zh-Hans\">一</i><span>You plan your day around sitting: the drive, the desk, the movie you leave early</span>"
+  },
+  {
+   "type": "html",
+   "id": "t005",
+   "label": "二Nights are the worst. So are the first steps in the…",
+   "default": "<i aria-hidden=\"true\" lang=\"zh-Hans\">二</i><span>Nights are the worst. So are the first steps in the morning</span>"
+  },
+  {
+   "type": "html",
+   "id": "t006",
+   "label": "三You've tried the pills, the patches, the chiropract…",
+   "default": "<i aria-hidden=\"true\" lang=\"zh-Hans\">三</i><span>You've tried the pills, the patches, the chiropractor. Some of it helped, for an hour</span>"
+  },
+  {
+   "type": "html",
+   "id": "t007",
+   "label": "四The stretches in the videos? You can't get down on …",
+   "default": "<i aria-hidden=\"true\" lang=\"zh-Hans\">四</i><span>The stretches in the videos? You can't get down on the floor, let alone back up</span>"
+  },
+  {
+   "type": "html",
+   "id": "t008",
+   "label": "五You're tired of explaining how much it really hurts",
+   "default": "<i aria-hidden=\"true\" lang=\"zh-Hans\">五</i><span>You're tired of explaining how much it really hurts</span>"
+  }
+ ],
+ "blocks": [
+  {
+   "type": "prose-p",
+   "name": "Prose p",
+   "settings": [
+    {
+     "type": "text",
+     "id": "b001",
+     "label": "It starts in the car. By the second exit you're shif…",
+     "default": "It starts in the car. By the second exit you're shifting in your seat. At the desk you stand up every twenty minutes and pretend it's for coffee. By evening you're choosing the hard chair because the soft one is worse."
+    }
+   ]
+  }
+ ],
+ "max_blocks": 50
+}
+{% endschema %}

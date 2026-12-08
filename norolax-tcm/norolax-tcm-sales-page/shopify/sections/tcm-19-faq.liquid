@@ -1,0 +1,83 @@
+{%- liquid
+  assign tcm_dv = product.selected_variant | default: product.variants[1] | default: product.selected_or_first_available_variant
+  assign tcm_v2 = product.variants[1] | default: product.selected_or_first_available_variant
+  assign tcm_inv = product.selected_or_first_available_variant.inventory_quantity | default: 0
+-%}
+
+<section class="band band--deep faq" data-section="19-faq" id="faq">
+<div class="wrap faq__in">
+<h2 class="h2 faq__h">{{ section.settings.t001 }}</h2>
+<div class="faq__list">
+{%- for block in section.blocks -%}{%- if block.type == 'question' %}<details {{ block.shopify_attributes }}{% if block.settings.open %} open{% endif %}><summary>{{ block.settings.q }}</summary>{{ block.settings.a }}</details>
+{% endif -%}{%- endfor -%}
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<p class="redflag redflag--note">{{ section.settings.t002 }}</p>
+</div>
+</section>
+
+{% schema %}
+{
+ "name": "TCM 19 faq",
+ "tag": "div",
+ "class": "tcm-section",
+ "settings": [
+  {
+   "type": "header",
+   "content": "Copy (docs/03, word for word)"
+  },
+  {
+   "type": "text",
+   "id": "t001",
+   "label": "Before you buy: the honest answers",
+   "default": "Before you buy: the honest answers"
+  },
+  {
+   "type": "inline_richtext",
+   "id": "t002",
+   "label": "If you have weakness in a leg, numbness around the g…",
+   "default": "<b>If you have weakness in a leg, numbness around the groin, or any change in bladder or bowel control, see a doctor today.</b>"
+  }
+ ],
+ "blocks": [
+  {
+   "type": "question",
+   "name": "Question",
+   "settings": [
+    {
+     "type": "text",
+     "id": "q",
+     "label": "Question",
+     "default": "What is the \"secret\"?"
+    },
+    {
+     "type": "html",
+     "id": "a",
+     "label": "Answer",
+     "info": "Keep the p tags. The red-flag line uses p class=\"redflag\".",
+     "default": "<p>Not a hidden ingredient: we print all eleven. The secret is the Miao way of treating the body from the outside, kept in memory and passed down for generations, now made into a modern plaster.</p>"
+    },
+    {
+     "type": "checkbox",
+     "id": "open",
+     "label": "Open on load",
+     "default": false
+    }
+   ]
+  }
+ ],
+ "max_blocks": 50
+}
+{% endschema %}

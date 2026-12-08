@@ -1,15 +1,19 @@
 {
   "name": "norolax-tcm-sales-page",
   "private": true,
-  "description": "Norolax Herbal Back Plaster: TCM long sales page (static prototype, QA and tests).",
+  "description": "Norolax Herbal Back Plaster: TCM long sales page (static prototype, Shopify port, QA and tests).",
   "scripts": {
     "build": "python3 tools/build_sections.py",
     "qa": "python3 tools/qa_check.py site/index.html",
     "shoot": "node tools/shoot.mjs site/index.html shots",
     "test": "node tools/test_page.mjs",
-    "check": "npm run build && npm run qa && npm test && npm run shoot"
+    "port": "python3 tools/port_shopify.py",
+    "render:shopify": "node tools/render_shopify.mjs",
+    "test:shopify": "node tools/test_shopify.mjs",
+    "check": "npm run build && npm run qa && npm test && npm run port && npm run test:shopify && npm run shoot"
   },
   "devDependencies": {
-    "axe-core": "^4.10.0"
+    "axe-core": "^4.10.0",
+    "liquidjs": "^10.31.0"
   }
 }

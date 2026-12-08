@@ -1,0 +1,151 @@
+{%- liquid
+  assign tcm_dv = product.selected_variant | default: product.variants[1] | default: product.selected_or_first_available_variant
+  assign tcm_v2 = product.variants[1] | default: product.selected_or_first_available_variant
+  assign tcm_inv = product.selected_or_first_available_variant.inventory_quantity | default: 0
+-%}
+{%- assign tcm_pack_name = 'pack-16' -%}
+
+<section class="band offer" data-section="16-offer" id="offer">
+<div class="wrap offer__grid">
+<figure class="offer__art">
+<img alt="The Norolax book box and pouch" decoding="async" height="840" loading="lazy" sizes="(min-width: 1024px) 560px, 100vw" src="{{ 'tcm-hero-hero-composition-1240.webp' | asset_url }}" srcset="{{ 'tcm-hero-hero-composition-620.webp' | asset_url }} 620w, {{ 'tcm-hero-hero-composition-1240.webp' | asset_url }} 1240w" width="1240"/>
+</figure>
+<div>
+<h2 class="h2">{{ section.settings.t001 }}</h2>
+<p class="lede">{{ section.settings.t002 }}</p>
+<div class="stack-v plate">
+<h3 class="h3">{{ section.settings.t003 }}</h3>
+<ul class="stack-v__list">
+<li>{{ section.settings.t004 }}</li>
+          {% if section.settings.show_verify_unwritten_book %}<li>{{ section.settings.t005 }}</li>{% endif %}
+          {% if section.settings.show_verify_placement_card %}<li>{{ section.settings.t006 }}</li>{% endif %}
+          {% if section.settings.show_gifts %}<li>{{ section.settings.opt_gift_lines }}</li>{% endif %}
+        </ul>
+</div>
+<p class="anchor">{{ section.settings.t007 }} {% render 'tcm-per-day', variant: tcm_v2 %} {{ section.settings.t008 }}</p>
+<fieldset class="packs packs--mirror" id="packs-16">
+<legend class="mono buy__legend">{{ section.settings.t009 }}</legend>
+<div class="packs__row">
+        {%- render 'tcm-packs', product: product, name: tcm_pack_name, default_variant: tcm_dv -%}
+        </div>
+</fieldset>
+<p aria-live="polite" class="vh" data-bind-sr="">{{ tcm_dv.title | escape }}, {{ tcm_dv.price | money_without_trailing_zeros }}</p>
+      {% if section.settings.show_cutoff %}<p class="urgency">{{ section.settings.opt_urgency_cutoff_line }}</p>{% endif %}
+      {% if section.settings.show_offer_end %}<p class="urgency">{{ section.settings.opt_offer_end_line }}</p>{% endif %}
+    </div>
+</div>
+</section>
+
+{% schema %}
+{
+ "name": "TCM 16 offer",
+ "tag": "div",
+ "class": "tcm-section",
+ "settings": [
+  {
+   "type": "checkbox",
+   "id": "show_verify_unwritten_book",
+   "label": "[VERIFY] unwritten book: only after Zed confirms",
+   "default": false
+  },
+  {
+   "type": "checkbox",
+   "id": "show_verify_placement_card",
+   "label": "[VERIFY] placement card: only after Zed confirms",
+   "default": false
+  },
+  {
+   "type": "checkbox",
+   "id": "show_gifts",
+   "label": "Show the gift line",
+   "default": false
+  },
+  {
+   "type": "checkbox",
+   "id": "show_cutoff",
+   "label": "Show the shipping cutoff (only if true)",
+   "default": false
+  },
+  {
+   "type": "checkbox",
+   "id": "show_offer_end",
+   "label": "Show the offer end line (real date only)",
+   "default": false
+  },
+  {
+   "type": "text",
+   "id": "opt_gift_lines",
+   "label": "Gift line (real gift only)"
+  },
+  {
+   "type": "text",
+   "id": "opt_urgency_cutoff_line",
+   "label": "Shipping cutoff line (confirm the time first)",
+   "default": "Order before 2 PM ET and it ships the same business day"
+  },
+  {
+   "type": "text",
+   "id": "opt_offer_end_line",
+   "label": "Offer end line (real end date only)"
+  },
+  {
+   "type": "header",
+   "content": "Copy (docs/03, word for word)"
+  },
+  {
+   "type": "text",
+   "id": "t001",
+   "label": "Open the book",
+   "default": "Open the book"
+  },
+  {
+   "type": "text",
+   "id": "t002",
+   "label": "Each box opens like an old thread-bound Chinese book…",
+   "default": "Each box opens like an old thread-bound Chinese book: the story inside the cover, the plasters on the right."
+  },
+  {
+   "type": "text",
+   "id": "t003",
+   "label": "What's inside the book box",
+   "default": "What's inside the book box"
+  },
+  {
+   "type": "text",
+   "id": "t004",
+   "label": "10 Norolax herbal plasters, 17 × 25 cm",
+   "default": "10 Norolax herbal plasters, 17 × 25 cm"
+  },
+  {
+   "type": "text",
+   "id": "t005",
+   "label": "The Unwritten Book: the story, the eleven herbs and …",
+   "default": "The Unwritten Book: the story, the eleven herbs and how to wear them, on a folded rice-paper leaflet"
+  },
+  {
+   "type": "text",
+   "id": "t006",
+   "label": "The placement card",
+   "default": "The placement card"
+  },
+  {
+   "type": "text",
+   "id": "t007",
+   "label": "One massage, one chiropractor visit, a heating pad t…",
+   "default": "One massage, one chiropractor visit, a heating pad that ties you to a chair, a month of pills. Or a plaster that stays on the spot that aches, for about"
+  },
+  {
+   "type": "text",
+   "id": "t008",
+   "label": "a day.",
+   "default": "a day."
+  },
+  {
+   "type": "text",
+   "id": "t009",
+   "label": "CHOOSE YOUR BOOK BOX",
+   "default": "CHOOSE YOUR BOOK BOX"
+  }
+ ]
+}
+{% endschema %}

@@ -1,0 +1,123 @@
+{%- liquid
+  assign tcm_dv = product.selected_variant | default: product.variants[1] | default: product.selected_or_first_available_variant
+  assign tcm_v2 = product.variants[1] | default: product.selected_or_first_available_variant
+  assign tcm_inv = product.selected_or_first_available_variant.inventory_quantity | default: 0
+-%}
+
+<section class="band mech" data-section="07-problem-mechanism" id="long-way-round">
+<div class="wrap mech__grid">
+<div class="mech__text">
+<p class="eyebrow">{{ section.settings.t001 }}</p>
+<h2 class="h2">{{ section.settings.t002 }}</h2>
+<div class="prose">
+<p>{{ section.settings.t003 }}</p>
+<p>{{ section.settings.t004 }}</p>
+</div>
+</div>
+<figure aria-labelledby="loop-cap" class="loop">
+<svg aria-labelledby="loop-cap" class="loop__svg" role="img" viewBox="0 0 520 520">
+<defs>
+<marker id="arr" markerHeight="9" markerWidth="9" orient="auto-start-reverse" refX="8" refY="5" viewBox="0 0 10 10"><path class="loop__head" d="M0,0 L10,5 L0,10 z"></path></marker>
+</defs>
+<circle class="loop__ring" cx="260" cy="260" r="178"></circle>
+<path class="loop__arc" d="M 335 98 A 178 178 0 0 1 422 185" marker-end="url(#arr)"></path>
+<path class="loop__arc" d="M 422 335 A 178 178 0 0 1 335 422" marker-end="url(#arr)"></path>
+<path class="loop__arc" d="M 185 422 A 178 178 0 0 1 98 335" marker-end="url(#arr)"></path>
+<path class="loop__arc" d="M 98 185 A 178 178 0 0 1 185 98" marker-end="url(#arr)"></path>
+<text class="loop__mid" x="260" y="248">THE LONG</text>
+<text class="loop__mid" x="260" y="276">WAY ROUND</text>
+</svg>
+<ol class="loop__nodes">
+<li class="loop__n loop__n--1">{{ section.settings.t005 }}</li>
+<li class="loop__n loop__n--2">{{ section.settings.t006 }}</li>
+<li class="loop__n loop__n--3">{{ section.settings.t007 }}</li>
+<li class="loop__n loop__n--4">{{ section.settings.t008 }}</li>
+</ol>
+<figcaption class="vh" id="loop-cap">{{ section.settings.t009 }}</figcaption>
+</figure>
+<aside class="fault plate">
+<h3 class="h3">{{ section.settings.t010 }}</h3>
+<p>{{ section.settings.t011 }}</p>
+</aside>
+</div>
+</section>
+
+{% schema %}
+{
+ "name": "TCM 07 problem mechanism",
+ "tag": "div",
+ "class": "tcm-section",
+ "settings": [
+  {
+   "type": "header",
+   "content": "Copy (docs/03, word for word)"
+  },
+  {
+   "type": "text",
+   "id": "t001",
+   "label": "THE ROOT PROBLEM · WHAT WE CALL THE LONG WAY ROUND",
+   "default": "THE ROOT PROBLEM · WHAT WE CALL THE LONG WAY ROUND"
+  },
+  {
+   "type": "text",
+   "id": "t002",
+   "label": "Your ache lives in one place. Your pills go everywhe…",
+   "default": "Your ache lives in one place. Your pills go everywhere else."
+  },
+  {
+   "type": "textarea",
+   "id": "t003",
+   "label": "A pill takes the long way round. Down to your stomac…",
+   "default": "A pill takes the long way round. Down to your stomach, into your blood, around your whole body. Then it wears off, often before your day does, and you start counting the hours to the next one."
+  },
+  {
+   "type": "textarea",
+   "id": "t004",
+   "label": "Meanwhile the ache never moved. It sat in the same s…",
+   "default": "Meanwhile the ache never moved. It sat in the same spot all day: low in your back, where you sit, where you drive, where you lie down at night."
+  },
+  {
+   "type": "inline_richtext",
+   "id": "t005",
+   "label": "1You sit, drive, lie down",
+   "default": "<i>1</i>You sit, drive, lie down"
+  },
+  {
+   "type": "inline_richtext",
+   "id": "t006",
+   "label": "2The ache builds in one spot",
+   "default": "<i>2</i>The ache builds in one spot"
+  },
+  {
+   "type": "inline_richtext",
+   "id": "t007",
+   "label": "3You swallow something that goes everywhere",
+   "default": "<i>3</i>You swallow something that goes everywhere"
+  },
+  {
+   "type": "inline_richtext",
+   "id": "t008",
+   "label": "4It wears off before the day does",
+   "default": "<i>4</i>It wears off before the day does"
+  },
+  {
+   "type": "textarea",
+   "id": "t009",
+   "label": "The Long Way Round: you sit, drive, lie down; the ac…",
+   "default": "The Long Way Round: you sit, drive, lie down; the ache builds in one spot; you swallow something that goes everywhere; it wears off before the day does."
+  },
+  {
+   "type": "text",
+   "id": "t010",
+   "label": "Why it's not your fault.",
+   "default": "Why it's not your fault."
+  },
+  {
+   "type": "textarea",
+   "id": "t011",
+   "label": "You did what everyone does. You reached for the bott…",
+   "default": "You did what everyone does. You reached for the bottle in the cabinet. Nobody told you about the other way: the one the Miao have kept for generations."
+  }
+ ]
+}
+{% endschema %}

@@ -1,0 +1,111 @@
+{%- liquid
+  assign tcm_dv = product.selected_variant | default: product.variants[1] | default: product.selected_or_first_available_variant
+  assign tcm_v2 = product.variants[1] | default: product.selected_or_first_available_variant
+  assign tcm_inv = product.selected_or_first_available_variant.inventory_quantity | default: 0
+-%}
+
+<a class="skip" href="#main">{{ section.settings.t001 }}</a>
+<div class="ann" role="note">{{ section.settings.t002 }} <b>{{ section.settings.t003 }}</b> {{ section.settings.t004 }}</div>
+<header class="hdr">
+<div class="wrap hdr__in">
+<a aria-label="Norolax home" class="hdr__logo" href="{{ routes.root_url }}"><img alt="Norolax · Traditional Chinese Medicine" height="56" src="{{ 'tcm-logo-norolax-logo.svg' | asset_url }}" width="220"/></a>
+<nav aria-label="On this page" class="hdr__nav">
+{%- for block in section.blocks -%}{%- if block.type == 'hdr-a' %}<a {{ block.shopify_attributes }} href="{{ block.settings.a_href | escape }}">{{ block.settings.b001 }}</a>
+{% endif -%}{%- endfor -%}
+
+
+
+</nav>
+</div>
+</header>
+
+{% schema %}
+{
+ "name": "TCM header",
+ "tag": "div",
+ "class": "tcm-section",
+ "settings": [
+  {
+   "type": "header",
+   "content": "Copy (docs/03, word for word)"
+  },
+  {
+   "type": "text",
+   "id": "t001",
+   "label": "Skip to content",
+   "default": "Skip to content"
+  },
+  {
+   "type": "text",
+   "id": "t002",
+   "label": "The Miao secret, made modern ·",
+   "default": "The Miao secret, made modern ·"
+  },
+  {
+   "type": "text",
+   "id": "t003",
+   "label": "Worn 24 hours",
+   "default": "Worn 24 hours"
+  },
+  {
+   "type": "text",
+   "id": "t004",
+   "label": "· Nothing to swallow",
+   "default": "· Nothing to swallow"
+  }
+ ],
+ "blocks": [
+  {
+   "type": "hdr-a",
+   "name": "Hdr a",
+   "settings": [
+    {
+     "type": "text",
+     "id": "b001",
+     "label": "The secret",
+     "default": "The secret"
+    },
+    {
+     "type": "text",
+     "id": "a_href",
+     "label": "Href",
+     "default": "#secret"
+    }
+   ]
+  }
+ ],
+ "max_blocks": 50,
+ "default": {
+  "blocks": [
+   {
+    "type": "hdr-a",
+    "settings": {
+     "b001": "The secret",
+     "a_href": "#secret"
+    }
+   },
+   {
+    "type": "hdr-a",
+    "settings": {
+     "b001": "The eleven herbs",
+     "a_href": "#herbs"
+    }
+   },
+   {
+    "type": "hdr-a",
+    "settings": {
+     "b001": "How to wear it",
+     "a_href": "#how"
+    }
+   },
+   {
+    "type": "hdr-a",
+    "settings": {
+     "b001": "Questions",
+     "a_href": "#faq"
+    }
+   }
+  ]
+ }
+}
+{% endschema %}

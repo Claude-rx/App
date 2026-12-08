@@ -353,7 +353,11 @@ test('faq: 14 questions, the first open, Enter toggles', async () => {
 // ================================================================= KEYBOARD
 test('keyboard: skip link comes first and jumps to the content', async () => {
   const p = await open();
+  await p.waitForLoadState('networkidle');        // under load the first Tab can land before the page has focus
+  await p.bringToFront();
+  await p.evaluate(() => { if (document.activeElement) document.activeElement.blur(); window.focus(); });
   await p.keyboard.press('Tab');
+  await p.waitForFunction(() => document.activeElement && document.activeElement.getAttribute('href') === '#main', null, { timeout: 2000 }).catch(() => {});
   const a = await p.evaluate(() => { const e = document.activeElement; const r = e.getBoundingClientRect(); return { href: e.getAttribute('href'), w: r.width, h: r.height, top: r.top }; });
   assert.equal(a.href, '#main');
   assert.ok(a.w > 20 && a.h > 10 && a.top >= 0, 'skip link visible when focused');

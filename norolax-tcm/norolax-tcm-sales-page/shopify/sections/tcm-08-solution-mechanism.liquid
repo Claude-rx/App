@@ -1,0 +1,330 @@
+{%- liquid
+  assign tcm_dv = product.selected_variant | default: product.variants[1] | default: product.selected_or_first_available_variant
+  assign tcm_v2 = product.variants[1] | default: product.selected_or_first_available_variant
+  assign tcm_inv = product.selected_or_first_available_variant.inventory_quantity | default: 0
+-%}
+
+<section class="solution" data-section="08-solution-mechanism" id="secret">
+<div class="band band--walnut story">
+<div class="wrap">
+<div class="story__top">
+<p class="brushcol" lang="zh-Hans">祖传</p>
+<div>
+<p class="eyebrow eyebrow--light">{{ section.settings.t001 }}</p>
+<h2 class="h2">{{ section.settings.t002 }}</h2>
+<p class="lede">{{ section.settings.t003 }}</p>
+</div>
+</div>
+<ol class="chapters">
+<li class="chap">
+<figure class="chap__fig print-plate"><img alt="Engraving of a Miao village of wooden houses on stilts below karst peaks and rice terraces" decoding="async" height="640" loading="lazy" src="{{ 'tcm-eng-01-mountain-village-charcoal-480.webp' | asset_url }}" width="960"/></figure>
+<span aria-hidden="true" class="chap__num" lang="zh-Hans">一</span>
+<h3 class="chap__h">{{ section.settings.t004 }}</h3>
+<p>{{ section.settings.t005 }}</p>
+</li>
+<li class="chap">
+<figure class="chap__fig print-plate"><img alt="Engraving of a closed thread-bound book beside a bundle of roots and a stone mortar" decoding="async" height="480" loading="lazy" src="{{ 'tcm-eng-02-unwritten-book-charcoal-480.webp' | asset_url }}" width="480"/></figure>
+<span aria-hidden="true" class="chap__num" lang="zh-Hans">二</span>
+<h3 class="chap__h">{{ section.settings.t006 }}</h3>
+<p>{{ section.settings.t007 }}</p>
+</li>
+<li class="chap">
+<figure class="chap__fig print-plate"><img alt="Engraving of a tied herbal compress beside a bowl of sliced roots and bark" decoding="async" height="480" loading="lazy" src="{{ 'tcm-eng-03-herbal-compress-charcoal-480.webp' | asset_url }}" width="480"/></figure>
+<span aria-hidden="true" class="chap__num" lang="zh-Hans">三</span>
+<h3 class="chap__h">{{ section.settings.t008 }}</h3>
+<p>{{ section.settings.t009 }}</p>
+</li>
+<li class="chap">
+<figure class="chap__fig print-plate"><img alt="Engraving of a rolled scroll tied with a tassel beside a carved stone seal" decoding="async" height="480" loading="lazy" src="{{ 'tcm-eng-04-scroll-seal-charcoal-480.webp' | asset_url }}" width="480"/></figure>
+<span aria-hidden="true" class="chap__num" lang="zh-Hans">四</span>
+<h3 class="chap__h">{{ section.settings.t010 }}</h3>
+<p>{{ section.settings.t011 }}</p>
+</li>
+</ol>
+<p class="src">{{ section.settings.t012 }}</p>
+</div>
+<img alt="" class="story__mountain" height="640" loading="lazy" src="{{ 'tcm-print-mountain-walnut.svg' | asset_url }}" width="1200"/>
+</div>
+
+  
+  {% if section.settings.show_saying_band %}
+  <div class="band saying-band">
+<div class="wrap">
+<figure class="mf-saying saying">
+<p class="mf-saying__cn" lang="zh-Hans">百草皆药<br/>人人会医</p>
+<figcaption>
+<p class="mf-saying__en">{{ section.settings.t013 }}</p>
+<p class="mf-saying__src">{{ section.settings.t014 }}</p>
+</figcaption>
+<img alt="" class="mf-saying__seal" height="48" loading="lazy" src="{{ 'tcm-logo-norolax-seal.svg' | asset_url }}" width="48"/>
+</figure>
+</div>
+</div>
+  {% endif %}
+
+  
+  <div class="band outside">
+<div class="wrap">
+<p class="eyebrow">{{ section.settings.t015 }}</p>
+<h2 class="h2 outside__h">{{ section.settings.t016 }}</h2>
+<div class="outside__grid">
+<ol class="reasons">
+{%- for block in section.blocks -%}{%- if block.type == 'reasons-li' %}<li {{ block.shopify_attributes }}><i>{{ block.settings.b001 }}</i><div><h3>{{ block.settings.b002 }}</h3><p>{{ block.settings.b003 }}</p></div></li>
+{% endif -%}{%- endfor -%}
+
+
+
+</ol>
+<figure aria-label="A pill compared with a plaster" class="pvp">
+<div class="pvp__col">
+<svg aria-hidden="true" class="pvp__fig" viewBox="0 0 200 300">
+<path class="pvp__body" d="M100 18c16 0 28 12 28 28s-12 28-28 28-28-12-28-28 12-28 28-28zM60 86h80c14 0 24 10 26 24l12 92c1 8-5 14-13 14h-9l-6 70H50l-6-70h-9c-8 0-14-6-13-14l12-92c2-14 12-24 26-24z"></path>
+<g class="pvp__dots"><circle cx="100" cy="46" r="4"></circle><circle cx="84" cy="110" r="4"></circle><circle cx="118" cy="120" r="4"></circle><circle cx="96" cy="150" r="4"></circle><circle cx="130" cy="168" r="4"></circle><circle cx="70" cy="176" r="4"></circle><circle cx="104" cy="196" r="4"></circle><circle cx="46" cy="160" r="4"></circle><circle cx="156" cy="150" r="4"></circle><circle cx="84" cy="236" r="4"></circle><circle cx="116" cy="256" r="4"></circle><circle cx="96" cy="276" r="4"></circle></g>
+</svg>
+<p class="mono pvp__t">{{ section.settings.t017 }}</p>
+<p class="pvp__d">{{ section.settings.t018 }}</p>
+</div>
+<div class="pvp__col">
+<svg aria-hidden="true" class="pvp__fig" viewBox="0 0 200 300">
+<path class="pvp__body" d="M100 18c16 0 28 12 28 28s-12 28-28 28-28-12-28-28 12-28 28-28zM60 86h80c14 0 24 10 26 24l12 92c1 8-5 14-13 14h-9l-6 70H50l-6-70h-9c-8 0-14-6-13-14l12-92c2-14 12-24 26-24z"></path>
+<rect class="pvp__plaster" height="44" rx="3" width="72" x="64" y="168"></rect>
+<path class="pvp__cloth" d="M64 178h72M64 190h72M64 202h72M76 168v44M100 168v44M124 168v44"></path>
+</svg>
+<p class="mono pvp__t">{{ section.settings.t019 }}</p>
+<p class="pvp__d">{{ section.settings.t020 }}</p>
+</div>
+</figure>
+</div>
+<blockquote class="analogy"><p>{{ section.settings.t021 }}</p></blockquote>
+</div>
+</div>
+<div class="band band--tight">
+<div class="wrap">
+<aside class="evidence">
+<h3 class="mono evidence__h">{{ section.settings.t022 }}</h3>
+<ul>
+<li>{{ section.settings.t023 }}</li>
+<li>{{ section.settings.t024 }}</li>
+<li>{{ section.settings.t025 }}</li>
+          {% if section.settings.show_verify_monograph_strengths %}<li>{{ section.settings.t026 }}</li>{% endif %}
+          <li>{{ section.settings.t027 }}</li>
+</ul>
+</aside>
+</div>
+</div>
+</section>
+
+{% schema %}
+{
+ "name": "TCM 08 solution mechanism",
+ "tag": "div",
+ "class": "tcm-section",
+ "settings": [
+  {
+   "type": "checkbox",
+   "id": "show_saying_band",
+   "label": "Show: saying band (real only)",
+   "default": true
+  },
+  {
+   "type": "checkbox",
+   "id": "show_verify_monograph_strengths",
+   "label": "[VERIFY] monograph strengths: only after Zed confirms",
+   "default": false
+  },
+  {
+   "type": "header",
+   "content": "Copy (docs/03, word for word)"
+  },
+  {
+   "type": "text",
+   "id": "t001",
+   "label": "THE ROOT SOLUTION · TRADITIONAL CHINESE MEDICINE",
+   "default": "THE ROOT SOLUTION · TRADITIONAL CHINESE MEDICINE"
+  },
+  {
+   "type": "text",
+   "id": "t002",
+   "label": "The secret they never wrote down",
+   "default": "The secret they never wrote down"
+  },
+  {
+   "type": "textarea",
+   "id": "t003",
+   "label": "High in the mountains of southeast Guizhou, the Miao…",
+   "default": "High in the mountains of southeast Guizhou, the Miao kept a medicine without books. What the healers knew was carried in memory, family to family, master to apprentice. This is that secret, and why it works."
+  },
+  {
+   "type": "text",
+   "id": "t004",
+   "label": "The mountain.",
+   "default": "The mountain."
+  },
+  {
+   "type": "textarea",
+   "id": "t005",
+   "label": "Karst peaks, rice terraces, villages of dark wooden …",
+   "default": "Karst peaks, rice terraces, villages of dark wooden houses on stilts. In Qiandongnan, the Miao heartland, you still see elders carrying baskets of firewood and herbs up stone paths."
+  },
+  {
+   "type": "text",
+   "id": "t006",
+   "label": "The secret that was never written down.",
+   "default": "The secret that was never written down."
+  },
+  {
+   "type": "html",
+   "id": "t007",
+   "label": "Miao medicine is believed to reach back at least 3,0…",
+   "default": "Miao medicine is believed to reach back at least 3,000 years. After the Miao lost their written script, it lived in memory: <span lang=\"zh-Hans\">祖传</span>, passed down the family line, and <span lang=\"zh-Hans\">师授</span>, taught by a master. One family of healers in Leishan County has practised for nine generations."
+  },
+  {
+   "type": "text",
+   "id": "t008",
+   "label": "The outside way.",
+   "default": "The outside way."
+  },
+  {
+   "type": "html",
+   "id": "t009",
+   "label": "Miao healers were known for treating the body from t…",
+   "default": "Miao healers were known for treating the body from the outside: hot compresses, herbs on the skin, rolling and tapping. Chinese medicine has a name for it: <span lang=\"zh-Hans\">外治</span>, <i>wài zhì</i>, outside treatment."
+  },
+  {
+   "type": "text",
+   "id": "t010",
+   "label": "The recognition.",
+   "default": "The recognition."
+  },
+  {
+   "type": "text",
+   "id": "t011",
+   "label": "In 2008 China placed Miao bone-injury medicine from …",
+   "default": "In 2008 China placed Miao bone-injury medicine from Leishan County on its national list of intangible cultural heritage."
+  },
+  {
+   "type": "text",
+   "id": "t012",
+   "label": "Sources: China Daily (11 Apr 2025); China's national…",
+   "default": "Sources: China Daily (11 Apr 2025); China's national intangible cultural heritage register, item Ⅸ-15; CGTN (2017)."
+  },
+  {
+   "type": "text",
+   "id": "t013",
+   "label": "Every herb is medicine, and everyone knows a remedy.",
+   "default": "Every herb is medicine, and everyone knows a remedy."
+  },
+  {
+   "type": "text",
+   "id": "t014",
+   "label": "Miao folk saying, recorded in China's national intan…",
+   "default": "Miao folk saying, recorded in China's national intangible cultural heritage register for Leishan County, Guizhou."
+  },
+  {
+   "type": "html",
+   "id": "t015",
+   "label": "外治 WÀI ZHÌ · WHY THE OUTSIDE WAY WORKS",
+   "default": "<span lang=\"zh-Hans\">外治</span> WÀI ZHÌ · WHY THE OUTSIDE WAY WORKS"
+  },
+  {
+   "type": "text",
+   "id": "t016",
+   "label": "Treat the ache from the outside, right where it live…",
+   "default": "Treat the ache from the outside, right where it lives."
+  },
+  {
+   "type": "text",
+   "id": "t017",
+   "label": "A PILL",
+   "default": "A PILL"
+  },
+  {
+   "type": "text",
+   "id": "t018",
+   "label": "Swallowed. Spread through the whole body. Wears off …",
+   "default": "Swallowed. Spread through the whole body. Wears off in hours."
+  },
+  {
+   "type": "text",
+   "id": "t019",
+   "label": "A PLASTER",
+   "default": "A PLASTER"
+  },
+  {
+   "type": "text",
+   "id": "t020",
+   "label": "Pressed on. Stays on the spot that aches. Worn up to…",
+   "default": "Pressed on. Stays on the spot that aches. Worn up to 24 hours."
+  },
+  {
+   "type": "text",
+   "id": "t021",
+   "label": "A pill is a letter sent to the whole town. A plaster…",
+   "default": "A pill is a letter sent to the whole town. A plaster is a hand on your back."
+  },
+  {
+   "type": "text",
+   "id": "t022",
+   "label": "THE FACTS, PLAINLY",
+   "default": "THE FACTS, PLAINLY"
+  },
+  {
+   "type": "text",
+   "id": "t023",
+   "label": "Miao medicine is \"believed to date back at least 3,0…",
+   "default": "Miao medicine is \"believed to date back at least 3,000 years\" and was passed down orally (China Daily, 2025)."
+  },
+  {
+   "type": "text",
+   "id": "t024",
+   "label": "Miao bone-injury medicine from Leishan County is on …",
+   "default": "Miao bone-injury medicine from Leishan County is on China's national intangible cultural heritage list (2008, item Ⅸ-15)."
+  },
+  {
+   "type": "text",
+   "id": "t025",
+   "label": "China's law on Traditional Chinese Medicine (2016) c…",
+   "default": "China's law on Traditional Chinese Medicine (2016) counts the medicine of ethnic minorities such as the Miao as part of Chinese medicine."
+  },
+  {
+   "type": "text",
+   "id": "t026",
+   "label": "Camphor and menthol are listed as external analgesic…",
+   "default": "Camphor and menthol are listed as external analgesic active ingredients in the FDA's over-the-counter monograph."
+  },
+  {
+   "type": "text",
+   "id": "t027",
+   "label": "We print every ingredient. We print no percentage we…",
+   "default": "We print every ingredient. We print no percentage we cannot prove."
+  }
+ ],
+ "blocks": [
+  {
+   "type": "reasons-li",
+   "name": "Reasons li",
+   "settings": [
+    {
+     "type": "text",
+     "id": "b001",
+     "label": "1",
+     "default": "1"
+    },
+    {
+     "type": "text",
+     "id": "b002",
+     "label": "It goes where the ache is.",
+     "default": "It goes where the ache is."
+    },
+    {
+     "type": "textarea",
+     "id": "b003",
+     "label": "Nothing travels the long way round. The herbs sit on…",
+     "default": "Nothing travels the long way round. The herbs sit on the skin over the spot that hurts."
+    }
+   ]
+  }
+ ],
+ "max_blocks": 50
+}
+{% endschema %}

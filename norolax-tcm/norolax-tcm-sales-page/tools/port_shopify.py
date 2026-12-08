@@ -1,0 +1,759 @@
+#!/usr/bin/env python3
+"""port_shopify.py: turn the static prototype (site/sections/*.html) into Shopify theme files in shopify/.
+
+    python3 tools/port_shopify.py            -> shopify/ (layout, sections, snippets, template, assets) + report
+
+What it produces (docs/11 phase 2)
+  layout/tcm.liquid                 own layout for the page: Seal House header and footer, no store header with the
+                                    retired logo, one stylesheet and one script, both only on this template.
+  sections/tcm-header.liquid        announcement bar + header (static section in the layout)
+  sections/tcm-NN-id.liquid         one section per step (steps 1 to 5 as one), 16 in the template
+  sections/tcm-footer.liquid        footer + the sticky bar (the second and last CTA)
+  snippets/tcm-packs.liquid         pack cards from the product's variants (price, title, availability live)
+  snippets/tcm-per-day.liquid       price per plaster ("a day"), from the variant price and plaster count
+  snippets/tcm-gallery.liquid       product media when Zed adds photos, else the packaging composition
+  templates/product.tcm.json        the 20 steps in order (18 present but disabled until real reviews exist)
+  assets/tcm-*                      CSS bundle (fonts + tokens + components + page), page.js, images, fonts
+
+Editing in the theme editor
+  Every copy line is its own setting, default = the docs/03 copy, so the page renders correctly on first install
+  and Zed can reword any line. Runs of identical items (FAQ, cards, steps, timeline rows, herbs, checks) become
+  blocks that can be reordered, removed or added. Content images get an image picker with the engraving as
+  fallback. Real-only blocks are checkboxes, off by default; [VERIFY] blocks are checkboxes labelled so.
+  Chinese art text, SVG figures and separators stay in code (design, not copy).
+
+Prices are never copied from the config: packs, the Add to cart label, the sticky bar and the per-day figures
+read the product's variants (variant metafields norolax.plasters / pack_flag / pack_lines carry the rest)."""
+import glob, html, json, os, re, shutil, sys
+from bs4 import BeautifulSoup, NavigableString, Comment, Tag
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+OUT = os.path.join(ROOT, 'shopify')
+sys.argv = sys.argv[:1]
+sys.path.insert(0, HERE)
+import build_sections as B          # noqa: E402  (config, flat placeholders, mustache render, packs, toggles)
+
+TEXT_TAGS = {'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p', 'li', 'dt', 'dd', 'summary', 'figcaption', 'th', 'td', 'blockquote', 'caption', 'legend'}
+INLINE_OK = {'b', 'strong', 'em', 'i'}
+NO_UNIT = {'img', 'svg', 'input', 'button', 'select', 'video', 'picture', 'form', 'fieldset', 'details'}
+MARK = re.compile(r'⟦[^⟧]*⟧')
+HAS_WORD = re.compile(r'[A-Za-z0-9]')
+CJK = re.compile(r'[㐀-鿿]')
+REAL_TOGGLES = set(B.cfg['toggles'])
+report = {'sections': {}, 'assets': set(), 'warnings': []}
+
+
+# ------------------------------------------------------------------ assets
+def asset_name(path):
+    """assets/web/engravings/05-pills-charcoal-320.webp -> tcm-eng-05-pills-charcoal-320.webp"""
+    p = path.split('assets/', 1)[1]
+    for a, b in (('web/engravings/', 'eng-'), ('web/herbs/', 'herb-'), ('web/hero/', 'hero-'), ('brand/logo/png/', 'logo-'),
+                 ('brand/logo/', 'logo-'), ('print/', 'print-'), ('patterns/', 'pattern-'), ('scenes/', 'scene-'),
+                 ('packaging/', 'pack-'), ('key-visual/', 'kv-'), ('fonts/', 'font-'), ('engravings/', 'eng-')):
+        if p.startswith(a):
+            p = b + p[len(a):]
+            break
+    name = 'tcm-' + p.replace('/', '-')
+    name = re.sub(r'^tcm-(herb|logo|print|pattern|scene|pack|kv)-\1-', r'tcm-\1-', name)   # herb-herb-x -> herb-x
+    report['assets'].add((path, name))
+    return name
+
+
+def liquid_asset(path):
+    return "{{ '%s' | asset_url }}" % asset_name(path)
+
+
+def convert_url_attr(val):
+    if 'assets/' not in val:
+        return val
+    if ',' in val or re.search(r'\s\d+w', val):                      # srcset
+        parts = []
+        for part in val.split(','):
+            bits = part.strip().split()
+            parts.append(' '.join([('⟦asset:%s⟧' % bits[0]) if bits[0].startswith('assets/') else bits[0]] + bits[1:]))
+        return ', '.join(parts)
+    return '⟦asset:%s⟧' % val.strip() if val.strip().startswith('assets/') else val
+
+
+# ------------------------------------------------------------------ pre-render (source -> marked HTML)
+TPL_RE = re.compile(r'<template data-toggle="([a-z_0-9]+)">((?:(?!<template).)*?)</template>', re.S)
+SPECIAL = {'{price_1}': '⟦price_min⟧', '{selected_price}': '⟦sel_price⟧', '{selected_title}': '⟦sel_title⟧',
+           '{per_day_value_2}': '⟦perday_v2⟧', '{inventory}': '⟦inventory⟧', '/products/{shopify_handle}': '⟦product_url⟧'}
+
+
+OPT_DEFAULTS = {'urgency_cutoff_line': B.cfg['urgency'].get('urgency_cutoff_line') or ''}   # real line, shown only behind its toggle
+OPT_LABELS = {'urgency_cutoff_line': 'Shipping cutoff line (confirm the time first)', 'gift_lines': 'Gift line (real gift only)',
+              'offer_end_line': 'Offer end line (real end date only)'}
+
+
+def prerender(src, toggles, opts=None, slots=None):
+    opts = [] if opts is None else opts
+    slots = {} if slots is None else slots
+    # a comment inside a real-only block is a content slot (for example the practitioner card): an empty HTML setting
+    def slot(m):
+        name, body = m.group(1), m.group(2)
+        def one(c):
+            slots[name] = re.sub(r'\s+', ' ', c.group(1)).strip()
+            return '⟦slot:%s⟧' % name
+        return '<template data-toggle="%s">%s</template>' % (name, re.sub(r'<!--\s*(.*?)\s*-->', one, body, flags=re.S))
+    src = re.sub(r'<template data-toggle="([a-z_0-9]+)">((?:(?!<template).)*?)</template>', slot, src, flags=re.S)
+    src = re.sub(r'<!--(?!\s*NX).*?-->', '', src, flags=re.S)
+    src = re.sub(r'\{\{#packs\}\}.*?\{\{/packs\}\}', '⟦packs⟧', src, flags=re.S)
+    for k, v in SPECIAL.items():
+        src = src.replace(k, v)
+    while True:                                                        # innermost <template> first
+        new = TPL_RE.sub(lambda m: (toggles.append(m.group(1)) or '') + '⟦if:%s⟧%s⟦endif⟧' % (m.group(1), m.group(2)), src)
+        if new == src:
+            break
+        src = new
+    src = B.render(src, [B.ctx_root])
+    def flat(m):
+        k, v = m.group(1), B.flat.get(m.group(1))
+        if v is None:
+            return m.group(0)
+        if v == '':                                                     # empty in the config: an editable line, empty by default
+            opts.append(k)
+            return '⟦opt:%s⟧' % k
+        return v
+    src = re.sub(r'\{([a-z_0-9]+)\}', flat, src)
+    left = re.findall(r'\{[a-z_0-9]+\}', src)
+    if left:
+        report['warnings'].append(f'unresolved placeholders {left}')
+    return src
+
+
+# ------------------------------------------------------------------ settings
+class Scope:
+    """Collects settings for a section (or a block type)."""
+    def __init__(self, owner, prefix='t'):
+        self.owner, self.prefix, self.settings, self.n = owner, prefix, [], 0
+
+    def add(self, kind, default, label, extra=None):
+        self.n += 1
+        sid = f'{self.prefix}{self.n:03d}'
+        lab = re.sub(r'\s+', ' ', BeautifulSoup(default, 'html.parser').get_text() if kind in ('html', 'inline_richtext') else default).strip()
+        lab = (lab[:52] + '…') if len(lab) > 53 else lab
+        s = {'type': kind, 'id': sid, 'label': lab or sid}
+        if default != '':
+            s['default'] = default
+        if extra:
+            s.update(extra)
+        self.settings.append(s)
+        return '⟦set:%s.settings.%s⟧' % (self.owner, sid)
+
+
+def unit_kind(el):
+    inner = el.decode_contents().strip()
+    tags = [t.name for t in el.find_all(True)]
+    if not tags:
+        text = el.get_text()
+        return ('textarea' if len(text) > 140 else 'text'), re.sub(r'\s+', ' ', text).strip()
+    if all(t in INLINE_OK for t in tags) and not any(t.attrs for t in el.find_all(True)):
+        return 'inline_richtext', re.sub(r'\s+', ' ', inner)
+    return 'html', re.sub(r'\s+', ' ', inner)
+
+
+def is_unit(el):
+    if el.name not in TEXT_TAGS:
+        return False
+    if el.find(lambda t: t.name in TEXT_TAGS or t.name in NO_UNIT):
+        return False
+    txt = el.get_text()
+    if MARK.search(el.decode_contents()) or not HAS_WORD.search(txt):
+        return False
+    return True
+
+
+def editable_text(s):
+    t = MARK.sub('', s)
+    return HAS_WORD.search(t) and not (CJK.search(t) and not re.search(r'[A-Za-z]{2}', t))
+
+
+def extract(root, scope, skip=lambda el: False):
+    """Replace copy units and loose text inside root with setting markers, in document order (so the theme
+    editor lists the settings in the order they appear on the page)."""
+    units, items = set(), []
+    for node in root.descendants:
+        if isinstance(node, Tag):
+            if node.name == 'svg' or node.find_parent('svg') is not None:
+                continue
+            if is_unit(node) and not skip(node) and not any(id(p) in units for p in node.parents):
+                units.add(id(node))
+                items.append(('unit', node))
+        elif isinstance(node, NavigableString) and not isinstance(node, Comment):
+            if node.find_parent(['svg', 'script', 'style']) is not None or any(id(p) in units for p in node.parents):
+                continue
+            if skip(node.parent) or not editable_text(str(node)):
+                continue
+            items.append(('text', node))
+    for kind, node in items:
+        if kind == 'unit':
+            k, default = unit_kind(node)
+            mark = scope.add(k, default, '')
+            node.clear()
+            node.append(NavigableString(mark))
+        else:
+            text, out, pos = str(node), [], 0
+            for m in MARK.finditer(text):
+                out.append(_seg(text[pos:m.start()], scope))
+                out.append(m.group(0))
+                pos = m.end()
+            out.append(_seg(text[pos:], scope))
+            node.replace_with(NavigableString(''.join(out)))
+
+
+def _seg(seg, scope):
+    if not editable_text(seg):
+        return seg
+    lead = seg[:len(seg) - len(seg.lstrip())]
+    trail = seg[len(seg.rstrip()):]
+    core = re.sub(r'\s+', ' ', seg.strip())
+    return lead + scope.add('text', core, '') + trail
+
+
+# ------------------------------------------------------------------ blocks
+VAR_ATTRS = ('src', 'srcset', 'alt', 'href', 'open', 'data-src', 'data-alt', 'data-pack', 'lang', 'id', 'aria-label', 'style')
+
+
+def skeleton(el):
+    """Structure with text units collapsed and per-instance attributes masked."""
+    c = BeautifulSoup(str(el), 'html.parser').find(True)
+    for u in [x for x in c.find_all(True) if is_unit(x)]:
+        u.clear(); u.append('§')
+    for t in [c] + c.find_all(True):
+        for a in list(t.attrs):
+            if a in VAR_ATTRS:
+                t.attrs[a] = '¤'
+    for s in c.find_all(string=True):
+        if s.strip() and s != '§' and editable_text(str(s)):
+            s.replace_with('§')
+    return re.sub(r'\s+', ' ', str(c))
+
+
+def find_groups(root):
+    groups = []
+    for parent in root.find_all(True):
+        if parent.name in ('svg', 'select') or parent.find_parent(['svg']) is not None:
+            continue
+        kids = [k for k in parent.children if isinstance(k, Tag)]
+        if any(MARK.search(str(k)) and str(k).strip().startswith('⟦if') for k in parent.children if isinstance(k, NavigableString)):
+            continue
+        if any(isinstance(k, NavigableString) and '⟦if:' in str(k) for k in parent.children):
+            continue
+        sig = lambda k: (k.name, ' '.join(k.get('class', [])))
+        by = {}
+        for k in kids:
+            by.setdefault(sig(k), []).append(k)
+        for key, items in by.items():
+            if len(items) >= 3 and len(items) == len(kids) and not any(MARK.search(str(i)) for i in items):
+                sk = {skeleton(i) for i in items}
+                groups.append((parent, items, len(sk) == 1))
+    # keep only outermost groups
+    keep = []
+    for g in groups:
+        if not any(g[0] in [x for it in h[1] for x in it.descendants if isinstance(x, Tag)] for h in groups if h is not g):
+            keep.append(g)
+    return keep
+
+
+def faq_blocks(parent, items, blocks_out, schema_blocks):
+    """<details><summary>Q</summary>answer…</details> runs: one block per question (question, answer, open on load)."""
+    btype = 'question'
+    schema_blocks[btype] = {'type': btype, 'name': 'Question', 'settings': [
+        {'type': 'text', 'id': 'q', 'label': 'Question'},
+        {'type': 'html', 'id': 'a', 'label': 'Answer', 'info': 'Keep the p tags. The red-flag line uses p class="redflag".'},
+        {'type': 'checkbox', 'id': 'open', 'label': 'Open on load', 'default': False}]}
+    for it in items:
+        q = re.sub(r'\s+', ' ', it.summary.get_text()).strip()
+        it.summary.decompose()
+        a = re.sub(r'\s+', ' ', it.decode_contents()).strip()
+        blocks_out.append({'type': btype, 'settings': {'q': q, 'a': a, 'open': it.has_attr('open')}})
+    schema_blocks[btype]['settings'][0]['default'] = blocks_out[-len(items)]['settings']['q']
+    schema_blocks[btype]['settings'][1]['default'] = blocks_out[-len(items)]['settings']['a']
+    report.setdefault('block_html', {})[btype] = ('<details data-nx-open="1" data-nx-block="1"><summary>⟦set:block.settings.q⟧</summary>'
+                                                  '⟦set:block.settings.a⟧</details>')
+    items[0].replace_with(NavigableString('⟦blocks:%s⟧' % btype))
+    for it in items[1:]:
+        it.decompose()
+
+
+def block_type_name(parent, item):
+    base = (parent.get('class') or [parent.name])[0].split('__')[0] + '-' + ((item.get('class') or [item.name])[0].split('__')[-1])
+    return re.sub(r'[^a-z0-9-]', '-', base.lower())[:24].strip('-')
+
+
+def blockify(root, section_scope, blocks_out, schema_blocks):
+    used = 0
+    for parent, items, uniform in find_groups(root):
+        if used + len(items) > 48:
+            continue
+        if all(it.name == 'details' and it.find('summary') is not None for it in items):
+            faq_blocks(parent, items, blocks_out, schema_blocks)
+            used += len(items)
+            continue
+        if not uniform:
+            continue
+        btype = block_type_name(parent, items[0])
+        base, k = btype, 2
+        while btype in schema_blocks:
+            btype = f'{base}-{k}'[:24]; k += 1
+        bscope = Scope('block', 'b')
+        # template from the first item; per-instance values from all items
+        tpl = BeautifulSoup(str(items[0]), 'html.parser').find(True)
+        per_attr = {}
+        for t_i, t in enumerate([tpl] + tpl.find_all(True)):
+            for a in VAR_ATTRS:
+                vals = []
+                for it in items:
+                    node = ([it] + it.find_all(True))[t_i]
+                    vals.append(node.get(a))
+                if len(set(map(str, vals))) > 1:
+                    per_attr[(t_i, a)] = vals
+        # text units in template order
+        instances = []
+        for it in items:
+            sc = Scope('block', 'b')
+            clone = BeautifulSoup(str(it), 'html.parser').find(True)
+            extract(clone, sc)
+            instances.append(sc.settings)
+        extract(tpl, bscope)
+        if any(len(i) != len(bscope.settings) for i in instances):
+            continue                                                     # not truly uniform once text is split
+        for i, s in enumerate(bscope.settings):                           # widest type wins (text < textarea < inline < html)
+            order = ['text', 'textarea', 'inline_richtext', 'html']
+            s['type'] = max((inst[i]['type'] for inst in instances), key=order.index)
+        nodes = [tpl] + tpl.find_all(True)
+        attr_settings = []
+        for (t_i, a), vals in per_attr.items():
+            node = nodes[t_i]
+            if a == 'open':
+                sid = 'open'
+                attr_settings.append({'type': 'checkbox', 'id': sid, 'label': 'Open on load', 'default': False})
+                del node.attrs['open']
+                node.attrs['data-nx-open'] = '1'
+                for inst, v in zip(instances, vals):
+                    inst.append({'id': sid, 'default': v is not None})
+            elif a in ('src', 'data-src') and node.name in ('img', 'button'):
+                sid = 'img_asset' if a == 'src' else 'img_full'
+                attr_settings.append({'type': 'text', 'id': sid, 'label': 'Engraving file (theme asset)', 'default': asset_name(vals[0]) if vals[0] and 'assets/' in vals[0] else (vals[0] or '')})
+                if a == 'src':
+                    attr_settings.append({'type': 'image_picker', 'id': 'image', 'label': 'Replace with a photo'})
+                    node.attrs['src'] = '⟦bimg⟧'
+                    node.attrs.pop('srcset', None)
+                else:
+                    node.attrs[a] = '⟦bassetfull⟧'
+                for inst, v in zip(instances, vals):
+                    inst.append({'id': sid, 'default': asset_name(v) if v and 'assets/' in v else (v or '')})
+            elif a == 'srcset':
+                node.attrs.pop('srcset', None)
+            else:
+                sid = 'a_' + re.sub(r'[^a-z]', '_', a)
+                if any(x.get('id') == sid for x in attr_settings):
+                    continue
+                attr_settings.append({'type': 'text', 'id': sid, 'label': a.replace('-', ' ').capitalize(), 'default': vals[0] or ''})
+                node.attrs[a] = '⟦battr:%s⟧' % sid
+                for inst, v in zip(instances, vals):
+                    inst.append({'id': sid, 'default': v or ''})
+        tpl.attrs['data-nx-block'] = '1'
+        schema_blocks[btype] = {'type': btype, 'name': btype.replace('-', ' ').capitalize()[:25], 'settings': bscope.settings + attr_settings}
+        for inst in instances:
+            blocks_out.append({'type': btype, 'settings': {s['id']: s['default'] for s in inst}})
+        marker = NavigableString('⟦blocks:%s⟧' % btype)
+        report.setdefault('block_html', {})[btype] = str(tpl)
+        items[0].replace_with(marker)
+        for it in items[1:]:
+            it.decompose()
+        used += len(items)
+
+
+# ------------------------------------------------------------------ section conversion
+def toggle_setting(name):
+    if name in REAL_TOGGLES:
+        return {'type': 'checkbox', 'id': f'show_{name}', 'label': f'Show: {name.replace("_", " ")} (real only)', 'default': bool(B.cfg['toggles'][name])}
+    if name.startswith('verify'):
+        return {'type': 'checkbox', 'id': f'show_{name}', 'label': f'[VERIFY] {name[7:].replace("_", " ")}: only after Zed confirms', 'default': False}
+    if name == 'cutoff':
+        return {'type': 'checkbox', 'id': 'show_cutoff', 'label': 'Show the shipping cutoff (only if true)', 'default': False}
+    if name == 'offer_end':
+        return {'type': 'checkbox', 'id': 'show_offer_end', 'label': 'Show the offer end line (real date only)', 'default': False}
+    if name == 'gifts':
+        return {'type': 'checkbox', 'id': 'show_gifts', 'label': 'Show the gift line', 'default': False}
+    return None
+
+
+def liquid_cond(name):
+    if name.startswith('scarcity_'):
+        mode = name[len('scarcity_'):]
+        c = f"section.settings.scarcity_mode == '{mode}'"
+        if mode == 'live_inventory':
+            c += " and tcm_inv > 0 and tcm_inv < section.settings.scarcity_threshold"
+        return c
+    return f'section.settings.show_{name}'
+
+
+def finish(liquid, blocks_tpl):
+    for btype, h in blocks_tpl.items():
+        liquid = liquid.replace('⟦blocks:%s⟧' % btype,
+                                "{%- for block in section.blocks -%}{%- if block.type == '" + btype + "' %}" + h + "\n{% endif -%}{%- endfor -%}")
+    repl = [
+        (r'⟦set:(section|block)\.settings\.([a-z0-9_]+)⟧', r'{{ \1.settings.\2 }}'),
+        (r'⟦battr:([a-z_]+)⟧', r'{{ block.settings.\1 | escape }}'),
+        (r'⟦bimg⟧', "{% if block.settings.image %}{{ block.settings.image | image_url: width: 640 }}{% else %}{{ block.settings.img_asset | asset_url }}{% endif %}"),
+        (r'⟦bassetfull⟧', "{{ block.settings.img_full | asset_url }}"),
+        (r'⟦if:([a-z_0-9]+)⟧', lambda m: '{% if ' + liquid_cond(m.group(1)) + ' %}'),
+        (r'⟦endif⟧', '{% endif %}'),
+        (r'⟦opt:([a-z_0-9]+)⟧', r'{{ section.settings.opt_\1 }}'),
+        (r'⟦slot:([a-z_0-9]+)⟧', r'{{ section.settings.slot_\1 }}'),
+        (r'⟦asset:([^⟧]+)⟧', lambda m: liquid_asset(m.group(1))),
+        (r'⟦packs⟧', "{%- render 'tcm-packs', product: product, name: tcm_pack_name, default_variant: tcm_dv -%}"),
+        (r'⟦price_min⟧', '{{ product.price_min | money_without_trailing_zeros }}'),
+        (r'⟦sel_price⟧', '{{ tcm_dv.price | money_without_trailing_zeros }}'),
+        (r'⟦sel_title⟧', '{{ tcm_dv.title | escape }}'),
+        (r'⟦perday_v2⟧', "{% render 'tcm-per-day', variant: tcm_v2 %}"),
+        (r'⟦inventory⟧', '{{ tcm_inv }}'),
+        (r'⟦sel_id⟧', '{{ tcm_dv.id }}'),
+        (r'⟦route:([a-z_]+)⟧', r'{{ routes.\1 }}'),
+        (r'⟦product_url⟧', '{{ product.url | default: routes.all_products_collection_url }}'),
+        (r'⟦gallery⟧', "{%- render 'tcm-gallery', product: product, section: section -%}"),
+    ]
+    for pat, rep in repl:
+        liquid = re.sub(pat, rep, liquid)
+    liquid = liquid.replace(' data-nx-open="1"', '{% if block.settings.open %} open{% endif %}').replace(' data-nx-block="1"', ' {{ block.shopify_attributes }}')
+    left = MARK.findall(liquid)
+    if left:
+        report['warnings'].append(f'unconverted markers {sorted(set(left))[:5]}')
+    return liquid
+
+
+PRELUDE = """{%- liquid
+  assign tcm_dv = product.selected_variant | default: product.variants[1] | default: product.selected_or_first_available_variant
+  assign tcm_v2 = product.variants[1] | default: product.selected_or_first_available_variant
+  assign tcm_inv = product.selected_or_first_available_variant.inventory_quantity | default: 0
+-%}
+"""
+
+
+def convert(name, src, sid_name, extra_settings=(), pack_name=None, static=False):
+    toggles, opts, slots = [], [], {}
+    marked = prerender(src, toggles, opts, slots)
+    if name == '01-05-first-screen':                                    # the gallery is its own snippet (product media)
+        extra_settings = gallery_settings(re.search(r'<figure class="gal">.*?</figure>', marked, flags=re.S).group(0))
+        marked = re.sub(r'<figure class="gal">.*?</figure>', '⟦gallery⟧', marked, flags=re.S)
+    soup = BeautifulSoup(marked, 'html.parser')
+    blocks_out, schema_blocks = [], {}
+    scope = Scope('section', 't')
+    blockify(soup, scope, blocks_out, schema_blocks)
+    extract(soup, scope)
+    link_settings = []
+    for a in soup.find_all('a', href=True):                              # store links: root and collections by route, pages editable
+        h = a['href']
+        if h == '/':
+            a['href'] = '⟦route:root_url⟧'
+        elif h == '/collections/all':
+            a['href'] = '⟦route:all_products_collection_url⟧'
+        elif h.startswith('/pages/') or h.startswith('/policies/'):
+            sid = 'link_' + re.sub(r'[^a-z0-9]+', '_', h.split('/')[-1]).strip('_')
+            if not any(x['id'] == sid for x in link_settings):
+                link_settings.append({'type': 'text', 'id': sid, 'label': 'Link: ' + h, 'default': h,
+                                      'info': 'A page on this store, for example /pages/contact'})
+            a['href'] = '⟦set:section.settings.%s⟧' % sid
+    if name == '01-05-first-screen':                                     # no-JS fallback posts the default pack
+        form = soup.find('form', id='buy-form')
+        form['action'] = '⟦route:cart_add_url⟧'
+        hidden = soup.new_tag('input', attrs={'type': 'hidden', 'name': 'id', 'value': '⟦sel_id⟧'})
+        form.insert(0, hidden)
+    for el in soup.find_all(True):
+        for a in ('src', 'srcset', 'href', 'poster', 'data-src', 'data-srcset'):
+            if el.get(a):
+                el[a] = convert_url_attr(el[a])
+    body = str(soup)
+    body = restore_svg_case(body)
+    blocks_tpl = {}
+    for btype in schema_blocks:
+        blocks_tpl[btype] = restore_svg_case(convert_block_urls(report['block_html'][btype]))
+    liquid = finish(body, blocks_tpl)
+    if pack_name:
+        liquid = "{%- assign tcm_pack_name = '" + pack_name + "' -%}\n" + liquid
+    settings = list(extra_settings)
+    seen = set()
+    for t in toggles:
+        if t.startswith('scarcity_'):
+            if 'scarcity_mode' not in seen:
+                seen.add('scarcity_mode')
+                settings += [{'type': 'select', 'id': 'scarcity_mode', 'label': 'Scarcity (true statements only)', 'default': B.cfg['scarcity']['mode'],
+                              'options': [{'value': 'off', 'label': 'Off: origin line only'}, {'value': 'live_inventory', 'label': 'Live inventory (below threshold)'},
+                                          {'value': 'batch_restock', 'label': 'Batch restock time (only if true)'}]},
+                             {'type': 'number', 'id': 'scarcity_threshold', 'label': 'Show the live count below', 'default': int(B.cfg['scarcity']['threshold'])}]
+            continue
+        ts = toggle_setting(t)
+        if ts and ts['id'] not in seen:
+            seen.add(ts['id'])
+            settings.append(ts)
+    for k in dict.fromkeys(opts):
+        st = {'type': 'text', 'id': f'opt_{k}', 'label': OPT_LABELS.get(k, k.replace('_', ' ').capitalize())}
+        if OPT_DEFAULTS.get(k):
+            st['default'] = OPT_DEFAULTS[k]
+        settings.append(st)
+    for k, info in slots.items():
+        settings.append({'type': 'html', 'id': f'slot_{k}', 'label': f'{k.replace("_", " ").capitalize()} card (real only)', 'info': info[:200]})
+    if scope.settings:
+        settings.append({'type': 'header', 'content': 'Copy (docs/03, word for word)'})
+    settings += scope.settings
+    if link_settings:
+        settings.append({'type': 'header', 'content': 'Links'})
+        settings += link_settings
+    schema = {'name': sid_name[:25], 'tag': 'div', 'class': 'tcm-section', 'settings': settings}
+    if schema_blocks:
+        schema['blocks'] = list(schema_blocks.values())
+        schema['max_blocks'] = 50
+        if static:                                                       # static sections take their blocks from here
+            schema['default'] = {'blocks': blocks_out}
+    report['sections'][name] = {'settings': len(scope.settings), 'blocks': len(blocks_out), 'types': list(schema_blocks), 'toggles': toggles}
+    out = PRELUDE + liquid + '\n{% schema %}\n' + json.dumps(schema, ensure_ascii=False, indent=1) + '\n{% endschema %}\n'
+    return out, blocks_out
+
+
+SVG_NAMES = ['viewBox', 'preserveAspectRatio', 'gradientUnits', 'gradientTransform', 'textPath', 'startOffset', 'baseFrequency', 'numOctaves',
+             'stitchTiles', 'feTurbulence', 'feDisplacementMap', 'feColorMatrix', 'feGaussianBlur', 'feComposite', 'feBlend', 'feMorphology', 'feOffset',
+             'feFlood', 'feMerge', 'feMergeNode', 'xChannelSelector', 'yChannelSelector', 'stdDeviation', 'patternUnits', 'patternTransform',
+             'clipPath', 'clipPathUnits', 'linearGradient', 'radialGradient', 'markerWidth', 'markerHeight', 'refX', 'refY', 'markerUnits',
+             'textLength', 'lengthAdjust', 'maskUnits', 'maskContentUnits', 'primitiveUnits', 'filterUnits', 'xlink:href', 'spreadMethod',
+             'pathLength', 'colorInterpolationFilters', 'tableValues', 'kernelMatrix', 'specularExponent', 'surfaceScale', 'diffuseConstant']
+
+
+def restore_svg_case(text):
+    """html.parser lowercases tag and attribute names; SVG needs them in camelCase."""
+    def fix(m):
+        chunk = m.group(0)
+        for n in SVG_NAMES:
+            chunk = re.sub(r'(?<=[<\s/])' + n.lower() + r'(?=[\s=>/])', n, chunk)
+        return chunk
+    return re.sub(r'<svg.*?</svg>', fix, text, flags=re.S)
+
+
+def convert_block_urls(h):
+    soup = BeautifulSoup(h, 'html.parser')
+    for el in soup.find_all(True):
+        for a in ('src', 'srcset', 'href', 'poster', 'data-src', 'data-srcset'):
+            if el.get(a) and '⟦' not in el[a]:
+                el[a] = convert_url_attr(el[a])
+    return str(soup)
+
+
+# ------------------------------------------------------------------ snippets, layout, template
+SNIP_PACKS = """{%- comment -%}
+  Pack cards (steps 5 and 16) from the product's variants: 1, 2 and 3 book boxes.
+  Variant metafields: norolax.plasters (integer), norolax.pack_flag (text), norolax.pack_lines (list of text).
+  The struck price is the same boxes bought one at a time (first variant price x boxes), shown only when higher.
+{%- endcomment -%}
+{%- for variant in product.variants limit: 3 -%}
+  {%- liquid
+    assign n = forloop.index
+    assign pid = n | append: '-box'
+    assign checked = false
+    if name == 'pack' and variant.id == default_variant.id
+      assign checked = true
+    endif
+    assign flag = variant.metafields.norolax.pack_flag.value
+    assign lines = variant.metafields.norolax.pack_lines.value
+    assign single = product.variants.first.price | times: n
+    assign price = variant.price | money_without_trailing_zeros
+  -%}
+  <label class="pack{% if checked %} is-on{% endif %}" data-pack="{{ pid }}">
+    <input class="pack__radio" type="radio" name="{{ name }}" value="{{ pid }}" data-price="{{ price }}" data-title="{{ variant.title | escape }}" data-variant="{{ variant.id }}"{% if checked %} checked{% endif %}{% unless variant.available %} disabled{% endunless %}>
+    {%- if flag != blank %}<span class="pack__flag">{{ flag | escape }}</span>{% endif %}
+    <span class="pack__title">{{ variant.title | escape }}</span>
+    <span class="pack__lines">{%- for line in lines -%}<span>{{ line | escape }}</span>{%- endfor -%}</span>
+    <span class="pack__per">{% render 'tcm-per-day', variant: variant %} a day</span>
+    <span class="pack__price"><span class="pack__now">{{ price }}</span>{%- if n > 1 and single > variant.price -%}<s class="pack__was"><span class="vh">Bought as single boxes: </span>{{ single | money_without_trailing_zeros }}</s>{%- endif -%}</span>
+  </label>
+{%- endfor -%}
+"""
+
+SNIP_PERDAY = """{%- comment -%} Price per plaster (one plaster a day): variant price / norolax.plasters (default 10 per box). {%- endcomment -%}
+{%- liquid
+  assign plasters = variant.metafields.norolax.plasters.value | default: 0
+  if plasters == 0
+    assign boxes = variant.title | split: ' ' | first | plus: 0
+    if boxes == 0
+      assign boxes = 1
+    endif
+    assign plasters = boxes | times: 10
+  endif
+  assign cents = variant.price | times: 1.0 | divided_by: plasters | round
+  echo cents | money
+-%}"""
+
+SNIP_GALLERY = """{%- comment -%}
+  Step 1 gallery. With product media (Zed's real photography, docs/06 shot list) the media are shown;
+  until then, the packaging composition and three art panels. Thumbnails swap the main image (tcm-page.js).
+{%- endcomment -%}
+{%- assign imgs = product.media | where: 'media_type', 'image' -%}
+<figure class="gal">
+  <div class="gal__main">
+    {%- if section.settings.show_hero_video and section.settings.hero_video != blank -%}
+      {{ section.settings.hero_video | video_tag: autoplay: true, loop: true, muted: true, controls: false, playsinline: true, class: 'gal__video', image_size: '1240x' }}
+    {%- endif -%}
+    {%- if imgs.size > 0 -%}
+      {%- assign first = imgs.first -%}
+      {{ first.preview_image | image_url: width: 1240 | image_tag: class: 'gal__img', id: 'gal-img', widths: '620, 860, 1240', sizes: '(min-width: 1024px) 640px, 100vw', fetchpriority: 'high', loading: 'eager', alt: first.alt }}
+    {%- else -%}
+      <img class="gal__img" id="gal-img" src="{{ 'tcm-hero-hero-composition-1240.webp' | asset_url }}" srcset="{{ 'tcm-hero-hero-composition-620.webp' | asset_url }} 620w, {{ 'tcm-hero-hero-composition-860.webp' | asset_url }} 860w, {{ 'tcm-hero-hero-composition-1240.webp' | asset_url }} 1240w" sizes="(min-width: 1024px) 640px, 100vw" width="1240" height="840" alt="{{ section.settings.gallery_alt_1 | escape }}" fetchpriority="high" decoding="async">
+    {%- endif -%}
+    {%- if section.settings.gallery_chip != blank -%}<span class="gal__chip">{{ section.settings.gallery_chip }}</span>{%- endif -%}
+  </div>
+  <div class="gal__thumbs" role="group" aria-label="Product images">
+    {%- if imgs.size > 0 -%}
+      {%- for m in imgs limit: 4 -%}
+        <button type="button" class="gal__thumb{% if forloop.first %} is-on{% endif %}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}" data-src="{{ m.preview_image | image_url: width: 1240 }}" data-srcset="{{ m.preview_image | image_url: width: 620 }} 620w, {{ m.preview_image | image_url: width: 860 }} 860w, {{ m.preview_image | image_url: width: 1240 }} 1240w" data-alt="{{ m.alt | escape }}" data-fit="cover">{{ m.preview_image | image_url: width: 240 | image_tag: loading: 'lazy', alt: m.alt }}</button>
+      {%- endfor -%}
+    {%- else -%}
+      <button type="button" class="gal__thumb is-on" aria-pressed="true" data-src="{{ 'tcm-hero-hero-composition-1240.webp' | asset_url }}" data-srcset="{{ 'tcm-hero-hero-composition-620.webp' | asset_url }} 620w, {{ 'tcm-hero-hero-composition-860.webp' | asset_url }} 860w, {{ 'tcm-hero-hero-composition-1240.webp' | asset_url }} 1240w" data-alt="{{ section.settings.gallery_alt_1 | escape }}" data-fit="cover"><img src="{{ 'tcm-hero-hero-composition-240.webp' | asset_url }}" alt="{{ section.settings.gallery_alt_1 | escape }}" width="240" height="163" loading="lazy"></button>
+      <button type="button" class="gal__thumb" aria-pressed="false" data-src="{{ 'tcm-hero-botanicals-plate-900.webp' | asset_url }}" data-alt="{{ section.settings.gallery_alt_2 | escape }}" data-fit="contain"><img src="{{ 'tcm-hero-botanicals-plate-300.webp' | asset_url }}" alt="{{ section.settings.gallery_alt_2 | escape }}" width="300" height="400" loading="lazy"></button>
+      <button type="button" class="gal__thumb" aria-pressed="false" data-src="{{ 'tcm-pattern-flower-cloth-swatch.svg' | asset_url }}" data-alt="{{ section.settings.gallery_alt_3 | escape }}" data-fit="cover"><img src="{{ 'tcm-pattern-flower-cloth-swatch.svg' | asset_url }}" alt="{{ section.settings.gallery_alt_3 | escape }}" width="160" height="100" loading="lazy"></button>
+      <button type="button" class="gal__thumb" aria-pressed="false" data-src="{{ 'tcm-scene-placement-map.svg' | asset_url }}" data-alt="{{ section.settings.gallery_alt_4 | escape }}" data-fit="contain"><img src="{{ 'tcm-hero-placement-map-240.webp' | asset_url }}" alt="{{ section.settings.gallery_alt_4 | escape }}" width="240" height="304" loading="lazy"></button>
+    {%- endif -%}
+  </div>
+</figure>
+"""
+
+def gallery_settings(fig_html):
+    f = BeautifulSoup(fig_html, 'html.parser')
+    alts = [b['data-alt'] for b in f.select('.gal__thumb')]
+    chip = f.select_one('.gal__chip').get_text(strip=True)
+    out = [{'type': 'header', 'content': 'Gallery (product media replace these when Zed adds photos)'},
+           {'type': 'text', 'id': 'gallery_chip', 'label': 'Image chip', 'default': chip}]
+    for i, (a, what) in enumerate(zip(alts, ('packaging', 'botanicals plate', 'flower cloth', 'placement map')), 1):
+        out.append({'type': 'text', 'id': f'gallery_alt_{i}', 'label': f'Alt text: {what}', 'default': a})
+    out.append({'type': 'video', 'id': 'hero_video', 'label': 'Hero video (muted loop, under 1.5 MB)',
+                'info': 'Shown only with "Show: hero video" on. Until then the packaging composition leads.'})
+    return out
+
+
+def layout(fonts, hero_preload):
+    seo = B.cfg['seo']
+    return """<!doctype html>
+<html lang="{{ request.locale.iso_code | default: 'en' }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{ page_title }}{% unless page_title contains shop.name %} · {{ shop.name }}{% endunless %}</title>
+{%- if page_description %}<meta name="description" content="{{ page_description | escape }}">{% endif %}
+<link rel="canonical" href="{{ canonical_url }}">
+<meta name="theme-color" content="#1F3552">
+<meta property="og:type" content="product">
+<meta property="og:title" content="{{ page_title | escape }}">
+<meta property="og:description" content="{{ page_description | escape }}">
+<meta property="og:url" content="{{ canonical_url }}">
+{%- if product.featured_image %}<meta property="og:image" content="https:{{ product.featured_image | image_url: width: 1200 }}">{% else %}<meta property="og:image" content="https:{{ 'tcm-hero-hero-composition-1240.webp' | asset_url }}">{% endif %}
+<link rel="icon" href="{{ 'tcm-logo-favicon.ico' | asset_url }}">
+<link rel="apple-touch-icon" href="{{ 'tcm-logo-norolax-seal-180.png' | asset_url }}">
+""" + hero_preload + fonts + """<link rel="stylesheet" href="{{ 'tcm-page.css' | asset_url }}">
+<script>
+  document.documentElement.classList.add('js');
+  window.NX_SHOPIFY = {
+    variants: { {%- for v in product.variants limit: 3 -%}"{{ forloop.index }}-box": {{ v.id }}{% unless forloop.last %}, {% endunless %}{%- endfor -%} },
+    after_add: {{ routes.cart_url | json }}
+  };
+</script>
+{{ content_for_header }}
+</head>
+<body class="tcm">
+{% section 'tcm-header' %}
+<main id="main">
+{{ content_for_layout }}
+</main>
+{% section 'tcm-footer' %}
+<script src="{{ 'tcm-page.js' | asset_url }}" defer></script>
+</body>
+</html>
+"""
+
+
+def main():
+    if os.path.exists(OUT):
+        shutil.rmtree(OUT)
+    for d in ('layout', 'sections', 'snippets', 'templates', 'assets'):
+        os.makedirs(os.path.join(OUT, d))
+    files = sorted(glob.glob(os.path.join(ROOT, 'site', 'sections', '*.html')))
+    order, tsections = [], {}
+    for f in files:
+        name = os.path.basename(f)[:-5]
+        src = open(f, encoding='utf-8').read()
+        if name == '00-header':
+            src = src.replace('<main id="main">', '')
+            liquid, _ = convert(name, src, 'TCM header', static=True)
+            open(os.path.join(OUT, 'sections', 'tcm-header.liquid'), 'w').write(liquid)
+            continue
+        if name == '99-footer':
+            src = src.replace('</main>', '')
+            liquid, _ = convert(name, src, 'TCM footer', static=True)
+            open(os.path.join(OUT, 'sections', 'tcm-footer.liquid'), 'w').write(liquid)
+            continue
+        label = 'TCM ' + name.replace('-', ' ')
+        extra = ()
+        pack = 'pack' if name == '01-05-first-screen' else ('pack-16' if name == '16-offer' else None)
+        liquid, blocks = convert(name, src, label, extra, pack)
+        fname = 'tcm-' + name
+        open(os.path.join(OUT, 'sections', fname + '.liquid'), 'w').write(liquid)
+        key = name.split('-', 1)[1] if not name.startswith('01-05') else 'first-screen'
+        key = re.sub(r'[^a-z0-9-]', '-', key)
+        entry = {'type': fname, 'settings': {}}
+        if blocks:
+            entry['blocks'] = {f'b{i:02d}': b for i, b in enumerate(blocks, 1)}
+            entry['block_order'] = list(entry['blocks'])
+        if name in B.TOGGLED and not B.cfg['toggles'].get(B.TOGGLED[name], False):
+            entry['disabled'] = True
+        tsections[key] = entry
+        order.append(key)
+    template = {'layout': 'tcm', 'sections': tsections, 'order': order}
+    open(os.path.join(OUT, 'templates', 'product.tcm.json'), 'w').write(
+        '/*\n * Norolax Herbal Back Plaster: the 20-step TCM sales page (generated by tools/port_shopify.py).\n */\n' + json.dumps(template, ensure_ascii=False, indent=1))
+    for n, body in (('tcm-packs', SNIP_PACKS), ('tcm-per-day', SNIP_PERDAY), ('tcm-gallery', SNIP_GALLERY)):
+        open(os.path.join(OUT, 'snippets', n + '.liquid'), 'w').write(body)
+    # gallery fallback assets referenced from the snippet
+    for p in ('assets/web/hero/hero-composition-1240.webp', 'assets/web/hero/hero-composition-860.webp', 'assets/web/hero/hero-composition-620.webp',
+              'assets/web/hero/hero-composition-240.webp', 'assets/web/hero/botanicals-plate-900.webp', 'assets/web/hero/botanicals-plate-300.webp',
+              'assets/patterns/flower-cloth-swatch.svg', 'assets/scenes/placement-map.svg', 'assets/web/hero/placement-map-240.webp',
+              'assets/brand/logo/png/favicon.ico', 'assets/brand/logo/png/norolax-seal-180.png'):
+        asset_name(p)
+    # CSS bundle: fonts (renamed) + tokens + components + page, no @import
+    imp = re.compile(r'@import\s+url\((["\']?).*?\1\)\s*;', re.S)
+    fonts_css = open(os.path.join(ROOT, 'assets', 'fonts', 'fonts.css'), encoding='utf-8').read()
+    fonts_css = re.sub(r"url\('(nx-[^']+)'\)", lambda m: "url('%s')" % asset_name('assets/fonts/' + m.group(1)), fonts_css)
+    css = '\n'.join(['/* Norolax TCM page: generated by tools/port_shopify.py from assets/fonts/fonts.css, design/tokens.css, design/components.css, site/page.css */',
+                     fonts_css, imp.sub('', open(os.path.join(ROOT, 'design', 'tokens.css')).read()),
+                     imp.sub('', open(os.path.join(ROOT, 'design', 'components.css')).read()), open(os.path.join(ROOT, 'site', 'page.css')).read(),
+                     '/* Shopify: sections are wrapped in div.tcm-section; keep the page flow identical to the prototype */\n.tcm-section { display: contents; }\n'])
+    open(os.path.join(OUT, 'assets', 'tcm-page.css'), 'w').write(css)
+    shutil.copy(os.path.join(ROOT, 'site', 'page.js'), os.path.join(OUT, 'assets', 'tcm-page.js'))
+    faces = json.load(open(os.path.join(ROOT, 'assets', 'fonts', 'fonts.json')))['faces']
+    pre = []
+    for fam in ('Cormorant Garamond', 'Source Serif 4'):
+        f = next(x for x in faces if x['family'] == fam and x['style'] == 'normal' and x['subset'] == 'latin')
+        pre.append("<link rel=\"preload\" as=\"font\" type=\"font/woff2\" href=\"{{ '%s' | asset_url }}\" crossorigin>\n" % asset_name('assets/fonts/' + f['file']))
+    hero = ("{%- assign tcm_media = product.media | where: 'media_type', 'image' -%}{%- if tcm_media.size == 0 -%}"
+            "<link rel=\"preload\" as=\"image\" href=\"{{ 'tcm-hero-hero-composition-1240.webp' | asset_url }}\" imagesrcset=\"{{ 'tcm-hero-hero-composition-620.webp' | asset_url }} 620w, "
+            "{{ 'tcm-hero-hero-composition-860.webp' | asset_url }} 860w, {{ 'tcm-hero-hero-composition-1240.webp' | asset_url }} 1240w\" imagesizes=\"(min-width: 1024px) 640px, 100vw\" fetchpriority=\"high\">{%- endif %}\n")
+    open(os.path.join(OUT, 'layout', 'tcm.liquid'), 'w').write(layout(''.join(pre), hero))
+    # copy every referenced asset
+    for path, name in sorted(report['assets']):
+        src = os.path.join(ROOT, path)
+        if not os.path.exists(src):
+            report['warnings'].append(f'missing asset {path}')
+            continue
+        shutil.copy(src, os.path.join(OUT, 'assets', name))
+    # report
+    print('shopify/ written')
+    for k, v in report['sections'].items():
+        print(f"  {k:28s} settings {v['settings']:3d}  blocks {v['blocks']:3d}  types {','.join(v['types']) or '-'}  toggles {','.join(sorted(set(v['toggles']))) or '-'}")
+    print(f"  assets: {len(report['assets'])} files, {sum(os.path.getsize(os.path.join(OUT, 'assets', n)) for _, n in report['assets'] if os.path.exists(os.path.join(OUT, 'assets', n))) // 1024} KB (+ css/js)")
+    for w in sorted(set(report['warnings'])):
+        print('  WARN', w)
+    json.dump({'files': sorted(os.path.relpath(os.path.join(dp, f), OUT) for dp, _, fs in os.walk(OUT) for f in fs)},
+              open(os.path.join(ROOT, 'shopify-manifest.json'), 'w'), indent=1)
+
+
+if __name__ == '__main__':
+    main()

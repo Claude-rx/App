@@ -1,6 +1,7 @@
 /* Norolax TCM sales page · behaviour (vanilla, no framework)
    1. Pack selector: step 5 and step 16 radios stay in sync; Add to cart label, sticky bar and the live region follow.
-   2. Add to cart: the prototype logs the pack; on Shopify (window.NX_SHOPIFY.variants) it posts to /cart/add.js.
+   2. Add to cart: the prototype logs the pack; on Shopify (window.NX_SHOPIFY) it posts the pack's variant
+      (data-variant on the radio, else NX_SHOPIFY.variants) to /cart/add.js and opens the cart.
    3. Sticky bar (second and last CTA): shown once Add to cart has scrolled above the screen, hidden while it is
       on screen; its button scrolls back to step 5 and focuses the selected pack.
    4. Gallery: thumbnails swap the main image.
@@ -18,7 +19,7 @@
 
   function current() {
     var r = radios.filter(function (x) { return x.checked; })[0] || radios[0];
-    return r ? { id: r.value, price: r.dataset.price, title: r.dataset.title } : null;
+    return r ? { id: r.value, price: r.dataset.price, title: r.dataset.title, variant: r.dataset.variant } : null;
   }
 
   function select(id, origin) {
@@ -34,9 +35,13 @@
     $$('[data-bind="title"]').forEach(function (el) { el.textContent = cur.title; });
     $$('[data-bind-sr]').forEach(function (el) { el.textContent = cur.title + ', ' + cur.price; });
     if (note) note.textContent = '';
+    var idField = form && form.elements && form.elements.id;   // Shopify: the no-JS fallback field follows the choice
+    var vid = cur.variant || (window.NX_SHOPIFY && window.NX_SHOPIFY.variants && window.NX_SHOPIFY.variants[cur.id]);
+    if (idField && vid) idField.value = vid;
     document.dispatchEvent(new CustomEvent('nx:pack', { detail: cur }));
   }
 
+  var form = $('#buy-form');
   radios.forEach(function (r) {
     r.addEventListener('change', function () { if (r.checked) select(r.value, r); });
   });
@@ -44,20 +49,20 @@
   if (start) select(start.id);
 
   /* ---------- 2 · add to cart ---------- */
-  var form = $('#buy-form');
   if (form) {
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var cur = current();
       if (!cur) return;
       var shop = window.NX_SHOPIFY;
-      if (shop && shop.variants && shop.variants[cur.id]) {
+      var vid = cur.variant || (shop && shop.variants && shop.variants[cur.id]);
+      if (shop && vid) {
         atc.disabled = true;
         atc.setAttribute('aria-busy', 'true');
         fetch((window.Shopify && window.Shopify.routes ? window.Shopify.routes.root : '/') + 'cart/add.js', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify({ items: [{ id: shop.variants[cur.id], quantity: 1 }] })
+          body: JSON.stringify({ items: [{ id: Number(vid), quantity: 1 }] })
         }).then(function (res) {
           if (!res.ok) throw new Error('cart ' + res.status);
           window.location.href = shop.after_add || '/cart';

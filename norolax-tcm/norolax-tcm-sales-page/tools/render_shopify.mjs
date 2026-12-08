@@ -1,0 +1,122 @@
+// render_shopify.mjs: render the Shopify port (shopify/) locally, the way the storefront would, with LiquidJS and
+// a mock product built from config/page.config.json. Lets the theme be checked page-for-page against the prototype
+// before anything is uploaded (tools/test_shopify.mjs does that).
+//
+// Run:   node tools/render_shopify.mjs [--out shopify/_preview/index.html] [--toggles-on] [--media]
+//   --toggles-on   every real-only / [VERIFY] setting switched on (to see the hidden blocks render)
+//   --media        the product has two images (to exercise the product-media gallery)
+//   --unavailable 3-box        that pack is sold out
+//   --scarcity live_inventory  step 17 mode (off | live_inventory | batch_restock)
+//   --inventory 42             inventory of the first available variant
+//
+// What it emulates (only what the TCM files use): layout + {% section %}, JSON template order/disabled/blocks,
+// {% schema %} defaults, {% render %} snippets, {% liquid %}/echo, product/variant/metafields, routes, and the
+// Shopify filters asset_url, money, money_without_trailing_zeros, image_url, image_tag, video_tag.
+// Sections are wrapped like Shopify does: <div id="shopify-section-…" class="shopify-section tcm-section">.
+import fs from 'node:fs';
+import path from 'node:path';
+import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
+
+const require = createRequire(import.meta.url);
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const { Liquid } = require(require.resolve('liquidjs', { paths: [ROOT] }));
+const SHOP = path.join(ROOT, 'shopify');
+const CFG = JSON.parse(fs.readFileSync(path.join(ROOT, 'config', 'page.config.json'), 'utf8'));
+
+const args = process.argv.slice(2);
+const opt = (name, dflt) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : dflt; };
+const OUT = path.resolve(ROOT, opt('--out', 'shopify/_preview/index.html'));
+const TOGGLES_ON = args.includes('--toggles-on');
+const MEDIA = args.includes('--media');
+const UNAVAILABLE = opt('--unavailable', null);
+const SCARCITY = opt('--scarcity', null);
+const INVENTORY = parseInt(opt('--inventory', '120'), 10);
+
+// ---------------------------------------------------------------- mock store data
+const cents = s => Math.round(parseFloat(String(s).replace(/[^0-9.]/g, '')) * 100);
+const variants = CFG.offer.packs.map((p, i) => {
+  const n = parseInt(p.id, 10);
+  return {
+    id: 50000000000 + n, title: `${n} book box${n > 1 ? 'es' : ''}`, price: cents(p.price), available: p.id !== UNAVAILABLE,
+    inventory_quantity: INVENTORY,
+    metafields: { norolax: { plasters: { value: p.plasters }, pack_flag: { value: p.flag || '' }, pack_lines: { value: p.lines } } },
+  };
+});
+const img = (src, alt, w, h) => ({ media_type: 'image', alt, preview_image: { src, width: w, height: h, alt } });
+const media = MEDIA ? [img('../assets/tcm-hero-hero-composition-1240.webp', 'Model test image one', 1240, 840),
+  img('../assets/tcm-hero-botanicals-plate-900.webp', 'Model test image two', 900, 1200)] : [];
+const product = {
+  title: CFG.product.product_name, handle: CFG.product.shopify_handle, url: `/products/${CFG.product.shopify_handle}`,
+  price_min: Math.min(...variants.map(v => v.price)), variants, media, featured_image: media[0]?.preview_image || null,
+  selected_variant: null, selected_or_first_available_variant: variants[0], first_available_variant: variants[0],
+};
+const routes = { root_url: '/', cart_url: '/cart', cart_add_url: '/cart/add', all_products_collection_url: '/collections/all' };
+
+// ---------------------------------------------------------------- engine + Shopify filters
+const engine = new Liquid({ root: [path.join(SHOP, 'snippets')], extname: '.liquid', strictFilters: true, ownPropertyOnly: false });
+const money = v => '$' + (Number(v) / 100).toFixed(2);
+const srcOf = v => (v && typeof v === 'object' ? v.src : String(v));
+engine.registerFilter('asset_url', name => `../assets/${name}`);
+engine.registerFilter('money', money);
+engine.registerFilter('money_without_trailing_zeros', v => money(v).replace(/\.00$/, ''));
+engine.registerFilter('image_url', (v, ...kw) => srcOf(v));
+engine.registerFilter('image_tag', function (src, ...kw) {
+  const attrs = Object.fromEntries(kw.filter(Array.isArray));
+  const a = Object.entries(attrs).filter(([k]) => !['widths'].includes(k)).map(([k, v]) => ` ${k}="${String(v).replace(/"/g, '&quot;')}"`).join('');
+  return `<img src="${src}"${a}>`;
+});
+engine.registerFilter('video_tag', () => '<video class="gal__video" muted loop playsinline></video>');
+
+// ---------------------------------------------------------------- sections
+const SCHEMA_RE = /\{%-?\s*schema\s*-?%\}([\s\S]*?)\{%-?\s*endschema\s*-?%\}/;
+function loadSection(type) {
+  const src = fs.readFileSync(path.join(SHOP, 'sections', `${type}.liquid`), 'utf8');
+  const schema = JSON.parse(src.match(SCHEMA_RE)[1]);
+  return { body: src.replace(SCHEMA_RE, ''), schema };
+}
+const defaults = list => Object.fromEntries((list || []).filter(s => s.id).map(s => [s.id, s.default ?? (s.type === 'checkbox' ? false : '')]));
+
+async function renderSection(id, type, entry) {
+  const { body, schema } = loadSection(type);
+  if (!entry) {                                   // static section: Shopify starts from the schema's "default"
+    const d = schema.default || {};
+    const blocks = Object.fromEntries((d.blocks || []).map((b, i) => [`d${i}`, b]));
+    entry = { settings: d.settings || {}, blocks, block_order: Object.keys(blocks) };
+  }
+  const settings = { ...defaults(schema.settings), ...(entry.settings || {}) };
+  if (SCARCITY && 'scarcity_mode' in settings) settings.scarcity_mode = SCARCITY;
+  if (TOGGLES_ON) {
+    for (const s of schema.settings) if (s.type === 'checkbox' && s.id.startsWith('show_')) settings[s.id] = true;
+  }
+  const blockDefs = Object.fromEntries((schema.blocks || []).map(b => [b.type, b]));
+  const blocks = (entry.block_order || []).map(bid => {
+    const b = entry.blocks[bid];
+    return { id: bid, type: b.type, settings: { ...defaults(blockDefs[b.type]?.settings), ...(b.settings || {}) }, shopify_attributes: '' };
+  });
+  const section = { id, settings, blocks };
+  const html = await engine.parseAndRender(body, ctx({ section }));
+  return `<${schema.tag || 'div'} id="shopify-section-${id}" class="shopify-section ${schema.class || ''}">${html}</${schema.tag || 'div'}>`;
+}
+
+const ctx = extra => ({
+  product, routes, shop: { name: 'Norolax' }, request: { locale: { iso_code: 'en' } },
+  page_title: CFG.seo.title, page_description: CFG.seo.description, canonical_url: `https://norolax.com${product.url}`,
+  content_for_header: '', ...extra,
+});
+
+const template = JSON.parse(fs.readFileSync(path.join(SHOP, 'templates', 'product.tcm.json'), 'utf8').replace(/^\/\*[\s\S]*?\*\//, ''));
+const parts = [];
+for (const key of template.order) {
+  const entry = template.sections[key];
+  if (entry.disabled && !TOGGLES_ON) continue;
+  parts.push(await renderSection(`template--tcm__${key}`, entry.type, entry));
+}
+let layout = fs.readFileSync(path.join(SHOP, 'layout', `${template.layout}.liquid`), 'utf8');
+const statics = {};
+for (const m of layout.matchAll(/\{%-?\s*section\s+'([\w-]+)'\s*-?%\}/g)) statics[m[1]] = await renderSection(m[1], m[1]);
+layout = layout.replace(/\{%-?\s*section\s+'([\w-]+)'\s*-?%\}/g, (_, n) => `{{ __static['${n}'] }}`);
+const page = await engine.parseAndRender(layout, ctx({ content_for_layout: parts.join('\n'), __static: statics }));
+fs.mkdirSync(path.dirname(OUT), { recursive: true });
+fs.writeFileSync(OUT, page);
+console.log(`rendered ${parts.length} template sections + ${Object.keys(statics).length} static -> ${path.relative(ROOT, OUT)}${TOGGLES_ON ? ' (toggles on)' : ''}${MEDIA ? ' (with media)' : ''}`);

@@ -1,0 +1,13 @@
+{%- comment -%} Price per plaster (one plaster a day): variant price / norolax.plasters (default 10 per box). {%- endcomment -%}
+{%- liquid
+  assign plasters = variant.metafields.norolax.plasters.value | default: 0
+  if plasters == 0
+    assign boxes = variant.title | split: ' ' | first | plus: 0
+    if boxes == 0
+      assign boxes = 1
+    endif
+    assign plasters = boxes | times: 10
+  endif
+  assign cents = variant.price | times: 1.0 | divided_by: plasters | round
+  echo cents | money
+-%}

@@ -1,0 +1,343 @@
+{%- liquid
+  assign tcm_dv = product.selected_variant | default: product.variants[1] | default: product.selected_or_first_available_variant
+  assign tcm_v2 = product.variants[1] | default: product.selected_or_first_available_variant
+  assign tcm_inv = product.selected_or_first_available_variant.inventory_quantity | default: 0
+-%}
+
+<section class="band band--deep others" data-section="09-others-fall-short" id="others">
+<div class="wrap">
+<p class="eyebrow">{{ section.settings.t001 }}</p>
+<h2 class="h2">{{ section.settings.t002 }}</h2>
+<p class="lede">{{ section.settings.t003 }}</p>
+<ul class="tried">
+{%- for block in section.blocks -%}{%- if block.type == 'tried-card' %}<li class="tried__card" {{ block.shopify_attributes }}><img alt="{{ block.settings.a_alt | escape }}" decoding="async" height="320" loading="lazy" src="{% if block.settings.image %}{{ block.settings.image | image_url: width: 640 }}{% else %}{{ block.settings.img_asset | asset_url }}{% endif %}" width="320"/><h3>{{ block.settings.b001 }}</h3><p>{{ block.settings.b002 }}</p><span class="mono tried__tag">{{ block.settings.b003 }}</span></li>
+{% endif -%}{%- endfor -%}
+
+
+
+
+</ul>
+<aside class="selftest">
+<span aria-hidden="true" class="selftest__hand"><svg viewBox="0 0 64 64"><path d="M22 58V30c0-3 2-5 5-5s5 2 5 5v-9c0-3 2-5 5-5s5 2 5 5v4c0-3 2-5 5-5s5 2 5 5v20c0 8-6 13-14 13H34c-6 0-9-2-12-5L10 40c-2-2-2-5 0-7s5-2 7 0l5 5"></path></svg></span>
+<div><h3 class="h3">{{ section.settings.t004 }}</h3><p>{{ section.settings.t005 }}</p></div>
+</aside>
+<h3 class="h3 cmp__h">{{ section.settings.t006 }}</h3>
+<div aria-label="Comparison table, scrolls sideways on small screens" class="cmpwrap" role="region" tabindex="0">
+<table class="cmp">
+<thead><tr><th scope="col">{{ section.settings.t007 }}</th><th class="us" scope="col">{{ section.settings.t008 }}</th><th scope="col">{{ section.settings.t009 }}</th><th scope="col">{{ section.settings.t010 }}</th><th scope="col">{{ section.settings.t011 }}</th></tr></thead>
+<tbody>
+<tr><th scope="row">{{ section.settings.t012 }}</th><td class="us yes">{{ section.settings.t013 }}</td><td class="no">{{ section.settings.t014 }}</td><td class="yes">{{ section.settings.t015 }}</td><td class="yes">{{ section.settings.t016 }}</td></tr>
+<tr><th scope="row">{{ section.settings.t017 }}</th><td class="us yes">{{ section.settings.t018 }}</td><td class="yes">{{ section.settings.t019 }}</td><td class="no">{{ section.settings.t020 }}</td><td class="yes">{{ section.settings.t021 }}</td></tr>
+<tr><th scope="row">{{ section.settings.t022 }}</th><td class="us yes">{{ section.settings.t023 }}</td><td class="na">{{ section.settings.t024 }}</td><td class="no">{{ section.settings.t025 }}</td><td class="na">{{ section.settings.t026 }}</td></tr>
+<tr><th scope="row">{{ section.settings.t027 }}</th><td class="us yes">{{ section.settings.t028 }}</td><td class="na">{{ section.settings.t029 }}</td><td class="na">{{ section.settings.t030 }}</td><td class="no">{{ section.settings.t031 }}</td></tr>
+<tr><th scope="row">{{ section.settings.t032 }}</th><td class="us yes">{{ section.settings.t033 }}</td><td class="na">{{ section.settings.t034 }}</td><td class="no">{{ section.settings.t035 }}</td><td class="na">{{ section.settings.t036 }}</td></tr>
+<tr><th scope="row">{{ section.settings.t037 }}</th><td class="us yes">{{ section.settings.t038 }}</td><td class="no">{{ section.settings.t039 }}</td><td class="no">{{ section.settings.t040 }}</td><td class="no">{{ section.settings.t041 }}</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+{% schema %}
+{
+ "name": "TCM 09 others fall short",
+ "tag": "div",
+ "class": "tcm-section",
+ "settings": [
+  {
+   "type": "header",
+   "content": "Copy (docs/03, word for word)"
+  },
+  {
+   "type": "text",
+   "id": "t001",
+   "label": "WHY NOTHING LASTED",
+   "default": "WHY NOTHING LASTED"
+  },
+  {
+   "type": "text",
+   "id": "t002",
+   "label": "Everything you tried was aimed somewhere else.",
+   "default": "Everything you tried was aimed somewhere else."
+  },
+  {
+   "type": "text",
+   "id": "t003",
+   "label": "None of it was foolish. Each one just stopped short …",
+   "default": "None of it was foolish. Each one just stopped short of the spot that hurts."
+  },
+  {
+   "type": "text",
+   "id": "t004",
+   "label": "Try this now.",
+   "default": "Try this now."
+  },
+  {
+   "type": "text",
+   "id": "t005",
+   "label": "Put your hand on your back, right where it aches. Th…",
+   "default": "Put your hand on your back, right where it aches. That spot is where relief should go. Not your stomach. Not your whole body. There."
+  },
+  {
+   "type": "text",
+   "id": "t006",
+   "label": "Relief you wear, not swallow",
+   "default": "Relief you wear, not swallow"
+  },
+  {
+   "type": "html",
+   "id": "t007",
+   "label": "What matters",
+   "default": "<span class=\"vh\">What matters</span>"
+  },
+  {
+   "type": "text",
+   "id": "t008",
+   "label": "Norolax",
+   "default": "Norolax"
+  },
+  {
+   "type": "text",
+   "id": "t009",
+   "label": "Daily pain pills",
+   "default": "Daily pain pills"
+  },
+  {
+   "type": "text",
+   "id": "t010",
+   "label": "Heating pad",
+   "default": "Heating pad"
+  },
+  {
+   "type": "text",
+   "id": "t011",
+   "label": "Drugstore patch",
+   "default": "Drugstore patch"
+  },
+  {
+   "type": "text",
+   "id": "t012",
+   "label": "Nothing to swallow",
+   "default": "Nothing to swallow"
+  },
+  {
+   "type": "text",
+   "id": "t013",
+   "label": "Yes",
+   "default": "Yes"
+  },
+  {
+   "type": "text",
+   "id": "t014",
+   "label": "No",
+   "default": "No"
+  },
+  {
+   "type": "text",
+   "id": "t015",
+   "label": "Yes",
+   "default": "Yes"
+  },
+  {
+   "type": "text",
+   "id": "t016",
+   "label": "Yes",
+   "default": "Yes"
+  },
+  {
+   "type": "text",
+   "id": "t017",
+   "label": "No power or reheating",
+   "default": "No power or reheating"
+  },
+  {
+   "type": "text",
+   "id": "t018",
+   "label": "Yes",
+   "default": "Yes"
+  },
+  {
+   "type": "text",
+   "id": "t019",
+   "label": "Yes",
+   "default": "Yes"
+  },
+  {
+   "type": "text",
+   "id": "t020",
+   "label": "No",
+   "default": "No"
+  },
+  {
+   "type": "text",
+   "id": "t021",
+   "label": "Yes",
+   "default": "Yes"
+  },
+  {
+   "type": "text",
+   "id": "t022",
+   "label": "Wear it while you move",
+   "default": "Wear it while you move"
+  },
+  {
+   "type": "text",
+   "id": "t023",
+   "label": "Yes, up to 24 hours",
+   "default": "Yes, up to 24 hours"
+  },
+  {
+   "type": "text",
+   "id": "t024",
+   "label": "Not applicable",
+   "default": "Not applicable"
+  },
+  {
+   "type": "text",
+   "id": "t025",
+   "label": "No",
+   "default": "No"
+  },
+  {
+   "type": "text",
+   "id": "t026",
+   "label": "Varies",
+   "default": "Varies"
+  },
+  {
+   "type": "text",
+   "id": "t027",
+   "label": "Covers the whole lower back",
+   "default": "Covers the whole lower back"
+  },
+  {
+   "type": "text",
+   "id": "t028",
+   "label": "17 × 25 cm",
+   "default": "17 × 25 cm"
+  },
+  {
+   "type": "text",
+   "id": "t029",
+   "label": "Not applicable",
+   "default": "Not applicable"
+  },
+  {
+   "type": "text",
+   "id": "t030",
+   "label": "Varies",
+   "default": "Varies"
+  },
+  {
+   "type": "text",
+   "id": "t031",
+   "label": "Often smaller",
+   "default": "Often smaller"
+  },
+  {
+   "type": "text",
+   "id": "t032",
+   "label": "Ingredients you can name",
+   "default": "Ingredients you can name"
+  },
+  {
+   "type": "text",
+   "id": "t033",
+   "label": "Eleven botanicals",
+   "default": "Eleven botanicals"
+  },
+  {
+   "type": "text",
+   "id": "t034",
+   "label": "One drug",
+   "default": "One drug"
+  },
+  {
+   "type": "text",
+   "id": "t035",
+   "label": "None",
+   "default": "None"
+  },
+  {
+   "type": "text",
+   "id": "t036",
+   "label": "Varies",
+   "default": "Varies"
+  },
+  {
+   "type": "text",
+   "id": "t037",
+   "label": "A tradition behind it",
+   "default": "A tradition behind it"
+  },
+  {
+   "type": "text",
+   "id": "t038",
+   "label": "Miao medicine, national heritage",
+   "default": "Miao medicine, national heritage"
+  },
+  {
+   "type": "text",
+   "id": "t039",
+   "label": "No",
+   "default": "No"
+  },
+  {
+   "type": "text",
+   "id": "t040",
+   "label": "No",
+   "default": "No"
+  },
+  {
+   "type": "text",
+   "id": "t041",
+   "label": "No",
+   "default": "No"
+  }
+ ],
+ "blocks": [
+  {
+   "type": "tried-card",
+   "name": "Tried card",
+   "settings": [
+    {
+     "type": "text",
+     "id": "b001",
+     "label": "Pills.",
+     "default": "Pills."
+    },
+    {
+     "type": "text",
+     "id": "b002",
+     "label": "They travel your whole body to reach one spot. Hours…",
+     "default": "They travel your whole body to reach one spot. Hours later, you're counting again."
+    },
+    {
+     "type": "text",
+     "id": "b003",
+     "label": "WEARS OFF",
+     "default": "WEARS OFF"
+    },
+    {
+     "type": "text",
+     "id": "img_asset",
+     "label": "Engraving file (theme asset)",
+     "default": "tcm-eng-05-pill-bottle-charcoal-320.webp"
+    },
+    {
+     "type": "image_picker",
+     "id": "image",
+     "label": "Replace with a photo"
+    },
+    {
+     "type": "text",
+     "id": "a_alt",
+     "label": "Alt",
+     "default": "Engraving of a tipped pill bottle with tablets"
+    }
+   ]
+  }
+ ],
+ "max_blocks": 50
+}
+{% endschema %}
