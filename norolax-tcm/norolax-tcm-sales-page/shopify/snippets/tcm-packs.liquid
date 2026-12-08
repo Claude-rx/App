@@ -39,6 +39,6 @@
     {%- if flag != blank %}<span class="pack__flag">{{ flag | escape }}</span>{% endif %}
     <span class="pack__title">{{ vtitle | escape }}</span>
     <span class="pack__lines">{%- for line in lines -%}<span>{{ line | escape }}</span>{%- endfor -%}</span>
-    <span class="pack__foot"><span class="pack__price"><span class="pack__now">{{ price }}</span>{%- if n > 1 and single > variant.price -%}<s class="pack__was"><span class="vh">Bought as single boxes: </span>{{ single | money_without_trailing_zeros }}</s>{%- endif -%}</span><span class="pack__per">{% render 'tcm-per-day', variant: variant %} a day</span></span>
+    <span class="pack__foot"><span class="pack__price"><span class="pack__now">{{ price }}</span>{%- if n > 1 and single > variant.price -%}<s class="pack__was"><span class="pack__as">As single boxes </span>{{ single | money_without_trailing_zeros }}</s>{%- endif -%}</span><span class="pack__per">{% render 'tcm-per-day', variant: variant %} a day</span></span>
   </label>
 {%- endfor -%}

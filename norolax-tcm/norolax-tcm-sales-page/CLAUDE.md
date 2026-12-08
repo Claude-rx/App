@@ -18,7 +18,7 @@ The page must feel like an heirloom, not a drugstore: high perceived value throu
 
 1. **Structure = Zed's Long Landing Page Structure, 20 steps, exact order** (`docs/02-page-structure.md`; slides in `reference/structure/`). Steps 1 to 5 form the first screen. Nothing added between steps, nothing skipped, nothing reordered.
 2. **Story order:** step 8 explains **TCM first** (the Miao secret, 外治, why it works) before the product is discussed; step 10 **switches to the product**: how the whole secret was put into the new patch (the 24-Hour Herb Layer).
-3. **Copy = `docs/03-copy.md`, word for word.** Shorten only if layout forces it; never add claims. `{placeholders}` come from `config/page.config.json`. Lines marked [VERIFY] stay off the live page until Zed confirms.
+3. **Copy = `docs/03-copy.md`, word for word.** Shorten only if layout forces it; never add claims. `{placeholders}` come from `config/page.config.json`. Lines marked [VERIFY] stay off the live page until Zed confirms. Since copy v2 (8 Dec 2026) the deck is **generated from the page**: change the words in `site/sections/`, then `npm run copy`; `npm run check` fails if the deck and the page differ. The kit's first deck is `docs/03-copy-v1.md`; docs/13 says what changed.
 4. **Two calls to action only:** the Add to cart in step 5 and the sticky bar (appears after step 5 leaves the screen, hides while Add to cart is visible, scrolls back to step 5). No other buy buttons.
 5. **Honest versions of the hard steps:** step 11 uses illustrated day scenarios, never bodies; step 12 shows only real proof (real-only cards behind toggles); step 16 urgency only from a real shipping cutoff or a real end date, **never a countdown timer**; step 17 scarcity only from real inventory or a true restock time; step 18 real reviews only (hidden at launch).
 6. **Compliance (`docs/08`):** temporary relief of minor aches and pains of muscles and joints. Never: cure, heal, fix, repair, permanent, detox; no disease named as a target; never "FDA approved"; no invented reviews, ratings, doctors, narrators, statistics, timers or stock counts. "Model" on any non-customer person. **The red-flag line** in steps 10, 14 and 19. No em or en dashes in customer text.
@@ -33,7 +33,7 @@ The page must feel like an heirloom, not a drugstore: high perceived value throu
 | --- | --- | --- |
 | 1 | `docs/01-brief.md` | Product facts, offer, audience, goals, open decisions |
 | 2 | `docs/02-page-structure.md` | **The 20-step structure**: job of each step, layout, honest versions |
-| 3 | `docs/03-copy.md` | Final copy for every step |
+| 3 | `docs/03-copy.md` | Final copy for every step (v2, generated from the page by `tools/export_copy.py`) |
 | 4 | `docs/04-brand-identity.md` | Name, logo, seal, voice, words we use and never use |
 | 5 | `docs/05-design-system.md` | Colour, type, layout, components, ornament, motion, accessibility |
 | 6 | `docs/06-art-direction.md` | Print style, engravings, photography and video shot list |

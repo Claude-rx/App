@@ -7,7 +7,7 @@ cover, and the exact Shopify state. Last updated 8 Dec 2026.
 
 ```bash
 npm install            # liquidjs + axe-core (Playwright and Chromium are already on the machine)
-npm run check          # build → QA → 27 prototype tests → port → 23 theme tests → screenshots
+npm run check          # build → QA → copy deck check → 27 prototype tests → port → 24 theme tests → screenshots
 ```
 
 Open `site/index.html` in a browser for the prototype. `shots/` holds the screenshots (gitignored).
@@ -23,23 +23,28 @@ site/sections/*.html ────┘                                    │
                                                               │
                                                               ▼
                               tools/render_shopify.mjs (LiquidJS mock of the store) ─► test_shopify
+
+site/sections/*.html + config ─► tools/export_copy.py ─► docs/03-copy.md (the copy deck, generated)
+assets/photo/src/*.jpg ─► tools/make_photos.py ─► assets/web/photo/*.webp (240 to 1600 px)
 ```
 
-`site/index.html` and everything in `shopify/` are **generated**. Edit `site/sections/`, `site/page.css`,
-`site/page.js`, the config or the tools, then rebuild.
+`site/index.html`, everything in `shopify/` and `docs/03-copy.md` are **generated**. Edit `site/sections/`,
+`site/page.css`, `site/page.js`, the config or the tools, then rebuild (`npm run copy` rewrites the deck).
 
 ## Tools
 
 | Tool | npm | What it does |
 | --- | --- | --- |
 | `tools/build_sections.py` | `build` | Assembles `site/index.html` from `site/sections/` with a small mustache subset (`{key}` from the flattened config, `{{#list}}…{{/list}}` loops for packs, styles, herbs, ingredients). Toggled-off sections are left out, not hidden. Writes the public `NX_CONFIG` (packs, styles, prices, toggles) |
+| `tools/export_copy.py` | `copy`, `copy:check` | Writes `docs/03-copy.md` from the section files in page order: every heading, line, button, caption, table cell, FAQ answer and image alt, under the 20 step titles, with real-only and [VERIFY] blocks marked by their toggle. `--check` exits 1 when the deck is out of date (part of `npm run check`) |
 | `tools/qa_check.py` | `qa` | Structure (20 steps in order, `data-section` ids), the two-CTA rule, banned words and claims (docs/08), the red-flag line in 10, 14 and 19, no em or en dashes, alt text, tokens only. Must report 0 errors |
 | `tools/test_page.mjs` | `test` | 27 Playwright tests on the prototype: build and toggles, structure and the two CTAs, pack and style sync between steps 5 and 16, cart (prototype and Shopify), sticky bar per width, gallery, FAQ, keyboard and focus, links, no horizontal scroll 360 to 1920, steps 1 to 5 above the fold, body text size, rendered-text compliance, asset loading and weight, axe WCAG 2.1 AA |
 | `tools/shoot.mjs` | `shoot` | Full-page screenshots at 360, 390, 768, 1024 and 1440 into `shots/`, with an overflow and failed-request report. Served over local HTTP by `tools/serve.mjs`, so fonts load as online |
 | `tools/shoot_sections.mjs` | | Review aid: the first screen as a visitor sees it, then one screenshot per step |
 | `tools/port_shopify.py` | `port` | Ports the prototype to Shopify: `sections/tcm-NN-id.liquid` with `{% schema %}` (every copy line editable, defaults = docs/03), snippets (packs, styles, per-day, gallery), `layout/theme.tcm.liquid`, `templates/product.tcm.json`, `assets/tcm-page.css`, `assets/tcm-page.js`, `tcm-`-prefixed images and fonts, and `shopify-manifest.json`. A section's copy line gets an id from its own text (`t_` + 7 hex of SHA-1), so a re-port never moves text Zed edited in the theme editor onto another line; block fields stay positional slots (`b001`…) |
 | `tools/render_shopify.mjs` | `render:shopify` | Renders the port with LiquidJS against a mock that mirrors the real product (2 styles × 3 book boxes, variant metafields). Flags: `--single-style`, `--style-prices id=a,b,c`, `--unavailable style:3-box`, `--images-only`, `--prices`. Output in `shopify/_preview/` (gitignored) |
-| `tools/test_shopify.mjs` | `test:shopify` | 23 tests on the rendered theme: schema validity (incl. the 50-character label limit), stable copy ids, template order, every Liquid file parses, compliant defaults, text and layout parity with the prototype, prices from the variants, cart and no-JS form, sold-out packs, the style switch (re-pointing, one-option product, sticky title), toggles, live scarcity, gallery source, no card overlap and no horizontal scroll 360 to 1920, axe WCAG 2.1 AA |
+| `tools/test_shopify.mjs` | `test:shopify` | 24 tests on the rendered theme: schema validity (incl. the 50-character label limit), stable copy ids, template order, every Liquid file parses, compliant defaults, text and layout parity with the prototype, prices from the variants, cart and no-JS form, sold-out packs, the style switch (re-pointing, one-option product, sticky title), toggles, live scarcity, gallery source and the Model tag, payment icons from the store's enabled methods, no card overlap and no horizontal scroll 360 to 1920, axe WCAG 2.1 AA |
+| `tools/make_photos.py` | | Turns the product photography masters in `assets/photo/src/` into WebP at 240, 480, 800, 1200 and 1600 px with per-width quality (thumbnails lighter). `assets/photo/photos.json` lists each photo and whether it shows a person (Model label). Needs Pillow |
 | `tools/make_fonts.py` | | Self-hosts the fonts as WOFF2; Chinese fonts subset to the glyphs the copy uses |
 | `tools/make_web_assets.py` | | Turns the engraving and hero masters into transparent, single-ink WebP at web sizes (needs Pillow) |
 | `tools/raster_hero.mjs` | | Renders the step-1 packaging composition and the placement-map thumbnail to PNG (then `make_web_assets.py`) |
@@ -50,7 +55,7 @@ site/sections/*.html ────┘                                    │
 | --- | --- |
 | `qa_check.py` | 0 errors |
 | Prototype tests | 27 / 27 pass |
-| Theme tests | 23 / 23 pass |
+| Theme tests | 24 / 24 pass |
 | Lighthouse (prototype, served over HTTP) | Performance 96 mobile, 99 desktop; Accessibility, Best practices, SEO 100 |
 | Real storefront (unpublished theme preview) | 19 sections, 13 fonts loaded, no Liquid errors, no overlaps 390 to 1920 |
 
@@ -80,8 +85,8 @@ Variants (prices are the kit defaults; compare-at is empty on purpose, the struc
 | 51330423128283 | Neck or knee / 3 book boxes | NR-PATCH-NK-3BOX | $89 |
 
 Variant metafields (namespace `norolax`), read by `snippets/tcm-packs.liquid` and `tcm-per-day.liquid`:
-`plasters` (10, 20, 30: drives the per-day price), `pack_lines` (JSON list of card lines), `pack_flag` ("Most chosen",
-"Best value"; see docs/13 §4.1).
+`plasters` (10, 20, 30: drives the per-day price), `pack_lines` (JSON list of card lines), `pack_flag` ("Our pick" on
+the 2-box, "Best value" on the 3-box; see docs/13 §4.1).
 
 How the page reads the product:
 
@@ -91,8 +96,10 @@ How the page reads the product:
 - **One-option product:** the switch disappears and the cards are the variants as they are.
 - **Sold out:** a pack whose variant is unavailable is disabled; if it was selected, the first available pack is.
 - **Add to cart** posts the variant id to `/cart/add` (native cart and checkout).
-- **Gallery** (theme setting "Main gallery shows"): `art` (default, the kit art) or `product` (product media). It stays
-  on `art` because two product photos show people without a "Model" label and four show the old 2- and 4-pack offer.
+- **Gallery** (theme setting "Main gallery shows"): `art` (default, the kit photos: the still life of both shapes, three
+  model shots tagged Model, the herbal layer close up) or `product` (the product's own media; any image whose alt text
+  contains "Model" gets the Model tag). Keep `art` until the product media match the book-box offer.
+- **Payment icons** under Add to cart are the store's own enabled methods (`shop.enabled_payment_types`), not a fixed list.
 
 ### Preview
 
@@ -133,5 +140,4 @@ Upload: `themeFilesUpsert` on theme 169965224155 with each changed file as
 | Cookie banner covers the sticky bar on first visit | storefront | Theme app banner; dismisses normally |
 | `shop.app` CSP / 403 in the console | storefront | Shopify's own script, not the page |
 | Logo SVG 77 KB, SVG text hardcoded | assets | Optimise once the logo is final |
-| Payment badges generic | step 5 | Replace with the store's real methods |
-| LCP is the leaves SVG until the hero video or photo exists | step 1 | Fine (Lighthouse 96), re-check with real media |
+| Product photography is AI-made (Zed's choice, 8 Dec) | steps 1, 8, 13, 14 | People are tagged Model. Replace with real photos of the real box and plaster before launch, so the pictures match what ships |

@@ -5,7 +5,7 @@
 -%}
 
 <section class="solution" data-section="08-solution-mechanism" id="secret">
-<div class="band band--walnut story">
+<div class="band band--indigo story">
 <div class="wrap">
 <div class="story__top">
 <p class="brushcol" lang="zh-Hans">祖传</p>
@@ -17,25 +17,25 @@
 </div>
 <ol class="chapters">
 <li class="chap">
-<figure class="chap__fig print-plate"><img alt="Engraving of a Miao village of wooden houses on stilts below karst peaks and rice terraces" decoding="async" height="640" loading="lazy" src="{{ 'tcm-eng-01-mountain-village-charcoal-480.webp' | asset_url }}" width="960"/></figure>
+<figure class="chap__fig"><img alt="Engraving of a Miao village of wooden houses on stilts below karst peaks and rice terraces" decoding="async" height="453" loading="lazy" src="{{ 'tcm-eng-01-mountain-village-cream-480.webp' | asset_url }}" width="720"/></figure>
 <span aria-hidden="true" class="chap__num" lang="zh-Hans">一</span>
 <h3 class="chap__h">{{ section.settings.t_baab724 }}</h3>
 <p>{{ section.settings.t_de976cf }}</p>
 </li>
 <li class="chap">
-<figure class="chap__fig print-plate"><img alt="Engraving of a closed thread-bound book beside a bundle of roots and a stone mortar" decoding="async" height="480" loading="lazy" src="{{ 'tcm-eng-02-unwritten-book-charcoal-480.webp' | asset_url }}" width="480"/></figure>
+<figure class="chap__fig"><img alt="Engraving of a closed thread-bound book beside a bundle of roots and a stone mortar" decoding="async" height="480" loading="lazy" src="{{ 'tcm-eng-02-unwritten-book-cream-480.webp' | asset_url }}" width="480"/></figure>
 <span aria-hidden="true" class="chap__num" lang="zh-Hans">二</span>
 <h3 class="chap__h">{{ section.settings.t_b20b293 }}</h3>
 <p>{{ section.settings.t_d4bb794 }}</p>
 </li>
 <li class="chap">
-<figure class="chap__fig print-plate"><img alt="Engraving of a tied herbal compress beside a bowl of sliced roots and bark" decoding="async" height="480" loading="lazy" src="{{ 'tcm-eng-03-herbal-compress-charcoal-480.webp' | asset_url }}" width="480"/></figure>
+<figure class="chap__fig"><img alt="Engraving of a tied herbal compress beside a bowl of sliced roots and bark" decoding="async" height="480" loading="lazy" src="{{ 'tcm-eng-03-herbal-compress-cream-480.webp' | asset_url }}" width="480"/></figure>
 <span aria-hidden="true" class="chap__num" lang="zh-Hans">三</span>
 <h3 class="chap__h">{{ section.settings.t_97f0a5c }}</h3>
 <p>{{ section.settings.t_1b05762 }}</p>
 </li>
 <li class="chap">
-<figure class="chap__fig print-plate"><img alt="Engraving of a rolled scroll tied with a tassel beside a carved stone seal" decoding="async" height="480" loading="lazy" src="{{ 'tcm-eng-04-scroll-seal-charcoal-480.webp' | asset_url }}" width="480"/></figure>
+<figure class="chap__fig"><img alt="Engraving of a rolled scroll tied with a tassel beside a carved stone seal" decoding="async" height="480" loading="lazy" src="{{ 'tcm-eng-04-scroll-seal-cream-480.webp' | asset_url }}" width="480"/></figure>
 <span aria-hidden="true" class="chap__num" lang="zh-Hans">四</span>
 <h3 class="chap__h">{{ section.settings.t_4e5234b }}</h3>
 <p>{{ section.settings.t_d49800c }}</p>
@@ -43,20 +43,19 @@
 </ol>
 <p class="src">{{ section.settings.t_6e1fc01 }}</p>
 </div>
-<img alt="" class="story__mountain" height="640" loading="lazy" src="{{ 'tcm-print-mountain-walnut.svg' | asset_url }}" width="1200"/>
 </div>
 
   
   {% if section.settings.show_saying_band %}
-  <div class="band saying-band">
+  <div class="band band--tight saying-band">
 <div class="wrap">
-<figure class="mf-saying saying">
-<p class="mf-saying__cn" lang="zh-Hans">百草皆药<br/>人人会医</p>
+<figure class="saying">
+<p class="saying__cn" lang="zh-Hans">百草皆药<br/>人人会医</p>
 <figcaption>
-<p class="mf-saying__en">{{ section.settings.t_0b84c68 }}</p>
-<p class="mf-saying__src">{{ section.settings.t_19ab804 }}</p>
+<p class="saying__en">{{ section.settings.t_0b84c68 }}</p>
+<p class="saying__src">{{ section.settings.t_19ab804 }}</p>
 </figcaption>
-<img alt="" class="mf-saying__seal" height="48" loading="lazy" src="{{ 'tcm-logo-norolax-seal.svg' | asset_url }}" width="48"/>
+<img alt="" class="saying__seal" height="48" loading="lazy" src="{{ 'tcm-logo-norolax-seal.svg' | asset_url }}" width="48"/>
 </figure>
 </div>
 </div>
@@ -64,10 +63,10 @@
 
   
   <div class="band outside">
-<div class="wrap">
+<div class="wrap outside__grid">
+<div>
 <p class="eyebrow">{{ section.settings.t_96e631e }}</p>
 <h2 class="h2 outside__h">{{ section.settings.t_b64be50 }}</h2>
-<div class="outside__grid">
 <ol class="reasons">
 {%- for block in section.blocks -%}{%- if block.type == 'reasons-li' %}<li {{ block.shopify_attributes }}><i>{{ block.settings.b001 }}</i><div><h3>{{ block.settings.b002 }}</h3><p>{{ block.settings.b003 }}</p></div></li>
 {% endif -%}{%- endfor -%}
@@ -75,30 +74,18 @@
 
 
 </ol>
-<figure aria-label="A pill compared with a plaster" class="pvp">
-<div class="pvp__col">
-<svg aria-hidden="true" class="pvp__fig" viewBox="0 0 200 300">
-<path class="pvp__body" d="M100 18c16 0 28 12 28 28s-12 28-28 28-28-12-28-28 12-28 28-28zM60 86h80c14 0 24 10 26 24l12 92c1 8-5 14-13 14h-9l-6 70H50l-6-70h-9c-8 0-14-6-13-14l12-92c2-14 12-24 26-24z"></path>
-<g class="pvp__dots"><circle cx="100" cy="46" r="4"></circle><circle cx="84" cy="110" r="4"></circle><circle cx="118" cy="120" r="4"></circle><circle cx="96" cy="150" r="4"></circle><circle cx="130" cy="168" r="4"></circle><circle cx="70" cy="176" r="4"></circle><circle cx="104" cy="196" r="4"></circle><circle cx="46" cy="160" r="4"></circle><circle cx="156" cy="150" r="4"></circle><circle cx="84" cy="236" r="4"></circle><circle cx="116" cy="256" r="4"></circle><circle cx="96" cy="276" r="4"></circle></g>
-</svg>
-<p class="mono pvp__t">{{ section.settings.t_ac4c3fd }}</p>
-<p class="pvp__d">{{ section.settings.t_1405c54 }}</p>
 </div>
-<div class="pvp__col">
-<svg aria-hidden="true" class="pvp__fig" viewBox="0 0 200 300">
-<path class="pvp__body" d="M100 18c16 0 28 12 28 28s-12 28-28 28-28-12-28-28 12-28 28-28zM60 86h80c14 0 24 10 26 24l12 92c1 8-5 14-13 14h-9l-6 70H50l-6-70h-9c-8 0-14-6-13-14l12-92c2-14 12-24 26-24z"></path>
-<rect class="pvp__plaster" height="44" rx="3" width="72" x="64" y="168"></rect>
-<path class="pvp__cloth" d="M64 178h72M64 190h72M64 202h72M76 168v44M100 168v44M124 168v44"></path>
-</svg>
-<p class="mono pvp__t">{{ section.settings.t_8445ee1 }}</p>
-<p class="pvp__d">{{ section.settings.t_167d1b4 }}</p>
-</div>
+<figure class="ph ph--tall outside__ph">
+<img alt="Model smoothing a Norolax plaster across her lower back" decoding="async" height="1067" loading="lazy" sizes="(min-width: 1024px) 480px, 100vw" src="{{ 'tcm-photo-nx-model-back-800.webp' | asset_url }}" srcset="{{ 'tcm-photo-nx-model-back-480.webp' | asset_url }} 480w, {{ 'tcm-photo-nx-model-back-800.webp' | asset_url }} 800w, {{ 'tcm-photo-nx-model-back-1200.webp' | asset_url }} 1200w" width="800"/>
+<span class="ph__tag">{{ section.settings.t_68c2cc7 }}</span>
+<figcaption>{{ section.settings.t_6201acc }}</figcaption>
 </figure>
 </div>
+<div class="wrap">
 <blockquote class="analogy"><p>{{ section.settings.t_233c561 }}</p></blockquote>
 </div>
 </div>
-<div class="band band--tight">
+<div class="band band--tight evidence-band">
 <div class="wrap">
 <aside class="evidence">
 <h3 class="mono evidence__h">{{ section.settings.t_c48f69e }}</h3>
@@ -234,27 +221,15 @@
   },
   {
    "type": "text",
-   "id": "t_ac4c3fd",
-   "label": "A PILL",
-   "default": "A PILL"
+   "id": "t_68c2cc7",
+   "label": "Model",
+   "default": "Model"
   },
   {
    "type": "text",
-   "id": "t_1405c54",
-   "label": "Swallowed. Spread through the whole body. Wears off …",
-   "default": "Swallowed. Spread through the whole body. Wears off in hours."
-  },
-  {
-   "type": "text",
-   "id": "t_8445ee1",
-   "label": "A PLASTER",
-   "default": "A PLASTER"
-  },
-  {
-   "type": "text",
-   "id": "t_167d1b4",
-   "label": "Pressed on. Stays on the spot that aches. Worn up to…",
-   "default": "Pressed on. Stays on the spot that aches. Worn up to 24 hours."
+   "id": "t_6201acc",
+   "label": "One plaster, on the spot that aches. Worn up to 24 h…",
+   "default": "One plaster, on the spot that aches. Worn up to 24 hours."
   },
   {
    "type": "text",

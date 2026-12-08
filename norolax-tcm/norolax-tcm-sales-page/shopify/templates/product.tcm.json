@@ -11,53 +11,29 @@
     "b01": {
      "type": "checks-li",
      "settings": {
-      "b001": "Right where it aches.",
-      "b002": "Camphor and menthol: cool first, then a gentle warmth"
+      "b001": "Right on the spot.",
+      "b002": "Camphor and menthol go where it aches, not through your stomach"
      }
     },
     "b02": {
      "type": "checks-li",
      "settings": {
-      "b001": "All day, all night.",
-      "b002": "Worn up to 24 hours: at your desk, behind the wheel, in bed"
+      "b001": "Up to 24 hours.",
+      "b002": "At your desk, behind the wheel, in bed"
      }
     },
     "b03": {
      "type": "checks-li",
      "settings": {
-      "b001": "Nothing to swallow.",
-      "b002": "Nothing to plug in. No stretches on the floor"
+      "b001": "Big enough for a real back.",
+      "b002": "17 × 25 cm, or a smaller shape for neck or knee"
      }
     },
     "b04": {
      "type": "checks-li",
      "settings": {
       "b001": "Every ingredient named.",
-      "b002": "Eleven botanicals from a Miao formula, made in Guizhou"
-     }
-    },
-    "b05": {
-     "type": "buy-span",
-     "settings": {
-      "b001": "VISA"
-     }
-    },
-    "b06": {
-     "type": "buy-span",
-     "settings": {
-      "b001": "Mastercard"
-     }
-    },
-    "b07": {
-     "type": "buy-span",
-     "settings": {
-      "b001": "PayPal"
-     }
-    },
-    "b08": {
-     "type": "buy-span",
-     "settings": {
-      "b001": "Apple Pay"
+      "b002": "All printed on this page, to show your pharmacist"
      }
     }
    },
@@ -65,11 +41,7 @@
     "b01",
     "b02",
     "b03",
-    "b04",
-    "b05",
-    "b06",
-    "b07",
-    "b08"
+    "b04"
    ]
   },
   "problem": {
@@ -103,7 +75,43 @@
   },
   "problem-mechanism": {
    "type": "tcm-07-problem-mechanism",
-   "settings": {}
+   "settings": {},
+   "blocks": {
+    "b01": {
+     "type": "loop-n",
+     "settings": {
+      "b001": "01",
+      "b002": "You sit, drive, lie down"
+     }
+    },
+    "b02": {
+     "type": "loop-n",
+     "settings": {
+      "b001": "02",
+      "b002": "The ache builds in one spot"
+     }
+    },
+    "b03": {
+     "type": "loop-n",
+     "settings": {
+      "b001": "03",
+      "b002": "You swallow something that goes everywhere"
+     }
+    },
+    "b04": {
+     "type": "loop-n",
+     "settings": {
+      "b001": "04",
+      "b002": "It wears off before the day does"
+     }
+    }
+   },
+   "block_order": [
+    "b01",
+    "b02",
+    "b03",
+    "b04"
+   ]
   },
   "solution-mechanism": {
    "type": "tcm-08-solution-mechanism",
@@ -156,9 +164,9 @@
     "b01": {
      "type": "tried-card",
      "settings": {
-      "b001": "Pills.",
-      "b002": "They travel your whole body to reach one spot. Hours later, you're counting again.",
-      "b003": "WEARS OFF",
+      "b001": "WEARS OFF",
+      "b002": "Pills.",
+      "b003": "They travel your whole body to reach one spot. Hours later, you're counting again.",
       "img_asset": "tcm-eng-05-pill-bottle-charcoal-320.webp",
       "a_alt": "Engraving of a tipped pill bottle with tablets"
      }
@@ -166,9 +174,9 @@
     "b02": {
      "type": "tried-card",
      "settings": {
-      "b001": "Heating pad.",
-      "b002": "Feels good while you sit on it, plugged into the wall. Stand up and it's over.",
-      "b003": "TIED TO A CHAIR",
+      "b001": "TIED TO A CHAIR",
+      "b002": "Heating pad.",
+      "b003": "Feels good while you sit on it, plugged into the wall. Stand up and it's over.",
       "img_asset": "tcm-eng-06-heating-pad-charcoal-320.webp",
       "a_alt": "Engraving of an electric heating pad with its cord and plug"
      }
@@ -176,9 +184,9 @@
     "b03": {
      "type": "tried-card",
      "settings": {
-      "b001": "Drugstore patches.",
-      "b002": "Small, thin, and gone by lunch. In back-pain groups you will read it: \"the store patches didn't help.\"",
-      "b003": "TOO SMALL, TOO THIN",
+      "b001": "TOO SMALL, TOO THIN",
+      "b002": "Drugstore patches.",
+      "b003": "Small, thin, and gone by lunch. Read any back-pain group and you will see it: \"the store patches didn't help.\"",
       "img_asset": "tcm-eng-07-store-patch-charcoal-320.webp",
       "a_alt": "Engraving of a small thin adhesive patch peeled from its backing"
      }
@@ -186,9 +194,9 @@
     "b04": {
      "type": "tried-card",
      "settings": {
-      "b001": "Stretches and videos.",
-      "b002": "Good advice, if you can get down on the floor and back up again.",
-      "b003": "HARD TO START",
+      "b001": "HARD TO START",
+      "b002": "Stretches and videos.",
+      "b003": "Good advice, if you can get down on the floor and back up again.",
       "img_asset": "tcm-eng-08-exercise-mat-charcoal-320.webp",
       "a_alt": "Engraving of a rolled exercise mat"
      }
@@ -196,9 +204,9 @@
     "b05": {
      "type": "tried-card",
      "settings": {
-      "b001": "Chiropractor and massage.",
-      "b002": "Real relief, by hand, for a day or two. Then the appointment, the drive, the bill.",
-      "b003": "A DAY OR TWO",
+      "b001": "A DAY OR TWO",
+      "b002": "Chiropractor and massage.",
+      "b003": "Real relief, by hand, for a day or two. Then the appointment, the drive, the bill.",
       "img_asset": "tcm-eng-09-massage-table-charcoal-320.webp",
       "a_alt": "Engraving of an empty massage table"
      }
@@ -343,7 +351,7 @@
      "type": "reasons-li",
      "settings": {
       "b001": "4",
-      "b002": "From where the secret comes from.",
+      "b002": "Made where the secret comes from.",
       "b003": "Made in Qiandongnan, Guizhou."
      }
     },
@@ -351,7 +359,7 @@
      "type": "reasons-li",
      "settings": {
       "b001": "5",
-      "b002": "Made the modern way.",
+      "b002": "Labelled like the medicine in your cabinet.",
       "b003": "Drug Facts, lot number and expiry on every box."
      }
     }
@@ -391,31 +399,31 @@
    "settings": {},
    "blocks": {
     "b01": {
-     "type": "ruler-mono",
+     "type": "ruler-li",
      "settings": {
-      "b001": "MINUTE 1",
-      "b002": "THE COOL OF MENTHOL"
+      "b001": "FIRST",
+      "b002": "The cool of menthol"
      }
     },
     "b02": {
-     "type": "ruler-mono",
+     "type": "ruler-li",
      "settings": {
-      "b001": "MINUTE 10",
-      "b002": "A GENTLE WARMTH"
+      "b001": "THEN",
+      "b002": "A gentle warmth"
      }
     },
     "b03": {
-     "type": "ruler-mono",
+     "type": "ruler-li",
      "settings": {
       "b001": "ALL DAY",
-      "b002": "UNDER YOUR CLOTHES"
+      "b002": "Under your clothes"
      }
     },
     "b04": {
-     "type": "ruler-mono",
+     "type": "ruler-li",
      "settings": {
       "b001": "HOUR 24",
-      "b002": "PEEL, PRESS A FRESH ONE"
+      "b002": "Peel, press a fresh one"
      }
     }
    },
@@ -434,7 +442,7 @@
      "type": "specs-div",
      "settings": {
       "b001": "SIZE",
-      "b002": "17 × 25 cm"
+      "b002": "17 × 25 cm, or 13 × 16 cm"
      }
     },
     "b02": {
@@ -554,12 +562,20 @@
     "b05": {
      "type": "question",
      "settings": {
+      "q": "Is there a smaller one?",
+      "a": "<p>Yes. The neck or knee plaster is 13 × 16 cm, the same herbal layer on a smaller, curved cloth. Choose it above the book boxes.</p>",
+      "open": false
+     }
+    },
+    "b06": {
+     "type": "question",
+     "settings": {
       "q": "Can I sleep in it?",
       "a": "<p>Yes. You can press a fresh one on in the evening and wear it through the night.</p>",
       "open": false
      }
     },
-    "b06": {
+    "b07": {
      "type": "question",
      "settings": {
       "q": "Can I shower with it?",
@@ -567,7 +583,7 @@
       "open": false
      }
     },
-    "b07": {
+    "b08": {
      "type": "question",
      "settings": {
       "q": "Can I use it with a heating pad?",
@@ -575,7 +591,7 @@
       "open": false
      }
     },
-    "b08": {
+    "b09": {
      "type": "question",
      "settings": {
       "q": "Is this for nerve pain down my leg?",
@@ -583,7 +599,7 @@
       "open": false
      }
     },
-    "b09": {
+    "b10": {
      "type": "question",
      "settings": {
       "q": "I take medicine every day. Can I use it?",
@@ -591,7 +607,7 @@
       "open": false
      }
     },
-    "b10": {
+    "b11": {
      "type": "question",
      "settings": {
       "q": "Does it smell?",
@@ -599,7 +615,7 @@
       "open": false
      }
     },
-    "b11": {
+    "b12": {
      "type": "question",
      "settings": {
       "q": "Does it leave marks?",
@@ -607,7 +623,7 @@
       "open": false
      }
     },
-    "b12": {
+    "b13": {
      "type": "question",
      "settings": {
       "q": "Where is it made?",
@@ -615,7 +631,7 @@
       "open": false
      }
     },
-    "b13": {
+    "b14": {
      "type": "question",
      "settings": {
       "q": "Can I buy it for someone else?",
@@ -623,7 +639,7 @@
       "open": false
      }
     },
-    "b14": {
+    "b15": {
      "type": "question",
      "settings": {
       "q": "What if it doesn't help me?",
@@ -646,7 +662,8 @@
     "b11",
     "b12",
     "b13",
-    "b14"
+    "b14",
+    "b15"
    ]
   },
   "customer-service": {

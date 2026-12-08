@@ -1,0 +1,12 @@
+{
+  "_note": "Product photography for the page, made with Kie.ai (GPT Image 2.5) from the real Norolax Contour patch photos as references, on Zed's instruction (8 Dec 2026). The patches match the real product; the people are AI models and carry a visible \"Model\" label wherever they appear. Replace any of these with real photography when it exists (docs/06 shot list): same name, run tools/make_photos.py.",
+  "photos": [
+    {"name": "nx-still-duo", "file": "nx-still-duo.jpg", "person": false, "shows": "Both patch shapes on rice paper over walnut, one liner peeled back, with notoginseng, dragon's blood resin and indigo cloth"},
+    {"name": "nx-macro-layer", "file": "nx-macro-layer.jpg", "person": false, "shows": "Macro: the liner peeled back from the indigo cloth to show the thick brown herbal layer"},
+    {"name": "nx-model-back", "file": "nx-model-back.jpg", "person": true, "shows": "A woman smooths the lower back patch across her lower back by a window"},
+    {"name": "nx-model-neck", "file": "nx-model-neck.jpg", "person": true, "shows": "The neck patch worn at the base of a woman's neck"},
+    {"name": "nx-model-knee", "file": "nx-model-knee.jpg", "person": true, "shows": "The smaller patch worn on the front of a gardener's knee"},
+    {"name": "nx-model-bedside", "file": "nx-model-bedside.jpg", "person": true, "shows": "Evening: a wife presses the patch onto her husband's lower back"},
+    {"name": "nx-herbs-flatlay", "file": "nx-herbs-flatlay.jpg", "person": false, "shows": "Dried Miao herbs on rice paper: notoginseng, teasel root, stretch-sinew grass, vines, cynanchum and dragon's blood resin"}
+  ]
+}

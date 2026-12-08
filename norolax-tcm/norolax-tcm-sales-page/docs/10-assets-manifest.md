@@ -137,17 +137,33 @@ The key visual (reference for step 13, and for ads and the OG image) and the Ele
 | `norolax-eleven-botanicals-plate-1200x1600.jpg` | 215 KB | 1200 × 1600 |
 | `norolax-key-visual-1600x900.jpg` | 241 KB | 1600 × 900 |
 
+## `assets/photo/` (product photography, v2)
+
+Masters in `assets/photo/src/` (JPEG); `tools/make_photos.py` writes `assets/web/photo/{name}-{240,480,800,1200,1600}.webp`.
+`assets/photo/photos.json` lists each one. **AI-made** with Kie.ai from the real Contour patch photos as references
+(Zed's choice, 8 Dec 2026). Every photo with a person carries the visible **Model** tag. Replace with real photography
+of the real box and plaster before launch (docs/06 shot list); the file names and sizes can stay the same.
+
+| Name | Shows | Person (Model tag) | Used in |
+| --- | --- | --- | --- |
+| `nx-still-duo` | Both patch shapes on rice paper over walnut, one liner peeled back, with notoginseng, dragon's blood and indigo cloth | no | Step 1 main image (LCP, preloaded), step 16 |
+| `nx-macro-layer` | The liner peeled back to show the thick brown herbal layer | no | Step 1 gallery, step 10 |
+| `nx-model-back` | A woman smooths the lower back patch across her lower back | yes | Step 1 gallery, steps 8 and 14 |
+| `nx-model-neck` | The neck or knee patch at the base of a woman's neck | yes | Step 1 gallery, step 14 |
+| `nx-model-knee` | The neck or knee patch on the front of a gardener's knee | yes | Step 1 gallery, step 14 |
+| `nx-model-bedside` | Evening: a wife presses the patch onto her husband's lower back | yes | Step 14 |
+| `nx-herbs-flatlay` | Dried Miao herbs on rice paper | no | Step 10 |
+
 ## Not for publishing
 
 `reference/moodboard-do-not-publish/` holds mood images that belong to others. Look, never ship.
 
 ## Missing, to be supplied by Zed
 
-- Real product photography (shot list in docs/06).
+- Real product photography to replace the AI-made set above (shot list in docs/06).
 - The final Drug Facts label text and artwork.
 - Real reviews with photos (step 18) and a real practitioner or narrator (steps 10 and 12), if any.
-- Payment icons (use the Shopify theme's own).
 
 ## Hero video (to be shot)
 
-`assets/video/hero.mp4` + `hero.webm` + `hero-poster.jpg`: 6 to 8 s loop, muted, of hands peeling the liner and pressing the indigo plaster across a lower back (real product, real person labelled "Model"). Under 1.5 MB. Until it exists, step 1 shows the packaging composition (`toggles.hero_video=false`).
+`assets/video/hero.mp4` + `hero.webm` + `hero-poster.jpg`: 6 to 8 s loop, muted, of hands peeling the liner and pressing the indigo plaster across a lower back (real product, real person labelled "Model"). Under 1.5 MB. Until it exists, step 1 shows the still life of both shapes, `nx-still-duo` (`toggles.hero_video=false`).

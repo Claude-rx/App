@@ -5,12 +5,14 @@
   "scripts": {
     "build": "python3 tools/build_sections.py",
     "qa": "python3 tools/qa_check.py site/index.html",
+    "copy": "python3 tools/export_copy.py",
+    "copy:check": "python3 tools/export_copy.py --check",
     "shoot": "node tools/shoot.mjs site/index.html shots",
     "test": "node tools/test_page.mjs",
     "port": "python3 tools/port_shopify.py",
     "render:shopify": "node tools/render_shopify.mjs",
     "test:shopify": "node tools/test_shopify.mjs",
-    "check": "npm run build && npm run qa && npm test && npm run port && npm run test:shopify && npm run shoot"
+    "check": "npm run build && npm run qa && npm run copy:check && npm test && npm run port && npm run test:shopify && npm run shoot"
   },
   "devDependencies": {
     "axe-core": "^4.10.0",

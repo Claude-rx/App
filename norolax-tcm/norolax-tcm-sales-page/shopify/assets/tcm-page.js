@@ -6,7 +6,7 @@
       (data-variant on the radio, else NX_SHOPIFY.variants) to /cart/add.js and opens the cart.
    3. Sticky bar (second and last CTA): shown once Add to cart has scrolled above the screen, hidden while it is
       on screen; its button scrolls back to step 5 and focuses the selected pack.
-   4. Gallery: thumbnails swap the main image.
+   4. Gallery: thumbnails swap the main image; a photo of a person shows the word Model on the main image.
    Respects prefers-reduced-motion. */
 (function () {
   'use strict';
@@ -194,6 +194,7 @@
       img.src = t.dataset.src;
       img.alt = t.dataset.alt || '';
       main.classList.toggle('is-contain', t.dataset.fit === 'contain');
+      main.classList.toggle('is-model', t.dataset.model === '1');   // the word Model shows on the main image too (docs/08)
     });
   });
 })();

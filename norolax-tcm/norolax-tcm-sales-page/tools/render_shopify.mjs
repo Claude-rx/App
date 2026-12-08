@@ -5,7 +5,7 @@
 // Run:   node tools/render_shopify.mjs [--out shopify/_preview/index.html] [--toggles-on] [--media]
 //   --toggles-on   every real-only / [VERIFY] setting switched on (to see the hidden blocks render)
 //   --media        the product has two images and the gallery is set to show them
-//   --images-only  the product has two images, the gallery setting stays at its default (kit art)
+//   --images-only  the product has two images, the gallery setting stays at its default (kit photos)
 //   --unavailable 3-box        that pack is sold out in every style (neck-or-knee:3-box: in one style)
 //   --single-style             a one-option product (Pack only), as before the style switch
 //   --style-prices neck-or-knee=45,79,99   one style's pack prices
@@ -58,8 +58,8 @@ const variants = STYLES.flatMap((st, s) => CFG.offer.packs.map((p, i) => {
   };
 }));
 const img = (src, alt, w, h) => ({ media_type: 'image', alt, preview_image: { src, width: w, height: h, alt } });
-const media = IMAGES ? [img('../assets/tcm-hero-hero-composition-1240.webp', 'Model test image one', 1240, 840),
-  img('../assets/tcm-hero-botanicals-plate-900.webp', 'Model test image two', 900, 1200)] : [];
+const media = IMAGES ? [img('../assets/tcm-photo-nx-model-back-800.webp', 'Model test image one', 800, 1067),
+  img('../assets/tcm-photo-nx-macro-layer-800.webp', 'Test image two, no person', 800, 600)] : [];
 const product = {
   options: SINGLE ? ['Pack'] : ['Patch style', 'Pack'],
   title: CFG.product.product_name, handle: CFG.product.shopify_handle, url: `/products/${CFG.product.shopify_handle}`,
@@ -83,6 +83,11 @@ engine.registerFilter('image_tag', function (src, ...kw) {
 });
 engine.registerFilter('handleize', v => String(v).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''));
 engine.registerFilter('video_tag', () => '<video class="gal__video" muted loop playsinline></video>');
+// Shopify's payment_type_svg_tag draws the store's own icon (38 x 24, a <title> for its name); the mock draws a blank card
+engine.registerFilter('payment_type_svg_tag', (type, ...kw) => {
+  const cls = (kw.find(k => Array.isArray(k) && k[0] === 'class') || [])[1] || '';
+  return `<svg class="${cls}" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 38 24" role="img" aria-labelledby="pi-${type}"><title id="pi-${type}">${type}</title><rect class="pay__card" x=".5" y=".5" width="37" height="23" rx="3"/></svg>`;
+});
 
 // ---------------------------------------------------------------- sections
 const SCHEMA_RE = /\{%-?\s*schema\s*-?%\}([\s\S]*?)\{%-?\s*endschema\s*-?%\}/;
@@ -117,7 +122,8 @@ async function renderSection(id, type, entry) {
 }
 
 const ctx = extra => ({
-  product, routes, shop: { name: 'Norolax' }, request: { locale: { iso_code: 'en' } },
+  product, routes, shop: { name: 'Norolax', enabled_payment_types: ['visa', 'master', 'american_express', 'paypal', 'apple_pay', 'google_pay'] },
+  request: { locale: { iso_code: 'en' } },
   page_title: CFG.seo.title, page_description: CFG.seo.description, canonical_url: `https://norolax.com${product.url}`,
   content_for_header: '', ...extra,
 });

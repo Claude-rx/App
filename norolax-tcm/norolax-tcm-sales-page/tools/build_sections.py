@@ -233,10 +233,10 @@ def main():
     <meta property="og:type" content="product">
     <meta property="og:title" content="{html.escape(seo['title'], quote=True)}">
     <meta property="og:description" content="{html.escape(seo['description'], quote=True)}">
-    <meta property="og:image" content="assets/web/hero/hero-composition-1240.webp">
+    <meta property="og:image" content="assets/web/photo/nx-still-duo-1200.webp">
     <link rel="icon" href="assets/brand/logo/png/favicon.ico">
     <link rel="apple-touch-icon" href="assets/brand/logo/png/norolax-seal-180.png">
-    <link rel="preload" as="image" href="assets/web/hero/hero-composition-1240.webp" imagesrcset="assets/web/hero/hero-composition-620.webp 620w, assets/web/hero/hero-composition-860.webp 860w, assets/web/hero/hero-composition-1240.webp 1240w" imagesizes="(min-width: 1024px) 640px, 100vw" fetchpriority="high">
+    <link rel="preload" as="image" href="assets/web/photo/nx-still-duo-1200.webp" imagesrcset="assets/web/photo/nx-still-duo-480.webp 480w, assets/web/photo/nx-still-duo-800.webp 800w, assets/web/photo/nx-still-duo-1200.webp 1200w, assets/web/photo/nx-still-duo-1600.webp 1600w" imagesizes="(min-width: 1024px) 600px, 100vw" fetchpriority="high">
     {font_preloads}<link rel="stylesheet" href="page.bundle.css">
     <script>document.documentElement.classList.add('js');window.NX_CONFIG={json.dumps(public_cfg, ensure_ascii=False)};window.NX_INGREDIENTS={json.dumps(ingredients, ensure_ascii=False)};</script>
     </head>

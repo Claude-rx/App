@@ -11,8 +11,8 @@
 <img alt="Norolax · Traditional Chinese Medicine" height="56" loading="lazy" src="{{ 'tcm-logo-norolax-logo-reversed.svg' | asset_url }}" width="220"/>
 <p>{{ section.settings.t_f428da8 }}</p>
 </div>
-<nav aria-label="Shop"><h2 class="foot__h">{{ section.settings.t_55de887 }}</h2><a href="{{ product.url | default: routes.all_products_collection_url }}">{{ section.settings.t_7164281 }}</a><a href="{{ routes.all_products_collection_url }}">{{ section.settings.t_9a033a1 }}</a></nav>
-<nav aria-label="The secret"><h2 class="foot__h">{{ section.settings.t_1b17b23 }}</h2><a href="#secret">{{ section.settings.t_92fed16 }}</a><a href="#herbs">{{ section.settings.t_f548bbc }}</a><a href="#how">{{ section.settings.t_ef0a0ee }}</a></nav>
+<nav aria-label="Shop"><h2 class="foot__h">{{ section.settings.t_55de887 }}</h2><a href="{{ product.url | default: routes.all_products_collection_url }}">{{ section.settings.t_4a0226a }}</a><a href="{{ routes.all_products_collection_url }}">{{ section.settings.t_9a033a1 }}</a></nav>
+<nav aria-label="The secret"><h2 class="foot__h">{{ section.settings.t_1b17b23 }}</h2><a href="#secret">{{ section.settings.t_92fed16 }}</a><a href="#herbs">{{ section.settings.t_f9e84ee }}</a><a href="#how">{{ section.settings.t_ef0a0ee }}</a></nav>
 <nav aria-label="Help"><h2 class="foot__h">{{ section.settings.t_c47ae15 }}</h2><a href="{{ section.settings.link_track_order }}">{{ section.settings.t_4b032ba }}</a><a href="{{ section.settings.link_90_night_promise }}">{{ section.settings.t_d53c3c7 }}</a><a href="{{ section.settings.link_contact }}">{{ section.settings.t_b37456c }}</a></nav>
 </div>
 <p class="foot__legal">{{ section.settings.t_4f7126b }}</p>
@@ -22,7 +22,7 @@
 <div class="wrap sticky__in">
 <img alt="" class="sticky__seal" height="36" src="{{ 'tcm-logo-norolax-seal.svg' | asset_url }}" width="36"/>
 <p class="sticky__txt"><span class="sticky__name">{{ section.settings.t_6bc81f1 }}</span> <span class="sticky__from">{{ section.settings.t_0d1bb05 }} {{ product.price_min | money_without_trailing_zeros }}</span><span class="mono sticky__pick"><span data-bind="title">{% if product.options.size > 1 %}{{ tcm_dv.option2 | escape }}{% else %}{{ tcm_dv.title | escape }}{% endif %}</span> · <span data-bind="price">{{ tcm_dv.price | money_without_trailing_zeros }}</span></span></p>
-<button aria-controls="buy" class="mf-btn sticky__btn" data-cta="sticky" type="button">{{ section.settings.t_bc6d273 }}</button>
+<button aria-controls="buy" class="mf-btn sticky__btn" data-cta="sticky" type="button">{{ section.settings.t_592ebb7 }}</button>
 </div>
 </div>
 
@@ -50,9 +50,9 @@
   },
   {
    "type": "text",
-   "id": "t_7164281",
-   "label": "Back plaster",
-   "default": "Back plaster"
+   "id": "t_4a0226a",
+   "label": "Herbal plaster",
+   "default": "Herbal plaster"
   },
   {
    "type": "text",
@@ -74,9 +74,9 @@
   },
   {
    "type": "text",
-   "id": "t_f548bbc",
-   "label": "The eleven herbs",
-   "default": "The eleven herbs"
+   "id": "t_f9e84ee",
+   "label": "Ingredients",
+   "default": "Ingredients"
   },
   {
    "type": "text",
@@ -128,9 +128,9 @@
   },
   {
    "type": "text",
-   "id": "t_bc6d273",
-   "label": "Choose my pack",
-   "default": "Choose my pack"
+   "id": "t_592ebb7",
+   "label": "Choose my book box",
+   "default": "Choose my book box"
   },
   {
    "type": "header",

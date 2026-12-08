@@ -367,35 +367,38 @@ for (const [w, h] of [[390, 844], [1440, 900]]) {
 }
 
 // ================================================================= GALLERY
-test('gallery: thumbnails swap image, alt, fit and pressed state', async () => {
+test('gallery: thumbnails swap image, alt, fit, the Model label and pressed state', async () => {
   const p = await open(1440, 900);
   const thumbs = await p.$$('.gal__thumb');
-  assert.equal(thumbs.length, 4);
+  assert.equal(thumbs.length, 5);
   for (const [i, t] of thumbs.entries()) {
     await t.click();
-    const d = await t.evaluate(b => ({ src: b.dataset.src, alt: b.dataset.alt, fit: b.dataset.fit }));
+    const d = await t.evaluate(b => ({ src: b.dataset.src, alt: b.dataset.alt, fit: b.dataset.fit, model: b.dataset.model === '1', tag: !!b.querySelector('.gal__tag') }));
     const st = await p.evaluate(() => ({
       src: document.querySelector('#gal-img').getAttribute('src'), alt: document.querySelector('#gal-img').alt,
       contain: document.querySelector('.gal__main').classList.contains('is-contain'),
+      modelShown: getComputedStyle(document.querySelector('.gal__model')).display !== 'none',
       pressed: [...document.querySelectorAll('.gal__thumb')].map(b => b.getAttribute('aria-pressed')),
       loaded: document.querySelector('#gal-img').complete,
     }));
     assert.equal(st.src, d.src);
     assert.equal(st.alt, d.alt);
     assert.equal(st.contain, d.fit === 'contain');
-    assert.deepEqual(st.pressed, [0, 1, 2, 3].map(j => String(j === i)));
+    assert.equal(st.modelShown, d.model, `"Model" shows on the main image exactly when a person is in it (thumb ${i + 1})`);
+    assert.equal(d.tag, d.model, `thumb ${i + 1} carries the Model tag exactly when a person is in it`);
+    assert.deepEqual(st.pressed, [0, 1, 2, 3, 4].map(j => String(j === i)));
   }
   await thumbs[0].click();
-  assert.match(await p.$eval('#gal-img', i => i.currentSrc), /hero-composition-(620|860|1240)\.webp$/);
+  assert.match(await p.$eval('#gal-img', i => i.currentSrc), /nx-still-duo-(480|800|1200|1600)\.webp$/);
   await close(p);
 });
 
 // ================================================================= FAQ
-test('faq: 14 questions, the first open, Enter toggles', async () => {
+test('faq: 15 questions, the first open, Enter toggles', async () => {
   const p = await open();
   const open0 = await p.$$eval('[data-section="19-faq"] details', d => d.map(x => x.open));
-  assert.equal(open0.length, 14);
-  assert.deepEqual(open0, [true, ...Array(13).fill(false)]);
+  assert.equal(open0.length, 15);
+  assert.deepEqual(open0, [true, ...Array(14).fill(false)]);
   const sum = p.locator('[data-section="19-faq"] details:nth-of-type(2) summary').first();
   await sum.focus();
   await p.keyboard.press('Enter');
@@ -551,7 +554,7 @@ test('assets: first-screen weight on a phone stays under budget', async () => {
   await p.goto(`${BASE}/index.html`);
   await p.waitForLoadState('networkidle');
   const total = Object.values(sizes).reduce((a, b) => a + b, 0);
-  const lcp = Object.keys(sizes).find(u => /hero-composition/.test(u));
+  const lcp = Object.keys(sizes).find(u => /nx-still-duo/.test(u));
   assert.ok(lcp, 'hero image requested on load');
   assert.ok(sizes[lcp] < 130 * 1024, `hero image ${sizes[lcp]} bytes`);
   assert.ok(total < 800 * 1024, `first screen ${Math.round(total / 1024)} KB (budget 800 KB, self-hosted fonts included)`);

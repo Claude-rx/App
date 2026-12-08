@@ -4,13 +4,15 @@
   assign tcm_inv = product.selected_or_first_available_variant.inventory_quantity | default: 0
 -%}
 
-<section class="band band--deep others" data-section="09-others-fall-short" id="others">
+<section class="band others" data-section="09-others-fall-short" id="others">
 <div class="wrap">
+<div class="others__head">
 <p class="eyebrow">{{ section.settings.t_b5e53b9 }}</p>
 <h2 class="h2">{{ section.settings.t_6cf688b }}</h2>
 <p class="lede">{{ section.settings.t_f98bcd4 }}</p>
+</div>
 <ul class="tried">
-{%- for block in section.blocks -%}{%- if block.type == 'tried-card' %}<li class="tried__card" {{ block.shopify_attributes }}><img alt="{{ block.settings.a_alt | escape }}" decoding="async" height="320" loading="lazy" src="{% if block.settings.image %}{{ block.settings.image | image_url: width: 640 }}{% else %}{{ block.settings.img_asset | asset_url }}{% endif %}" width="320"/><h3>{{ block.settings.b001 }}</h3><p>{{ block.settings.b002 }}</p><span class="mono tried__tag">{{ block.settings.b003 }}</span></li>
+{%- for block in section.blocks -%}{%- if block.type == 'tried-card' %}<li class="tried__card" {{ block.shopify_attributes }}><img alt="{{ block.settings.a_alt | escape }}" decoding="async" height="320" loading="lazy" src="{% if block.settings.image %}{{ block.settings.image | image_url: width: 640 }}{% else %}{{ block.settings.img_asset | asset_url }}{% endif %}" width="320"/><span class="mono tried__tag">{{ block.settings.b001 }}</span><h3>{{ block.settings.b002 }}</h3><p>{{ block.settings.b003 }}</p></li>
 {% endif -%}{%- endfor -%}
 
 
@@ -24,7 +26,7 @@
 <h3 class="h3 cmp__h">{{ section.settings.t_cd02bc5 }}</h3>
 <div aria-label="Comparison table, scrolls sideways on small screens" class="cmpwrap" role="region" tabindex="0">
 <table class="cmp">
-<thead><tr><th scope="col">{{ section.settings.t_83a6b00 }}</th><th class="us" scope="col">{{ section.settings.t_dc0e3eb }}</th><th scope="col">{{ section.settings.t_40a1e71 }}</th><th scope="col">{{ section.settings.t_97aef45 }}</th><th scope="col">{{ section.settings.t_a767b81 }}</th></tr></thead>
+<thead><tr><th scope="col">{{ section.settings.t_83a6b00 }}</th><th class="us" scope="col"><img alt="" height="28" loading="lazy" src="{{ 'tcm-logo-norolax-seal.svg' | asset_url }}" width="28"/>{{ section.settings.t_dc0e3eb }}</th><th scope="col">{{ section.settings.t_40a1e71 }}</th><th scope="col">{{ section.settings.t_97aef45 }}</th><th scope="col">{{ section.settings.t_a767b81 }}</th></tr></thead>
 <tbody>
 <tr><th scope="row">{{ section.settings.t_3381466 }}</th><td class="us yes">{{ section.settings.t_5397e05 }}</td><td class="no">{{ section.settings.t_816c52f }}</td><td class="yes">{{ section.settings.t_5397e05_2 }}</td><td class="yes">{{ section.settings.t_5397e05_3 }}</td></tr>
 <tr><th scope="row">{{ section.settings.t_f84f37f }}</th><td class="us yes">{{ section.settings.t_5397e05_4 }}</td><td class="yes">{{ section.settings.t_5397e05_5 }}</td><td class="no">{{ section.settings.t_816c52f_2 }}</td><td class="yes">{{ section.settings.t_5397e05_6 }}</td></tr>
@@ -303,20 +305,20 @@
     {
      "type": "text",
      "id": "b001",
+     "label": "WEARS OFF",
+     "default": "WEARS OFF"
+    },
+    {
+     "type": "text",
+     "id": "b002",
      "label": "Pills.",
      "default": "Pills."
     },
     {
      "type": "text",
-     "id": "b002",
+     "id": "b003",
      "label": "They travel your whole body to reach one spot. Hours…",
      "default": "They travel your whole body to reach one spot. Hours later, you're counting again."
-    },
-    {
-     "type": "text",
-     "id": "b003",
-     "label": "WEARS OFF",
-     "default": "WEARS OFF"
     },
     {
      "type": "text",

@@ -57,7 +57,7 @@
         "price": "$69",
         "compare_at": "$78",
         "per_day": "$3.45 a day",
-        "flag": "Most chosen",
+        "flag": "Our pick",
         "lines": [
           "20 plasters",
           "One for each of you",
@@ -105,7 +105,7 @@
   "cta": {
     "_rule": "Only two CTAs: the buy-box Add to cart and the sticky bar (scrolls to the buy box, hides while Add to cart is visible).",
     "add_to_cart_label": "Add to cart · {selected_price}",
-    "sticky_label": "Choose my pack",
+    "sticky_label": "Choose my book box",
     "checkout": "Shopify native checkout"
   },
   "toggles": {

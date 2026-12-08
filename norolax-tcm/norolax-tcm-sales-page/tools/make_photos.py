@@ -1,0 +1,39 @@
+#!/usr/bin/env python3
+"""make_photos.py: turn the photography masters (assets/photo/src/*.jpg) into responsive WebP (needs Pillow).
+
+The masters are AI product photography made with Kie.ai (GPT Image 2.5) from the real Contour patch photos as
+references (Zed chose "full AI product shots", 8 Dec 2026). Every photo with a person is labelled "Model" on the page.
+assets/photo/photos.json lists each photo: file, what it shows, whether it shows a person (needs the Model label).
+
+Output: assets/web/photo/{name}-{w}.webp at 480, 800, 1200 and 1600 px wide (never wider than the master),
+plus {name}-240.webp for gallery thumbnails (quality 68: they show at 64 to 110 px). Run: python3 tools/make_photos.py
+"""
+import json, os, sys
+from PIL import Image
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SRC = os.path.join(ROOT, 'assets', 'photo', 'src')
+OUT = os.path.join(ROOT, 'assets', 'web', 'photo')
+WIDTHS = (240, 480, 800, 1200, 1600)
+QUALITY = {240: 68, 480: 80, 800: 78, 1200: 78, 1600: 78}   # thumbnails show at 64 to 110 px: lighter, still sharp
+
+
+def main():
+    os.makedirs(OUT, exist_ok=True)
+    meta = json.load(open(os.path.join(ROOT, 'assets', 'photo', 'photos.json'), encoding='utf-8'))
+    total = 0
+    for p in meta['photos']:
+        im = Image.open(os.path.join(SRC, p['file'])).convert('RGB')
+        for w in WIDTHS:
+            if w > im.width:
+                continue
+            h = round(im.height * w / im.width)
+            out = os.path.join(OUT, f"{p['name']}-{w}.webp")
+            im.resize((w, h), Image.LANCZOS).save(out, 'WEBP', quality=QUALITY[w], method=6)
+            total += os.path.getsize(out)
+        print(f"{p['name']:22s} {im.width}x{im.height}  person: {p['person']}")
+    print(f'wrote {OUT} ({total // 1024} KB)')
+
+
+if __name__ == '__main__':
+    sys.exit(main())

@@ -4,38 +4,28 @@
   assign tcm_inv = product.selected_or_first_available_variant.inventory_quantity | default: 0
 -%}
 
-<section class="band mech" data-section="07-problem-mechanism" id="long-way-round">
-<div class="wrap mech__grid">
-<div class="mech__text">
-<p class="eyebrow">{{ section.settings.t_6f39f5f }}</p>
-<h2 class="h2">{{ section.settings.t_26d4db9 }}</h2>
+<section class="band band--deep mech" data-section="07-problem-mechanism" id="long-way-round">
+<div class="wrap">
+<div class="mech__head">
+<p class="eyebrow">{{ section.settings.t_243e5d0 }}</p>
+<h2 class="h2">{{ section.settings.t_363a5ef }}</h2>
 <div class="prose">
 <p>{{ section.settings.t_3b66928 }}</p>
 <p>{{ section.settings.t_2c8f481 }}</p>
 </div>
 </div>
 <figure aria-labelledby="loop-cap" class="loop">
-<svg aria-labelledby="loop-cap" class="loop__svg" role="img" viewBox="0 0 520 520">
-<defs>
-<marker id="arr" markerHeight="9" markerWidth="9" orient="auto-start-reverse" refX="8" refY="5" viewBox="0 0 10 10"><path class="loop__head" d="M0,0 L10,5 L0,10 z"></path></marker>
-</defs>
-<circle class="loop__ring" cx="260" cy="260" r="178"></circle>
-<path class="loop__arc" d="M 335 98 A 178 178 0 0 1 422 185" marker-end="url(#arr)"></path>
-<path class="loop__arc" d="M 422 335 A 178 178 0 0 1 335 422" marker-end="url(#arr)"></path>
-<path class="loop__arc" d="M 185 422 A 178 178 0 0 1 98 335" marker-end="url(#arr)"></path>
-<path class="loop__arc" d="M 98 185 A 178 178 0 0 1 185 98" marker-end="url(#arr)"></path>
-<text class="loop__mid" x="260" y="248">THE LONG</text>
-<text class="loop__mid" x="260" y="276">WAY ROUND</text>
-</svg>
 <ol class="loop__nodes">
-<li class="loop__n loop__n--1">{{ section.settings.t_cc5a79d }}</li>
-<li class="loop__n loop__n--2">{{ section.settings.t_3043ac9 }}</li>
-<li class="loop__n loop__n--3">{{ section.settings.t_1498538 }}</li>
-<li class="loop__n loop__n--4">{{ section.settings.t_13937d9 }}</li>
+{%- for block in section.blocks -%}{%- if block.type == 'loop-n' %}<li class="loop__n" {{ block.shopify_attributes }}><i>{{ block.settings.b001 }}</i><span>{{ block.settings.b002 }}</span></li>
+{% endif -%}{%- endfor -%}
+
+
+
 </ol>
-<figcaption class="vh" id="loop-cap">{{ section.settings.t_5ff7abd }}</figcaption>
+<p aria-hidden="true" class="loop__back mono"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 11-2.4-5.7"></path><path d="M20 4v5h-5"></path></svg>{{ section.settings.t_ed5dfe2 }}</p>
+<figcaption class="vh" id="loop-cap">{{ section.settings.t_47a58ed }}</figcaption>
 </figure>
-<aside class="fault plate">
+<aside class="fault">
 <h3 class="h3">{{ section.settings.t_ffd1172 }}</h3>
 <p>{{ section.settings.t_396e0f6 }}</p>
 </aside>
@@ -54,15 +44,15 @@
   },
   {
    "type": "text",
-   "id": "t_6f39f5f",
-   "label": "THE ROOT PROBLEM · WHAT WE CALL THE LONG WAY ROUND",
-   "default": "THE ROOT PROBLEM · WHAT WE CALL THE LONG WAY ROUND"
+   "id": "t_243e5d0",
+   "label": "THE ROOT PROBLEM · THE LONG WAY ROUND",
+   "default": "THE ROOT PROBLEM · THE LONG WAY ROUND"
   },
   {
    "type": "text",
-   "id": "t_26d4db9",
-   "label": "Your ache lives in one place. Your pills go everywhe…",
-   "default": "Your ache lives in one place. Your pills go everywhere else."
+   "id": "t_363a5ef",
+   "label": "Your ache lives in one spot. Your pills go everywher…",
+   "default": "Your ache lives in one spot. Your pills go everywhere else."
   },
   {
    "type": "textarea",
@@ -77,34 +67,16 @@
    "default": "Meanwhile the ache never moved. It sat in the same spot all day: low in your back, where you sit, where you drive, where you lie down at night."
   },
   {
-   "type": "inline_richtext",
-   "id": "t_cc5a79d",
-   "label": "1You sit, drive, lie down",
-   "default": "<i>1</i>You sit, drive, lie down"
-  },
-  {
-   "type": "inline_richtext",
-   "id": "t_3043ac9",
-   "label": "2The ache builds in one spot",
-   "default": "<i>2</i>The ache builds in one spot"
-  },
-  {
-   "type": "inline_richtext",
-   "id": "t_1498538",
-   "label": "3You swallow something that goes everywhere",
-   "default": "<i>3</i>You swallow something that goes everywhere"
-  },
-  {
-   "type": "inline_richtext",
-   "id": "t_13937d9",
-   "label": "4It wears off before the day does",
-   "default": "<i>4</i>It wears off before the day does"
+   "type": "text",
+   "id": "t_ed5dfe2",
+   "label": "AND AROUND AGAIN",
+   "default": "AND AROUND AGAIN"
   },
   {
    "type": "textarea",
-   "id": "t_5ff7abd",
+   "id": "t_47a58ed",
    "label": "The Long Way Round: you sit, drive, lie down; the ac…",
-   "default": "The Long Way Round: you sit, drive, lie down; the ache builds in one spot; you swallow something that goes everywhere; it wears off before the day does."
+   "default": "The Long Way Round: you sit, drive, lie down; the ache builds in one spot; you swallow something that goes everywhere; it wears off before the day does; and around again."
   },
   {
    "type": "text",
@@ -118,6 +90,27 @@
    "label": "You did what everyone does. You reached for the bott…",
    "default": "You did what everyone does. You reached for the bottle in the cabinet. Nobody told you about the other way: the one the Miao have kept for generations."
   }
- ]
+ ],
+ "blocks": [
+  {
+   "type": "loop-n",
+   "name": "Loop n",
+   "settings": [
+    {
+     "type": "text",
+     "id": "b001",
+     "label": "01",
+     "default": "01"
+    },
+    {
+     "type": "text",
+     "id": "b002",
+     "label": "You sit, drive, lie down",
+     "default": "You sit, drive, lie down"
+    }
+   ]
+  }
+ ],
+ "max_blocks": 50
 }
 {% endschema %}

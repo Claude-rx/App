@@ -1,12 +1,44 @@
-# 13 · Copy edit pass (proposals for Zed, not applied)
-
-`docs/03-copy.md` stays the source of truth and the live page uses it word for word. Everything below is a
-**proposal**: nothing here is on the page until Zed approves it and it is copied into docs/03. Method: the Seven
-Sweeps (clarity, voice, so what, prove it, specificity, emotion, zero risk), then an expert panel. Rules kept: no new
-claims, no em or en dashes, compliance per docs/08, the voice of docs/04.
+# 13 · Copy edit pass (proposals for Zed; most applied in copy v2)
 
 Written 8 Dec 2026, after the page was wired to the live Shopify product (Norolax Contour Patches, restructured to
-two patch styles × 1, 2 or 3 book boxes of 10).
+two patch styles × 1, 2 or 3 book boxes of 10). Method: the Seven Sweeps (clarity, voice, so what, prove it,
+specificity, emotion, zero risk), then an expert panel. Rules kept: no new claims, no em or en dashes, compliance per
+docs/08, the voice of docs/04.
+
+## Status after v2 (8 Dec 2026)
+
+Zed's review of the first build ("looks cheap, images are weak, copy doesn't sell") turned these proposals into the
+v2 copy. The words now live in the page itself and `docs/03-copy.md` is **generated from it** (`npm run copy`;
+`npm run check` fails if the two differ). The kit's original deck is kept as `docs/03-copy-v1.md`.
+
+| # | Proposal | Status |
+| --- | --- | --- |
+| 0 | Formula: page (11 botanicals, camphor and menthol) vs store (8 ingredients, Wu Shao She) | **Open, blocker.** Needs the 1688 成分 list from Zed |
+| 0b | CHOOSE YOUR PATCH label and the PATCH tag at 1280 px | Applied |
+| 0b | Smaller-plaster FAQ | Applied: "Is there a smaller one?" (FAQ 5) |
+| 0b | Rename the Shopify product to match the page | Open (Zed) |
+| 0b | Product photos with the Model label, matching the book-box offer | Applied on the page: five new photos, the three with people tagged Model |
+| 1.1 | "Choose my book box" on the sticky bar | Applied |
+| 1.2 | Nav and footer "The eleven herbs" | Applied as **Ingredients** (holds whatever the count turns out to be) |
+| 1.3 | "Made where the secret comes from." | Applied |
+| 1.4 | Eyebrow "THE ROOT PROBLEM · THE LONG WAY ROUND" | Applied |
+| 2.1 | P.S. "Tonight is a good night to find out." | Applied |
+| 2.2 | "Read any back-pain group and you will see it" | Applied |
+| 3.1 | "Every ingredient named … to show your pharmacist." | Applied |
+| 3.2 | 10e point 5 as "Labelled like the medicine in your cabinet." | Applied |
+| 4.1 | No "Most chosen" without sales data | Applied as **Our pick** (an editorial choice, not a statistic); store metafield updated |
+| 4.2 | A visible label on the struck price | Applied: "As single boxes ~~$78~~" in steps 5 and 16 |
+| 4.3 | FIRST / THEN / ALL DAY / HOUR 24 instead of exact minutes | Applied |
+| 4.4 | Soften the formula's own lineage | Applied: "formulas like this one" |
+| 4.5 | Hold a dated note on drugstore patch sizes | Open (docs/09 note, no page change) |
+| 5.1 | Show the real 1-box shipping rate | Open: needs Zed's rate |
+| 5.2 | A real `{reply_time}` | Open: needs Zed's number |
+| 6.1 | "It is the kind of box you keep." | Applied |
+| 7.1 | Guarantee line next to the button when the cutoff is off | Partly: the guarantee line sits in step 4, directly above the buy box |
+| 7.2 | The guarantee covers any Norolax plaster | Holds: `guarantee_text` names no style |
+
+Beyond the proposals, v2 rewrote the first screen and the offer to sell (headline that says what you do with it,
+benefits that answer "so what", a stock-up reason in step 16) using only claims already in v1 and docs/08.
 
 ---
 
@@ -154,7 +186,7 @@ them too. {guarantee_text} should say "any Norolax plaster", not "the back plast
 
 ---
 
-## Expert panel (scored on docs/03 as written, before these proposals)
+## Expert panel (scored on docs/03 v1, before these proposals)
 
 | Persona | Score | What would raise it |
 | --- | --- | --- |

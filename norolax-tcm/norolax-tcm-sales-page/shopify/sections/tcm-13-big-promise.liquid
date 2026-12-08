@@ -5,37 +5,32 @@
 -%}
 
 <section class="promise-band" data-section="13-big-promise" id="promise">
-<svg aria-hidden="true" class="vh" focusable="false" height="0" width="0"><filter color-interpolation-filters="sRGB" height="108%" id="printText" width="108%" x="-4%" y="-4%"><feTurbulence baseFrequency="0.045" numOctaves="2" result="w" seed="41" type="fractalNoise"></feTurbulence><feDisplacementMap in="SourceGraphic" in2="w" result="r" scale="3" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap><feTurbulence baseFrequency="0.7" numOctaves="1" result="g" seed="46" type="fractalNoise"></feTurbulence><feColorMatrix in="g" result="m" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -20 0 0 0 14.8"></feColorMatrix><feComposite in="r" in2="m" operator="in"></feComposite></filter></svg>
-<img alt="" class="promise-band__leaves" height="900" loading="lazy" src="{{ 'tcm-print-leaves-1600x900.svg' | asset_url }}" width="1600"/>
-<div class="kvherb kvherb--l1"><img alt="Engraving of eucommia bark" height="480" loading="lazy" src="{{ 'tcm-herb-duzhong-charcoal-480.webp' | asset_url }}" width="480"/><div class="lb"><i></i><span class="lb__c" lang="zh-Hans">杜仲</span><span class="lb__e">{{ section.settings.t_40342ca }}</span></div></div>
-<div class="kvherb kvherb--l2"><img alt="Engraving of notoginseng" height="480" loading="lazy" src="{{ 'tcm-herb-sanqi-charcoal-480.webp' | asset_url }}" width="480"/><div class="lb"><i></i><span class="lb__c" lang="zh-Hans">三七</span><span class="lb__e">{{ section.settings.t_c32a2e3 }}</span></div></div>
-<div class="kvherb kvherb--l3"><img alt="Engraving of dragon's blood resin" height="480" loading="lazy" src="{{ 'tcm-herb-xuejie-charcoal-480.webp' | asset_url }}" width="480"/><div class="lb"><i></i><span class="lb__c" lang="zh-Hans">血竭</span><span class="lb__e">{{ section.settings.t_04912a4 }}</span></div></div>
-<div class="kvherb kvherb--r1"><img alt="Engraving of nine-dragon vine" height="480" loading="lazy" src="{{ 'tcm-herb-jiulongteng-charcoal-480.webp' | asset_url }}" width="480"/><div class="lb"><i></i><span class="lb__c" lang="zh-Hans">九龙藤</span><span class="lb__e">{{ section.settings.t_1295acc }}</span></div></div>
-<div class="kvherb kvherb--r2"><img alt="Engraving of five-fragrance blood vine" height="480" loading="lazy" src="{{ 'tcm-herb-wuxiang-charcoal-480.webp' | asset_url }}" width="480"/><div class="lb"><i></i><span class="lb__c" lang="zh-Hans">五香血藤</span><span class="lb__e">{{ section.settings.t_3110124 }}</span></div></div>
-<div class="kvherb kvherb--r3"><img alt="Engraving of teasel root" height="480" loading="lazy" src="{{ 'tcm-herb-xuduan-charcoal-480.webp' | asset_url }}" width="480"/><div class="lb"><i></i><span class="lb__c" lang="zh-Hans">续断</span><span class="lb__e">{{ section.settings.t_418c644 }}</span></div></div>
 <div class="wrap promise-band__in">
 <div class="cal">
-<svg aria-hidden="true" class="cal__mtn" preserveAspectRatio="none" viewBox="0 0 580 330"><defs><linearGradient id="kg" x1="0" x2="0" y1="0" y2="1"><stop class="cal__k0" offset="0"></stop><stop class="cal__k1" offset=".75"></stop><stop class="cal__k2" offset="1"></stop></linearGradient></defs><path d="M0,330 L0,250 C40,240 60,150 100,150 C140,150 150,230 190,220 C230,210 240,40 290,40 C340,40 350,200 390,200 C430,200 450,120 490,120 C530,120 550,230 580,240 L580,330 Z" fill="url(#kg)"></path></svg>
 <p class="cal__txt" lang="zh-Hans"><span>千年苗医</span><span>万年苗药</span></p>
 <img alt="" class="cal__seal" height="52" loading="lazy" src="{{ 'tcm-logo-norolax-seal.svg' | asset_url }}" width="52"/>
-</div>
 <p class="mono cal__cap">{{ section.settings.t_8f38b62 }}</p>
-<p class="capsline">{{ section.settings.t_670aa66 }}</p>
+</div>
+<div class="promise-band__txt">
+<p class="capsline">{{ section.settings.t_b5b56b5 }}</p>
 <p class="lede promise-band__dream">{{ section.settings.t_bdf9c9c }}</p>
-<div class="ruler">
-<span aria-hidden="true" class="ruler__line"></span>
-<ol aria-label="What you feel, and when" class="ruler__stops">
-{%- for block in section.blocks -%}{%- if block.type == 'ruler-mono' %}<li class="mono" {{ block.shopify_attributes }}><b>{{ block.settings.b001 }}</b><span class="ruler__sep"> · </span>{{ block.settings.b002 }}</li>
+<ol aria-label="What you feel, and when" class="ruler">
+{%- for block in section.blocks -%}{%- if block.type == 'ruler-li' %}<li {{ block.shopify_attributes }}><b class="mono">{{ block.settings.b001 }}</b><span>{{ block.settings.b002 }}</span></li>
 {% endif -%}{%- endfor -%}
 
 
 
 </ol>
 </div>
+</div>
+<div class="wrap">
 <ul class="kvrow">
-<li><img alt="" height="320" loading="lazy" src="{{ 'tcm-herb-duzhong-charcoal-320.webp' | asset_url }}" width="320"/><span class="lb__c" lang="zh-Hans">杜仲</span></li>
-<li><img alt="" height="320" loading="lazy" src="{{ 'tcm-herb-sanqi-charcoal-320.webp' | asset_url }}" width="320"/><span class="lb__c" lang="zh-Hans">三七</span></li>
-<li><img alt="" height="320" loading="lazy" src="{{ 'tcm-herb-xuejie-charcoal-320.webp' | asset_url }}" width="320"/><span class="lb__c" lang="zh-Hans">血竭</span></li>
+<li><img alt="Engraving of eucommia bark" height="320" loading="lazy" src="{{ 'tcm-herb-duzhong-cream-320.webp' | asset_url }}" width="320"/><span class="lb__c" lang="zh-Hans">杜仲</span><span class="lb__e">{{ section.settings.t_40342ca }}</span></li>
+<li><img alt="Engraving of notoginseng" height="320" loading="lazy" src="{{ 'tcm-herb-sanqi-cream-320.webp' | asset_url }}" width="320"/><span class="lb__c" lang="zh-Hans">三七</span><span class="lb__e">{{ section.settings.t_c32a2e3 }}</span></li>
+<li><img alt="Engraving of dragon's blood resin" height="320" loading="lazy" src="{{ 'tcm-herb-xuejie-cream-320.webp' | asset_url }}" width="320"/><span class="lb__c" lang="zh-Hans">血竭</span><span class="lb__e">{{ section.settings.t_04912a4 }}</span></li>
+<li><img alt="Engraving of nine-dragon vine" height="320" loading="lazy" src="{{ 'tcm-herb-jiulongteng-cream-320.webp' | asset_url }}" width="320"/><span class="lb__c" lang="zh-Hans">九龙藤</span><span class="lb__e">{{ section.settings.t_1295acc }}</span></li>
+<li><img alt="Engraving of five-fragrance blood vine" height="320" loading="lazy" src="{{ 'tcm-herb-wuxiang-cream-320.webp' | asset_url }}" width="320"/><span class="lb__c" lang="zh-Hans">五香血藤</span><span class="lb__e">{{ section.settings.t_3110124 }}</span></li>
+<li><img alt="Engraving of teasel root" height="320" loading="lazy" src="{{ 'tcm-herb-xuduan-cream-320.webp' | asset_url }}" width="320"/><span class="lb__c" lang="zh-Hans">续断</span><span class="lb__e">{{ section.settings.t_418c644 }}</span></li>
 </ul>
 </div>
 </section>
@@ -49,6 +44,24 @@
   {
    "type": "header",
    "content": "Copy (docs/03, word for word)"
+  },
+  {
+   "type": "text",
+   "id": "t_8f38b62",
+   "label": "A MIAO SAYING: A THOUSAND YEARS OF HEALERS, TEN THOU…",
+   "default": "A MIAO SAYING: A THOUSAND YEARS OF HEALERS, TEN THOUSAND YEARS OF HERBS"
+  },
+  {
+   "type": "text",
+   "id": "t_b5b56b5",
+   "label": "Ancestral ingredients. Modern medicine.",
+   "default": "Ancestral ingredients. Modern medicine."
+  },
+  {
+   "type": "textarea",
+   "id": "t_bdf9c9c",
+   "label": "Picture an ordinary day that doesn't revolve around …",
+   "default": "Picture an ordinary day that doesn't revolve around your back. The drive without counting exits. The whole movie. Dinner to the last bite. A night where you are not counting the hours to the next pill. That is the day this old formula was made for."
   },
   {
    "type": "text",
@@ -85,42 +98,24 @@
    "id": "t_418c644",
    "label": "Teasel root",
    "default": "Teasel root"
-  },
-  {
-   "type": "text",
-   "id": "t_8f38b62",
-   "label": "A MIAO SAYING: A THOUSAND YEARS OF HEALERS, TEN THOU…",
-   "default": "A MIAO SAYING: A THOUSAND YEARS OF HEALERS, TEN THOUSAND YEARS OF HERBS"
-  },
-  {
-   "type": "text",
-   "id": "t_670aa66",
-   "label": "ANCESTRAL INGREDIENTS. MODERN MEDICINE.",
-   "default": "ANCESTRAL INGREDIENTS. MODERN MEDICINE."
-  },
-  {
-   "type": "textarea",
-   "id": "t_bdf9c9c",
-   "label": "Picture an ordinary day that doesn't revolve around …",
-   "default": "Picture an ordinary day that doesn't revolve around your back. The drive without counting exits. The whole movie. Dinner to the last bite. A night where you are not counting the hours to the next pill. That is the day this old formula was made for."
   }
  ],
  "blocks": [
   {
-   "type": "ruler-mono",
-   "name": "Ruler mono",
+   "type": "ruler-li",
+   "name": "Ruler li",
    "settings": [
     {
      "type": "text",
      "id": "b001",
-     "label": "MINUTE 1",
-     "default": "MINUTE 1"
+     "label": "FIRST",
+     "default": "FIRST"
     },
     {
      "type": "text",
      "id": "b002",
-     "label": "THE COOL OF MENTHOL",
-     "default": "THE COOL OF MENTHOL"
+     "label": "The cool of menthol",
+     "default": "The cool of menthol"
     }
    ]
   }

@@ -7,29 +7,25 @@
       <img class="switch__seal" src="assets/brand/logo/norolax-seal.svg" alt="" width="72" height="72" loading="lazy">
       <p class="eyebrow"><span lang="zh-Hans">古方新制</span> · THE OLD FORMULA, NEWLY MADE</p>
       <h2 class="h2">The whole secret, in one plaster.</h2>
-      <p class="lede">For generations the formula lived in a black paste, cooked down in an iron wok and spread by hand, made on the day for the people of one valley. It never reached a pharmacy, let alone your back. In Qiandongnan, the Miao heartland, the formula was kept whole and the method was made modern. Here is how it fits in one plaster.</p>
+      <p class="lede">For generations, formulas like this one lived in a black paste, cooked down in an iron wok and spread by hand, made on the day for the people of one valley. They never reached a pharmacy, let alone your back. In Qiandongnan, the Miao heartland, the formula was kept whole and the method was made modern. Here is how it fits in one plaster.</p>
     </div>
   </div>
 
-  <!-- 10b · The 24-Hour Herb Layer (named mechanism). Further manufacturing claims are [VERIFY] and stay off. -->
+  <!-- 10b · The 24-Hour Herb Layer (named mechanism), shown in a macro photo. Further manufacturing claims are [VERIFY] and stay off. -->
   <div class="band band--deep layer">
     <div class="wrap layer__grid">
-      <figure class="stack" aria-labelledby="stack-cap">
-        <p class="mono stack__name">THE 24-HOUR HERB LAYER</p>
-        <div class="stack__scene" aria-hidden="true">
-          <div class="stack__sheet stack__sheet--liner"></div>
-          <div class="stack__sheet stack__sheet--herb"></div>
-          <div class="stack__sheet stack__sheet--cloth mf-cloth"></div>
-        </div>
-        <ul class="stack__calls">
-          <li class="stack__call stack__call--liner"><span class="mono">LINER · PEEL AND DISCARD</span></li>
-          <li class="stack__call stack__call--herb"><span class="mono">THE HERB LAYER · ELEVEN BOTANICALS</span></li>
-          <li class="stack__call stack__call--cloth"><span class="mono">INDIGO FLOWER CLOTH · 17 × 25 CM</span></li>
+      <figure class="ph layer__ph" aria-labelledby="layer-cap">
+        <img src="assets/web/photo/nx-macro-layer-1200.webp" srcset="assets/web/photo/nx-macro-layer-480.webp 480w, assets/web/photo/nx-macro-layer-800.webp 800w, assets/web/photo/nx-macro-layer-1200.webp 1200w, assets/web/photo/nx-macro-layer-1600.webp 1600w" sizes="(min-width: 1024px) 620px, 100vw" alt="A Norolax plaster with its liner peeled back: indigo flower cloth on top, the thick brown herbal layer beneath" width="1200" height="900" loading="lazy" decoding="async">
+        <ul class="layer__calls" aria-hidden="true">
+          <li class="layer__call layer__call--cloth"><span class="mono">INDIGO FLOWER CLOTH</span></li>
+          <li class="layer__call layer__call--herb"><span class="mono">THE HERB LAYER</span></li>
+          <li class="layer__call layer__call--liner"><span class="mono">LINER · PEEL AND DISCARD</span></li>
         </ul>
-        <figcaption class="vh" id="stack-cap">The plaster in three layers: a paper liner you peel and discard, the herb layer of eleven botanicals, and the indigo flower cloth, 17 × 25 cm.</figcaption>
+        <figcaption id="layer-cap" class="layer__cap">The 24-Hour Herb Layer: indigo flower cloth, the herb layer of eleven botanicals, and a paper liner you peel and discard.</figcaption>
       </figure>
       <div>
-        <h3 class="h3 layer__h">The 24-Hour Herb Layer</h3>
+        <p class="eyebrow">THE 24-HOUR HERB LAYER</p>
+        <h3 class="h2 layer__h">Thick enough to see. Wide enough for a whole back.</h3>
         <ol class="made">
           <li><i>1</i><div><b>All eleven, kept whole.</b> Eight Miao herbs, with borneol, camphor and menthol: the full formula, nothing left out.</div></li>
           <li><i>2</i><div><b>Blended into one thick herbal layer.</b> Not a thin film. A layer of herbal paste you can see and smell.</div></li>
@@ -73,19 +69,21 @@
   <!-- 10d · The secret, revealed: the eleven botanicals (data: config/ingredients.json) -->
   <div class="band band--raised herbs" id="herbs">
     <div class="wrap">
-      <div class="mf-title">
-        <p class="mf-title__cn" lang="zh-Hans">古方本草</p>
+      <div class="herbs__head">
         <div>
-          <h2 class="mf-title__h h2">The secret was never a hidden ingredient.</h2>
-          <p class="mf-title__lede">It was the know-how: which herbs, together, and how to wear them. So we print every one, with what its name means.</p>
+          <p class="herbs__cn" lang="zh-Hans">古方本草</p>
+          <h2 class="h2">The secret was never a hidden ingredient.</h2>
+          <p class="lede">It was the know-how: which herbs, together, and how to wear them. So we print every one, with what its name means.</p>
         </div>
+        <figure class="ph herbs__ph">
+          <img src="assets/web/photo/nx-herbs-flatlay-1200.webp" srcset="assets/web/photo/nx-herbs-flatlay-480.webp 480w, assets/web/photo/nx-herbs-flatlay-800.webp 800w, assets/web/photo/nx-herbs-flatlay-1200.webp 1200w, assets/web/photo/nx-herbs-flatlay-1600.webp 1600w" sizes="(min-width: 1024px) 640px, 100vw" alt="Dried Miao herbs laid out on rice paper: roots, bark, vines, grass and dragon's blood resin" width="1200" height="797" loading="lazy" decoding="async">
+        </figure>
       </div>
       <ul class="herbgrid">
         {{#herbs}}
         <li class="herb">
           <img class="herb__art" src="{{img480}}" alt="{{alt}}" width="480" height="480" loading="lazy" decoding="async">
           <div class="spec">
-            <i class="spec__rule" aria-hidden="true"></i>
             <span class="spec__cn" lang="zh-Hans">{{cn}}</span>
             <div class="spec__txt">
               <span class="spec__no mono">NO. {{no}}</span>
@@ -113,13 +111,14 @@
   <div class="band">
     <div class="wrap only">
       <div>
+        <p class="eyebrow">WHY NOROLAX</p>
         <h2 class="h2">Not another drugstore patch.</h2>
         <ol class="reasons reasons--tight">
           <li><i>1</i><div><h3>The whole formula.</h3><p>Eleven botanicals, not one ingredient.</p></div></li>
           <li><i>2</i><div><h3>Big enough for a back.</h3><p>17 × 25 cm, the whole lower back in one piece.</p></div></li>
           <li><i>3</i><div><h3>Made to stay with you.</h3><p>Soft flower cloth, worn up to 24 hours.</p></div></li>
-          <li><i>4</i><div><h3>From where the secret comes from.</h3><p>Made in Qiandongnan, Guizhou.</p></div></li>
-          <li><i>5</i><div><h3>Made the modern way.</h3><p>Drug Facts, lot number and expiry on every box.</p></div></li>
+          <li><i>4</i><div><h3>Made where the secret comes from.</h3><p>Made in Qiandongnan, Guizhou.</p></div></li>
+          <li><i>5</i><div><h3>Labelled like the medicine in your cabinet.</h3><p>Drug Facts, lot number and expiry on every box.</p></div></li>
         </ol>
       </div>
       <aside class="limit">
@@ -128,7 +127,7 @@
       </aside>
     </div>
     <template data-toggle="narrator">
-    <div class="wrap"><figure class="narrator plate"><blockquote><p>[The real narrator's own words, name, credentials and disclosure go here.]</p></blockquote></figure></div>
+    <div class="wrap"><figure class="narrator"><blockquote><p>[The real narrator's own words, name, credentials and disclosure go here.]</p></blockquote></figure></div>
     </template>
   </div>
 </section>

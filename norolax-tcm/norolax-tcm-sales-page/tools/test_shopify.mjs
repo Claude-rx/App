@@ -16,7 +16,9 @@
 //              chosen variant id; the no-JS form posts the default variant; a sold-out pack cannot be chosen.
 //   Toggles    with every real-only setting on, each hidden line renders (cutoff, gift, verify lines, narrator,
 //              scarcity modes); live inventory shows only under the threshold.
-//   Media      once the product has images, the gallery shows them (main image + thumbnails) instead of the art.
+//   Media      the kit photos lead until the setting asks for product images; then the product's images show, and
+//              any image whose alt text says Model carries the Model tag.
+//   Payment    step 5 shows the store's own enabled payment icons (shop.enabled_payment_types), one per method.
 //   a11y       axe-core WCAG 2.1 A/AA at 390 and 1440 on the rendered theme; no horizontal scroll 360 to 1920.
 import { createRequire } from 'node:module';
 import { spawnSync } from 'node:child_process';
@@ -83,15 +85,22 @@ async function open(file, w = 390, h = 844) {
   return page;
 }
 const close = p => p.context().close();
-const snapshot = p => p.evaluate(() => ({
+// The payment icons are the one place the theme differs from the prototype on purpose: the theme draws the store's
+// own icons (their names sit in <title>, not in the text), the prototype draws six with their names as SVG text.
+const snapshot = p => p.evaluate(() => {
+  const norm = t => t.replace(/\s+/g, ' ').trim();
+  const pay = norm(document.querySelector('.buy__pay')?.innerText || '');
+  const txt = t => norm(pay ? norm(t).replace(pay, '') : t);
+  return {
   steps: [...document.querySelectorAll('[data-section]')].map(e => {
     const r = e.getBoundingClientRect();
-    return { id: e.dataset.section, y: Math.round(r.top + scrollY), h: Math.round(r.height), text: e.innerText.replace(/\s+/g, ' ').trim() };
+    return { id: e.dataset.section, y: Math.round(r.top + scrollY), h: Math.round(r.height), text: txt(e.innerText) };
   }),
-  chrome: ['.skip', '.ann', '.hdr', '.foot', '#sticky'].map(s => [s, (document.querySelector(s)?.textContent || '').replace(/\s+/g, ' ').trim()]),
-  body: document.body.innerText.replace(/\s+/g, ' ').trim(),
+  chrome: ['.skip', '.ann', '.hdr', '.foot', '#sticky'].map(s => [s, norm(document.querySelector(s)?.textContent || '')]),
+  body: txt(document.body.innerText),
   H: document.documentElement.scrollHeight, W: document.documentElement.scrollWidth,
-}));
+  };
+});
 
 // ================================================================= SCHEMA + LIQUID
 test('schema: every section schema is valid for Shopify', () => {
@@ -232,7 +241,7 @@ test('commerce: prices, per-day figures and struck prices come from the variants
   const p = await open('shopify/_preview/index.html', 1440, 900);
   const packs = await p.$$eval('#packs-5 .pack', els => els.map(e => ({
     title: e.querySelector('.pack__title').textContent.trim(), per: e.querySelector('.pack__per').textContent.trim(),
-    now: e.querySelector('.pack__now').textContent.trim(), was: e.querySelector('.pack__was')?.textContent.replace('Bought as single boxes: ', '').trim() || null,
+    now: e.querySelector('.pack__now').textContent.trim(), was: e.querySelector('.pack__was')?.textContent.replace('As single boxes ', '').trim() || null,
     flag: e.querySelector('.pack__flag')?.textContent.trim() || null, lines: [...e.querySelectorAll('.pack__lines span')].map(s => s.textContent),
     variant: e.querySelector('input').dataset.variant })));
   assert.deepEqual(packs, CFG.offer.packs.map(c => {
@@ -335,8 +344,18 @@ test('scarcity: live inventory shows only below the threshold', async () => {
 test('media: product photos stay out of the gallery until the setting asks for them', async () => {
   render('images.html', '--images-only');
   const p = await open('shopify/_preview/images.html', 390, 844);
-  assert.match(await p.$eval('#gal-img', i => i.getAttribute('src')), /tcm-hero-hero-composition-1240\.webp$/);
-  assert.equal(await p.$$eval('.gal__thumb', t => t.length), 4);
+  assert.match(await p.$eval('#gal-img', i => i.getAttribute('src')), /tcm-photo-nx-still-duo-1200\.webp$/);
+  const thumbs = await p.$$eval('.gal__thumb', t => t.map(b => [b.dataset.model === '1', !!b.querySelector('.gal__tag')]));
+  assert.deepEqual(thumbs, [[false, false], [true, true], [false, false], [true, true], [true, true]], 'five kit photos, the three of people tagged Model');
+  assert.deepEqual(p.failed, []);
+  await close(p);
+});
+
+test('payment: step 5 shows one icon per payment method the store has switched on', async () => {
+  const p = await open('shopify/_preview/index.html', 1440, 900);
+  const icons = await p.$$eval('.buy__pay svg', s => s.map(x => [x.getAttribute('class'), x.querySelector('title')?.textContent]));
+  assert.deepEqual(icons, ['visa', 'master', 'american_express', 'paypal', 'apple_pay', 'google_pay'].map(t => ['pay__i', t]));
+  assert.ok(fs.readFileSync(path.join(SHOP, 'sections', 'tcm-01-05-first-screen.liquid'), 'utf8').includes('shop.enabled_payment_types'));
   await close(p);
 });
 
@@ -346,12 +365,17 @@ test('media: product images replace the art in the gallery when the setting says
   const g = await p.evaluate(() => ({
     main: document.querySelector('#gal-img').getAttribute('src'), alt: document.querySelector('#gal-img').alt,
     thumbs: [...document.querySelectorAll('.gal__thumb')].map(t => t.dataset.alt),
+    model: document.querySelector('.gal__main').classList.contains('is-model'),
+    tags: [...document.querySelectorAll('.gal__thumb')].map(t => !!t.querySelector('.gal__tag')),
   }));
-  assert.match(g.main, /hero-composition-1240/);
+  assert.match(g.main, /tcm-photo-nx-model-back-800/);
   assert.equal(g.alt, 'Model test image one');
-  assert.deepEqual(g.thumbs, ['Model test image one', 'Model test image two']);
+  assert.deepEqual(g.thumbs, ['Model test image one', 'Test image two, no person']);
+  assert.equal(g.model, true, 'the first image shows a person: Model on the main image');
+  assert.deepEqual(g.tags, [true, false], 'Model tag only on the thumbnail whose alt text says Model');
   await p.click('.gal__thumb:nth-child(2)');
-  assert.equal(await p.$eval('#gal-img', i => i.alt), 'Model test image two');
+  assert.equal(await p.$eval('#gal-img', i => i.alt), 'Test image two, no person');
+  assert.equal(await p.$eval('.gal__main', m => m.classList.contains('is-model')), false);
   await close(p);
 });
 
