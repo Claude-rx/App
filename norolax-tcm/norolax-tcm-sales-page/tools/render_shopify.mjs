@@ -4,11 +4,17 @@
 //
 // Run:   node tools/render_shopify.mjs [--out shopify/_preview/index.html] [--toggles-on] [--media]
 //   --toggles-on   every real-only / [VERIFY] setting switched on (to see the hidden blocks render)
-//   --media        the product has two images (to exercise the product-media gallery)
-//   --unavailable 3-box        that pack is sold out
+//   --media        the product has two images and the gallery is set to show them
+//   --images-only  the product has two images, the gallery setting stays at its default (kit art)
+//   --unavailable 3-box        that pack is sold out in every style (neck-or-knee:3-box: in one style)
+//   --single-style             a one-option product (Pack only), as before the style switch
+//   --style-prices neck-or-knee=45,79,99   one style's pack prices
 //   --scarcity live_inventory  step 17 mode (off | live_inventory | batch_restock)
 //   --inventory 42             inventory of the first available variant
+//   --prices 1299.95,2399.95,3299.95   override the pack prices (long prices, to test the pack cards never overlap)
 //
+// The mock product mirrors the live one: options Patch style (config offer.styles) x Pack (config offer.packs), the
+// variants in Shopify's order (style 1's packs, then style 2's). Ids: 50000000000 + 100 x (style - 1) + boxes.
 // What it emulates (only what the TCM files use): layout + {% section %}, JSON template order/disabled/blocks,
 // {% schema %} defaults, {% render %} snippets, {% liquid %}/echo, product/variant/metafields, routes, and the
 // Shopify filters asset_url, money, money_without_trailing_zeros, image_url, image_tag, video_tag.
@@ -29,24 +35,33 @@ const opt = (name, dflt) => { const i = args.indexOf(name); return i >= 0 ? args
 const OUT = path.resolve(ROOT, opt('--out', 'shopify/_preview/index.html'));
 const TOGGLES_ON = args.includes('--toggles-on');
 const MEDIA = args.includes('--media');
+const IMAGES = MEDIA || args.includes('--images-only');    // product images, gallery setting left at its default
 const UNAVAILABLE = opt('--unavailable', null);
 const SCARCITY = opt('--scarcity', null);
 const INVENTORY = parseInt(opt('--inventory', '120'), 10);
+const PRICES = opt('--prices', null)?.split(',');
+const SINGLE = args.includes('--single-style');
+const STYLE_PRICES = Object.fromEntries(args.flatMap((a, i) => a === '--style-prices' ? [args[i + 1].split('=')] : [])
+  .map(([id, list]) => [id, list.split(',')]));
 
 // ---------------------------------------------------------------- mock store data
 const cents = s => Math.round(parseFloat(String(s).replace(/[^0-9.]/g, '')) * 100);
-const variants = CFG.offer.packs.map((p, i) => {
-  const n = parseInt(p.id, 10);
+const STYLES = SINGLE ? [null] : CFG.offer.styles;
+const variants = STYLES.flatMap((st, s) => CFG.offer.packs.map((p, i) => {
+  const n = parseInt(p.id, 10), pack = `${n} book box${n > 1 ? 'es' : ''}`;
+  const off = UNAVAILABLE && (UNAVAILABLE === p.id || UNAVAILABLE === `${st?.id}:${p.id}`);
   return {
-    id: 50000000000 + n, title: `${n} book box${n > 1 ? 'es' : ''}`, price: cents(p.price), available: p.id !== UNAVAILABLE,
+    id: 50000000000 + 100 * s + n, title: st ? `${st.name} / ${pack}` : pack, option1: st ? st.name : pack, option2: st ? pack : null,
+    price: cents((st && STYLE_PRICES[st.id]?.[i]) ?? PRICES?.[i] ?? p.price), available: !off,
     inventory_quantity: INVENTORY,
     metafields: { norolax: { plasters: { value: p.plasters }, pack_flag: { value: p.flag || '' }, pack_lines: { value: p.lines } } },
   };
-});
+}));
 const img = (src, alt, w, h) => ({ media_type: 'image', alt, preview_image: { src, width: w, height: h, alt } });
-const media = MEDIA ? [img('../assets/tcm-hero-hero-composition-1240.webp', 'Model test image one', 1240, 840),
+const media = IMAGES ? [img('../assets/tcm-hero-hero-composition-1240.webp', 'Model test image one', 1240, 840),
   img('../assets/tcm-hero-botanicals-plate-900.webp', 'Model test image two', 900, 1200)] : [];
 const product = {
+  options: SINGLE ? ['Pack'] : ['Patch style', 'Pack'],
   title: CFG.product.product_name, handle: CFG.product.shopify_handle, url: `/products/${CFG.product.shopify_handle}`,
   price_min: Math.min(...variants.map(v => v.price)), variants, media, featured_image: media[0]?.preview_image || null,
   selected_variant: null, selected_or_first_available_variant: variants[0], first_available_variant: variants[0],
@@ -66,6 +81,7 @@ engine.registerFilter('image_tag', function (src, ...kw) {
   const a = Object.entries(attrs).filter(([k]) => !['widths'].includes(k)).map(([k, v]) => ` ${k}="${String(v).replace(/"/g, '&quot;')}"`).join('');
   return `<img src="${src}"${a}>`;
 });
+engine.registerFilter('handleize', v => String(v).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''));
 engine.registerFilter('video_tag', () => '<video class="gal__video" muted loop playsinline></video>');
 
 // ---------------------------------------------------------------- sections
@@ -86,6 +102,7 @@ async function renderSection(id, type, entry) {
   }
   const settings = { ...defaults(schema.settings), ...(entry.settings || {}) };
   if (SCARCITY && 'scarcity_mode' in settings) settings.scarcity_mode = SCARCITY;
+  if (MEDIA && 'gallery_source' in settings) settings.gallery_source = 'product';
   if (TOGGLES_ON) {
     for (const s of schema.settings) if (s.type === 'checkbox' && s.id.startsWith('show_')) settings[s.id] = true;
   }
@@ -119,4 +136,4 @@ layout = layout.replace(/\{%-?\s*section\s+'([\w-]+)'\s*-?%\}/g, (_, n) => `{{ _
 const page = await engine.parseAndRender(layout, ctx({ content_for_layout: parts.join('\n'), __static: statics }));
 fs.mkdirSync(path.dirname(OUT), { recursive: true });
 fs.writeFileSync(OUT, page);
-console.log(`rendered ${parts.length} template sections + ${Object.keys(statics).length} static -> ${path.relative(ROOT, OUT)}${TOGGLES_ON ? ' (toggles on)' : ''}${MEDIA ? ' (with media)' : ''}`);
+console.log(`rendered ${parts.length} template sections + ${Object.keys(statics).length} static -> ${path.relative(ROOT, OUT)}${TOGGLES_ON ? ' (toggles on)' : ''}${MEDIA ? ' (with media)' : ''}${PRICES ? ' (prices ' + PRICES.join('/') + ')' : ''}${SINGLE ? ' (single style)' : ` (${STYLES.length} styles, ${variants.length} variants)`}`);

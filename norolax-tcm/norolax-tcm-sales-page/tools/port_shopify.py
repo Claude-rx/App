@@ -10,6 +10,7 @@ What it produces (docs/11 phase 2)
   sections/tcm-NN-id.liquid         one section per step (steps 1 to 5 as one), 16 in the template
   sections/tcm-footer.liquid        footer + the sticky bar (the second and last CTA)
   snippets/tcm-packs.liquid         pack cards from the product's variants (price, title, availability live)
+  snippets/tcm-styles.liquid        patch style switch (option 1 of a two-option product), synced in tcm-page.js
   snippets/tcm-per-day.liquid       price per plaster ("a day"), from the variant price and plaster count
   snippets/tcm-gallery.liquid       product media when Zed adds photos, else the packaging composition
   templates/product.tcm.json        the 20 steps in order (18 present but disabled until real reviews exist)
@@ -100,6 +101,8 @@ def prerender(src, toggles, opts=None, slots=None):
     src = re.sub(r'<template data-toggle="([a-z_0-9]+)">((?:(?!<template).)*?)</template>', slot, src, flags=re.S)
     src = re.sub(r'<!--(?!\s*NX).*?-->', '', src, flags=re.S)
     src = re.sub(r'\{\{#packs\}\}.*?\{\{/packs\}\}', '⟦packs⟧', src, flags=re.S)
+    src = re.sub(r'\{\{#styles\}\}.*?\{\{/styles\}\}', '⟦styles⟧', src, flags=re.S)
+    src = src.replace('{{#has_styles}}', '⟦ifstyles⟧').replace('{{/has_styles}}', '⟦endstyles⟧')
     for k, v in SPECIAL.items():
         src = src.replace(k, v)
     while True:                                                        # innermost <template> first
@@ -407,9 +410,12 @@ def finish(liquid, blocks_tpl):
         (r'⟦slot:([a-z_0-9]+)⟧', r'{{ section.settings.slot_\1 }}'),
         (r'⟦asset:([^⟧]+)⟧', lambda m: liquid_asset(m.group(1))),
         (r'⟦packs⟧', "{%- render 'tcm-packs', product: product, name: tcm_pack_name, default_variant: tcm_dv -%}"),
+        (r'⟦styles⟧', "{%- render 'tcm-styles', product: product, name: tcm_style_name, default_variant: tcm_dv -%}"),
+        (r'⟦ifstyles⟧', '{%- if product.options.size > 1 -%}'),
+        (r'⟦endstyles⟧', '{%- endif -%}'),
         (r'⟦price_min⟧', '{{ product.price_min | money_without_trailing_zeros }}'),
         (r'⟦sel_price⟧', '{{ tcm_dv.price | money_without_trailing_zeros }}'),
-        (r'⟦sel_title⟧', '{{ tcm_dv.title | escape }}'),
+        (r'⟦sel_title⟧', '{% if product.options.size > 1 %}{{ tcm_dv.option2 | escape }}{% else %}{{ tcm_dv.title | escape }}{% endif %}'),
         (r'⟦perday_v2⟧', "{% render 'tcm-per-day', variant: tcm_v2 %}"),
         (r'⟦inventory⟧', '{{ tcm_inv }}'),
         (r'⟦sel_id⟧', '{{ tcm_dv.id }}'),
@@ -474,7 +480,8 @@ def convert(name, src, sid_name, extra_settings=(), pack_name=None, static=False
         blocks_tpl[btype] = restore_svg_case(convert_block_urls(report['block_html'][btype]))
     liquid = finish(body, blocks_tpl)
     if pack_name:
-        liquid = "{%- assign tcm_pack_name = '" + pack_name + "' -%}\n" + liquid
+        liquid = ("{%- assign tcm_pack_name = '" + pack_name + "' -%}\n{%- assign tcm_style_name = '"
+                  + pack_name.replace('pack', 'style') + "' -%}\n" + liquid)
     settings = list(extra_settings)
     seen = set()
     for t in toggles:
@@ -544,30 +551,58 @@ def convert_block_urls(h):
 # ------------------------------------------------------------------ snippets, layout, template
 SNIP_PACKS = """{%- comment -%}
   Pack cards (steps 5 and 16) from the product's variants: 1, 2 and 3 book boxes.
+  Two options (Patch style x Pack): the cards show the default variant's style; tcm-page.js re-points them when the
+  style switch changes (window.NX_SHOPIFY.styles). One option: the first three variants.
   Variant metafields: norolax.plasters (integer), norolax.pack_flag (text), norolax.pack_lines (list of text).
-  The struck price is the same boxes bought one at a time (first variant price x boxes), shown only when higher.
+  The struck price is the same boxes bought one at a time (that style's 1-box price x boxes), shown only when higher.
 {%- endcomment -%}
-{%- for variant in product.variants limit: 3 -%}
+{%- liquid
+  assign multi = false
+  if product.options.size > 1
+    assign multi = true
+  endif
+  assign n = 0
+-%}
+{%- for variant in product.variants -%}
+  {%- if multi and variant.option1 != default_variant.option1 -%}{%- continue -%}{%- endif -%}
+  {%- if n >= 3 -%}{%- break -%}{%- endif -%}
   {%- liquid
-    assign n = forloop.index
+    assign n = n | plus: 1
+    if n == 1
+      assign first_price = variant.price
+    endif
     assign pid = n | append: '-box'
+    assign vtitle = variant.title
+    if multi
+      assign vtitle = variant.option2
+    endif
     assign checked = false
     if name == 'pack' and variant.id == default_variant.id
       assign checked = true
     endif
     assign flag = variant.metafields.norolax.pack_flag.value
     assign lines = variant.metafields.norolax.pack_lines.value
-    assign single = product.variants.first.price | times: n
+    assign single = first_price | times: n
     assign price = variant.price | money_without_trailing_zeros
   -%}
   <label class="pack{% if checked %} is-on{% endif %}" data-pack="{{ pid }}">
-    <input class="pack__radio" type="radio" name="{{ name }}" value="{{ pid }}" data-price="{{ price }}" data-title="{{ variant.title | escape }}" data-variant="{{ variant.id }}"{% if checked %} checked{% endif %}{% unless variant.available %} disabled{% endunless %}>
+    <input class="pack__radio" type="radio" name="{{ name }}" value="{{ pid }}" data-price="{{ price }}" data-title="{{ vtitle | escape }}" data-variant="{{ variant.id }}"{% if checked %} checked{% endif %}{% unless variant.available %} disabled{% endunless %}>
     {%- if flag != blank %}<span class="pack__flag">{{ flag | escape }}</span>{% endif %}
-    <span class="pack__title">{{ variant.title | escape }}</span>
+    <span class="pack__title">{{ vtitle | escape }}</span>
     <span class="pack__lines">{%- for line in lines -%}<span>{{ line | escape }}</span>{%- endfor -%}</span>
-    <span class="pack__per">{% render 'tcm-per-day', variant: variant %} a day</span>
-    <span class="pack__price"><span class="pack__now">{{ price }}</span>{%- if n > 1 and single > variant.price -%}<s class="pack__was"><span class="vh">Bought as single boxes: </span>{{ single | money_without_trailing_zeros }}</s>{%- endif -%}</span>
+    <span class="pack__foot"><span class="pack__price"><span class="pack__now">{{ price }}</span>{%- if n > 1 and single > variant.price -%}<s class="pack__was"><span class="vh">Bought as single boxes: </span>{{ single | money_without_trailing_zeros }}</s>{%- endif -%}</span><span class="pack__per">{% render 'tcm-per-day', variant: variant %} a day</span></span>
   </label>
+{%- endfor -%}
+"""
+
+SNIP_STYLES = """{%- comment -%}
+  Patch style switch (steps 5 and 16): one radio per value of the product's first option, in variant order, the
+  default variant's style checked. Values are the option value handles; window.NX_SHOPIFY.styles uses the same ids.
+{%- endcomment -%}
+{%- assign styles = product.variants | map: 'option1' | uniq -%}
+{%- for st in styles -%}
+  {%- assign on = false -%}{%- if st == default_variant.option1 -%}{%- assign on = true -%}{%- endif -%}
+  <label class="style{% if on %} is-on{% endif %}" data-style="{{ st | handleize }}"><input class="style__radio" type="radio" name="{{ name }}" value="{{ st | handleize }}"{% if on %} checked{% endif %}><span class="style__name">{{ st | escape }}</span></label>
 {%- endfor -%}
 """
 
@@ -586,10 +621,15 @@ SNIP_PERDAY = """{%- comment -%} Price per plaster (one plaster a day): variant 
 -%}"""
 
 SNIP_GALLERY = """{%- comment -%}
-  Step 1 gallery. With product media (Zed's real photography, docs/06 shot list) the media are shown;
-  until then, the packaging composition and three art panels. Thumbnails swap the main image (tcm-page.js).
+  Step 1 gallery. "Main gallery shows: Product photos" shows the product's images (Zed's real photography, docs/06
+  shot list); the default, kit art, shows the packaging composition and three art panels. Thumbnails swap the main
+  image (tcm-page.js).
 {%- endcomment -%}
-{%- assign imgs = product.media | where: 'media_type', 'image' -%}
+{%- if section.settings.gallery_source == 'product' -%}
+  {%- assign imgs = product.media | where: 'media_type', 'image' -%}
+{%- else -%}
+  {%- assign imgs = '' | split: '' -%}
+{%- endif -%}
 <figure class="gal">
   <div class="gal__main">
     {%- if section.settings.show_hero_video and section.settings.hero_video != blank -%}
@@ -622,7 +662,12 @@ def gallery_settings(fig_html):
     f = BeautifulSoup(fig_html, 'html.parser')
     alts = [b['data-alt'] for b in f.select('.gal__thumb')]
     chip = f.select_one('.gal__chip').get_text(strip=True)
-    out = [{'type': 'header', 'content': 'Gallery: product photos replace the art'},
+    out = [{'type': 'header', 'content': 'Gallery'},
+           {'type': 'select', 'id': 'gallery_source', 'label': 'Main gallery shows', 'default': 'art',
+            'options': [{'value': 'art', 'label': 'Kit art: packaging, plate, cloth, map'},
+                        {'value': 'product', 'label': 'Product photos'}],
+            'info': 'Switch to product photos only when every photo of a person carries the word Model and the '
+                    'photos match the book-box offer.'},
            {'type': 'text', 'id': 'gallery_chip', 'label': 'Image chip', 'default': chip}]
     for i, (a, what) in enumerate(zip(alts, ('packaging', 'botanicals plate', 'flower cloth', 'placement map')), 1):
         out.append({'type': 'text', 'id': f'gallery_alt_{i}', 'label': f'Alt text: {what}', 'default': a})
@@ -654,6 +699,26 @@ def layout(fonts, hero_preload):
   document.documentElement.classList.add('js');
   window.NX_SHOPIFY = {
     variants: { {%- for v in product.variants limit: 3 -%}"{{ forloop.index }}-box": {{ v.id }}{% unless forloop.last %}, {% endunless %}{%- endfor -%} },
+    styles: [
+    {%- if product.options.size > 1 -%}
+      {%- assign tcm_styles = product.variants | map: 'option1' | uniq -%}
+      {%- for st in tcm_styles -%}
+        {%- assign n = 0 -%}
+        { "id": {{ st | handleize | json }}, "name": {{ st | json }}, "packs": {
+        {%- for v in product.variants -%}
+          {%- if v.option1 == st and n < 3 -%}
+            {%- assign n = n | plus: 1 -%}
+            {%- if n == 1 -%}{%- assign first_price = v.price -%}{%- endif -%}
+            {%- assign single = first_price | times: n -%}
+            {%- capture per -%}{% render 'tcm-per-day', variant: v %} a day{%- endcapture -%}
+            {%- if n > 1 %}, {% endif -%}
+            "{{ n }}-box": { "variant": {{ v.id }}, "available": {{ v.available | json }}, "price": {{ v.price | money_without_trailing_zeros | json }}, "was": {% if n > 1 and single > v.price %}{{ single | money_without_trailing_zeros | json }}{% else %}null{% endif %}, "per": {{ per | strip | json }} }
+          {%- endif -%}
+        {%- endfor -%}
+        } }{% unless forloop.last %},{% endunless %}
+      {%- endfor -%}
+    {%- endif -%}
+    ],
     after_add: {{ routes.cart_url | json }}
   };
 </script>
@@ -710,7 +775,8 @@ def main():
     template = {'layout': 'tcm', 'sections': tsections, 'order': order}
     open(os.path.join(OUT, 'templates', 'product.tcm.json'), 'w').write(
         '/*\n * Norolax Herbal Back Plaster: the 20-step TCM sales page (generated by tools/port_shopify.py).\n */\n' + json.dumps(template, ensure_ascii=False, indent=1))
-    for n, body in (('tcm-packs', SNIP_PACKS), ('tcm-per-day', SNIP_PERDAY), ('tcm-gallery', SNIP_GALLERY)):
+    for n, body in (('tcm-packs', SNIP_PACKS), ('tcm-styles', SNIP_STYLES), ('tcm-per-day', SNIP_PERDAY),
+                    ('tcm-gallery', SNIP_GALLERY)):
         open(os.path.join(OUT, 'snippets', n + '.liquid'), 'w').write(body)
     # gallery fallback assets referenced from the snippet
     for p in ('assets/web/hero/hero-composition-1240.webp', 'assets/web/hero/hero-composition-860.webp', 'assets/web/hero/hero-composition-620.webp',

@@ -4,6 +4,7 @@
   assign tcm_inv = product.selected_or_first_available_variant.inventory_quantity | default: 0
 -%}
 {%- assign tcm_pack_name = 'pack' -%}
+{%- assign tcm_style_name = 'style' -%}
 
 <section aria-label="Norolax Herbal Back Plaster" class="atf">
 <img alt="" class="atf__leaves" src="{{ 'tcm-print-leaves-1440x900.svg' | asset_url }}"/>
@@ -33,20 +34,28 @@
 </div>
 <div class="atf__offer buy" data-section="05-cta-offer" id="buy">
 <form action="{{ routes.cart_add_url }}" class="buy__form" id="buy-form" method="post" novalidate=""><input name="id" type="hidden" value="{{ tcm_dv.id }}"/>
-<fieldset class="packs" id="packs-5">
+        {%- if product.options.size > 1 -%}
+        <fieldset class="styles" id="styles-5">
 <legend class="mono buy__legend">{{ section.settings.t007 }}</legend>
+<div class="styles__row">
+          {%- render 'tcm-styles', product: product, name: tcm_style_name, default_variant: tcm_dv -%}
+          </div>
+</fieldset>
+        {%- endif -%}
+        <fieldset class="packs" id="packs-5">
+<legend class="mono buy__legend">{{ section.settings.t008 }}</legend>
 <div class="packs__row">
           {%- render 'tcm-packs', product: product, name: tcm_pack_name, default_variant: tcm_dv -%}
           </div>
 </fieldset>
-<button class="mf-btn buy__atc" data-cta="primary" id="atc" type="submit">{{ section.settings.t008 }} <span data-bind="price">{{ tcm_dv.price | money_without_trailing_zeros }}</span></button>
+<button class="mf-btn buy__atc" data-cta="primary" id="atc" type="submit">{{ section.settings.t009 }} <span data-bind="price">{{ tcm_dv.price | money_without_trailing_zeros }}</span></button>
 <p aria-live="polite" class="buy__note" id="buy-note" role="status"></p>
 <div class="buy__foot">
-<p class="buy__under">{% if section.settings.show_cutoff %}<span>{{ section.settings.opt_urgency_cutoff_line }}</span><span aria-hidden="true"> · </span>{% endif %}<span>{{ section.settings.t009 }}</span></p>
+<p class="buy__under">{% if section.settings.show_cutoff %}<span>{{ section.settings.opt_urgency_cutoff_line }}</span><span aria-hidden="true"> · </span>{% endif %}<span>{{ section.settings.t010 }}</span></p>
 <div aria-label="Payment methods" class="buy__pay">{%- for block in section.blocks -%}{%- if block.type == 'buy-span' %}<span {{ block.shopify_attributes }}>{{ block.settings.b001 }}</span>
 {% endif -%}{%- endfor -%}</div>
 </div>
-<p class="mono buy__trust">{{ section.settings.t010 }}</p>
+<p class="mono buy__trust">{{ section.settings.t011 }}</p>
 </form>
 </div>
 </div>
@@ -60,7 +69,24 @@
  "settings": [
   {
    "type": "header",
-   "content": "Gallery: product photos replace the art"
+   "content": "Gallery"
+  },
+  {
+   "type": "select",
+   "id": "gallery_source",
+   "label": "Main gallery shows",
+   "default": "art",
+   "options": [
+    {
+     "value": "art",
+     "label": "Kit art: packaging, plate, cloth, map"
+    },
+    {
+     "value": "product",
+     "label": "Product photos"
+    }
+   ],
+   "info": "Switch to product photos only when every photo of a person carries the word Model and the photos match the book-box offer."
   },
   {
    "type": "text",
@@ -159,24 +185,30 @@
   {
    "type": "text",
    "id": "t007",
+   "label": "CHOOSE YOUR PATCH",
+   "default": "CHOOSE YOUR PATCH"
+  },
+  {
+   "type": "text",
+   "id": "t008",
    "label": "CHOOSE YOUR BOOK BOX",
    "default": "CHOOSE YOUR BOOK BOX"
   },
   {
    "type": "text",
-   "id": "t008",
+   "id": "t009",
    "label": "Add to cart ·",
    "default": "Add to cart ·"
   },
   {
    "type": "text",
-   "id": "t009",
+   "id": "t010",
    "label": "Free US shipping on 2 boxes or more",
    "default": "Free US shipping on 2 boxes or more"
   },
   {
    "type": "inline_richtext",
-   "id": "t010",
+   "id": "t011",
    "label": "MADE IN GUIZHOU · DRUG FACTS ON EVERY BOX · THE 90-N…",
    "default": "MADE IN GUIZHOU <i>·</i> DRUG FACTS ON EVERY BOX <i>·</i> THE 90-NIGHT PROMISE"
   }

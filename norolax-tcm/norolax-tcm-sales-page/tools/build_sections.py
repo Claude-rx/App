@@ -84,13 +84,18 @@ def ing_view(i, it, group_index):
 
 herbs = [ing_view(i, it, n) for n, (i, it) in enumerate([(i, it) for i, it in enumerate(ingredients) if it['group'] == 'herb'])]
 cooling = [ing_view(i, it, n) for n, (i, it) in enumerate([(i, it) for i, it in enumerate(ingredients) if it['group'] == 'cooling'])]
-ctx_root = dict(cfg, packs=packs, herbs=herbs, cooling=cooling, ingredients=ingredients, flat=flat)
+# patch styles (Shopify option 1): a switch above the pack cards when there is more than one
+styles = [dict(st, checked=st['id'] == cfg['offer'].get('default_style')) for st in cfg['offer'].get('styles', [])]
+ctx_root = dict(cfg, packs=packs, herbs=herbs, cooling=cooling, ingredients=ingredients, flat=flat,
+                styles=styles, has_styles=len(styles) > 1)
 public_cfg = {
     'product_name': cfg['product']['product_name'],
     'shopify_handle': cfg['product']['shopify_handle'],
     'currency': cfg['offer']['currency'],
     'default_pack': cfg['offer']['default_pack'],
     'packs': [{'id': p['id'], 'title': p['title'], 'price': p['price'], 'plasters': p['plasters']} for p in packs],
+    'default_style': cfg['offer'].get('default_style'),
+    'styles': [{'id': st['id'], 'name': st['name']} for st in styles],
 }
 
 

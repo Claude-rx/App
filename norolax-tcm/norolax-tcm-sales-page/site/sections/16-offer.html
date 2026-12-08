@@ -17,6 +17,16 @@
         </ul>
       </div>
       <p class="anchor">One massage, one chiropractor visit, a heating pad that ties you to a chair, a month of pills. Or a plaster that stays on the spot that aches, for about {per_day_value_2} a day.</p>
+      {{#has_styles}}
+      <fieldset class="styles" id="styles-16">
+        <legend class="mono buy__legend">CHOOSE YOUR PATCH</legend>
+        <div class="styles__row">
+        {{#styles}}
+        <label class="style{{#checked}} is-on{{/checked}}" data-style="{{id}}"><input class="style__radio" type="radio" name="style-16" value="{{id}}"{{#checked}} checked{{/checked}}><span class="style__name">{{name}}</span></label>
+        {{/styles}}
+        </div>
+      </fieldset>
+      {{/has_styles}}
       <fieldset class="packs packs--mirror" id="packs-16">
         <legend class="mono buy__legend">CHOOSE YOUR BOOK BOX</legend>
         <div class="packs__row">
@@ -26,8 +36,7 @@
           {{#has_flag}}<span class="pack__flag">{{flag}}</span>{{/has_flag}}
           <span class="pack__title">{{title}}</span>
           <span class="pack__lines">{{#lines}}<span>{{.}}</span>{{/lines}}</span>
-          <span class="pack__per">{{per_day}}</span>
-          <span class="pack__price"><span class="pack__now">{{price}}</span>{{#has_compare}}<s class="pack__was"><span class="vh">Bought as single boxes: </span>{{compare_at}}</s>{{/has_compare}}</span>
+          <span class="pack__foot"><span class="pack__price"><span class="pack__now">{{price}}</span>{{#has_compare}}<s class="pack__was"><span class="vh">Bought as single boxes: </span>{{compare_at}}</s>{{/has_compare}}</span><span class="pack__per">{{per_day}}</span></span>
         </label>
         {{/packs}}
         </div>

@@ -53,6 +53,8 @@ const PACKS = CFG.offer.packs.map(p => {
 });
 const byId = id => PACKS.find(p => p.id === id);
 const DEFAULT = byId(CFG.offer.default_pack);
+const STYLES = CFG.offer.styles || [];
+const STYLE0 = STYLES.find(x => x.id === CFG.offer.default_style);
 
 // ---------------------------------------------------------------- tiny harness
 const results = [];
@@ -240,11 +242,64 @@ test('packs: arrow keys move the choice and stay in sync', async () => {
   await close(p);
 });
 
+// ================================================================= PATCH STYLE
+const styleOf = (p, sid) => p.$eval(`#styles-${sid} .style__radio:checked`, r => r.value);
+test('styles: default style checked in both switches; a choice in step 5 or 16 syncs the other', async () => {
+  const p = await open();
+  assert.deepEqual(await p.$$eval('#styles-5 .style__name', e => e.map(x => x.textContent)), STYLES.map(x => x.name));
+  assert.equal(await styleOf(p, '5'), STYLE0.id);
+  assert.equal(await styleOf(p, '16'), STYLE0.id);
+  const other = STYLES.find(x => x.id !== STYLE0.id);
+  await p.click(`#styles-5 .style__radio[value="${other.id}"]`);
+  assert.equal(await styleOf(p, '16'), other.id);
+  assert.deepEqual(await p.$$eval('.style.is-on .style__radio', e => e.map(x => x.value)), [other.id, other.id]);
+  assert.equal(await checked(p, 'packs-5'), DEFAULT.id, 'changing style must keep the pack');
+  await p.locator(`#styles-16 .style__radio[value="${STYLE0.id}"]`).scrollIntoViewIfNeeded();
+  await p.click(`#styles-16 .style__radio[value="${STYLE0.id}"]`);
+  assert.equal(await styleOf(p, '5'), STYLE0.id);
+  await p.focus(`#styles-5 .style__radio[value="${STYLE0.id}"]`);
+  await p.keyboard.press('ArrowRight');
+  assert.equal(await styleOf(p, '5'), other.id);
+  assert.equal(await styleOf(p, '16'), other.id);
+  await p.click('#atc');
+  assert.equal(await p.evaluate(() => window.NX_LAST_ADD.style), other.id);
+  await close(p);
+});
+
+test('styles (Shopify): a style re-points every card (variant, price, struck price, per-day, sold out) and the cart', async () => {
+  const [a, b] = STYLES;
+  const table = [
+    { id: a.id, name: a.name, packs: { '1-box': { variant: 11, available: true, price: '$39', was: null, per: '$3.90 a day' },
+      '2-box': { variant: 12, available: true, price: '$69', was: '$78', per: '$3.45 a day' }, '3-box': { variant: 13, available: true, price: '$89', was: '$117', per: '$2.97 a day' } } },
+    { id: b.id, name: b.name, packs: { '1-box': { variant: 21, available: true, price: '$45', was: null, per: '$4.50 a day' },
+      '2-box': { variant: 22, available: true, price: '$79', was: '$90', per: '$3.95 a day' }, '3-box': { variant: 23, available: false, price: '$99', was: '$135', per: '$3.30 a day' } } },
+  ];
+  const p = await open(1440, 900, { init: `window.NX_SHOPIFY = ${JSON.stringify({ variants: { '1-box': 11, '2-box': 12, '3-box': 13 }, styles: table, after_add: '/cart' })};` });
+  let body = null;
+  await p.route('**/cart/add.js', async r => { body = JSON.parse(r.request().postData()); await r.fulfill({ status: 200, contentType: 'application/json', body: '{"items":[]}' }); });
+  await p.route('**/cart', r => r.fulfill({ status: 200, contentType: 'text/html', body: '<title>Cart</title>cart' }));
+  await p.click(`#packs-5 .pack__radio[value="3-box"]`);
+  await p.click(`#styles-5 .style__radio[value="${b.id}"]`);
+  const cards = sid => p.$$eval(`#packs-${sid} .pack`, els => els.map(e => ({
+    variant: e.querySelector('input').dataset.variant, disabled: e.querySelector('input').disabled,
+    now: e.querySelector('.pack__now').textContent, per: e.querySelector('.pack__per').textContent,
+    was: e.querySelector('.pack__was:not([hidden])')?.lastChild.textContent || null })));
+  const want = Object.values(table[1].packs).map(x => ({ variant: String(x.variant), disabled: !x.available, now: x.price, per: x.per, was: x.was }));
+  assert.deepEqual(await cards('5'), want);
+  assert.deepEqual(await cards('16'), want);
+  assert.equal(await checked(p, 'packs-5'), '1-box', 'a sold-out pack must hand the choice to the first one in stock');
+  assert.equal(await atcLabel(p), 'Add to cart · $45');
+  await p.click(`#packs-5 .pack__radio[value="2-box"]`);
+  await Promise.all([p.waitForURL('**/cart'), p.click('#atc')]);
+  assert.deepEqual(body, { items: [{ id: 22, quantity: 1 }] });
+  await close(p);
+});
+
 // ================================================================= CART
 test('cart (prototype): Add to cart confirms the pack on screen without leaving the page', async () => {
   const p = await open();
   await p.click('#atc');
-  assert.equal(await p.$eval('#buy-note', e => e.textContent), `Prototype: ${DEFAULT.title} (${DEFAULT.price}) would go to the cart.`);
+  assert.equal(await p.$eval('#buy-note', e => e.textContent), `Prototype: ${STYLE0.name}, ${DEFAULT.title} (${DEFAULT.price}) would go to the cart.`);
   assert.equal(await p.evaluate(() => window.NX_LAST_ADD && window.NX_LAST_ADD.id), DEFAULT.id);
   assert.ok(await p.$eval('#buy-note', e => e.getAttribute('aria-live') === 'polite' || e.getAttribute('role') === 'status'), '#buy-note must be a live region');
   assert.equal(new URL(p.url()).pathname, '/index.html');

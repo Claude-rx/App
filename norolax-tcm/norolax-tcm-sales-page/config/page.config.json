@@ -17,7 +17,8 @@
   },
   "product": {
     "product_name": "Norolax Herbal Back Plaster",
-    "shopify_handle": "norolax-herbal-back-plaster",
+    "shopify_handle": "norolax-contour-patches",
+    "_shopify_handle_note": "The live Shopify product: Norolax Contour Patches (two styles x three packs). Restructured 8 Dec 2026 to the kit offer.",
     "size_cm": "17 × 25",
     "plasters_per_box": 10,
     "plasters_per_box_needs_confirmation": true,
@@ -29,6 +30,12 @@
     "needs_confirmation": true,
     "currency": "USD",
     "default_pack": "2-box",
+    "styles": [
+      { "id": "lower-back", "name": "Lower back", "size_cm": "17 \u00d7 25" },
+      { "id": "neck-or-knee", "name": "Neck or knee", "size_cm": "13 \u00d7 16" }
+    ],
+    "default_style": "lower-back",
+    "_styles_note": "Shopify option 1 (Patch style). Ids are the Shopify handle of each option value. Same price for both styles until Zed says otherwise.",
     "packs": [
       {
         "id": "1-box",

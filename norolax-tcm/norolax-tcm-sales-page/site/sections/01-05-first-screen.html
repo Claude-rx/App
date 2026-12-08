@@ -54,6 +54,16 @@
     <!-- 5 · Call to action with offer: the ONLY buy button on the page -->
     <div class="atf__offer buy" data-section="05-cta-offer" id="buy">
       <form class="buy__form" id="buy-form" action="/cart/add" method="post" novalidate>
+        {{#has_styles}}
+        <fieldset class="styles" id="styles-5">
+          <legend class="mono buy__legend">CHOOSE YOUR PATCH</legend>
+          <div class="styles__row">
+          {{#styles}}
+          <label class="style{{#checked}} is-on{{/checked}}" data-style="{{id}}"><input class="style__radio" type="radio" name="style" value="{{id}}"{{#checked}} checked{{/checked}}><span class="style__name">{{name}}</span></label>
+          {{/styles}}
+          </div>
+        </fieldset>
+        {{/has_styles}}
         <fieldset class="packs" id="packs-5">
           <legend class="mono buy__legend">CHOOSE YOUR BOOK BOX</legend>
           <div class="packs__row">
@@ -63,8 +73,7 @@
             {{#has_flag}}<span class="pack__flag">{{flag}}</span>{{/has_flag}}
             <span class="pack__title">{{title}}</span>
             <span class="pack__lines">{{#lines}}<span>{{.}}</span>{{/lines}}</span>
-            <span class="pack__per">{{per_day}}</span>
-            <span class="pack__price"><span class="pack__now">{{price}}</span>{{#has_compare}}<s class="pack__was"><span class="vh">Bought as single boxes: </span>{{compare_at}}</s>{{/has_compare}}</span>
+            <span class="pack__foot"><span class="pack__price"><span class="pack__now">{{price}}</span>{{#has_compare}}<s class="pack__was"><span class="vh">Bought as single boxes: </span>{{compare_at}}</s>{{/has_compare}}</span><span class="pack__per">{{per_day}}</span></span>
           </label>
           {{/packs}}
           </div>

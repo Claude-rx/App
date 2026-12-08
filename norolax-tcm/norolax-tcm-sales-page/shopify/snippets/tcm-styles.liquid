@@ -1,0 +1,9 @@
+{%- comment -%}
+  Patch style switch (steps 5 and 16): one radio per value of the product's first option, in variant order, the
+  default variant's style checked. Values are the option value handles; window.NX_SHOPIFY.styles uses the same ids.
+{%- endcomment -%}
+{%- assign styles = product.variants | map: 'option1' | uniq -%}
+{%- for st in styles -%}
+  {%- assign on = false -%}{%- if st == default_variant.option1 -%}{%- assign on = true -%}{%- endif -%}
+  <label class="style{% if on %} is-on{% endif %}" data-style="{{ st | handleize }}"><input class="style__radio" type="radio" name="{{ name }}" value="{{ st | handleize }}"{% if on %} checked{% endif %}><span class="style__name">{{ st | escape }}</span></label>
+{%- endfor -%}

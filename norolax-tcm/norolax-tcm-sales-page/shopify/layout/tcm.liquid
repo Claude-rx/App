@@ -22,6 +22,26 @@
   document.documentElement.classList.add('js');
   window.NX_SHOPIFY = {
     variants: { {%- for v in product.variants limit: 3 -%}"{{ forloop.index }}-box": {{ v.id }}{% unless forloop.last %}, {% endunless %}{%- endfor -%} },
+    styles: [
+    {%- if product.options.size > 1 -%}
+      {%- assign tcm_styles = product.variants | map: 'option1' | uniq -%}
+      {%- for st in tcm_styles -%}
+        {%- assign n = 0 -%}
+        { "id": {{ st | handleize | json }}, "name": {{ st | json }}, "packs": {
+        {%- for v in product.variants -%}
+          {%- if v.option1 == st and n < 3 -%}
+            {%- assign n = n | plus: 1 -%}
+            {%- if n == 1 -%}{%- assign first_price = v.price -%}{%- endif -%}
+            {%- assign single = first_price | times: n -%}
+            {%- capture per -%}{% render 'tcm-per-day', variant: v %} a day{%- endcapture -%}
+            {%- if n > 1 %}, {% endif -%}
+            "{{ n }}-box": { "variant": {{ v.id }}, "available": {{ v.available | json }}, "price": {{ v.price | money_without_trailing_zeros | json }}, "was": {% if n > 1 and single > v.price %}{{ single | money_without_trailing_zeros | json }}{% else %}null{% endif %}, "per": {{ per | strip | json }} }
+          {%- endif -%}
+        {%- endfor -%}
+        } }{% unless forloop.last %},{% endunless %}
+      {%- endfor -%}
+    {%- endif -%}
+    ],
     after_add: {{ routes.cart_url | json }}
   };
 </script>

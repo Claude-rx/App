@@ -21,7 +21,7 @@
 <div class="sticky" hidden="" id="sticky">
 <div class="wrap sticky__in">
 <img alt="" class="sticky__seal" height="36" src="{{ 'tcm-logo-norolax-seal.svg' | asset_url }}" width="36"/>
-<p class="sticky__txt"><span class="sticky__name">{{ section.settings.t014 }}</span> <span class="sticky__from">{{ section.settings.t015 }} {{ product.price_min | money_without_trailing_zeros }}</span><span class="mono sticky__pick"><span data-bind="title">{{ tcm_dv.title | escape }}</span> · <span data-bind="price">{{ tcm_dv.price | money_without_trailing_zeros }}</span></span></p>
+<p class="sticky__txt"><span class="sticky__name">{{ section.settings.t014 }}</span> <span class="sticky__from">{{ section.settings.t015 }} {{ product.price_min | money_without_trailing_zeros }}</span><span class="mono sticky__pick"><span data-bind="title">{% if product.options.size > 1 %}{{ tcm_dv.option2 | escape }}{% else %}{{ tcm_dv.title | escape }}{% endif %}</span> · <span data-bind="price">{{ tcm_dv.price | money_without_trailing_zeros }}</span></span></p>
 <button aria-controls="buy" class="mf-btn sticky__btn" data-cta="sticky" type="button">{{ section.settings.t016 }}</button>
 </div>
 </div>

@@ -4,6 +4,7 @@
   assign tcm_inv = product.selected_or_first_available_variant.inventory_quantity | default: 0
 -%}
 {%- assign tcm_pack_name = 'pack-16' -%}
+{%- assign tcm_style_name = 'style-16' -%}
 
 <section class="band offer" data-section="16-offer" id="offer">
 <div class="wrap offer__grid">
@@ -23,13 +24,21 @@
         </ul>
 </div>
 <p class="anchor">{{ section.settings.t007 }} {% render 'tcm-per-day', variant: tcm_v2 %} {{ section.settings.t008 }}</p>
-<fieldset class="packs packs--mirror" id="packs-16">
+      {%- if product.options.size > 1 -%}
+      <fieldset class="styles" id="styles-16">
 <legend class="mono buy__legend">{{ section.settings.t009 }}</legend>
+<div class="styles__row">
+        {%- render 'tcm-styles', product: product, name: tcm_style_name, default_variant: tcm_dv -%}
+        </div>
+</fieldset>
+      {%- endif -%}
+      <fieldset class="packs packs--mirror" id="packs-16">
+<legend class="mono buy__legend">{{ section.settings.t010 }}</legend>
 <div class="packs__row">
         {%- render 'tcm-packs', product: product, name: tcm_pack_name, default_variant: tcm_dv -%}
         </div>
 </fieldset>
-<p aria-live="polite" class="vh" data-bind-sr="">{{ tcm_dv.title | escape }}, {{ tcm_dv.price | money_without_trailing_zeros }}</p>
+<p aria-live="polite" class="vh" data-bind-sr="">{% if product.options.size > 1 %}{{ tcm_dv.option2 | escape }}{% else %}{{ tcm_dv.title | escape }}{% endif %}, {{ tcm_dv.price | money_without_trailing_zeros }}</p>
       {% if section.settings.show_cutoff %}<p class="urgency">{{ section.settings.opt_urgency_cutoff_line }}</p>{% endif %}
       {% if section.settings.show_offer_end %}<p class="urgency">{{ section.settings.opt_offer_end_line }}</p>{% endif %}
     </div>
@@ -143,6 +152,12 @@
   {
    "type": "text",
    "id": "t009",
+   "label": "CHOOSE YOUR PATCH",
+   "default": "CHOOSE YOUR PATCH"
+  },
+  {
+   "type": "text",
+   "id": "t010",
    "label": "CHOOSE YOUR BOOK BOX",
    "default": "CHOOSE YOUR BOOK BOX"
   }

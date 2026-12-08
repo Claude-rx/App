@@ -1,8 +1,13 @@
 {%- comment -%}
-  Step 1 gallery. With product media (Zed's real photography, docs/06 shot list) the media are shown;
-  until then, the packaging composition and three art panels. Thumbnails swap the main image (tcm-page.js).
+  Step 1 gallery. "Main gallery shows: Product photos" shows the product's images (Zed's real photography, docs/06
+  shot list); the default, kit art, shows the packaging composition and three art panels. Thumbnails swap the main
+  image (tcm-page.js).
 {%- endcomment -%}
-{%- assign imgs = product.media | where: 'media_type', 'image' -%}
+{%- if section.settings.gallery_source == 'product' -%}
+  {%- assign imgs = product.media | where: 'media_type', 'image' -%}
+{%- else -%}
+  {%- assign imgs = '' | split: '' -%}
+{%- endif -%}
 <figure class="gal">
   <div class="gal__main">
     {%- if section.settings.show_hero_video and section.settings.hero_video != blank -%}

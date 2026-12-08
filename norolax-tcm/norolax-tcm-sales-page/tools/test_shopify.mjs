@@ -250,6 +250,44 @@ test('commerce: a sold-out pack cannot be chosen', async () => {
   await close(p);
 });
 
+// ================================================================= PATCH STYLES
+test('styles: the switch lists the product styles; a style re-points the cards and the cart gets its variant', async () => {
+  render('styles.html', '--style-prices', 'neck-or-knee=45,79,99', '--unavailable', 'neck-or-knee:3-box');
+  const p = await open('shopify/_preview/styles.html', 1440, 900);
+  let body = null;
+  p.on('request', r => { if (r.url().endsWith('/cart/add.js')) body = r.postDataJSON(); });
+  assert.deepEqual(await p.$$eval('#styles-5 .style__radio', rs => rs.map(r => [r.value, r.checked])), [['lower-back', true], ['neck-or-knee', false]]);
+  assert.deepEqual(await p.$$eval('#styles-16 .style__name', e => e.map(x => x.textContent)), CFG.offer.styles.map(x => x.name));
+  await p.click('#packs-5 .pack__radio[value="3-box"]');
+  await p.click('#styles-5 .style__radio[value="neck-or-knee"]');
+  const cards = await p.$$eval('#packs-16 .pack', els => els.map(e => [e.querySelector('input').dataset.variant, e.querySelector('input').disabled,
+    e.querySelector('.pack__now').textContent, e.querySelector('.pack__was:not([hidden])')?.lastChild.textContent || null, e.querySelector('.pack__per').textContent.trim()]));
+  assert.deepEqual(cards, [[String(VID(101)), false, '$45', null, '$4.50 a day'], [String(VID(102)), false, '$79', '$90', '$3.95 a day'], [String(VID(103)), true, '$99', '$135', '$3.30 a day']]);
+  assert.equal(await p.$eval('#packs-5 .pack__radio:checked', r => r.value), '1-box', 'sold-out pack kept selected');
+  assert.equal(await p.$eval('#atc', b => b.textContent.replace(/\s+/g, ' ').trim()), 'Add to cart · $45');
+  await p.click('#packs-5 .pack__radio[value="2-box"]');
+  await p.click('#atc');
+  await p.waitForURL('**/cart');
+  assert.deepEqual(body, { items: [{ id: VID(102), quantity: 1 }] });
+  await close(p);
+});
+
+test('styles: a one-option product shows no switch and keeps the pack cards working', async () => {
+  render('single.html', '--single-style');
+  const html = fs.readFileSync(path.join(SHOP, '_preview', 'single.html'), 'utf8');
+  assert.ok(!/class="styles"/.test(html), 'a style switch rendered for a one-option product');
+  const p = await open('shopify/_preview/single.html', 390, 844);
+  assert.deepEqual(await p.$$eval('#packs-5 .pack__title', e => e.map(x => x.textContent)), CFG.offer.packs.map(c => { const n = parseInt(c.id, 10); return `${n} book box${n > 1 ? 'es' : ''}`; }));
+  assert.equal(await p.$eval('#sticky [data-bind="title"]', e => e.textContent), '2 book boxes');
+  await close(p);
+});
+
+test('styles: the sticky bar and no-JS form use the pack name and default variant, not "style / pack"', async () => {
+  const html = fs.readFileSync(path.join(SHOP, '_preview', 'index.html'), 'utf8');
+  assert.ok(!/Lower back \/ /.test(html.replace(/<script[\s\S]*?<\/script>/g, '')), 'a combined variant title leaked into the page');
+  assert.match(html.match(/<form[^>]*id="buy-form"[^>]*>[\s\S]*?<\/form>/)[0], new RegExp(`name="id"[^>]*value="${VID(2)}"`));
+});
+
 // ================================================================= TOGGLES + MEDIA
 test('toggles: every real-only line renders when switched on', async () => {
   render('toggles.html', '--toggles-on');
@@ -274,7 +312,15 @@ test('scarcity: live inventory shows only below the threshold', async () => {
   assert.equal(line(b), '', 'a scarcity line showed above the threshold');
 });
 
-test('media: product images replace the art in the gallery', async () => {
+test('media: product photos stay out of the gallery until the setting asks for them', async () => {
+  render('images.html', '--images-only');
+  const p = await open('shopify/_preview/images.html', 390, 844);
+  assert.match(await p.$eval('#gal-img', i => i.getAttribute('src')), /tcm-hero-hero-composition-1240\.webp$/);
+  assert.equal(await p.$$eval('.gal__thumb', t => t.length), 4);
+  await close(p);
+});
+
+test('media: product images replace the art in the gallery when the setting says so', async () => {
   render('media.html', '--media');
   const p = await open('shopify/_preview/media.html', 390, 844);
   const g = await p.evaluate(() => ({
@@ -290,6 +336,30 @@ test('media: product images replace the art in the gallery', async () => {
 });
 
 // ================================================================= LAYOUT + a11y
+const packOverlaps = p => p.$$eval('.pack', cards => {
+  const bad = [], parts = ['.pack__radio', '.pack__title', '.pack__lines', '.pack__per', '.pack__now', '.pack__was', '.pack__flag'];
+  const hit = (a, b) => a.left < b.right - 0.5 && b.left < a.right - 0.5 && a.top < b.bottom - 0.5 && b.top < a.bottom - 0.5;
+  for (const c of cards) {
+    if (!c.offsetParent) continue;
+    const box = c.getBoundingClientRect(), id = (c.closest('[id]')?.id || '') + ' ' + c.dataset.pack;
+    const r = parts.map(s => [s, c.querySelector(s)]).filter(([, e]) => e).map(([s, e]) => [s, e.getBoundingClientRect()]);
+    for (const [s, b] of r) if (s !== '.pack__flag' && (b.left < box.left - 0.5 || b.right > box.right + 0.5 || b.bottom > box.bottom + 0.5)) bad.push(`${id}: ${s} spills out of the card`);
+    for (let i = 0; i < r.length; i++) for (let j = i + 1; j < r.length; j++) if (hit(r[i][1], r[j][1])) bad.push(`${id}: ${r[i][0]} overlaps ${r[j][0]}`);
+  }
+  return bad;
+});
+
+test('layout: pack cards never overlap, with real prices and with long ones, 360 to 1920', async () => {
+  render('longprices.html', '--prices', '1299.95,2399.95,3299.95');
+  const bad = [];
+  for (const file of ['index.html', 'longprices.html']) for (const w of [360, 390, 768, 1024, 1180, 1280, 1440, 1920]) {
+    const p = await open(`shopify/_preview/${file}`, w, 900);
+    bad.push(...(await packOverlaps(p)).map(m => `${file} ${w}px ${m}`));
+    await close(p);
+  }
+  assert.deepEqual(bad, []);
+});
+
 test('layout: no horizontal scroll from 360 to 1920 on the theme render', async () => {
   for (const w of [360, 390, 768, 1024, 1280, 1440, 1920]) {
     const p = await open('shopify/_preview/index.html', w, 900);

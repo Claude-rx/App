@@ -85,6 +85,7 @@
   "snippets/tcm-gallery.liquid",
   "snippets/tcm-packs.liquid",
   "snippets/tcm-per-day.liquid",
+  "snippets/tcm-styles.liquid",
   "templates/product.tcm.json"
  ]
 }
