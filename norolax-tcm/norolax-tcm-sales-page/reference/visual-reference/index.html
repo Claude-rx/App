@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="en" data-theme="paper">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Norolax · visual reference (not the final structure)</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@900&family=Cinzel:wght@600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../design/tokens.css">
+<link rel="stylesheet" href="../../design/components.css">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-text);font-size:17px;line-height:1.6;overflow-x:clip}
+img{max-width:100%;display:block}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.band{padding-block:72px}
+.band.deep{background:var(--paper-deep)}
+.band.raised{background:var(--paper-raised)}
+.band.indigo{background:var(--indigo);color:var(--on-indigo)}
+h2.h{font-family:var(--font-display);font-weight:600;font-size:46px;line-height:52px;letter-spacing:-.01em;margin:0;text-wrap:balance}
+.lead{font-size:19px;line-height:31px}
+.muted{color:var(--ink-muted)}
+.small{font-size:14px;line-height:21px}
+
+/* announcement + header */
+.ann{background:var(--indigo);color:var(--on-indigo);font-size:14px;letter-spacing:.03em;text-align:center;padding:9px 16px}
+.ann b{font-weight:600}
+.hdr{background:var(--paper);border-bottom:1px solid var(--line)}
+.hdr .wrap{display:flex;align-items:center;justify-content:space-between;height:84px;gap:24px}
+.hdr nav{display:flex;gap:30px;font-size:16px}
+.hdr nav a{color:var(--ink);text-decoration:none}
+.hdr .logo{height:52px;width:auto}
+.icons{display:flex;gap:18px;align-items:center}
+
+/* buy box */
+.buy{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:56px;align-items:start;padding-block:40px 64px}
+.gal-main{background:var(--paper-deep);box-shadow:var(--shadow-paper);border-radius:var(--radius-m);overflow:hidden;position:relative}
+.gal-main .badge{position:absolute;left:16px;top:16px;background:var(--paper-raised);padding:6px 12px;font-size:13px;font-weight:600;letter-spacing:.04em;border-radius:999px;border:1px solid var(--line)}
+.thumbs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:12px}
+.thumbs div{aspect-ratio:1;background:var(--art-mat);border:1px solid var(--line);overflow:hidden;border-radius:var(--radius-m)}
+.thumbs div.on{outline:2px solid var(--indigo);outline-offset:2px}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.persona{display:inline-block;background:var(--indigo);color:var(--on-indigo);font-size:15px;font-weight:600;padding:7px 14px;border-radius:999px;margin-bottom:18px}
+.t-row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:start}
+.t-row .cn{writing-mode:vertical-rl;font-family:var(--font-brush);font-size:42px;line-height:1.15;letter-spacing:.08em;color:var(--cinnabar-text)}
+h1{font-family:var(--font-display);font-weight:600;font-size:56px;line-height:58px;letter-spacing:-.015em;margin:0;text-wrap:balance}
+.sub{font-size:19px;line-height:30px;margin:14px 0 0}
+.checks{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:10px}
+.checks li{display:grid;grid-template-columns:22px 1fr;gap:10px;font-size:17px;line-height:26px}
+.checks li::before{content:"";width:18px;height:18px;margin-top:4px;border-radius:50%;background:var(--moss) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23F1E8D6' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat}
+.packs{display:grid;gap:10px;margin-top:26px}
+.pack{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--paper-raised);border:1.5px solid var(--line-strong);border-radius:var(--radius-s);padding:14px 16px;position:relative}
+.pack.sel{border:2px solid var(--indigo);background:#FBF7EE;box-shadow:var(--shadow-paper)}
+.radio{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--line-strong)}
+.pack.sel .radio{border:6px solid var(--indigo)}
+.pack b{font-size:18px;font-weight:600}
+.pack .per{font-size:14px;color:var(--ink-muted)}
+.price{text-align:right;font-family:var(--font-display);font-weight:700;font-size:26px;line-height:1;color:var(--cinnabar-text)}
+.price s{display:block;font-family:var(--font-text);font-weight:400;font-size:14px;color:var(--ink-muted);margin-top:4px}
+.flag{position:absolute;right:14px;top:-11px;background:var(--cinnabar);color:var(--on-cinnabar);font-size:12px;font-weight:600;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+.flag.ind{background:var(--indigo);color:var(--on-indigo)}
+.cta{width:100%;margin-top:18px;min-height:62px;font-size:20px}
+.under{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;flex-wrap:wrap}
+.pay{display:flex;gap:6px}
+.pay span{font:600 11px/1 var(--font-text);letter-spacing:.03em;border:1px solid var(--line-strong);border-radius:3px;padding:5px 7px;color:var(--ink-muted);background:var(--paper-raised)}
+.promise-mini{display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:center;margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.promise-mini img{width:52px}
+.fine{font-size:13px;line-height:19px;color:var(--ink-muted);margin-top:16px}
+
+/* identify */
+.ident{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+.ident ul{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:14px}
+.ident li{display:grid;grid-template-columns:34px 1fr;gap:14px;align-items:start;font-size:19px;line-height:28px}
+.ident li i{font-style:normal;width:30px;height:30px;border:1.5px solid var(--ink);display:grid;place-items:center;font-family:var(--font-brush);font-size:18px;color:var(--cinnabar-text);background:var(--paper-raised)}
+.quotebox{background:var(--paper-raised);padding:36px;box-shadow:var(--shadow-paper);outline:1px solid var(--line);outline-offset:-8px}
+.quotebox p{font-family:var(--font-display);font-style:italic;font-weight:500;font-size:30px;line-height:40px;margin:0}
+
+/* story band */
+.story-top{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:start;margin-bottom:36px}
+.story-top .cn{writing-mode:vertical-rl;font-family:var(--font-brush);font-size:42px;line-height:1.15;letter-spacing:.08em;color:var(--on-indigo);opacity:.9}
+.story-img{border:8px solid var(--paper-raised);box-shadow:0 20px 40px -20px rgba(0,0,0,.6)}
+.chapters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;margin-top:40px}
+.ch .num{width:54px;height:54px;border-radius:50%;background:var(--cinnabar);color:var(--on-cinnabar);font-family:var(--font-brush);font-size:30px;display:grid;place-items:center;margin-bottom:14px}
+.ch h3{font-family:var(--font-display);font-weight:600;font-size:28px;line-height:34px;margin:0 0 8px}
+.ch p{margin:0;font-size:17px;line-height:28px;opacity:.92}
+.src{font-size:13px;opacity:.75;margin-top:28px}
+
+/* herbs */
+.herbgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:40px}
+.herb-s{background:var(--paper-raised);border:1px solid var(--line);outline:1px solid var(--line);outline-offset:-6px;padding:14px 14px 16px}
+.herb-s img{aspect-ratio:1;width:100%;background:var(--art-mat)}
+.herb-s .c{font-family:var(--font-brush);font-size:26px;line-height:32px;margin-top:8px}
+.herb-s .e{font-weight:600;font-size:16px}
+.herb-s .l{font-size:15px;line-height:22px;color:var(--ink-muted)}
+.cool{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:22px}
+.cool>div{display:grid;grid-template-columns:84px 1fr;gap:14px;align-items:center;background:var(--paper-raised);border:1px solid var(--line);padding:10px 14px}
+.cool img{background:transparent;width:84px;height:84px;object-fit:contain}
+
+/* how */
+.how{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:center}
+.how .map{background:var(--art-mat);box-shadow:var(--shadow-paper)}
+.steps{display:grid;gap:22px;margin-top:28px}
+.step{display:grid;grid-template-columns:60px 1fr;gap:18px;align-items:start}
+.step .num{width:54px;height:54px;border:1.5px solid var(--ink);display:grid;place-items:center;font-family:var(--font-brush);font-size:30px;color:var(--cinnabar-text);background:var(--paper-raised)}
+.step h3{font-family:var(--font-display);font-weight:600;font-size:26px;line-height:30px;margin:0 0 4px}
+.step p{margin:0;font-size:18px;line-height:29px}
+
+/* compare */
+.cmpwrap{overflow-x:auto;margin-top:36px}
+table.cmp{width:100%;border-collapse:collapse;background:var(--paper-raised);box-shadow:var(--shadow-paper)}
+.cmp th,.cmp td{padding:16px 18px;border-bottom:1px solid var(--line);text-align:center;font-size:17px}
+.cmp th{font-family:var(--font-display);font-weight:600;font-size:22px}
+.cmp td:first-child,.cmp th:first-child{text-align:left}
+.cmp .us{background:#EEF1F5;border-left:2px solid var(--indigo);border-right:2px solid var(--indigo)}
+.cmp thead .us{background:var(--indigo);color:var(--on-indigo)}
+.yes{color:var(--moss);font-weight:600}.no{color:var(--ink-muted)}
+
+/* reviews */
+.revs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:36px}
+.sk{height:11px;background:var(--line);opacity:.55;border-radius:2px;margin:9px 0}
+.rev-note{display:inline-block;font-size:14px;color:var(--ink-muted);border:1px dashed var(--line-strong);padding:6px 12px;margin-top:14px}
+
+/* final */
+.final{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+.final .box{box-shadow:var(--shadow-paper);border-radius:var(--radius-m);overflow:hidden}
+
+/* faq */
+.faq{max-width:860px;margin:36px auto 0}
+.q{border-top:1px solid var(--line-strong);padding:20px 0}
+.q:last-child{border-bottom:1px solid var(--line-strong)}
+.q h3{display:flex;justify-content:space-between;gap:16px;margin:0;font-family:var(--font-display);font-weight:600;font-size:24px;line-height:30px}
+.q h3 span{font-family:var(--font-text);font-weight:400;color:var(--ink-muted)}
+.q p{margin:12px 0 0;font-size:17px;line-height:28px}
+
+/* footer */
+.foot{background:var(--indigo);color:var(--on-indigo);padding-block:56px 32px}
+.foot .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px}
+.foot h4{font-family:var(--font-display);font-weight:600;font-size:20px;margin:0 0 12px}
+.foot a{display:block;color:var(--on-indigo);text-decoration:none;opacity:.88;font-size:15px;line-height:30px}
+.foot .legal{border-top:1px solid rgba(241,232,214,.25);margin-top:40px;padding-top:20px;font-size:13px;line-height:20px;opacity:.82}
+
+@media (max-width:820px){
+  .band{padding-block:48px}
+  .hdr nav{display:none}
+  .hdr .wrap{height:68px}.hdr .logo{height:40px}
+  .buy,.ident,.how,.final{grid-template-columns:1fr;gap:32px}
+  .buy{padding-block:20px 48px}
+  h1{font-size:40px;line-height:44px}
+  h2.h{font-size:34px;line-height:40px}
+  .t-row .cn,.story-top .cn{font-size:32px}
+  .chapters,.revs{grid-template-columns:1fr}
+  .herbgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .cool{grid-template-columns:1fr}
+  .foot .cols{grid-template-columns:1fr 1fr}
+  .quotebox p{font-size:24px;line-height:32px}
+  .cmp th,.cmp td{padding:12px 8px;font-size:14px}.cmp th{font-size:16px}
+  .ann{font-size:12px}
+}
+
+:root{--paper:#FBF6EA;--paper-raised:#FFFDF7;--paper-deep:#F2EBDA;--ink:#2F2C24;--ink-muted:#5E5546;--line:#D8CDB2;--khaki:#BFB392;--print:#37342A}
+/* print-style hero */
+.kv-hero{position:relative;overflow:hidden;background:var(--paper);padding-block:64px 72px}
+.kv-hero .bgleaves{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.kv-hero .fc{position:absolute;width:70px;height:70px}
+.kv-hero .fc.tl{left:22px;top:22px}.kv-hero .fc.tr{right:22px;top:22px;transform:scaleX(-1)}.kv-hero .fc.bl{left:22px;bottom:22px;transform:scaleY(-1)}.kv-hero .fc.br{right:22px;bottom:22px;transform:scale(-1,-1)}
+.kv-hero .rule{position:absolute;background:var(--cinnabar)}
+.kv-hero .rule.t{left:92px;right:92px;top:31px;height:2.4px}.kv-hero .rule.b{left:92px;right:92px;bottom:31px;height:2.4px}.kv-hero .rule.l{top:92px;bottom:92px;left:31px;width:2.4px}.kv-hero .rule.r{top:92px;bottom:92px;right:31px;width:2.4px}
+.kv-in{position:relative;text-align:center;max-width:760px;margin:0 auto;padding-inline:16px}
+.kv-pill{display:inline-block;background:var(--indigo);color:var(--on-indigo);font-size:15px;font-weight:600;padding:7px 16px;border-radius:999px}
+.kv-cal{position:relative;margin:26px auto 0;width:max-content;max-width:100%}
+.kv-cal svg{position:absolute;left:50%;top:30px;transform:translateX(-50%);width:560px;height:300px;z-index:0}
+.kv-cal div{position:relative;z-index:1;font-family:'Noto Serif SC',serif;font-weight:900;font-size:100px;line-height:1.12;letter-spacing:.02em;color:var(--print);filter:url(#printText)}
+.kv-cal img{position:absolute;right:-56px;top:12px;width:38px;z-index:2}
+.kv-h1{font-family:var(--font-display);font-weight:600;font-size:50px;line-height:1.04;letter-spacing:.035em;margin:26px 0 0;color:var(--print)}
+.kv-sub{font-size:19px;line-height:30px;color:var(--ink-muted);margin:16px auto 24px;max-width:56ch}
+.kv-herb{position:absolute;display:flex;flex-direction:column;align-items:center}
+.kv-herb img{width:200px}
+.lb{display:flex;flex-direction:column;align-items:center;gap:5px;color:var(--print)}
+.lb i{display:block;width:1.4px;height:36px;background:var(--print)}
+.lb .c{writing-mode:vertical-rl;font-family:"Noto Serif SC",var(--font-cn);font-weight:600;font-size:15px;letter-spacing:.12em}
+.lb .e{font-family:var(--font-display);font-weight:600;font-size:19px;line-height:1.05;white-space:nowrap}
+.kv-row{display:none}
+/* herbarium in print style */
+.pgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:34px 24px;margin-top:44px}
+.pherb{display:flex;flex-direction:column;align-items:center;text-align:center}
+.pherb img{width:100%;max-width:230px;aspect-ratio:1}
+.pherb .l{font-size:15px;line-height:22px;color:var(--ink-muted);margin-top:6px;max-width:24ch}
+.quotebox{position:relative}
+.quotebox::before,.quotebox::after{content:"";position:absolute;width:40px;height:40px;background:url(../../assets/print/fret-corner.svg) center/contain no-repeat}
+.quotebox::before{left:-10px;top:-10px}.quotebox::after{right:-10px;bottom:-10px;transform:scale(-1,-1)}
+.band.walnut{background:var(--walnut);color:var(--on-walnut)}
+@media (max-width:820px){
+  .kv-herb{display:none}
+  .kv-cal div{font-size:56px}
+  .kv-in{padding-inline:30px}.kv-pill{font-size:13px;padding:6px 12px}
+  .kv-row{display:flex;justify-content:space-around;margin-top:26px}
+  .kv-row img{width:96px}
+  .kv-cal div{font-size:64px}.kv-cal svg{width:330px;height:180px;top:16px}.kv-cal img{right:-34px;width:26px}
+  .kv-h1{font-size:32px}
+  .kv-hero .fc{width:44px;height:44px}.kv-hero .fc.tl{left:10px;top:10px}.kv-hero .fc.tr{right:10px;top:10px}.kv-hero .fc.bl{left:10px;bottom:10px}.kv-hero .fc.br{right:10px;bottom:10px}
+  .kv-hero .rule.t,.kv-hero .rule.b{left:54px;right:54px}.kv-hero .rule.t{top:15px}.kv-hero .rule.b{bottom:15px}.kv-hero .rule.l,.kv-hero .rule.r{top:54px;bottom:54px}.kv-hero .rule.l{left:15px}.kv-hero .rule.r{right:15px}
+  .pgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px}
+}
+
+/* Norolax TCM v4: navy from the Norolax brand replaces indigo; modern layer in Nunito Sans + IBM Plex Mono */
+:root{--navy:#1F3552;--teal:#1F3552;--mint:#E3EBE4;--font-modern:"Source Serif 4",Georgia,serif;--font-mono:"IBM Plex Mono",ui-monospace,monospace}
+.kv-cal img{width:52px;right:-70px;top:14px}
+.kv-h1,.kv-sub,.kv-in .mf-btn,.nt-spec{position:relative;z-index:3}
+.nt-spec{display:flex;flex-direction:column;align-items:center;gap:10px;margin:26px auto 0}
+.nt-spec .ruler{display:block;width:min(520px,100%);height:12px;background:linear-gradient(var(--navy),var(--navy)) left bottom/100% 1.5px no-repeat,repeating-linear-gradient(90deg,var(--navy) 0 1.5px,transparent 1.5px 13px) left bottom/100% 6px no-repeat,repeating-linear-gradient(90deg,var(--navy) 0 1.5px,transparent 1.5px 65px) left bottom/100% 12px no-repeat}
+.nt-spec .t{font-family:var(--font-mono);font-weight:500;font-size:14px;letter-spacing:.12em;color:var(--navy)}
+.nt-spec .t b{color:var(--cinnabar);font-weight:600}
+.nt-spec .mbr{display:none}
+.nt-spec .t{line-height:1.7;text-align:center}
+.nt-cols{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:40px;border:1.5px solid var(--line)}
+.nt-then,.nt-now{position:relative;padding:34px 34px 30px;min-width:0}
+.nt-then{background:var(--paper-raised)}
+.nt-now{background:var(--mint);border-left:1.5px solid var(--line)}
+.nt-tag{font-family:var(--font-mono);font-weight:600;font-size:13px;letter-spacing:.14em;color:var(--ink-muted);display:flex;align-items:center;gap:10px}
+.nt-tag span{font-family:var(--font-brush);font-size:30px;letter-spacing:0;color:var(--cinnabar-text)}
+.nt-now .nt-tag{color:var(--navy)}
+.nt-now .nt-tag span{color:var(--navy)}
+.nt-art{position:absolute;right:22px;top:16px;width:84px;opacity:.9}
+.nt-seal{position:absolute;right:28px;top:26px;width:58px}
+.nt-cols ul{list-style:none;margin:44px 0 0;padding:0;display:grid;gap:14px}
+.nt-cols li{position:relative;padding-left:26px;font-size:17px;line-height:26px}
+.nt-then li{font-family:var(--font-text);color:var(--ink)}
+.nt-then li::before{content:"";position:absolute;left:4px;top:11px;width:8px;height:1.5px;background:var(--ink-muted)}
+.nt-now li{font-family:var(--font-modern);color:var(--navy)}
+.nt-now li b{font-weight:700}
+.nt-now li::before{content:"";position:absolute;left:2px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--teal)}
+.nt-now li::after{content:"";position:absolute;left:5.5px;top:9.5px;width:4px;height:6px;border:solid #FBF6EA;border-width:0 1.8px 1.8px 0;transform:rotate(45deg)}
+.foot img{max-width:100%}
+@media (max-width:820px){
+  .hdr .logo{height:36px}
+  .kv-cal img{width:34px;right:-44px}
+  .nt-spec .t{font-size:12px;letter-spacing:.08em}
+  .nt-spec .mbr{display:inline}.nt-spec .d2{display:none}
+  .nt-cols{grid-template-columns:1fr}
+  .nt-now{border-left:0;border-top:1.5px solid var(--line)}
+  .nt-then,.nt-now{padding:26px 20px 24px}
+  .nt-art{width:64px;right:12px;top:12px}.nt-seal{width:44px;right:16px;top:18px}
+}
+</style>
+</head>
+<body>
+
+<div class="ann">Traditional Chinese Medicine, made modern · <b>Worn 24 hours</b> · No heat, no pills</div>
+<header class="hdr"><div class="wrap">
+  <img class="logo" src="../../assets/brand/logo/norolax-logo.svg" alt="Norolax · Traditional Chinese Medicine">
+  <nav><a href="#">The story</a><a href="#">The eleven herbs</a><a href="#">How to wear it</a><a href="#">Questions</a></nav>
+  <div class="icons"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1E1A16" stroke-width="1.5"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1E1A16" stroke-width="1.5"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg></div>
+</div></header>
+
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute"><filter id="printText" x="-4%" y="-4%" width="108%" height="108%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="41" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="3" xChannelSelector="R" yChannelSelector="G" result="r"/><feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="1" seed="46" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -20 0 0 0 14.8" result="m"/><feComposite in="r" in2="m" operator="in"/></filter></svg>
+<section class="kv-hero">
+  <img class="bgleaves" src="../../assets/print/leaves-1440x900.svg" alt="">
+  <span class="rule t"></span><span class="rule b"></span><span class="rule l"></span><span class="rule r"></span>
+  <img class="fc tl" src="../../assets/print/fret-corner.svg" alt=""><img class="fc tr" src="../../assets/print/fret-corner.svg" alt=""><img class="fc bl" src="../../assets/print/fret-corner.svg" alt=""><img class="fc br" src="../../assets/print/fret-corner.svg" alt="">
+  <div class="kv-herb" style="left:6%;top:60px"><img src="../../assets/herbs/herb-duzhong-charcoal.webp" alt=""><div class="lb"><i></i><span class="c">杜仲</span><span class="e">Eucommia</span></div></div>
+  <div class="kv-herb" style="left:6%;top:380px"><img src="../../assets/herbs/herb-xuejie-charcoal.webp" alt=""><div class="lb"><i></i><span class="c">血竭</span><span class="e">Dragon's blood</span></div></div>
+  <div class="kv-herb" style="right:6%;top:60px"><img src="../../assets/herbs/herb-wuxiang-charcoal.webp" alt=""><div class="lb"><i></i><span class="c">五香血藤</span><span class="e">Blood vine</span></div></div>
+  <div class="kv-herb" style="right:7%;top:380px"><img src="../../assets/herbs/herb-xuduan-charcoal.webp" alt=""><div class="lb"><i></i><span class="c">续断</span><span class="e">Teasel root</span></div></div>
+  <div class="kv-in">
+    <span class="kv-pill">Can&rsquo;t sit, can&rsquo;t sleep, tired of pills?</span>
+    <div class="kv-cal"><svg viewBox="0 0 580 330" aria-hidden="true"><defs><linearGradient id="kg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFB392" stop-opacity=".95"/><stop offset=".75" stop-color="#BFB392" stop-opacity=".35"/><stop offset="1" stop-color="#BFB392" stop-opacity="0"/></linearGradient></defs><path d="M0,330 L0,250 C40,240 60,150 100,150 C140,150 150,230 190,220 C230,210 240,40 290,40 C340,40 350,200 390,200 C430,200 450,120 490,120 C530,120 550,230 580,240 L580,330 Z" fill="url(#kg)"/></svg><div lang="zh-Hans">千年苗医<br>万年苗药</div><img src="../../assets/brand/logo/norolax-seal.svg" alt=""></div>
+    <h1 class="kv-h1">ANCESTRAL INGREDIENTS.<br>MODERN MEDICINE.</h1>
+    <p class="kv-sub">The eleven botanicals of an old Miao herbal formula, made into a modern plaster. Peel, press and wear it on your lower back for 24 hours. No pills, no heat, no mess.</p>
+    <a class="mf-btn" href="#buy" style="min-width:300px">Choose my pack</a>
+    <div class="nt-spec"><span class="ruler"></span><span class="t">11 MIAO BOTANICALS <b>·</b> CAMPHOR + MENTHOL<b class="d2"> · </b><br class="mbr">WORN 24 HOURS</span></div>
+    <div class="kv-row"><img src="../../assets/herbs/herb-duzhong-charcoal.webp" alt=""><img src="../../assets/herbs/herb-xuduan-charcoal.webp" alt=""><img src="../../assets/herbs/herb-wuxiang-charcoal.webp" alt=""></div>
+  </div>
+</section>
+<!-- BUY BOX -->
+<section><div class="wrap buy">
+  <div>
+    <div class="gal-main"><span class="badge">Norolax Herbal Back Plaster</span><img src="../../assets/packaging/norolax-book-box-and-pouch.svg" alt="Norolax TCM book box and pouch"></div>
+    <div class="thumbs">
+      <div class="on"><img src="../../assets/packaging/norolax-book-box-and-pouch.svg" alt=""></div>
+      <div><img src="../../assets/scenes/placement-map.svg" alt=""></div>
+      <div><img src="../../assets/patterns/flower-cloth-swatch.svg" alt=""></div>
+      <div><img src="../../assets/key-visual/norolax-eleven-botanicals-plate-1200x1600.jpg" alt=""></div>
+    </div>
+  </div>
+  <div>
+        <div class="t-row" id="buy"><div class="cn" lang="zh-Hans">古方</div>
+      <div><h2 style="font-family:var(--font-display);font-weight:600;font-size:44px;line-height:48px;margin:0">Norolax Herbal Back Plaster</h2>
+      <p class="sub">An old Miao formula from the mountains of Guizhou, made the modern way. Eleven botanicals on indigo cloth, worn on your lower back for 24 hours.</p></div></div>
+    <ul class="checks">
+      <li>Cool as it goes on: menthol, camphor and borneol</li>
+      <li>Wide 17 × 25 cm cloth that covers the whole lower back</li>
+      <li>No heat, no pills, no wires. Wear it under your clothes all day</li>
+    </ul>
+    <div class="packs">
+      <div class="pack"><span class="radio"></span><div><b>1 book</b> · 10 plasters<div class="per">$3.90 a day</div></div><div class="price">$39</div></div>
+      <div class="pack sel"><span class="flag">Most chosen</span><span class="radio"></span><div><b>2 books</b> · 20 plasters<div class="per">$3.45 a day · free US shipping</div></div><div class="price">$69<s>$78</s></div></div>
+      <div class="pack"><span class="flag ind">Best value</span><span class="radio"></span><div><b>3 books</b> · 30 plasters<div class="per">$2.97 a day · free US shipping</div></div><div class="price">$89<s>$117</s></div></div>
+    </div>
+    <a class="mf-btn cta" href="#">Choose my pack</a>
+    <div class="under"><span class="small muted">Sample prices for this preview</span><span class="pay"><span>VISA</span><span>Mastercard</span><span>PayPal</span><span>Apple Pay</span></span></div>
+    <div class="promise-mini"><img src="../../assets/brand/logo/norolax-seal.svg" alt=""><div><b>The Norolax Promise.</b> <span class="muted">Judge it on your own back. If it does not help, we refund you.</span></div></div>
+    <p class="fine">For the temporary relief of minor aches and pains of muscles and joints. For external use only. Read the Drug Facts label before use.</p>
+  </div>
+</div></section>
+
+<div class="mf-trim"></div>
+
+<!-- IDENTIFY -->
+<section class="band deep"><div class="wrap ident">
+  <div>
+    <h2 class="h">The back that carries you all day</h2>
+    <p class="lead muted" style="margin:14px 0 0">If two of these sound like your week, Norolax was made for you.</p>
+    <ul>
+      <li><i>一</i>Stiff and slow getting out of the car or out of bed</li>
+      <li><i>二</i>Aching by six o'clock after standing at the counter</li>
+      <li><i>三</i>Tired of swallowing pills every single day</li>
+      <li><i>四</i>Heating pads that go cold, and tie you to a chair</li>
+    </ul>
+  </div>
+  <div class="quotebox"><p>In Miao villages you still see elders carrying baskets of firewood and herbs up stone paths. Their medicine went with them, never written down.</p></div>
+</div></section>
+
+<!-- STORY -->
+<section class="band walnut"><div class="wrap">
+  <div class="story-top"><div class="cn" lang="zh-Hans">古方</div>
+    <div><h2 class="h">Three thousand years, hand to hand</h2>
+    <p class="lead" style="margin:14px 0 0;max-width:62ch;opacity:.92">The Miao of southeast Guizhou kept their medicine without books. Healers taught apprentices; parents taught children. Norolax keeps their ingredients and changes only the way it reaches you.</p></div></div>
+  <img class="story-img" style="border:1px solid rgba(241,232,214,.35);box-shadow:none" src="../../assets/print/print-mountain-walnut.svg" alt="Ink drawing of the Miao mountains with an elder on a stone path">
+  <div class="chapters">
+    <div class="ch"><div class="num">一</div><h3>The mountain</h3><p>Karst peaks, rice terraces, villages of dark wooden houses on stilts. Qiandongnan is the Miao heartland.</p></div>
+    <div class="ch"><div class="num">二</div><h3>The unwritten book</h3><p>Miao medicine is believed to reach back at least 3,000 years. After their script was lost, it lived in memory, master to apprentice.</p></div>
+    <div class="ch"><div class="num">三</div><h3>The recognition</h3><p>In 2008 China placed Miao bone-injury medicine from Leishan County on its national list of intangible cultural heritage.</p></div>
+  </div>
+  <p class="src">Sources: China Daily (2025); China's national intangible cultural heritage register, item Ⅸ-15.</p>
+</div></section>
+
+
+<!-- THEN / NOW -->
+<section class="band nt-bridge"><div class="wrap">
+  <div class="mf-title"><div class="mf-title__cn" lang="zh-Hans">古方新制</div>
+    <div><h2 class="mf-title__h">Same ancestral ingredients. Made the modern way.</h2>
+    <p class="mf-title__lede">Miao healers cooked their plasters by hand. We kept every ingredient and changed how it reaches your back.</p></div></div>
+  <div class="nt-cols">
+    <div class="nt-then">
+      <div class="nt-tag"><span lang="zh-Hans">古</span> THEN · IN THE VILLAGE</div>
+      <img src="../../assets/herbs/herb-xuejie-charcoal.webp" alt="" class="nt-art">
+      <ul>
+        <li>Roots, bark and resin cooked down to a black paste in an iron wok</li>
+        <li>Spread on cloth by the healer, thick or thin by eye</li>
+        <li>Made on the day, for the people of one valley</li>
+        <li>Warm, sticky, and it stains your clothes</li>
+      </ul>
+    </div>
+    <div class="nt-now">
+      <div class="nt-tag"><span lang="zh-Hans">今</span> NOW · NOROLAX</div>
+      <img src="../../assets/brand/logo/norolax-seal.svg" alt="" class="nt-seal">
+      <ul>
+        <li><b>The same eleven botanicals</b> from the Miao formula, every one named</li>
+        <li><b>Camphor and menthol</b> listed as the active ingredients</li>
+        <li><b>17 × 25 cm cloth</b> that covers the whole lower back</li>
+        <li><b>Peel, press, wear 24 hours.</b> No cooking, no heat, no mess</li>
+        <li><b>Drug Facts label</b> on every box, as US rules require</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<!-- SAYING -->
+<section class="band"><div class="wrap">
+  <figure class="mf-saying" style="margin:0">
+    <div class="mf-saying__cn" lang="zh-Hans">百草皆药<br>人人会医</div>
+    <figcaption><p class="mf-saying__en">Every herb is medicine, and everyone knows a remedy.</p><p class="mf-saying__src">Miao folk saying, recorded in China's national intangible cultural heritage register for Leishan County, Guizhou.</p></figcaption>
+    <img class="mf-saying__seal" src="../../assets/brand/logo/norolax-seal.svg" alt="">
+  </figure>
+</div></section>
+
+<!-- HERBS -->
+<section class="band raised"><div class="wrap">
+  <div class="mf-title"><div class="mf-title__cn" lang="zh-Hans">古方本草</div>
+    <div><h2 class="mf-title__h">Eleven botanicals, nothing hidden</h2>
+    <p class="mf-title__lede">The same eleven the Miao formula uses. Every one is printed here, with what its name means.</p></div></div>
+  <div class="pgrid"><div class="pherb"><img src="../../assets/herbs/herb-duzhong-charcoal.webp" alt=""><div class="lb"><i></i><span class="c">杜仲</span><span class="e">Eucommia bark</span></div><div class="l">Snap it and silver threads stretch between the halves</div></div><div class="pherb"><img src="../../assets/herbs/herb-shenjincao-charcoal.webp" alt=""><div class="lb"><i></i><span class="c">伸筋草</span><span class="e">Stretch-sinew grass</span></div><div class="l">"The grass that stretches the sinews"</div></div><div class="pherb"><img src="../../assets/herbs/herb-xuduan-charcoal.webp" alt=""><div class="lb"><i></i><span class="c">续断</span><span class="e">Teasel root</span></div><div class="l">"Mend what is broken"</div></div><div class="pherb"><img src="../../assets/herbs/herb-jiulongteng-charcoal.webp" alt=""><div class="lb"><i></i><span class="c">九龙藤</span><span class="e">Nine-dragon vine</span></div><div class="l">A twisting liana of the southern mountains</div></div><div class="pherb"><img src="../../assets/herbs/herb-sanqi-charcoal.webp" alt=""><div class="lb"><i></i><span class="c">三七</span><span class="e">Notoginseng</span></div><div class="l">"Three-seven": three stalks, seven leaflets</div></div><div class="pherb"><img src="../../assets/herbs/herb-xuejie-charcoal.webp" alt=""><div class="lb"><i></i><span class="c">血竭</span><span class="e">Dragon's blood</span></div><div class="l">A dark red resin long used in plasters</div></div><div class="pherb"><img src="../../assets/herbs/herb-xuchangqing-charcoal.webp" alt=""><div class="lb"><i></i><span class="c">徐长卿</span><span class="e">Xu Changqing herb</span></div><div class="l">Named after a healer of the same name</div></div><div class="pherb"><img src="../../assets/herbs/herb-wuxiang-charcoal.webp" alt=""><div class="lb"><i></i><span class="c">五香血藤</span><span class="e">Five-fragrance blood vine</span></div><div class="l">A mountain vine with red berry globes</div></div></div>
+  <div class="cool">
+    <div><img src="../../assets/herbs/herb-bingpian-charcoal.webp" alt=""><div><b class="mf-cn" style="font-size:22px">冰片</b> <b>Borneol</b><div class="small muted">"Ice flakes": the cool scent</div></div></div>
+    <div><img src="../../assets/herbs/herb-zhangnao-charcoal.webp" alt=""><div><b class="mf-cn" style="font-size:22px">樟脑</b> <b>Camphor</b><div class="small muted">Active ingredient, from the camphor tree</div></div></div>
+    <div><img src="../../assets/herbs/herb-bohenao-charcoal.webp" alt=""><div><b class="mf-cn" style="font-size:22px">薄荷脑</b> <b>Menthol</b><div class="small muted">Active ingredient: the cool you feel first</div></div></div>
+  </div>
+</div></section>
+
+<!-- HOW -->
+<section class="band"><div class="wrap how">
+  <img class="map" src="../../assets/scenes/placement-map.svg" alt="Where the plasters go">
+  <div>
+    <h2 class="h">Peel, press, wear it through your day</h2>
+    <div class="steps">
+      <div class="step"><div class="num">一</div><div><h3>Peel</h3><p>Lift the paper liner. The herbal paste is thick and fragrant, spread across the whole cloth.</p></div></div>
+      <div class="step"><div class="num">二</div><div><h3>Press</h3><p>Place it across your lower back, centred on the ache, and smooth it from the middle out.</p></div></div>
+      <div class="step"><div class="num">三</div><div><h3>Wear 24 hours</h3><p>No heat to switch on, nothing to recharge. The cloth moves with you while you cook, drive and sleep.</p></div></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- COMPARE -->
+<section class="band deep"><div class="wrap">
+  <h2 class="h" style="text-align:center">Relief you wear, not swallow</h2>
+  <div class="cmpwrap"><table class="cmp">
+    <thead><tr><th></th><th class="us">Norolax</th><th>Daily pain pills</th><th>Heating pad</th></tr></thead>
+    <tbody>
+      <tr><td>Swallowed every day</td><td class="us yes">No</td><td class="no">Yes</td><td class="yes">No</td></tr>
+      <tr><td>Needs power or reheating</td><td class="us yes">No</td><td class="yes">No</td><td class="no">Yes</td></tr>
+      <tr><td>Wear it while you move</td><td class="us yes">Yes, 24 hours</td><td class="no">Not applicable</td><td class="no">No</td></tr>
+      <tr><td>Covers the whole lower back</td><td class="us yes">17 × 25 cm</td><td class="no">Not applicable</td><td class="no">Varies</td></tr>
+      <tr><td>Ingredients you can name</td><td class="us yes">Eleven botanicals</td><td class="no">One drug</td><td class="no">None</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<!-- REVIEWS -->
+<section class="band"><div class="wrap">
+  <div class="mf-title"><div class="mf-title__cn" lang="zh-Hans">口碑</div>
+    <div><h2 class="mf-title__h">From the people wearing it</h2>
+    <span class="rev-note">Real reviews from verified buyers appear here after launch. No sample reviews are shown.</span></div></div>
+  <div class="revs">
+    <article class="mf-review"><div class="mf-review__stars" style="color:var(--line-strong)">★★★★★</div><div class="sk" style="width:94%;margin-top:16px"></div><div class="sk" style="width:88%"></div><div class="sk" style="width:72%"></div><div class="sk" style="width:40%;margin-bottom:18px"></div><div class="mf-review__who"><b>First name, State</b><span class="mf-review__ok">Verified buyer</span></div></article>
+    <article class="mf-review"><div class="mf-review__stars" style="color:var(--line-strong)">★★★★★</div><div class="sk" style="width:90%;margin-top:16px"></div><div class="sk" style="width:96%"></div><div class="sk" style="width:58%;margin-bottom:18px"></div><div class="mf-review__who"><b>First name, State</b><span class="mf-review__ok">Verified buyer</span></div></article>
+    <article class="mf-review"><div class="mf-review__stars" style="color:var(--line-strong)">★★★★★</div><div class="sk" style="width:86%;margin-top:16px"></div><div class="sk" style="width:92%"></div><div class="sk" style="width:80%"></div><div class="sk" style="width:52%;margin-bottom:18px"></div><div class="mf-review__who"><b>First name, State</b><span class="mf-review__ok">Verified buyer</span></div></article>
+  </div>
+</div></section>
+
+<!-- FINAL -->
+<section class="band raised"><div class="wrap final">
+  <img class="box" src="../../assets/packaging/norolax-book-box-and-pouch.svg" alt="">
+  <div>
+    <div class="mf-promise">
+      <svg viewBox="0 0 128 128" aria-hidden="true"><defs><path id="ring" d="M64,64 m-50,0 a50,50 0 1,1 100,0 a50,50 0 1,1 -100,0"/></defs>
+        <circle class="mf-promise__ring" cx="64" cy="64" r="61" stroke-width="1.5"/><circle class="mf-promise__ring" cx="64" cy="64" r="40" stroke-width="1"/>
+        <text class="mf-promise__txt"><textPath href="#ring" textLength="306" lengthAdjust="spacing">THE NOROLAX PROMISE · THE NOROLAX PROMISE ·</textPath></text>
+        <rect class="mf-promise__core" x="44" y="40" width="40" height="48" rx="3"/><text class="mf-promise__glyph" x="64" y="80" text-anchor="middle">诺</text></svg>
+      <div><p class="mf-promise__h">Judge it on your own back</p><p class="mf-promise__p">Wear it through real days. If Norolax does not help, write to us for a refund. Final terms are set with the offer.</p></div>
+    </div>
+    <h2 class="h" style="margin-top:36px">Open the book</h2>
+    <p class="lead muted" style="margin:10px 0 22px">Each box opens like an old thread-bound book: the story inside the cover, the plasters on the right.</p>
+    <a class="mf-btn cta" href="#" style="max-width:420px">Choose my pack</a>
+  </div>
+</div></section>
+
+<!-- FAQ -->
+<section class="band"><div class="wrap">
+  <h2 class="h" style="text-align:center">Questions</h2>
+  <div class="faq">
+    <div class="q"><h3>What is in a Norolax plaster? <span>−</span></h3><p>Eucommia bark, stretch-sinew grass, teasel root, nine-dragon vine, notoginseng, dragon's blood, Xu Changqing herb and five-fragrance blood vine, with borneol, camphor and menthol, on indigo flower cloth. Camphor and menthol are the active ingredients.</p></div>
+    <div class="q"><h3>How long do I wear it? <span>+</span></h3></div>
+    <div class="q"><h3>Where is it made? <span>+</span></h3></div>
+    <div class="q"><h3>Who should not use it? <span>+</span></h3></div>
+    <div class="q"><h3>What if it does not help me? <span>+</span></h3></div>
+  </div>
+</div></section>
+
+<footer class="foot"><div class="wrap">
+  <div class="cols">
+    <div><img src="../../assets/brand/logo/norolax-logo-reversed.svg" alt="Norolax · Traditional Chinese Medicine" style="height:44px;width:auto;max-width:100%"><p style="opacity:.85;margin:16px 0 0;font-size:15px;max-width:34ch">Ancestral ingredients. Modern medicine. A Miao herbal formula from Guizhou, made by Norolax.</p></div>
+    <div><h4>Shop</h4><a href="#">Back plaster</a><a href="#">Neck plaster</a><a href="#">Bundles</a></div>
+    <div><h4>The story</h4><a href="#">The Miao</a><a href="#">The eleven herbs</a><a href="#">How to wear it</a></div>
+    <div><h4>Help</h4><a href="#">Track my order</a><a href="#">The Norolax Promise</a><a href="#">Contact</a></div>
+  </div>
+  <p class="legal">For the temporary relief of minor aches and pains of muscles and joints. For external use only. Read the Drug Facts label and use only as directed. Stop use and ask a doctor if redness or irritation develops. Made in China.</p>
+</div></footer>
+
+</body>
+</html>

@@ -1,0 +1,9 @@
+assets/web/hero/hero-composition.png
+shots/
+node_modules/
+assets/web/hero/placement-map-thumb.png
+# never published: the kit's moodboard (third-party images, "do not publish") and scraped persona sources (third-party comments)
+reference/moodboard-do-not-publish/
+reference/persona-sources/
+# test build output
+site/_test-toggles.html

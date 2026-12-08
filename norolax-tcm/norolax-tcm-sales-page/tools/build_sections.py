@@ -1,0 +1,242 @@
+#!/usr/bin/env python3
+"""build_sections.py: assemble site/sections/*.html into site/index.html.
+
+- Sections are included in filename order (00-header, 01-05-first-screen, 06-problem ... 20-customer-service, 99-footer).
+- Steps switched off in config.toggles are skipped entirely (18-reviews -> reviews_wall).
+- Real-only blocks inside a step: wrap them in <template data-toggle="name">. The block is unwrapped when
+  config.toggles[name] is true and removed from the build when it is false (never hidden with CSS).
+  data-toggle="cutoff" follows urgency.cutoff_enabled; data-toggle="offer_end" follows urgency.offer_end_date;
+  data-toggle="gifts" follows offer.gifts; data-toggle="scarcity_<mode>" renders only for that scarcity.mode.
+- Loops: a small Mustache subset. {{#packs}}...{{/packs}} repeats for each pack, {{#herbs}} / {{#cooling}} for the
+  ingredients; {{#key}}...{{/key}} also renders once when a value is truthy, {{^key}}...{{/key}} when it is falsy;
+  {{key}} prints an HTML-escaped value from the current item, then from the config (dotted names allowed).
+- Then {key} placeholders are replaced from the flattened config (e.g. {product_name}, {guarantee_name}, {price_1}).
+- CSS ships as one file, site/page.bundle.css (self-hosted fonts from tools/make_fonts.py + tokens + components + page).
+- window.NX_CONFIG (public offer data only: product, currency, default pack, packs) and window.NX_INGREDIENTS are
+  injected as JSON for page.js. The full config holds internal notes (needs_confirmation, unconfirmed lines,
+  report numbers) and is never shipped to the browser.
+
+Run: python3 tools/build_sections.py            (writes site/index.html)
+     python3 tools/build_sections.py --config other.json --out site/other.html"""
+import glob, html, json, os, re, sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+SITE = os.path.join(ROOT, 'site')
+
+
+def arg(name, default):
+    return sys.argv[sys.argv.index(name) + 1] if name in sys.argv else default
+
+
+CFG_PATH = arg('--config', os.path.join(ROOT, 'config', 'page.config.json'))
+OUT_PATH = arg('--out', os.path.join(SITE, 'index.html'))
+cfg = json.load(open(CFG_PATH, encoding='utf-8'))
+ingredients = json.load(open(os.path.join(ROOT, 'config', 'ingredients.json'), encoding='utf-8'))
+TOGGLED = {'18-reviews': 'reviews_wall'}
+NUMERALS = '一二三四五六七八九十'
+
+
+# ---------- flattened {placeholders} ----------
+flat = {}
+def walk(d):
+    for k, v in d.items():
+        if isinstance(v, dict):
+            walk(v)
+        elif not isinstance(v, list) and v is not None and not k.startswith('_'):
+            flat[k] = str(v)
+walk(cfg)
+for i, pk in enumerate(cfg['offer']['packs'], 1):
+    flat[f'price_{i}'] = pk['price']
+    flat[f'per_day_{i}'] = pk['per_day']
+    flat[f'per_day_value_{i}'] = re.sub(r'\s*a day$', '', pk['per_day'])   # "$3.45" for copy that already says "a day"
+    if pk.get('compare_at'):
+        flat[f'compare_{i}'] = pk['compare_at']
+if not cfg['urgency'].get('cutoff_enabled'):
+    flat['urgency_cutoff_line'] = ''
+if not cfg['urgency'].get('offer_end_date'):
+    flat['offer_end_line'] = ''
+sel = next(p for p in cfg['offer']['packs'] if p['id'] == cfg['offer']['default_pack'])
+flat['selected_price'] = sel['price']
+flat['selected_title'] = None  # filled below
+
+
+# ---------- loop data ----------
+def pack_view(i, pk):
+    n = int(re.match(r'\d+', pk['id']).group(0))
+    title = f"{n} book box" + ('es' if n > 1 else '')
+    return dict(pk, idx=i, n=n, title=title, checked=pk['id'] == cfg['offer']['default_pack'],
+                has_compare=bool(pk.get('compare_at')), has_flag=bool(pk.get('flag')),
+                saving=None)
+
+packs = [pack_view(i, p) for i, p in enumerate(cfg['offer']['packs'], 1)]
+flat['selected_title'] = next(p['title'] for p in packs if p['checked'])
+
+
+def ing_view(i, it, group_index):
+    meaning = it['meaning']
+    active = it['us_label_role'] == 'active'
+    return dict(it, num=NUMERALS[group_index] if group_index < len(NUMERALS) else str(group_index + 1),
+                no=f'{group_index + 1:02d}', active=active,
+                meaning_line=('Active ingredient, ' + meaning[0].lower() + meaning[1:]) if active else meaning,
+                img480=it['images']['charcoal'].replace('assets/herbs/', 'assets/web/herbs/').replace('.webp', '-480.webp'),
+                img320=it['images']['charcoal'].replace('assets/herbs/', 'assets/web/herbs/').replace('.webp', '-320.webp'))
+
+herbs = [ing_view(i, it, n) for n, (i, it) in enumerate([(i, it) for i, it in enumerate(ingredients) if it['group'] == 'herb'])]
+cooling = [ing_view(i, it, n) for n, (i, it) in enumerate([(i, it) for i, it in enumerate(ingredients) if it['group'] == 'cooling'])]
+ctx_root = dict(cfg, packs=packs, herbs=herbs, cooling=cooling, ingredients=ingredients, flat=flat)
+public_cfg = {
+    'product_name': cfg['product']['product_name'],
+    'shopify_handle': cfg['product']['shopify_handle'],
+    'currency': cfg['offer']['currency'],
+    'default_pack': cfg['offer']['default_pack'],
+    'packs': [{'id': p['id'], 'title': p['title'], 'price': p['price'], 'plasters': p['plasters']} for p in packs],
+}
+
+
+# ---------- toggles ----------
+def toggle_on(name):
+    if name == 'cutoff':
+        return bool(cfg['urgency'].get('cutoff_enabled'))
+    if name == 'offer_end':
+        return bool(cfg['urgency'].get('offer_end_date'))
+    if name == 'gifts':
+        return bool(cfg['offer'].get('gifts'))
+    if name.startswith('scarcity_'):
+        return cfg['scarcity'].get('mode') == name[len('scarcity_'):]
+    if name.startswith('verify'):
+        return False                              # [VERIFY] lines stay off until Zed confirms
+    return bool(cfg['toggles'].get(name, False))
+
+
+TEMPLATE_RE = re.compile(r'<template data-toggle="([a-z_0-9]+)">(.*?)</template>', re.S)
+def apply_toggles(text):
+    while True:
+        new = TEMPLATE_RE.sub(lambda m: m.group(2) if toggle_on(m.group(1)) else '', text)
+        if new == text:
+            return text
+        text = new
+
+
+# ---------- mustache subset ----------
+def lookup(stack, name):
+    if name == '.':
+        top = stack[-1]
+        return top['.'] if isinstance(top, dict) and '.' in top else top
+    for scope in reversed(stack):
+        cur, ok = scope, True
+        for part in name.split('.'):
+            if isinstance(cur, dict) and part in cur:
+                cur = cur[part]
+            else:
+                ok = False
+                break
+        if ok:
+            return cur
+    return None
+
+
+SECTION_RE = re.compile(r'\{\{([#^])([\w.]+)\}\}(.*?)\{\{/\2\}\}', re.S)
+VAR_RE = re.compile(r'\{\{\{?([\w.]+)\}?\}\}')
+def render(text, stack):
+    def sec(m):
+        kind, name, inner = m.groups()
+        val = lookup(stack, name)
+        if kind == '^':
+            return render(inner, stack) if not val else ''
+        if isinstance(val, list):
+            return ''.join(render(inner, stack + [item if isinstance(item, dict) else {'.': item}]) for item in val)
+        if val:
+            return render(inner, stack + [val] if isinstance(val, dict) else stack)
+        return ''
+    text = SECTION_RE.sub(sec, text)
+
+    def var(m):
+        raw = m.group(0).startswith('{{{')
+        val = lookup(stack, m.group(1))
+        if val is None:
+            return m.group(0)
+        if isinstance(val, bool):
+            val = 'true' if val else ''
+        return str(val) if raw else html.escape(str(val), quote=True)
+    return VAR_RE.sub(var, text)
+
+
+# ---------- assets: site/assets -> ../assets, site/design -> ../design ----------
+for name in ('assets', 'design'):
+    link = os.path.join(SITE, name)
+    if not os.path.exists(link):
+        try:
+            os.symlink(os.path.join('..', name), link)
+        except OSError:
+            import shutil; shutil.copytree(os.path.join(ROOT, name), link)
+
+
+# ---------- assemble ----------
+parts = []
+for f in sorted(glob.glob(os.path.join(SITE, 'sections', '*.html'))):
+    name = os.path.basename(f)[:-5]
+    if name in TOGGLED and not cfg['toggles'].get(TOGGLED[name], False):
+        print('skip', name, '(toggle', TOGGLED[name] + ' is off)')
+        continue
+    parts.append(open(f, encoding='utf-8').read())
+body = '\n'.join(parts)
+body = apply_toggles(body)
+body = render(body, [ctx_root])
+body = re.sub(r'\{([a-z_0-9]+)\}', lambda m: flat.get(m.group(1)) if flat.get(m.group(1)) is not None else m.group(0), body)
+body = re.sub(r'<!--(?!\s*NX).*?-->\n?', '', body, flags=re.S)           # strip authoring comments
+
+# ---------- CSS: one bundle (self-hosted fonts + tokens + components + page), no Google Fonts @import chain ----------
+IMPORT_RE = re.compile(r'@import\s+url\((["\']?).*?\1\)\s*;', re.S)
+def css_bundle():
+    """site/page.bundle.css = assets/fonts/fonts.css + design/tokens.css + design/components.css + site/page.css.
+    The design files stay the source of truth; only their Google Fonts @import lines are dropped, because
+    tools/make_fonts.py self-hosts the same families as subset WOFF2 (one request instead of a blocking chain)."""
+    fonts_path = os.path.join(ROOT, 'assets', 'fonts', 'fonts.css')
+    read = lambda *pp: open(os.path.join(ROOT, *pp), encoding='utf-8').read()
+    parts = ['/* Generated by tools/build_sections.py from assets/fonts/fonts.css, design/tokens.css, design/components.css '
+             'and site/page.css. Edit those, then rebuild. */']
+    preload = []
+    if os.path.exists(fonts_path):
+        parts.append(read('assets', 'fonts', 'fonts.css').replace("url('nx-", "url('assets/fonts/nx-"))
+        faces = json.load(open(os.path.join(ROOT, 'assets', 'fonts', 'fonts.json'), encoding='utf-8'))['faces']
+        for fam in ('Cormorant Garamond', 'Source Serif 4'):          # headline and body: the first-screen fonts
+            f = next((x for x in faces if x['family'] == fam and x['style'] == 'normal' and x['subset'] == 'latin'), None)
+            if f and f['file'] not in preload:
+                preload.append(f['file'])
+        google = ''
+    else:
+        print('note: assets/fonts/fonts.css missing (run tools/make_fonts.py); falling back to Google Fonts')
+        google = IMPORT_RE.search(read('design', 'tokens.css')).group(0)
+        parts.append(google)
+    parts += [IMPORT_RE.sub('', read('design', 'tokens.css')), IMPORT_RE.sub('', read('design', 'components.css')), read('site', 'page.css')]
+    open(os.path.join(SITE, 'page.bundle.css'), 'w', encoding='utf-8').write('\n'.join(parts))
+    return ''.join(f'<link rel="preload" as="font" type="font/woff2" href="assets/fonts/{f}" crossorigin>\n' for f in preload)
+
+font_preloads = css_bundle()
+seo = cfg['seo']
+head = f'''<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{html.escape(seo['title'])}</title>
+<meta name="description" content="{html.escape(seo['description'], quote=True)}">
+<meta name="robots" content="{seo.get('robots', 'index,follow')}">
+<meta name="theme-color" content="#1F3552">
+<meta property="og:type" content="product">
+<meta property="og:title" content="{html.escape(seo['title'], quote=True)}">
+<meta property="og:description" content="{html.escape(seo['description'], quote=True)}">
+<meta property="og:image" content="assets/web/hero/hero-composition-1240.webp">
+<link rel="icon" href="assets/brand/logo/png/favicon.ico">
+<link rel="apple-touch-icon" href="assets/brand/logo/png/norolax-seal-180.png">
+<link rel="preload" as="image" href="assets/web/hero/hero-composition-1240.webp" imagesrcset="assets/web/hero/hero-composition-620.webp 620w, assets/web/hero/hero-composition-860.webp 860w, assets/web/hero/hero-composition-1240.webp 1240w" imagesizes="(min-width: 1024px) 640px, 100vw" fetchpriority="high">
+{font_preloads}<link rel="stylesheet" href="page.bundle.css">
+<script>document.documentElement.classList.add('js');window.NX_CONFIG={json.dumps(public_cfg, ensure_ascii=False)};window.NX_INGREDIENTS={json.dumps(ingredients, ensure_ascii=False)};</script>
+</head>
+<body>
+'''
+out = head + body + '\n<script src="page.js" defer></script>\n</body>\n</html>\n'
+open(OUT_PATH, 'w', encoding='utf-8').write(out)
+left = sorted(set(re.findall(r'\{\{?[#^/]?[a-z_0-9.]+\}?\}', body)))
+print('wrote', os.path.relpath(OUT_PATH, ROOT), len(out), 'bytes', '| unresolved:', left or 'none')

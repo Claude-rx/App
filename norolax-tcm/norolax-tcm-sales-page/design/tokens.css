@@ -1,0 +1,76 @@
+/* Norolax · Traditional Chinese Medicine line · design tokens (8 Dec 2026)
+   One source of truth for colour, type, spacing, radius and shadow.
+   Two layers: the ANCESTRAL layer (print, paper, ink, cinnabar) carries the story;
+   the MODERN layer (celadon, mono type, ruler) carries facts, specs and the "Now" side.
+   Names match design/components.css (mf- classes), so both files work together. */
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Noto+Serif+SC:wght@600;900&family=Ma+Shan+Zheng&family=IBM+Plex+Mono:wght@500;600&display=swap');
+
+:root, [data-theme="paper"] {
+  /* ground */
+  --paper: #FBF6EA;          /* page ground: warm rice paper */
+  --paper-raised: #FFFDF7;   /* cards, buy box, slips */
+  --paper-deep: #F2EBDA;     /* alternating sections */
+  --line: #D8CDB2;           /* hairlines, double rules */
+  --line-strong: #8C7B5E;    /* control borders (3:1) */
+
+  /* ink */
+  --ink: #2F2C24;            /* body text 12.9:1 on paper */
+  --ink-muted: #5E5546;      /* captions, pinyin, meta (6.8:1) */
+  --print: #37342A;          /* engravings, calligraphy, print rules */
+
+  /* accents */
+  --cinnabar: #A3261C;       /* seal red: seal, ONE primary button per screen, prices */
+  --on-cinnabar: #FBF4E8;
+  --cinnabar-text: #A3261C;
+  --khaki: #BFB392;          /* the mountain, carved leaves (decor only, never text) */
+  --gold: #C9AE74;           /* small rules on dark grounds only */
+
+  /* deep grounds */
+  --indigo: #1F3552;         /* Miao indigo: announcement bar, footer, the cloth, story bands */
+  --indigo-deep: #142338;
+  --on-indigo: #F1E8D6;
+  --walnut: #3A2A1F;         /* dark wood: story band, film sections */
+  --on-walnut: #F1E8D6;
+  --moss: #4A5733;           /* positive ticks on paper */
+
+  /* modern layer ("Now") */
+  --celadon: #E3EBE4;        /* 青瓷 porcelain glaze: the "Now" panel, spec cards */
+  --celadon-line: #B9C9BE;
+  --on-celadon: #1F3552;     /* indigo text on celadon (10:1) */
+
+  /* legacy names used by components.css */
+  --art-mat: #FBF6EA;
+  --wash: #B9BE8F;
+  --silver: #B9B6AE;
+  --thread: #B4AE3C;
+  --focus-ring: #1F3552;
+
+  /* type */
+  --font-logo: "Cinzel", "Cormorant Garamond", Georgia, serif;          /* logo + small-caps labels only */
+  --font-display: "Cormorant Garamond", "Noto Serif SC", Georgia, serif; /* headlines */
+  --font-text: "Source Serif 4", "Noto Serif SC", Georgia, serif;        /* body: 19px on sales pages */
+  --font-cn: "Noto Serif SC", "Songti SC", serif;                        /* Chinese text; 900 for the big saying */
+  --font-brush: "Ma Shan Zheng", "Noto Serif SC", serif;                 /* 1 to 4 brush characters only */
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;                 /* specs, rulers, the modern layer */
+
+  /* spacing (4-pt scale) */
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 24px;
+  --space-6: 32px; --space-7: 48px; --space-8: 72px; --space-9: 112px;
+
+  /* radius: paper is square */
+  --radius-none: 0px; --radius-s: 3px; --radius-m: 8px; --radius-pill: 999px;
+
+  /* shadow: paper on a table */
+  --shadow-paper: 0 1px 0 rgba(30,26,22,.08), 0 10px 24px -14px rgba(30,26,22,.45);
+  --shadow-stamp: inset 0 -3px 0 rgba(0,0,0,.22);
+  --shadow-cta: 0 4px 0 #6E150F, 0 10px 22px rgba(163,38,28,.28);
+
+  /* layout */
+  --container: 1200px;
+  --gutter: 16px;
+}
+
+/* Base used by the reference page; keep or replace in the build */
+html { -webkit-text-size-adjust: 100%; }
+body { background: var(--paper); color: var(--ink); font-family: var(--font-text); font-size: 17px; line-height: 1.6; }

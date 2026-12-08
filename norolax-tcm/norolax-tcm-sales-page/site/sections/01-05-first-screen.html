@@ -1,0 +1,83 @@
+<!-- Steps 1 to 5: the first screen, inside the print frame (2.4 px cinnabar rules inset 31 px, fret corners). -->
+<section class="atf" aria-label="Norolax Herbal Back Plaster">
+  <img class="atf__leaves" src="assets/print/leaves-1440x900.svg" alt="">
+  <span class="frame frame--t"></span><span class="frame frame--b"></span><span class="frame frame--l"></span><span class="frame frame--r"></span>
+  <img class="fc fc--tl" src="assets/print/fret-corner.svg" alt=""><img class="fc fc--tr" src="assets/print/fret-corner.svg" alt=""><img class="fc fc--bl" src="assets/print/fret-corner.svg" alt=""><img class="fc fc--br" src="assets/print/fret-corner.svg" alt="">
+  <div class="wrap atf__grid">
+
+    <!-- 1 · Hero image or GIF -->
+    <div class="atf__hero" data-section="01-hero" id="hero">
+      <figure class="gal">
+        <div class="gal__main">
+          <template data-toggle="hero_video">
+          <video class="gal__video" autoplay muted loop playsinline poster="assets/web/hero/hero-composition-1240.webp" aria-label="Hands pressing a Norolax indigo herbal plaster across a lower back.">
+            <source src="assets/video/hero.webm" type="video/webm">
+            <source src="assets/video/hero.mp4" type="video/mp4">
+          </video>
+          </template>
+          <img class="gal__img" id="gal-img" src="assets/web/hero/hero-composition-1240.webp" srcset="assets/web/hero/hero-composition-620.webp 620w, assets/web/hero/hero-composition-860.webp 860w, assets/web/hero/hero-composition-1240.webp 1240w" sizes="(min-width: 1024px) 640px, 100vw" width="1240" height="840" alt="The Norolax book box and pouch" fetchpriority="high" decoding="async">
+          <span class="gal__chip">11 MIAO BOTANICALS · WORN 24 HOURS</span>
+        </div>
+        <div class="gal__thumbs" role="group" aria-label="Product images">
+          <!-- The first thumbnail is the plaster on the back once Zed's photo exists (docs/06 shot 1). -->
+          <button type="button" class="gal__thumb is-on" aria-pressed="true" data-src="assets/web/hero/hero-composition-1240.webp" data-srcset="assets/web/hero/hero-composition-620.webp 620w, assets/web/hero/hero-composition-860.webp 860w, assets/web/hero/hero-composition-1240.webp 1240w" data-alt="The Norolax book box and pouch" data-fit="cover"><img src="assets/web/hero/hero-composition-240.webp" alt="The Norolax book box and pouch" width="240" height="163" loading="lazy"></button>
+          <button type="button" class="gal__thumb" aria-pressed="false" data-src="assets/web/hero/botanicals-plate-900.webp" data-alt="The eleven botanicals, engraved" data-fit="contain"><img src="assets/web/hero/botanicals-plate-300.webp" alt="The eleven botanicals, engraved" width="300" height="400" loading="lazy"></button>
+          <button type="button" class="gal__thumb" aria-pressed="false" data-src="assets/patterns/flower-cloth-swatch.svg" data-alt="The indigo flower cloth" data-fit="cover"><img src="assets/patterns/flower-cloth-swatch.svg" alt="The indigo flower cloth" width="160" height="100" loading="lazy"></button>
+          <button type="button" class="gal__thumb" aria-pressed="false" data-src="assets/scenes/placement-map.svg" data-alt="Where the plaster goes" data-fit="contain"><img src="assets/web/hero/placement-map-240.webp" alt="Where the plaster goes" width="240" height="304" loading="lazy"></button>
+        </div>
+      </figure>
+    </div>
+
+    <!-- 2 · Headline -->
+    <div class="atf__head" data-section="02-headline" id="headline">
+      <p class="persona">Can't sit, can't sleep, tired of pills?</p>
+      <p class="eyebrow">TRADITIONAL CHINESE MEDICINE · <span lang="zh-Hans">祖传</span> PASSED DOWN, NEVER WRITTEN DOWN</p>
+      <h1 class="h1">The old Miao secret for a back that aches all day. You wear it. You don't swallow it.</h1>
+    </div>
+
+    <!-- 3 · Summary -->
+    <div class="atf__sum" data-section="03-summary" id="summary">
+      <p class="lede">In the mountains of Guizhou, Miao healers treated the body from the outside, with herbs on the skin, and passed the know-how down by memory, not by book. Norolax puts their eleven-botanical formula into a modern plaster: the cool of menthol, then a gentle warmth, right where your back aches, worn up to 24 hours.</p>
+    </div>
+
+    <!-- 4 · Key benefits with guarantee -->
+    <div class="atf__ben" data-section="04-benefits" id="benefits">
+      <ul class="checks">
+        <li><span><b>Right where it aches.</b> Camphor and menthol: cool first, then a gentle warmth</span></li>
+        <li><span><b>All day, all night.</b> Worn up to 24 hours: at your desk, behind the wheel, in bed</span></li>
+        <li><span><b>Nothing to swallow.</b> Nothing to plug in. No stretches on the floor</span></li>
+        <li><span><b>Every ingredient named.</b> Eleven botanicals from a Miao formula, made in Guizhou</span></li>
+      </ul>
+      <p class="promise-line"><img src="assets/brand/logo/norolax-seal.svg" alt="" width="40" height="40"><span><b>{guarantee_name}.</b> Judge it on your own back, or your money back.</span></p>
+    </div>
+
+    <!-- 5 · Call to action with offer: the ONLY buy button on the page -->
+    <div class="atf__offer buy" data-section="05-cta-offer" id="buy">
+      <form class="buy__form" id="buy-form" action="/cart/add" method="post" novalidate>
+        <fieldset class="packs" id="packs-5">
+          <legend class="mono buy__legend">CHOOSE YOUR BOOK BOX</legend>
+          <div class="packs__row">
+          {{#packs}}
+          <label class="pack{{#checked}} is-on{{/checked}}" data-pack="{{id}}">
+            <input class="pack__radio" type="radio" name="pack" value="{{id}}" data-price="{{price}}" data-title="{{title}}"{{#checked}} checked{{/checked}}>
+            {{#has_flag}}<span class="pack__flag">{{flag}}</span>{{/has_flag}}
+            <span class="pack__title">{{title}}</span>
+            <span class="pack__lines">{{#lines}}<span>{{.}}</span>{{/lines}}</span>
+            <span class="pack__per">{{per_day}}</span>
+            <span class="pack__price"><span class="pack__now">{{price}}</span>{{#has_compare}}<s class="pack__was"><span class="vh">Bought as single boxes: </span>{{compare_at}}</s>{{/has_compare}}</span>
+          </label>
+          {{/packs}}
+          </div>
+        </fieldset>
+        <button class="mf-btn buy__atc" id="atc" type="submit" data-cta="primary">Add to cart · <span data-bind="price">{selected_price}</span></button>
+        <p class="buy__note" id="buy-note" role="status" aria-live="polite"></p>
+        <div class="buy__foot">
+        <p class="buy__under"><template data-toggle="cutoff"><span>{urgency_cutoff_line}</span><span aria-hidden="true"> · </span></template><span>{shipping_line}</span></p>
+        <div class="buy__pay" aria-label="Payment methods"><span>VISA</span><span>Mastercard</span><span>PayPal</span><span>Apple Pay</span></div>
+        </div>
+        <p class="mono buy__trust">MADE IN GUIZHOU <i>·</i> DRUG FACTS ON EVERY BOX <i>·</i> {guarantee_name_caps}</p>
+      </form>
+    </div>
+
+  </div>
+</section>

@@ -1,0 +1,40 @@
+<!-- 16 · Irresistible offer with honest urgency. Pack cards mirror step 5 (no buttons here: the sticky bar is on screen). -->
+<section class="band offer" data-section="16-offer" id="offer">
+  <div class="wrap offer__grid">
+    <figure class="offer__art">
+      <img src="assets/web/hero/hero-composition-1240.webp" srcset="assets/web/hero/hero-composition-620.webp 620w, assets/web/hero/hero-composition-1240.webp 1240w" sizes="(min-width: 1024px) 560px, 100vw" alt="The Norolax book box and pouch" width="1240" height="840" loading="lazy" decoding="async">
+    </figure>
+    <div>
+      <h2 class="h2">Open the book</h2>
+      <p class="lede">Each box opens like an old thread-bound Chinese book: the story inside the cover, the plasters on the right.</p>
+      <div class="stack-v plate">
+        <h3 class="h3">What's inside the book box</h3>
+        <ul class="stack-v__list">
+          <li>{plasters_per_box} Norolax herbal plasters, 17 × 25 cm</li>
+          <template data-toggle="verify_unwritten_book"><li>The Unwritten Book: the story, the eleven herbs and how to wear them, on a folded rice-paper leaflet</li></template>
+          <template data-toggle="verify_placement_card"><li>The placement card</li></template>
+          <template data-toggle="gifts"><li>{gift_lines}</li></template>
+        </ul>
+      </div>
+      <p class="anchor">One massage, one chiropractor visit, a heating pad that ties you to a chair, a month of pills. Or a plaster that stays on the spot that aches, for about {per_day_value_2} a day.</p>
+      <fieldset class="packs packs--mirror" id="packs-16">
+        <legend class="mono buy__legend">CHOOSE YOUR BOOK BOX</legend>
+        <div class="packs__row">
+        {{#packs}}
+        <label class="pack{{#checked}} is-on{{/checked}}" data-pack="{{id}}">
+          <input class="pack__radio" type="radio" name="pack-16" value="{{id}}" data-price="{{price}}" data-title="{{title}}"{{#checked}} checked{{/checked}}>
+          {{#has_flag}}<span class="pack__flag">{{flag}}</span>{{/has_flag}}
+          <span class="pack__title">{{title}}</span>
+          <span class="pack__lines">{{#lines}}<span>{{.}}</span>{{/lines}}</span>
+          <span class="pack__per">{{per_day}}</span>
+          <span class="pack__price"><span class="pack__now">{{price}}</span>{{#has_compare}}<s class="pack__was"><span class="vh">Bought as single boxes: </span>{{compare_at}}</s>{{/has_compare}}</span>
+        </label>
+        {{/packs}}
+        </div>
+      </fieldset>
+      <p class="vh" aria-live="polite" data-bind-sr>{selected_title}, {selected_price}</p>
+      <template data-toggle="cutoff"><p class="urgency">{urgency_cutoff_line}</p></template>
+      <template data-toggle="offer_end"><p class="urgency">{offer_end_line}</p></template>
+    </div>
+  </div>
+</section>

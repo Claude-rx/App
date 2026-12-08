@@ -1,0 +1,56 @@
+# 08 · Claims and compliance
+
+Working rules for the team, not legal advice. A US regulatory consultant confirms the label and the claims before launch.
+
+## What the product is in the US
+
+- A plaster sold to relieve pain is an **over-the-counter (OTC) drug**, under the FDA's external analgesic monograph (M017).
+- Its active ingredients can only be ones the monograph allows, at the strengths it allows. In this formula those are **camphor** and **menthol**. The eight herbs and borneol are **inactive** ingredients on the US label.
+- Before selling: the maker and the US labeler need FDA establishment registration; the product needs a drug listing (NDC); the box and each pouch need the Drug Facts label, net quantity, the US distributor's name and address, "Made in China", lot number and expiry date.
+- The Chinese filing (贵州健字号) is not valid in the US and never appears as a claim.
+- **Open with the supplier:** exact camphor, menthol and borneol percentages, full ingredient list with amounts, certificate of analysis, stability data, FDA registration status. Until then, `{camphor_pct}` and `{menthol_pct}` stay placeholders and the Drug Facts panel stays a placeholder box.
+
+## The claim we make
+
+> For the temporary relief of minor aches and pains of muscles and joints.
+
+Allowed around it: "temporary relief of minor back aches", "cool then warm", "worn up to 24 hours", "no heat needed", "eleven botanicals", the heritage facts in docs/09, what people feel (the cool of menthol, the warmth after).
+
+## Never, anywhere on the page or in alt text
+
+- cure, heal (as a verb about the product), fix, repair, rebuild, reverse, restore, permanent, "never again", detox
+- a disease as a target: sciatica, arthritis, osteoarthritis, herniated or slipped disc, stenosis, fibromyalgia, neuropathy
+- "FDA approved", "FDA cleared", "doctor approved", "clinically proven", "recommended by doctors"
+- any statistic we cannot source ("9 out of 10", "95 percent feel relief")
+- that Chinese elders never get back pain, that this is the exact ancient or imperial recipe, that emperors, millionaires or celebrities used it
+- that grandmothers make each plaster by hand, or that the maker is "licensed", "GMP" or "FDA registered" before Zed has the documents
+- that the "secret" is a hidden ingredient (we print all eleven), or that this exact formula is thousands of years old (the tradition is believed to be; say so)
+- an invented doctor or narrator who "discovered" or "rebuilt" the formula (step 10 narrator block is real-only)
+- invented reviews, ratings, review counts, doctors, testimonials, before/after photos; AI people presented as real customers
+- fake scarcity or urgency: countdowns, resetting deadlines, invented "only X left", "selling out", "price goes up tonight". Steps 16 and 17 use only a real shipping cutoff, a real end date, real Shopify inventory or a true restock time (docs/02)
+- telling people to stop or skip their medicine or their doctor
+- em dashes and en dashes (house style)
+
+The honest negatives are allowed and wanted ("Relief is temporary", "This will not change your spine", "We can't promise that, and we won't").
+
+## Required on the page
+
+- The red-flag line in steps 10 (honest limit), 14 (usage) and 19 (FAQ).
+- The use line in the footer and under the buy box.
+- "Model" on any photo of a person who is not a verified customer. "Dramatization" on any acted story.
+- Any payment or free product given to a reviewer or practitioner disclosed next to their words.
+
+## Safety words (draft, replace with the final label)
+
+Do not use on wounds or damaged, broken or irritated skin. Do not use with a heating pad. Do not bandage tightly. Avoid contact with the eyes. Stop use and get medical help right away if you have pain, swelling or blistering where it was applied. Stop use and ask a doctor if redness or irritation develops, or if pain gets worse or lasts more than 7 days. Ask a doctor before use if pregnant or breastfeeding, or for children under 12. Keep out of reach of children.
+
+Why these lines matter: on 13 Sep 2012 the FDA warned about rare cases of serious (first- to third-degree) chemical burns where OTC muscle and joint pain relievers containing menthol, methyl salicylate or capsaicin were applied, and advised anyone with pain, swelling or blistering of the skin there to stop using the product and seek medical attention immediately. "Do not use with a heating pad" and "do not bandage tightly" are standard external-analgesic label warnings; keep them visible. Source: FDA Drug Safety Communication, 13 Sep 2012 (copy at drugs.com).
+
+## Persona-specific limits (from docs/07)
+
+The research behind the persona is about sciatica: nerve pain down the leg, often from a disc. This plaster is not for that, and the page never says it is. It speaks to their **situations** (sitting, driving, nights, flare days, tired of pills) and stays inside the claim above.
+
+## Platform notes
+
+- Meta and Google: no before/after bodies, no "you" + health condition phrasing in ads ("Do you have back pain?" in ads can be rejected), no implied knowledge of a condition. The page can use the persona pill; ads should phrase it as a situation.
+- Shopify: native checkout only.

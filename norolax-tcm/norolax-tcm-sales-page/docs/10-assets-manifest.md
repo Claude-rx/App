@@ -1,0 +1,153 @@
+# 10 · Assets manifest
+
+Every file in `assets/`, what it is for, and its size. Paths are relative to the kit root. Herbs are transparent WebP; SVGs can be inlined or used as `<img>`.
+
+## `assets/brand/logo/`
+
+Logo set (Proposal 01). Header, footer, sticky bar, favicon. Never edit.
+
+| File | Size | Dimensions |
+| --- | --- | --- |
+| `norolax-logo-reversed.svg` | 75 KB | viewBox 1005.3 × 220 |
+| `norolax-logo-stacked.svg` | 80 KB | viewBox 596.2 × 366 |
+| `norolax-logo.svg` | 75 KB | viewBox 1005.3 × 220 |
+| `norolax-seal.svg` | 13 KB | viewBox 400 × 400 |
+| `png/favicon.ico` | 17 KB | 64 × 64 |
+| `png/norolax-logo-2400w.png` | 154 KB | 2400 × 525 |
+| `png/norolax-logo-600w.png` | 30 KB | 600 × 131 |
+| `png/norolax-logo-reversed-2400w.png` | 154 KB | 2400 × 525 |
+| `png/norolax-logo-reversed-600w.png` | 30 KB | 600 × 131 |
+| `png/norolax-logo-stacked-2400w.png` | 264 KB | 2400 × 1473 |
+| `png/norolax-seal-16.png` | 1 KB | 16 × 16 |
+| `png/norolax-seal-180.png` | 27 KB | 180 × 180 |
+| `png/norolax-seal-32.png` | 3 KB | 32 × 32 |
+| `png/norolax-seal-512.png` | 85 KB | 512 × 512 |
+| `png/norolax-seal-600w.png` | 66 KB | 600 × 600 |
+
+## `assets/brand/proposals/`
+
+The four logo proposals, reference only.
+
+| File | Size | Dimensions |
+| --- | --- | --- |
+| `p1-icon.svg` | 13 KB | viewBox 400 × 400 |
+| `p1-seal-house-reversed.svg` | 75 KB | viewBox 1005.3 × 220 |
+| `p1-seal-house-stacked.svg` | 80 KB | viewBox 596.2 × 366 |
+| `p1-seal-house.svg` | 75 KB | viewBox 1005.3 × 220 |
+| `p2-icon.svg` | 14 KB | viewBox 400 × 400 |
+| `p2-signboard-reversed.svg` | 81 KB | viewBox 820 × 282 |
+| `p2-signboard.svg` | 81 KB | viewBox 820 × 282 |
+| `p3-emblem.svg` | 311 KB | viewBox 320 × 320 |
+| `p3-herb-emblem-reversed.svg` | 380 KB | viewBox 932.4 × 320 |
+| `p3-herb-emblem.svg` | 363 KB | viewBox 932.4 × 320 |
+| `p3-icon.svg` | 241 KB | viewBox 400 × 400 |
+| `p4-icon.svg` | 21 KB | viewBox 400 × 400 |
+| `p4-medicine-drawer-reversed.svg` | 83 KB | viewBox 785.4 × 220 |
+| `p4-medicine-drawer.svg` | 83 KB | viewBox 785.4 × 220 |
+
+## `assets/herbs/`
+
+Engraved herbs: charcoal on paper (default), indigo, cream on dark. Steps 10c (xuejie), 10d (grid), 13 (both sides).
+
+| File | Size | Dimensions |
+| --- | --- | --- |
+| `herb-bingpian-charcoal.webp` | 251 KB | 800 × 800 |
+| `herb-bingpian-cream.webp` | 251 KB | 800 × 800 |
+| `herb-bingpian-indigo.webp` | 253 KB | 800 × 800 |
+| `herb-bohenao-charcoal.webp` | 207 KB | 800 × 800 |
+| `herb-bohenao-cream.webp` | 209 KB | 800 × 800 |
+| `herb-bohenao-indigo.webp` | 209 KB | 800 × 800 |
+| `herb-duzhong-charcoal.webp` | 250 KB | 800 × 800 |
+| `herb-duzhong-cream.webp` | 253 KB | 800 × 800 |
+| `herb-duzhong-indigo.webp` | 251 KB | 800 × 800 |
+| `herb-jiulongteng-charcoal.webp` | 224 KB | 800 × 800 |
+| `herb-jiulongteng-cream.webp` | 225 KB | 800 × 800 |
+| `herb-jiulongteng-indigo.webp` | 225 KB | 800 × 800 |
+| `herb-sanqi-charcoal.webp` | 223 KB | 800 × 800 |
+| `herb-sanqi-cream.webp` | 223 KB | 800 × 800 |
+| `herb-sanqi-indigo.webp` | 223 KB | 800 × 800 |
+| `herb-shenjincao-charcoal.webp` | 138 KB | 800 × 800 |
+| `herb-shenjincao-cream.webp` | 137 KB | 800 × 800 |
+| `herb-shenjincao-indigo.webp` | 139 KB | 800 × 800 |
+| `herb-wuxiang-charcoal.webp` | 263 KB | 800 × 800 |
+| `herb-wuxiang-cream.webp` | 264 KB | 800 × 800 |
+| `herb-wuxiang-indigo.webp` | 264 KB | 800 × 800 |
+| `herb-xuchangqing-charcoal.webp` | 107 KB | 800 × 800 |
+| `herb-xuchangqing-cream.webp` | 106 KB | 800 × 800 |
+| `herb-xuchangqing-indigo.webp` | 108 KB | 800 × 800 |
+| `herb-xuduan-charcoal.webp` | 218 KB | 800 × 800 |
+| `herb-xuduan-cream.webp` | 218 KB | 800 × 800 |
+| `herb-xuduan-indigo.webp` | 219 KB | 800 × 800 |
+| `herb-xuejie-charcoal.webp` | 245 KB | 800 × 800 |
+| `herb-xuejie-cream.webp` | 246 KB | 800 × 800 |
+| `herb-xuejie-indigo.webp` | 246 KB | 800 × 800 |
+| `herb-zhangnao-charcoal.webp` | 216 KB | 800 × 800 |
+| `herb-zhangnao-cream.webp` | 217 KB | 800 × 800 |
+| `herb-zhangnao-indigo.webp` | 218 KB | 800 × 800 |
+
+## `assets/print/`
+
+Ancestral-layer ornaments: carved leaves (behind the first screen and step 13 only), fret frame and corner (first screen), linocut mountains (step 8a uses the walnut one), print-filter.svg (calligraphy texture in step 13).
+
+| File | Size | Dimensions |
+| --- | --- | --- |
+| `fret-corner.svg` | 0 KB | viewBox 74 × 74 |
+| `fret-frame-1200x1600.svg` | 1 KB | viewBox 1200 × 1600 |
+| `fret-frame-1600x900.svg` | 1 KB | viewBox 1600 × 900 |
+| `leaves-1440x900.svg` | 34 KB | viewBox 1440 × 900 |
+| `leaves-1600x900.svg` | 34 KB | viewBox 1600 × 900 |
+| `print-filter.svg` | 1 KB |  |
+| `print-mountain-walnut.svg` | 115 KB | viewBox 1200 × 640 |
+| `print-mountain.svg` | 115 KB | viewBox 1200 × 640 |
+
+## `assets/patterns/`
+
+Indigo flower cloth (gallery swatch, pouch band, sticky thumb background) and the Miao trim divider (max once per screen).
+
+| File | Size | Dimensions |
+| --- | --- | --- |
+| `flower-cloth-swatch.svg` | 5 KB | viewBox 600 × 360 |
+| `flower-cloth-tile.svg` | 5 KB | viewBox 120 × 120 |
+| `miao-trim-band.svg` | 1 KB | viewBox 960 × 36 |
+| `miao-trim-tile.svg` | 1 KB | viewBox 96 × 36 |
+
+## `assets/scenes/`
+
+placement-map.svg (step 14, step 1 thumbnail). mountain-elders.svg (optional, step 8a).
+
+| File | Size | Dimensions |
+| --- | --- | --- |
+| `mountain-elders.svg` | 107 KB | viewBox 1200 × 640 |
+| `placement-map.svg` | 123 KB | viewBox 600 × 760 |
+
+## `assets/packaging/`
+
+Book box and pouch concept: step 1 media (until the hero video exists), step 10e and the step 16 value stack until real photos arrive.
+
+| File | Size | Dimensions |
+| --- | --- | --- |
+| `norolax-book-box-and-pouch.svg` | 321 KB | viewBox 1100 × 820 |
+
+## `assets/key-visual/`
+
+The key visual (reference for step 13, and for ads and the OG image) and the Eleven Botanicals plate (step 1 thumbnail, step 10d optional).
+
+| File | Size | Dimensions |
+| --- | --- | --- |
+| `norolax-eleven-botanicals-plate-1200x1600.jpg` | 215 KB | 1200 × 1600 |
+| `norolax-key-visual-1600x900.jpg` | 241 KB | 1600 × 900 |
+
+## Not for publishing
+
+`reference/moodboard-do-not-publish/` holds mood images that belong to others. Look, never ship.
+
+## Missing, to be supplied by Zed
+
+- Real product photography (shot list in docs/06).
+- The final Drug Facts label text and artwork.
+- Real reviews with photos (step 18) and a real practitioner or narrator (steps 10 and 12), if any.
+- Payment icons (use the Shopify theme's own).
+
+## Hero video (to be shot)
+
+`assets/video/hero.mp4` + `hero.webm` + `hero-poster.jpg`: 6 to 8 s loop, muted, of hands peeling the liner and pressing the indigo plaster across a lower back (real product, real person labelled "Model"). Under 1.5 MB. Until it exists, step 1 shows the packaging composition (`toggles.hero_video=false`).

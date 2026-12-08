@@ -1,0 +1,134 @@
+<!-- 10 · Explain why your solution is effective: the switch to the PRODUCT. How the whole secret went into one plaster. -->
+<section class="effective" data-section="10-why-effective" id="plaster">
+
+  <!-- 10a · 古方新制, the switch -->
+  <div class="band switch">
+    <div class="wrap switch__in">
+      <img class="switch__seal" src="assets/brand/logo/norolax-seal.svg" alt="" width="72" height="72" loading="lazy">
+      <p class="eyebrow"><span lang="zh-Hans">古方新制</span> · THE OLD FORMULA, NEWLY MADE</p>
+      <h2 class="h2">The whole secret, in one plaster.</h2>
+      <p class="lede">For generations the formula lived in a black paste, cooked down in an iron wok and spread by hand, made on the day for the people of one valley. It never reached a pharmacy, let alone your back. In Qiandongnan, the Miao heartland, the formula was kept whole and the method was made modern. Here is how it fits in one plaster.</p>
+    </div>
+  </div>
+
+  <!-- 10b · The 24-Hour Herb Layer (named mechanism). Further manufacturing claims are [VERIFY] and stay off. -->
+  <div class="band band--deep layer">
+    <div class="wrap layer__grid">
+      <figure class="stack" aria-labelledby="stack-cap">
+        <p class="mono stack__name">THE 24-HOUR HERB LAYER</p>
+        <div class="stack__scene" aria-hidden="true">
+          <div class="stack__sheet stack__sheet--liner"></div>
+          <div class="stack__sheet stack__sheet--herb"></div>
+          <div class="stack__sheet stack__sheet--cloth mf-cloth"></div>
+        </div>
+        <ul class="stack__calls">
+          <li class="stack__call stack__call--liner"><span class="mono">LINER · PEEL AND DISCARD</span></li>
+          <li class="stack__call stack__call--herb"><span class="mono">THE HERB LAYER · ELEVEN BOTANICALS</span></li>
+          <li class="stack__call stack__call--cloth"><span class="mono">INDIGO FLOWER CLOTH · 17 × 25 CM</span></li>
+        </ul>
+        <figcaption class="vh" id="stack-cap">The plaster in three layers: a paper liner you peel and discard, the herb layer of eleven botanicals, and the indigo flower cloth, 17 × 25 cm.</figcaption>
+      </figure>
+      <div>
+        <h3 class="h3 layer__h">The 24-Hour Herb Layer</h3>
+        <ol class="made">
+          <li><i>1</i><div><b>All eleven, kept whole.</b> Eight Miao herbs, with borneol, camphor and menthol: the full formula, nothing left out.</div></li>
+          <li><i>2</i><div><b>Blended into one thick herbal layer.</b> Not a thin film. A layer of herbal paste you can see and smell.</div></li>
+          <li><i>3</i><div><b>Spread across the whole cloth.</b> 17 × 25 cm, edge to edge, wide enough for the whole lower back.</div></li>
+          <li><i>4</i><div><b>On soft indigo flower cloth.</b> The blue and white of Miao villages, made to move with you, worn up to 24 hours.</div></li>
+          <li><i>5</i><div><b>Labelled the modern way.</b> Drug Facts, lot number and expiry date on every box, as US rules require.</div></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <!-- 10c · Then and now -->
+  <div class="band">
+    <div class="wrap">
+      <div class="tn">
+        <div class="tn__then">
+          <p class="mono tn__tag"><span lang="zh-Hans">古</span>THEN · IN THE VILLAGE</p>
+          <img class="tn__art" src="assets/web/herbs/herb-xuejie-charcoal-320.webp" alt="Engraving of dragon's blood resin" width="320" height="320" loading="lazy">
+          <ul>
+            <li>Roots, bark and resin cooked down to a black paste in an iron wok</li>
+            <li>Spread on cloth by the healer, thick or thin by eye</li>
+            <li>Made on the day, for the people of one valley</li>
+            <li>Warm, sticky, and it stains your clothes</li>
+          </ul>
+        </div>
+        <div class="tn__now">
+          <p class="mono tn__tag"><span lang="zh-Hans">今</span>NOW · NOROLAX</p>
+          <img class="tn__seal" src="assets/brand/logo/norolax-seal.svg" alt="" width="56" height="56" loading="lazy">
+          <ul>
+            <li><b>The same eleven botanicals</b> from the Miao formula, every one named</li>
+            <li><b>Camphor and menthol</b> listed as the active ingredients</li>
+            <li><b>17 × 25 cm cloth</b> that covers the whole lower back</li>
+            <li><b>Peel, press, wear up to 24 hours.</b> No cooking, no heat, no mess</li>
+            <li><b>Drug Facts label</b> on every box, as US rules require</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 10d · The secret, revealed: the eleven botanicals (data: config/ingredients.json) -->
+  <div class="band band--raised herbs" id="herbs">
+    <div class="wrap">
+      <div class="mf-title">
+        <p class="mf-title__cn" lang="zh-Hans">古方本草</p>
+        <div>
+          <h2 class="mf-title__h h2">The secret was never a hidden ingredient.</h2>
+          <p class="mf-title__lede">It was the know-how: which herbs, together, and how to wear them. So we print every one, with what its name means.</p>
+        </div>
+      </div>
+      <ul class="herbgrid">
+        {{#herbs}}
+        <li class="herb">
+          <img class="herb__art" src="{{img480}}" alt="{{alt}}" width="480" height="480" loading="lazy" decoding="async">
+          <div class="spec">
+            <i class="spec__rule" aria-hidden="true"></i>
+            <span class="spec__cn" lang="zh-Hans">{{cn}}</span>
+            <div class="spec__txt">
+              <span class="spec__no mono">NO. {{no}}</span>
+              <span class="spec__en">{{en}}</span>
+              <span class="spec__py">{{pinyin}}</span>
+              <span class="spec__lit">{{meaning}}</span>
+            </div>
+          </div>
+        </li>
+        {{/herbs}}
+      </ul>
+      <ul class="cool">
+        {{#cooling}}
+        <li class="cool__item">
+          <img src="{{img320}}" alt="{{alt}}" width="320" height="320" loading="lazy" decoding="async">
+          <div><span class="cool__cn" lang="zh-Hans">{{cn}}</span> <b>{{en}}</b><span class="cool__line">{{meaning_line}}</span></div>
+        </li>
+        {{/cooling}}
+      </ul>
+      <p class="note">In the US, camphor and menthol are the active ingredients. The eight herbs and borneol are part of the traditional formula and appear on the label as inactive ingredients.</p>
+    </div>
+  </div>
+
+  <!-- 10e · Why only Norolax + the honest limit (red-flag line) -->
+  <div class="band">
+    <div class="wrap only">
+      <div>
+        <h2 class="h2">Not another drugstore patch.</h2>
+        <ol class="reasons reasons--tight">
+          <li><i>1</i><div><h3>The whole formula.</h3><p>Eleven botanicals, not one ingredient.</p></div></li>
+          <li><i>2</i><div><h3>Big enough for a back.</h3><p>17 × 25 cm, the whole lower back in one piece.</p></div></li>
+          <li><i>3</i><div><h3>Made to stay with you.</h3><p>Soft flower cloth, worn up to 24 hours.</p></div></li>
+          <li><i>4</i><div><h3>From where the secret comes from.</h3><p>Made in Qiandongnan, Guizhou.</p></div></li>
+          <li><i>5</i><div><h3>Made the modern way.</h3><p>Drug Facts, lot number and expiry on every box.</p></div></li>
+        </ol>
+      </div>
+      <aside class="limit">
+        <h3 class="h3">The honest limit.</h3>
+        <p>Relief is temporary. This plaster will not change your spine, your discs or your nerves. If you have weakness in a leg, numbness around the groin, or any change in bladder or bowel control, do not wait: see a doctor today.</p>
+      </aside>
+    </div>
+    <template data-toggle="narrator">
+    <div class="wrap"><figure class="narrator plate"><blockquote><p>[The real narrator's own words, name, credentials and disclosure go here.]</p></blockquote></figure></div>
+    </template>
+  </div>
+</section>

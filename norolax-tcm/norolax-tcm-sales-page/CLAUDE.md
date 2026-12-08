@@ -1,0 +1,89 @@
+# CLAUDE.md · Norolax TCM sales page
+
+You are building the **sales page for the Norolax Herbal Back Plaster**: a Miao herbal plaster sold in the US under the Norolax brand, with a Traditional Chinese Medicine (TCM) identity built around **the old Chinese secret** for a working back. Everything you need is in this folder. Read this file, then the docs in order, then build. `PROMPT.md` is the same brief as one kickoff message.
+
+Owner: Zed (CEO). Kit updated 8 Dec 2026. Store: norolax.com (Shopify).
+
+---
+
+## 1. The idea
+
+**The old Miao secret, made modern.** In the mountains of Guizhou, Miao healers treated the body from the outside (外治), and passed the know-how down by memory, never in a book (祖传). Norolax keeps the eleven-botanical formula whole and puts it in a modern plaster you peel, press and wear for 24 hours, right where your back aches.
+
+Tagline: **Ancestral ingredients. Modern medicine.** Seal phrase: **古方新制**, "the old formula, newly made".
+
+The page must feel like an heirloom, not a drugstore: high perceived value through restraint, paper, print, the seal and real detail.
+
+## 2. Non-negotiables
+
+1. **Structure = Zed's Long Landing Page Structure, 20 steps, exact order** (`docs/02-page-structure.md`; slides in `reference/structure/`). Steps 1 to 5 form the first screen. Nothing added between steps, nothing skipped, nothing reordered.
+2. **Story order:** step 8 explains **TCM first** (the Miao secret, 外治, why it works) before the product is discussed; step 10 **switches to the product**: how the whole secret was put into the new patch (the 24-Hour Herb Layer).
+3. **Copy = `docs/03-copy.md`, word for word.** Shorten only if layout forces it; never add claims. `{placeholders}` come from `config/page.config.json`. Lines marked [VERIFY] stay off the live page until Zed confirms.
+4. **Two calls to action only:** the Add to cart in step 5 and the sticky bar (appears after step 5 leaves the screen, hides while Add to cart is visible, scrolls back to step 5). No other buy buttons.
+5. **Honest versions of the hard steps:** step 11 uses illustrated day scenarios, never bodies; step 12 shows only real proof (real-only cards behind toggles); step 16 urgency only from a real shipping cutoff or a real end date, **never a countdown timer**; step 17 scarcity only from real inventory or a true restock time; step 18 real reviews only (hidden at launch).
+6. **Compliance (`docs/08`):** temporary relief of minor aches and pains of muscles and joints. Never: cure, heal, fix, repair, permanent, detox; no disease named as a target; never "FDA approved"; no invented reviews, ratings, doctors, narrators, statistics, timers or stock counts. "Model" on any non-customer person. **The red-flag line** in steps 10, 14 and 19. No em or en dashes in customer text.
+7. **Brand (`docs/04`):** logo `assets/brand/logo/norolax-logo.svg` (Proposal 01, The Seal House), never redrawn or retyped. Chinese name 诺络舒. Never the retired name "Mifang" or the old navy/teal Norolax logo.
+8. **Design (`docs/05`):** tokens only from `design/tokens.css`. Cinnabar for the seal, the one primary button and prices only. Body 19 px desktop, 17 px mobile minimum.
+9. **Images:** only `assets/` or real photography from Zed. Never ship `reference/moodboard-do-not-publish/`. Never AI-generate the product or people presented as customers.
+10. **Shopify:** never write to the live theme. Duplicate it; Zed publishes.
+
+## 3. Read in this order
+
+| # | File | What it gives you |
+| --- | --- | --- |
+| 1 | `docs/01-brief.md` | Product facts, offer, audience, goals, open decisions |
+| 2 | `docs/02-page-structure.md` | **The 20-step structure**: job of each step, layout, honest versions |
+| 3 | `docs/03-copy.md` | Final copy for every step |
+| 4 | `docs/04-brand-identity.md` | Name, logo, seal, voice, words we use and never use |
+| 5 | `docs/05-design-system.md` | Colour, type, layout, components, ornament, motion, accessibility |
+| 6 | `docs/06-art-direction.md` | Print style, engravings, photography and video shot list |
+| 7 | `docs/07-buyer-persona.md` | Who we write for, their words, which step uses each finding |
+| 8 | `docs/08-claims-and-compliance.md` | What we can and cannot say, label and safety text |
+| 9 | `docs/09-story-and-sources.md` | Heritage facts with sources, the eleven ingredients, narrator rule |
+| 10 | `docs/10-assets-manifest.md` | Every asset, where it goes, sizes |
+| 11 | `docs/11-build-and-shopify.md` | Static prototype, then Shopify sections |
+| 12 | `docs/12-qa-checklist.md` | What must pass before hand-back |
+| data | `config/page.config.json`, `config/ingredients.json` | Prices, packs, urgency, scarcity, toggles, ingredients |
+| look | `reference/visual-reference/index.html` | The right visual language (open in a browser). **Not the structure** and its extra buttons break the two-CTA rule: take the look only |
+
+## 4. How to work
+
+1. **Prototype in `site/`**: plain HTML, CSS, vanilla JS. Steps 1 to 5 live in one file, `site/sections/01-05-first-screen.html` (the framed first-screen wrapper with five children, each with its own `data-section`); every later step gets its own file, `site/sections/NN-id.html` (ids in docs/02). `python3 tools/build_sections.py` assembles `site/index.html`.
+2. Mobile first; check 390 and 1440 after every step. No horizontal scroll.
+3. `python3 tools/qa_check.py site/index.html` until it reports 0 errors; `node tools/shoot.mjs site/index.html` and look at every screenshot.
+4. **Shopify**: port to `sections/tcm-NN-id.liquid` + `templates/product.tcm.json` on a duplicated theme (docs/11). Live inventory for step 17 comes from Liquid.
+5. Hand back: prototype, screenshots at 390 and 1440, QA output, open items.
+
+## 5. Open decisions (use the defaults, list them in your hand-back)
+
+| Decision | Default | Where |
+| --- | --- | --- |
+| Logo | Proposal 01, The Seal House | `assets/brand/logo/` |
+| Chinese name | 诺络舒, native-speaker check pending | docs/04 |
+| Prices | 1 / 2 / 3 book boxes: $39 / $69 / $89, 10 plasters each | config `offer` |
+| Guarantee | The 90-Night Promise, terms to confirm | config `guarantee` |
+| Urgency | off until the shipping cutoff is confirmed | config `urgency` |
+| Scarcity | `off` (origin line only) until inventory is live | config `scarcity` |
+| Hero video | to be shot; packaging composition meanwhile | config `toggles.hero_video` |
+| Reviews, practitioner, narrator, FDA listing, quality report | hidden until real | config `toggles` |
+| Active strengths, Drug Facts | placeholders until the label exists | docs/08 |
+
+## 6. Folder map
+
+```
+CLAUDE.md · PROMPT.md · README.md · BRIEF_ALL_IN_ONE.md
+docs/01..12              read in order
+design/tokens.css        the only source of colours, fonts, spacing
+design/components.css    ready mf- components
+config/                  page.config.json, ingredients.json
+assets/brand/logo/       logo set (SVG, PNG, favicon); proposals/ for reference
+assets/herbs/            11 engraved herbs x 3 inks (transparent WebP, 800 px)
+assets/print/            leaves, fret frame and corner, linocut mountains, print filter
+assets/patterns/         indigo flower cloth, Miao trim
+assets/scenes/           placement map, mountain elders
+assets/packaging/        book box and pouch concept
+assets/key-visual/       key visual, Eleven Botanicals plate
+reference/structure/     Zed's two structure slides
+reference/               visual reference page + screenshots, proposal boards, persona sources, moodboard (never publish)
+tools/                   build_sections.py, qa_check.py, shoot.mjs
+```

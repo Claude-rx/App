@@ -1,0 +1,147 @@
+{
+  "_note": "Single source for every {placeholder} in docs/03-copy.md. Values marked needs_confirmation are defaults until Zed confirms.",
+  "brand": {
+    "name": "Norolax",
+    "line": "Traditional Chinese Medicine",
+    "chinese_name": "诺络舒",
+    "chinese_name_pinyin": "Nuò Luò Shū",
+    "chinese_name_status": "to be confirmed by a native speaker before print",
+    "logo": "assets/brand/logo/norolax-logo.svg",
+    "logo_reversed": "assets/brand/logo/norolax-logo-reversed.svg",
+    "logo_stacked": "assets/brand/logo/norolax-logo-stacked.svg",
+    "seal": "assets/brand/logo/norolax-seal.svg",
+    "logo_choice": "proposal-01-seal-house",
+    "logo_choice_needs_confirmation": true,
+    "tagline": "Ancestral ingredients. Modern medicine.",
+    "seal_phrase": "古方新制"
+  },
+  "product": {
+    "product_name": "Norolax Herbal Back Plaster",
+    "shopify_handle": "norolax-herbal-back-plaster",
+    "size_cm": "17 × 25",
+    "plasters_per_box": 10,
+    "plasters_per_box_needs_confirmation": true,
+    "camphor_pct": "[strength from COA]",
+    "menthol_pct": "[strength from COA]",
+    "made_in": "Qiandongnan, Guizhou, China"
+  },
+  "offer": {
+    "needs_confirmation": true,
+    "currency": "USD",
+    "default_pack": "2-box",
+    "packs": [
+      {
+        "id": "1-box",
+        "name": "1 box",
+        "plasters": 10,
+        "price": "$39",
+        "compare_at": null,
+        "per_day": "$3.90 a day",
+        "flag": null,
+        "lines": [
+          "10 plasters",
+          "Standard shipping"
+        ]
+      },
+      {
+        "id": "2-box",
+        "name": "2 boxes",
+        "plasters": 20,
+        "price": "$69",
+        "compare_at": "$78",
+        "per_day": "$3.45 a day",
+        "flag": "Most chosen",
+        "lines": [
+          "20 plasters",
+          "One for each of you",
+          "Free US shipping"
+        ]
+      },
+      {
+        "id": "3-box",
+        "name": "3 boxes",
+        "plasters": 30,
+        "price": "$89",
+        "compare_at": "$117",
+        "per_day": "$2.97 a day",
+        "flag": "Best value",
+        "lines": [
+          "30 plasters",
+          "Free US shipping"
+        ]
+      }
+    ],
+    "gifts": [],
+    "launch_code": null,
+    "shipping_line": "Free US shipping on 2 boxes or more",
+    "gift_lines": ""
+  },
+  "guarantee": {
+    "needs_confirmation": true,
+    "guarantee_name": "The 90-Night Promise",
+    "guarantee_days": 90,
+    "guarantee_short": "Write to us within 90 days for a full refund. Final terms on our returns page.",
+    "guarantee_text": "Wear it through real days and real nights. If it does not help, write to us within 90 days for a full refund. Final terms are set with the offer and shown on our returns page.",
+    "guarantee_name_caps": "THE 90-NIGHT PROMISE"
+  },
+  "delivery": {
+    "needs_confirmation": true,
+    "ship_days": "1 to 2 business days",
+    "delivery_days": "5 to 9 business days"
+  },
+  "care": {
+    "support_email": "support@norolax.com",
+    "reply_time": "1 business day",
+    "company_name": "COLTRADE HONGKONG LIMITED",
+    "company_address": "Room 507B, 5/F, Mirror Tower, 61 Mody Road, Tsim Sha Tsui, Kowloon, Hong Kong"
+  },
+  "cta": {
+    "_rule": "Only two CTAs: the buy-box Add to cart and the sticky bar (scrolls to the buy box, hides while Add to cart is visible).",
+    "add_to_cart_label": "Add to cart · {selected_price}",
+    "sticky_label": "Choose my pack",
+    "checkout": "Shopify native checkout"
+  },
+  "toggles": {
+    "reviews_wall": false,
+    "real_before_after": false,
+    "practitioner": false,
+    "narrator": false,
+    "fda_listing": false,
+    "quality_report": false,
+    "saying_band": true,
+    "hero_video": false
+  },
+  "seo": {
+    "title": "Norolax Herbal Back Plaster · The Miao secret, made modern",
+    "description": "Eleven botanicals from an old Miao formula in a 17 × 25 cm herbal plaster. Cool, then warm. Worn up to 24 hours for temporary relief of minor aches of the lower back.",
+    "robots": "index,follow"
+  },
+  "structure": {
+    "name": "Long Landing Page Structure P1 + P2 (Zed's training deck)",
+    "steps": 20,
+    "slides": [
+      "reference/structure/long-landing-page-structure-p1.png",
+      "reference/structure/long-landing-page-structure-p2.png"
+    ]
+  },
+  "urgency": {
+    "_rule": "Only true statements. Never a countdown timer, never a resetting date.",
+    "needs_confirmation": true,
+    "cutoff_enabled": false,
+    "urgency_cutoff_line": "Order before 2 PM ET and it ships the same business day",
+    "offer_end_date": null,
+    "offer_end_line": ""
+  },
+  "scarcity": {
+    "_rule": "Only real numbers. live_inventory reads Shopify inventory; batch_restock only if true; off shows the origin line.",
+    "mode": "off",
+    "threshold": 300,
+    "batch_id": "[batch]",
+    "inventory": "[live inventory]",
+    "restock_weeks": "[weeks]"
+  },
+  "proof": {
+    "ndc": "[NDC when listed]",
+    "quality_report_line": "[what report GYDJ20250030 is, once verified]"
+  }
+}
