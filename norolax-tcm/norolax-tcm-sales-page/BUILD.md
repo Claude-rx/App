@@ -56,8 +56,8 @@ assets/photo/src/*.jpg ─► tools/make_photos.py ─► assets/web/photo/*.web
 | `qa_check.py` | 0 errors |
 | Prototype tests | 27 / 27 pass |
 | Theme tests | 24 / 24 pass |
-| Lighthouse (prototype, served over HTTP) | Performance 96 mobile, 99 desktop; Accessibility, Best practices, SEO 100 |
-| Real storefront (unpublished theme preview) | 19 sections, 13 fonts loaded, no Liquid errors, no overlaps 390 to 1920 |
+| Lighthouse (prototype, served over HTTP) | v1: Performance 96 mobile, 99 desktop; Accessibility, Best practices, SEO 100. Not yet re-run for v2 (photos added); first screen weighs 785 KB on a phone (budget 800, checked by `test_page`) |
+| Real storefront (unpublished theme preview, v2) | 19 sections, no Liquid errors, every photo loads, 5 gallery images with 3 Model tags, the store's own payment icons, no horizontal scroll at 390 and 1440 |
 
 Lighthouse: `CHROME_PATH=/opt/pw-browsers/chromium npx lighthouse http://localhost:8080/site/ --chrome-flags="--headless --no-sandbox"`
 (add `--preset=desktop` for desktop).
@@ -68,7 +68,7 @@ Store `rjwgcf-2h.myshopify.com` (norolax.com).
 
 | What | Value |
 | --- | --- |
-| Theme | **169965224155** "NX TCM sales page (Zed publishes)", role **UNPUBLISHED**, a duplicate of the live theme. All `tcm-` files match commit 50e9895 (md5 checked). Nothing was written to the live theme |
+| Theme | **169965224155** "NX TCM sales page (Zed publishes)", role **UNPUBLISHED**, a duplicate of the live theme. All 108 `tcm-` files match commit 367b7e0 (md5 checked). 19 files from v1 (`tcm-hero-*`, `tcm-print-*`, `tcm-pattern-*`, `tcm-scene-*` and six charcoal engravings) are still on the theme, referenced by nothing; delete them once Zed agrees. Nothing was written to the live theme |
 | Product | **10463634850011** "Norolax Contour Patches for Lower Back, Neck & Shoulders", handle `norolax-contour-patches`, template suffix **`tcm`**, status ACTIVE but **not published to the Online Store**, inventory not tracked |
 | Options | `Patch style`: Lower back, Neck or knee · `Pack`: 1 book box, 2 book boxes, 3 book boxes |
 | Old draft | 10477961019611 "Norolax Herbal Back Plaster", DRAFT, made earlier in the build and no longer used. Safe to delete once Zed agrees |
