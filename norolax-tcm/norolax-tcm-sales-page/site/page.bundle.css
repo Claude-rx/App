@@ -280,6 +280,7 @@ button { font: inherit; }
    never rests on colour alone */
 .styles { border: 0; margin: 0 0 var(--space-4); padding: 0; min-width: 0; }
 .styles__row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
+.styles__tag { display: none; }
 .style { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 10px 12px; background: var(--paper-raised); border: 1.5px solid var(--line-strong); border-radius: var(--radius-s); cursor: pointer; font-weight: 600; font-size: 16px; line-height: 20px; transition: border-color .2s, box-shadow .2s; }
 .style:hover { border-color: var(--indigo); }
 .style.is-on { border: 2px solid var(--indigo); padding: 9.5px 11.5px; box-shadow: var(--shadow-paper); background: color-mix(in srgb, var(--paper-raised) 70%, var(--celadon)); }
@@ -840,9 +841,11 @@ button { font: inherit; }
   #buy .buy__form { position: relative; }
   #buy .styles { position: absolute; top: -8px; right: 0; margin: 0; }
   #buy .styles > legend { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-  #buy .styles__row { display: flex; gap: 6px; }
-  #buy .style { min-height: 32px; padding: 5px 11px; gap: 7px; font-size: 14.5px; line-height: 18px; }
-  #buy .style.is-on { padding: 4.5px 10.5px; }
+  #buy .styles__row { display: flex; align-items: center; gap: 6px; }
+  /* the visible short label on the book-box line, so "Lower back" never reads as a book box (the legend names it for screen readers) */
+  #buy .styles__tag { display: block; margin: 0 3px 0 0; padding-left: 9px; border-left: 1px solid var(--line-strong); }
+  #buy .style { min-height: 32px; padding: 5px 9px; gap: 7px; font-size: 14.5px; line-height: 18px; }
+  #buy .style.is-on { padding: 4.5px 8.5px; }
   #buy .style__radio { width: 15px; height: 15px; }
   #buy .style__radio:checked { border-width: 4.5px; }
   #buy .styles + .packs > .buy__legend { margin-bottom: 26px; }

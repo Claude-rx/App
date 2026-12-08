@@ -6,7 +6,7 @@
 
 <section class="band band--deep faq" data-section="19-faq" id="faq">
 <div class="wrap faq__in">
-<h2 class="h2 faq__h">{{ section.settings.t001 }}</h2>
+<h2 class="h2 faq__h">{{ section.settings.t_78d03f4 }}</h2>
 <div class="faq__list">
 {%- for block in section.blocks -%}{%- if block.type == 'question' %}<details {{ block.shopify_attributes }}{% if block.settings.open %} open{% endif %}><summary>{{ block.settings.q }}</summary>{{ block.settings.a }}</details>
 {% endif -%}{%- endfor -%}
@@ -24,7 +24,7 @@
 
 
 </div>
-<p class="redflag redflag--note">{{ section.settings.t002 }}</p>
+<p class="redflag redflag--note">{{ section.settings.t_189be9a }}</p>
 </div>
 </section>
 
@@ -40,13 +40,13 @@
   },
   {
    "type": "text",
-   "id": "t001",
+   "id": "t_78d03f4",
    "label": "Before you buy: the honest answers",
    "default": "Before you buy: the honest answers"
   },
   {
    "type": "inline_richtext",
-   "id": "t002",
+   "id": "t_189be9a",
    "label": "If you have weakness in a leg, numbness around the g…",
    "default": "<b>If you have weakness in a leg, numbness around the groin, or any change in bladder or bowel control, see a doctor today.</b>"
   }

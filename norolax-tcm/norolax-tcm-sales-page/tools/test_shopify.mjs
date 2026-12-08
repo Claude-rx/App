@@ -25,6 +25,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
 import { fileURLToPath } from 'node:url';
+import { createHash } from 'node:crypto';
 
 const require = createRequire(import.meta.url);
 let chromium;
@@ -121,6 +122,25 @@ test('schema: every section schema is valid for Shopify', () => {
     }
     if ((s.max_blocks || 0) > 50) problems.push(`${f}: max_blocks over 50`);
   }
+  assert.deepEqual(problems, []);
+});
+
+test('schema: a copy line\'s id comes from its own text, so a re-port never moves text edited in the theme editor', () => {
+  // Shopify stores theme-editor edits by setting id. Positional ids (t001, t002...) would shift every later line when a
+  // line is added, and edited text would land on the wrong line. Section copy ids are t_ + 7 hex of the default's SHA-1.
+  const problems = [];
+  let n = 0;
+  for (const f of sectionFiles) {
+    const s = schemaOf(f);
+    for (const st of s.settings || []) {
+      if (/^t\d+$/.test(st.id || '')) problems.push(`${f}: positional copy id ${st.id}`);
+      if (!/^t_/.test(st.id || '')) continue;
+      n++;
+      const want = 't_' + createHash('sha1').update(st.default ?? '', 'utf8').digest('hex').slice(0, 7);
+      if (st.id !== want && !st.id.startsWith(want + '_')) problems.push(`${f}: ${st.id} does not match its default (${want})`);
+    }
+  }
+  assert.ok(n > 200, `expected the section copy lines to use text ids, found ${n}`);
   assert.deepEqual(problems, []);
 });
 

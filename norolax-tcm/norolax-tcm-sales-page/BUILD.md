@@ -1,0 +1,137 @@
+# BUILD.md · how this page is built, tested and shipped
+
+The kit (CLAUDE.md, docs/01 to 12) says **what** the page is. This file says **how** the build works, what the tests
+cover, and the exact Shopify state. Last updated 8 Dec 2026.
+
+## Quick start
+
+```bash
+npm install            # liquidjs + axe-core (Playwright and Chromium are already on the machine)
+npm run check          # build → QA → 27 prototype tests → port → 23 theme tests → screenshots
+```
+
+Open `site/index.html` in a browser for the prototype. `shots/` holds the screenshots (gitignored).
+
+## Pipeline
+
+```
+config/page.config.json ─┐
+config/ingredients.json ─┼─► tools/build_sections.py ─► site/index.html ─► qa_check · test_page · shoot
+site/sections/*.html ────┘                                    │
+                                                              ▼
+                                         tools/port_shopify.py ─► shopify/ (sections, snippets, layout, template, assets)
+                                                              │
+                                                              ▼
+                              tools/render_shopify.mjs (LiquidJS mock of the store) ─► test_shopify
+```
+
+`site/index.html` and everything in `shopify/` are **generated**. Edit `site/sections/`, `site/page.css`,
+`site/page.js`, the config or the tools, then rebuild.
+
+## Tools
+
+| Tool | npm | What it does |
+| --- | --- | --- |
+| `tools/build_sections.py` | `build` | Assembles `site/index.html` from `site/sections/` with a small mustache subset (`{key}` from the flattened config, `{{#list}}…{{/list}}` loops for packs, styles, herbs, ingredients). Toggled-off sections are left out, not hidden. Writes the public `NX_CONFIG` (packs, styles, prices, toggles) |
+| `tools/qa_check.py` | `qa` | Structure (20 steps in order, `data-section` ids), the two-CTA rule, banned words and claims (docs/08), the red-flag line in 10, 14 and 19, no em or en dashes, alt text, tokens only. Must report 0 errors |
+| `tools/test_page.mjs` | `test` | 27 Playwright tests on the prototype: build and toggles, structure and the two CTAs, pack and style sync between steps 5 and 16, cart (prototype and Shopify), sticky bar per width, gallery, FAQ, keyboard and focus, links, no horizontal scroll 360 to 1920, steps 1 to 5 above the fold, body text size, rendered-text compliance, asset loading and weight, axe WCAG 2.1 AA |
+| `tools/shoot.mjs` | `shoot` | Full-page screenshots at 360, 390, 768, 1024 and 1440 into `shots/`, with an overflow and failed-request report. Served over local HTTP by `tools/serve.mjs`, so fonts load as online |
+| `tools/shoot_sections.mjs` | | Review aid: the first screen as a visitor sees it, then one screenshot per step |
+| `tools/port_shopify.py` | `port` | Ports the prototype to Shopify: `sections/tcm-NN-id.liquid` with `{% schema %}` (every copy line editable, defaults = docs/03), snippets (packs, styles, per-day, gallery), `layout/theme.tcm.liquid`, `templates/product.tcm.json`, `assets/tcm-page.css`, `assets/tcm-page.js`, `tcm-`-prefixed images and fonts, and `shopify-manifest.json`. A section's copy line gets an id from its own text (`t_` + 7 hex of SHA-1), so a re-port never moves text Zed edited in the theme editor onto another line; block fields stay positional slots (`b001`…) |
+| `tools/render_shopify.mjs` | `render:shopify` | Renders the port with LiquidJS against a mock that mirrors the real product (2 styles × 3 book boxes, variant metafields). Flags: `--single-style`, `--style-prices id=a,b,c`, `--unavailable style:3-box`, `--images-only`, `--prices`. Output in `shopify/_preview/` (gitignored) |
+| `tools/test_shopify.mjs` | `test:shopify` | 23 tests on the rendered theme: schema validity (incl. the 50-character label limit), stable copy ids, template order, every Liquid file parses, compliant defaults, text and layout parity with the prototype, prices from the variants, cart and no-JS form, sold-out packs, the style switch (re-pointing, one-option product, sticky title), toggles, live scarcity, gallery source, no card overlap and no horizontal scroll 360 to 1920, axe WCAG 2.1 AA |
+| `tools/make_fonts.py` | | Self-hosts the fonts as WOFF2; Chinese fonts subset to the glyphs the copy uses |
+| `tools/make_web_assets.py` | | Turns the engraving and hero masters into transparent, single-ink WebP at web sizes (needs Pillow) |
+| `tools/raster_hero.mjs` | | Renders the step-1 packaging composition and the placement-map thumbnail to PNG (then `make_web_assets.py`) |
+
+## Measured
+
+| Check | Result |
+| --- | --- |
+| `qa_check.py` | 0 errors |
+| Prototype tests | 27 / 27 pass |
+| Theme tests | 23 / 23 pass |
+| Lighthouse (prototype, served over HTTP) | Performance 96 mobile, 99 desktop; Accessibility, Best practices, SEO 100 |
+| Real storefront (unpublished theme preview) | 19 sections, 13 fonts loaded, no Liquid errors, no overlaps 390 to 1920 |
+
+Lighthouse: `CHROME_PATH=/opt/pw-browsers/chromium npx lighthouse http://localhost:8080/site/ --chrome-flags="--headless --no-sandbox"`
+(add `--preset=desktop` for desktop).
+
+## Shopify: the exact state
+
+Store `rjwgcf-2h.myshopify.com` (norolax.com).
+
+| What | Value |
+| --- | --- |
+| Theme | **169965224155** "NX TCM sales page (Zed publishes)", role **UNPUBLISHED**, a duplicate of the live theme. All `tcm-` files match commit 50e9895 (md5 checked). Nothing was written to the live theme |
+| Product | **10463634850011** "Norolax Contour Patches for Lower Back, Neck & Shoulders", handle `norolax-contour-patches`, template suffix **`tcm`**, status ACTIVE but **not published to the Online Store**, inventory not tracked |
+| Options | `Patch style`: Lower back, Neck or knee · `Pack`: 1 book box, 2 book boxes, 3 book boxes |
+| Old draft | 10477961019611 "Norolax Herbal Back Plaster", DRAFT, made earlier in the build and no longer used. Safe to delete once Zed agrees |
+
+Variants (prices are the kit defaults; compare-at is empty on purpose, the struck price is 1-box × n):
+
+| Variant id | Title | SKU | Price |
+| --- | --- | --- | --- |
+| 51330422964443 | Lower back / 1 book box | NR-PATCH-LB-1BOX | $39 |
+| 51330422997211 | Lower back / 2 book boxes | NR-PATCH-LB-2BOX | $69 |
+| 51330423029979 | Lower back / 3 book boxes | NR-PATCH-LB-3BOX | $89 |
+| 51330423062747 | Neck or knee / 1 book box | NR-PATCH-NK-1BOX | $39 |
+| 51330423095515 | Neck or knee / 2 book boxes | NR-PATCH-NK-2BOX | $69 |
+| 51330423128283 | Neck or knee / 3 book boxes | NR-PATCH-NK-3BOX | $89 |
+
+Variant metafields (namespace `norolax`), read by `snippets/tcm-packs.liquid` and `tcm-per-day.liquid`:
+`plasters` (10, 20, 30: drives the per-day price), `pack_lines` (JSON list of card lines), `pack_flag` ("Most chosen",
+"Best value"; see docs/13 §4.1).
+
+How the page reads the product:
+
+- **Style switch** shows only when `product.options.size > 1`. Styles are `variants | map: 'option1' | uniq`; each card
+  is the variant of the current style for that pack. Change a style and `tcm-page.js` re-points every card (variant
+  id, price, per-day, struck price, sold-out) from `window.NX_SHOPIFY.styles`, written by the layout.
+- **One-option product:** the switch disappears and the cards are the variants as they are.
+- **Sold out:** a pack whose variant is unavailable is disabled; if it was selected, the first available pack is.
+- **Add to cart** posts the variant id to `/cart/add` (native cart and checkout).
+- **Gallery** (theme setting "Main gallery shows"): `art` (default, the kit art) or `product` (product media). It stays
+  on `art` because two product photos show people without a "Model" label and four show the old 2- and 4-pack offer.
+
+### Preview
+
+The product is not on the Online Store, so its own URL is 404. Preview the page on a published product with the
+alternate template:
+
+`https://rjwgcf-2h.myshopify.com/products/norolax-crosswave-wireless-ifc-pain-relief-pods?view=tcm&preview_theme_id=169965224155`
+
+That product has one option, so the style switch is (correctly) hidden there. The two-style path is covered by the
+LiquidJS mock and `test_shopify`.
+
+### Going live (Zed)
+
+1. Settle the formula (docs/13 §0), then the copy proposals you want.
+2. Publish product 10463634850011 to the Online Store. Rename it to match the page (docs/13 §0b).
+3. Set a real shipping rate and a free-shipping rule for 2+ boxes, so the card lines are true.
+4. Preview with `?preview_theme_id=169965224155` on the product URL, then publish the theme from Online Store → Themes.
+
+### Re-porting after a change
+
+```bash
+npm run build && npm run qa && npm test && npm run port && npm run test:shopify
+git commit … && git push            # the upload reads the files from GitHub
+```
+
+Upload: `themeFilesUpsert` on theme 169965224155 with each changed file as
+`{filename, body:{type:URL, value:"https://raw.githubusercontent.com/Claude-rx/App/<commit>/norolax-tcm/norolax-tcm-sales-page/shopify/<path>"}}`
+(`shopify/shopify-manifest.json` lists every file). The job is asynchronous: confirm with
+`theme(id:…){files(filenames:[…]){nodes{filename checksumMd5}}}` against `md5sum shopify/<path>`.
+**Never** target the MAIN theme and never call theme publish: Zed publishes.
+
+## Known issues
+
+| Issue | Where | Note |
+| --- | --- | --- |
+| Formula on the page ≠ formula in the store | docs/13 §0 | Blocker for launch. Needs the supplier's 成分 list |
+| Live theme `snippets/price` line 116 throws "Computation results in '-Infinity'" on the product's default URL | live theme | Pre-existing, not ours; the tcm template does not use it |
+| Cookie banner covers the sticky bar on first visit | storefront | Theme app banner; dismisses normally |
+| `shop.app` CSP / 403 in the console | storefront | Shopify's own script, not the page |
+| Logo SVG 77 KB, SVG text hardcoded | assets | Optimise once the logo is final |
+| Payment badges generic | step 5 | Replace with the store's real methods |
+| LCP is the leaves SVG until the hero video or photo exists | step 1 | Fine (Lighthouse 96), re-check with real media |

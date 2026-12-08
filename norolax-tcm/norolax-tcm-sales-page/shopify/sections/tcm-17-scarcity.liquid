@@ -6,10 +6,10 @@
 
 <section class="band band--tight scarcity" data-section="17-scarcity" id="batch">
 <div class="wrap scarcity__in">
-<p class="mono scarcity__h">{{ section.settings.t001 }}</p>
-    {% if section.settings.scarcity_mode == 'live_inventory' and tcm_inv > 0 and tcm_inv < section.settings.scarcity_threshold %}<p class="scarcity__line"><b>{{ section.settings.t002 }}</b> {{ tcm_inv }} {{ section.settings.t003 }}</p>{% endif %}
-    {% if section.settings.scarcity_mode == 'batch_restock' %}<p class="scarcity__line">{{ section.settings.t004 }}</p>{% endif %}
-    {% if section.settings.scarcity_mode == 'off' %}<p class="scarcity__line">{{ section.settings.t005 }}</p>{% endif %}
+<p class="mono scarcity__h">{{ section.settings.t_4ea1303 }}</p>
+    {% if section.settings.scarcity_mode == 'live_inventory' and tcm_inv > 0 and tcm_inv < section.settings.scarcity_threshold %}<p class="scarcity__line"><b>{{ section.settings.t_8e0ed69 }}</b> {{ tcm_inv }} {{ section.settings.t_26e6be8 }}</p>{% endif %}
+    {% if section.settings.scarcity_mode == 'batch_restock' %}<p class="scarcity__line">{{ section.settings.t_29e38f4 }}</p>{% endif %}
+    {% if section.settings.scarcity_mode == 'off' %}<p class="scarcity__line">{{ section.settings.t_cf7da8d }}</p>{% endif %}
   </div>
 </section>
 
@@ -51,31 +51,31 @@
   },
   {
    "type": "text",
-   "id": "t001",
+   "id": "t_4ea1303",
    "label": "SMALL BATCHES FROM GUIZHOU",
    "default": "SMALL BATCHES FROM GUIZHOU"
   },
   {
    "type": "text",
-   "id": "t002",
+   "id": "t_8e0ed69",
    "label": "Batch [batch]:",
    "default": "Batch [batch]:"
   },
   {
    "type": "text",
-   "id": "t003",
+   "id": "t_26e6be8",
    "label": "boxes left in our US warehouse.",
    "default": "boxes left in our US warehouse."
   },
   {
    "type": "text",
-   "id": "t004",
+   "id": "t_29e38f4",
    "label": "Each batch is made in Guizhou. When this one is gone…",
    "default": "Each batch is made in Guizhou. When this one is gone, the next reaches the US in about [weeks] weeks."
   },
   {
    "type": "text",
-   "id": "t005",
+   "id": "t_cf7da8d",
    "label": "Every box comes from Qiandongnan, Guizhou.",
    "default": "Every box comes from Qiandongnan, Guizhou."
   }

@@ -25,7 +25,7 @@ Editing in the theme editor
 
 Prices are never copied from the config: packs, the Add to cart label, the sticky bar and the per-day figures
 read the product's variants (variant metafields norolax.plasters / pack_flag / pack_lines carry the rest)."""
-import glob, html, json, os, re, shutil, sys
+import glob, hashlib, html, json, os, re, shutil, sys
 from bs4 import BeautifulSoup, NavigableString, Comment, Tag
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -128,13 +128,25 @@ def prerender(src, toggles, opts=None, slots=None):
 
 # ------------------------------------------------------------------ settings
 class Scope:
-    """Collects settings for a section (or a block type)."""
+    """Collects settings for a section (or a block type).
+
+    Ids: a section's copy lines get an id derived from their own default text (t_ + 7 hex of its SHA-1), so adding,
+    removing or moving a line never shifts another line's id, and text Zed edits in the theme editor stays on its
+    line after a re-port. Only a line whose default changes gets a new id (and shows the new default). Block fields
+    are slots in a repeated item (title, body...), so they stay positional: b001, b002..."""
     def __init__(self, owner, prefix='t'):
         self.owner, self.prefix, self.settings, self.n = owner, prefix, [], 0
 
     def add(self, kind, default, label, extra=None):
         self.n += 1
-        sid = f'{self.prefix}{self.n:03d}'
+        if self.owner == 'section':
+            base = f'{self.prefix}_' + hashlib.sha1(default.encode('utf-8')).hexdigest()[:7]
+            taken = {x['id'] for x in self.settings}
+            sid, k = base, 2
+            while sid in taken:                                          # the same line twice in one section
+                sid, k = f'{base}_{k}', k + 1
+        else:
+            sid = f'{self.prefix}{self.n:03d}'
         lab = re.sub(r'\s+', ' ', BeautifulSoup(default, 'html.parser').get_text() if kind in ('html', 'inline_richtext') else default).strip()
         lab = (lab[:52] + '…') if len(lab) > 53 else lab
         s = {'type': kind, 'id': sid, 'label': lab or sid}

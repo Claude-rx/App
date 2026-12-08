@@ -1,0 +1,172 @@
+# 13 · Copy edit pass (proposals for Zed, not applied)
+
+`docs/03-copy.md` stays the source of truth and the live page uses it word for word. Everything below is a
+**proposal**: nothing here is on the page until Zed approves it and it is copied into docs/03. Method: the Seven
+Sweeps (clarity, voice, so what, prove it, specificity, emotion, zero risk), then an expert panel. Rules kept: no new
+claims, no em or en dashes, compliance per docs/08, the voice of docs/04.
+
+Written 8 Dec 2026, after the page was wired to the live Shopify product (Norolax Contour Patches, restructured to
+two patch styles × 1, 2 or 3 book boxes of 10).
+
+---
+
+## 0 · Blocker first: the formula on the page and the formula in the store disagree
+
+The page copy is built on **eleven botanicals**: eight Miao herbs plus borneol, camphor and menthol, with camphor and
+menthol as the US active ingredients (docs/03, config/ingredients.json, docs/09: supplier listing, 1688 offer
+951328948318).
+
+The Shopify product description says **an eight-ingredient blend**: Xu Chang Qing, San Qi, Xu Duan, Shen Jin Cao,
+Jiu Long Teng, Wu Xiang Xue Teng, **Wu Shao She** and Xue Jie. It has no Eucommia (杜仲), no borneol, no camphor, no
+menthol, and it adds Wu Shao She (乌梢蛇), a snake, which is not a botanical. Zed's 1688 link for this product is a
+different offer (863404771098) from the one the kit cites (951328948318), and 1688 blocks automated reading, so the
+supplier's own list has to come from Zed (a screenshot or paste of 成分 is enough).
+
+Why it matters:
+
+- If camphor and menthol are **not** in the product, the page's whole US framing changes: there are no OTC
+  external-analgesic actives, the Drug Facts and monograph lines (steps 8c, 8d, 10c, 10d, 12, 14) are wrong, and a
+  relief claim on a product with no monograph active needs a different compliance route (docs/08).
+- If Wu Shao She **is** in the product, "botanicals" is false everywhere it appears, and an animal-derived
+  ingredient may change US import paperwork. Check that with the customs broker.
+- If the kit's eleven are right, only the Shopify description needs correcting (its offer part already is).
+
+Every line that depends on the answer, by step (change none of them until the list is confirmed):
+
+| Step | Line (docs/03) | Depends on |
+| --- | --- | --- |
+| Global | Header nav "The eleven herbs"; footer column "The eleven herbs" | count; also inaccurate as written, see 1.2 |
+| 1 | Chip "11 MIAO BOTANICALS"; thumbnail alt "The eleven botanicals, engraved" | count, "botanicals" |
+| 3 | "their eleven-botanical formula", "the cool of menthol" | count, menthol |
+| 4 | "Camphor and menthol: cool first, then a gentle warmth"; "Eleven botanicals from a Miao formula" | actives, count |
+| 8c | Point 3, camphor and menthol listed by the FDA | actives |
+| 8d | Monograph fact; "We print every ingredient" | actives |
+| 9 | Table "Ingredients you can name: Eleven botanicals" | count |
+| 10b | Callout "ELEVEN BOTANICALS"; step 1 "Eight Miao herbs, with borneol, camphor and menthol" | everything |
+| 10c | "The same eleven botanicals"; "Camphor and menthol listed as the active ingredients" | count, actives |
+| 10d | Headline block, herb grid, cooling row, US-label note | everything (and the 11 engravings) |
+| 10e | "Eleven botanicals, not one ingredient" | count |
+| 12 | FDA MONOGRAPH card; EVERY INGREDIENT card "All eleven" | actives, count |
+| 13 | Herb label "杜仲 Eucommia bark" | Eucommia |
+| 14 | Specs ACTIVE and INACTIVE | actives |
+| 16 | The Unwritten Book "the eleven herbs" | count |
+| 19 | FAQ 1 "all eleven"; FAQ 2 full list; FAQ 3 and 10 menthol | everything |
+
+## 0b · New since the Shopify wiring (needs Zed's yes)
+
+| Where | Now on the page | Proposal |
+| --- | --- | --- |
+| Steps 5 and 16 | A new label, **CHOOSE YOUR PATCH**, over two choices: Lower back, Neck or knee (the store's option values) | Approve the label. It names a choice, it claims nothing. |
+| Step 5, 1280 px and wider | To keep steps 1 to 5 on the first screen, the two choices sit on the CHOOSE YOUR BOOK BOX line, after a divider and a short tag, **PATCH** (the full label stays for screen readers) | Approve the tag. Without it, "Lower back" reads as a book box option. |
+| Whole page | The copy speaks only of the back (17 × 25 cm). The Neck or knee patch is 13 × 16 cm | Optional FAQ after 4: **Is there a smaller one?** "Yes. The neck or knee patch is 13 × 16 cm, the same formula on a smaller cloth. Choose it above the book boxes." (Only once the formula question is settled.) |
+| Checkout | The product is titled "Norolax Contour Patches for Lower Back, Neck & Shoulders"; the page says "Norolax Herbal Back Plaster" | Rename the Shopify product to the page name, or to "Norolax Herbal Plaster" if it sells both styles, so the cart matches the page. "Shoulders" no longer matches the style name "Neck or knee". |
+| Product media | Two photos show people; four photos show a 2-pack and a 4-pack offer that no longer exists | The page gallery shows the kit art by default for this reason. Label the people "Model" and reshoot for book boxes before switching "Main gallery shows" to product photos. |
+
+---
+
+## 1 · Clarity
+
+1.1 **Sticky bar button "Choose my pack" vs step 5 "CHOOSE YOUR BOOK BOX".** Two names for one thing.
+Proposal: **Choose my book box**. Why: one product noun across the page; "pack" appears nowhere else the buyer reads.
+
+1.2 **"The eleven herbs" (header nav, footer).** Camphor, menthol and borneol are not herbs, and the page itself says
+"eight Miao herbs" (10b, FAQ 2), so the nav contradicts the body. Proposal: **The eleven botanicals** (or **The
+ingredients** if the count changes, see 0).
+
+1.3 **10e point 4, "From where the secret comes from."** Ungrammatical, and the one line in the deck that reads as a
+translation. Proposal: **Made where the secret comes from.** then "Made in Qiandongnan, Guizhou."
+
+1.4 **Step 7 eyebrow, "THE ROOT PROBLEM · WHAT WE CALL THE LONG WAY ROUND".** Long for a mono eyebrow and it
+pre-empts the body copy. Proposal: **THE ROOT PROBLEM · THE LONG WAY ROUND**.
+
+## 2 · Voice and tone
+
+The deck holds the grandmother-to-pharmacist voice almost everywhere. Two places drift:
+
+2.1 **Step 20 P.S., "Every evening you wait is another evening of counting hours between pills."** The only
+pressure line on the page; the rest persuades by calm. Proposal: **"Tonight is a good night to find out. One
+plaster stays on the spot that aches, day and night, and {guarantee_name} means you risk nothing."** Keeps the
+guarantee close to the decision, drops the guilt.
+
+2.2 **Step 9 drugstore card, "In back-pain groups you will read it".** Slightly stiff. Proposal: **"Read any
+back-pain group and you will see it: "the store patches didn't help.""** Same claim, spoken.
+
+## 3 · So what
+
+3.1 **Step 4, "Every ingredient named."** A feature with no payoff. FAQ 9 already gives the payoff (show your
+pharmacist). Proposal: **"Every ingredient named.** Eleven botanicals, every one on this page, to show your
+pharmacist." First-screen space is tight (the switch took 16 px at 1280 up); if it wraps to a third line at 1280,
+keep the original.
+
+3.2 **Step 10e point 5, "Made the modern way."** Repeats 10b point 5 word for word. Proposal: cut 10e point 5, or
+make it the buyer's benefit: **"Labelled like the medicine in your cabinet.** Drug Facts, lot number and expiry on
+every box." (Only once the actives are confirmed, see 0.)
+
+## 4 · Prove it
+
+4.1 **"Most chosen" on the 2-box card (steps 5 and 16).** At launch there are no orders to back it, and docs/08 bans
+invented statistics. Proposal: until sales data exists, **"Share one"** or no flag. Keep "Best value" on the 3-box:
+it is arithmetic, $2.97 a day is the lowest per-day price.
+
+4.2 **Struck prices.** The cards show $78 and $117 struck through. To a sighted reader that says "was $78", but no
+box has ever sold at that price: it is 2 or 3 single boxes ($39 each). Screen readers hear "Bought as single boxes:",
+sighted buyers don't. Proposal: a visible micro-label, **"$117 as 3 single boxes"**, or **"Save $28"**. Both are true
+today; a bare strike-through invites an FTC "former price" complaint.
+
+4.3 **Step 13 sensation timeline, "MINUTE 1 … MINUTE 10".** Exact minutes are a performance claim with no test behind
+them. Proposal: **FIRST · THE COOL OF MENTHOL**, **THEN · A GENTLE WARMTH**, **ALL DAY · UNDER YOUR CLOTHES**,
+**HOUR 24 · PEEL, PRESS A FRESH ONE**. Same story, nothing to prove. (Menthol line depends on 0.)
+
+4.4 **Step 10a lede, "For generations the formula lived in a black paste, cooked down in an iron wok…".** It states
+this formula's own history. docs/09 sources Miao medicine in general, not this formula. Proposal: mark [VERIFY] until
+the maker confirms the lineage in writing, or soften to **"For generations, formulas like this one lived in a black
+paste…"**.
+
+4.5 **Step 9 table, drugstore patch "Often smaller".** True of the common 10 × 14 cm drugstore patches, but the table
+names no product. Keep, and hold a dated note of two named patches and their sizes in docs/09 in case it is
+challenged.
+
+## 5 · Specificity
+
+5.1 **1-box card "Standard shipping".** The only price on the page the buyer cannot see. Proposal: show the real rate,
+**"Shipping $5.95"** (whatever Zed sets), next to "Free US shipping" on the 2- and 3-box cards. An unknown cost at
+checkout is the most common reason a cart is abandoned.
+
+5.2 **Step 20, "{reply_time}".** Fill it with a real, kept number ("one business day"); "within 24 hours" only if
+weekends are covered.
+
+## 6 · Heightened emotion
+
+The deck is strongest here (step 6 body, step 11, step 13). One addition, no new claim:
+
+6.1 **Step 16 lede.** "Each box opens like an old thread-bound Chinese book" describes the box; the buyer is the
+missing person. Proposal: add **"It is the kind of box you keep."** after the first sentence. Packaging pride is the
+heirloom cue the whole design is built on (CLAUDE.md §1).
+
+## 7 · Zero risk
+
+7.1 **Near the button.** Under Add to cart: cutoff (off) and the shipping line. The guarantee lives in step 4 and the
+trust row. Proposal: when the cutoff line is off, show **{guarantee_short}** in its place, so the risk reversal sits
+next to the click.
+
+7.2 **Two styles, one guarantee.** Once the switch is live, a neck or knee buyer should see that the promise covers
+them too. {guarantee_text} should say "any Norolax plaster", not "the back plaster".
+
+---
+
+## Expert panel (scored on docs/03 as written, before these proposals)
+
+| Persona | Score | What would raise it |
+| --- | --- | --- |
+| Direct response copywriter | 8 | 4.1 and 4.2 (honest flags and anchors convert better with skeptics), 7.1 |
+| Skeptical buyer (persona, docs/07) | 7 | 0 above all: the store and the page disagree on what is in it. Then 4.2 and 5.1 |
+| Editor | 8 | 1.1 to 1.4, 2.2, 3.2 |
+| Compliance (docs/08) | 6 until 0 is resolved, 8 after | 0, 4.1, 4.2, 4.3, 4.4 |
+| Brand (docs/04) | 9 | 2.1 |
+
+Panel average after the proposals and a resolved formula: about 8.5, every persona 8 or higher.
+
+## Not to change
+
+The H1, step 6, the pill/plaster analogy ("a letter sent to the whole town… a hand on your back"), step 11, the
+honest-limit box and every red-flag line. They carry the page and they are compliant as written.

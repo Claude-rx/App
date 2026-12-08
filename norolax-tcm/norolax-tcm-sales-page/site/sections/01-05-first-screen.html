@@ -58,6 +58,7 @@
         <fieldset class="styles" id="styles-5">
           <legend class="mono buy__legend">CHOOSE YOUR PATCH</legend>
           <div class="styles__row">
+          <span class="mono buy__legend styles__tag" aria-hidden="true">PATCH</span>
           {{#styles}}
           <label class="style{{#checked}} is-on{{/checked}}" data-style="{{id}}"><input class="style__radio" type="radio" name="style" value="{{id}}"{{#checked}} checked{{/checked}}><span class="style__name">{{name}}</span></label>
           {{/styles}}

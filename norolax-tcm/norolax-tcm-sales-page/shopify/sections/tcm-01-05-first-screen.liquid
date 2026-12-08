@@ -15,12 +15,12 @@
       {%- render 'tcm-gallery', product: product, section: section -%}
     </div>
 <div class="atf__head" data-section="02-headline" id="headline">
-<p class="persona">{{ section.settings.t001 }}</p>
-<p class="eyebrow">{{ section.settings.t002 }}</p>
-<h1 class="h1">{{ section.settings.t003 }}</h1>
+<p class="persona">{{ section.settings.t_6ae4515 }}</p>
+<p class="eyebrow">{{ section.settings.t_d52307f }}</p>
+<h1 class="h1">{{ section.settings.t_2e5783d }}</h1>
 </div>
 <div class="atf__sum" data-section="03-summary" id="summary">
-<p class="lede">{{ section.settings.t004 }}</p>
+<p class="lede">{{ section.settings.t_7bcd821 }}</p>
 </div>
 <div class="atf__ben" data-section="04-benefits" id="benefits">
 <ul class="checks">
@@ -30,32 +30,33 @@
 
 
 </ul>
-<p class="promise-line"><img alt="" height="40" src="{{ 'tcm-logo-norolax-seal.svg' | asset_url }}" width="40"/><span><b>{{ section.settings.t005 }}</b> {{ section.settings.t006 }}</span></p>
+<p class="promise-line"><img alt="" height="40" src="{{ 'tcm-logo-norolax-seal.svg' | asset_url }}" width="40"/><span><b>{{ section.settings.t_8c5bc5e }}</b> {{ section.settings.t_56b0184 }}</span></p>
 </div>
 <div class="atf__offer buy" data-section="05-cta-offer" id="buy">
 <form action="{{ routes.cart_add_url }}" class="buy__form" id="buy-form" method="post" novalidate=""><input name="id" type="hidden" value="{{ tcm_dv.id }}"/>
         {%- if product.options.size > 1 -%}
         <fieldset class="styles" id="styles-5">
-<legend class="mono buy__legend">{{ section.settings.t007 }}</legend>
+<legend class="mono buy__legend">{{ section.settings.t_57c8517 }}</legend>
 <div class="styles__row">
+<span aria-hidden="true" class="mono buy__legend styles__tag">{{ section.settings.t_9fbe29d }}</span>
           {%- render 'tcm-styles', product: product, name: tcm_style_name, default_variant: tcm_dv -%}
           </div>
 </fieldset>
         {%- endif -%}
         <fieldset class="packs" id="packs-5">
-<legend class="mono buy__legend">{{ section.settings.t008 }}</legend>
+<legend class="mono buy__legend">{{ section.settings.t_eba69bf }}</legend>
 <div class="packs__row">
           {%- render 'tcm-packs', product: product, name: tcm_pack_name, default_variant: tcm_dv -%}
           </div>
 </fieldset>
-<button class="mf-btn buy__atc" data-cta="primary" id="atc" type="submit">{{ section.settings.t009 }} <span data-bind="price">{{ tcm_dv.price | money_without_trailing_zeros }}</span></button>
+<button class="mf-btn buy__atc" data-cta="primary" id="atc" type="submit">{{ section.settings.t_f0b4ba1 }} <span data-bind="price">{{ tcm_dv.price | money_without_trailing_zeros }}</span></button>
 <p aria-live="polite" class="buy__note" id="buy-note" role="status"></p>
 <div class="buy__foot">
-<p class="buy__under">{% if section.settings.show_cutoff %}<span>{{ section.settings.opt_urgency_cutoff_line }}</span><span aria-hidden="true"> · </span>{% endif %}<span>{{ section.settings.t010 }}</span></p>
+<p class="buy__under">{% if section.settings.show_cutoff %}<span>{{ section.settings.opt_urgency_cutoff_line }}</span><span aria-hidden="true"> · </span>{% endif %}<span>{{ section.settings.t_6f1ad31 }}</span></p>
 <div aria-label="Payment methods" class="buy__pay">{%- for block in section.blocks -%}{%- if block.type == 'buy-span' %}<span {{ block.shopify_attributes }}>{{ block.settings.b001 }}</span>
 {% endif -%}{%- endfor -%}</div>
 </div>
-<p class="mono buy__trust">{{ section.settings.t011 }}</p>
+<p class="mono buy__trust">{{ section.settings.t_240c894 }}</p>
 </form>
 </div>
 </div>
@@ -148,67 +149,73 @@
   },
   {
    "type": "text",
-   "id": "t001",
+   "id": "t_6ae4515",
    "label": "Can't sit, can't sleep, tired of pills?",
    "default": "Can't sit, can't sleep, tired of pills?"
   },
   {
    "type": "html",
-   "id": "t002",
+   "id": "t_d52307f",
    "label": "TRADITIONAL CHINESE MEDICINE · 祖传 PASSED DOWN, NEVER…",
    "default": "TRADITIONAL CHINESE MEDICINE · <span lang=\"zh-Hans\">祖传</span> PASSED DOWN, NEVER WRITTEN DOWN"
   },
   {
    "type": "text",
-   "id": "t003",
+   "id": "t_2e5783d",
    "label": "The old Miao secret for a back that aches all day. Y…",
    "default": "The old Miao secret for a back that aches all day. You wear it. You don't swallow it."
   },
   {
    "type": "textarea",
-   "id": "t004",
+   "id": "t_7bcd821",
    "label": "In the mountains of Guizhou, Miao healers treated th…",
    "default": "In the mountains of Guizhou, Miao healers treated the body from the outside, with herbs on the skin, and passed the know-how down by memory, not by book. Norolax puts their eleven-botanical formula into a modern plaster: the cool of menthol, then a gentle warmth, right where your back aches, worn up to 24 hours."
   },
   {
    "type": "text",
-   "id": "t005",
+   "id": "t_8c5bc5e",
    "label": "The 90-Night Promise.",
    "default": "The 90-Night Promise."
   },
   {
    "type": "text",
-   "id": "t006",
+   "id": "t_56b0184",
    "label": "Judge it on your own back, or your money back.",
    "default": "Judge it on your own back, or your money back."
   },
   {
    "type": "text",
-   "id": "t007",
+   "id": "t_57c8517",
    "label": "CHOOSE YOUR PATCH",
    "default": "CHOOSE YOUR PATCH"
   },
   {
    "type": "text",
-   "id": "t008",
+   "id": "t_9fbe29d",
+   "label": "PATCH",
+   "default": "PATCH"
+  },
+  {
+   "type": "text",
+   "id": "t_eba69bf",
    "label": "CHOOSE YOUR BOOK BOX",
    "default": "CHOOSE YOUR BOOK BOX"
   },
   {
    "type": "text",
-   "id": "t009",
+   "id": "t_f0b4ba1",
    "label": "Add to cart ·",
    "default": "Add to cart ·"
   },
   {
    "type": "text",
-   "id": "t010",
+   "id": "t_6f1ad31",
    "label": "Free US shipping on 2 boxes or more",
    "default": "Free US shipping on 2 boxes or more"
   },
   {
    "type": "inline_richtext",
-   "id": "t011",
+   "id": "t_240c894",
    "label": "MADE IN GUIZHOU · DRUG FACTS ON EVERY BOX · THE 90-N…",
    "default": "MADE IN GUIZHOU <i>·</i> DRUG FACTS ON EVERY BOX <i>·</i> THE 90-NIGHT PROMISE"
   }
