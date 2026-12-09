@@ -184,17 +184,67 @@
     });
   }
 
-  /* ---------- 4 · gallery ---------- */
+  /* ---------- 4 · gallery: the first image plays peel, press, wear (two frames fade over it, CSS); the rest are stills ---------- */
   var main = $('.gal__main');
   var img = $('#gal-img');
+  var anim = main && $('.gal__anim', main);
+  if (anim) {
+    // The two frames carry data-src: they load once the page has loaded (the still first frame is the LCP image and
+    // keeps the bandwidth), and never for reduced motion, where the still stays. The loop starts when both are in,
+    // so it never fades to an empty frame.
+    var frames = $$('img', anim);
+    var ready = function () { if (frames.every(function (f) { return f.complete && f.naturalWidth > 0; })) main.classList.add('is-ready'); };
+    var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var fetchFrames = function () {
+      frames.forEach(function (f) {
+        f.addEventListener('load', ready);
+        if (f.dataset.srcset) f.srcset = f.dataset.srcset;
+        if (f.dataset.src) f.src = f.dataset.src;
+      });
+      ready();
+    };
+    if (!still) {
+      var later = function () { setTimeout(fetchFrames, 1200); };
+      if (document.readyState === 'complete') later(); else window.addEventListener('load', later);
+    }
+  } else if (main) {
+    main.classList.remove('is-anim');
+  }
   $$('.gal__thumb').forEach(function (t) {
     t.addEventListener('click', function () {
       $$('.gal__thumb').forEach(function (o) { o.classList.toggle('is-on', o === t); o.setAttribute('aria-pressed', o === t ? 'true' : 'false'); });
       if (t.dataset.srcset) { img.srcset = t.dataset.srcset; } else { img.removeAttribute('srcset'); }
       img.src = t.dataset.src;
       img.alt = t.dataset.alt || '';
+      main.classList.toggle('is-anim', !!anim && t.dataset.anim === '1');
       main.classList.toggle('is-contain', t.dataset.fit === 'contain');
       main.classList.toggle('is-model', t.dataset.model === '1');   // the word Model shows on the main image too (docs/08)
     });
   });
+
+  /* ---------- 5 · review aid: add ?steps to the address to see the 20 steps of the structure labelled ---------- */
+  if (/[?&]steps\b/.test(location.search)) {
+    var NAMES = ['', 'Hero image or GIF: product in action', 'Headline: problem, promise, dream outcome', 'Summary: unique solution mechanism',
+      'Key benefits with guarantee', 'Call to action with offer', 'State the problem', 'Problem mechanism: the root cause',
+      'Solution mechanism: how it uniquely solves it', 'Why other solutions fall short', 'Why our solution is effective',
+      'Before and after', 'Proof elements', 'Big promise and dream outcome', 'Usage instructions', 'Ironclad guarantee',
+      'Irresistible offer with urgency', 'Scarcity', 'Customer reviews with images', 'FAQs', 'Customer service options'];
+    document.documentElement.classList.add('show-steps');
+    $$('[data-section]').forEach(function (el) {
+      var n = parseInt(el.dataset.section, 10);
+      if (!NAMES[n]) return;
+      var b = document.createElement('span');
+      b.className = 'stepmark';
+      b.setAttribute('aria-hidden', 'true');
+      b.textContent = 'STEP ' + n + ' · ' + NAMES[n];
+      el.insertBefore(b, el.firstChild);
+    });
+    var faq = $('[data-section="19-faq"]');
+    if (faq && !$('[data-section="18-reviews"]')) {
+      var m = document.createElement('p');
+      m.className = 'stepmark stepmark--missing';
+      m.textContent = 'STEP 18 · ' + NAMES[18] + ': hidden until real reviews exist (toggles.reviews_wall)';
+      faq.parentNode.insertBefore(m, faq);
+    }
+  }
 })();

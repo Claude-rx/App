@@ -344,9 +344,18 @@ test('scarcity: live inventory shows only below the threshold', async () => {
 test('media: product photos stay out of the gallery until the setting asks for them', async () => {
   render('images.html', '--images-only');
   const p = await open('shopify/_preview/images.html', 390, 844);
-  assert.match(await p.$eval('#gal-img', i => i.getAttribute('src')), /tcm-photo-nx-still-duo-1200\.webp$/);
+  assert.match(await p.$eval('#gal-img', i => i.getAttribute('src')), /tcm-photo-nx-use-peel-1200\.webp$/);
   const thumbs = await p.$$eval('.gal__thumb', t => t.map(b => [b.dataset.model === '1', !!b.querySelector('.gal__tag')]));
-  assert.deepEqual(thumbs, [[false, false], [true, true], [false, false], [true, true], [true, true]], 'five kit photos, the three of people tagged Model');
+  assert.deepEqual(thumbs, [[false, false], [false, false], [false, false], [true, true], [true, true]], 'five kit photos, the two of people tagged Model');
+  // peel, press, wear: the two frames are theme assets behind data-src, each tagged Model
+  const anim = await p.evaluate(() => ({
+    on: document.querySelector('.gal__main').classList.contains('is-anim'),
+    frames: [...document.querySelectorAll('.gal__frame img')].map(i => i.dataset.src),
+    tags: document.querySelectorAll('.gal__frame .gal__ftag').length,
+  }));
+  assert.equal(anim.on, true);
+  assert.ok(anim.frames.length === 2 && anim.frames.every(s => /tcm-photo-nx-use-(press|wear)-800\.webp$/.test(s)), JSON.stringify(anim.frames));
+  assert.equal(anim.tags, 2);
   assert.deepEqual(p.failed, []);
   await close(p);
 });
@@ -367,7 +376,9 @@ test('media: product images replace the art in the gallery when the setting says
     thumbs: [...document.querySelectorAll('.gal__thumb')].map(t => t.dataset.alt),
     model: document.querySelector('.gal__main').classList.contains('is-model'),
     tags: [...document.querySelectorAll('.gal__thumb')].map(t => !!t.querySelector('.gal__tag')),
+    anim: !!document.querySelector('.gal__anim') || document.querySelector('.gal__main').classList.contains('is-anim'),
   }));
+  assert.equal(g.anim, false, 'product photos: no peel, press, wear frames over them');
   assert.match(g.main, /tcm-photo-nx-model-back-800/);
   assert.equal(g.alt, 'Model test image one');
   assert.deepEqual(g.thumbs, ['Model test image one', 'Test image two, no person']);

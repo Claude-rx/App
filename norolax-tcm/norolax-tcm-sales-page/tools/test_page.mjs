@@ -160,7 +160,7 @@ test('build: every real-only block renders when its toggle is on; [VERIFY] block
     // [VERIFY] blocks: take a text run from each verify template in the sources and make sure it never ships
     const src = fs.readdirSync(path.join(SITE, 'sections')).map(f => fs.readFileSync(path.join(SITE, 'sections', f), 'utf8')).join('\n');
     const verify = [...src.matchAll(/<template data-toggle="verify[a-z_0-9]*">([\s\S]*?)<\/template>/g)];
-    assert.ok(verify.length >= 3, 'expected the [VERIFY] templates in the sources');
+    assert.ok(verify.length >= 2, 'expected the [VERIFY] templates in the sources');   // v3: unwritten book, placement card
     for (const m of verify) {
       const words = m[1].replace(/<[^>]+>/g, ' ').replace(/\{[^}]+\}/g, ' ').replace(/\s+/g, ' ').trim();
       const probe = words.split(' ').slice(0, 6).join(' ');
@@ -387,9 +387,13 @@ test('gallery: thumbnails swap image, alt, fit, the Model label and pressed stat
     assert.equal(st.modelShown, d.model, `"Model" shows on the main image exactly when a person is in it (thumb ${i + 1})`);
     assert.equal(d.tag, d.model, `thumb ${i + 1} carries the Model tag exactly when a person is in it`);
     assert.deepEqual(st.pressed, [0, 1, 2, 3, 4].map(j => String(j === i)));
+    const animOn = await p.$eval('.gal__main', m => m.classList.contains('is-anim'));
+    const wantAnim = await t.evaluate(b => b.dataset.anim === '1');
+    assert.equal(animOn, wantAnim, `peel, press, wear plays only on the "in action" thumb (thumb ${i + 1})`);
   }
   await thumbs[0].click();
-  assert.match(await p.$eval('#gal-img', i => i.currentSrc), /nx-still-duo-(480|800|1200|1600)\.webp$/);
+  assert.match(await p.$eval('#gal-img', i => i.currentSrc), /nx-use-peel-(480|800|1200|1600)\.webp$/);
+  assert.ok(await p.$eval('.gal__main', m => m.classList.contains('is-anim')), 'back on the first thumb, the animation returns');
   await close(p);
 });
 
@@ -487,7 +491,8 @@ test('layout: steps 1 to 5 sit above the fold at 1440x900 and 1280x800; headline
 test('layout: body text is at least 17px on phones and 19px on desktop', async () => {
   for (const [w, min] of [[390, 17], [1440, 19]]) {
     const p = await open(w, 900);
-    const sizes = await p.$$eval('.prose p, .lede', els => els.filter(e => e.offsetParent && !e.closest('.atf')).map(e => parseFloat(getComputedStyle(e).fontSize)));
+    // body copy: ledes, prose and the FAQ answers (all 15 count, open or closed). Captions beside photos are not body copy.
+    const sizes = await p.$$eval('.prose p, .lede, [data-section="19-faq"] details > p', els => els.filter(e => (e.offsetParent || e.closest('details')) && !e.closest('.atf')).map(e => parseFloat(getComputedStyle(e).fontSize)));
     assert.ok(sizes.length > 10, 'found body paragraphs');
     const small = sizes.filter(s => s < min);
     assert.deepEqual(small, [], `${w}px: body paragraphs under ${min}px`);
@@ -543,6 +548,22 @@ test('assets: every image loads, nothing fails, below-the-fold images are lazy',
   await close(p);
 });
 
+test('gallery: peel, press, wear frames load after the page and start the loop; never with reduced motion', async () => {
+  const p = await open(390, 844, { reducedMotion: 'no-preference' });
+  const before = await p.$$eval('.gal__frame img', f => f.map(i => i.getAttribute('src')));
+  assert.deepEqual(before, [null, null], 'frames carry data-src only, so they cost nothing on the first screen');
+  await p.waitForSelector('.gal__main.is-ready', { timeout: 10000 });
+  const after = await p.$$eval('.gal__frame img', f => f.map(i => ({ src: i.currentSrc, ok: i.complete && i.naturalWidth > 0 })));
+  assert.ok(after.every(f => f.ok && /nx-use-(press|wear)-/.test(f.src)), JSON.stringify(after));
+  assert.equal(await p.$eval('.gal__frame--2', e => getComputedStyle(e).animationName), 'gal-f2');
+  await close(p);
+  const q = await open(390, 844);                                             // reduced motion (the default here)
+  await q.waitForTimeout(2500);
+  assert.deepEqual(await q.$$eval('.gal__frame img', f => f.map(i => i.getAttribute('src'))), [null, null], 'reduced motion: frames never fetched');
+  assert.equal(await q.$eval('.gal__main', m => m.classList.contains('is-ready')), false);
+  await close(q);
+});
+
 test('assets: first-screen weight on a phone stays under budget', async () => {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
   const p = await ctx.newPage();
@@ -553,12 +574,20 @@ test('assets: first-screen weight on a phone stays under budget', async () => {
   });
   await p.goto(`${BASE}/index.html`);
   await p.waitForLoadState('networkidle');
-  const total = Object.values(sizes).reduce((a, b) => a + b, 0);
-  const lcp = Object.keys(sizes).find(u => /nx-still-duo/.test(u));
+  // Chrome also fetches lazy images that sit below the fold but within its distance threshold (about 1250 px on a
+  // fast connection; other browsers use less). Those are not the first screen: they are counted apart and reported.
+  const place = await p.$$eval('img', (imgs, h) => imgs.filter(i => i.currentSrc).map(i => ({
+    u: new URL(i.currentSrc).pathname, below: i.loading === 'lazy' && i.getBoundingClientRect().top >= h })), 844);
+  const above = new Set(place.filter(x => !x.below).map(x => x.u));
+  const below = new Set(place.filter(x => x.below && !above.has(x.u)).map(x => x.u));
+  let total = 0, prefetched = 0;
+  for (const [u, n] of Object.entries(sizes)) { if (below.has(new URL(u, BASE).pathname)) prefetched += n; else total += n; }
+  const lcp = Object.keys(sizes).find(u => /nx-use-peel-(480|800|1200|1600)/.test(u));
   assert.ok(lcp, 'hero image requested on load');
   assert.ok(sizes[lcp] < 130 * 1024, `hero image ${sizes[lcp]} bytes`);
+  assert.ok(!Object.keys(sizes).some(u => /nx-use-press|nx-use-wear/.test(u)), 'the two animation frames load after the page, not with the first screen');
   assert.ok(total < 800 * 1024, `first screen ${Math.round(total / 1024)} KB (budget 800 KB, self-hosted fonts included)`);
-  warn.push(`first screen on a phone at 2x: ${Math.round(total / 1024)} KB over ${Object.keys(sizes).length} same-origin files, fonts included`);
+  warn.push(`first screen on a phone at 2x: ${Math.round(total / 1024)} KB over ${Object.keys(sizes).length} same-origin files, fonts included; plus ${Math.round(prefetched / 1024)} KB of below-the-fold images Chrome fetched early`);
   await ctx.close();
 });
 

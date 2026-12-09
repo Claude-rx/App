@@ -1,13 +1,13 @@
 # BUILD.md · how this page is built, tested and shipped
 
 The kit (CLAUDE.md, docs/01 to 12) says **what** the page is. This file says **how** the build works, what the tests
-cover, and the exact Shopify state. Last updated 8 Dec 2026.
+cover, and the exact Shopify state. Last updated 9 Dec 2026 (v3).
 
 ## Quick start
 
 ```bash
 npm install            # liquidjs + axe-core (Playwright and Chromium are already on the machine)
-npm run check          # build → QA → copy deck check → 27 prototype tests → port → 24 theme tests → screenshots
+npm run check          # build → QA → copy deck check → 28 prototype tests → port → 24 theme tests → screenshots
 ```
 
 Open `site/index.html` in a browser for the prototype. `shots/` holds the screenshots (gitignored).
@@ -38,7 +38,7 @@ assets/photo/src/*.jpg ─► tools/make_photos.py ─► assets/web/photo/*.web
 | `tools/build_sections.py` | `build` | Assembles `site/index.html` from `site/sections/` with a small mustache subset (`{key}` from the flattened config, `{{#list}}…{{/list}}` loops for packs, styles, herbs, ingredients). Toggled-off sections are left out, not hidden. Writes the public `NX_CONFIG` (packs, styles, prices, toggles) |
 | `tools/export_copy.py` | `copy`, `copy:check` | Writes `docs/03-copy.md` from the section files in page order: every heading, line, button, caption, table cell, FAQ answer and image alt, under the 20 step titles, with real-only and [VERIFY] blocks marked by their toggle. `--check` exits 1 when the deck is out of date (part of `npm run check`) |
 | `tools/qa_check.py` | `qa` | Structure (20 steps in order, `data-section` ids), the two-CTA rule, banned words and claims (docs/08), the red-flag line in 10, 14 and 19, no em or en dashes, alt text, tokens only. Must report 0 errors |
-| `tools/test_page.mjs` | `test` | 27 Playwright tests on the prototype: build and toggles, structure and the two CTAs, pack and style sync between steps 5 and 16, cart (prototype and Shopify), sticky bar per width, gallery, FAQ, keyboard and focus, links, no horizontal scroll 360 to 1920, steps 1 to 5 above the fold, body text size, rendered-text compliance, asset loading and weight, axe WCAG 2.1 AA |
+| `tools/test_page.mjs` | `test` | 28 Playwright tests on the prototype: build and toggles, structure and the two CTAs, pack and style sync between steps 5 and 16, cart (prototype and Shopify), sticky bar per width, gallery (thumbnails, and the peel, press, wear frames: loaded after the page, never with reduced motion), FAQ, keyboard and focus, links, no horizontal scroll 360 to 1920, steps 1 to 5 above the fold, body text size (ledes and FAQ answers), rendered-text compliance, asset loading and first-screen weight (below-the-fold images Chrome fetches early are reported apart), axe WCAG 2.1 AA |
 | `tools/shoot.mjs` | `shoot` | Full-page screenshots at 360, 390, 768, 1024 and 1440 into `shots/`, with an overflow and failed-request report. Served over local HTTP by `tools/serve.mjs`, so fonts load as online |
 | `tools/shoot_sections.mjs` | | Review aid: the first screen as a visitor sees it, then one screenshot per step |
 | `tools/port_shopify.py` | `port` | Ports the prototype to Shopify: `sections/tcm-NN-id.liquid` with `{% schema %}` (every copy line editable, defaults = docs/03), snippets (packs, styles, per-day, gallery), `layout/theme.tcm.liquid`, `templates/product.tcm.json`, `assets/tcm-page.css`, `assets/tcm-page.js`, `tcm-`-prefixed images and fonts, and `shopify-manifest.json`. A section's copy line gets an id from its own text (`t_` + 7 hex of SHA-1), so a re-port never moves text Zed edited in the theme editor onto another line; block fields stay positional slots (`b001`…) |
@@ -54,10 +54,11 @@ assets/photo/src/*.jpg ─► tools/make_photos.py ─► assets/web/photo/*.web
 | Check | Result |
 | --- | --- |
 | `qa_check.py` | 0 errors |
-| Prototype tests | 27 / 27 pass |
+| Prototype tests | 28 / 28 pass |
 | Theme tests | 24 / 24 pass |
-| Lighthouse (prototype, served over HTTP) | v1: Performance 96 mobile, 99 desktop; Accessibility, Best practices, SEO 100. Not yet re-run for v2 (photos added); first screen weighs 785 KB on a phone (budget 800, checked by `test_page`) |
-| Real storefront (unpublished theme preview, v2) | 19 sections, no Liquid errors, every photo loads, 5 gallery images with 3 Model tags, the store's own payment icons, no horizontal scroll at 390 and 1440 |
+| Lighthouse (prototype, served over HTTP) | v1: Performance 96 mobile, 99 desktop; Accessibility, Best practices, SEO 100. Not re-run since (photos added in v2 and v3) |
+| First screen on a phone (2x) | v3: 750 KB over 21 files, fonts included (budget 800, checked by `test_page`); plus 100 KB of below-the-fold images Chrome fetches early. The hero preload now comes from `#gal-img` itself (v2 kept preloading the old hero) |
+| Real storefront (unpublished theme preview) | v3: see the Shopify state below |
 
 Lighthouse: `CHROME_PATH=/opt/pw-browsers/chromium npx lighthouse http://localhost:8080/site/ --chrome-flags="--headless --no-sandbox"`
 (add `--preset=desktop` for desktop).
@@ -96,9 +97,10 @@ How the page reads the product:
 - **One-option product:** the switch disappears and the cards are the variants as they are.
 - **Sold out:** a pack whose variant is unavailable is disabled; if it was selected, the first available pack is.
 - **Add to cart** posts the variant id to `/cart/add` (native cart and checkout).
-- **Gallery** (theme setting "Main gallery shows"): `art` (default, the kit photos: the still life of both shapes, three
-  model shots tagged Model, the herbal layer close up) or `product` (the product's own media; any image whose alt text
-  contains "Model" gets the Model tag). Keep `art` until the product media match the book-box offer.
+- **Gallery** (theme setting "Main gallery shows"): `art` (default, the kit photos: peel, press, wear in action, the
+  still life of both shapes, the herbal layer close up, two model shots tagged Model) or `product` (the product's own
+  media, no animation; any image whose alt text contains "Model" gets the Model tag). Keep `art` until the product
+  media match the book-box offer.
 - **Payment icons** under Add to cart are the store's own enabled methods (`shop.enabled_payment_types`), not a fixed list.
 
 ### Preview
@@ -140,4 +142,5 @@ Upload: `themeFilesUpsert` on theme 169965224155 with each changed file as
 | Cookie banner covers the sticky bar on first visit | storefront | Theme app banner; dismisses normally |
 | `shop.app` CSP / 403 in the console | storefront | Shopify's own script, not the page |
 | Logo SVG 77 KB, SVG text hardcoded | assets | Optimise once the logo is final |
-| Product photography is AI-made (Zed's choice, 8 Dec) | steps 1, 8, 13, 14 | People are tagged Model. Replace with real photos of the real box and plaster before launch, so the pictures match what ships |
+| All photography is AI-made (Zed's choice, 8 Dec) | steps 1, 6 to 11, 13, 14, 16, 17, 19 | People are tagged Model, healer scenes Illustrative scene. Replace with real photos of the real box and plaster before launch, so the pictures match what ships. The step 16 box is a render of the packaging concept (real logo composited) |
+| Step 11 shows model photos | step 11 | The kit asks for illustrated day scenarios, never bodies; v3 uses two model photos with an "illustrative, not customer results" line. Zed to confirm (docs/13) |

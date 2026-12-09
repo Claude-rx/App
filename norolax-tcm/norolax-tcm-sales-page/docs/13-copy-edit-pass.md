@@ -5,6 +5,27 @@ two patch styles × 1, 2 or 3 book boxes of 10). Method: the Seven Sweeps (clari
 specificity, emotion, zero risk), then an expert panel. Rules kept: no new claims, no em or en dashes, compliance per
 docs/08, the voice of docs/04.
 
+## Status after v3 (9 Dec 2026): image-led, half the words in the story
+
+Zed's review of v2: "not following our structure", "not using Chinese images", "not showing the root solution and why
+it's working", "not showing the Chinese working on it, how old it is", "too many text, need more image and less text".
+
+| Ask | What v3 does |
+| --- | --- |
+| Follow the 20-step structure | Every step carries its slide name as its eyebrow (THE PROBLEM, THE ROOT CAUSE, THE ROOT SOLUTION, WHY OTHER SOLUTIONS FALL SHORT, WHY IT WORKS, BEFORE AND AFTER, THE PROOF, HOW TO USE IT, THE OFFER, CUSTOMER SERVICE…). Add `?steps=1` to the URL to see a numbered badge on each step; step 18 shows as "hidden until real reviews exist" |
+| Step 1 "product in action" | The hero plays **peel, press, wear** (three photos, numbered pills), with the 苗医 · 3,000 years badge |
+| Chinese images, healers at work, how old it is | Step 8 opens on a Miao village, then a five-stop **timeline** (3,000+ years, 祖传 by memory, 2008 national heritage, 2016 the law, today), then **How the healers did it** in four photos (know the herbs, grind by hand, cook it down, press it on the ache), all tagged Illustrative scene · Models |
+| Root cause and why it works | Step 7: an antique-style channel chart with the spot marked, 痛则不通, and the two routes (pill: mouth, stomach, blood, whole body, wears off; outside: skin, the spot, all day). Step 8: 外治, why the outside way works, in three icons. Step 10: **Then / Now**, the old cloth plaster beside the new one |
+| Less text, more image | Steps 6 to 13 went from 2,015 to 994 words (51% fewer); the whole page from 3,477 to 2,365 (32% fewer: the FAQ, the safety text and the offer stay whole). Photos on the page: 7 → 22 |
+
+Copy rules kept: every line is from v2 or shortened from it; no new claims; the red-flag line in 10, 14 and 19; no
+dashes. Two kit rules are bent on purpose and need Zed's yes:
+
+- **Step 11** (kit: "illustrated day scenarios, never bodies") now shows two photos of a model, before and after, with
+  "Illustrative scenes with models, not customer results. Relief is temporary and results vary." under them.
+- **CLAUDE.md rule 9** ("never AI-generate the product or people presented as customers"): all photography is AI-made
+  at Zed's request; nobody is presented as a customer (Model and Illustrative scene tags everywhere).
+
 ## Status after v2 (8 Dec 2026)
 
 Zed's review of the first build ("looks cheap, images are weak, copy doesn't sell") turned these proposals into the

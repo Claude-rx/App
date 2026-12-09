@@ -7,22 +7,17 @@
 <section class="band others" data-section="09-others-fall-short" id="others">
 <div class="wrap">
 <div class="others__head">
-<p class="eyebrow">{{ section.settings.t_b5e53b9 }}</p>
+<p class="eyebrow">{{ section.settings.t_bb81235 }}</p>
 <h2 class="h2">{{ section.settings.t_6cf688b }}</h2>
-<p class="lede">{{ section.settings.t_f98bcd4 }}</p>
 </div>
 <ul class="tried">
-{%- for block in section.blocks -%}{%- if block.type == 'tried-card' %}<li class="tried__card" {{ block.shopify_attributes }}><img alt="{{ block.settings.a_alt | escape }}" decoding="async" height="320" loading="lazy" src="{% if block.settings.image %}{{ block.settings.image | image_url: width: 640 }}{% else %}{{ block.settings.img_asset | asset_url }}{% endif %}" width="320"/><span class="mono tried__tag">{{ block.settings.b001 }}</span><h3>{{ block.settings.b002 }}</h3><p>{{ block.settings.b003 }}</p></li>
+{%- for block in section.blocks -%}{%- if block.type == 'tried-card' %}<li class="tried__card" {{ block.shopify_attributes }}><img alt="{{ block.settings.a_alt | escape }}" decoding="async" height="320" loading="lazy" src="{% if block.settings.image %}{{ block.settings.image | image_url: width: 640 }}{% else %}{{ block.settings.img_asset | asset_url }}{% endif %}" width="320"/><h3>{{ block.settings.b001 }}</h3><span class="mono tried__tag">{{ block.settings.b002 }}</span></li>
 {% endif -%}{%- endfor -%}
 
 
 
 
 </ul>
-<aside class="selftest">
-<span aria-hidden="true" class="selftest__hand"><svg viewBox="0 0 64 64"><path d="M22 58V30c0-3 2-5 5-5s5 2 5 5v-9c0-3 2-5 5-5s5 2 5 5v4c0-3 2-5 5-5s5 2 5 5v20c0 8-6 13-14 13H34c-6 0-9-2-12-5L10 40c-2-2-2-5 0-7s5-2 7 0l5 5"></path></svg></span>
-<div><h3 class="h3">{{ section.settings.t_2a93309 }}</h3><p>{{ section.settings.t_ef64bb1 }}</p></div>
-</aside>
 <h3 class="h3 cmp__h">{{ section.settings.t_cd02bc5 }}</h3>
 <div aria-label="Comparison table, scrolls sideways on small screens" class="cmpwrap" role="region" tabindex="0">
 <table class="cmp">
@@ -30,10 +25,10 @@
 <tbody>
 <tr><th scope="row">{{ section.settings.t_3381466 }}</th><td class="us yes">{{ section.settings.t_5397e05 }}</td><td class="no">{{ section.settings.t_816c52f }}</td><td class="yes">{{ section.settings.t_5397e05_2 }}</td><td class="yes">{{ section.settings.t_5397e05_3 }}</td></tr>
 <tr><th scope="row">{{ section.settings.t_f84f37f }}</th><td class="us yes">{{ section.settings.t_5397e05_4 }}</td><td class="yes">{{ section.settings.t_5397e05_5 }}</td><td class="no">{{ section.settings.t_816c52f_2 }}</td><td class="yes">{{ section.settings.t_5397e05_6 }}</td></tr>
-<tr><th scope="row">{{ section.settings.t_ed113f8 }}</th><td class="us yes">{{ section.settings.t_6b09b82 }}</td><td class="na">{{ section.settings.t_67c4d05 }}</td><td class="no">{{ section.settings.t_816c52f_3 }}</td><td class="na">{{ section.settings.t_940a179 }}</td></tr>
+<tr><th scope="row">{{ section.settings.t_ed113f8 }}</th><td class="us yes">{{ section.settings.t_d04529d }}</td><td class="na">{{ section.settings.t_67c4d05 }}</td><td class="no">{{ section.settings.t_816c52f_3 }}</td><td class="na">{{ section.settings.t_940a179 }}</td></tr>
 <tr><th scope="row">{{ section.settings.t_321381b }}</th><td class="us yes">{{ section.settings.t_d7e9dc2 }}</td><td class="na">{{ section.settings.t_67c4d05_2 }}</td><td class="na">{{ section.settings.t_940a179_2 }}</td><td class="no">{{ section.settings.t_c3dbbe1 }}</td></tr>
 <tr><th scope="row">{{ section.settings.t_187e663 }}</th><td class="us yes">{{ section.settings.t_2cd95f0 }}</td><td class="na">{{ section.settings.t_36223ae }}</td><td class="no">{{ section.settings.t_6eef664 }}</td><td class="na">{{ section.settings.t_940a179_3 }}</td></tr>
-<tr><th scope="row">{{ section.settings.t_bf50797 }}</th><td class="us yes">{{ section.settings.t_d284c7b }}</td><td class="no">{{ section.settings.t_816c52f_4 }}</td><td class="no">{{ section.settings.t_816c52f_5 }}</td><td class="no">{{ section.settings.t_816c52f_6 }}</td></tr>
+<tr><th scope="row">{{ section.settings.t_bf50797 }}</th><td class="us yes">{{ section.settings.t_fbe4dff }}</td><td class="no">{{ section.settings.t_816c52f_4 }}</td><td class="no">{{ section.settings.t_816c52f_5 }}</td><td class="no">{{ section.settings.t_816c52f_6 }}</td></tr>
 </tbody>
 </table>
 </div>
@@ -52,33 +47,15 @@
   },
   {
    "type": "text",
-   "id": "t_b5e53b9",
-   "label": "WHY NOTHING LASTED",
-   "default": "WHY NOTHING LASTED"
+   "id": "t_bb81235",
+   "label": "WHY OTHER SOLUTIONS FALL SHORT",
+   "default": "WHY OTHER SOLUTIONS FALL SHORT"
   },
   {
    "type": "text",
    "id": "t_6cf688b",
    "label": "Everything you tried was aimed somewhere else.",
    "default": "Everything you tried was aimed somewhere else."
-  },
-  {
-   "type": "text",
-   "id": "t_f98bcd4",
-   "label": "None of it was foolish. Each one just stopped short …",
-   "default": "None of it was foolish. Each one just stopped short of the spot that hurts."
-  },
-  {
-   "type": "text",
-   "id": "t_2a93309",
-   "label": "Try this now.",
-   "default": "Try this now."
-  },
-  {
-   "type": "text",
-   "id": "t_ef64bb1",
-   "label": "Put your hand on your back, right where it aches. Th…",
-   "default": "Put your hand on your back, right where it aches. That spot is where relief should go. Not your stomach. Not your whole body. There."
   },
   {
    "type": "text",
@@ -184,9 +161,9 @@
   },
   {
    "type": "text",
-   "id": "t_6b09b82",
-   "label": "Yes, up to 24 hours",
-   "default": "Yes, up to 24 hours"
+   "id": "t_d04529d",
+   "label": "Up to 24 hours",
+   "default": "Up to 24 hours"
   },
   {
    "type": "text",
@@ -274,9 +251,9 @@
   },
   {
    "type": "text",
-   "id": "t_d284c7b",
-   "label": "Miao medicine, national heritage",
-   "default": "Miao medicine, national heritage"
+   "id": "t_fbe4dff",
+   "label": "Miao medicine",
+   "default": "Miao medicine"
   },
   {
    "type": "text",
@@ -305,20 +282,14 @@
     {
      "type": "text",
      "id": "b001",
-     "label": "WEARS OFF",
-     "default": "WEARS OFF"
+     "label": "Pills",
+     "default": "Pills"
     },
     {
      "type": "text",
      "id": "b002",
-     "label": "Pills.",
-     "default": "Pills."
-    },
-    {
-     "type": "text",
-     "id": "b003",
-     "label": "They travel your whole body to reach one spot. Hours…",
-     "default": "They travel your whole body to reach one spot. Hours later, you're counting again."
+     "label": "WEAR OFF",
+     "default": "WEAR OFF"
     },
     {
      "type": "text",

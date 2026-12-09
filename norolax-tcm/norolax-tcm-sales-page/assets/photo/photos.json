@@ -1,12 +1,175 @@
 {
-  "_note": "Product photography for the page, made with Kie.ai (GPT Image 2.5) from the real Norolax Contour patch photos as references, on Zed's instruction (8 Dec 2026). The patches match the real product; the people are AI models and carry a visible \"Model\" label wherever they appear. Replace any of these with real photography when it exists (docs/06 shot list): same name, run tools/make_photos.py.",
+  "_note": "Product photography for the page, made with Kie.ai (GPT Image 2.5) from the real Norolax Contour patch photos as references, on Zed's instruction (8 Dec 2026). The patches match the real product; the people are AI models and carry a visible \"Model\" label wherever they appear. Replace any of these with real photography when it exists (docs/06 shot list): same name, run tools/make_photos.py. v3 (9 Dec 2026) adds the ch-* heritage scenes (Miao village, herbalist and apprentice, grinding, cooking the paste, the compress, a channel chart) and the nx-* story shots (problem, before, after, dream, peel, wear). kind: product, model (label \"Model\"), scene (label \"Illustrative scene\", plus \"models\" when people show), illustration (label \"Illustration\"). None of the ch-* people are real healers: they are never named or quoted.",
   "photos": [
-    {"name": "nx-still-duo", "file": "nx-still-duo.jpg", "person": false, "shows": "Both patch shapes on rice paper over walnut, one liner peeled back, with notoginseng, dragon's blood resin and indigo cloth"},
-    {"name": "nx-macro-layer", "file": "nx-macro-layer.jpg", "person": false, "shows": "Macro: the liner peeled back from the indigo cloth to show the thick brown herbal layer"},
-    {"name": "nx-model-back", "file": "nx-model-back.jpg", "person": true, "shows": "A woman smooths the lower back patch across her lower back by a window"},
-    {"name": "nx-model-neck", "file": "nx-model-neck.jpg", "person": true, "shows": "The neck patch worn at the base of a woman's neck"},
-    {"name": "nx-model-knee", "file": "nx-model-knee.jpg", "person": true, "shows": "The smaller patch worn on the front of a gardener's knee"},
-    {"name": "nx-model-bedside", "file": "nx-model-bedside.jpg", "person": true, "shows": "Evening: a wife presses the patch onto her husband's lower back"},
-    {"name": "nx-herbs-flatlay", "file": "nx-herbs-flatlay.jpg", "person": false, "shows": "Dried Miao herbs on rice paper: notoginseng, teasel root, stretch-sinew grass, vines, cynanchum and dragon's blood resin"}
+    {
+      "name": "nx-still-duo",
+      "file": "nx-still-duo.jpg",
+      "person": false,
+      "shows": "Both patch shapes on rice paper over walnut, one liner peeled back, with notoginseng, dragon's blood resin and indigo cloth",
+      "kind": "product"
+    },
+    {
+      "name": "nx-macro-layer",
+      "file": "nx-macro-layer.jpg",
+      "person": false,
+      "shows": "Macro: the liner peeled back from the indigo cloth to show the thick brown herbal layer",
+      "kind": "product"
+    },
+    {
+      "name": "nx-model-back",
+      "file": "nx-model-back.jpg",
+      "person": true,
+      "shows": "A woman smooths the lower back patch across her lower back by a window",
+      "kind": "model",
+      "quality": {
+        "800": 70,
+        "1200": 72
+      }
+    },
+    {
+      "name": "nx-model-neck",
+      "file": "nx-model-neck.jpg",
+      "person": true,
+      "shows": "The neck patch worn at the base of a woman's neck",
+      "kind": "model"
+    },
+    {
+      "name": "nx-model-knee",
+      "file": "nx-model-knee.jpg",
+      "person": true,
+      "shows": "The smaller patch worn on the front of a gardener's knee",
+      "kind": "model"
+    },
+    {
+      "name": "nx-model-bedside",
+      "file": "nx-model-bedside.jpg",
+      "person": true,
+      "shows": "Evening: a wife presses the patch onto her husband's lower back",
+      "kind": "model"
+    },
+    {
+      "name": "nx-herbs-flatlay",
+      "file": "nx-herbs-flatlay.jpg",
+      "person": false,
+      "shows": "Dried Miao herbs on rice paper: notoginseng, teasel root, stretch-sinew grass, vines, cynanchum and dragon's blood resin",
+      "kind": "product"
+    },
+    {
+      "name": "ch-village",
+      "file": "ch-village.jpg",
+      "person": false,
+      "kind": "scene",
+      "shows": "A Miao village of dark wooden stilt houses below karst peaks and rice terraces in morning mist (no people)"
+    },
+    {
+      "name": "ch-elder",
+      "file": "ch-elder.jpg",
+      "person": true,
+      "kind": "scene",
+      "shows": "An elderly Miao herbalist shows a root to a young apprentice beside trays of drying herbs (models)"
+    },
+    {
+      "name": "ch-grind",
+      "file": "ch-grind.jpg",
+      "person": false,
+      "kind": "scene",
+      "shows": "Weathered hands roll an iron boat grinder over bark and roots (hands only)"
+    },
+    {
+      "name": "ch-paste",
+      "file": "ch-paste.jpg",
+      "person": false,
+      "kind": "scene",
+      "shows": "A dark herbal paste cooks down in an iron wok over a wood fire"
+    },
+    {
+      "name": "ch-compress",
+      "file": "ch-compress.jpg",
+      "person": true,
+      "kind": "scene",
+      "shows": "An elderly Miao healer presses a herbal plaster onto a farmer's lower back (models)"
+    },
+    {
+      "name": "ch-chart",
+      "file": "ch-chart.jpg",
+      "person": false,
+      "kind": "illustration",
+      "shows": "Antique-style channel chart of the back, cropped at the waist: a line-drawn figure with red channel lines down to the lower back, no text"
+    },
+    {
+      "name": "nx-problem",
+      "file": "nx-problem.jpg",
+      "person": true,
+      "kind": "model",
+      "shows": "A man in his late fifties climbs out of a pickup, one hand on his lower back"
+    },
+    {
+      "name": "nx-before",
+      "file": "nx-before.jpg",
+      "person": true,
+      "kind": "model",
+      "shows": "Dawn: a woman in her early fifties sits on the edge of the bed, hand on her lower back"
+    },
+    {
+      "name": "nx-after",
+      "file": "nx-after.jpg",
+      "person": true,
+      "kind": "model",
+      "shows": "The same woman later, kneeling in her vegetable garden with a basket of tomatoes, smiling"
+    },
+    {
+      "name": "nx-dream",
+      "file": "nx-dream.jpg",
+      "person": true,
+      "kind": "model",
+      "shows": "A couple in their sixties walk hand in hand over misty hills at golden hour"
+    },
+    {
+      "name": "nx-use-peel",
+      "file": "nx-use-peel.jpg",
+      "person": false,
+      "kind": "product",
+      "shows": "Hands peel the liner off an indigo flower-cloth patch to show the brown herbal layer",
+      "quality": {
+        "800": 70,
+        "1200": 72
+      }
+    },
+    {
+      "name": "nx-use-wear",
+      "file": "nx-use-wear.jpg",
+      "person": true,
+      "kind": "model",
+      "shows": "A woman reaches for a kitchen shelf; the patch shows on her lower back",
+      "quality": {
+        "800": 70,
+        "1200": 72
+      }
+    },
+    {
+      "name": "nx-use-press",
+      "file": "nx-use-press.jpg",
+      "person": true,
+      "kind": "model",
+      "shows": "Hands press the lower back plaster onto a lower back and smooth it from the middle out (model, no face)",
+      "quality": {
+        "800": 70,
+        "1200": 72
+      }
+    },
+    {
+      "name": "nx-box-trio",
+      "file": "nx-box-trio.jpg",
+      "person": false,
+      "kind": "product",
+      "shows": "Three thread-bound indigo book boxes on walnut with rice paper and dried roots. A render of the packaging concept (assets/packaging); the Norolax logo is the real SVG composited onto the cream band, never redrawn"
+    },
+    {
+      "name": "ch-old-plaster",
+      "file": "ch-old-plaster.jpg",
+      "person": false,
+      "kind": "scene",
+      "shows": "The old way: black herbal paste spread by hand on coarse homespun cloth, an iron wok of paste and a wooden spatula beside it"
+    }
   ]
 }

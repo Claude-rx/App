@@ -7,16 +7,16 @@
 <section class="band proof" data-section="12-proof" id="proof">
 <div class="wrap">
 <div class="proof__head">
-<p class="eyebrow">{{ section.settings.t_dc0917d }}</p>
+<p class="eyebrow">{{ section.settings.t_4df606e }}</p>
 <h2 class="h2 proof__h">{{ section.settings.t_cf1d46e }}</h2>
 </div>
 <ul class="certs">
-<li class="cert"><p class="mono cert__l">{{ section.settings.t_4d0aeff }}</p><p class="cert__t">{{ section.settings.t_c156cc8 }}</p></li>
-<li class="cert"><p class="mono cert__l">{{ section.settings.t_9518eeb }}</p><p class="cert__t">{{ section.settings.t_e4bbe8a }}</p></li>
-<li class="cert"><p class="mono cert__l">{{ section.settings.t_d1e6317 }}</p><p class="cert__t">{{ section.settings.t_5cc06b7 }}</p></li>
-<li class="cert"><p class="mono cert__l">{{ section.settings.t_53ac027 }}</p><p class="cert__t">{{ section.settings.t_27e862e }}</p></li>
-<li class="cert"><p class="mono cert__l">{{ section.settings.t_d8d437a }}</p><p class="cert__t">{{ section.settings.t_5a70697 }}</p></li>
-<li class="cert cert--seal"><img alt="" height="44" loading="lazy" src="{{ 'tcm-logo-norolax-seal.svg' | asset_url }}" width="44"/><p class="mono cert__l">{{ section.settings.t_b71ac5f }}</p><p class="cert__t">{{ section.settings.t_da8d5ef }}</p></li>
+<li class="cert"><span aria-hidden="true" class="cert__ic" lang="zh-Hans">非遗</span><p class="mono cert__l">{{ section.settings.t_4d0aeff }}</p><p class="cert__t">{{ section.settings.t_6d1fed4 }}</p></li>
+<li class="cert"><span aria-hidden="true" class="cert__ic">{{ section.settings.t_c2b6310 }}</span><p class="mono cert__l">{{ section.settings.t_fb29c4f }}</p><p class="cert__t">{{ section.settings.t_e4bbe8a }}</p></li>
+<li class="cert"><span aria-hidden="true" class="cert__ic">{{ section.settings.t_52c6f0d }}</span><p class="mono cert__l">{{ section.settings.t_d1e6317 }}</p><p class="cert__t">{{ section.settings.t_5cc06b7 }}</p></li>
+<li class="cert"><span aria-hidden="true" class="cert__ic">✓</span><p class="mono cert__l">{{ section.settings.t_53ac027 }}</p><p class="cert__t">{{ section.settings.t_27e862e }}</p></li>
+<li class="cert"><span aria-hidden="true" class="cert__ic">{{ section.settings.t_17ba079 }}</span><p class="mono cert__l">{{ section.settings.t_d8d437a }}</p><p class="cert__t">{{ section.settings.t_5a70697 }}</p></li>
+<li class="cert cert--seal"><img alt="" class="cert__seal" height="44" loading="lazy" src="{{ 'tcm-logo-norolax-seal.svg' | asset_url }}" width="44"/><p class="mono cert__l">{{ section.settings.t_b71ac5f }}</p><p class="cert__t">{{ section.settings.t_da8d5ef }}</p></li>
       {% if section.settings.show_fda_listing %}<li class="cert"><p class="mono cert__l">{{ section.settings.t_fe4eba5 }}</p></li>{% endif %}
       {% if section.settings.show_quality_report %}<li class="cert"><p class="mono cert__l">{{ section.settings.t_1847fd0 }}</p><p class="cert__t">{{ section.settings.t_2624ea3 }}</p></li>{% endif %}
       {% if section.settings.show_practitioner %}<li class="cert cert--wide">{{ section.settings.slot_practitioner }}</li>{% endif %}
@@ -60,9 +60,9 @@
   },
   {
    "type": "text",
-   "id": "t_dc0917d",
-   "label": "THE RECORD",
-   "default": "THE RECORD"
+   "id": "t_4df606e",
+   "label": "THE PROOF",
+   "default": "THE PROOF"
   },
   {
    "type": "text",
@@ -78,21 +78,33 @@
   },
   {
    "type": "text",
-   "id": "t_c156cc8",
-   "label": "China listed Miao bone-injury medicine from Leishan …",
-   "default": "China listed Miao bone-injury medicine from Leishan County as national intangible cultural heritage (item Ⅸ-15)."
+   "id": "t_6d1fed4",
+   "label": "Miao bone-injury medicine from Leishan County, on Ch…",
+   "default": "Miao bone-injury medicine from Leishan County, on China's national list (item Ⅸ-15)."
   },
   {
    "type": "text",
-   "id": "t_9518eeb",
-   "label": "IN THE NEWS · CHINA DAILY",
-   "default": "IN THE NEWS · CHINA DAILY"
+   "id": "t_c2b6310",
+   "label": "3,000",
+   "default": "3,000"
+  },
+  {
+   "type": "text",
+   "id": "t_fb29c4f",
+   "label": "CHINA DAILY · 2025",
+   "default": "CHINA DAILY · 2025"
   },
   {
    "type": "html",
    "id": "t_e4bbe8a",
    "label": "\"Believed to date back at least 3,000 years.\" (About…",
    "default": "\"Believed to date back at least 3,000 years.\" <span class=\"cert__s\">(About Miao medicine, not about Norolax.)</span>"
+  },
+  {
+   "type": "text",
+   "id": "t_52c6f0d",
+   "label": "OTC",
+   "default": "OTC"
   },
   {
    "type": "text",
@@ -117,6 +129,12 @@
    "id": "t_27e862e",
    "label": "On every box, with lot number and expiry date.",
    "default": "On every box, with lot number and expiry date."
+  },
+  {
+   "type": "text",
+   "id": "t_17ba079",
+   "label": "11",
+   "default": "11"
   },
   {
    "type": "text",

@@ -6,11 +6,22 @@
 
 <section class="effective" data-section="10-why-effective" id="plaster">
 <div class="band switch">
-<div class="wrap switch__in">
+<div class="wrap">
+<div class="switch__in">
 <img alt="" class="switch__seal" height="72" loading="lazy" src="{{ 'tcm-logo-norolax-seal.svg' | asset_url }}" width="72"/>
-<p class="eyebrow">{{ section.settings.t_53e9e4a }}</p>
+<p class="eyebrow">{{ section.settings.t_f1f212a }}</p>
 <h2 class="h2">{{ section.settings.t_972e132 }}</h2>
-<p class="lede">{{ section.settings.t_56bf0a5 }}</p>
+</div>
+<div class="tn">
+<figure class="tn__fig">
+<div class="ph"><img alt="The old way: black herbal paste spread by hand on coarse cloth, beside the iron wok it was cooked in" decoding="async" height="800" loading="lazy" sizes="(min-width: 768px) 50vw, 100vw" src="{{ 'tcm-photo-ch-old-plaster-800.webp' | asset_url }}" srcset="{{ 'tcm-photo-ch-old-plaster-480.webp' | asset_url }} 480w, {{ 'tcm-photo-ch-old-plaster-800.webp' | asset_url }} 800w, {{ 'tcm-photo-ch-old-plaster-1200.webp' | asset_url }} 1200w" width="800"/><span class="ph__tag">{{ section.settings.t_896f584 }}</span></div>
+<figcaption>{{ section.settings.t_f20fb3a }}</figcaption>
+</figure>
+<figure class="tn__fig tn__fig--now">
+<div class="ph"><img alt="Norolax plasters in both shapes on rice paper, with dried herbs and indigo cloth" decoding="async" height="800" loading="lazy" sizes="(min-width: 768px) 50vw, 100vw" src="{{ 'tcm-photo-nx-still-duo-800.webp' | asset_url }}" srcset="{{ 'tcm-photo-nx-still-duo-480.webp' | asset_url }} 480w, {{ 'tcm-photo-nx-still-duo-800.webp' | asset_url }} 800w, {{ 'tcm-photo-nx-still-duo-1200.webp' | asset_url }} 1200w" width="800"/></div>
+<figcaption>{{ section.settings.t_de26796 }}</figcaption>
+</figure>
+</div>
 </div>
 </div>
 <div class="band band--deep layer">
@@ -27,43 +38,13 @@
 <div>
 <p class="eyebrow">{{ section.settings.t_895f44d }}</p>
 <h3 class="h2 layer__h">{{ section.settings.t_544ce74 }}</h3>
-<ol class="made">
-{%- for block in section.blocks -%}{%- if block.type == 'made-li' %}<li {{ block.shopify_attributes }}><i>{{ block.settings.b001 }}</i><div><b>{{ block.settings.b002 }}</b> {{ block.settings.b003 }}</div></li>
-{% endif -%}{%- endfor -%}
-
-
-
-
-</ol>
-</div>
-</div>
-</div>
-<div class="band">
-<div class="wrap">
-<div class="tn">
-<div class="tn__then">
-<p class="mono tn__tag">{{ section.settings.t_59e8b6b }}</p>
-<img alt="Engraving of dragon's blood resin" class="tn__art" height="320" loading="lazy" src="{{ 'tcm-herb-xuejie-charcoal-320.webp' | asset_url }}" width="320"/>
-<ul>
-{%- for block in section.blocks -%}{%- if block.type == 'ul-li' %}<li {{ block.shopify_attributes }}>{{ block.settings.b001 }}</li>
+<ul class="usp">
+{%- for block in section.blocks -%}{%- if block.type == 'usp-li' %}<li {{ block.shopify_attributes }}><b class="usp__n">{{ block.settings.b001 }}</b><span>{{ block.settings.b002 }}</span></li>
 {% endif -%}{%- endfor -%}
 
 
 
 </ul>
-</div>
-<div class="tn__now">
-<p class="mono tn__tag">{{ section.settings.t_63da99c }}</p>
-<img alt="" class="tn__seal" height="56" loading="lazy" src="{{ 'tcm-logo-norolax-seal.svg' | asset_url }}" width="56"/>
-<ul>
-{%- for block in section.blocks -%}{%- if block.type == 'ul-li-2' %}<li {{ block.shopify_attributes }}><b>{{ block.settings.b001 }}</b> {{ block.settings.b002 }}</li>
-{% endif -%}{%- endfor -%}
-
-
-
-
-</ul>
-</div>
 </div>
 </div>
 </div>
@@ -73,7 +54,7 @@
 <div>
 <p class="herbs__cn" lang="zh-Hans">古方本草</p>
 <h2 class="h2">{{ section.settings.t_c74644b }}</h2>
-<p class="lede">{{ section.settings.t_3704015 }}</p>
+<p class="lede">{{ section.settings.t_47ad683 }}</p>
 </div>
 <figure class="ph herbs__ph">
 <img alt="Dried Miao herbs laid out on rice paper: roots, bark, vines, grass and dragon's blood resin" decoding="async" height="797" loading="lazy" sizes="(min-width: 1024px) 640px, 100vw" src="{{ 'tcm-photo-nx-herbs-flatlay-1200.webp' | asset_url }}" srcset="{{ 'tcm-photo-nx-herbs-flatlay-480.webp' | asset_url }} 480w, {{ 'tcm-photo-nx-herbs-flatlay-800.webp' | asset_url }} 800w, {{ 'tcm-photo-nx-herbs-flatlay-1200.webp' | asset_url }} 1200w, {{ 'tcm-photo-nx-herbs-flatlay-1600.webp' | asset_url }} 1600w" width="1200"/>
@@ -82,99 +63,51 @@
 <ul class="herbgrid">
 <li class="herb">
 <img alt="Engraving of eucommia bark" class="herb__art" decoding="async" height="480" loading="lazy" src="{{ 'tcm-herb-duzhong-charcoal-480.webp' | asset_url }}" width="480"/>
-<div class="spec">
-<span class="spec__cn" lang="zh-Hans">杜仲</span>
-<div class="spec__txt">
-<span class="spec__no mono">{{ section.settings.t_15fd150 }}</span>
-<span class="spec__en">{{ section.settings.t_40342ca }}</span>
-<span class="spec__py">{{ section.settings.t_b699ba2 }}</span>
-<span class="spec__lit">{{ section.settings.t_6aa2163 }}</span>
-</div>
-</div>
+<span class="herb__cn" lang="zh-Hans">杜仲</span>
+<span class="herb__en">{{ section.settings.t_40342ca }}</span>
+<span class="herb__lit">{{ section.settings.t_6aa2163 }}</span>
 </li>
 <li class="herb">
 <img alt="Engraving of stretch-sinew grass" class="herb__art" decoding="async" height="480" loading="lazy" src="{{ 'tcm-herb-shenjincao-charcoal-480.webp' | asset_url }}" width="480"/>
-<div class="spec">
-<span class="spec__cn" lang="zh-Hans">伸筋草</span>
-<div class="spec__txt">
-<span class="spec__no mono">{{ section.settings.t_dd7e602 }}</span>
-<span class="spec__en">{{ section.settings.t_4f0dfa4 }}</span>
-<span class="spec__py">{{ section.settings.t_2da8eca }}</span>
-<span class="spec__lit">{{ section.settings.t_7be30a0 }}</span>
-</div>
-</div>
+<span class="herb__cn" lang="zh-Hans">伸筋草</span>
+<span class="herb__en">{{ section.settings.t_4f0dfa4 }}</span>
+<span class="herb__lit">{{ section.settings.t_7be30a0 }}</span>
 </li>
 <li class="herb">
 <img alt="Engraving of teasel root" class="herb__art" decoding="async" height="480" loading="lazy" src="{{ 'tcm-herb-xuduan-charcoal-480.webp' | asset_url }}" width="480"/>
-<div class="spec">
-<span class="spec__cn" lang="zh-Hans">续断</span>
-<div class="spec__txt">
-<span class="spec__no mono">{{ section.settings.t_467fc59 }}</span>
-<span class="spec__en">{{ section.settings.t_418c644 }}</span>
-<span class="spec__py">{{ section.settings.t_71982d3 }}</span>
-<span class="spec__lit">{{ section.settings.t_8ccfbce }}</span>
-</div>
-</div>
+<span class="herb__cn" lang="zh-Hans">续断</span>
+<span class="herb__en">{{ section.settings.t_418c644 }}</span>
+<span class="herb__lit">{{ section.settings.t_8ccfbce }}</span>
 </li>
 <li class="herb">
 <img alt="Engraving of nine-dragon vine" class="herb__art" decoding="async" height="480" loading="lazy" src="{{ 'tcm-herb-jiulongteng-charcoal-480.webp' | asset_url }}" width="480"/>
-<div class="spec">
-<span class="spec__cn" lang="zh-Hans">九龙藤</span>
-<div class="spec__txt">
-<span class="spec__no mono">{{ section.settings.t_afccb7b }}</span>
-<span class="spec__en">{{ section.settings.t_1295acc }}</span>
-<span class="spec__py">{{ section.settings.t_b88f483 }}</span>
-<span class="spec__lit">{{ section.settings.t_95fbdc2 }}</span>
-</div>
-</div>
+<span class="herb__cn" lang="zh-Hans">九龙藤</span>
+<span class="herb__en">{{ section.settings.t_1295acc }}</span>
+<span class="herb__lit">{{ section.settings.t_95fbdc2 }}</span>
 </li>
 <li class="herb">
 <img alt="Engraving of notoginseng" class="herb__art" decoding="async" height="480" loading="lazy" src="{{ 'tcm-herb-sanqi-charcoal-480.webp' | asset_url }}" width="480"/>
-<div class="spec">
-<span class="spec__cn" lang="zh-Hans">三七</span>
-<div class="spec__txt">
-<span class="spec__no mono">{{ section.settings.t_670404e }}</span>
-<span class="spec__en">{{ section.settings.t_c32a2e3 }}</span>
-<span class="spec__py">{{ section.settings.t_a6ec842 }}</span>
-<span class="spec__lit">{{ section.settings.t_52b9510 }}</span>
-</div>
-</div>
+<span class="herb__cn" lang="zh-Hans">三七</span>
+<span class="herb__en">{{ section.settings.t_c32a2e3 }}</span>
+<span class="herb__lit">{{ section.settings.t_52b9510 }}</span>
 </li>
 <li class="herb">
 <img alt="Engraving of dragon's blood" class="herb__art" decoding="async" height="480" loading="lazy" src="{{ 'tcm-herb-xuejie-charcoal-480.webp' | asset_url }}" width="480"/>
-<div class="spec">
-<span class="spec__cn" lang="zh-Hans">血竭</span>
-<div class="spec__txt">
-<span class="spec__no mono">{{ section.settings.t_e617a0d }}</span>
-<span class="spec__en">{{ section.settings.t_04912a4 }}</span>
-<span class="spec__py">{{ section.settings.t_9afe843 }}</span>
-<span class="spec__lit">{{ section.settings.t_2976ac7 }}</span>
-</div>
-</div>
+<span class="herb__cn" lang="zh-Hans">血竭</span>
+<span class="herb__en">{{ section.settings.t_04912a4 }}</span>
+<span class="herb__lit">{{ section.settings.t_2976ac7 }}</span>
 </li>
 <li class="herb">
 <img alt="Engraving of Xu Changqing herb" class="herb__art" decoding="async" height="480" loading="lazy" src="{{ 'tcm-herb-xuchangqing-charcoal-480.webp' | asset_url }}" width="480"/>
-<div class="spec">
-<span class="spec__cn" lang="zh-Hans">徐长卿</span>
-<div class="spec__txt">
-<span class="spec__no mono">{{ section.settings.t_8a21ea0 }}</span>
-<span class="spec__en">{{ section.settings.t_1f16c56 }}</span>
-<span class="spec__py">{{ section.settings.t_de3638e }}</span>
-<span class="spec__lit">{{ section.settings.t_3912cd2 }}</span>
-</div>
-</div>
+<span class="herb__cn" lang="zh-Hans">徐长卿</span>
+<span class="herb__en">{{ section.settings.t_1f16c56 }}</span>
+<span class="herb__lit">{{ section.settings.t_3912cd2 }}</span>
 </li>
 <li class="herb">
 <img alt="Engraving of five-fragrance blood vine" class="herb__art" decoding="async" height="480" loading="lazy" src="{{ 'tcm-herb-wuxiang-charcoal-480.webp' | asset_url }}" width="480"/>
-<div class="spec">
-<span class="spec__cn" lang="zh-Hans">五香血藤</span>
-<div class="spec__txt">
-<span class="spec__no mono">{{ section.settings.t_25e49d9 }}</span>
-<span class="spec__en">{{ section.settings.t_2ac3702 }}</span>
-<span class="spec__py">{{ section.settings.t_6c6f7d3 }}</span>
-<span class="spec__lit">{{ section.settings.t_c833ea8 }}</span>
-</div>
-</div>
+<span class="herb__cn" lang="zh-Hans">五香血藤</span>
+<span class="herb__en">{{ section.settings.t_2ac3702 }}</span>
+<span class="herb__lit">{{ section.settings.t_c833ea8 }}</span>
 </li>
 </ul>
 <ul class="cool">
@@ -194,20 +127,8 @@
 <p class="note">{{ section.settings.t_540078d }}</p>
 </div>
 </div>
-<div class="band">
-<div class="wrap only">
-<div>
-<p class="eyebrow">{{ section.settings.t_d42de99 }}</p>
-<h2 class="h2">{{ section.settings.t_e1d7bcc }}</h2>
-<ol class="reasons reasons--tight">
-{%- for block in section.blocks -%}{%- if block.type == 'reasons-li' %}<li {{ block.shopify_attributes }}><i>{{ block.settings.b001 }}</i><div><h3>{{ block.settings.b002 }}</h3><p>{{ block.settings.b003 }}</p></div></li>
-{% endif -%}{%- endfor -%}
-
-
-
-
-</ol>
-</div>
+<div class="band band--tight">
+<div class="wrap">
 <aside class="limit">
 <h3 class="h3">{{ section.settings.t_ad38b1a }}</h3>
 <p>{{ section.settings.t_f0b1a66 }}</p>
@@ -237,9 +158,9 @@
   },
   {
    "type": "html",
-   "id": "t_53e9e4a",
-   "label": "古方新制 · THE OLD FORMULA, NEWLY MADE",
-   "default": "<span lang=\"zh-Hans\">古方新制</span> · THE OLD FORMULA, NEWLY MADE"
+   "id": "t_f1f212a",
+   "label": "古方新制 · WHY IT WORKS",
+   "default": "<span lang=\"zh-Hans\">古方新制</span> · WHY IT WORKS"
   },
   {
    "type": "text",
@@ -248,10 +169,22 @@
    "default": "The whole secret, in one plaster."
   },
   {
-   "type": "textarea",
-   "id": "t_56bf0a5",
-   "label": "For generations, formulas like this one lived in a b…",
-   "default": "For generations, formulas like this one lived in a black paste, cooked down in an iron wok and spread by hand, made on the day for the people of one valley. They never reached a pharmacy, let alone your back. In Qiandongnan, the Miao heartland, the formula was kept whole and the method was made modern. Here is how it fits in one plaster."
+   "type": "text",
+   "id": "t_896f584",
+   "label": "Illustrative scene",
+   "default": "Illustrative scene"
+  },
+  {
+   "type": "html",
+   "id": "t_f20fb3a",
+   "label": "古THENA black paste from an iron wok, spread by hand,…",
+   "default": "<span class=\"tn__tag\"><span lang=\"zh-Hans\">古</span>THEN</span>A black paste from an iron wok, spread by hand, made on the day for one valley."
+  },
+  {
+   "type": "html",
+   "id": "t_de26796",
+   "label": "今NOWThe same eleven botanicals in a clean plaster. P…",
+   "default": "<span class=\"tn__tag\"><span lang=\"zh-Hans\">今</span>NOW</span>The same eleven botanicals in a clean plaster. Peel, press, wear up to 24 hours."
   },
   {
    "type": "html",
@@ -290,18 +223,6 @@
    "default": "Thick enough to see. Wide enough for a whole back."
   },
   {
-   "type": "html",
-   "id": "t_59e8b6b",
-   "label": "古THEN · IN THE VILLAGE",
-   "default": "<span lang=\"zh-Hans\">古</span>THEN · IN THE VILLAGE"
-  },
-  {
-   "type": "html",
-   "id": "t_63da99c",
-   "label": "今NOW · NOROLAX",
-   "default": "<span lang=\"zh-Hans\">今</span>NOW · NOROLAX"
-  },
-  {
    "type": "text",
    "id": "t_c74644b",
    "label": "The secret was never a hidden ingredient.",
@@ -309,15 +230,9 @@
   },
   {
    "type": "text",
-   "id": "t_3704015",
+   "id": "t_47ad683",
    "label": "It was the know-how: which herbs, together, and how …",
-   "default": "It was the know-how: which herbs, together, and how to wear them. So we print every one, with what its name means."
-  },
-  {
-   "type": "text",
-   "id": "t_15fd150",
-   "label": "NO. 01",
-   "default": "NO. 01"
+   "default": "It was the know-how: which herbs, together, and how to wear them. So we print every one."
   },
   {
    "type": "text",
@@ -327,21 +242,9 @@
   },
   {
    "type": "text",
-   "id": "t_b699ba2",
-   "label": "dù zhòng",
-   "default": "dù zhòng"
-  },
-  {
-   "type": "text",
    "id": "t_6aa2163",
    "label": "Snap it and silver threads stretch between the halves",
    "default": "Snap it and silver threads stretch between the halves"
-  },
-  {
-   "type": "text",
-   "id": "t_dd7e602",
-   "label": "NO. 02",
-   "default": "NO. 02"
   },
   {
    "type": "text",
@@ -351,21 +254,9 @@
   },
   {
    "type": "text",
-   "id": "t_2da8eca",
-   "label": "shēn jīn cǎo",
-   "default": "shēn jīn cǎo"
-  },
-  {
-   "type": "text",
    "id": "t_7be30a0",
    "label": "\"The grass that stretches the sinews\"",
    "default": "\"The grass that stretches the sinews\""
-  },
-  {
-   "type": "text",
-   "id": "t_467fc59",
-   "label": "NO. 03",
-   "default": "NO. 03"
   },
   {
    "type": "text",
@@ -375,21 +266,9 @@
   },
   {
    "type": "text",
-   "id": "t_71982d3",
-   "label": "xù duàn",
-   "default": "xù duàn"
-  },
-  {
-   "type": "text",
    "id": "t_8ccfbce",
    "label": "\"Mend what is broken\"",
    "default": "\"Mend what is broken\""
-  },
-  {
-   "type": "text",
-   "id": "t_afccb7b",
-   "label": "NO. 04",
-   "default": "NO. 04"
   },
   {
    "type": "text",
@@ -399,21 +278,9 @@
   },
   {
    "type": "text",
-   "id": "t_b88f483",
-   "label": "jiǔ lóng téng",
-   "default": "jiǔ lóng téng"
-  },
-  {
-   "type": "text",
    "id": "t_95fbdc2",
    "label": "A liana that twists like a dragon",
    "default": "A liana that twists like a dragon"
-  },
-  {
-   "type": "text",
-   "id": "t_670404e",
-   "label": "NO. 05",
-   "default": "NO. 05"
   },
   {
    "type": "text",
@@ -423,21 +290,9 @@
   },
   {
    "type": "text",
-   "id": "t_a6ec842",
-   "label": "sān qī",
-   "default": "sān qī"
-  },
-  {
-   "type": "text",
    "id": "t_52b9510",
    "label": "\"Three-seven\": three stalks, seven leaflets",
    "default": "\"Three-seven\": three stalks, seven leaflets"
-  },
-  {
-   "type": "text",
-   "id": "t_e617a0d",
-   "label": "NO. 06",
-   "default": "NO. 06"
   },
   {
    "type": "text",
@@ -447,21 +302,9 @@
   },
   {
    "type": "text",
-   "id": "t_9afe843",
-   "label": "xuè jié",
-   "default": "xuè jié"
-  },
-  {
-   "type": "text",
    "id": "t_2976ac7",
    "label": "A dark red resin long used in plasters",
    "default": "A dark red resin long used in plasters"
-  },
-  {
-   "type": "text",
-   "id": "t_8a21ea0",
-   "label": "NO. 07",
-   "default": "NO. 07"
   },
   {
    "type": "text",
@@ -471,33 +314,15 @@
   },
   {
    "type": "text",
-   "id": "t_de3638e",
-   "label": "xú cháng qīng",
-   "default": "xú cháng qīng"
-  },
-  {
-   "type": "text",
    "id": "t_3912cd2",
    "label": "Named after a healer of the same name",
    "default": "Named after a healer of the same name"
   },
   {
    "type": "text",
-   "id": "t_25e49d9",
-   "label": "NO. 08",
-   "default": "NO. 08"
-  },
-  {
-   "type": "text",
    "id": "t_2ac3702",
    "label": "Five-fragrance blood vine",
    "default": "Five-fragrance blood vine"
-  },
-  {
-   "type": "text",
-   "id": "t_6c6f7d3",
-   "label": "wǔ xiāng xuè téng",
-   "default": "wǔ xiāng xuè téng"
   },
   {
    "type": "text",
@@ -549,18 +374,6 @@
   },
   {
    "type": "text",
-   "id": "t_d42de99",
-   "label": "WHY NOROLAX",
-   "default": "WHY NOROLAX"
-  },
-  {
-   "type": "text",
-   "id": "t_e1d7bcc",
-   "label": "Not another drugstore patch.",
-   "default": "Not another drugstore patch."
-  },
-  {
-   "type": "text",
    "id": "t_ad38b1a",
    "label": "The honest limit.",
    "default": "The honest limit."
@@ -580,80 +393,20 @@
  ],
  "blocks": [
   {
-   "type": "made-li",
-   "name": "Made li",
+   "type": "usp-li",
+   "name": "Usp li",
    "settings": [
     {
      "type": "text",
      "id": "b001",
-     "label": "1",
-     "default": "1"
+     "label": "11",
+     "default": "11"
     },
     {
      "type": "text",
      "id": "b002",
-     "label": "All eleven, kept whole.",
-     "default": "All eleven, kept whole."
-    },
-    {
-     "type": "text",
-     "id": "b003",
-     "label": "Eight Miao herbs, with borneol, camphor and menthol:…",
-     "default": "Eight Miao herbs, with borneol, camphor and menthol: the full formula, nothing left out."
-    }
-   ]
-  },
-  {
-   "type": "ul-li",
-   "name": "Ul li",
-   "settings": [
-    {
-     "type": "text",
-     "id": "b001",
-     "label": "Roots, bark and resin cooked down to a black paste i…",
-     "default": "Roots, bark and resin cooked down to a black paste in an iron wok"
-    }
-   ]
-  },
-  {
-   "type": "ul-li-2",
-   "name": "Ul li 2",
-   "settings": [
-    {
-     "type": "text",
-     "id": "b001",
-     "label": "The same eleven botanicals",
-     "default": "The same eleven botanicals"
-    },
-    {
-     "type": "text",
-     "id": "b002",
-     "label": "from the Miao formula, every one named",
-     "default": "from the Miao formula, every one named"
-    }
-   ]
-  },
-  {
-   "type": "reasons-li",
-   "name": "Reasons li",
-   "settings": [
-    {
-     "type": "text",
-     "id": "b001",
-     "label": "1",
-     "default": "1"
-    },
-    {
-     "type": "text",
-     "id": "b002",
-     "label": "The whole formula.",
-     "default": "The whole formula."
-    },
-    {
-     "type": "text",
-     "id": "b003",
-     "label": "Eleven botanicals, not one ingredient.",
-     "default": "Eleven botanicals, not one ingredient."
+     "label": "botanicals, the whole formula",
+     "default": "botanicals, the whole formula"
     }
    ]
   }

@@ -4,9 +4,13 @@
   assign tcm_inv = product.selected_or_first_available_variant.inventory_quantity | default: 0
 -%}
 
-<section class="band band--tight scarcity" data-section="17-scarcity" id="batch">
+<section class="scarcity" data-section="17-scarcity" id="batch">
+<figure aria-hidden="true" class="scarcity__ph">
+<img alt="" decoding="async" height="900" loading="lazy" sizes="100vw" src="{{ 'tcm-photo-ch-village-1600.webp' | asset_url }}" srcset="{{ 'tcm-photo-ch-village-800.webp' | asset_url }} 800w, {{ 'tcm-photo-ch-village-1200.webp' | asset_url }} 1200w, {{ 'tcm-photo-ch-village-1600.webp' | asset_url }} 1600w" width="1600"/>
+<span class="ph__tag">{{ section.settings.t_896f584 }}</span>
+</figure>
 <div class="wrap scarcity__in">
-<p class="mono scarcity__h">{{ section.settings.t_4ea1303 }}</p>
+<p class="mono scarcity__h">{{ section.settings.t_803b4fb }}</p>
     {% if section.settings.scarcity_mode == 'live_inventory' and tcm_inv > 0 and tcm_inv < section.settings.scarcity_threshold %}<p class="scarcity__line"><b>{{ section.settings.t_8e0ed69 }}</b> {{ tcm_inv }} {{ section.settings.t_26e6be8 }}</p>{% endif %}
     {% if section.settings.scarcity_mode == 'batch_restock' %}<p class="scarcity__line">{{ section.settings.t_29e38f4 }}</p>{% endif %}
     {% if section.settings.scarcity_mode == 'off' %}<p class="scarcity__line">{{ section.settings.t_cf7da8d }}</p>{% endif %}
@@ -51,9 +55,15 @@
   },
   {
    "type": "text",
-   "id": "t_4ea1303",
-   "label": "SMALL BATCHES FROM GUIZHOU",
-   "default": "SMALL BATCHES FROM GUIZHOU"
+   "id": "t_896f584",
+   "label": "Illustrative scene",
+   "default": "Illustrative scene"
+  },
+  {
+   "type": "html",
+   "id": "t_803b4fb",
+   "label": "SMALL BATCHES FROM GUIZHOU · 黔东南",
+   "default": "SMALL BATCHES FROM GUIZHOU · <span lang=\"zh-Hans\">黔东南</span>"
   },
   {
    "type": "text",

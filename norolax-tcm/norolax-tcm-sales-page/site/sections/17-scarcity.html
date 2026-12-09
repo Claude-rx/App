@@ -1,7 +1,11 @@
 <!-- 17 · Scarcity: honest only. Mode comes from config.scarcity.mode (off | live_inventory | batch_restock). -->
-<section class="band band--tight scarcity" data-section="17-scarcity" id="batch">
+<section class="scarcity" data-section="17-scarcity" id="batch">
+  <figure class="scarcity__ph" aria-hidden="true">
+    <img src="assets/web/photo/ch-village-1600.webp" srcset="assets/web/photo/ch-village-800.webp 800w, assets/web/photo/ch-village-1200.webp 1200w, assets/web/photo/ch-village-1600.webp 1600w" sizes="100vw" alt="" width="1600" height="900" loading="lazy" decoding="async">
+    <span class="ph__tag">Illustrative scene</span>
+  </figure>
   <div class="wrap scarcity__in">
-    <p class="mono scarcity__h">SMALL BATCHES FROM GUIZHOU</p>
+    <p class="mono scarcity__h">SMALL BATCHES FROM GUIZHOU · <span lang="zh-Hans">黔东南</span></p>
     <template data-toggle="scarcity_live_inventory"><p class="scarcity__line"><b>Batch {batch_id}:</b> {inventory} boxes left in our US warehouse.</p></template>
     <template data-toggle="scarcity_batch_restock"><p class="scarcity__line">Each batch is made in Guizhou. When this one is gone, the next reaches the US in about {restock_weeks} weeks.</p></template>
     <template data-toggle="scarcity_off"><p class="scarcity__line">Every box comes from Qiandongnan, Guizhou.</p></template>

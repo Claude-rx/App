@@ -6,7 +6,14 @@
 
 <section class="band band--deep faq" data-section="19-faq" id="faq">
 <div class="wrap faq__in">
+<div class="faq__side">
 <h2 class="h2 faq__h">{{ section.settings.t_78d03f4 }}</h2>
+<figure class="ph faq__ph">
+<img alt="Models at home in the evening: a woman presses a Norolax plaster onto her husband's lower back" decoding="async" height="531" loading="lazy" sizes="(min-width: 1024px) 440px, 100vw" src="{{ 'tcm-photo-nx-model-bedside-800.webp' | asset_url }}" srcset="{{ 'tcm-photo-nx-model-bedside-480.webp' | asset_url }} 480w, {{ 'tcm-photo-nx-model-bedside-800.webp' | asset_url }} 800w, {{ 'tcm-photo-nx-model-bedside-1200.webp' | asset_url }} 1200w" width="800"/>
+<span class="ph__tag">{{ section.settings.t_f3798f8 }}</span>
+<figcaption>{{ section.settings.t_ce49ef1 }}</figcaption>
+</figure>
+</div>
 <div class="faq__list">
 {%- for block in section.blocks -%}{%- if block.type == 'question' %}<details {{ block.shopify_attributes }}{% if block.settings.open %} open{% endif %}><summary>{{ block.settings.q }}</summary>{{ block.settings.a }}</details>
 {% endif -%}{%- endfor -%}
@@ -44,6 +51,18 @@
    "id": "t_78d03f4",
    "label": "Before you buy: the honest answers",
    "default": "Before you buy: the honest answers"
+  },
+  {
+   "type": "text",
+   "id": "t_f3798f8",
+   "label": "Models",
+   "default": "Models"
+  },
+  {
+   "type": "text",
+   "id": "t_ce49ef1",
+   "label": "Yes, you can sleep in it.",
+   "default": "Yes, you can sleep in it."
   },
   {
    "type": "inline_richtext",

@@ -2,23 +2,31 @@
 <section class="atf" aria-label="Norolax Herbal Back Plaster">
   <div class="wrap atf__grid">
 
-    <!-- 1 · Hero image or GIF. Photos of people carry the word Model (docs/08): on the thumbnail, and on the main image while it shows. -->
+    <!-- 1 · Hero image or GIF: the product in action. The first image plays peel, press, wear as a silent loop (three
+         photos cross-fading in CSS, no video file); the thumbnails show stills. People carry the word Model (docs/08):
+         on each frame that shows one, on the thumbnail, and on the main image while it shows. -->
     <div class="atf__hero" data-section="01-hero" id="hero">
       <figure class="gal">
-        <div class="gal__main">
+        <div class="gal__main is-anim">
           <template data-toggle="hero_video">
-          <video class="gal__video" autoplay muted loop playsinline poster="assets/web/photo/nx-still-duo-1200.webp" aria-label="Hands pressing a Norolax indigo herbal plaster across a lower back.">
+          <video class="gal__video" autoplay muted loop playsinline poster="assets/web/photo/nx-use-peel-1200.webp" aria-label="Hands peel a Norolax plaster and press it across a lower back.">
             <source src="assets/video/hero.webm" type="video/webm">
             <source src="assets/video/hero.mp4" type="video/mp4">
           </video>
           </template>
-          <img class="gal__img" id="gal-img" src="assets/web/photo/nx-still-duo-1200.webp" srcset="assets/web/photo/nx-still-duo-480.webp 480w, assets/web/photo/nx-still-duo-800.webp 800w, assets/web/photo/nx-still-duo-1200.webp 1200w, assets/web/photo/nx-still-duo-1600.webp 1600w" sizes="(min-width: 1024px) 600px, 100vw" width="1200" height="1200" alt="Norolax plasters in both shapes on rice paper, one liner peeled back to show the herbal layer" fetchpriority="high" decoding="async">
+          <img class="gal__img" id="gal-img" src="assets/web/photo/nx-use-peel-1200.webp" srcset="assets/web/photo/nx-use-peel-480.webp 480w, assets/web/photo/nx-use-peel-800.webp 800w, assets/web/photo/nx-use-peel-1200.webp 1200w, assets/web/photo/nx-use-peel-1600.webp 1600w" sizes="(min-width: 1024px) 600px, 100vw" width="1200" height="1200" alt="The Norolax plaster in action: peel the liner, press it on over the ache, wear it up to 24 hours" fetchpriority="high" decoding="async">
+          <div class="gal__anim" aria-hidden="true">
+            <span class="gal__frame gal__frame--2"><img data-src="assets/web/photo/nx-use-press-800.webp" data-srcset="assets/web/photo/nx-use-press-480.webp 480w, assets/web/photo/nx-use-press-800.webp 800w, assets/web/photo/nx-use-press-1200.webp 1200w" sizes="(min-width: 1024px) 600px, 100vw" width="800" height="1067" alt="" loading="lazy" fetchpriority="low" decoding="async"><span class="gal__ftag">Model</span></span>
+            <span class="gal__frame gal__frame--3"><img data-src="assets/web/photo/nx-use-wear-800.webp" data-srcset="assets/web/photo/nx-use-wear-480.webp 480w, assets/web/photo/nx-use-wear-800.webp 800w, assets/web/photo/nx-use-wear-1200.webp 1200w" sizes="(min-width: 1024px) 600px, 100vw" width="800" height="1067" alt="" loading="lazy" fetchpriority="low" decoding="async"><span class="gal__ftag">Model</span></span>
+            <ol class="gal__steps"><li><i>1</i>Peel</li><li><i>2</i>Press</li><li><i>3</i>Wear 24 h</li></ol>
+          </div>
           <span class="gal__model" aria-hidden="true">Model</span>
+          <span class="gal__age"><b lang="zh-Hans">苗医</b><span>3,000 years of Miao medicine</span></span>
           <span class="gal__chip">PEEL · PRESS · WEAR UP TO 24 HOURS</span>
         </div>
         <div class="gal__thumbs" role="group" aria-label="Product images">
-          <button type="button" class="gal__thumb is-on" aria-pressed="true" data-src="assets/web/photo/nx-still-duo-1200.webp" data-srcset="assets/web/photo/nx-still-duo-480.webp 480w, assets/web/photo/nx-still-duo-800.webp 800w, assets/web/photo/nx-still-duo-1200.webp 1200w, assets/web/photo/nx-still-duo-1600.webp 1600w" data-alt="Norolax plasters in both shapes on rice paper, one liner peeled back to show the herbal layer" data-fit="cover"><img src="assets/web/photo/nx-still-duo-240.webp" alt="Both plaster shapes on rice paper" width="240" height="240"></button>
-          <button type="button" class="gal__thumb" aria-pressed="false" data-src="assets/web/photo/nx-model-back-1200.webp" data-srcset="assets/web/photo/nx-model-back-480.webp 480w, assets/web/photo/nx-model-back-800.webp 800w, assets/web/photo/nx-model-back-1200.webp 1200w" data-alt="Model smoothing the lower back plaster across her lower back" data-fit="cover" data-model="1"><img src="assets/web/photo/nx-model-back-240.webp" alt="Model wearing the lower back plaster" width="240" height="320" loading="lazy"><span class="gal__tag" aria-hidden="true">Model</span></button>
+          <button type="button" class="gal__thumb is-on" aria-pressed="true" data-src="assets/web/photo/nx-use-peel-1200.webp" data-srcset="assets/web/photo/nx-use-peel-480.webp 480w, assets/web/photo/nx-use-peel-800.webp 800w, assets/web/photo/nx-use-peel-1200.webp 1200w, assets/web/photo/nx-use-peel-1600.webp 1600w" data-alt="The Norolax plaster in action: peel the liner, press it on over the ache, wear it up to 24 hours" data-fit="cover" data-anim="1"><img src="assets/web/photo/nx-use-peel-240.webp" alt="In action: peel, press, wear" width="240" height="240"><span class="gal__play" aria-hidden="true"></span></button>
+          <button type="button" class="gal__thumb" aria-pressed="false" data-src="assets/web/photo/nx-still-duo-1200.webp" data-srcset="assets/web/photo/nx-still-duo-480.webp 480w, assets/web/photo/nx-still-duo-800.webp 800w, assets/web/photo/nx-still-duo-1200.webp 1200w, assets/web/photo/nx-still-duo-1600.webp 1600w" data-alt="Norolax plasters in both shapes on rice paper, one liner peeled back to show the herbal layer" data-fit="cover"><img src="assets/web/photo/nx-still-duo-240.webp" alt="Both plaster shapes on rice paper" width="240" height="240" loading="lazy"></button>
           <button type="button" class="gal__thumb" aria-pressed="false" data-src="assets/web/photo/nx-macro-layer-1200.webp" data-srcset="assets/web/photo/nx-macro-layer-480.webp 480w, assets/web/photo/nx-macro-layer-800.webp 800w, assets/web/photo/nx-macro-layer-1200.webp 1200w, assets/web/photo/nx-macro-layer-1600.webp 1600w" data-alt="Close up: the liner peeled back from the indigo cloth to show the thick herbal layer" data-fit="cover"><img src="assets/web/photo/nx-macro-layer-240.webp" alt="The herbal layer, close up" width="240" height="180" loading="lazy"></button>
           <button type="button" class="gal__thumb" aria-pressed="false" data-src="assets/web/photo/nx-model-neck-1200.webp" data-srcset="assets/web/photo/nx-model-neck-480.webp 480w, assets/web/photo/nx-model-neck-800.webp 800w, assets/web/photo/nx-model-neck-1200.webp 1200w" data-alt="Model wearing the neck or knee plaster at the base of her neck" data-fit="cover" data-model="1"><img src="assets/web/photo/nx-model-neck-240.webp" alt="Model wearing the neck or knee plaster" width="240" height="320" loading="lazy"><span class="gal__tag" aria-hidden="true">Model</span></button>
           <button type="button" class="gal__thumb" aria-pressed="false" data-src="assets/web/photo/nx-model-knee-1200.webp" data-srcset="assets/web/photo/nx-model-knee-480.webp 480w, assets/web/photo/nx-model-knee-800.webp 800w, assets/web/photo/nx-model-knee-1200.webp 1200w" data-alt="Model wearing the neck or knee plaster on the knee, in a garden" data-fit="cover" data-model="1"><img src="assets/web/photo/nx-model-knee-240.webp" alt="Model wearing the smaller plaster on the knee" width="240" height="320" loading="lazy"><span class="gal__tag" aria-hidden="true">Model</span></button>
@@ -26,25 +34,25 @@
       </figure>
     </div>
 
-    <!-- 2 · Headline -->
+    <!-- 2 · Headline: problem + promise + dream outcome -->
     <div class="atf__head" data-section="02-headline" id="headline">
       <p class="persona">Can't sit, can't sleep, tired of pills?</p>
       <p class="eyebrow">THE OLD MIAO SECRET, MADE MODERN<span class="eyebrow__sep"> · </span><span lang="zh-Hans">古方新制</span></p>
       <h1 class="h1">Press it on where your back aches. Wear it all day. Sleep in it.</h1>
     </div>
 
-    <!-- 3 · Summary -->
+    <!-- 3 · Summary: the unique solution mechanism in one line -->
     <div class="atf__sum" data-section="03-summary" id="summary">
-      <p class="lede">A Miao herbal formula from the mountains of Guizhou, in a big, soft plaster. The cool of menthol first, then a gentle warmth, worn up to 24 hours. Nothing to swallow, nothing to plug in.</p>
+      <p class="lede">Eleven Miao botanicals in one thick herbal layer, worn right on the ache for up to 24 hours. Cool first, then a gentle warmth. Nothing to swallow.</p>
     </div>
 
     <!-- 4 · Key benefits with guarantee -->
     <div class="atf__ben" data-section="04-benefits" id="benefits">
       <ul class="checks">
-        <li><span><b>Right on the spot.</b> Camphor and menthol go where it aches, not through your stomach</span></li>
-        <li><span><b>Up to 24 hours.</b> At your desk, behind the wheel, in bed</span></li>
-        <li><span><b>Big enough for a real back.</b> 17 × 25 cm, or a smaller shape for neck or knee</span></li>
-        <li><span><b>Every ingredient named.</b> All printed on this page, to show your pharmacist</span></li>
+        <li><span><b>On the spot,</b> not through your stomach</span></li>
+        <li><span><b>Up to 24 hours,</b> day and night</span></li>
+        <li><span><b>17 × 25 cm,</b> the whole lower back</span></li>
+        <li><span><b>Every ingredient</b> named on this page</span></li>
       </ul>
       <p class="promise-line"><img src="assets/brand/logo/norolax-seal.svg" alt="" width="40" height="40"><span><b>{guarantee_name}.</b> Judge it on your own back for {guarantee_days} nights, or your money back.</span></p>
     </div>

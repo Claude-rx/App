@@ -11,29 +11,29 @@
     "b01": {
      "type": "checks-li",
      "settings": {
-      "b001": "Right on the spot.",
-      "b002": "Camphor and menthol go where it aches, not through your stomach"
+      "b001": "On the spot,",
+      "b002": "not through your stomach"
      }
     },
     "b02": {
      "type": "checks-li",
      "settings": {
-      "b001": "Up to 24 hours.",
-      "b002": "At your desk, behind the wheel, in bed"
+      "b001": "Up to 24 hours,",
+      "b002": "day and night"
      }
     },
     "b03": {
      "type": "checks-li",
      "settings": {
-      "b001": "Big enough for a real back.",
-      "b002": "17 × 25 cm, or a smaller shape for neck or knee"
+      "b001": "17 × 25 cm,",
+      "b002": "the whole lower back"
      }
     },
     "b04": {
      "type": "checks-li",
      "settings": {
-      "b001": "Every ingredient named.",
-      "b002": "All printed on this page, to show your pharmacist"
+      "b001": "Every ingredient",
+      "b002": "named on this page"
      }
     }
    },
@@ -46,116 +46,15 @@
   },
   "problem": {
    "type": "tcm-06-problem",
-   "settings": {},
-   "blocks": {
-    "b01": {
-     "type": "prose-p",
-     "settings": {
-      "b001": "It starts in the car. By the second exit you're shifting in your seat. At the desk you stand up every twenty minutes and pretend it's for coffee. By evening you're choosing the hard chair because the soft one is worse."
-     }
-    },
-    "b02": {
-     "type": "prose-p",
-     "settings": {
-      "b001": "Then the night. You can't find a position. And the first steps in the morning, holding the counter, are the worst steps of the day."
-     }
-    },
-    "b03": {
-     "type": "prose-p",
-     "settings": {
-      "b001": "You've stopped saying yes to the long drive, the whole movie, the walk after dinner. And when you try to explain it, people nod, and you can tell they don't really believe how much it hurts."
-     }
-    }
-   },
-   "block_order": [
-    "b01",
-    "b02",
-    "b03"
-   ]
+   "settings": {}
   },
   "problem-mechanism": {
    "type": "tcm-07-problem-mechanism",
-   "settings": {},
-   "blocks": {
-    "b01": {
-     "type": "loop-n",
-     "settings": {
-      "b001": "01",
-      "b002": "You sit, drive, lie down"
-     }
-    },
-    "b02": {
-     "type": "loop-n",
-     "settings": {
-      "b001": "02",
-      "b002": "The ache builds in one spot"
-     }
-    },
-    "b03": {
-     "type": "loop-n",
-     "settings": {
-      "b001": "03",
-      "b002": "You swallow something that goes everywhere"
-     }
-    },
-    "b04": {
-     "type": "loop-n",
-     "settings": {
-      "b001": "04",
-      "b002": "It wears off before the day does"
-     }
-    }
-   },
-   "block_order": [
-    "b01",
-    "b02",
-    "b03",
-    "b04"
-   ]
+   "settings": {}
   },
   "solution-mechanism": {
    "type": "tcm-08-solution-mechanism",
-   "settings": {},
-   "blocks": {
-    "b01": {
-     "type": "reasons-li",
-     "settings": {
-      "b001": "1",
-      "b002": "It goes where the ache is.",
-      "b003": "Nothing travels the long way round. The herbs sit on the skin over the spot that hurts."
-     }
-    },
-    "b02": {
-     "type": "reasons-li",
-     "settings": {
-      "b001": "2",
-      "b002": "It stays while you live your day.",
-      "b003": "No taking it every few hours. One plaster stays on, up to 24 hours."
-     }
-    },
-    "b03": {
-     "type": "reasons-li",
-     "settings": {
-      "b001": "3",
-      "b002": "You feel it working.",
-      "b003": "Menthol brings the cool you feel first. Camphor brings the warmth that follows. In the US, both are listed by the FDA as active ingredients for the temporary relief of minor aches and pains."
-     }
-    },
-    "b04": {
-     "type": "reasons-li",
-     "settings": {
-      "b001": "4",
-      "b002": "It carries the whole tradition.",
-      "b003": "Herbs with names like \"the grass that stretches the sinews\" and \"mend what is broken\", chosen and combined the way Miao healers have done for generations."
-     }
-    }
-   },
-   "block_order": [
-    "b01",
-    "b02",
-    "b03",
-    "b04"
-   ]
+   "settings": {}
   },
   "others-fall-short": {
    "type": "tcm-09-others-fall-short",
@@ -164,9 +63,8 @@
     "b01": {
      "type": "tried-card",
      "settings": {
-      "b001": "WEARS OFF",
-      "b002": "Pills.",
-      "b003": "They travel your whole body to reach one spot. Hours later, you're counting again.",
+      "b001": "Pills",
+      "b002": "WEAR OFF",
       "img_asset": "tcm-eng-05-pill-bottle-charcoal-320.webp",
       "a_alt": "Engraving of a tipped pill bottle with tablets"
      }
@@ -174,9 +72,8 @@
     "b02": {
      "type": "tried-card",
      "settings": {
-      "b001": "TIED TO A CHAIR",
-      "b002": "Heating pad.",
-      "b003": "Feels good while you sit on it, plugged into the wall. Stand up and it's over.",
+      "b001": "Heating pad",
+      "b002": "TIED TO A CHAIR",
       "img_asset": "tcm-eng-06-heating-pad-charcoal-320.webp",
       "a_alt": "Engraving of an electric heating pad with its cord and plug"
      }
@@ -184,9 +81,8 @@
     "b03": {
      "type": "tried-card",
      "settings": {
-      "b001": "TOO SMALL, TOO THIN",
-      "b002": "Drugstore patches.",
-      "b003": "Small, thin, and gone by lunch. Read any back-pain group and you will see it: \"the store patches didn't help.\"",
+      "b001": "Drugstore patches",
+      "b002": "TOO SMALL, TOO THIN",
       "img_asset": "tcm-eng-07-store-patch-charcoal-320.webp",
       "a_alt": "Engraving of a small thin adhesive patch peeled from its backing"
      }
@@ -194,9 +90,8 @@
     "b04": {
      "type": "tried-card",
      "settings": {
-      "b001": "HARD TO START",
-      "b002": "Stretches and videos.",
-      "b003": "Good advice, if you can get down on the floor and back up again.",
+      "b001": "Stretches",
+      "b002": "HARD TO START",
       "img_asset": "tcm-eng-08-exercise-mat-charcoal-320.webp",
       "a_alt": "Engraving of a rolled exercise mat"
      }
@@ -204,9 +99,8 @@
     "b05": {
      "type": "tried-card",
      "settings": {
-      "b001": "A DAY OR TWO",
-      "b002": "Chiropractor and massage.",
-      "b003": "Real relief, by hand, for a day or two. Then the appointment, the drive, the bill.",
+      "b001": "Chiropractor, massage",
+      "b002": "A DAY OR TWO",
       "img_asset": "tcm-eng-09-massage-table-charcoal-320.webp",
       "a_alt": "Engraving of an empty massage table"
      }
@@ -225,142 +119,31 @@
    "settings": {},
    "blocks": {
     "b01": {
-     "type": "made-li",
+     "type": "usp-li",
      "settings": {
-      "b001": "1",
-      "b002": "All eleven, kept whole.",
-      "b003": "Eight Miao herbs, with borneol, camphor and menthol: the full formula, nothing left out."
+      "b001": "11",
+      "b002": "botanicals, the whole formula"
      }
     },
     "b02": {
-     "type": "made-li",
+     "type": "usp-li",
      "settings": {
-      "b001": "2",
-      "b002": "Blended into one thick herbal layer.",
-      "b003": "Not a thin film. A layer of herbal paste you can see and smell."
+      "b001": "1",
+      "b002": "thick herbal layer, not a thin film"
      }
     },
     "b03": {
-     "type": "made-li",
+     "type": "usp-li",
      "settings": {
-      "b001": "3",
-      "b002": "Spread across the whole cloth.",
-      "b003": "17 × 25 cm, edge to edge, wide enough for the whole lower back."
+      "b001": "17 × 25",
+      "b002": "cm, edge to edge"
      }
     },
     "b04": {
-     "type": "made-li",
+     "type": "usp-li",
      "settings": {
-      "b001": "4",
-      "b002": "On soft indigo flower cloth.",
-      "b003": "The blue and white of Miao villages, made to move with you, worn up to 24 hours."
-     }
-    },
-    "b05": {
-     "type": "made-li",
-     "settings": {
-      "b001": "5",
-      "b002": "Labelled the modern way.",
-      "b003": "Drug Facts, lot number and expiry date on every box, as US rules require."
-     }
-    },
-    "b06": {
-     "type": "ul-li",
-     "settings": {
-      "b001": "Roots, bark and resin cooked down to a black paste in an iron wok"
-     }
-    },
-    "b07": {
-     "type": "ul-li",
-     "settings": {
-      "b001": "Spread on cloth by the healer, thick or thin by eye"
-     }
-    },
-    "b08": {
-     "type": "ul-li",
-     "settings": {
-      "b001": "Made on the day, for the people of one valley"
-     }
-    },
-    "b09": {
-     "type": "ul-li",
-     "settings": {
-      "b001": "Warm, sticky, and it stains your clothes"
-     }
-    },
-    "b10": {
-     "type": "ul-li-2",
-     "settings": {
-      "b001": "The same eleven botanicals",
-      "b002": "from the Miao formula, every one named"
-     }
-    },
-    "b11": {
-     "type": "ul-li-2",
-     "settings": {
-      "b001": "Camphor and menthol",
-      "b002": "listed as the active ingredients"
-     }
-    },
-    "b12": {
-     "type": "ul-li-2",
-     "settings": {
-      "b001": "17 × 25 cm cloth",
-      "b002": "that covers the whole lower back"
-     }
-    },
-    "b13": {
-     "type": "ul-li-2",
-     "settings": {
-      "b001": "Peel, press, wear up to 24 hours.",
-      "b002": "No cooking, no heat, no mess"
-     }
-    },
-    "b14": {
-     "type": "ul-li-2",
-     "settings": {
-      "b001": "Drug Facts label",
-      "b002": "on every box, as US rules require"
-     }
-    },
-    "b15": {
-     "type": "reasons-li",
-     "settings": {
-      "b001": "1",
-      "b002": "The whole formula.",
-      "b003": "Eleven botanicals, not one ingredient."
-     }
-    },
-    "b16": {
-     "type": "reasons-li",
-     "settings": {
-      "b001": "2",
-      "b002": "Big enough for a back.",
-      "b003": "17 × 25 cm, the whole lower back in one piece."
-     }
-    },
-    "b17": {
-     "type": "reasons-li",
-     "settings": {
-      "b001": "3",
-      "b002": "Made to stay with you.",
-      "b003": "Soft flower cloth, worn up to 24 hours."
-     }
-    },
-    "b18": {
-     "type": "reasons-li",
-     "settings": {
-      "b001": "4",
-      "b002": "Made where the secret comes from.",
-      "b003": "Made in Qiandongnan, Guizhou."
-     }
-    },
-    "b19": {
-     "type": "reasons-li",
-     "settings": {
-      "b001": "5",
-      "b002": "Labelled like the medicine in your cabinet.",
-      "b003": "Drug Facts, lot number and expiry on every box."
+      "b001": "24 h",
+      "b002": "on soft indigo flower cloth"
      }
     }
    },
@@ -368,22 +151,7 @@
     "b01",
     "b02",
     "b03",
-    "b04",
-    "b05",
-    "b06",
-    "b07",
-    "b08",
-    "b09",
-    "b10",
-    "b11",
-    "b12",
-    "b13",
-    "b14",
-    "b15",
-    "b16",
-    "b17",
-    "b18",
-    "b19"
+    "b04"
    ]
   },
   "before-after": {

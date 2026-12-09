@@ -18,7 +18,7 @@ Claude Code reads `CLAUDE.md` automatically. It points to the twelve docs, the d
 | `config/` | `page.config.json` (product, prices, guarantee, toggles) and `ingredients.json` |
 | `assets/` | New Norolax logo set, product photography (`photo/`, web sizes in `web/photo/`), 11 engraved herbs in 3 inks, print ornaments, patterns, placement map, packaging concept, key visual, botanicals plate |
 | `reference/` | A working page in the right look (open `reference/visual-reference/index.html`), screenshots, the four logo proposal boards, the two persona research files, and a moodboard that must never be published |
-| `tools/` | `build_sections.py` (assembles the page), `qa_check.py` (structure, CTA, claims and accessibility checks), `shoot.mjs` (screenshots at 5 widths), `test_page.mjs` (27 prototype tests), `export_copy.py` (writes docs/03 from the page), `port_shopify.py` (Shopify port), `render_shopify.mjs` + `test_shopify.mjs` (theme render and 24 tests), photo, asset and font makers. See `BUILD.md` |
+| `tools/` | `build_sections.py` (assembles the page), `qa_check.py` (structure, CTA, claims and accessibility checks), `shoot.mjs` (screenshots at 5 widths), `test_page.mjs` (28 prototype tests), `export_copy.py` (writes docs/03 from the page), `port_shopify.py` (Shopify port), `render_shopify.mjs` + `test_shopify.mjs` (theme render and 24 tests), photo, asset and font makers. See `BUILD.md` |
 | `site/` | The built prototype (`index.html` is generated; edit `sections/`, `page.css`, `page.js`) |
 | `shopify/` | The generated theme files (sections, snippets, layout, template, assets) |
 | `BUILD.md` | How to build, test, port and upload; the exact Shopify state; known issues |

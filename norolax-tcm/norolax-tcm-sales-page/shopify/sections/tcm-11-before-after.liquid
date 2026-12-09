@@ -4,26 +4,23 @@
   assign tcm_inv = product.selected_or_first_available_variant.inventory_quantity | default: 0
 -%}
 
-<section class="band band--deep day" data-section="11-before-after" id="tuesday">
+<section class="band band--deep ba" data-section="11-before-after" id="tuesday">
 <div class="wrap">
-<div class="day__intro">
+<div class="ba__head">
 <p class="eyebrow">{{ section.settings.t_026be34 }}</p>
-<h2 class="h2 day__h">{{ section.settings.t_d106b4b }}</h2>
-<p class="caption">{{ section.settings.t_d8d8810 }}</p>
+<h2 class="h2">{{ section.settings.t_d106b4b }}</h2>
 </div>
-<div aria-label="A Tuesday before and a Tuesday with Norolax" class="day__table" role="table">
-<div class="day__head" role="row">
-<span class="mono" role="columnheader">{{ section.settings.t_64269f9 }}</span>
-<span class="mono" role="columnheader">{{ section.settings.t_b2c66b7 }}</span>
-<span role="columnheader"><span class="vh">{{ section.settings.t_df33417 }}</span></span>
-<span class="mono day__now" role="columnheader">{{ section.settings.t_28fffcf }}</span>
+<div class="ba__pair">
+<figure class="ba__fig">
+<div class="ph"><img alt="Model at dawn, sitting on the edge of her bed with one hand on her lower back" decoding="async" height="1067" loading="lazy" sizes="(min-width: 1024px) 560px, 50vw" src="{{ 'tcm-photo-nx-before-800.webp' | asset_url }}" srcset="{{ 'tcm-photo-nx-before-480.webp' | asset_url }} 480w, {{ 'tcm-photo-nx-before-800.webp' | asset_url }} 800w, {{ 'tcm-photo-nx-before-1200.webp' | asset_url }} 1200w" width="800"/><span class="ph__tag">{{ section.settings.t_68c2cc7 }}</span></div>
+<figcaption>{{ section.settings.t_408f9ad }}</figcaption>
+</figure>
+<figure class="ba__fig ba__fig--after">
+<div class="ph"><img alt="The same model later that day, kneeling in her vegetable garden with a basket of tomatoes, smiling" decoding="async" height="1067" loading="lazy" sizes="(min-width: 1024px) 560px, 50vw" src="{{ 'tcm-photo-nx-after-800.webp' | asset_url }}" srcset="{{ 'tcm-photo-nx-after-480.webp' | asset_url }} 480w, {{ 'tcm-photo-nx-after-800.webp' | asset_url }} 800w, {{ 'tcm-photo-nx-after-1200.webp' | asset_url }} 1200w" width="800"/><span class="ph__tag">{{ section.settings.t_68c2cc7_2 }}</span></div>
+<figcaption>{{ section.settings.t_e9f0d0d }}</figcaption>
+</figure>
 </div>
-<div class="day__row" role="row"><span class="day__t mono" role="rowheader">{{ section.settings.t_b545cde }}</span><span class="day__b" role="cell">{{ section.settings.t_2f337f2 }}</span><span class="day__art" role="cell"><img alt="Engraving of a kitchen counter with a coffee pot at dawn" decoding="async" height="320" loading="lazy" src="{{ 'tcm-eng-10-day-0700-kitchen-charcoal-320.webp' | asset_url }}" width="320"/></span><span class="day__a" role="cell">{{ section.settings.t_7e35a3d }}</span></div>
-<div class="day__row" role="row"><span class="day__t mono" role="rowheader">{{ section.settings.t_8187518 }}</span><span class="day__b" role="cell">{{ section.settings.t_449adc1 }}</span><span class="day__art" role="cell"><img alt="Engraving of a car on a quiet road" decoding="async" height="320" loading="lazy" src="{{ 'tcm-eng-11-day-0900-car-charcoal-320.webp' | asset_url }}" width="320"/></span><span class="day__a" role="cell">{{ section.settings.t_6ab2dcf }}</span></div>
-<div class="day__row" role="row"><span class="day__t mono" role="rowheader">{{ section.settings.t_f51eb46 }}</span><span class="day__b" role="cell">{{ section.settings.t_4c66992 }}</span><span class="day__art" role="cell"><img alt="Engraving of a park path under trees" decoding="async" height="320" loading="lazy" src="{{ 'tcm-eng-12-day-1500-park-charcoal-320.webp' | asset_url }}" width="320"/></span><span class="day__a" role="cell">{{ section.settings.t_a0e22a1 }}</span></div>
-<div class="day__row" role="row"><span class="day__t mono" role="rowheader">{{ section.settings.t_1cb3b90 }}</span><span class="day__b" role="cell">{{ section.settings.t_eeac360 }}</span><span class="day__art" role="cell"><img alt="Engraving of a dinner table set for a family" decoding="async" height="320" loading="lazy" src="{{ 'tcm-eng-13-day-1900-dinner-charcoal-320.webp' | asset_url }}" width="320"/></span><span class="day__a" role="cell">{{ section.settings.t_1f8f72d }}</span></div>
-<div class="day__row" role="row"><span class="day__t mono" role="rowheader">{{ section.settings.t_df4803c }}</span><span class="day__b" role="cell">{{ section.settings.t_126bac2 }}</span><span class="day__art" role="cell"><img alt="Engraving of a bedside table with a lamp turned low" decoding="async" height="320" loading="lazy" src="{{ 'tcm-eng-14-day-2300-bedside-charcoal-320.webp' | asset_url }}" width="320"/></span><span class="day__a" role="cell">{{ section.settings.t_3d0b089 }}</span></div>
-</div>
+<p class="caption ba__cap">{{ section.settings.t_d176385 }}</p>
     {% if section.settings.show_real_before_after %}
     <div class="real-stories">{{ section.settings.slot_real_before_after }}</div>
     {% endif %}
@@ -66,123 +63,33 @@
   },
   {
    "type": "text",
-   "id": "t_d8d8810",
-   "label": "An illustrated day. Relief is temporary and results …",
-   "default": "An illustrated day. Relief is temporary and results vary."
+   "id": "t_68c2cc7",
+   "label": "Model",
+   "default": "Model"
+  },
+  {
+   "type": "html",
+   "id": "t_408f9ad",
+   "label": "BEFORE · 6:30First steps of the day, holding your ba…",
+   "default": "<span class=\"mono ba__t\">BEFORE · 6:30</span><span class=\"ba__line\">First steps of the day, holding your back.</span>"
   },
   {
    "type": "text",
-   "id": "t_64269f9",
-   "label": "TIME",
-   "default": "TIME"
+   "id": "t_68c2cc7_2",
+   "label": "Model",
+   "default": "Model"
+  },
+  {
+   "type": "html",
+   "id": "t_e9f0d0d",
+   "label": "WITH NOROLAX · 16:00A plaster on since the morning. …",
+   "default": "<span class=\"mono ba__t\">WITH NOROLAX · 16:00</span><span class=\"ba__line\">A plaster on since the morning. Back in the garden.</span>"
   },
   {
    "type": "text",
-   "id": "t_b2c66b7",
-   "label": "A TUESDAY BEFORE",
-   "default": "A TUESDAY BEFORE"
-  },
-  {
-   "type": "text",
-   "id": "t_df33417",
-   "label": "Illustration",
-   "default": "Illustration"
-  },
-  {
-   "type": "text",
-   "id": "t_28fffcf",
-   "label": "A TUESDAY WITH NOROLAX",
-   "default": "A TUESDAY WITH NOROLAX"
-  },
-  {
-   "type": "text",
-   "id": "t_b545cde",
-   "label": "7:00",
-   "default": "7:00"
-  },
-  {
-   "type": "text",
-   "id": "t_2f337f2",
-   "label": "First steps holding the counter",
-   "default": "First steps holding the counter"
-  },
-  {
-   "type": "text",
-   "id": "t_7e35a3d",
-   "label": "After the shower, press one on. The cool arrives bef…",
-   "default": "After the shower, press one on. The cool arrives before the coffee"
-  },
-  {
-   "type": "text",
-   "id": "t_8187518",
-   "label": "9:00",
-   "default": "9:00"
-  },
-  {
-   "type": "text",
-   "id": "t_449adc1",
-   "label": "The drive, shifting every ten minutes",
-   "default": "The drive, shifting every ten minutes"
-  },
-  {
-   "type": "text",
-   "id": "t_6ab2dcf",
-   "label": "The drive. It stays on under your shirt",
-   "default": "The drive. It stays on under your shirt"
-  },
-  {
-   "type": "text",
-   "id": "t_f51eb46",
-   "label": "15:00",
-   "default": "15:00"
-  },
-  {
-   "type": "text",
-   "id": "t_4c66992",
-   "label": "\"You go ahead, I'll wait in the car\"",
-   "default": "\"You go ahead, I'll wait in the car\""
-  },
-  {
-   "type": "text",
-   "id": "t_a0e22a1",
-   "label": "The walk with the grandkids",
-   "default": "The walk with the grandkids"
-  },
-  {
-   "type": "text",
-   "id": "t_1cb3b90",
-   "label": "19:00",
-   "default": "19:00"
-  },
-  {
-   "type": "text",
-   "id": "t_eeac360",
-   "label": "Leaving the table early",
-   "default": "Leaving the table early"
-  },
-  {
-   "type": "text",
-   "id": "t_1f8f72d",
-   "label": "Dinner, to the last bite",
-   "default": "Dinner, to the last bite"
-  },
-  {
-   "type": "text",
-   "id": "t_df4803c",
-   "label": "23:00",
-   "default": "23:00"
-  },
-  {
-   "type": "text",
-   "id": "t_126bac2",
-   "label": "Pill number three, no position that works",
-   "default": "Pill number three, no position that works"
-  },
-  {
-   "type": "text",
-   "id": "t_3d0b089",
-   "label": "A fresh one on, lights out",
-   "default": "A fresh one on, lights out"
+   "id": "t_d176385",
+   "label": "Illustrative scenes with models, not customer result…",
+   "default": "Illustrative scenes with models, not customer results. Relief is temporary and results vary."
   }
  ]
 }

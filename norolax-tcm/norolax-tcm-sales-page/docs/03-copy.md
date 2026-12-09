@@ -44,12 +44,13 @@ Sticky bar: {product_name} · from {price_1} · {selected_title} · {selected_pr
 ## 1 · Hero image or GIF
 
 > *shown only when toggle `hero_video` is on (now off):*
-> Video alt: Hands pressing a Norolax indigo herbal plaster across a lower back.
+> Video alt: Hands peel a Norolax plaster and press it across a lower back.
 
-Image alt: Norolax plasters in both shapes on rice paper, one liner peeled back to show the herbal layer
+Image alt: The Norolax plaster in action: peel the liner, press it on over the ache, wear it up to 24 hours
+**苗医** · 3,000 years of Miao medicine
 Image chip (mono): PEEL · PRESS · WEAR UP TO 24 HOURS
+- Thumbnail: In action: peel, press, wear · main image alt: The Norolax plaster in action: peel the liner, press it on over the ache, wear it up to 24 hours
 - Thumbnail: Both plaster shapes on rice paper · main image alt: Norolax plasters in both shapes on rice paper, one liner peeled back to show the herbal layer
-- Thumbnail: Model wearing the lower back plaster [labelled Model] · main image alt: Model smoothing the lower back plaster across her lower back
 - Thumbnail: The herbal layer, close up · main image alt: Close up: the liner peeled back from the indigo cloth to show the thick herbal layer
 - Thumbnail: Model wearing the neck or knee plaster [labelled Model] · main image alt: Model wearing the neck or knee plaster at the base of her neck
 - Thumbnail: Model wearing the smaller plaster on the knee [labelled Model] · main image alt: Model wearing the neck or knee plaster on the knee, in a garden
@@ -68,16 +69,16 @@ H1: **Press it on where your back aches. Wear it all day. Sleep in it.**
 
 ## 3 · Summary
 
-Lede: A Miao herbal formula from the mountains of Guizhou, in a big, soft plaster. The cool of menthol first, then a gentle warmth, worn up to 24 hours. Nothing to swallow, nothing to plug in.
+Lede: Eleven Miao botanicals in one thick herbal layer, worn right on the ache for up to 24 hours. Cool first, then a gentle warmth. Nothing to swallow.
 
 ---
 
 ## 4 · Key benefits with guarantee
 
-- **Right on the spot.** Camphor and menthol go where it aches, not through your stomach
-- **Up to 24 hours.** At your desk, behind the wheel, in bed
-- **Big enough for a real back.** 17 × 25 cm, or a smaller shape for neck or knee
-- **Every ingredient named.** All printed on this page, to show your pharmacist
+- **On the spot,** not through your stomach
+- **Up to 24 hours,** day and night
+- **17 × 25 cm,** the whole lower back
+- **Every ingredient** named on this page
 
 Guarantee line: **{guarantee_name}.** Judge it on your own back for {guarantee_days} nights, or your money back.
 
@@ -107,139 +108,125 @@ Use line: For the temporary relief of minor aches and pains of muscles and joint
 
 ## 6 · State the problem clearly
 
-Eyebrow (mono): SOUND FAMILIAR?
+Image alt: Model climbing out of a pickup truck, one hand pressed to his lower back [labelled Model]
+Eyebrow (mono): THE PROBLEM
 
 H2: **Sitting hurts. Lying down hurts. And the pills only last so long.**
-It starts in the car. By the second exit you're shifting in your seat. At the desk you stand up every twenty minutes and pretend it's for coffee. By evening you're choosing the hard chair because the soft one is worse.
-
-Then the night. You can't find a position. And the first steps in the morning, holding the counter, are the worst steps of the day.
-
-You've stopped saying yes to the long drive, the whole movie, the walk after dinner. And when you try to explain it, people nod, and you can tell they don't really believe how much it hurts.
-
-H3: **If two of these sound like you, keep reading.**
-- You plan your day around sitting: the drive, the desk, the movie you leave early
-- Nights are the worst. So are the first steps in the morning
-- You've tried the pills, the patches, the chiropractor. Some of it helped, for an hour
-- The stretches in the videos? You can't get down on the floor, let alone back up
-- You're tired of explaining how much it really hurts
+- **The drive.** Shifting in your seat by the second exit.
+- **The night.** No position that works.
+- **The morning.** First steps holding the counter.
+- **The pills.** Worn off before the day is.
 
 ---
 
 ## 7 · Explain the problem mechanism
 
-Eyebrow (mono): THE ROOT PROBLEM · THE LONG WAY ROUND
+Eyebrow (mono): THE ROOT CAUSE
 
 H2: **Your ache lives in one spot. Your pills go everywhere else.**
-A pill takes the long way round. Down to your stomach, into your blood, around your whole body. Then it wears off, often before your day does, and you start counting the hours to the next one.
+Image alt: An old-style Chinese channel chart of the back, its red lines running down to the lower back [labelled Model]
+Caption: 痛则不通 · **"Where there is pain, there is no free flow."** An old principle of Chinese medicine, which always treated an ache where it lives.
+Mono: A PILL · THE LONG WAY ROUND
 
-Meanwhile the ache never moved. It sat in the same spot all day: low in your back, where you sit, where you drive, where you lie down at night.
+- Mouth
+- Stomach
+- Blood
+- Whole body
+- Wears off
 
-- You sit, drive, lie down
-- The ache builds in one spot
-- You swallow something that goes everywhere
-- It wears off before the day does
+Mono: THE OUTSIDE WAY · ON THE SPOT
 
-Caption: The Long Way Round: you sit, drive, lie down; the ache builds in one spot; you swallow something that goes everywhere; it wears off before the day does; and around again.
-H3: **Why it's not your fault.**
-You did what everyone does. You reached for the bottle in the cabinet. Nobody told you about the other way: the one the Miao have kept for generations.
+- Skin
+- The spot that aches
+- All day
+
+**Not your fault.** You reached for the bottle in the cabinet, like everyone. Nobody told you about the other way.
 
 ---
 
 ## 8 · Detail the solution mechanism
 
-### 8a · The secret of the mountains
+### 8a · the place
 
-Chinese (brush, vertical): 祖传
+Image alt: A Miao village of dark wooden houses on stilts below misty karst peaks and rice terraces [labelled Model]
+Eyebrow (mono): THE ROOT SOLUTION · 苗医外治
 
-Eyebrow (mono): THE ROOT SOLUTION · TRADITIONAL CHINESE MEDICINE
+H2: **The secret they never wrote down.**
+Lede: In the mountains of Guizhou, Miao healers treated aches from the outside, and passed the know-how down by memory.
 
-H2: **The secret they never wrote down**
-Lede: High in the mountains of southeast Guizhou, the Miao kept a medicine without books. What the healers knew was carried in memory, family to family, master to apprentice. This is that secret, and why it works.
+### 8b · how old it is
 
-- **The mountain.** · Karst peaks, rice terraces, villages of dark wooden houses on stilts. In Qiandongnan, the Miao heartland, you still see elders carrying baskets of firewood and herbs up stone paths.
-  - Image alt: Engraving of a Miao village of wooden houses on stilts below karst peaks and rice terraces
-- **The secret that was never written down.** · Miao medicine is believed to reach back at least 3,000 years. After the Miao lost their written script, it lived in memory: 祖传, passed down the family line, and 师授, taught by a master. One family of healers in Leishan County has practised for nine generations.
-  - Image alt: Engraving of a closed thread-bound book beside a bundle of roots and a stone mortar
-- **The outside way.** · Miao healers were known for treating the body from the outside: hot compresses, herbs on the skin, rolling and tapping. Chinese medicine has a name for it: 外治, *wài zhì*, outside treatment.
-  - Image alt: Engraving of a tied herbal compress beside a bowl of sliced roots and bark
-- **The recognition.** · In 2008 China placed Miao bone-injury medicine from Leishan County on its national list of intangible cultural heritage.
-  - Image alt: Engraving of a rolled scroll tied with a tassel beside a carved stone seal
+- **3,000+** · YEARS · Miao medicine is believed to reach back at least 3,000 years.
+- **祖传** · BY MEMORY · No books. Passed down in families, and from master to apprentice.
+- **2008** · NATIONAL HERITAGE · Miao bone-injury medicine from Leishan County joins China's national heritage list.
+- **2016** · THE LAW · China's law on Chinese medicine counts Miao medicine as part of it.
+- TODAY · The formula, kept whole, in a modern plaster made in Qiandongnan.
 
-Sources: China Daily (11 Apr 2025); China's national intangible cultural heritage register, item Ⅸ-15; CGTN (2017).
+Sources: China Daily (11 Apr 2025); China's national intangible cultural heritage register, item Ⅸ-15; Law of the PRC on Traditional Chinese Medicine (2016).
 
-### 8b · The saying
+### 8c · the healers at work
 
-> *shown only when toggle `saying_band` is on (now on):*
-> Chinese (brush): 百草皆药 / 人人会医
->
-> Caption: Every herb is medicine, and everyone knows a remedy. · Miao folk saying, recorded in China's national intangible cultural heritage register for Leishan County, Guizhou.
+Eyebrow (mono): THE OLD WAY, BY HAND
 
-### 8c · 外治, the outside way: why it works
+H2: **How the healers did it**
+- **Know the herbs.** Taught by an elder, never from a book.
+  - Image alt: Models in an illustrative scene: an elderly Miao herbalist shows a root to a young apprentice beside trays of dried herbs
+- **Grind by hand.** Roots, bark and vines from the mountain.
+  - Image alt: Illustrative scene: weathered hands roll an iron grinder over dried bark and roots
+- **Cook it down.** To a black paste, in an iron wok.
+  - Image alt: Illustrative scene: a dark herbal paste cooks down in an iron wok over a wood fire
+- **Press it on the ache.** Spread on cloth, worn on the spot.
+  - Image alt: Models in an illustrative scene: an elderly Miao healer presses a herbal plaster onto a farmer's lower back
+
+### 8d · 外治, why the outside way works
 
 Eyebrow (mono): 外治 WÀI ZHÌ · WHY THE OUTSIDE WAY WORKS
 
-H2: **Treat the ache from the outside, right where it lives.**
-- It goes where the ache is. · Nothing travels the long way round. The herbs sit on the skin over the spot that hurts.
-- It stays while you live your day. · No taking it every few hours. One plaster stays on, up to 24 hours.
-- You feel it working. · Menthol brings the cool you feel first. Camphor brings the warmth that follows. In the US, both are listed by the FDA as active ingredients for the temporary relief of minor aches and pains.
-- It carries the whole tradition. · Herbs with names like "the grass that stretches the sinews" and "mend what is broken", chosen and combined the way Miao healers have done for generations.
-
-Image alt: Model smoothing a Norolax plaster across her lower back [labelled Model]
-Caption: One plaster, on the spot that aches. Worn up to 24 hours.
-Pull quote: A pill is a letter sent to the whole town. A plaster is a hand on your back.
-
-### 8d · The facts, plainly
-
-H3: **THE FACTS, PLAINLY**
-- Miao medicine is "believed to date back at least 3,000 years" and was passed down orally (China Daily, 2025).
-- Miao bone-injury medicine from Leishan County is on China's national intangible cultural heritage list (2008, item Ⅸ-15).
-- China's law on Traditional Chinese Medicine (2016) counts the medicine of ethnic minorities such as the Miao as part of Chinese medicine.
-- *[VERIFY] off until Zed confirms (`verify_monograph_strengths`):* Camphor and menthol are listed as external analgesic active ingredients in the FDA's over-the-counter monograph.
-- We print every ingredient. We print no percentage we cannot prove.
+- **It goes where the ache is.** · Nothing takes the long way round.
+- **It stays while you live your day.** · One plaster, up to 24 hours.
+- **You feel it working.** · The cool of menthol first, then the warmth of camphor.
 
 ---
 
 ## 9 · Clarify why other solutions fall short
 
-Eyebrow (mono): WHY NOTHING LASTED
+Eyebrow (mono): WHY OTHER SOLUTIONS FALL SHORT
 
 H2: **Everything you tried was aimed somewhere else.**
-Lede: None of it was foolish. Each one just stopped short of the spot that hurts.
-
-- WEARS OFF · **Pills.** · They travel your whole body to reach one spot. Hours later, you're counting again.
+- **Pills** · WEAR OFF
   - Image alt: Engraving of a tipped pill bottle with tablets
-- TIED TO A CHAIR · **Heating pad.** · Feels good while you sit on it, plugged into the wall. Stand up and it's over.
+- **Heating pad** · TIED TO A CHAIR
   - Image alt: Engraving of an electric heating pad with its cord and plug
-- TOO SMALL, TOO THIN · **Drugstore patches.** · Small, thin, and gone by lunch. Read any back-pain group and you will see it: "the store patches didn't help."
+- **Drugstore patches** · TOO SMALL, TOO THIN
   - Image alt: Engraving of a small thin adhesive patch peeled from its backing
-- HARD TO START · **Stretches and videos.** · Good advice, if you can get down on the floor and back up again.
+- **Stretches** · HARD TO START
   - Image alt: Engraving of a rolled exercise mat
-- A DAY OR TWO · **Chiropractor and massage.** · Real relief, by hand, for a day or two. Then the appointment, the drive, the bill.
+- **Chiropractor, massage** · A DAY OR TWO
   - Image alt: Engraving of an empty massage table
-
-H3: **Try this now.**
-Put your hand on your back, right where it aches. That spot is where relief should go. Not your stomach. Not your whole body. There.
 
 H3: **Relief you wear, not swallow**
 | [screen reader: What matters] | Norolax | Daily pain pills | Heating pad | Drugstore patch |
 |---|---|---|---|---|
 | Nothing to swallow | Yes | No | Yes | Yes |
 | No power or reheating | Yes | Yes | No | Yes |
-| Wear it while you move | Yes, up to 24 hours | Not applicable | No | Varies |
+| Wear it while you move | Up to 24 hours | Not applicable | No | Varies |
 | Covers the whole lower back | 17 × 25 cm | Not applicable | Varies | Often smaller |
 | Ingredients you can name | Eleven botanicals | One drug | None | Varies |
-| A tradition behind it | Miao medicine, national heritage | No | No | No |
+| A tradition behind it | Miao medicine | No | No | No |
 
 ---
 
 ## 10 · Explain why your solution is effective
 
-### 10a · 古方新制, the switch
+### 10a · 古方新制: then and now
 
-Eyebrow (mono): 古方新制 · THE OLD FORMULA, NEWLY MADE
+Eyebrow (mono): 古方新制 · WHY IT WORKS
 
 H2: **The whole secret, in one plaster.**
-Lede: For generations, formulas like this one lived in a black paste, cooked down in an iron wok and spread by hand, made on the day for the people of one valley. They never reached a pharmacy, let alone your back. In Qiandongnan, the Miao heartland, the formula was kept whole and the method was made modern. Here is how it fits in one plaster.
+Image alt: The old way: black herbal paste spread by hand on coarse cloth, beside the iron wok it was cooked in [labelled Model]
+Caption: 古 THENA black paste from an iron wok, spread by hand, made on the day for one valley.
+Image alt: Norolax plasters in both shapes on rice paper, with dried herbs and indigo cloth
+Caption: 今 NOWThe same eleven botanicals in a clean plaster. Peel, press, wear up to 24 hours.
 
 ### 10b · The 24-Hour Herb Layer
 
@@ -248,53 +235,34 @@ Caption: The 24-Hour Herb Layer: indigo flower cloth, the herb layer of eleven b
 Eyebrow (mono): THE 24-HOUR HERB LAYER
 
 H2: **Thick enough to see. Wide enough for a whole back.**
-- **All eleven, kept whole.** Eight Miao herbs, with borneol, camphor and menthol: the full formula, nothing left out.
-- **Blended into one thick herbal layer.** Not a thin film. A layer of herbal paste you can see and smell.
-- **Spread across the whole cloth.** 17 × 25 cm, edge to edge, wide enough for the whole lower back.
-- **On soft indigo flower cloth.** The blue and white of Miao villages, made to move with you, worn up to 24 hours.
-- **Labelled the modern way.** Drug Facts, lot number and expiry date on every box, as US rules require.
+- **11** · botanicals, the whole formula
+- **1** · thick herbal layer, not a thin film
+- **17 × 25** · cm, edge to edge
+- **24 h** · on soft indigo flower cloth
 
-### 10c · Then and now
-
-Mono: 古 THEN · IN THE VILLAGE
-
-Image alt: Engraving of dragon's blood resin
-- Roots, bark and resin cooked down to a black paste in an iron wok
-- Spread on cloth by the healer, thick or thin by eye
-- Made on the day, for the people of one valley
-- Warm, sticky, and it stains your clothes
-
-Mono: 今 NOW · NOROLAX
-
-- **The same eleven botanicals** from the Miao formula, every one named
-- **Camphor and menthol** listed as the active ingredients
-- **17 × 25 cm cloth** that covers the whole lower back
-- **Peel, press, wear up to 24 hours.** No cooking, no heat, no mess
-- **Drug Facts label** on every box, as US rules require
-
-### 10d · The secret, revealed: the eleven botanicals
+### 10c · The secret, revealed: the eleven botanicals
 
 Chinese: 古方本草
 
 H2: **The secret was never a hidden ingredient.**
-Lede: It was the know-how: which herbs, together, and how to wear them. So we print every one, with what its name means.
+Lede: It was the know-how: which herbs, together, and how to wear them. So we print every one.
 
 Image alt: Dried Miao herbs laid out on rice paper: roots, bark, vines, grass and dragon's blood resin
-- 杜仲 · NO. 01 · Eucommia bark · dù zhòng · Snap it and silver threads stretch between the halves
+- 杜仲 · Eucommia bark · Snap it and silver threads stretch between the halves
   - Image alt: Engraving of eucommia bark
-- 伸筋草 · NO. 02 · Stretch-sinew grass · shēn jīn cǎo · "The grass that stretches the sinews"
+- 伸筋草 · Stretch-sinew grass · "The grass that stretches the sinews"
   - Image alt: Engraving of stretch-sinew grass
-- 续断 · NO. 03 · Teasel root · xù duàn · "Mend what is broken"
+- 续断 · Teasel root · "Mend what is broken"
   - Image alt: Engraving of teasel root
-- 九龙藤 · NO. 04 · Nine-dragon vine · jiǔ lóng téng · A liana that twists like a dragon
+- 九龙藤 · Nine-dragon vine · A liana that twists like a dragon
   - Image alt: Engraving of nine-dragon vine
-- 三七 · NO. 05 · Notoginseng · sān qī · "Three-seven": three stalks, seven leaflets
+- 三七 · Notoginseng · "Three-seven": three stalks, seven leaflets
   - Image alt: Engraving of notoginseng
-- 血竭 · NO. 06 · Dragon's blood · xuè jié · A dark red resin long used in plasters
+- 血竭 · Dragon's blood · A dark red resin long used in plasters
   - Image alt: Engraving of dragon's blood
-- 徐长卿 · NO. 07 · Xu Changqing herb · xú cháng qīng · Named after a healer of the same name
+- 徐长卿 · Xu Changqing herb · Named after a healer of the same name
   - Image alt: Engraving of Xu Changqing herb
-- 五香血藤 · NO. 08 · Five-fragrance blood vine · wǔ xiāng xuè téng · A mountain vine with red berry globes
+- 五香血藤 · Five-fragrance blood vine · A mountain vine with red berry globes
   - Image alt: Engraving of five-fragrance blood vine
 
 - 冰片 **Borneol** · "Ice flakes": the cool scent
@@ -306,16 +274,7 @@ Image alt: Dried Miao herbs laid out on rice paper: roots, bark, vines, grass an
 
 Note: In the US, camphor and menthol are the active ingredients. The eight herbs and borneol are part of the traditional formula and appear on the label as inactive ingredients.
 
-### 10e · Why only Norolax + the honest limit
-
-Eyebrow (mono): WHY NOROLAX
-
-H2: **Not another drugstore patch.**
-- The whole formula. · Eleven botanicals, not one ingredient.
-- Big enough for a back. · 17 × 25 cm, the whole lower back in one piece.
-- Made to stay with you. · Soft flower cloth, worn up to 24 hours.
-- Made where the secret comes from. · Made in Qiandongnan, Guizhou.
-- Labelled like the medicine in your cabinet. · Drug Facts, lot number and expiry on every box.
+### 10d · The honest limit
 
 H3: **The honest limit.**
 Relief is temporary. This plaster will not change your spine, your discs or your nerves. If you have weakness in a leg, numbness around the groin, or any change in bladder or bowel control, do not wait: see a doctor today.
@@ -330,30 +289,11 @@ Relief is temporary. This plaster will not change your spine, your discs or your
 Eyebrow (mono): BEFORE AND AFTER
 
 H2: **Same Tuesday. Different back.**
-An illustrated day. Relief is temporary and results vary.
-
-TIME · A TUESDAY BEFORE · [screen reader: Illustration] · A TUESDAY WITH NOROLAX
-
-Mono: 7:00
-First steps holding the counter
-Image alt: Engraving of a kitchen counter with a coffee pot at dawn
-After the shower, press one on. The cool arrives before the coffee
-Mono: 9:00
-The drive, shifting every ten minutes
-Image alt: Engraving of a car on a quiet road
-The drive. It stays on under your shirt
-Mono: 15:00
-"You go ahead, I'll wait in the car"
-Image alt: Engraving of a park path under trees
-The walk with the grandkids
-Mono: 19:00
-Leaving the table early
-Image alt: Engraving of a dinner table set for a family
-Dinner, to the last bite
-Mono: 23:00
-Pill number three, no position that works
-Image alt: Engraving of a bedside table with a lamp turned low
-A fresh one on, lights out
+Image alt: Model at dawn, sitting on the edge of her bed with one hand on her lower back [labelled Model]
+Caption: BEFORE · 6:30 · First steps of the day, holding your back.
+Image alt: The same model later that day, kneeling in her vegetable garden with a basket of tomatoes, smiling [labelled Model]
+Caption: WITH NOROLAX · 16:00 · A plaster on since the morning. Back in the garden.
+Illustrative scenes with models, not customer results. Relief is temporary and results vary.
 
 > *shown only when toggle `real_before_after` is on (now off):* an empty slot, filled only with real content.
 
@@ -361,11 +301,11 @@ A fresh one on, lights out
 
 ## 12 · Proof elements
 
-Eyebrow (mono): THE RECORD
+Eyebrow (mono): THE PROOF
 
 H2: **Not a story we made up**
-- NATIONAL HERITAGE · 2008 · China listed Miao bone-injury medicine from Leishan County as national intangible cultural heritage (item Ⅸ-15).
-- IN THE NEWS · CHINA DAILY · "Believed to date back at least 3,000 years." (About Miao medicine, not about Norolax.)
+- NATIONAL HERITAGE · 2008 · Miao bone-injury medicine from Leishan County, on China's national list (item Ⅸ-15).
+- CHINA DAILY · 2025 · "Believed to date back at least 3,000 years." (About Miao medicine, not about Norolax.)
 - FDA MONOGRAPH · Camphor and menthol: listed over-the-counter external analgesic actives.
 - DRUG FACTS · On every box, with lot number and expiry date.
 - EVERY INGREDIENT · All eleven printed on this page, in Chinese and English.
@@ -378,44 +318,33 @@ H2: **Not a story we made up**
 
 ## 13 · Big promise and dream outcome
 
+Image alt: Models, a couple in their sixties, walking hand in hand over misty hills at golden hour [labelled Model]
 千年苗医 · 万年苗药
 
-Mono: A MIAO SAYING: A THOUSAND YEARS OF HEALERS, TEN THOUSAND YEARS OF HERBS
+Mono: A Miao saying: a thousand years of healers, ten thousand years of herbs
 
 Tagline: Ancestral ingredients. Modern medicine.
 
-Lede: Picture an ordinary day that doesn't revolve around your back. The drive without counting exits. The whole movie. Dinner to the last bite. A night where you are not counting the hours to the next pill. That is the day this old formula was made for.
+Lede: The drive without counting exits. Dinner to the last bite. A night without counting the hours to the next pill.
 
 - **FIRST** · The cool of menthol
 - **THEN** · A gentle warmth
 - **ALL DAY** · Under your clothes
 - **HOUR 24** · Peel, press a fresh one
 
-- 杜仲 · Eucommia bark
-  - Image alt: Engraving of eucommia bark
-- 三七 · Notoginseng
-  - Image alt: Engraving of notoginseng
-- 血竭 · Dragon's blood
-  - Image alt: Engraving of dragon's blood resin
-- 九龙藤 · Nine-dragon vine
-  - Image alt: Engraving of nine-dragon vine
-- 五香血藤 · Blood vine
-  - Image alt: Engraving of five-fragrance blood vine
-- 续断 · Teasel root
-  - Image alt: Engraving of teasel root
-
 ---
 
 ## 14 · Usage instructions
 
-Image alt: Models at home in the evening: a woman presses a Norolax plaster onto her husband's lower back [labelled Model]
-Caption: Evening: a fresh one on, then lights out.
-Eyebrow (mono): HOW TO WEAR IT
+Eyebrow (mono): HOW TO USE IT
 
-H2: **Peel, press, wear it through your day**
-- Peel. · Clean, dry skin. Lift the paper liner. The herbal layer is thick and fragrant, spread across the whole cloth.
-- Press. · Place it over the ache, centred, and smooth it from the middle out.
-- Wear up to 24 hours. · Then remove it and press on a fresh one. One plaster at a time on the same area.
+H2: **Peel. Press. Wear it through your day.**
+- Peel. · Clean, dry skin. Lift the liner.
+  - Image alt: Hands peel the paper liner off a Norolax plaster to show the brown herbal layer
+- Press. · Over the ache, centred. Smooth it from the middle out.
+  - Image alt: Hands press the Norolax plaster onto a lower back and smooth it from the middle out
+- Wear up to 24 hours. · Then a fresh one. One plaster at a time on the same area.
+  - Image alt: Model reaching for a kitchen shelf, the Norolax plaster on her lower back
 
 **Never here:** on broken, irritated or numb skin, on the face, near the eyes, or under a heating pad.
 
@@ -423,13 +352,13 @@ H3: **Two shapes, the same herbal layer**
 Image alt: Model wearing the lower back plaster [labelled Model]
 Mono: LOWER BACK · 17 × 25 CM
 
-Wide enough to cover the whole lower back in one piece.
+The whole lower back in one piece.
 
 Image alt: Model wearing the neck or knee plaster at the base of her neck [labelled Model]
 Image alt: Model wearing the neck or knee plaster on the knee [labelled Model]
 Mono: NECK OR KNEE · 13 × 16 CM
 
-A smaller, curved cloth for the base of the neck or the front of the knee.
+A smaller, curved cloth for the neck or the knee.
 
 Mono: SIZE
 17 × 25 cm, or 13 × 16 cm
@@ -470,13 +399,12 @@ You either get your days back, or you get your money back. There is no third opt
 
 ## 16 · Irresistible offer with urgency
 
-Image alt: Both Norolax plaster shapes on rice paper with dried herbs and indigo cloth
+Image alt: Three Norolax book boxes, thread-bound in indigo flower cloth, on a walnut table with dried roots
+Caption: Each box opens like an old thread-bound Chinese book. The kind of box you keep.
 Eyebrow (mono): THE OFFER
 
 H2: **Stock up for the bad weeks.**
-Lede: Aches don't keep a schedule. Keep a box at home and one at work, and the next bad morning starts with a plaster already in the drawer.
-
-Each box opens like an old thread-bound Chinese book: the story inside the cover, the plasters on the right. It is the kind of box you keep.
+Lede: One box at home, one at work. The next bad morning starts with a plaster already in the drawer.
 
 H3: **What's inside the book box**
 - {plasters_per_box} Norolax herbal plasters in the shape you choose
@@ -505,7 +433,7 @@ Label (mono): CHOOSE YOUR BOOK BOX
 
 ## 17 · Scarcity
 
-Mono: SMALL BATCHES FROM GUIZHOU
+Mono: SMALL BATCHES FROM GUIZHOU · 黔东南
 
 > *shown only with scarcity mode `live_inventory` (config `scarcity.mode`):*
 > **Batch {batch_id}:** {inventory} boxes left in our US warehouse.
@@ -532,6 +460,8 @@ Mono: SMALL BATCHES FROM GUIZHOU
 ## 19 · FAQ
 
 H2: **Before you buy: the honest answers**
+Image alt: Models at home in the evening: a woman presses a Norolax plaster onto her husband's lower back [labelled Model]
+Caption: Yes, you can sleep in it.
 **Q: What is the "secret"?**
 A: Not a hidden ingredient: we print all eleven. The secret is the Miao way of treating the body from the outside, kept in memory and passed down for generations, now made into a modern plaster.
 
@@ -585,14 +515,14 @@ A: {guarantee_short}
 ## 20 · Customer service
 
 Image alt: Engraving of a brush resting on a handwritten letter
+Eyebrow (mono): CUSTOMER SERVICE
+
 H2: **A real person answers**
-Lede: Questions before or after you order? Write to {support_email}. We answer every message within {reply_time}.
+Lede: Write to {support_email}, before or after you order. We answer every message within {reply_time}.
 
 {company_name} · {company_address}
 
 Image alt: Norolax · Traditional Chinese Medicine
 Tonight, sit through dinner.
-
-Your back carries you all day. Give it something that stays with it: an old Miao secret, made the modern way.
 
 P.S. Tonight is a good night to find out. One plaster stays on the spot that aches, day and night, and {guarantee_name} means you risk nothing.

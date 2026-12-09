@@ -220,6 +220,17 @@ def main():
         return ''.join(f'<link rel="preload" as="font" type="font/woff2" href="assets/fonts/{f}" crossorigin>\n' for f in preload)
 
     font_preloads = css_bundle()
+
+    def hero_preload_tag():
+        """Preload the first-screen image (#gal-img) with its own src, srcset and sizes, so the preload can never
+        point at a different photo than the one the page shows."""
+        tag = re.search(r'<img [^>]*id="gal-img"[^>]*>', body)
+        if not tag:
+            return ''
+        attr = lambda a: (re.search(r'\s%s="([^"]*)"' % a, tag.group(0)) or [None, ''])[1]
+        return (f'<link rel="preload" as="image" href="{attr("src")}" imagesrcset="{attr("srcset")}" '
+                f'imagesizes="{attr("sizes")}" fetchpriority="high">\n')
+    hero_preload = hero_preload_tag()
     seo = cfg['seo']
     head = f'''<!doctype html>
     <html lang="en">
@@ -236,8 +247,7 @@ def main():
     <meta property="og:image" content="assets/web/photo/nx-still-duo-1200.webp">
     <link rel="icon" href="assets/brand/logo/png/favicon.ico">
     <link rel="apple-touch-icon" href="assets/brand/logo/png/norolax-seal-180.png">
-    <link rel="preload" as="image" href="assets/web/photo/nx-still-duo-1200.webp" imagesrcset="assets/web/photo/nx-still-duo-480.webp 480w, assets/web/photo/nx-still-duo-800.webp 800w, assets/web/photo/nx-still-duo-1200.webp 1200w, assets/web/photo/nx-still-duo-1600.webp 1600w" imagesizes="(min-width: 1024px) 600px, 100vw" fetchpriority="high">
-    {font_preloads}<link rel="stylesheet" href="page.bundle.css">
+    {hero_preload}{font_preloads}<link rel="stylesheet" href="page.bundle.css">
     <script>document.documentElement.classList.add('js');window.NX_CONFIG={json.dumps(public_cfg, ensure_ascii=False)};window.NX_INGREDIENTS={json.dumps(ingredients, ensure_ascii=False)};</script>
     </head>
     <body>

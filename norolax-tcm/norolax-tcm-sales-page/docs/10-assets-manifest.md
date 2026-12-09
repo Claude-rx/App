@@ -122,7 +122,7 @@ placement-map.svg (step 14, step 1 thumbnail). mountain-elders.svg (optional, st
 
 ## `assets/packaging/`
 
-Book box and pouch concept: step 1 media (until the hero video exists), step 10e and the step 16 value stack until real photos arrive.
+Book box and pouch concept. Since v3 the page shows it as a photographic render, `nx-box-trio` (step 16), made from this file with the real logo composited; the concept itself is no longer placed on the page.
 
 | File | Size | Dimensions |
 | --- | --- | --- |
@@ -137,22 +137,43 @@ The key visual (reference for step 13, and for ads and the OG image) and the Ele
 | `norolax-eleven-botanicals-plate-1200x1600.jpg` | 215 KB | 1200 × 1600 |
 | `norolax-key-visual-1600x900.jpg` | 241 KB | 1600 × 900 |
 
-## `assets/photo/` (product photography, v2)
+## `assets/photo/` (photography, v3: 22 photos)
 
 Masters in `assets/photo/src/` (JPEG); `tools/make_photos.py` writes `assets/web/photo/{name}-{240,480,800,1200,1600}.webp`.
-`assets/photo/photos.json` lists each one. **AI-made** with Kie.ai from the real Contour patch photos as references
-(Zed's choice, 8 Dec 2026). Every photo with a person carries the visible **Model** tag. Replace with real photography
-of the real box and plaster before launch (docs/06 shot list); the file names and sizes can stay the same.
+`assets/photo/photos.json` lists each one. **All AI-made** with Kie.ai (GPT Image 2.5), the product shots from the real
+Contour patch photos as references (Zed's choice, 8 Dec 2026). Every photo of a person carries a visible **Model** tag;
+every scene of Miao healers, villages and the old way carries **Illustrative scene** (and **Models** when people are in
+it): no named healer, no quote, no invented narrator (docs/09). Replace with real photography of the real box and
+plaster before launch (docs/06 shot list); the file names and sizes can stay the same.
 
-| Name | Shows | Person (Model tag) | Used in |
-| --- | --- | --- | --- |
-| `nx-still-duo` | Both patch shapes on rice paper over walnut, one liner peeled back, with notoginseng, dragon's blood and indigo cloth | no | Step 1 main image (LCP, preloaded), step 16 |
-| `nx-macro-layer` | The liner peeled back to show the thick brown herbal layer | no | Step 1 gallery, step 10 |
-| `nx-model-back` | A woman smooths the lower back patch across her lower back | yes | Step 1 gallery, steps 8 and 14 |
-| `nx-model-neck` | The neck or knee patch at the base of a woman's neck | yes | Step 1 gallery, step 14 |
-| `nx-model-knee` | The neck or knee patch on the front of a gardener's knee | yes | Step 1 gallery, step 14 |
-| `nx-model-bedside` | Evening: a wife presses the patch onto her husband's lower back | yes | Step 14 |
-| `nx-herbs-flatlay` | Dried Miao herbs on rice paper | no | Step 10 |
+`nx-box-trio` is a render of the packaging concept (`assets/packaging/`): the Norolax logo on its cream band is the real
+`norolax-logo.svg`, rendered and printed onto the band by multiply blend, never redrawn. Swap it for a real photo once
+the boxes exist, and if the shipped box differs from the concept.
+
+| Name | Kind | Shows | Person (Model tag) | Steps |
+| --- | --- | --- | --- | --- |
+| `nx-still-duo` | product | Both patch shapes on rice paper over walnut, one liner peeled back, with notoginseng, dragon's blood resin and indigo cloth | no | 1 to 5, 10 |
+| `nx-macro-layer` | product | Macro: the liner peeled back from the indigo cloth to show the thick brown herbal layer | no | 1 to 5, 10 |
+| `nx-model-back` | model | A woman smooths the lower back patch across her lower back by a window | yes | 14 |
+| `nx-model-neck` | model | The neck patch worn at the base of a woman's neck | yes | 1 to 5, 14 |
+| `nx-model-knee` | model | The smaller patch worn on the front of a gardener's knee | yes | 1 to 5, 14 |
+| `nx-model-bedside` | model | Evening: a wife presses the patch onto her husband's lower back | yes | 19 |
+| `nx-herbs-flatlay` | product | Dried Miao herbs on rice paper: notoginseng, teasel root, stretch-sinew grass, vines, cynanchum and dragon's blood resin | no | 10 |
+| `ch-village` | scene | A Miao village of dark wooden stilt houses below karst peaks and rice terraces in morning mist (no people) | no | 8, 17 |
+| `ch-elder` | scene | An elderly Miao herbalist shows a root to a young apprentice beside trays of drying herbs (models) | yes | 8 |
+| `ch-grind` | scene | Weathered hands roll an iron boat grinder over bark and roots (hands only) | no | 8 |
+| `ch-paste` | scene | A dark herbal paste cooks down in an iron wok over a wood fire | no | 8 |
+| `ch-compress` | scene | An elderly Miao healer presses a herbal plaster onto a farmer's lower back (models) | yes | 8 |
+| `ch-chart` | illustration | Antique-style channel chart of the back, cropped at the waist: a line-drawn figure with red channel lines down to the lower back, no text | no | 7 |
+| `nx-problem` | model | A man in his late fifties climbs out of a pickup, one hand on his lower back | yes | 6 |
+| `nx-before` | model | Dawn: a woman in her early fifties sits on the edge of the bed, hand on her lower back | yes | 11 |
+| `nx-after` | model | The same woman later, kneeling in her vegetable garden with a basket of tomatoes, smiling | yes | 11 |
+| `nx-dream` | model | A couple in their sixties walk hand in hand over misty hills at golden hour | yes | 13 |
+| `nx-use-peel` | product | Hands peel the liner off an indigo flower-cloth patch to show the brown herbal layer | no | 1 to 5, 14 |
+| `nx-use-wear` | model | A woman reaches for a kitchen shelf; the patch shows on her lower back | yes | 1 to 5, 14 |
+| `nx-use-press` | model | Hands press the lower back plaster onto a lower back and smooth it from the middle out (model, no face) | yes | 1 to 5, 14 |
+| `nx-box-trio` | product | Three thread-bound indigo book boxes on walnut with rice paper and dried roots. A render of the packaging concept (assets/packaging); the Norolax logo is the real SVG composited onto the cream band, never redrawn | no | 16 |
+| `ch-old-plaster` | scene | The old way: black herbal paste spread by hand on coarse homespun cloth, an iron wok of paste and a wooden spatula beside it | no | 10 |
 
 ## Not for publishing
 
@@ -166,4 +187,4 @@ of the real box and plaster before launch (docs/06 shot list); the file names an
 
 ## Hero video (to be shot)
 
-`assets/video/hero.mp4` + `hero.webm` + `hero-poster.jpg`: 6 to 8 s loop, muted, of hands peeling the liner and pressing the indigo plaster across a lower back (real product, real person labelled "Model"). Under 1.5 MB. Until it exists, step 1 shows the still life of both shapes, `nx-still-duo` (`toggles.hero_video=false`).
+`assets/video/hero.mp4` + `hero.webm` + `hero-poster.jpg`: 6 to 8 s loop, muted, of hands peeling the liner and pressing the indigo plaster across a lower back (real product, real person labelled "Model"). Under 1.5 MB. Until it exists, step 1 plays peel, press, wear from three photos (`nx-use-peel`, then `nx-use-press` and `nx-use-wear` fading over it, CSS only; the two frames load after the page and never with reduced motion) (`toggles.hero_video=false`).
