@@ -13,7 +13,7 @@
 //   --inventory 42             inventory of the first available variant
 //   --prices 1299.95,2399.95,3299.95   override the pack prices (long prices, to test the pack cards never overlap)
 //   --design-mode              render as the theme editor does (request.design_mode is true)
-//   --founder-real             step 8e's founder fields hold test facts without brackets, and a photo is chosen
+//   --founder-real             step 8f's signature holds a test name without brackets, and a photo is chosen
 //
 // The mock product mirrors the live one: options Patch style (config offer.styles) x Pack (config offer.packs), the
 // variants in Shopify's order (style 1's packs, then style 2's). Ids: 50000000000 + 100 x (style - 1) + boxes.
@@ -45,8 +45,7 @@ const PRICES = opt('--prices', null)?.split(',');
 const SINGLE = args.includes('--single-style');
 const DESIGN_MODE = args.includes('--design-mode');
 const FOUNDER_REAL = args.includes('--founder-real');
-const FOUNDER_TEST = { opt_founder_name: 'Test Founder', opt_founder_origin: 'Testtown, China', opt_founder_home: 'Testville, California',
-  opt_founder_home_short: 'TESTVILLE', founder_photo: { src: '../assets/tcm-photo-fd-journey-800.webp', width: 800, height: 531, alt: '' } };
+const FOUNDER_TEST = { opt_founder_name: 'Test Founder', founder_photo: { src: '../assets/tcm-photo-fd-journey-800.webp', width: 800, height: 531, alt: '' } };
 const STYLE_PRICES = Object.fromEntries(args.flatMap((a, i) => a === '--style-prices' ? [args[i + 1].split('=')] : [])
   .map(([id, list]) => [id, list.split(',')]));
 

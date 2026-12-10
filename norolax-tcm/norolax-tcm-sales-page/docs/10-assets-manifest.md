@@ -137,7 +137,7 @@ The key visual (reference for step 13, and for ads and the OG image) and the Ele
 | `norolax-eleven-botanicals-plate-1200x1600.jpg` | 215 KB | 1200 × 1600 |
 | `norolax-key-visual-1600x900.jpg` | 241 KB | 1600 × 900 |
 
-## `assets/photo/` (photography, v3: 22 photos; 8e adds 7; v4 adds 17 stills)
+## `assets/photo/` (photography and paintings, v3: 22 photos; 8e adds 7; v4 adds 17 stills; v5 adds 11 paintings)
 
 Masters in `assets/photo/src/` (JPEG); `tools/make_photos.py` writes `assets/web/photo/{name}-{240,480,800,1200,1600}.webp`.
 `assets/photo/photos.json` lists each one. **All AI-made** with Kie.ai (GPT Image 2.5), the product shots from the real
@@ -145,7 +145,7 @@ Contour patch photos as references (Zed's choice, 8 Dec 2026). Every photo of a 
 every scene of Miao healers, villages and the old way carries **Illustrative scene** (and **Models** when people are in
 it): no named healer, no quote, no invented narrator (docs/09). The 8e journey photos carry **Dramatization · Model(s)**:
 one model plays the founder, the same man in `fd-hero-elder`, `fd-california` and `fd-home` (made from `fd-hero-elder`
-as the reference), never in a white coat or with a title; the founder's own portrait is never generated. Replace with real photography of the real box and
+as the reference), never in a white coat or with a title; the founder's own portrait is never generated. v5 adds the **paintings** (`pt-*`, kind painting, tag **Illustration**): classical Chinese plates for the story in steps 6 to 8, no text or seals inside the image, the painted figures never named or quoted (docs/06). Replace with real photography of the real box and
 plaster before launch (docs/06 shot list); the file names and sizes can stay the same.
 
 `nx-box-trio` is a render of the packaging concept (`assets/packaging/`): the Norolax logo on its cream band is the real
@@ -161,20 +161,20 @@ the boxes exist, and if the shipped box differs from the concept.
 | `nx-model-knee` | model | The smaller patch worn on the front of a gardener's knee | yes | 1 to 5, 14 |
 | `nx-model-bedside` | model | Evening: a wife presses the patch onto her husband's lower back | yes | 19 |
 | `nx-herbs-flatlay` | product | Dried Miao herbs on rice paper: notoginseng, teasel root, stretch-sinew grass, vines, cynanchum and dragon's blood resin | no | 10 |
-| `fd-route-map` | illustration | v4: a midnight-indigo relief map of the Pacific: Guizhou's karst mountains on the left, the coast of California on the right, faint graticule, no text (the place names, pins and gold route are HTML/SVG on top) | no | 8e |
-| `fd-journey` | dramatization | A traveller seen from behind, canvas bag on the shoulder, walks up stone steps into a Miao village at dawn | yes (back view) | 8e |
-| `fd-handover` | dramatization | Hands only: an elder Miao herbalist hands the indigo plaster to younger hands, the old black paste on cloth beside them | yes (hands) | 8e |
-| `fd-hero-elder` | dramatization | The hero (a man about 50, navy shirt, notebook) sits across a table of dried herbs from the elder Miao herbalist of `ch-elder` as she shows him a root | yes (face) | 8e |
-| `fd-young` | dramatization | 1970s photo look: a boy beside his grandmother at a street stall of dried herbs in a small Chinese town | yes (face) | 8e |
-| `fd-california` | dramatization | The same man in a sunny California kitchen, one hand on his lower back, an unlabelled pill bottle on the counter | yes (face) | 8e |
-| `fd-home` | dramatization | The same man on his back porch at golden hour holding the indigo plaster, liner half peeled | yes (face) | 8e |
-| `ch-village` | scene | A Miao village of dark wooden stilt houses below karst peaks and rice terraces in morning mist (no people) | no | 8, 17 |
-| `ch-elder` | scene | An elderly Miao herbalist shows a root to a young apprentice beside trays of drying herbs (models) | yes | 8 |
-| `ch-grind` | scene | Weathered hands roll an iron boat grinder over bark and roots (hands only) | no | 8 |
-| `ch-paste` | scene | A dark herbal paste cooks down in an iron wok over a wood fire | no | 8 |
-| `ch-compress` | scene | An elderly Miao healer presses a herbal plaster onto a farmer's lower back (models) | yes | 8 |
-| `ch-chart` | illustration | v4: a porcelain figure of the back, cropped at the hips, with the old channel lines in indigo and red points down to the lower back, no text (1200 px square) | no | 7 |
-| `nx-problem` | model | A man in his late fifties climbs out of a pickup, one hand on his lower back | yes | 6 |
+| `fd-route-map` | illustration | v4: a midnight-indigo relief map of the Pacific: Guizhou's karst mountains on the left, the coast of California on the right, faint graticule, no text (the place names, pins and gold route are HTML/SVG on top) | no | 8f |
+| `fd-journey` | dramatization | A traveller seen from behind, canvas bag on the shoulder, walks up stone steps into a Miao village at dawn | yes (back view) | 8f |
+| `fd-handover` | dramatization | Hands only: an elder Miao herbalist hands the indigo plaster to younger hands, the old black paste on cloth beside them | yes (hands) | 8f |
+| `fd-hero-elder` | dramatization | The hero (a man about 50, navy shirt, notebook) sits across a table of dried herbs from the elder Miao herbalist of `ch-elder` as she shows him a root | yes (face) | 8f |
+| `fd-young` | dramatization | 1970s photo look: a boy beside his grandmother at a street stall of dried herbs in a small Chinese town | yes (face) | 8f |
+| `fd-california` | dramatization | The same man in a sunny California kitchen, one hand on his lower back, an unlabelled pill bottle on the counter | yes (face) | 8f |
+| `fd-home` | dramatization | The same man on his back porch at golden hour holding the indigo plaster, liner half peeled | yes (face) | 8f |
+| `ch-village` | scene | A Miao village of dark wooden stilt houses below karst peaks and rice terraces in morning mist (no people) | no | 17 (8a until v5) |
+| `ch-elder` | scene | An elderly Miao herbalist shows a root to a young apprentice beside trays of drying herbs (models) | yes | off the page since v5 (8c until then) |
+| `ch-grind` | scene | Weathered hands roll an iron boat grinder over bark and roots (hands only) | no | off the page since v5 (8c until then) |
+| `ch-paste` | scene | A dark herbal paste cooks down in an iron wok over a wood fire | no | off the page since v5 (8c until then) |
+| `ch-compress` | scene | An elderly Miao healer presses a herbal plaster onto a farmer's lower back (models) | yes | off the page since v5 (8c until then) |
+| `ch-chart` | illustration | v4: a porcelain figure of the back, cropped at the hips, with the old channel lines in indigo and red points down to the lower back, no text (1200 px square) | no | off the page since v5 (7 until then) |
+| `nx-problem` | model | A man in his late fifties climbs out of a pickup, one hand on his lower back | yes | off the page since v5 (6 until then; Zed: no Western model in the problem) |
 | `nx-before` | model | Dawn: a woman in her early fifties sits on the edge of the bed, hand on her lower back | yes | 11 |
 | `nx-after` | model | The same woman later, kneeling in her vegetable garden with a basket of tomatoes, smiling | yes | 11 |
 | `nx-dream` | model | A couple in their sixties walk hand in hand over misty hills at golden hour | yes | 13 |
@@ -190,6 +190,17 @@ the boxes exist, and if the shipped box differs from the concept.
 | `obj-mat` | still | A rolled grey exercise mat standing on end | no | 9 |
 | `obj-massage-table` | still | An empty folding massage table | no | 9 |
 | `care-letter` | still | A brush on a celadon rest beside a handwritten letter | no | 20 |
+| `pt-problem` | painting | Gongbi on aged silk: a scholar in a grey robe rises stiffly from his writing desk, one hand on his lower back (2048 × 1360) | no (painted) | 6 |
+| `pt-chart` | painting | A classical channel chart on aged paper: a man from the back, red channels either side of the spine, blue down the centre, meeting at the waist (2048 square; the ache spot is HTML) | no (painted) | 7 |
+| `pt-mountain` | painting | Blue-green landscape: misty karst peaks, pines, a waterfall, a Miao village and porters above a calm river (2048 × 1152) | no (painted) | 8a |
+| `pt-gather` | painting | A herb gatherer with a basket on his back climbs a cliff above the clouds (2048 × 1536) | no (painted) | 8c |
+| `pt-sanqi` | painting | Herbal plate: notoginseng, red berries, leaves, knobbly root (1536 × 2048) | no | 8c |
+| `pt-duzhong` | painting | Herbal plate: eucommia leaves, winged seeds, a snapped piece of bark with silver threads (1536 × 2048) | no | 8c |
+| `pt-xuejie` | painting | Herbal plate: a dragon's blood tree on a limestone rock, red resin weeping, resin lumps below (1536 × 2048) | no | 8c |
+| `pt-transmit` | painting | An old master holds up a root and guides a young apprentice's hand over baskets of herbs; right third bare silk (2048 × 1152, shown cropped 5:4) | no (painted) | 8d |
+| `pt-grind` | painting | An old healer rolls an iron grinding wheel over dried roots and bark (2048 × 1536) | no (painted) | 8d |
+| `pt-cook` | painting | A woman in Miao dress stirs a dark herbal paste in an iron wok over a wood fire (2048 × 1536) | no (painted) | 8d |
+| `pt-press` | painting | An old healer presses a herbal plaster onto the lower back of a seated man (2048 × 1536) | no (painted) | 8d |
 
 ## Not for publishing
 

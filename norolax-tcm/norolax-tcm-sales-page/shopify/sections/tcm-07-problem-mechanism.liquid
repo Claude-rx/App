@@ -7,20 +7,32 @@
 <section class="band band--deep mech" data-section="07-problem-mechanism" id="root">
 <div class="wrap">
 <div class="mech__head">
-<p class="eyebrow">{{ section.settings.t_d41aa6f }}</p>
-<h2 class="h2">{{ section.settings.t_648cd2d }}</h2>
+<p class="eyebrow">{{ section.settings.t_a548fa5 }}</p>
+<h2 class="h2">{{ section.settings.t_d21b792 }}</h2>
+<p class="lede">{{ section.settings.t_04a2fa7 }}</p>
 </div>
 <div class="mech__grid">
 <figure class="chart">
 <div class="chart__img">
-<img alt="A porcelain figure of the back with the old channel lines drawn in indigo and red, running down to the lower back" decoding="async" height="800" loading="lazy" sizes="(min-width: 1024px) 560px, 100vw" src="{{ 'tcm-photo-ch-chart-800.webp' | asset_url }}" srcset="{{ 'tcm-photo-ch-chart-480.webp' | asset_url }} 480w, {{ 'tcm-photo-ch-chart-800.webp' | asset_url }} 800w, {{ 'tcm-photo-ch-chart-1200.webp' | asset_url }} 1200w" width="800"/>
+<img alt="A classical channel chart painted on aged paper: a man seen from the back, the channel lines in red either side of the spine and in blue down its centre, meeting at the lower back" decoding="async" height="800" loading="lazy" sizes="(min-width: 1024px) 560px, 100vw" src="{{ 'tcm-photo-pt-chart-800.webp' | asset_url }}" srcset="{{ 'tcm-photo-pt-chart-480.webp' | asset_url }} 480w, {{ 'tcm-photo-pt-chart-800.webp' | asset_url }} 800w, {{ 'tcm-photo-pt-chart-1200.webp' | asset_url }} 1200w, {{ 'tcm-photo-pt-chart-1600.webp' | asset_url }} 1600w" width="800"/>
 <span aria-hidden="true" class="chart__spot"></span>
 <span aria-hidden="true" class="chart__label">{{ section.settings.t_8444da2 }}</span>
 <span class="ph__tag">{{ section.settings.t_df33417 }}</span>
 </div>
-<figcaption class="chart__cap">{{ section.settings.t_f4b0692 }}</figcaption>
+<figcaption class="saying">{{ section.settings.t_d71ec80 }}</figcaption>
 </figure>
+<div class="causes">
+<p class="mono causes__h">{{ section.settings.t_c79bafb }}</p>
+<ul class="causes__list">
+<li class="cause"><i aria-hidden="true" class="cause__cn" lang="zh-Hans">久坐</i><span class="mono cause__k">{{ section.settings.t_b086c87 }}</span><p>{{ section.settings.t_01a6fed }}</p></li>
+<li class="cause"><i aria-hidden="true" class="cause__cn" lang="zh-Hans">寒湿</i><span class="mono cause__k">{{ section.settings.t_c718c96 }}</span><p>{{ section.settings.t_0b14614 }}</p></li>
+<li class="cause"><i aria-hidden="true" class="cause__cn" lang="zh-Hans">劳损</i><span class="mono cause__k">{{ section.settings.t_2adf040 }}</span><p>{{ section.settings.t_b1ac531 }}</p></li>
+</ul>
+<p class="src">{{ section.settings.t_4295aee }}</p>
+</div>
+</div>
 <div class="routes">
+<h3 class="h3 routes__h">{{ section.settings.t_648cd2d }}</h3>
 <div class="route route--long">
 <p class="mono route__h">{{ section.settings.t_0afab19 }}</p>
 <ol class="route__path">
@@ -34,7 +46,6 @@
 </ol>
 </div>
 <p class="fault-line">{{ section.settings.t_80c9873 }}</p>
-</div>
 </div>
 </div>
 </section>
@@ -51,15 +62,21 @@
   },
   {
    "type": "text",
-   "id": "t_d41aa6f",
-   "label": "THE ROOT CAUSE",
-   "default": "THE ROOT CAUSE"
+   "id": "t_a548fa5",
+   "label": "THE ROOT CAUSE · THE OLD CHINESE VIEW",
+   "default": "THE ROOT CAUSE · THE OLD CHINESE VIEW"
   },
   {
    "type": "inline_richtext",
-   "id": "t_648cd2d",
-   "label": "Your ache lives in one spot. Your pills go everywher…",
-   "default": "Your ache lives in one spot. <em>Your pills go everywhere else.</em>"
+   "id": "t_d21b792",
+   "label": "Where it aches, the flow has stopped.",
+   "default": "Where it aches, <em>the flow has stopped.</em>"
+  },
+  {
+   "type": "html",
+   "id": "t_04a2fa7",
+   "label": "Chinese medicine sees the body as one whole (整体). Qi…",
+   "default": "Chinese medicine sees the body as one whole (<span lang=\"zh-Hans\">整体</span>). Qi and blood move through it along channels (<span lang=\"zh-Hans\">经络</span>), and several run down your back. When they move freely, nothing hurts. When something stops them, the ache settles in one spot."
   },
   {
    "type": "text",
@@ -75,9 +92,63 @@
   },
   {
    "type": "html",
-   "id": "t_f4b0692",
-   "label": "痛则不通\"Where there is pain, there is no free flow.\" An…",
-   "default": "<span class=\"chart__cn\" lang=\"zh-Hans\">痛则不通</span><span><b>\"Where there is pain, there is no free flow.\"</b> An old principle of Chinese medicine, which always treated an ache where it lives.</span>"
+   "id": "t_d71ec80",
+   "label": "通则不痛痛则不通\"Where it flows, it does not hurt. Where it …",
+   "default": "<span class=\"saying__cn saying__cn--pair\" lang=\"zh-Hans\">通则不痛<br/>痛则不通</span><span><b>\"Where it flows, it does not hurt. Where it hurts, it does not flow.\"</b> An old saying of Chinese medicine.</span>"
+  },
+  {
+   "type": "text",
+   "id": "t_c79bafb",
+   "label": "WHAT STOPS THE FLOW",
+   "default": "WHAT STOPS THE FLOW"
+  },
+  {
+   "type": "text",
+   "id": "t_b086c87",
+   "label": "LONG SITTING",
+   "default": "LONG SITTING"
+  },
+  {
+   "type": "inline_richtext",
+   "id": "t_01a6fed",
+   "label": "\"Long sitting harms the flesh.\" Hours at a desk, beh…",
+   "default": "<b>\"Long sitting harms the flesh.\"</b> Hours at a desk, behind the wheel, on the couch."
+  },
+  {
+   "type": "text",
+   "id": "t_c718c96",
+   "label": "COLD AND DAMP",
+   "default": "COLD AND DAMP"
+  },
+  {
+   "type": "inline_richtext",
+   "id": "t_0b14614",
+   "label": "\"Wind, cold and damp arrive together and block the f…",
+   "default": "<b>\"Wind, cold and damp arrive together and block the flow.\"</b> A draft, a cold floor, a damp morning."
+  },
+  {
+   "type": "text",
+   "id": "t_2adf040",
+   "label": "STRAIN",
+   "default": "STRAIN"
+  },
+  {
+   "type": "inline_richtext",
+   "id": "t_b1ac531",
+   "label": "\"Long standing harms the bones. Long walking harms t…",
+   "default": "<b>\"Long standing harms the bones. Long walking harms the sinews.\"</b> Lifting, bending, years of work."
+  },
+  {
+   "type": "text",
+   "id": "t_4295aee",
+   "label": "The lines in quotes are from the Huangdi Neijing (Su…",
+   "default": "The lines in quotes are from the Huangdi Neijing (Suwen, chapters 23 and 43), compiled more than 2,000 years ago."
+  },
+  {
+   "type": "inline_richtext",
+   "id": "t_648cd2d",
+   "label": "Your ache lives in one spot. Your pills go everywher…",
+   "default": "Your ache lives in one spot. <em>Your pills go everywhere else.</em>"
   },
   {
    "type": "text",

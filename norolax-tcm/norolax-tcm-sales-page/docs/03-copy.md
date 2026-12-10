@@ -108,7 +108,8 @@ Use line: For the temporary relief of minor aches and pains of muscles and joint
 
 ## 6 · State the problem clearly
 
-Image alt: Model climbing out of a pickup truck, one hand pressed to his lower back [labelled Model]
+Image alt: A classical Chinese painting: a scholar rises stiffly from his writing desk after long hours, one hand pressed to his lower back [labelled Illustration]
+Caption: 久坐伤肉 · **"Long sitting harms the flesh."** Written down in China more than 2,000 years ago, in the Huangdi Neijing.
 Eyebrow (mono): THE PROBLEM
 
 H2: **Sitting hurts. Lying down hurts. *And the pills only last so long.***
@@ -121,11 +122,22 @@ H2: **Sitting hurts. Lying down hurts. *And the pills only last so long.***
 
 ## 7 · Explain the problem mechanism
 
-Eyebrow (mono): THE ROOT CAUSE
+Eyebrow (mono): THE ROOT CAUSE · THE OLD CHINESE VIEW
 
-H2: **Your ache lives in one spot. *Your pills go everywhere else.***
-Image alt: A porcelain figure of the back with the old channel lines drawn in indigo and red, running down to the lower back [labelled Illustration]
-Caption: 痛则不通 · **"Where there is pain, there is no free flow."** An old principle of Chinese medicine, which always treated an ache where it lives.
+H2: **Where it aches, *the flow has stopped.***
+Lede: Chinese medicine sees the body as one whole (整体 ). Qi and blood move through it along channels (经络 ), and several run down your back. When they move freely, nothing hurts. When something stops them, the ache settles in one spot.
+
+Image alt: A classical channel chart painted on aged paper: a man seen from the back, the channel lines in red either side of the spine and in blue down its centre, meeting at the lower back [labelled Illustration]
+Caption: 通则不痛 / 痛则不通 · **"Where it flows, it does not hurt. Where it hurts, it does not flow."** An old saying of Chinese medicine.
+Mono: WHAT STOPS THE FLOW
+
+- LONG SITTING · **"Long sitting harms the flesh."** Hours at a desk, behind the wheel, on the couch.
+- COLD AND DAMP · **"Wind, cold and damp arrive together and block the flow."** A draft, a cold floor, a damp morning.
+- STRAIN · **"Long standing harms the bones. Long walking harms the sinews."** Lifting, bending, years of work.
+
+Sources: The lines in quotes are from the Huangdi Neijing (Suwen, chapters 23 and 43), compiled more than 2,000 years ago.
+
+H3: **Your ache lives in one spot. *Your pills go everywhere else.***
 Mono: A PILL · THE LONG WAY ROUND
 
 - Mouth
@@ -148,37 +160,67 @@ Mono: THE OUTSIDE WAY · ON THE SPOT
 
 ### 8a · the place
 
-Image alt: A Miao village of dark wooden houses on stilts below misty karst peaks and rice terraces [labelled Illustrative scene]
+Image alt: A classical Chinese landscape painting: misty karst peaks, pines and a small village above a calm river [labelled Illustration]
 Eyebrow (mono): THE ROOT SOLUTION · 苗医外治
 
 H2: **The secret they never *wrote down.***
-Lede: In the mountains of Guizhou, Miao healers treated aches from the outside, and passed the know-how down by memory.
+Lede: High in the mountains of Guizhou, Miao healers treated aches from the outside, right on the spot. They never wrote it down. They handed it on, by memory, for generations.
 
-### 8b · how old it is
+### 8b · the history: Miao medicine inside Chinese medicine, oldest first
 
-- **3,000+** · YEARS · Miao medicine is believed to reach back at least 3,000 years.
-- **祖传** · BY MEMORY · No books. Passed down in families, and from master to apprentice.
+Eyebrow (mono): THE HISTORY · 源远流长
+
+H2: **Older than any pill *in your cabinet.***
+- **3,000+** · YEARS · MIAO MEDICINE · Miao medicine is believed to reach back at least 3,000 years.
+- **2,000+** · YEARS · THE CLASSIC · The Huangdi Neijing, the root text of Chinese medicine, sees the body as one whole. UNESCO keeps it on its Memory of the World register.
+- **168 BCE** · ON SILK · A silk scroll from a tomb sealed at Mawangdui lists more than 250 remedies, some of them laid on the body.
+- **祖传** · BY MEMORY · With their old script long lost, the Miao handed their medicine down by word of mouth, in families and from master to apprentice.
+- **1864** · THE OUTSIDE WAY · Wu Shiji prints his book on outside treatment: it rests on the same principles as medicine you swallow. Only the method differs.
 - **2008** · NATIONAL HERITAGE · Miao bone-injury medicine from Leishan County joins China's national heritage list.
 - **2016** · THE LAW · China's law on Chinese medicine counts Miao medicine as part of it.
 - TODAY · The formula, kept whole, in a modern plaster made in Qiandongnan.
 
-Sources: China Daily (11 Apr 2025); China's national intangible cultural heritage register, item Ⅸ-15; Law of the PRC on Traditional Chinese Medicine (2016).
+Sources: China Daily (11 Apr 2025); UNESCO Memory of the World register (Huang Di Nei Jing); the Mawangdui medical manuscripts (Wushi'er Bingfang); Wu Shiji, 理瀹骈文 (1864); China's national intangible cultural heritage register, item Ⅸ-15; Law of the PRC on Traditional Chinese Medicine (2016).
 
-### 8c · the healers at work
+### 8c · from the mountain: three of the eleven, and why they cannot be hurried
 
-Eyebrow (mono): THE OLD WAY, BY HAND
+Image alt: A classical Chinese painting: a herb gatherer with a basket on his back climbs a cliff path above the clouds [labelled Illustration]
+Eyebrow (mono): FROM THE MOUNTAIN · 山中采药
 
-H2: **How the healers *did it***
-- **Know the herbs.** Taught by an elder, never from a book.
-  - Image alt: Models in an illustrative scene: an elderly Miao herbalist shows a root to a young apprentice beside trays of dried herbs [labelled Illustrative scene · Models]
+H2: **Some of the eleven *take years to reach.***
+Lede: The old healers climbed for their herbs: roots on shaded slopes, bark from old trees, resin from the cliffs. Three of the eleven still cannot be hurried.
+
+- 三七 · **Notoginseng** · THREE YEARS IN THE GROUND · Grown in shade on the high slopes of Wenshan, Yunnan, 1,500 to 1,800 metres up. The root is dug after about three years, and the field then rests for years before it is planted again.
+  - Image alt: A classical Chinese herbal plate: notoginseng, with its red berries, leaves and knobbly root [labelled Illustration]
+- 杜仲 · **Eucommia bark** · BARK FROM OLD TREES · The only living species of its family. The bark is peeled from trees ten to twenty years old. Snap it, and silver threads stretch between the halves.
+  - Image alt: A classical Chinese herbal plate: eucommia, with its leaves, winged seeds and a snapped piece of bark showing silver threads [labelled Illustration]
+- 血竭 · **Dragon's blood** · RESIN FROM THE CLIFFS · From a slow-growing tree on sunny limestone cliffs, 1,300 to 1,700 metres up, in Yunnan and Guangxi. The red resin forms only where the tree is wounded. In the wild, the tree is protected in China.
+  - Image alt: A classical Chinese herbal plate: a dragon's blood tree on a limestone rock, red resin weeping from its trunk [labelled Illustration]
+
+**The secret was never one rare herb.** It is all eleven, kept together. Every one is printed on the box.
+
+Sources: field studies of notoginseng in Wenshan (PubMed Central PMC9476719, PMC7584786); the Arnold Arboretum of Harvard University on eucommia; botanical studies of Dracaena cochinchinensis (PubMed Central PMC6270834; Forests, 2020).
+
+### 8d · master to apprentice, and what the master teaches
+
+Image alt: A classical Chinese painting: an old master holds up a root and guides the hand of a young apprentice beside baskets of herbs [labelled Illustration]
+Eyebrow (mono): MASTER TO APPRENTICE · 师徒相传
+
+H2: **Never written down. *Handed down.***
+Lede: An apprentice learned at the master's side: which root, which bark, how much, how long on the fire. In Leishan, one Miao family of healers has kept its practice for nine generations.
+
+千年苗医 / 万年苗药 · **"A thousand years of Miao healers, ten thousand years of Miao medicine."** A Miao saying.
+
+Mono: WHAT THE MASTER TEACHES
+
 - **Grind by hand.** Roots, bark and vines from the mountain.
-  - Image alt: Illustrative scene: weathered hands roll an iron grinder over dried bark and roots [labelled Illustrative scene]
+  - Image alt: A classical Chinese painting: an old healer rolls an iron grinding wheel over dried roots and bark [labelled Illustration]
 - **Cook it down.** To a black paste, in an iron wok.
-  - Image alt: Illustrative scene: a dark herbal paste cooks down in an iron wok over a wood fire [labelled Illustrative scene]
-- **Press it on the ache.** Spread on cloth, worn on the spot.
-  - Image alt: Models in an illustrative scene: an elderly Miao healer presses a herbal plaster onto a farmer's lower back [labelled Illustrative scene · Models]
+  - Image alt: A classical Chinese painting: a woman in Miao dress stirs a dark herbal paste in an iron wok over a wood fire [labelled Illustration]
+- **Press it on the ache.** Warmed, spread on cloth, worn on the spot.
+  - Image alt: A classical Chinese painting: an old healer presses a herbal plaster onto the lower back of a seated man [labelled Illustration]
 
-### 8d · 外治, why the outside way works
+### 8e · 外治, why the outside way works
 
 Eyebrow (mono): 外治 WÀI ZHÌ · WHY THE OUTSIDE WAY WORKS
 
@@ -186,37 +228,50 @@ Eyebrow (mono): 外治 WÀI ZHÌ · WHY THE OUTSIDE WAY WORKS
 - **It stays while you live your day.** · One plaster, up to 24 hours.
 - **You feel it working.** · The cool of menthol first, then the warmth of camphor.
 
-### 8e · THE BRIDGE: the hero of the story is the founder, who carried the secret from Guizhou to America
+### 8f · THE HERO: the founder, who carried the secret from Guizhou to California
+
+Eyebrow (mono): THE HERO · 寻根 BACK TO THE ROOTS
+
+H2: **Someone had to *carry it across.***
+Lede: Our founder was born in China and built his life in California. He went back to the Miao mountains to learn the old way from the masters, and to bring it back.
+
+Image alt: Dramatization with models: the founder, played by a model, sits across a table of dried herbs from an elder Miao herbalist as she shows him a root [labelled Dramatization · Models]
+Caption: Back in Guizhou, learning the old way.
+Image alt: A relief map of the Pacific: the mountains of Guizhou, China, on the left, the coast of California on the right, and the route between them [labelled Illustration]
+**贵州** GUIZHOU
+CALIFORNIA
+- 01 · CHINA · Born in China.
+  - Image alt: Dramatization with models: a boy and his grandmother at a street stall of dried herbs in a small town in China [labelled Dramatization · Models]
+- 02 · CALIFORNIA · A life in California, where a sore back meant another bottle of pills.
+  - Image alt: Dramatization with a model: the founder in a sunny California kitchen, one hand on his lower back, a pill bottle on the counter [labelled Dramatization · Model]
+- 03 · GUIZHOU · Back to the Miao mountains, to learn the old way from the masters.
+  - Image alt: Dramatization with a model seen from behind: a traveller with a canvas bag walks up stone steps into a Miao village at dawn [labelled Dramatization · Model]
+- 04 · QIANDONGNAN · A maker who still keeps the eleven botanicals whole.
+  - Image alt: Dramatization with models, hands only: an elder Miao herbalist hands a Norolax plaster to younger hands, the old black paste beside them [labelled Dramatization · Models]
+- 05 · HOME · The old secret, in a plaster you peel, press and wear for a day.
+  - Image alt: Dramatization with a model: the founder on his back porch at golden hour, holding a Norolax plaster with its liner half peeled [labelled Dramatization · Model]
+
+H3: **The old way, *made new.***
+Mono: KEPT FROM THE MASTERS
+
+- All eleven botanicals, together.
+- Herbs on cloth, held to the skin.
+- Worn right where it aches.
+
+Mono: MADE NEW
+
+- No wok and no fire. Nothing to warm.
+- Peel, press, and get on with your day.
+- One plaster, up to 24 hours.
 
 > *shown only when toggle `narrator` is on (now off):*
-> Eyebrow (mono): THE BRIDGE · 寻根 BACK TO THE ROOTS
->
-> H2: **Someone had to *carry it across.***
-> Lede: I was born in China and built my life in America. This is how the old secret came home with me.
->
-> Image alt: Dramatization with models: the founder, played by a model, sits across a table of dried herbs from an elder Miao herbalist as she shows him a root [labelled Dramatization · Models]
-> Caption: Back in Guizhou, learning the old way.
-> Image alt: A relief map of the Pacific: the mountains of Guizhou, China, on the left, the coast of California on the right, and the route between them [labelled Illustration]
-> **贵州** GUIZHOU
-> {founder_home_short}
-> - 01 · CHINA · Born in {founder_origin}.
->   - Image alt: Dramatization with models: a boy and his grandmother at a street stall of dried herbs in a small town in China [labelled Dramatization · Models]
-> - 02 · AMERICA · A life in {founder_home}, where a sore back meant another bottle of pills.
->   - Image alt: Dramatization with a model: the founder in a sunny California kitchen, one hand on his lower back, a pill bottle on the counter [labelled Dramatization · Model]
-> - 03 · GUIZHOU · Back to the Miao mountains, to find the old way.
->   - Image alt: Dramatization with a model seen from behind: a traveller with a canvas bag walks up stone steps into a Miao village at dawn [labelled Dramatization · Model]
-> - 04 · QIANDONGNAN · A maker who still keeps the eleven botanicals whole.
->   - Image alt: Dramatization with models, hands only: an elder Miao herbalist hands a Norolax plaster to younger hands, the old black paste beside them [labelled Dramatization · Models]
-> - 05 · HOME · The old secret, in a plaster you peel, press and wear for a day.
->   - Image alt: Dramatization with a model: the founder on his back porch at golden hour, holding a Norolax plaster with its liner half peeled [labelled Dramatization · Model]
->
 > Real photo of the founder
 >
 > Pull quote: "I did not change the secret. I changed how you wear it."
 > **{founder_name}** · Founder of Norolax
 >
-> The journey photos are dramatizations: the founder and the people in the story are played by models.
->
+The journey photos are dramatizations: the founder and the people in the story are played by models. The paintings in this step are illustrations.
+
 ---
 
 ## 9 · Clarify why other solutions fall short

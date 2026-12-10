@@ -74,11 +74,15 @@ Two families plus the Chinese faces, self-hosted (`tools/make_fonts.py` writes `
 | `mf-promise` | The round promise seal with 诺 (step 15) |
 | `mf-review` | Review cards with photos (step 18, real only) |
 | Pack cards (steps 5 and 16, synced) | White cards, radio + title + price; selected = celadon tint + indigo ring; flags are indigo pills |
-| Photo chip (`.ph__tag`) | Glass pill (white 90 percent, blur) with the honesty label: Model, Illustrative scene, Dramatization, Illustration |
+| Photo chip (`.ph__tag`) | Glass pill (white 90 percent, blur) with the honesty label: Model, Illustrative scene, Dramatization, Illustration (every painting, v5) |
 | Comparison grid (step 9) | White card, radius 24, the Norolax column in indigo with a celadon body; yes/no as filled circle icons (mask images, no emoji) |
 | Ingredient cards (step 10d) | White card: square still-life photo on top, Chinese name, English name, one line of meaning |
 | Big-number row (steps 10b, 13) | Fraunces numbers over a 1 px rule, a short Figtree caption under |
-| Timeline (step 8) | Gold dots on a thin gold line inside the deep band |
+| Timeline (step 8b) | Gold dots on a thin gold line inside the deep band; v5: eight stops, four per row on desktop, each with its own rule |
+| Saying (`.saying`, steps 6, 7, 8d, v5) | A classical line: the Chinese in a vertical column beside a hairline (brush for up to four characters; two columns of four in Noto Serif SC, `.saying__cn--pair`), the English in quotes in Fraunces 500, the attribution in Figtree under it |
+| Cause cards (step 7, v5) | White cards, two brush characters set vertically on the left (久坐, 寒湿, 劳损), an indigo caps label, the Neijing line in Fraunces, the everyday line in Figtree |
+| Herbal plate cards (step 8c, v5) | White card, the painted plate 4:5 on top, the Chinese name, the English name in Fraunces, a caps label, the sourced fact |
+| Old way, made new (step 8f, v5) | Two cards on the walnut band: KEPT FROM THE MASTERS as a translucent outline card with gold rings, MADE NEW as a white porcelain card with indigo dots |
 | Sticky bar | White glass bar, product name, price, cinnabar pill |
 
 ## Motion

@@ -9,15 +9,6 @@
     if section.settings.opt_founder_name == blank or section.settings.opt_founder_name contains '['
       assign tcm_founder_ok = false
     endif
-    if section.settings.opt_founder_origin == blank or section.settings.opt_founder_origin contains '['
-      assign tcm_founder_ok = false
-    endif
-    if section.settings.opt_founder_home == blank or section.settings.opt_founder_home contains '['
-      assign tcm_founder_ok = false
-    endif
-    if section.settings.opt_founder_home_short == blank or section.settings.opt_founder_home_short contains '['
-      assign tcm_founder_ok = false
-    endif
     if section.settings.founder_photo == blank
       assign tcm_founder_ok = false
     endif
@@ -27,52 +18,103 @@
 <section class="solution" data-section="08-solution-mechanism" id="secret">
 <div class="place">
 <figure class="place__ph">
-<img alt="A Miao village of dark wooden houses on stilts below misty karst peaks and rice terraces" decoding="async" height="900" loading="lazy" sizes="100vw" src="{{ 'tcm-photo-ch-village-1600.webp' | asset_url }}" srcset="{{ 'tcm-photo-ch-village-800.webp' | asset_url }} 800w, {{ 'tcm-photo-ch-village-1200.webp' | asset_url }} 1200w, {{ 'tcm-photo-ch-village-1600.webp' | asset_url }} 1600w" width="1600"/>
-<span class="ph__tag">{{ section.settings.t_896f584 }}</span>
+<img alt="A classical Chinese landscape painting: misty karst peaks, pines and a small village above a calm river" decoding="async" height="900" loading="lazy" sizes="100vw" src="{{ 'tcm-photo-pt-mountain-1600.webp' | asset_url }}" srcset="{{ 'tcm-photo-pt-mountain-800.webp' | asset_url }} 800w, {{ 'tcm-photo-pt-mountain-1200.webp' | asset_url }} 1200w, {{ 'tcm-photo-pt-mountain-1600.webp' | asset_url }} 1600w" width="1600"/>
+<span class="ph__tag">{{ section.settings.t_df33417 }}</span>
 </figure>
 <div class="place__txt">
 <div class="wrap">
 <p class="eyebrow eyebrow--light">{{ section.settings.t_3ccabf6 }}</p>
 <h2 class="h2">{{ section.settings.t_5bfd561 }}</h2>
-<p class="lede">{{ section.settings.t_7b99533 }}</p>
+<p class="lede">{{ section.settings.t_ef0cc8c }}</p>
 </div>
 </div>
 </div>
 <div class="band band--indigo age">
 <div class="wrap">
+<div class="age__head">
+<p class="eyebrow">{{ section.settings.t_7db573d }}</p>
+<h3 class="h2">{{ section.settings.t_5e1691c }}</h3>
+</div>
 <ol class="age__line">
-<li><b class="age__n">{{ section.settings.t_f4e798d }}</b><span class="mono age__k">{{ section.settings.t_481a9c6 }}</span><p>{{ section.settings.t_42c321c }}</p></li>
-<li><b class="age__n" lang="zh-Hans">祖传</b><span class="mono age__k">{{ section.settings.t_855f405 }}</span><p>{{ section.settings.t_d14e4bb }}</p></li>
+<li><b class="age__n">{{ section.settings.t_f4e798d }}</b><span class="mono age__k">{{ section.settings.t_dafa2b9 }}</span><p>{{ section.settings.t_42c321c }}</p></li>
+<li><b class="age__n">{{ section.settings.t_ccfe1ef }}</b><span class="mono age__k">{{ section.settings.t_ef69029 }}</span><p>{{ section.settings.t_649569f }}</p></li>
+<li><b class="age__n">{{ section.settings.t_01d7118 }}</b><span class="mono age__k">{{ section.settings.t_a93a54a }}</span><p>{{ section.settings.t_144ef02 }}</p></li>
+<li><b class="age__n" lang="zh-Hans">祖传</b><span class="mono age__k">{{ section.settings.t_855f405 }}</span><p>{{ section.settings.t_c2b6299 }}</p></li>
+<li><b class="age__n">{{ section.settings.t_83bd152 }}</b><span class="mono age__k">{{ section.settings.t_f4b6265 }}</span><p>{{ section.settings.t_d309611 }}</p></li>
 <li><b class="age__n">{{ section.settings.t_527dc68 }}</b><span class="mono age__k">{{ section.settings.t_8b475aa }}</span><p>{{ section.settings.t_1c6d45d }}</p></li>
 <li><b class="age__n">{{ section.settings.t_ab39c54 }}</b><span class="mono age__k">{{ section.settings.t_b9d9b31 }}</span><p>{{ section.settings.t_3ef0499 }}</p></li>
 <li class="age__now"><img alt="" height="44" loading="lazy" src="{{ 'tcm-logo-norolax-seal.svg' | asset_url }}" width="44"/><span class="mono age__k">{{ section.settings.t_7a46866 }}</span><p>{{ section.settings.t_a703a3a }}</p></li>
 </ol>
-<p class="src">{{ section.settings.t_9828b2d }}</p>
+<p class="src">{{ section.settings.t_32cd30f }}</p>
 </div>
 </div>
-<div class="band craft">
+<div class="band mount">
 <div class="wrap">
-<div class="craft__head">
-<p class="eyebrow">{{ section.settings.t_6c8dec9 }}</p>
-<h3 class="h2">{{ section.settings.t_6712fcb }}</h3>
+<div class="mount__top">
+<figure class="ph mount__ph">
+<img alt="A classical Chinese painting: a herb gatherer with a basket on his back climbs a cliff path above the clouds" decoding="async" height="900" loading="lazy" sizes="(min-width: 1024px) 600px, 100vw" src="{{ 'tcm-photo-pt-gather-1200.webp' | asset_url }}" srcset="{{ 'tcm-photo-pt-gather-480.webp' | asset_url }} 480w, {{ 'tcm-photo-pt-gather-800.webp' | asset_url }} 800w, {{ 'tcm-photo-pt-gather-1200.webp' | asset_url }} 1200w, {{ 'tcm-photo-pt-gather-1600.webp' | asset_url }} 1600w" width="1200"/>
+<span class="ph__tag">{{ section.settings.t_df33417_2 }}</span>
+</figure>
+<div class="mount__txt">
+<p class="eyebrow">{{ section.settings.t_41af37c }}</p>
+<h3 class="h2">{{ section.settings.t_272ef5f }}</h3>
+<p class="lede">{{ section.settings.t_9edf98a }}</p>
 </div>
+</div>
+<ul class="rares">
+<li class="rare">
+<figure class="ph"><img alt="A classical Chinese herbal plate: notoginseng, with its red berries, leaves and knobbly root" decoding="async" height="1067" loading="lazy" sizes="(min-width: 1024px) 380px, (min-width: 768px) 33vw, 100vw" src="{{ 'tcm-photo-pt-sanqi-800.webp' | asset_url }}" srcset="{{ 'tcm-photo-pt-sanqi-480.webp' | asset_url }} 480w, {{ 'tcm-photo-pt-sanqi-800.webp' | asset_url }} 800w, {{ 'tcm-photo-pt-sanqi-1200.webp' | asset_url }} 1200w" width="800"/><span class="ph__tag">{{ section.settings.t_df33417_3 }}</span></figure>
+<p class="rare__cn" lang="zh-Hans">三七</p>
+<h4 class="rare__en">{{ section.settings.t_c32a2e3 }}</h4>
+<p class="mono rare__k">{{ section.settings.t_200067e }}</p>
+<p class="rare__p">{{ section.settings.t_940ef44 }}</p>
+</li>
+<li class="rare">
+<figure class="ph"><img alt="A classical Chinese herbal plate: eucommia, with its leaves, winged seeds and a snapped piece of bark showing silver threads" decoding="async" height="1067" loading="lazy" sizes="(min-width: 1024px) 380px, (min-width: 768px) 33vw, 100vw" src="{{ 'tcm-photo-pt-duzhong-800.webp' | asset_url }}" srcset="{{ 'tcm-photo-pt-duzhong-480.webp' | asset_url }} 480w, {{ 'tcm-photo-pt-duzhong-800.webp' | asset_url }} 800w, {{ 'tcm-photo-pt-duzhong-1200.webp' | asset_url }} 1200w" width="800"/><span class="ph__tag">{{ section.settings.t_df33417_4 }}</span></figure>
+<p class="rare__cn" lang="zh-Hans">杜仲</p>
+<h4 class="rare__en">{{ section.settings.t_40342ca }}</h4>
+<p class="mono rare__k">{{ section.settings.t_31720a4 }}</p>
+<p class="rare__p">{{ section.settings.t_5a842e7 }}</p>
+</li>
+<li class="rare">
+<figure class="ph"><img alt="A classical Chinese herbal plate: a dragon's blood tree on a limestone rock, red resin weeping from its trunk" decoding="async" height="1067" loading="lazy" sizes="(min-width: 1024px) 380px, (min-width: 768px) 33vw, 100vw" src="{{ 'tcm-photo-pt-xuejie-800.webp' | asset_url }}" srcset="{{ 'tcm-photo-pt-xuejie-480.webp' | asset_url }} 480w, {{ 'tcm-photo-pt-xuejie-800.webp' | asset_url }} 800w, {{ 'tcm-photo-pt-xuejie-1200.webp' | asset_url }} 1200w" width="800"/><span class="ph__tag">{{ section.settings.t_df33417_5 }}</span></figure>
+<p class="rare__cn" lang="zh-Hans">血竭</p>
+<h4 class="rare__en">{{ section.settings.t_04912a4 }}</h4>
+<p class="mono rare__k">{{ section.settings.t_ba816f8 }}</p>
+<p class="rare__p">{{ section.settings.t_58c156c }}</p>
+</li>
+</ul>
+<p class="mount__end">{{ section.settings.t_d032753 }}</p>
+<p class="src">{{ section.settings.t_bff9752 }}</p>
+</div>
+</div>
+<div class="band band--deep master">
+<div class="wrap">
+<div class="master__top">
+<figure class="ph master__ph">
+<img alt="A classical Chinese painting: an old master holds up a root and guides the hand of a young apprentice beside baskets of herbs" decoding="async" height="900" loading="lazy" sizes="(min-width: 1024px) 860px, 100vw" src="{{ 'tcm-photo-pt-transmit-1600.webp' | asset_url }}" srcset="{{ 'tcm-photo-pt-transmit-800.webp' | asset_url }} 800w, {{ 'tcm-photo-pt-transmit-1200.webp' | asset_url }} 1200w, {{ 'tcm-photo-pt-transmit-1600.webp' | asset_url }} 1600w" width="1600"/>
+<span class="ph__tag">{{ section.settings.t_df33417_6 }}</span>
+</figure>
+<div class="master__txt">
+<div class="master__h">
+<p class="eyebrow">{{ section.settings.t_7f50675 }}</p>
+<h3 class="h2">{{ section.settings.t_35c95c3 }}</h3>
+</div>
+<div class="master__b">
+<p class="lede">{{ section.settings.t_31610ad }}</p>
+<p class="saying">{{ section.settings.t_052cac5 }}</p>
+</div>
+</div>
+</div>
+<p class="mono master__k">{{ section.settings.t_1603840 }}</p>
 <ol class="craft__grid">
-<li class="craft__i">
-<figure class="ph"><img alt="Models in an illustrative scene: an elderly Miao herbalist shows a root to a young apprentice beside trays of dried herbs" decoding="async" height="531" loading="lazy" sizes="(min-width: 1024px) 300px, (min-width: 768px) 50vw, 100vw" src="{{ 'tcm-photo-ch-elder-800.webp' | asset_url }}" srcset="{{ 'tcm-photo-ch-elder-480.webp' | asset_url }} 480w, {{ 'tcm-photo-ch-elder-800.webp' | asset_url }} 800w, {{ 'tcm-photo-ch-elder-1200.webp' | asset_url }} 1200w" width="800"/><span class="ph__tag">{{ section.settings.t_726767b }}</span></figure>
-<p>{{ section.settings.t_6e5561a }}</p>
+{%- for block in section.blocks -%}{%- if block.type == 'craft-i' %}<li class="craft__i" {{ block.shopify_attributes }}>
+<figure class="ph"><img alt="{{ block.settings.a_alt | escape }}" decoding="async" height="600" loading="lazy" sizes="(min-width: 1024px) 380px, (min-width: 768px) 33vw, 100vw" src="{% if block.settings.image %}{{ block.settings.image | image_url: width: 640 }}{% else %}{{ block.settings.img_asset | asset_url }}{% endif %}" width="800"/><span class="ph__tag">{{ block.settings.b001 }}</span></figure>
+<p>{{ block.settings.b002 }}</p>
 </li>
-<li class="craft__i">
-<figure class="ph"><img alt="Illustrative scene: weathered hands roll an iron grinder over dried bark and roots" decoding="async" height="600" loading="lazy" sizes="(min-width: 1024px) 300px, (min-width: 768px) 50vw, 100vw" src="{{ 'tcm-photo-ch-grind-800.webp' | asset_url }}" srcset="{{ 'tcm-photo-ch-grind-480.webp' | asset_url }} 480w, {{ 'tcm-photo-ch-grind-800.webp' | asset_url }} 800w, {{ 'tcm-photo-ch-grind-1200.webp' | asset_url }} 1200w" width="800"/><span class="ph__tag">{{ section.settings.t_896f584_2 }}</span></figure>
-<p>{{ section.settings.t_e6991b9 }}</p>
-</li>
-<li class="craft__i">
-<figure class="ph"><img alt="Illustrative scene: a dark herbal paste cooks down in an iron wok over a wood fire" decoding="async" height="600" loading="lazy" sizes="(min-width: 1024px) 300px, (min-width: 768px) 50vw, 100vw" src="{{ 'tcm-photo-ch-paste-800.webp' | asset_url }}" srcset="{{ 'tcm-photo-ch-paste-480.webp' | asset_url }} 480w, {{ 'tcm-photo-ch-paste-800.webp' | asset_url }} 800w, {{ 'tcm-photo-ch-paste-1200.webp' | asset_url }} 1200w" width="800"/><span class="ph__tag">{{ section.settings.t_896f584_3 }}</span></figure>
-<p>{{ section.settings.t_c636781 }}</p>
-</li>
-<li class="craft__i">
-<figure class="ph"><img alt="Models in an illustrative scene: an elderly Miao healer presses a herbal plaster onto a farmer's lower back" decoding="async" height="531" loading="lazy" sizes="(min-width: 1024px) 300px, (min-width: 768px) 50vw, 100vw" src="{{ 'tcm-photo-ch-compress-800.webp' | asset_url }}" srcset="{{ 'tcm-photo-ch-compress-480.webp' | asset_url }} 480w, {{ 'tcm-photo-ch-compress-800.webp' | asset_url }} 800w, {{ 'tcm-photo-ch-compress-1200.webp' | asset_url }} 1200w" width="800"/><span class="ph__tag">{{ section.settings.t_726767b_2 }}</span></figure>
-<p>{{ section.settings.t_6ac3e94 }}</p>
-</li>
+{% endif -%}{%- endfor -%}
+
+
 </ol>
 </div>
 </div>
@@ -86,15 +128,12 @@
 </ul>
 </div>
 </div>
-
-  
-  {% if tcm_founder_ok %}
-  <div class="band band--walnut bridge" data-stepmark="8 · The hero: the founder's journey" id="founder">
+<div class="band band--walnut bridge" data-stepmark="8 · The hero: the founder's journey" id="founder">
 <div class="wrap">
 <div class="bridge__intro">
-<p class="eyebrow">{{ section.settings.t_cfef299 }}</p>
+<p class="eyebrow">{{ section.settings.t_b025b0a }}</p>
 <h3 class="h2">{{ section.settings.t_e7d6e98 }}</h3>
-<p class="lede">{{ section.settings.t_4830489 }}</p>
+<p class="lede">{{ section.settings.t_8988bae }}</p>
 </div>
 <figure class="ph bridge__hero">
 <img alt="Dramatization with models: the founder, played by a model, sits across a table of dried herbs from an elder Miao herbalist as she shows him a root" decoding="async" height="900" loading="lazy" sizes="(min-width: 1280px) 1200px, 100vw" src="{{ 'tcm-photo-fd-hero-elder-1600.webp' | asset_url }}" srcset="{{ 'tcm-photo-fd-hero-elder-800.webp' | asset_url }} 800w, {{ 'tcm-photo-fd-hero-elder-1200.webp' | asset_url }} 1200w, {{ 'tcm-photo-fd-hero-elder-1600.webp' | asset_url }} 1600w" width="1600"/>
@@ -105,17 +144,42 @@
 <img alt="A relief map of the Pacific: the mountains of Guizhou, China, on the left, the coast of California on the right, and the route between them" decoding="async" height="686" loading="lazy" sizes="(min-width: 1280px) 1200px, 100vw" src="{{ 'tcm-photo-fd-route-map-1600.webp' | asset_url }}" srcset="{{ 'tcm-photo-fd-route-map-800.webp' | asset_url }} 800w, {{ 'tcm-photo-fd-route-map-1200.webp' | asset_url }} 1200w, {{ 'tcm-photo-fd-route-map-1600.webp' | asset_url }} 1600w" width="1600"/>
 <svg aria-hidden="true" class="bridge__route" preserveAspectRatio="none" viewBox="0 0 1000 429"><path d="M96 211C300 30 660 25 864 191"></path></svg>
 <span class="bridge__pin bridge__pin--cn"><i></i><span class="bridge__lab"><b lang="zh-Hans">贵州</b> {{ section.settings.t_830ad7d }}</span></span>
-<span class="bridge__pin bridge__pin--us"><i></i><span class="bridge__lab">{{ section.settings.opt_founder_home_short }}</span></span>
-<span class="ph__tag">{{ section.settings.t_df33417 }}</span>
+<span class="bridge__pin bridge__pin--us"><i></i><span class="bridge__lab">{{ section.settings.t_7e9c35f }}</span></span>
+<span class="ph__tag">{{ section.settings.t_df33417_7 }}</span>
 </figure>
 <ol class="bridge__steps">
-<li><figure class="ph"><img alt="Dramatization with models: a boy and his grandmother at a street stall of dried herbs in a small town in China" decoding="async" height="1067" loading="lazy" sizes="(min-width: 1024px) 230px, 50vw" src="{{ 'tcm-photo-fd-young-800.webp' | asset_url }}" srcset="{{ 'tcm-photo-fd-young-480.webp' | asset_url }} 480w, {{ 'tcm-photo-fd-young-800.webp' | asset_url }} 800w" width="800"/><span class="ph__tag">{{ section.settings.t_ca2baa3_2 }}</span></figure><span class="mono">{{ section.settings.t_22b0db5 }}</span><p>{{ section.settings.t_a214203 }} {{ section.settings.opt_founder_origin }}.</p></li>
-<li><figure class="ph"><img alt="Dramatization with a model: the founder in a sunny California kitchen, one hand on his lower back, a pill bottle on the counter" decoding="async" height="1067" loading="lazy" sizes="(min-width: 1024px) 230px, 50vw" src="{{ 'tcm-photo-fd-california-800.webp' | asset_url }}" srcset="{{ 'tcm-photo-fd-california-480.webp' | asset_url }} 480w, {{ 'tcm-photo-fd-california-800.webp' | asset_url }} 800w" width="800"/><span class="ph__tag">{{ section.settings.t_0d12f40 }}</span></figure><span class="mono">{{ section.settings.t_d1ecd15 }}</span><p>{{ section.settings.t_d51fa3f }} {{ section.settings.opt_founder_home }}{{ section.settings.t_3f9564e }}</p></li>
-<li><figure class="ph bridge__ph--journey"><img alt="Dramatization with a model seen from behind: a traveller with a canvas bag walks up stone steps into a Miao village at dawn" decoding="async" height="531" loading="lazy" sizes="(min-width: 1024px) 230px, 50vw" src="{{ 'tcm-photo-fd-journey-800.webp' | asset_url }}" srcset="{{ 'tcm-photo-fd-journey-480.webp' | asset_url }} 480w, {{ 'tcm-photo-fd-journey-800.webp' | asset_url }} 800w" width="800"/><span class="ph__tag">{{ section.settings.t_0d12f40_2 }}</span></figure><span class="mono">{{ section.settings.t_c80497c }}</span><p>{{ section.settings.t_57fbaf3 }}</p></li>
+<li><figure class="ph"><img alt="Dramatization with models: a boy and his grandmother at a street stall of dried herbs in a small town in China" decoding="async" height="1067" loading="lazy" sizes="(min-width: 1024px) 230px, 50vw" src="{{ 'tcm-photo-fd-young-800.webp' | asset_url }}" srcset="{{ 'tcm-photo-fd-young-480.webp' | asset_url }} 480w, {{ 'tcm-photo-fd-young-800.webp' | asset_url }} 800w" width="800"/><span class="ph__tag">{{ section.settings.t_ca2baa3_2 }}</span></figure><span class="mono">{{ section.settings.t_22b0db5 }}</span><p>{{ section.settings.t_a0a00fa }}</p></li>
+<li><figure class="ph"><img alt="Dramatization with a model: the founder in a sunny California kitchen, one hand on his lower back, a pill bottle on the counter" decoding="async" height="1067" loading="lazy" sizes="(min-width: 1024px) 230px, 50vw" src="{{ 'tcm-photo-fd-california-800.webp' | asset_url }}" srcset="{{ 'tcm-photo-fd-california-480.webp' | asset_url }} 480w, {{ 'tcm-photo-fd-california-800.webp' | asset_url }} 800w" width="800"/><span class="ph__tag">{{ section.settings.t_0d12f40 }}</span></figure><span class="mono">{{ section.settings.t_1cca8a8 }}</span><p>{{ section.settings.t_df0a433 }}</p></li>
+<li><figure class="ph bridge__ph--journey"><img alt="Dramatization with a model seen from behind: a traveller with a canvas bag walks up stone steps into a Miao village at dawn" decoding="async" height="531" loading="lazy" sizes="(min-width: 1024px) 230px, 50vw" src="{{ 'tcm-photo-fd-journey-800.webp' | asset_url }}" srcset="{{ 'tcm-photo-fd-journey-480.webp' | asset_url }} 480w, {{ 'tcm-photo-fd-journey-800.webp' | asset_url }} 800w" width="800"/><span class="ph__tag">{{ section.settings.t_0d12f40_2 }}</span></figure><span class="mono">{{ section.settings.t_c80497c }}</span><p>{{ section.settings.t_7bae3f0 }}</p></li>
 <li><figure class="ph"><img alt="Dramatization with models, hands only: an elder Miao herbalist hands a Norolax plaster to younger hands, the old black paste beside them" decoding="async" height="531" loading="lazy" sizes="(min-width: 1024px) 230px, 50vw" src="{{ 'tcm-photo-fd-handover-800.webp' | asset_url }}" srcset="{{ 'tcm-photo-fd-handover-480.webp' | asset_url }} 480w, {{ 'tcm-photo-fd-handover-800.webp' | asset_url }} 800w" width="800"/><span class="ph__tag">{{ section.settings.t_ca2baa3_3 }}</span></figure><span class="mono">{{ section.settings.t_84f9b63 }}</span><p>{{ section.settings.t_86221a1 }}</p></li>
 <li><figure class="ph"><img alt="Dramatization with a model: the founder on his back porch at golden hour, holding a Norolax plaster with its liner half peeled" decoding="async" height="531" loading="lazy" sizes="(min-width: 1024px) 230px, 100vw" src="{{ 'tcm-photo-fd-home-800.webp' | asset_url }}" srcset="{{ 'tcm-photo-fd-home-480.webp' | asset_url }} 480w, {{ 'tcm-photo-fd-home-800.webp' | asset_url }} 800w, {{ 'tcm-photo-fd-home-1200.webp' | asset_url }} 1200w" width="800"/><span class="ph__tag">{{ section.settings.t_0d12f40_3 }}</span></figure><span class="mono">{{ section.settings.t_f5ba536 }}</span><p>{{ section.settings.t_89be0e6 }}</p></li>
 </ol>
-<div class="bridge__sign">
+<div class="turn">
+<h4 class="h3 turn__h">{{ section.settings.t_f64304a }}</h4>
+<div class="turn__cols">
+<div class="turn__col">
+<p class="mono turn__k">{{ section.settings.t_29e5e5d }}</p>
+<ul class="turn__list">
+{%- for block in section.blocks -%}{%- if block.type == 'turn-li' %}<li {{ block.shopify_attributes }}>{{ block.settings.b001 }}</li>
+{% endif -%}{%- endfor -%}
+
+
+</ul>
+</div>
+<div class="turn__col turn__col--new">
+<p class="mono turn__k">{{ section.settings.t_5aea238 }}</p>
+<ul class="turn__list">
+{%- for block in section.blocks -%}{%- if block.type == 'turn-li-2' %}<li {{ block.shopify_attributes }}>{{ block.settings.b001 }}</li>
+{% endif -%}{%- endfor -%}
+
+
+</ul>
+</div>
+</div>
+</div>
+
+      {% if tcm_founder_ok %}
+      <div class="bridge__sign">
 <figure class="bridge__me">
           {% if section.settings.founder_photo != blank %}{{ section.settings.founder_photo | image_url: width: 1000 | image_tag: loading: 'lazy', widths: '400, 700, 1000', sizes: '(min-width: 768px) 420px, 100vw', alt: 'The founder of Norolax' }}{% else %}<div class="bridge__empty"><img alt="" height="56" loading="lazy" src="{{ 'tcm-logo-norolax-seal.svg' | asset_url }}" width="56"/><span class="mono">{{ section.settings.t_40b81fc }}</span></div>{% endif %}
         </figure>
@@ -124,10 +188,10 @@
 <p class="bridge__by"><b>{{ section.settings.opt_founder_name }}</b><span class="mono">{{ section.settings.t_bc2e745 }}</span></p>
 </div>
 </div>
-<p class="bridge__note">{{ section.settings.t_562fc7d }}</p>
+      {% endif %}
+      <p class="bridge__note">{{ section.settings.t_5b2dedb }}</p>
 </div>
 </div>
-  {% endif %}
 </section>
 
 {% schema %}
@@ -139,38 +203,20 @@
   {
    "type": "checkbox",
    "id": "show_narrator",
-   "label": "Show 8e: the founder chapter (real only)",
+   "label": "Show 8f: the founder's signature (real only)",
    "default": false,
-   "info": "The store shows it only once every founder field below is filled in without [brackets] and a real photo is chosen. The theme editor shows it as soon as this is on, so it can be filled in."
+   "info": "His real name, his real photo and his own words. The store shows it only once the name below is filled in without [brackets] and a real photo is chosen. The theme editor shows it as soon as this is on, so it can be filled in."
   },
   {
    "type": "header",
-   "content": "8e · The founder (real facts only)",
-   "info": "Each fact is the founder's own, confirmed by them. [Brackets] mean not confirmed yet."
+   "content": "8f · The founder's signature (real only)",
+   "info": "His own name, confirmed by him. [Brackets] mean not confirmed yet."
   },
   {
    "type": "text",
    "id": "opt_founder_name",
    "label": "Founder's name (as they sign it)",
    "default": "[Founder's name]"
-  },
-  {
-   "type": "text",
-   "id": "opt_founder_origin",
-   "label": "Born in (hometown, China)",
-   "default": "[hometown], China"
-  },
-  {
-   "type": "text",
-   "id": "opt_founder_home",
-   "label": "Lives in (city, state)",
-   "default": "[city], California"
-  },
-  {
-   "type": "text",
-   "id": "opt_founder_home_short",
-   "label": "Map pin (state or city, capitals)",
-   "default": "[CALIFORNIA]"
   },
   {
    "type": "image_picker",
@@ -183,9 +229,9 @@
   },
   {
    "type": "text",
-   "id": "t_896f584",
-   "label": "Illustrative scene",
-   "default": "Illustrative scene"
+   "id": "t_df33417",
+   "label": "Illustration",
+   "default": "Illustration"
   },
   {
    "type": "html",
@@ -200,10 +246,22 @@
    "default": "The secret they never <em>wrote down.</em>"
   },
   {
-   "type": "text",
-   "id": "t_7b99533",
-   "label": "In the mountains of Guizhou, Miao healers treated ac…",
-   "default": "In the mountains of Guizhou, Miao healers treated aches from the outside, and passed the know-how down by memory."
+   "type": "textarea",
+   "id": "t_ef0cc8c",
+   "label": "High in the mountains of Guizhou, Miao healers treat…",
+   "default": "High in the mountains of Guizhou, Miao healers treated aches from the outside, right on the spot. They never wrote it down. They handed it on, by memory, for generations."
+  },
+  {
+   "type": "html",
+   "id": "t_7db573d",
+   "label": "THE HISTORY · 源远流长",
+   "default": "THE HISTORY · <span lang=\"zh-Hans\">源远流长</span>"
+  },
+  {
+   "type": "inline_richtext",
+   "id": "t_5e1691c",
+   "label": "Older than any pill in your cabinet.",
+   "default": "Older than any pill <em>in your cabinet.</em>"
   },
   {
    "type": "text",
@@ -213,9 +271,9 @@
   },
   {
    "type": "text",
-   "id": "t_481a9c6",
-   "label": "YEARS",
-   "default": "YEARS"
+   "id": "t_dafa2b9",
+   "label": "YEARS · MIAO MEDICINE",
+   "default": "YEARS · MIAO MEDICINE"
   },
   {
    "type": "text",
@@ -225,15 +283,69 @@
   },
   {
    "type": "text",
+   "id": "t_ccfe1ef",
+   "label": "2,000+",
+   "default": "2,000+"
+  },
+  {
+   "type": "text",
+   "id": "t_ef69029",
+   "label": "YEARS · THE CLASSIC",
+   "default": "YEARS · THE CLASSIC"
+  },
+  {
+   "type": "text",
+   "id": "t_649569f",
+   "label": "The Huangdi Neijing, the root text of Chinese medici…",
+   "default": "The Huangdi Neijing, the root text of Chinese medicine, sees the body as one whole. UNESCO keeps it on its Memory of the World register."
+  },
+  {
+   "type": "text",
+   "id": "t_01d7118",
+   "label": "168 BCE",
+   "default": "168 BCE"
+  },
+  {
+   "type": "text",
+   "id": "t_a93a54a",
+   "label": "ON SILK",
+   "default": "ON SILK"
+  },
+  {
+   "type": "text",
+   "id": "t_144ef02",
+   "label": "A silk scroll from a tomb sealed at Mawangdui lists …",
+   "default": "A silk scroll from a tomb sealed at Mawangdui lists more than 250 remedies, some of them laid on the body."
+  },
+  {
+   "type": "text",
    "id": "t_855f405",
    "label": "BY MEMORY",
    "default": "BY MEMORY"
   },
   {
    "type": "text",
-   "id": "t_d14e4bb",
-   "label": "No books. Passed down in families, and from master t…",
-   "default": "No books. Passed down in families, and from master to apprentice."
+   "id": "t_c2b6299",
+   "label": "With their old script long lost, the Miao handed the…",
+   "default": "With their old script long lost, the Miao handed their medicine down by word of mouth, in families and from master to apprentice."
+  },
+  {
+   "type": "text",
+   "id": "t_83bd152",
+   "label": "1864",
+   "default": "1864"
+  },
+  {
+   "type": "text",
+   "id": "t_f4b6265",
+   "label": "THE OUTSIDE WAY",
+   "default": "THE OUTSIDE WAY"
+  },
+  {
+   "type": "text",
+   "id": "t_d309611",
+   "label": "Wu Shiji prints his book on outside treatment: it re…",
+   "default": "Wu Shiji prints his book on outside treatment: it rests on the same principles as medicine you swallow. Only the method differs."
   },
   {
    "type": "text",
@@ -284,70 +396,154 @@
    "default": "The formula, kept whole, in a modern plaster made in Qiandongnan."
   },
   {
-   "type": "textarea",
-   "id": "t_9828b2d",
-   "label": "Sources: China Daily (11 Apr 2025); China's national…",
-   "default": "Sources: China Daily (11 Apr 2025); China's national intangible cultural heritage register, item Ⅸ-15; Law of the PRC on Traditional Chinese Medicine (2016)."
+   "type": "html",
+   "id": "t_32cd30f",
+   "label": "Sources: China Daily (11 Apr 2025); UNESCO Memory of…",
+   "default": "Sources: China Daily (11 Apr 2025); UNESCO Memory of the World register (Huang Di Nei Jing); the Mawangdui medical manuscripts (Wushi'er Bingfang); Wu Shiji, <span lang=\"zh-Hans\">理瀹骈文</span> (1864); China's national intangible cultural heritage register, item Ⅸ-15; Law of the PRC on Traditional Chinese Medicine (2016)."
   },
   {
    "type": "text",
-   "id": "t_6c8dec9",
-   "label": "THE OLD WAY, BY HAND",
-   "default": "THE OLD WAY, BY HAND"
+   "id": "t_df33417_2",
+   "label": "Illustration",
+   "default": "Illustration"
+  },
+  {
+   "type": "html",
+   "id": "t_41af37c",
+   "label": "FROM THE MOUNTAIN · 山中采药",
+   "default": "FROM THE MOUNTAIN · <span lang=\"zh-Hans\">山中采药</span>"
   },
   {
    "type": "inline_richtext",
-   "id": "t_6712fcb",
-   "label": "How the healers did it",
-   "default": "How the healers <em>did it</em>"
+   "id": "t_272ef5f",
+   "label": "Some of the eleven take years to reach.",
+   "default": "Some of the eleven <em>take years to reach.</em>"
+  },
+  {
+   "type": "textarea",
+   "id": "t_9edf98a",
+   "label": "The old healers climbed for their herbs: roots on sh…",
+   "default": "The old healers climbed for their herbs: roots on shaded slopes, bark from old trees, resin from the cliffs. Three of the eleven still cannot be hurried."
   },
   {
    "type": "text",
-   "id": "t_726767b",
-   "label": "Illustrative scene · Models",
-   "default": "Illustrative scene · Models"
-  },
-  {
-   "type": "html",
-   "id": "t_6e5561a",
-   "label": "一Know the herbs. Taught by an elder, never from a bo…",
-   "default": "<i aria-hidden=\"true\" lang=\"zh-Hans\">一</i><span><b>Know the herbs.</b> Taught by an elder, never from a book.</span>"
+   "id": "t_df33417_3",
+   "label": "Illustration",
+   "default": "Illustration"
   },
   {
    "type": "text",
-   "id": "t_896f584_2",
-   "label": "Illustrative scene",
-   "default": "Illustrative scene"
-  },
-  {
-   "type": "html",
-   "id": "t_e6991b9",
-   "label": "二Grind by hand. Roots, bark and vines from the mount…",
-   "default": "<i aria-hidden=\"true\" lang=\"zh-Hans\">二</i><span><b>Grind by hand.</b> Roots, bark and vines from the mountain.</span>"
+   "id": "t_c32a2e3",
+   "label": "Notoginseng",
+   "default": "Notoginseng"
   },
   {
    "type": "text",
-   "id": "t_896f584_3",
-   "label": "Illustrative scene",
-   "default": "Illustrative scene"
+   "id": "t_200067e",
+   "label": "THREE YEARS IN THE GROUND",
+   "default": "THREE YEARS IN THE GROUND"
   },
   {
-   "type": "html",
-   "id": "t_c636781",
-   "label": "三Cook it down. To a black paste, in an iron wok.",
-   "default": "<i aria-hidden=\"true\" lang=\"zh-Hans\">三</i><span><b>Cook it down.</b> To a black paste, in an iron wok.</span>"
+   "type": "textarea",
+   "id": "t_940ef44",
+   "label": "Grown in shade on the high slopes of Wenshan, Yunnan…",
+   "default": "Grown in shade on the high slopes of Wenshan, Yunnan, 1,500 to 1,800 metres up. The root is dug after about three years, and the field then rests for years before it is planted again."
   },
   {
    "type": "text",
-   "id": "t_726767b_2",
-   "label": "Illustrative scene · Models",
-   "default": "Illustrative scene · Models"
+   "id": "t_df33417_4",
+   "label": "Illustration",
+   "default": "Illustration"
+  },
+  {
+   "type": "text",
+   "id": "t_40342ca",
+   "label": "Eucommia bark",
+   "default": "Eucommia bark"
+  },
+  {
+   "type": "text",
+   "id": "t_31720a4",
+   "label": "BARK FROM OLD TREES",
+   "default": "BARK FROM OLD TREES"
+  },
+  {
+   "type": "textarea",
+   "id": "t_5a842e7",
+   "label": "The only living species of its family. The bark is p…",
+   "default": "The only living species of its family. The bark is peeled from trees ten to twenty years old. Snap it, and silver threads stretch between the halves."
+  },
+  {
+   "type": "text",
+   "id": "t_df33417_5",
+   "label": "Illustration",
+   "default": "Illustration"
+  },
+  {
+   "type": "text",
+   "id": "t_04912a4",
+   "label": "Dragon's blood",
+   "default": "Dragon's blood"
+  },
+  {
+   "type": "text",
+   "id": "t_ba816f8",
+   "label": "RESIN FROM THE CLIFFS",
+   "default": "RESIN FROM THE CLIFFS"
+  },
+  {
+   "type": "textarea",
+   "id": "t_58c156c",
+   "label": "From a slow-growing tree on sunny limestone cliffs, …",
+   "default": "From a slow-growing tree on sunny limestone cliffs, 1,300 to 1,700 metres up, in Yunnan and Guangxi. The red resin forms only where the tree is wounded. In the wild, the tree is protected in China."
+  },
+  {
+   "type": "inline_richtext",
+   "id": "t_d032753",
+   "label": "The secret was never one rare herb. It is all eleven…",
+   "default": "<b>The secret was never one rare herb.</b> It is all eleven, kept together. Every one is printed on the box."
+  },
+  {
+   "type": "textarea",
+   "id": "t_bff9752",
+   "label": "Sources: field studies of notoginseng in Wenshan (Pu…",
+   "default": "Sources: field studies of notoginseng in Wenshan (PubMed Central PMC9476719, PMC7584786); the Arnold Arboretum of Harvard University on eucommia; botanical studies of Dracaena cochinchinensis (PubMed Central PMC6270834; Forests, 2020)."
+  },
+  {
+   "type": "text",
+   "id": "t_df33417_6",
+   "label": "Illustration",
+   "default": "Illustration"
   },
   {
    "type": "html",
-   "id": "t_6ac3e94",
-   "label": "四Press it on the ache. Spread on cloth, worn on the …",
-   "default": "<i aria-hidden=\"true\" lang=\"zh-Hans\">四</i><span><b>Press it on the ache.</b> Spread on cloth, worn on the spot.</span>"
+   "id": "t_7f50675",
+   "label": "MASTER TO APPRENTICE · 师徒相传",
+   "default": "MASTER TO APPRENTICE · <span lang=\"zh-Hans\">师徒相传</span>"
+  },
+  {
+   "type": "inline_richtext",
+   "id": "t_35c95c3",
+   "label": "Never written down. Handed down.",
+   "default": "Never written down. <em>Handed down.</em>"
+  },
+  {
+   "type": "textarea",
+   "id": "t_31610ad",
+   "label": "An apprentice learned at the master's side: which ro…",
+   "default": "An apprentice learned at the master's side: which root, which bark, how much, how long on the fire. In Leishan, one Miao family of healers has kept its practice for nine generations."
+  },
+  {
+   "type": "html",
+   "id": "t_052cac5",
+   "label": "千年苗医万年苗药\"A thousand years of Miao healers, ten thous…",
+   "default": "<span class=\"saying__cn saying__cn--pair\" lang=\"zh-Hans\">千年苗医<br/>万年苗药</span><span><b>\"A thousand years of Miao healers, ten thousand years of Miao medicine.\"</b> A Miao saying.</span>"
+  },
+  {
+   "type": "text",
+   "id": "t_1603840",
+   "label": "WHAT THE MASTER TEACHES",
+   "default": "WHAT THE MASTER TEACHES"
   },
   {
    "type": "html",
@@ -393,9 +589,9 @@
   },
   {
    "type": "html",
-   "id": "t_cfef299",
-   "label": "THE BRIDGE · 寻根 BACK TO THE ROOTS",
-   "default": "THE BRIDGE · <span lang=\"zh-Hans\">寻根</span> BACK TO THE ROOTS"
+   "id": "t_b025b0a",
+   "label": "THE HERO · 寻根 BACK TO THE ROOTS",
+   "default": "THE HERO · <span lang=\"zh-Hans\">寻根</span> BACK TO THE ROOTS"
   },
   {
    "type": "inline_richtext",
@@ -404,10 +600,10 @@
    "default": "Someone had to <em>carry it across.</em>"
   },
   {
-   "type": "text",
-   "id": "t_4830489",
-   "label": "I was born in China and built my life in America. Th…",
-   "default": "I was born in China and built my life in America. This is how the old secret came home with me."
+   "type": "textarea",
+   "id": "t_8988bae",
+   "label": "Our founder was born in China and built his life in …",
+   "default": "Our founder was born in China and built his life in California. He went back to the Miao mountains to learn the old way from the masters, and to bring it back."
   },
   {
    "type": "text",
@@ -429,7 +625,13 @@
   },
   {
    "type": "text",
-   "id": "t_df33417",
+   "id": "t_7e9c35f",
+   "label": "CALIFORNIA",
+   "default": "CALIFORNIA"
+  },
+  {
+   "type": "text",
+   "id": "t_df33417_7",
    "label": "Illustration",
    "default": "Illustration"
   },
@@ -447,9 +649,9 @@
   },
   {
    "type": "text",
-   "id": "t_a214203",
-   "label": "Born in",
-   "default": "Born in"
+   "id": "t_a0a00fa",
+   "label": "Born in China.",
+   "default": "Born in China."
   },
   {
    "type": "text",
@@ -459,21 +661,15 @@
   },
   {
    "type": "text",
-   "id": "t_d1ecd15",
-   "label": "02 · AMERICA",
-   "default": "02 · AMERICA"
+   "id": "t_1cca8a8",
+   "label": "02 · CALIFORNIA",
+   "default": "02 · CALIFORNIA"
   },
   {
    "type": "text",
-   "id": "t_d51fa3f",
-   "label": "A life in",
-   "default": "A life in"
-  },
-  {
-   "type": "text",
-   "id": "t_3f9564e",
-   "label": ", where a sore back meant another bottle of pills.",
-   "default": ", where a sore back meant another bottle of pills."
+   "id": "t_df0a433",
+   "label": "A life in California, where a sore back meant anothe…",
+   "default": "A life in California, where a sore back meant another bottle of pills."
   },
   {
    "type": "text",
@@ -489,9 +685,9 @@
   },
   {
    "type": "text",
-   "id": "t_57fbaf3",
-   "label": "Back to the Miao mountains, to find the old way.",
-   "default": "Back to the Miao mountains, to find the old way."
+   "id": "t_7bae3f0",
+   "label": "Back to the Miao mountains, to learn the old way fro…",
+   "default": "Back to the Miao mountains, to learn the old way from the masters."
   },
   {
    "type": "text",
@@ -530,6 +726,24 @@
    "default": "The old secret, in a plaster you peel, press and wear for a day."
   },
   {
+   "type": "inline_richtext",
+   "id": "t_f64304a",
+   "label": "The old way, made new.",
+   "default": "The old way, <em>made new.</em>"
+  },
+  {
+   "type": "text",
+   "id": "t_29e5e5d",
+   "label": "KEPT FROM THE MASTERS",
+   "default": "KEPT FROM THE MASTERS"
+  },
+  {
+   "type": "text",
+   "id": "t_5aea238",
+   "label": "MADE NEW",
+   "default": "MADE NEW"
+  },
+  {
    "type": "text",
    "id": "t_40b81fc",
    "label": "Real photo of the founder",
@@ -548,11 +762,73 @@
    "default": "Founder of Norolax"
   },
   {
-   "type": "text",
-   "id": "t_562fc7d",
+   "type": "textarea",
+   "id": "t_5b2dedb",
    "label": "The journey photos are dramatizations: the founder a…",
-   "default": "The journey photos are dramatizations: the founder and the people in the story are played by models."
+   "default": "The journey photos are dramatizations: the founder and the people in the story are played by models. The paintings in this step are illustrations."
   }
- ]
+ ],
+ "blocks": [
+  {
+   "type": "craft-i",
+   "name": "Craft i",
+   "settings": [
+    {
+     "type": "text",
+     "id": "b001",
+     "label": "Illustration",
+     "default": "Illustration"
+    },
+    {
+     "type": "html",
+     "id": "b002",
+     "label": "一Grind by hand. Roots, bark and vines from the mount…",
+     "default": "<i aria-hidden=\"true\" lang=\"zh-Hans\">一</i><span><b>Grind by hand.</b> Roots, bark and vines from the mountain.</span>"
+    },
+    {
+     "type": "text",
+     "id": "img_asset",
+     "label": "Engraving file (theme asset)",
+     "default": "tcm-photo-pt-grind-800.webp"
+    },
+    {
+     "type": "image_picker",
+     "id": "image",
+     "label": "Replace with a photo"
+    },
+    {
+     "type": "text",
+     "id": "a_alt",
+     "label": "Alt",
+     "default": "A classical Chinese painting: an old healer rolls an iron grinding wheel over dried roots and bark"
+    }
+   ]
+  },
+  {
+   "type": "turn-li",
+   "name": "Turn li",
+   "settings": [
+    {
+     "type": "text",
+     "id": "b001",
+     "label": "All eleven botanicals, together.",
+     "default": "All eleven botanicals, together."
+    }
+   ]
+  },
+  {
+   "type": "turn-li-2",
+   "name": "Turn li 2",
+   "settings": [
+    {
+     "type": "text",
+     "id": "b001",
+     "label": "No wok and no fire. Nothing to warm.",
+     "default": "No wok and no fire. Nothing to warm."
+    }
+   ]
+  }
+ ],
+ "max_blocks": 50
 }
 {% endschema %}

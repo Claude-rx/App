@@ -1,5 +1,5 @@
 {
-  "_note": "Product photography for the page, made with Kie.ai (GPT Image 2.5) from the real Norolax Contour patch photos as references, on Zed's instruction (8 Dec 2026). The patches match the real product; the people are AI models and carry a visible \"Model\" label wherever they appear. Replace any of these with real photography when it exists (docs/06 shot list): same name, run tools/make_photos.py. v3 (9 Dec 2026) adds the ch-* heritage scenes (Miao village, herbalist and apprentice, grinding, cooking the paste, the compress, a channel chart) and the nx-* story shots (problem, before, after, dream, peel, wear). kind: product, model (label \"Model\"), scene (label \"Illustrative scene\", plus \"models\" when people show), illustration (label \"Illustration\"). None of the ch-* people are real healers: they are never named or quoted. The founder chapter (step 8e, 10 Dec 2026) adds fd-route-map (a map of the Pacific, no text: the place labels are HTML), fd-journey and fd-handover. Those two are dramatizations of the founder's journey with models (back view and hands only). On Zed's request to see the hero (10 Dec 2026) the journey is also played by a model with his face visible: fd-hero-elder, fd-young, fd-california and fd-home, the same man throughout (fd-hero-elder is the face reference). He is never dressed or titled as a doctor, and the chapter says the photos are dramatizations played by models. The founder's portrait in the signature stays a real photo or nothing, never generated and carry \"Dramatization · Model(s)\". kind: dramatization (label \"Dramatization\", plus \"Model\" or \"Models\"). The founder's own portrait is never generated: it is a real photo or nothing. v4 (10 Dec 2026, the IM8-inspired redesign) retires the engravings from the page: the eleven ingredients (ing-*), the five things people try in step 9 (obj-*) and the letter in step 20 (care-letter) are now still-life photos, and the channel chart (ch-chart) and the route map (fd-route-map) were remade in the same porcelain and indigo look under the same names. kind: still (an object or an ingredient, no person, no label, like nx-herbs-flatlay). The engravings stay in assets/ for print and social use.",
+  "_note": "Product photography for the page, made with Kie.ai (GPT Image 2.5) from the real Norolax Contour patch photos as references, on Zed's instruction (8 Dec 2026). The patches match the real product; the people are AI models and carry a visible \"Model\" label wherever they appear. Replace any of these with real photography when it exists (docs/06 shot list): same name, run tools/make_photos.py. v3 (9 Dec 2026) adds the ch-* heritage scenes (Miao village, herbalist and apprentice, grinding, cooking the paste, the compress, a channel chart) and the nx-* story shots (problem, before, after, dream, peel, wear). kind: product, model (label \"Model\"), scene (label \"Illustrative scene\", plus \"models\" when people show), illustration (label \"Illustration\"). None of the ch-* people are real healers: they are never named or quoted. The founder chapter (step 8e, 10 Dec 2026) adds fd-route-map (a map of the Pacific, no text: the place labels are HTML), fd-journey and fd-handover. Those two are dramatizations of the founder's journey with models (back view and hands only). On Zed's request to see the hero (10 Dec 2026) the journey is also played by a model with his face visible: fd-hero-elder, fd-young, fd-california and fd-home, the same man throughout (fd-hero-elder is the face reference). He is never dressed or titled as a doctor, and the chapter says the photos are dramatizations played by models. The founder's portrait in the signature stays a real photo or nothing, never generated and carry \"Dramatization · Model(s)\". kind: dramatization (label \"Dramatization\", plus \"Model\" or \"Models\"). The founder's own portrait is never generated: it is a real photo or nothing. v4 (10 Dec 2026, the IM8-inspired redesign) retires the engravings from the page: the eleven ingredients (ing-*), the five things people try in step 9 (obj-*) and the letter in step 20 (care-letter) are now still-life photos, and the channel chart (ch-chart) and the route map (fd-route-map) were remade in the same porcelain and indigo look under the same names. kind: still (an object or an ingredient, no person, no label, like nx-herbs-flatlay). The engravings stay in assets/ for print and social use. v5 (10 Dec 2026, the story in steps 6 to 8) tells the past in classical Chinese paintings, on Zed's request (\"show the root problem the way the Chinese showed it, in that old drawing style\"): the pt-* plates, made with Kie.ai (GPT Image 2.5) in the gongbi and herbal-chart tradition on aged silk and paper, with no text, seals or signatures in the image. kind: painting (label \"Illustration\"). The painted figures are not photographs of anyone: \"person\" is false, they are never named or quoted, and none is presented as a real healer, doctor or customer. The present stays in photographs.",
   "photos": [
     {
       "name": "nx-still-duo",
@@ -338,6 +338,83 @@
       "person": false,
       "shows": "A brush resting on a celadon rest beside a handwritten letter",
       "kind": "still"
+    },
+    {
+      "name": "pt-problem",
+      "file": "pt-problem.jpg",
+      "person": false,
+      "shows": "A classical Chinese painting: a scholar in a grey robe rises stiffly from his writing desk, one hand pressed to his lower back",
+      "kind": "painting"
+    },
+    {
+      "name": "pt-chart",
+      "file": "pt-chart.jpg",
+      "person": false,
+      "shows": "A classical channel chart painted on aged paper: a man seen from the back, the channel lines in red either side of the spine and in blue down its centre",
+      "kind": "painting"
+    },
+    {
+      "name": "pt-mountain",
+      "file": "pt-mountain.jpg",
+      "person": false,
+      "shows": "A classical Chinese landscape painting: misty karst peaks, pines and a small village above a calm river",
+      "kind": "painting"
+    },
+    {
+      "name": "pt-gather",
+      "file": "pt-gather.jpg",
+      "person": false,
+      "shows": "A classical Chinese painting: a herb gatherer with a basket on his back climbs a cliff path above the clouds",
+      "kind": "painting"
+    },
+    {
+      "name": "pt-grind",
+      "file": "pt-grind.jpg",
+      "person": false,
+      "shows": "A classical Chinese painting: an old healer rolls an iron grinding wheel over dried roots and bark",
+      "kind": "painting"
+    },
+    {
+      "name": "pt-cook",
+      "file": "pt-cook.jpg",
+      "person": false,
+      "shows": "A classical Chinese painting: a woman in Miao dress stirs a dark herbal paste in an iron wok over a wood fire",
+      "kind": "painting"
+    },
+    {
+      "name": "pt-press",
+      "file": "pt-press.jpg",
+      "person": false,
+      "shows": "A classical Chinese painting: an old healer presses a herbal plaster onto the lower back of a seated man",
+      "kind": "painting"
+    },
+    {
+      "name": "pt-transmit",
+      "file": "pt-transmit.jpg",
+      "person": false,
+      "shows": "A classical Chinese painting: an old master holds a root and guides the hand of a young apprentice beside baskets of herbs",
+      "kind": "painting"
+    },
+    {
+      "name": "pt-sanqi",
+      "file": "pt-sanqi.jpg",
+      "person": false,
+      "shows": "A classical Chinese herbal plate: notoginseng, with its red berries, leaves and knobbly root",
+      "kind": "painting"
+    },
+    {
+      "name": "pt-duzhong",
+      "file": "pt-duzhong.jpg",
+      "person": false,
+      "shows": "A classical Chinese herbal plate: eucommia, with its leaves, winged seeds and a snapped piece of bark showing silver threads",
+      "kind": "painting"
+    },
+    {
+      "name": "pt-xuejie",
+      "file": "pt-xuejie.jpg",
+      "person": false,
+      "shows": "A classical Chinese herbal plate: a dragon's blood tree on a limestone rock, red resin weeping from its trunk",
+      "kind": "painting"
     }
   ]
 }

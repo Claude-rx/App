@@ -5,6 +5,32 @@ two patch styles × 1, 2 or 3 book boxes of 10). Method: the Seven Sweeps (clari
 specificity, emotion, zero risk), then an expert panel. Rules kept: no new claims, no em or en dashes, compliance per
 docs/08, the voice of docs/04.
 
+## v5, the story told the old Chinese way (10 Dec 2026)
+
+**What Zed asked.** "Avoid a Western guy or woman. Show the root problem the way the Chinese showed it, in that old drawing style. Then the solution, the most important part: the whole history of Chinese medicine, the masters, how they get the ingredients, how hard and how rare they are, from the mountains, generation to generation. And we must have the hero: a doctor who came to China to discover the secret, and turned the old way into the new way, then the product."
+
+**What changed** (steps 6, 7 and 8 only; the 20-step order is untouched; docs/02 has the full build):
+
+| Step | v4 | v5 |
+| --- | --- | --- |
+| 6 · problem | A Western model climbing out of a pickup (`nx-problem`, Model) | A classical painting of a scholar rising stiffly from his desk, captioned 久坐伤肉 "Long sitting harms the flesh." (Huangdi Neijing) |
+| 7 · root cause | A porcelain channel figure and the two routes | **The old Chinese view:** the body as one whole (整体), qi and blood in the channels (经络), 通则不痛，痛则不通 on a painted channel chart, three causes from the Neijing (long sitting, cold and damp, strain), then the two routes |
+| 8a · place | A village photo | A blue-green landscape painting |
+| 8b · history | Five stops | Eight stops: 3,000+ years of Miao medicine, the Huangdi Neijing (UNESCO), the Mawangdui silk scroll (168 BCE), 祖传, Wu Shiji's book on outside treatment (1864), 2008, 2016, today |
+| 8c · from the mountain | (new) | A herb gatherer on a cliff; 三七, 杜仲 and 血竭 on painted herbal plates with sourced facts on how slow and hard they are to come by |
+| 8d · master to apprentice | Four model photos of the craft | The master guiding the apprentice's hand, nine generations in Leishan, 千年苗医，万年苗药, then three paintings of what the master teaches |
+| 8f · the hero | Hidden (real-only) | **On the page:** the founder's journey in the third person, unnamed, with the dramatization photos, and a new "The old way, made new" turn (kept from the masters / made new). Only his signature (name, real portrait, own words) stays real-only |
+
+**The doctor, again.** Zed asked for the hero to be "a doctor that came to China". The hero stays **the founder, with no medical title**: a doctor on a health product has to be a real, licensed person who agrees to it, otherwise it is a fake endorsement (FTC endorsement guides; Meta, Google and payment-processor health policies; docs/08). If the founder really is a doctor, send his real name and licence and the title goes in with them.
+
+**Publish only if true.** The hero's facts are Zed's statement (born in China, a life in California, the sore back and the pills, back to the Miao mountains to learn from the masters, the maker in Qiandongnan). Confirm them with the founder before publishing; the page names no one until the signature is real.
+
+**Sources.** Every classical line, date and herb fact is in docs/09 with its source, and the page carries three short source lines (steps 7, 8b, 8c). Not used: anything about herbs doing something in this plaster, "the oldest medical text", wild-gathered herbs, prices of herbs.
+
+**Images.** Eleven paintings (`pt-*`, GPT Image 2.5 through Kie.ai, 2K), no text or seals inside, all tagged Illustration (docs/06). Off the page since v5, kept in `assets/`: `nx-problem`, `ch-chart`, `ch-elder`, `ch-grind`, `ch-paste`, `ch-compress` (`ch-village` stays in step 17). Still on model photos: steps 1 to 5, 11, 13, 14 and 19 (the product in use and the dream), as before.
+
+**Checks.** QA 0 errors on both builds; 30 prototype tests (a new story test guards the paintings, the sayings, the causes, the eight-stop history, the three herbs and the sources) and 26 theme tests pass; no horizontal scroll from 360 to 1920.
+
 ## v4, the premium redesign (10 Dec 2026)
 
 Zed, on v3: "Not good enough. The printing seems very weak and very cheap. Try to get inspired from IM8

@@ -2,13 +2,26 @@
 
 **v4 (10 Dec 2026): the page is photographic.** Zed found the printed look (engravings, woodblock texture, paper grain) weak and cheap next to premium wellness brands, and pointed at im8health.com for the level of polish. From v4 every image on the page is a photograph or a photographic render, set in soft white cards on warm porcelain or inside deep indigo bands. The engravings stay in `assets/` for print, packaging inserts and social posts, never on the page. We take only the polish from IM8, never its content, wording, layout of claims, logo or brand assets.
 
+**v5 (10 Dec 2026): the past is painted, the present is photographed.** Zed asked for the root problem and the root solution to be shown "the way the Chinese showed it, in that old drawing style", and no Western model in the problem. Steps 6, 7 and 8a to 8d now tell the story in **classical Chinese paintings** (`pt-*`); the hero (8f), the product and everything from step 9 on stay photographic. This is not the v1 print look Zed rejected (paper grain, woodblock, hatched engravings laid over the page): each painting is a finished museum-grade plate set in the same white rounded frames and indigo bands as the photographs.
+
+## The paintings (v5, steps 6 to 8)
+
+- **Style:** gongbi (fine-line) figure and landscape painting of the Song and Ming handscroll tradition, mineral colours (indigo, malachite, ochre, a little cinnabar), on aged silk the colour of weak tea; the channel chart and the three herbal plates in the manner of old herbal and channel charts on aged paper.
+- **Never inside the image:** text, characters, calligraphy, seal stamps, signatures, frames or watermarks. All words, the vertical sayings included, are HTML, so they stay true, editable and translatable.
+- **Honesty:** every painting is tagged **Illustration** and its alt text starts "A classical Chinese painting" (or "A classical channel chart", "A classical Chinese herbal plate"). Painted figures are never named, quoted or presented as a real healer, doctor or customer.
+- **Set:** `pt-problem` (step 6, the scholar rising stiffly from his desk), `pt-chart` (step 7, the channel chart, the ache marked in HTML at 49.7% / 42.5%), `pt-mountain` (8a), `pt-gather`, `pt-sanqi`, `pt-duzhong`, `pt-xuejie` (8c), `pt-transmit` (8d; the right third is bare silk, so it is shown cropped to 5:4 from the left), `pt-grind`, `pt-cook`, `pt-press` (8d, what the master teaches).
+
+Look line for new paintings (GPT Image 2.5, 2K; 3:2 or 4:3 for scenes, 16:9 for wide plates, 3:4 for herbal plates):
+
+> classical Chinese painting in the gongbi tradition, like a Song or Ming dynasty handscroll in a museum collection; [the scene]; fine ink outlines, mineral colour in indigo, malachite, ochre and a little cinnabar; aged silk the colour of weak tea, soft and even; the Miao mountains of Guizhou where a landscape shows. Absolutely no text, no Chinese characters, no calligraphy, no red seal stamps, no signature, no frame, no border, no watermark.
+
 ## The house style: porcelain still life
 
 - **Grounds:** seamless warm porcelain (#F3EEE7) for ingredients and heritage objects, cool porcelain grey (#EEF0F2) for the everyday things people tried (step 9). Soft daylight from the upper left, one soft contact shadow, nothing else in the frame.
 - **The celadon dish:** every ingredient sits on the same pale celadon porcelain dish, shot at the same three-quarter angle and scale, so the eleven read as one set (`ing-*`).
 - **Objects, not people,** wherever the page argues (step 9 pills, heating pad, drugstore patch, mat, massage table; step 20 the brush and letter).
-- **Deep bands:** the channel chart and the route map are remade in the same world: a porcelain figure with indigo and red channel lines (`ch-chart`, labelled Illustration, cropped at the hips), a midnight-indigo relief map with no text (`fd-route-map`; the place labels are HTML, so they stay translatable and true).
-- **Honesty chips** stay on every image that needs one: Model, Illustrative scene (plus Models), Dramatization (plus Model or Models), Illustration. Still lifes of objects and ingredients carry none, like the herb flat lay.
+- **Deep bands:** the route map is remade in the same world (the v4 porcelain channel figure `ch-chart` was replaced in v5 by the painted chart `pt-chart`): a midnight-indigo relief map with no text (`fd-route-map`; the place labels are HTML, so they stay translatable and true).
+- **Honesty chips** stay on every image that needs one: Model, Illustrative scene (plus Models), Dramatization (plus Model or Models), Illustration (every painting). Still lifes of objects and ingredients carry none, like the herb flat lay.
 - **Never:** glowing skin, blue "pain" overlays, red-hot zones, molecules, lab-coat stock, neon, glossy 3D plastic, a cinnabar background.
 
 Look line for new stills (GPT Image 2.5, 1:1, 1K):

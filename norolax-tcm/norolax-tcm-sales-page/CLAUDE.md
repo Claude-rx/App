@@ -12,7 +12,7 @@ Owner: Zed (CEO). Kit updated 8 Dec 2026. Store: norolax.com (Shopify).
 
 Tagline: **Ancestral ingredients. Modern medicine.** Seal phrase: **古方新制**, "the old formula, newly made".
 
-The page must feel like an heirloom, not a drugstore: high perceived value through restraint, the seal and real detail. Since v4 (10 Dec 2026) the look is premium-modern, "Indigo and Porcelain": soft serif headlines, white rounded cards, deep indigo bands and still-life photography (Zed rejected the paper-and-print look as cheap and pointed at im8health.com for the polish; we take the polish only, never their content or brand). docs/05 and docs/06 are the current system.
+The page must feel like an heirloom, not a drugstore: high perceived value through restraint, the seal and real detail. Since v4 (10 Dec 2026) the look is premium-modern, "Indigo and Porcelain": soft serif headlines, white rounded cards, deep indigo bands and still-life photography (Zed rejected the paper-and-print look as cheap and pointed at im8health.com for the polish; we take the polish only, never their content or brand). docs/05 and docs/06 are the current system. Since v5 (10 Dec 2026, Zed: "show it the way the Chinese showed it") the story in steps 6 to 8 is told in classical Chinese paintings (`pt-*`, tagged Illustration, docs/06) and the hero, the founder, is on the page in the third person; only his name, real portrait and own words stay real-only (docs/09).
 
 ## 2. Non-negotiables
 

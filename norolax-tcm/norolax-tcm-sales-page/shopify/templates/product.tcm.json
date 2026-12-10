@@ -54,7 +54,83 @@
   },
   "solution-mechanism": {
    "type": "tcm-08-solution-mechanism",
-   "settings": {}
+   "settings": {},
+   "blocks": {
+    "b01": {
+     "type": "craft-i",
+     "settings": {
+      "b001": "Illustration",
+      "b002": "<i aria-hidden=\"true\" lang=\"zh-Hans\">一</i><span><b>Grind by hand.</b> Roots, bark and vines from the mountain.</span>",
+      "img_asset": "tcm-photo-pt-grind-800.webp",
+      "a_alt": "A classical Chinese painting: an old healer rolls an iron grinding wheel over dried roots and bark"
+     }
+    },
+    "b02": {
+     "type": "craft-i",
+     "settings": {
+      "b001": "Illustration",
+      "b002": "<i aria-hidden=\"true\" lang=\"zh-Hans\">二</i><span><b>Cook it down.</b> To a black paste, in an iron wok.</span>",
+      "img_asset": "tcm-photo-pt-cook-800.webp",
+      "a_alt": "A classical Chinese painting: a woman in Miao dress stirs a dark herbal paste in an iron wok over a wood fire"
+     }
+    },
+    "b03": {
+     "type": "craft-i",
+     "settings": {
+      "b001": "Illustration",
+      "b002": "<i aria-hidden=\"true\" lang=\"zh-Hans\">三</i><span><b>Press it on the ache.</b> Warmed, spread on cloth, worn on the spot.</span>",
+      "img_asset": "tcm-photo-pt-press-800.webp",
+      "a_alt": "A classical Chinese painting: an old healer presses a herbal plaster onto the lower back of a seated man"
+     }
+    },
+    "b04": {
+     "type": "turn-li",
+     "settings": {
+      "b001": "All eleven botanicals, together."
+     }
+    },
+    "b05": {
+     "type": "turn-li",
+     "settings": {
+      "b001": "Herbs on cloth, held to the skin."
+     }
+    },
+    "b06": {
+     "type": "turn-li",
+     "settings": {
+      "b001": "Worn right where it aches."
+     }
+    },
+    "b07": {
+     "type": "turn-li-2",
+     "settings": {
+      "b001": "No wok and no fire. Nothing to warm."
+     }
+    },
+    "b08": {
+     "type": "turn-li-2",
+     "settings": {
+      "b001": "Peel, press, and get on with your day."
+     }
+    },
+    "b09": {
+     "type": "turn-li-2",
+     "settings": {
+      "b001": "One plaster, up to 24 hours."
+     }
+    }
+   },
+   "block_order": [
+    "b01",
+    "b02",
+    "b03",
+    "b04",
+    "b05",
+    "b06",
+    "b07",
+    "b08",
+    "b09"
+   ]
   },
   "others-fall-short": {
    "type": "tcm-09-others-fall-short",

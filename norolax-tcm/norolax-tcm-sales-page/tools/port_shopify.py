@@ -93,14 +93,14 @@ SPECIAL = {'{price_1}': '⟦price_min⟧', '{selected_price}': '⟦sel_price⟧'
 OPT_DEFAULTS = {'urgency_cutoff_line': B.cfg['urgency'].get('urgency_cutoff_line') or ''}   # real line, shown only behind its toggle
 OPT_LABELS = {'urgency_cutoff_line': 'Shipping cutoff line (confirm the time first)', 'gift_lines': 'Gift line (real gift only)',
               'offer_end_line': 'Offer end line (real end date only)'}
-# 8e · the founder (config.founder): each fact is its own text setting, its default the config value ([brackets] until the
-# founder confirms it). The portrait is an image_picker. tcm_founder_ok keeps the chapter off the storefront until every
-# fact is filled in without brackets and a photo is chosen; the theme editor always shows it (to fill it in).
+# 8f · the founder's signature (config.founder): since v5 the hero's story is always on the page, in the third person and
+# without a name; only the signature is real-only. The name is a text setting, its default the config value ([brackets]
+# until the founder confirms it), and the portrait is an image_picker. tcm_founder_ok keeps the signature off the storefront
+# until the name is filled in without brackets and a photo is chosen; the theme editor always shows it (to fill it in).
 FOUNDER = {k: v for k, v in B.cfg.get('founder', {}).items() if not k.startswith('_') and k != 'founder_photo'}
 FOUNDER_PHOTO = 'founder_photo'
 OPT_DEFAULTS.update(FOUNDER)
-OPT_LABELS.update({'founder_name': "Founder's name (as they sign it)", 'founder_origin': 'Born in (hometown, China)',
-                   'founder_home': 'Lives in (city, state)', 'founder_home_short': 'Map pin (state or city, capitals)'})
+OPT_LABELS.update({'founder_name': "Founder's name (as they sign it)"})
 
 
 def prerender(src, toggles, opts=None, slots=None, pickers=None):
@@ -410,9 +410,9 @@ def blockify(root, section_scope, blocks_out, schema_blocks):
 # ------------------------------------------------------------------ section conversion
 def toggle_setting(name):
     if name == 'narrator':
-        return {'type': 'checkbox', 'id': 'show_narrator', 'label': 'Show 8e: the founder chapter (real only)', 'default': bool(B.cfg['toggles'][name]),
-                'info': 'The store shows it only once every founder field below is filled in without [brackets] and a real photo is '
-                        'chosen. The theme editor shows it as soon as this is on, so it can be filled in.'}
+        return {'type': 'checkbox', 'id': 'show_narrator', 'label': "Show 8f: the founder's signature (real only)", 'default': bool(B.cfg['toggles'][name]),
+                'info': 'His real name, his real photo and his own words. The store shows it only once the name below is filled in '
+                        'without [brackets] and a real photo is chosen. The theme editor shows it as soon as this is on, so it can be filled in.'}
     if name in REAL_TOGGLES:
         return {'type': 'checkbox', 'id': f'show_{name}', 'label': f'Show: {name.replace("_", " ")} (real only)', 'default': bool(B.cfg['toggles'][name])}
     if name.startswith('verify'):
@@ -439,7 +439,7 @@ def liquid_cond(name):
 
 
 def founder_guard():
-    """tcm_founder_ok: the switch is on, and (outside the theme editor) every founder fact is real and a photo is chosen."""
+    """tcm_founder_ok: the switch is on, and (outside the theme editor) the founder's name is real and a photo is chosen."""
     out = ['{%- liquid', '  assign tcm_founder_ok = section.settings.show_narrator', '  unless request.design_mode']
     for k in FOUNDER:
         out += [f"    if section.settings.opt_{k} == blank or section.settings.opt_{k} contains '['", '      assign tcm_founder_ok = false', '    endif']
@@ -567,8 +567,8 @@ def convert(name, src, sid_name, extra_settings=(), pack_name=None, static=False
     for k in opts:
         if k in FOUNDER and not founder_head:
             founder_head = True
-            settings.append({'type': 'header', 'content': '8e · The founder (real facts only)',
-                             'info': 'Each fact is the founder\'s own, confirmed by them. [Brackets] mean not confirmed yet.'})
+            settings.append({'type': 'header', 'content': "8f · The founder's signature (real only)",
+                             'info': 'His own name, confirmed by him. [Brackets] mean not confirmed yet.'})
         st = {'type': 'text', 'id': f'opt_{k}', 'label': OPT_LABELS.get(k, k.replace('_', ' ').capitalize())}
         if OPT_DEFAULTS.get(k):
             st['default'] = OPT_DEFAULTS[k]

@@ -5,8 +5,11 @@
 //        axe-core (npm install), Python 3 for the build checks.
 //
 // What it covers
-//   Founder    step 8e (the founder's journey) is real-only: absent from the live build; the review build
-//              (npm run build:preview) shows it as the last part of step 8, every photo labelled, no dashes.
+//   Founder    step 8f (the hero, the founder's journey) is on the live page as the last part of step 8: third person,
+//              no name, every photo labelled; only his signature (name, real portrait, own words) is real-only and
+//              shows in the review build (npm run build:preview).
+//   Story      steps 6 to 8 tell the past in classical paintings (all tagged Illustration, no "Model"), with the
+//              three sayings, the three causes, the eight-stop history, three mountain herbs and their sources.
 //   Build      default build resolves every placeholder; a toggles-on build renders every real-only block,
 //              [VERIFY] blocks never render, no <template> survives, and qa_check passes on both.
 //   Structure  19 steps in docs/02 order (18 hidden), one h1, exactly two CTAs, no other buy links.
@@ -180,51 +183,105 @@ test('build: every real-only block renders when its toggle is on; [VERIFY] block
   }
 });
 
-test('founder: 8e is absent from the live build; in the review build the hero is seen, labelled, and closes step 8', async () => {
+const HERO_TAGS = ['Dramatization · Models', 'Illustration', 'Dramatization · Models', 'Dramatization · Model', 'Dramatization · Model', 'Dramatization · Models', 'Dramatization · Model'];
+const HERO_NOTE = 'The journey photos are dramatizations: the founder and the people in the story are played by models. The paintings in this step are illustrations.';
+test('founder: the hero is on the live page, labelled and nameless; only his signature is real-only', async () => {
   const live = fs.readFileSync(path.join(SITE, 'index.html'), 'utf8');
-  assert.ok(!live.includes('id="founder"'), 'the founder chapter is in the live build with toggles.narrator off');
-  assert.equal(CFG.toggles.narrator, false, 'toggles.narrator must stay off until the founder confirms every fact');
+  assert.ok(live.includes('id="founder"'), 'the hero chapter is missing from the live build (Zed, 10 Dec 2026: "we must have the hero")');
+  assert.ok(!live.includes('bridge__sign'), "the founder's signature is in the live build with toggles.narrator off");
+  assert.equal(CFG.toggles.narrator, false, "toggles.narrator must stay off until the founder's real name and photo exist");
   const r = py(['tools/build_sections.py', '--on', 'narrator', '--out', 'site/preview-founder.html']);
   assert.equal(r.code, 0, r.out);
   const bad = py(['tools/build_sections.py', '--on', 'narrator']);
   assert.notEqual(bad.code, 0, '--on without its own --out must refuse to overwrite site/index.html');
-  assert.ok(!fs.readFileSync(path.join(SITE, 'index.html'), 'utf8').includes('id="founder"'), 'site/index.html was overwritten');
-  const p = await open(1440, 900, { file: 'preview-founder.html' });
+  assert.ok(!fs.readFileSync(path.join(SITE, 'index.html'), 'utf8').includes('bridge__sign'), 'site/index.html was overwritten');
+  for (const [file, signed] of [['index.html', false], ['preview-founder.html', true]]) {
+    const p = await open(1440, 900, { file });
+    const info = await p.evaluate(() => {
+      const f = document.querySelector('#founder');
+      const s8 = document.querySelector('[data-section="08-solution-mechanism"]');
+      return { last: s8.lastElementChild === f, next: s8.nextElementSibling?.dataset.section, text: f.innerText,
+        empty: !!f.querySelector('.bridge__empty'), pins: [...f.querySelectorAll('.bridge__lab')].map(x => x.textContent.trim()),
+        steps: [...f.querySelectorAll('.bridge__steps li')].map(li => li.innerText.replace(/\s+/g, ' ').trim()),
+        kept: f.querySelectorAll('.turn__col:not(.turn__col--new) li').length, made: f.querySelectorAll('.turn__col--new li').length,
+        figs: [...f.querySelectorAll('figure')].filter(x => x.querySelector('.ph__tag')).map(x => ({ tag: x.querySelector('.ph__tag').textContent.trim(),
+          alt: x.querySelector('img')?.getAttribute('alt') || '', src: x.querySelector('img')?.getAttribute('src') || '', ph: x.classList.contains('ph') })),
+        order: [...f.querySelector('.wrap').children].map(c => c.classList[c.classList.length - 1]),
+        note: f.querySelector('.bridge__note')?.textContent.trim() || '',
+        imgs: [...f.querySelectorAll('img')].map(i => [i.getAttribute('alt'), i.loading]) };
+    });
+    assert.deepEqual(p.errors, []);
+    assert.ok(info.last, `${file}: the hero chapter is not the last part of step 8`);
+    assert.equal(info.next, '09-others-fall-short');
+    assert.deepEqual(info.pins, ['贵州 GUIZHOU', 'CALIFORNIA']);
+    assert.equal(info.steps.length, 5);
+    assert.ok(info.steps[0].endsWith('Born in China.') && info.steps[1].includes('A life in California'), `${file}: the journey lost its facts`);
+    assert.deepEqual([info.kept, info.made], [3, 3], `${file}: the old way made new needs three kept and three new`);
+    assert.deepEqual(info.figs.map(x => x.tag), HERO_TAGS);
+    for (const x of info.figs.filter(x => x.ph)) {
+      assert.match(x.tag, /^Dramatization · Models?$/, `a story photo without its Dramatization tag: ${x.src}`);
+      assert.match(x.alt, /^Dramatization with (a model|models)/, `a story photo whose alt does not say Dramatization: ${x.src}`);
+    }
+    assert.match(info.figs[0].src, /fd-hero-elder/, 'the chapter must open on the hero with the elder');
+    assert.deepEqual(info.order, ['bridge__intro', 'bridge__hero', 'bridge__map', 'bridge__steps', 'turn', ...(signed ? ['bridge__sign'] : []), 'bridge__note']);
+    assert.equal(info.note, HERO_NOTE);
+    if (signed) assert.ok(info.empty, 'no photo set: the placeholder card must show (the portrait is never generated)');
+    else {
+      assert.ok(!/[[\]{}]/.test(info.text), 'a bracket or placeholder shows in the live hero chapter');
+      assert.ok(!info.text.includes(CFG.founder.founder_name.replace(/[[\]]/g, '')), 'the founder is named before his signature is real');
+    }
+    assert.ok(info.imgs.every(([alt, loading]) => alt !== null && loading === 'lazy'), 'an image without alt or not lazy');
+    assert.ok(!/[–—]/.test(info.text), 'a dash in the founder chapter');
+    for (const re of BANNED) assert.ok(!re.test(info.text), `banned word in the founder chapter: ${re}`);
+    assert.ok(!/\b(Dr\.?|doctor|physician|M\.D\.|licensed)\b/i.test(info.text), 'a medical title in the founder chapter');
+    for (const w of [390, 1440]) {
+      await p.setViewportSize({ width: w, height: 900 });
+      const sw = await p.evaluate(() => document.documentElement.scrollWidth);
+      assert.equal(sw, w, `horizontal scroll at ${w} in ${file}`);
+    }
+    await close(p);
+  }
+});
+
+test('story: steps 6 to 8 tell the past in classical paintings, with sources, and no Western model', async () => {
+  const p = await open(1440, 900);
   const info = await p.evaluate(() => {
-    const f = document.querySelector('#founder');
-    const s8 = document.querySelector('[data-section="08-solution-mechanism"]');
-    return { last: s8.lastElementChild === f, next: s8.nextElementSibling?.dataset.section, text: f.innerText,
-      empty: !!f.querySelector('.bridge__empty'), pins: [...f.querySelectorAll('.bridge__lab')].map(x => x.textContent.trim()),
-      steps: f.querySelectorAll('.bridge__steps li').length,
-      figs: [...f.querySelectorAll('figure')].filter(x => x.querySelector('.ph__tag')).map(x => ({ tag: x.querySelector('.ph__tag').textContent.trim(),
-        alt: x.querySelector('img')?.getAttribute('alt') || '', src: x.querySelector('img')?.getAttribute('src') || '', ph: x.classList.contains('ph') })),
-      order: [...f.querySelector('.wrap').children].map(c => c.classList[c.classList.length - 1]),
-      note: f.querySelector('.bridge__note')?.textContent.trim() || '',
-      imgs: [...f.querySelectorAll('img')].map(i => [i.getAttribute('alt'), i.loading]) };
+    const figs = sel => [...document.querySelectorAll(`${sel} figure`)].map(f => ({ img: f.querySelector('img')?.getAttribute('src') || '',
+      alt: f.querySelector('img')?.getAttribute('alt') || '', tag: f.querySelector('.ph__tag')?.textContent.trim() || '' }));
+    const s8 = document.querySelector('#secret');
+    return {
+      s6: figs('#problem'), s7: figs('#root'),
+      s8: [...s8.children].filter(c => c.id !== 'founder').flatMap(c => [...c.querySelectorAll('figure')]).map(f => ({ img: f.querySelector('img')?.getAttribute('src') || '',
+        alt: f.querySelector('img')?.getAttribute('alt') || '', tag: f.querySelector('.ph__tag')?.textContent.trim() || '' })),
+      parts: [...s8.children].map(c => c.classList[c.classList.length - 1]),
+      sayings: [...document.querySelectorAll('.saying')].map(x => [x.querySelector('[lang="zh-Hans"]')?.textContent.trim(), x.querySelector('b')?.textContent.trim()]),
+      causes: [...document.querySelectorAll('#root .cause__k')].map(x => x.textContent.trim()),
+      history: [...document.querySelectorAll('.age__line li')].map(li => (li.querySelector('.age__n')?.textContent || li.querySelector('.age__k').textContent).trim()),
+      rares: [...document.querySelectorAll('.rare__en')].map(x => x.textContent.trim()),
+      craft: document.querySelectorAll('.master .craft__i').length,
+      srcs: [...document.querySelectorAll('#root .src, #secret .age .src, #secret .mount .src')].map(x => x.textContent.trim()),
+      zh: [...document.querySelectorAll('.saying__cn, .cause__cn, .rare__cn')].every(x => x.closest('[lang="zh-Hans"]')),
+    };
   });
   assert.deepEqual(p.errors, []);
-  assert.ok(info.last, 'the founder chapter is not the last part of step 8');
-  assert.equal(info.next, '09-others-fall-short');
-  assert.ok(info.empty, 'no photo set: the placeholder card must show (the portrait is never generated)');
-  assert.deepEqual(info.pins, ['贵州 GUIZHOU', CFG.founder.founder_home_short]);
-  assert.equal(info.steps, 5);
-  assert.deepEqual(info.figs.map(x => x.tag), ['Dramatization · Models', 'Illustration', 'Dramatization · Models', 'Dramatization · Model', 'Dramatization · Model', 'Dramatization · Models', 'Dramatization · Model']);
-  for (const x of info.figs.filter(x => x.ph)) {
-    assert.match(x.tag, /^Dramatization · Models?$/, `a story photo without its Dramatization tag: ${x.src}`);
-    assert.match(x.alt, /^Dramatization with (a model|models)/, `a story photo whose alt does not say Dramatization: ${x.src}`);
+  // the past is painted: every picture in steps 6, 7 and 8a to 8d is a pt-* painting tagged Illustration; no "Model" tag
+  const painted = [...info.s6, ...info.s7, ...info.s8];
+  assert.equal(painted.length, 1 + 1 + 1 + 1 + 3 + 1 + 3, 'the number of paintings in steps 6 to 8 changed');
+  for (const f of painted) {
+    assert.match(f.img, /\/pt-[a-z]+-\d+\.webp$/, `not a painting: ${f.img}`);
+    assert.equal(f.tag, 'Illustration', `a painting without its Illustration tag: ${f.img}`);
+    assert.match(f.alt, /^A classical (Chinese|channel)/, `a painting whose alt does not say what it is: ${f.img}`);
   }
-  assert.match(info.figs[0].src, /fd-hero-elder/, 'the chapter must open on the hero with the elder');
-  assert.deepEqual(info.order, ['bridge__intro', 'bridge__hero', 'bridge__map', 'bridge__steps', 'bridge__sign', 'bridge__note']);
-  assert.equal(info.note, 'The journey photos are dramatizations: the founder and the people in the story are played by models.');
-  assert.ok(info.imgs.every(([alt, loading]) => alt !== null && loading === 'lazy'), 'an image without alt or not lazy');
-  assert.ok(!/[\u2013\u2014]/.test(info.text), 'a dash in the founder chapter');
-  for (const re of BANNED) assert.ok(!re.test(info.text), `banned word in the founder chapter: ${re}`);
-  assert.ok(!/\b(Dr\.?|doctor|physician|M\.D\.|licensed)\b/i.test(info.text), 'a medical title in the founder chapter');
-  for (const w of [390, 1440]) {
-    await p.setViewportSize({ width: w, height: 900 });
-    const sw = await p.evaluate(() => document.documentElement.scrollWidth);
-    assert.equal(sw, w, `horizontal scroll at ${w} in the review build`);
-  }
+  assert.deepEqual(info.parts, ['place', 'age', 'mount', 'master', 'why', 'bridge']);
+  assert.deepEqual(info.sayings.map(x => x[0].replace(/\s/g, '')), ['久坐伤肉', '通则不痛痛则不通', '千年苗医万年苗药']);
+  assert.ok(info.sayings.every(x => /^".+"$/.test(x[1])), 'a saying without its English in quotes');
+  assert.deepEqual(info.causes, ['LONG SITTING', 'COLD AND DAMP', 'STRAIN']);
+  assert.deepEqual(info.history, ['3,000+', '2,000+', '168 BCE', '祖传', '1864', '2008', '2016', 'TODAY']);
+  assert.deepEqual(info.rares, ['Notoginseng', 'Eucommia bark', "Dragon's blood"]);
+  assert.equal(info.craft, 3);
+  assert.equal(info.srcs.length, 3, 'steps 7, 8b and 8c each end with their sources');
+  assert.ok(info.srcs.every(t => /^(Sources:|The lines in quotes are from)/.test(t)), 'a sources line lost its lead');
+  assert.ok(info.zh, 'Chinese text not tagged zh-Hans');
   await close(p);
 });
 

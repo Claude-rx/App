@@ -1,13 +1,13 @@
 # BUILD.md · how this page is built, tested and shipped
 
 The kit (CLAUDE.md, docs/01 to 12) says **what** the page is. This file says **how** the build works, what the tests
-cover, and the exact Shopify state. Last updated 10 Dec 2026 (v4, the premium redesign: Fraunces and Figtree, porcelain and indigo, still-life photos instead of engravings; docs/05, docs/06, docs/13).
+cover, and the exact Shopify state. Last updated 10 Dec 2026 (v5, the story told the old Chinese way: steps 6 to 8 in classical Chinese paintings, the history, the mountain herbs, master to apprentice, and the founder as the visible hero; docs/06, docs/09, docs/13. v4 before it: the premium redesign, Fraunces and Figtree, porcelain and indigo).
 
 ## Quick start
 
 ```bash
 npm install            # liquidjs + axe-core (Playwright and Chromium are already on the machine)
-npm run check          # build (+ the 8e review build) → QA → copy deck check → 29 prototype tests → port → 26 theme tests → screenshots
+npm run check          # build (+ the review build with the founder's signature) → QA → copy deck check → 30 prototype tests → port → 26 theme tests → screenshots
 ```
 
 Open `site/index.html` in a browser for the prototype. `shots/` holds the screenshots (gitignored).
@@ -42,7 +42,7 @@ assets/photo/src/*.jpg ─► tools/make_photos.py ─► assets/web/photo/*.web
 | `tools/shoot.mjs` | `shoot` | Full-page screenshots at 360, 390, 768, 1024 and 1440 into `shots/`, with an overflow and failed-request report. Served over local HTTP by `tools/serve.mjs`, so fonts load as online |
 | `tools/shoot_sections.mjs` | | Review aid: the first screen as a visitor sees it, then one screenshot per step |
 | `tools/port_shopify.py` | `port` | Ports the prototype to Shopify: `sections/tcm-NN-id.liquid` with `{% schema %}` (every copy line editable, defaults = docs/03), snippets (packs, styles, per-day, gallery), `layout/theme.tcm.liquid`, `templates/product.tcm.json`, `assets/tcm-page.css`, `assets/tcm-page.js`, `tcm-`-prefixed images and fonts, and `shopify-manifest.json`. A section's copy line gets an id from its own text (`t_` + 7 hex of SHA-1), so a re-port never moves text Zed edited in the theme editor onto another line; block fields stay positional slots (`b001`…) |
-| `tools/render_shopify.mjs` | `render:shopify` | Renders the port with LiquidJS against a mock that mirrors the real product (2 styles × 3 book boxes, variant metafields). Flags: `--single-style`, `--style-prices id=a,b,c`, `--unavailable style:3-box`, `--images-only`, `--prices`, `--design-mode` (as the theme editor), `--founder-real` (8e's facts filled in, a photo chosen). Output in `shopify/_preview/` (gitignored) |
+| `tools/render_shopify.mjs` | `render:shopify` | Renders the port with LiquidJS against a mock that mirrors the real product (2 styles × 3 book boxes, variant metafields). Flags: `--single-style`, `--style-prices id=a,b,c`, `--unavailable style:3-box`, `--images-only`, `--prices`, `--design-mode` (as the theme editor), `--founder-real` (8f's signature: a test name, a photo chosen). Output in `shopify/_preview/` (gitignored) |
 | `tools/test_shopify.mjs` | `test:shopify` | 26 tests on the rendered theme: the founder chapter's guard (off by default, off while a fact has [brackets] or no photo is chosen, shown in the theme editor, in place at the end of step 8 with real facts, same order and Dramatization tags as the prototype), schema validity (incl. the 50-character label limit), stable copy ids, template order, every Liquid file parses, compliant defaults, text and layout parity with the prototype, prices from the variants, cart and no-JS form, sold-out packs, the style switch (re-pointing, one-option product, sticky title), toggles, live scarcity, gallery source and the Model tag, payment icons from the store's enabled methods, no card overlap and no horizontal scroll 360 to 1920, axe WCAG 2.1 AA |
 | `tools/make_photos.py` | | Turns the photography masters in `assets/photo/src/` into WebP at 240, 480, 800, 1200 and 1600 px (never wider than the master) with per-width quality (thumbnails lighter). `assets/photo/photos.json` lists each photo, its kind and whether it shows a person (Model label). The ingredient cards take `ing-{key}` from `config/ingredients.json` (`photo`). Needs Pillow |
 | `tools/make_fonts.py` | | Self-hosts the fonts as WOFF2 (v4: Fraunces pinned at optical size 72 and SOFT 100, Figtree; latin and latin-ext), Chinese fonts subset to the glyphs the copy uses; writes `assets/fonts/fonts.css` and `fonts.json` and removes faces no longer used. The first-screen preloads follow `--font-display` and `--font-text` in `design/tokens.css`, so a font change needs no edit in the build or the port |
@@ -54,7 +54,7 @@ assets/photo/src/*.jpg ─► tools/make_photos.py ─► assets/web/photo/*.web
 | Check | Result |
 | --- | --- |
 | `qa_check.py` | 0 errors |
-| Prototype tests | 29 / 29 pass |
+| Prototype tests | 30 / 30 pass |
 | Theme tests | 26 / 26 pass |
 | Lighthouse (prototype, served over HTTP) | v1: Performance 96 mobile, 99 desktop; Accessibility, Best practices, SEO 100. Not re-run since (photos added in v2 and v3) |
 | First screen on a phone (2x) | v4: 621 KB over 19 files, fonts included, plus 66 KB below the fold fetched early (the lighter fonts saved 129 KB). v3: 750 KB over 21 files, fonts included (budget 800, checked by `test_page`); plus 100 KB of below-the-fold images Chrome fetches early. The hero preload now comes from `#gal-img` itself (v2 kept preloading the old hero) |
@@ -143,5 +143,5 @@ Upload: `themeFilesUpsert` on theme 169965224155 with each changed file as
 | `shop.app` CSP / 403 in the console | storefront | Shopify's own script, not the page |
 | Logo SVG 77 KB, SVG text hardcoded | assets | Optimise once the logo is final |
 | All photography is AI-made (Zed's choice, 8 Dec) | steps 1, 6 to 11, 13, 14, 16, 17, 19 | People are tagged Model, healer scenes Illustrative scene. Replace with real photos of the real box and plaster before launch, so the pictures match what ships. The step 16 box is a render of the packaging concept (real logo composited) |
-| 8e journey acted by a model | step 8e | One model plays the founder, face visible, tagged Dramatization · Model(s) with a disclosure line; never a doctor or a title. The founder's own portrait is real-only. Zed asked for an AI doctor; declined (docs/13) |
+| 8f journey acted by a model | step 8f | One model plays the founder, face visible, tagged Dramatization · Model(s) with a disclosure line; never a doctor or a title. The founder's own portrait is real-only. Zed asked for an AI doctor; declined (docs/13) |
 | Step 11 shows model photos | step 11 | The kit asks for illustrated day scenarios, never bodies; v3 uses two model photos with an "illustrative, not customer results" line. Zed to confirm (docs/13) |
