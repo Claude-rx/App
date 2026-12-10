@@ -139,7 +139,7 @@ The key visual (reference for step 13, and for ads and the OG image) and the Ele
 
 ## `assets/photo/` (photography and paintings, v3: 22 photos; 8e adds 7; v4 adds 17 stills; v5 adds 11 paintings; the 8f doctor sample adds 7 stand-ins; v6 adds 6 bundles, 7 slides and 1 stand-in)
 
-Masters in `assets/photo/src/` (JPEG); `tools/make_photos.py` writes `assets/web/photo/{name}-{240,480,800,1200,1600}.webp`.
+Masters in `assets/photo/src/` (JPEG); `tools/make_photos.py` writes `assets/web/photo/{name}-{240,480,800,1200,1600}.webp`. Photos marked `"thumb": true` in `photos.json` (the 15 first-screen gallery frames) also get `{name}-160.webp`, which phones at 2x and desktops load for the thumb strip (v8: keeps the first screen under its 800 KB budget).
 `assets/photo/photos.json` lists each one. **All AI-made** with Kie.ai (GPT Image 2.5), the product shots from the real
 Contour patch photos as references (Zed's choice, 8 Dec 2026). Every photo of a person carries a visible **Model** tag;
 every scene of Miao healers, villages and the old way carries **Illustrative scene** (and **Models** when people are in
