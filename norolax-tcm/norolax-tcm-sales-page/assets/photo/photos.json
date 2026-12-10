@@ -1,5 +1,5 @@
 {
-  "_note": "Product photography for the page, made with Kie.ai (GPT Image 2.5) from the real Norolax Contour patch photos as references, on Zed's instruction (8 Dec 2026). The patches match the real product; the people are AI models and carry a visible \"Model\" label wherever they appear. Replace any of these with real photography when it exists (docs/06 shot list): same name, run tools/make_photos.py. v3 (9 Dec 2026) adds the ch-* heritage scenes (Miao village, herbalist and apprentice, grinding, cooking the paste, the compress, a channel chart) and the nx-* story shots (problem, before, after, dream, peel, wear). kind: product, model (label \"Model\"), scene (label \"Illustrative scene\", plus \"models\" when people show), illustration (label \"Illustration\"). None of the ch-* people are real healers: they are never named or quoted. The founder chapter (step 8e, 10 Dec 2026) adds fd-route-map (a map of the Pacific, no text: the place labels are HTML), fd-journey and fd-handover. Those two are dramatizations of the founder's journey with models (back view and hands only). On Zed's request to see the hero (10 Dec 2026) the journey is also played by a model with his face visible: fd-hero-elder, fd-young, fd-california and fd-home, the same man throughout (fd-hero-elder is the face reference). He is never dressed or titled as a doctor, and the chapter says the photos are dramatizations played by models. The founder's portrait in the signature stays a real photo or nothing, never generated and carry \"Dramatization · Model(s)\". kind: dramatization (label \"Dramatization\", plus \"Model\" or \"Models\"). The founder's own portrait is never generated: it is a real photo or nothing. v4 (10 Dec 2026, the IM8-inspired redesign) retires the engravings from the page: the eleven ingredients (ing-*), the five things people try in step 9 (obj-*) and the letter in step 20 (care-letter) are now still-life photos, and the channel chart (ch-chart) and the route map (fd-route-map) were remade in the same porcelain and indigo look under the same names. kind: still (an object or an ingredient, no person, no label, like nx-herbs-flatlay). The engravings stay in assets/ for print and social use. v5 (10 Dec 2026, the story in steps 6 to 8) tells the past in classical Chinese paintings, on Zed's request (\"show the root problem the way the Chinese showed it, in that old drawing style\"): the pt-* plates, made with Kie.ai (GPT Image 2.5) in the gongbi and herbal-chart tradition on aged silk and paper, with no text, seals or signatures in the image. kind: painting (label \"Illustration\"). The painted figures are not photographs of anyone: \"person\" is false, they are never named or quoted, and none is presented as a real healer, doctor or customer. The present stays in photographs. Doctor hero samples (10 Dec 2026, Zed: \"create a whole persona around the doctor as a sample; I will give you the real doctor later\"): the sample-dr-* shots are AI stand-ins for the photos a real, licensed doctor will supply, the same made-up face throughout. Each master carries SAMPLE burned into the pixels and a band that says it is an AI stand-in, not a real doctor. kind: sample. They appear only in site/preview-doctor.html and the doctor brief (docs/14), never in site/index.html and never in the Shopify theme (the port drops them and tools/test_shopify.mjs checks). The real doctor's own photos replace them; a doctor's face is never generated. v6 (10 Dec 2026, Zed: a better offer with Buy 1 Get 1 Free and Buy 3 Get 2 Free, with an image in the offer): nx-bundle-1 to 6 are composites, not generations: the middle book box of nx-box-trio pasted 1 to 6 times onto bundle-bg.jpg (the same table and wall with the boxes and the vase taken out), with a contact shadow and a faint reflection (tools/make_bundles.py). sample-dr-hold is one more doctor stand-in (white coat, holding the patch), stamped SAMPLE like the others (tools/stamp_sample.py). The sl-* slides (v6, Zed: \"the carousel explains the history, the product, the benefits, reviews, the comparison, the story behind and the offer, square images\") are not photos: tools/make_slides.mjs renders each one from the page's own words, tokens, fonts and photos, so no slide says what the page does not. kind: slide (no label; the painting on sl-story carries its own \"Illustration\" tag). Their alt text holds every word on the slide (assets/photo/slides.json). sl-reviews is a SAMPLE layout with bracketed fields, review builds only.",
+  "_note": "Product photography for the page, made with Kie.ai (GPT Image 2.5) from the real Norolax Contour patch photos as references, on Zed's instruction (8 Dec 2026). The patches match the real product; the people are AI models and carry a visible \"Model\" label wherever they appear. Replace any of these with real photography when it exists (docs/06 shot list): same name, run tools/make_photos.py. v3 (9 Dec 2026) adds the ch-* heritage scenes (Miao village, herbalist and apprentice, grinding, cooking the paste, the compress, a channel chart) and the nx-* story shots (problem, before, after, dream, peel, wear). kind: product, model (label \"Model\"), scene (label \"Illustrative scene\", plus \"models\" when people show), illustration (label \"Illustration\"). None of the ch-* people are real healers: they are never named or quoted. The founder chapter (step 8e, 10 Dec 2026) adds fd-route-map (a map of the Pacific, no text: the place labels are HTML), fd-journey and fd-handover. Those two are dramatizations of the founder's journey with models (back view and hands only). On Zed's request to see the hero (10 Dec 2026) the journey is also played by a model with his face visible: fd-hero-elder, fd-young, fd-california and fd-home, the same man throughout (fd-hero-elder is the face reference). He is never dressed or titled as a doctor, and the chapter says the photos are dramatizations played by models. The founder's portrait in the signature stays a real photo or nothing, never generated and carry \"Dramatization · Model(s)\". kind: dramatization (label \"Dramatization\", plus \"Model\" or \"Models\"). The founder's own portrait is never generated: it is a real photo or nothing. v4 (10 Dec 2026, the IM8-inspired redesign) retires the engravings from the page: the eleven ingredients (ing-*), the five things people try in step 9 (obj-*) and the letter in step 20 (care-letter) are now still-life photos, and the channel chart (ch-chart) and the route map (fd-route-map) were remade in the same porcelain and indigo look under the same names. kind: still (an object or an ingredient, no person, no label, like nx-herbs-flatlay). The engravings stay in assets/ for print and social use. v5 (10 Dec 2026, the story in steps 6 to 8) tells the past in classical Chinese paintings, on Zed's request (\"show the root problem the way the Chinese showed it, in that old drawing style\"): the pt-* plates, made with Kie.ai (GPT Image 2.5) in the gongbi and herbal-chart tradition on aged silk and paper, with no text, seals or signatures in the image. kind: painting (label \"Illustration\"). The painted figures are not photographs of anyone: \"person\" is false, they are never named or quoted, and none is presented as a real healer, doctor or customer. The present stays in photographs. Doctor hero samples (10 Dec 2026, Zed: \"create a whole persona around the doctor as a sample; I will give you the real doctor later\"): the sample-dr-* shots are AI stand-ins for the photos a real, licensed doctor will supply, the same made-up face throughout. Each master carries SAMPLE burned into the pixels and a band that says it is an AI stand-in, not a real doctor. kind: sample. They appear only in site/preview-doctor.html and the doctor brief (docs/14), never in site/index.html and never in the Shopify theme (the port drops them and tools/test_shopify.mjs checks). The real doctor's own photos replace them; a doctor's face is never generated. v6 (10 Dec 2026, Zed: a better offer with Buy 1 Get 1 Free and Buy 3 Get 2 Free, with an image in the offer): nx-bundle-1 to 6 are composites, not generations: the middle book box of nx-box-trio pasted 1 to 6 times onto bundle-bg.jpg (the same table and wall with the boxes and the vase taken out), with a contact shadow and a faint reflection (tools/make_bundles.py). sample-dr-hold is one more doctor stand-in (white coat, holding the patch), stamped SAMPLE like the others (tools/stamp_sample.py). The sl-* slides (v6, Zed: \"the carousel explains the history, the product, the benefits, reviews, the comparison, the story behind and the offer, square images\") are not photos: tools/make_slides.mjs renders each one from the page's own words, tokens, fonts and photos, so no slide says what the page does not. kind: slide (no label; the painting on sl-story carries its own \"Illustration\" tag). Their alt text holds every word on the slide (assets/photo/slides.json). sl-reviews is a SAMPLE layout with bracketed fields, review builds only. v8 (10 Dec 2026): the doctor stand-ins sample-dr-* are remade as a Chinese-American persona (plus sample-dr-elders and sample-dr-herbs); SAMPLE review photos sample-rv-1 to 8 and SAMPLE documents sample-cert-gmp, -iso, -lab, -ndc (stamped, preview only, never live); Welcome Kit gifts gift-guide (rendered, not generated), gift-pouch, gift-guasha, gift-mystery (Illustration until real photos); the root problem plate pb-back (Illustration).",
   "photos": [
     {
       "name": "nx-still-duo",
@@ -420,21 +420,21 @@
       "name": "sample-dr-portrait",
       "file": "sample-dr-portrait.jpg",
       "person": true,
-      "shows": "SAMPLE stand-in: the doctor's portrait in his consulting room, plain white coat, looking at the camera",
+      "shows": "SAMPLE stand-in (v8, Chinese-American persona: born and raised in California, about 43): head and shoulders in his California consulting room, white coat over an indigo shirt, thin metal glasses, looking at the camera. Kie.ai (GPT Image 2.5), text to image; SAMPLE stamped by tools/stamp_sample.py. Review builds and the preview theme only, never live",
       "kind": "sample"
     },
     {
       "name": "sample-dr-master",
       "file": "sample-dr-master.jpg",
       "person": true,
-      "shows": "SAMPLE stand-in: the doctor learning from an elderly Miao master healer at a table of dried herbs in Guizhou",
+      "shows": "SAMPLE stand-in (v8, Chinese-American persona: born and raised in California, about 43): taking notes at a table of roots and bark in a Miao wooden house in Guizhou while an elderly Miao master healer in an indigo turban holds up a root. Kie.ai (GPT Image 2.5) from the stand-in portrait; SAMPLE stamped. Never live",
       "kind": "sample"
     },
     {
       "name": "sample-dr-clinic",
       "file": "sample-dr-clinic.jpg",
       "person": true,
-      "shows": "SAMPLE stand-in: the doctor in his US clinic explaining the lower spine to a patient on a spine model",
+      "shows": "SAMPLE stand-in (v8, Chinese-American persona: born and raised in California, about 43): the ache at 40: in his California clinic at the end of a day, half up from his desk chair, a hand pressed to his own lower back, wincing; a palm tree through the window, a spine model on the desk. Kie.ai (GPT Image 2.5) from the stand-in portrait; SAMPLE stamped. Never live",
       "kind": "sample"
     },
     {
@@ -448,21 +448,21 @@
       "name": "sample-dr-journey",
       "file": "sample-dr-journey.jpg",
       "person": true,
-      "shows": "SAMPLE stand-in: the doctor with a backpack climbing stone steps into a Miao village with a young guide",
+      "shows": "SAMPLE stand-in (v8, Chinese-American persona: born and raised in California, about 43): with a canvas backpack on stone steps into a Miao village of wooden stilt houses in misty Guizhou mountains, a young Miao guide in indigo and silver pointing the way. Kie.ai (GPT Image 2.5) from the stand-in portrait; SAMPLE stamped. Never live",
       "kind": "sample"
     },
     {
       "name": "sample-dr-maker",
       "file": "sample-dr-maker.jpg",
       "person": true,
-      "shows": "SAMPLE stand-in: the doctor beside a Miao herbal maker weighing roots and bark on a hand scale",
+      "shows": "SAMPLE stand-in (v8, Chinese-American persona: born and raised in California, about 43): beside a Miao woman herbal maker in an indigo headscarf weighing roots and bark on a brass hand scale, in a workshop of jars and baskets. Kie.ai (GPT Image 2.5) from the stand-in portrait; SAMPLE stamped. Never live",
       "kind": "sample"
     },
     {
       "name": "sample-dr-apply",
       "file": "sample-dr-apply.jpg",
       "person": true,
-      "shows": "SAMPLE stand-in: the doctor pressing a plain herbal plaster onto a patient's lower back in his clinic",
+      "shows": "SAMPLE stand-in (v8, Chinese-American persona: born and raised in California, about 43): in his clinic, white coat, pressing one indigo flower-cloth plaster onto a patient's lower back (patient from behind). Kie.ai (GPT Image 2.5) from the stand-in portrait and the real patch photo; SAMPLE stamped. Never live",
       "kind": "sample"
     },
     {
@@ -512,7 +512,7 @@
       "file": "sample-dr-hold.jpg",
       "person": true,
       "kind": "sample",
-      "shows": "SAMPLE stand-in: the doctor in a white coat holding up one Norolax lower-back plaster, in his consulting room. Kie.ai (GPT Image 2.5) from the stand-in portrait and the real patch photo; SAMPLE stamped by tools/stamp_sample.py. Review builds only, never live"
+      "shows": "SAMPLE stand-in (v8, Chinese-American persona: born and raised in California, about 43): in a white coat in his consulting room, holding up one indigo flower-cloth lower-back plaster toward the camera. Kie.ai (GPT Image 2.5) from the stand-in portrait and the real patch photo; SAMPLE stamped. Also frame 2 of the gallery on the preview theme. Never live"
     },
     {
       "name": "sl-product",
@@ -732,6 +732,157 @@
       "kind": "model",
       "shows": "Model resting in a rocking chair on a porch in evening light, eyes closed, at ease",
       "made": "Kie.ai GPT Image 2.5, 10 Dec 2026 (v7); every person is a model, never a customer"
+    },
+    {
+      "name": "sample-dr-elders",
+      "file": "sample-dr-elders.jpg",
+      "person": true,
+      "kind": "sample",
+      "shows": "SAMPLE stand-in (v8, Chinese-American persona: born and raised in California, about 43): on a family visit to a hillside village in southern China, an elderly grandmother in her eighties climbs steep stone steps with a bamboo basket on her back, he climbs beside her; misty terraced hills. Kie.ai (GPT Image 2.5) from the stand-in portrait; SAMPLE stamped. Never live. Replaces sample-dr-study in step 8 (v8)",
+      "made": "Kie.ai GPT Image 2.5, 10 Dec 2026 (v8)"
+    },
+    {
+      "name": "sample-dr-herbs",
+      "file": "sample-dr-herbs.jpg",
+      "person": true,
+      "kind": "sample",
+      "shows": "SAMPLE stand-in (v8, Chinese-American persona: born and raised in California, about 43): at a wooden table with eleven small heaps of dried botanicals on rice paper (roots, bark, vine, grass, red resin, white crystals), holding one plaster and pointing to the red resin, explaining. Kie.ai (GPT Image 2.5) from the stand-in portrait and the real patch photo; SAMPLE stamped. Never live (v8, step 8: the doctor explains the eleven)",
+      "made": "Kie.ai GPT Image 2.5, 10 Dec 2026 (v8)"
+    },
+    {
+      "name": "sample-rv-1",
+      "file": "sample-rv-1.jpg",
+      "person": true,
+      "kind": "sample",
+      "shows": "SAMPLE review photo (v8): a woman about 58 kneeling at a raised vegetable bed in her garden with fresh carrots, laughing over her shoulder, an indigo flower-cloth plaster on her lower back. Kie.ai GPT Image 2.5, 10 Dec 2026 (v8) (product photos as references where the box or plaster shows); SAMPLE stamped (\"AI stand-in, not a real customer\"). A layout stand-in for the buyer's own photo: review builds and the preview theme only, never live",
+      "made": "Kie.ai GPT Image 2.5, 10 Dec 2026 (v8)"
+    },
+    {
+      "name": "sample-rv-2",
+      "file": "sample-rv-2.jpg",
+      "person": true,
+      "kind": "sample",
+      "shows": "SAMPLE review photo (v8): a man about 64 lifting his laughing toddler grandson high in a sunny backyard. Kie.ai GPT Image 2.5, 10 Dec 2026 (v8) (product photos as references where the box or plaster shows); SAMPLE stamped (\"AI stand-in, not a real customer\"). A layout stand-in for the buyer's own photo: review builds and the preview theme only, never live",
+      "made": "Kie.ai GPT Image 2.5, 10 Dec 2026 (v8)"
+    },
+    {
+      "name": "sample-rv-3",
+      "file": "sample-rv-3.jpg",
+      "person": true,
+      "kind": "sample",
+      "shows": "SAMPLE review photo (v8): an unboxing on a white kitchen counter: the Norolax book box open, four indigo flower-cloth plasters fanned out, one liner peeled, a coffee mug and a phone. Kie.ai GPT Image 2.5, 10 Dec 2026 (v8) (product photos as references where the box or plaster shows); SAMPLE stamped (\"AI stand-in, not a real customer\"). A layout stand-in for the buyer's own photo: review builds and the preview theme only, never live",
+      "made": "Kie.ai GPT Image 2.5, 10 Dec 2026 (v8)"
+    },
+    {
+      "name": "sample-rv-4",
+      "file": "sample-rv-4.jpg",
+      "person": true,
+      "kind": "sample",
+      "shows": "SAMPLE review photo (v8): a nurse about 45 in navy scrubs in a hospital break room, smiling, holding up the Norolax book box. Kie.ai GPT Image 2.5, 10 Dec 2026 (v8) (product photos as references where the box or plaster shows); SAMPLE stamped (\"AI stand-in, not a real customer\"). A layout stand-in for the buyer's own photo: review builds and the preview theme only, never live",
+      "made": "Kie.ai GPT Image 2.5, 10 Dec 2026 (v8)"
+    },
+    {
+      "name": "sample-rv-5",
+      "file": "sample-rv-5.jpg",
+      "person": true,
+      "kind": "sample",
+      "shows": "SAMPLE review photo (v8): a contractor about 52 at his pickup tailgate on a job site, grinning, holding up one indigo flower-cloth plaster. Kie.ai GPT Image 2.5, 10 Dec 2026 (v8) (product photos as references where the box or plaster shows); SAMPLE stamped (\"AI stand-in, not a real customer\"). A layout stand-in for the buyer's own photo: review builds and the preview theme only, never live",
+      "made": "Kie.ai GPT Image 2.5, 10 Dec 2026 (v8)"
+    },
+    {
+      "name": "sample-rv-6",
+      "file": "sample-rv-6.jpg",
+      "person": true,
+      "kind": "sample",
+      "shows": "SAMPLE review photo (v8): a couple in their late sixties walking a coastal cliff trail toward the camera, smiling. Kie.ai GPT Image 2.5, 10 Dec 2026 (v8) (product photos as references where the box or plaster shows); SAMPLE stamped (\"AI stand-in, not a real customer\"). A layout stand-in for the buyer's own photo: review builds and the preview theme only, never live",
+      "made": "Kie.ai GPT Image 2.5, 10 Dec 2026 (v8)"
+    },
+    {
+      "name": "sample-rv-7",
+      "file": "sample-rv-7.jpg",
+      "person": true,
+      "kind": "sample",
+      "shows": "SAMPLE review photo (v8): a woman about 45 taking a phone photo in a bathroom, her t-shirt lifted a little to show an indigo flower-cloth plaster on her lower back. Kie.ai GPT Image 2.5, 10 Dec 2026 (v8) (product photos as references where the box or plaster shows); SAMPLE stamped (\"AI stand-in, not a real customer\"). A layout stand-in for the buyer's own photo: review builds and the preview theme only, never live",
+      "made": "Kie.ai GPT Image 2.5, 10 Dec 2026 (v8)"
+    },
+    {
+      "name": "sample-rv-8",
+      "file": "sample-rv-8.jpg",
+      "person": true,
+      "kind": "sample",
+      "shows": "SAMPLE review photo (v8): a man about 70 in a cap and fleece vest fishing from a wooden dock on a misty lake at sunrise. Kie.ai GPT Image 2.5, 10 Dec 2026 (v8) (product photos as references where the box or plaster shows); SAMPLE stamped (\"AI stand-in, not a real customer\"). A layout stand-in for the buyer's own photo: review builds and the preview theme only, never live",
+      "made": "Kie.ai GPT Image 2.5, 10 Dec 2026 (v8)"
+    },
+    {
+      "name": "sample-cert-gmp",
+      "file": "sample-cert-gmp.jpg",
+      "person": false,
+      "kind": "sample",
+      "shows": "SAMPLE document (v8): a printed \"Certificate of GMP Compliance\" for [Factory name], Qiandongnan, Guizhou, scope Herbal plasters, with an abstract red seal; every number in [brackets]. Kie.ai GPT Image 2.5, 10 Dec 2026 (v8), no real organisation's logo or seal; a red diagonal SAMPLE and the band \"AI stand-in, not a real certificate\" in the pixels. Step 12 on review builds and the preview theme only, never live; replace with the real document",
+      "made": "Kie.ai GPT Image 2.5, 10 Dec 2026 (v8)"
+    },
+    {
+      "name": "sample-cert-iso",
+      "file": "sample-cert-iso.jpg",
+      "person": false,
+      "kind": "sample",
+      "shows": "SAMPLE document (v8): a printed \"Quality Management System Certificate\", Standard ISO [number]:[year], for [Factory name]; every number in [brackets]. Kie.ai GPT Image 2.5, 10 Dec 2026 (v8), no real organisation's logo or seal; a red diagonal SAMPLE and the band \"AI stand-in, not a real certificate\" in the pixels. Step 12 on review builds and the preview theme only, never live; replace with the real document",
+      "made": "Kie.ai GPT Image 2.5, 10 Dec 2026 (v8)"
+    },
+    {
+      "name": "sample-cert-lab",
+      "file": "sample-cert-lab.jpg",
+      "person": false,
+      "kind": "sample",
+      "shows": "SAMPLE document (v8): a printed \"Test Report\" from [Independent laboratory name] for the herbal back plaster, batch [batch]: lead, arsenic, mercury, cadmium, total aerobic microbial count and 24-hour adhesion, every result in [brackets]. Kie.ai GPT Image 2.5, 10 Dec 2026 (v8), no real organisation's logo or seal; a red diagonal SAMPLE and the band \"AI stand-in, not a real certificate\" in the pixels. Step 12 on review builds and the preview theme only, never live; replace with the real document",
+      "made": "Kie.ai GPT Image 2.5, 10 Dec 2026 (v8)"
+    },
+    {
+      "name": "sample-cert-ndc",
+      "file": "sample-cert-ndc.jpg",
+      "person": false,
+      "kind": "sample",
+      "shows": "SAMPLE document (v8): a printout of an \"NDC Directory · listing record\" for Norolax Herbal Back Plaster, NDC [00000-000-00], plaster, topical, camphor and menthol [x]%, with the line \"Listing is not FDA approval.\". Kie.ai GPT Image 2.5, 10 Dec 2026 (v8), no real organisation's logo or seal; a red diagonal SAMPLE and the band \"AI stand-in, not a real certificate\" in the pixels. Step 12 on review builds and the preview theme only, never live; replace with the real document",
+      "made": "Kie.ai GPT Image 2.5, 10 Dec 2026 (v8)"
+    },
+    {
+      "name": "gift-pouch",
+      "file": "gift-pouch.jpg",
+      "person": false,
+      "kind": "still",
+      "shows": "Free gift (v8, Welcome Kit): a small zip pouch in Miao indigo batik flower cloth on linen and walnut, a folded plaster beside it, dried herbs. Kie.ai GPT Image 2.5, 10 Dec 2026 (v8); shown with an Illustration tag until a real photo of the real pouch exists",
+      "made": "Kie.ai GPT Image 2.5, 10 Dec 2026 (v8)"
+    },
+    {
+      "name": "gift-guasha",
+      "file": "gift-guasha.jpg",
+      "person": false,
+      "kind": "still",
+      "shows": "Free gift (v8, Welcome Kit): a pale green jade gua sha stone on a folded indigo flower cloth, on linen and walnut. Kie.ai GPT Image 2.5, 10 Dec 2026 (v8); Illustration tag until a real photo exists",
+      "made": "Kie.ai GPT Image 2.5, 10 Dec 2026 (v8)"
+    },
+    {
+      "name": "gift-mystery",
+      "file": "gift-mystery.jpg",
+      "person": false,
+      "kind": "still",
+      "shows": "Free gift (v8, Welcome Kit): the mystery gift, a small box wrapped in indigo flower cloth, tied with a red silk cord, a blank red paper tag and dried herbs. Kie.ai GPT Image 2.5, 10 Dec 2026 (v8); Illustration tag until a real photo exists",
+      "made": "Kie.ai GPT Image 2.5, 10 Dec 2026 (v8)"
+    },
+    {
+      "name": "gift-guide",
+      "file": "gift-guide.jpg",
+      "person": false,
+      "kind": "still",
+      "shows": "Free gift (v8, Welcome Kit): the cover of \"The 24-Hour Back Guide\" (where to place it, 7 gentle morning moves, how to wear it through the night) on warm wood. Rendered with Playwright from the brand fonts, colours, seal, logo and placement map; nothing generated"
+    },
+    {
+      "name": "pb-back",
+      "file": "pb-back.jpg",
+      "person": false,
+      "kind": "illustration",
+      "shows": "The root problem (v8, step 6): an anatomical plate of the lower back seen from behind, the deep back muscles in indigo line work, a warm cinnabar glow over the lower back where they are tight and tired, the flow lines fading out at that spot; no text. Kie.ai GPT Image 2.5, 10 Dec 2026 (v8); tagged Illustration",
+      "made": "Kie.ai GPT Image 2.5, 10 Dec 2026 (v8)"
     }
   ]
 }
