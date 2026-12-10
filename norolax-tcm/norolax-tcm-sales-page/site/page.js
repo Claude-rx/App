@@ -202,6 +202,7 @@
         v.className = 'stack-v__v';
         v.textContent = g.text;
         li.appendChild(t);
+        li.appendChild(document.createTextNode(' '));   // read as "... Guide $19", not "Guide$19"
         li.appendChild(v);
         if (after) after.parentNode.insertBefore(li, after.nextSibling); else stack.appendChild(li);
         after = li;

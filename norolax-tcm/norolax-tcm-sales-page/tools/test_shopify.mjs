@@ -61,6 +61,9 @@ const PK = CFG.offer.packs, FIRST = PK[0], LAST = PK[PK.length - 1];
 const DEF = PK.find(x => x.id === CFG.offer.default_pack);
 const cents = v => Math.round(parseFloat(String(v).replace(/[^0-9.]/g, '')) * 100);
 const usd = c => '$' + (c / 100).toFixed(2).replace(/\.00$/, '');
+const PCT = (was, price) => `Save ${Math.round((was - price) * 100 / was)}%`;   // v8: the card saving, computed from the struck price
+const ATC = price => `Claim my offer · ${price}`;
+const PLASTERS = c => c.plasters || BOXES(c) * 10;
 // the mock store keeps the single box on sale but off the cards when no pack is a single box (render_shopify.mjs)
 const HIDDEN_SINGLE = !!CFG.offer.single_box_price && !PK.some(c => BOXES(c) === 1);
 const ALL = HIDDEN_SINGLE ? [{ id: '1-box', boxes: 1, price: CFG.offer.single_box_price }, ...PK] : PK;
@@ -307,14 +310,14 @@ test('commerce: prices, per-day figures and struck prices come from the variants
     variant: e.querySelector('input').dataset.variant })));
   assert.deepEqual(packs, PK.map(c => {
     const n = BOXES(c);
-    return { title: `${n} book box${n > 1 ? 'es' : ''}`, per: c.per_day, now: c.price, was: c.compare_at || null, flag: c.flag || null, lines: c.lines,
+    return { title: `${n} book box${n > 1 ? 'es' : ''} · ${PLASTERS(c)} plasters`, per: c.per_day, now: c.price, was: c.compare_at || null, flag: c.flag || null, lines: c.lines,
       deal: c.deal || null, free: c.free_boxes ? `+${c.free_boxes} free` : null,
-      save: c.compare_at ? `You save ${usd(cents(c.compare_at) - cents(c.price))}` : null,
+      save: c.compare_at ? PCT(cents(c.compare_at), cents(c.price)) : null,
       img: `../assets/tcm-photo-nx-bundle-${Math.min(n, 6)}-240.webp`, variant: String(VID(n)) };
   }));
   // the hidden single box keeps its regular price on sale (it is what makes "free" true) but never shows as a card
   if (HIDDEN_SINGLE) assert.equal(await p.$$eval('.pack[data-pack="1-box"]', e => e.length), 0, 'the single box showed as a card');
-  assert.equal(await p.$eval('#atc', b => b.textContent.replace(/\s+/g, ' ').trim()), `Add to cart · ${CFG.offer.packs.find(x => x.id === CFG.offer.default_pack).price}`);
+  assert.equal(await p.$eval('#atc', b => b.textContent.replace(/\s+/g, ' ').trim()), ATC(CFG.offer.packs.find(x => x.id === CFG.offer.default_pack).price));
   await close(p);
 });
 
@@ -361,11 +364,11 @@ test('styles: the switch lists the product styles; a style re-points the cards a
   const single = p2[0];
   assert.deepEqual(cards, PK.map(c => {
     const n = BOXES(c), price = p2[ALL.indexOf(c)], was = n > 1 && single * n > price ? single * n : null;
-    return [String(VID(100 + n)), c === LAST, usd(price), was ? usd(was) : null, was ? `You save ${usd(was - price)}` : null,
+    return [String(VID(100 + n)), c === LAST, usd(price), was ? usd(was) : null, was ? PCT(was, price) : null,
       `$${(price / 100 / (c.plasters || n * 10)).toFixed(2)} a day`];
   }));
   assert.equal(await p.$eval('#packs-5 .pack__radio:checked', r => r.value), FIRST.id, 'sold-out pack kept selected');
-  assert.equal(await p.$eval('#atc', b => b.textContent.replace(/\s+/g, ' ').trim()), `Add to cart · ${usd(p2[ALL.indexOf(FIRST)])}`);
+  assert.equal(await p.$eval('#atc', b => b.textContent.replace(/\s+/g, ' ').trim()), ATC(usd(p2[ALL.indexOf(FIRST)])));
   await p.click('#atc');
   await p.waitForURL('**/cart');
   assert.deepEqual(body, { items: [{ id: VID(100 + BOXES(FIRST)), quantity: 1 }] });
@@ -377,7 +380,7 @@ test('styles: a one-option product shows no switch and keeps the pack cards work
   const html = fs.readFileSync(path.join(SHOP, '_preview', 'single.html'), 'utf8');
   assert.ok(!/class="styles"/.test(html), 'a style switch rendered for a one-option product');
   const p = await open('shopify/_preview/single.html', 390, 844);
-  assert.deepEqual(await p.$$eval('#packs-5 .pack__title', e => e.map(x => x.textContent)), PK.map(c => { const n = BOXES(c); return `${n} book box${n > 1 ? 'es' : ''}`; }));
+  assert.deepEqual(await p.$$eval('#packs-5 .pack__title', e => e.map(x => x.textContent)), PK.map(c => { const n = BOXES(c); return `${n} book box${n > 1 ? 'es' : ''} · ${PLASTERS(c)} plasters`; }));
   assert.equal(await p.$eval('#sticky [data-bind="title"]', e => e.textContent), `${BOXES(DEF)} book box${BOXES(DEF) > 1 ? 'es' : ''}`);
   await close(p);
 });
@@ -400,6 +403,67 @@ test('toggles: every real-only line renders when switched on', async () => {
   const html = fs.readFileSync(path.join(SHOP, '_preview', 'toggles.html'), 'utf8');
   assert.ok(!/Liquid error/i.test(html), 'Liquid error in the toggles render');
   await close(p);
+});
+
+// v8: the Welcome Kit (gift blocks in the first-screen section, rendered by snippets/tcm-gifts.liquid) and the sample
+// rating line. The kit shows on the storefront only once "Show the Welcome Kit" is ticked (real gifts, real values) or on
+// a preview theme; the rating line only ever on a preview theme. The header bar names the store's first free deal.
+const KIT = (CFG.offer.kit && CFG.offer.kit.gifts) || [];
+const kitState = p => p.evaluate(() => {
+  const T = e => (e?.textContent || '').replace(/\s+/g, ' ').trim();
+  return { tiles: [...document.querySelectorAll('#kit-5 .kit__g')].map(g => ({ name: T(g.querySelector('.kit__name')), val: T(g.querySelector('.kit__val s')),
+      on: g.classList.contains('is-on'), lock: T(g.querySelector('.kit__lock')), tag: T(g.querySelector('.kit__tag')), img: g.querySelector('img')?.getAttribute('src') || '' })),
+    worth: T(document.querySelector('[data-kit-worth]')), sum: T(document.querySelector('[data-kit-sum]')),
+    chips: [...document.querySelectorAll('#packs-5 .pack')].map(c => [...c.querySelectorAll('.pack__gift')].map(T)),
+    stack: [...document.querySelectorAll('[data-stack] .stack-v__gift')].map(T), rating: T(document.querySelector('.rating')), ann: T(document.querySelector('.ann')) };
+});
+test('offer: the Welcome Kit and the rating line stay off the storefront until real; the switch or a preview theme shows them', async () => {
+  const first = PK.find(c => c.free_boxes && c.deal);
+  for (const f of ['tcm-01-05-first-screen.liquid', 'tcm-00-header.liquid']) {
+    const st = schemaOf(f).settings.find(x => x.id === 'show_welcome_kit');
+    assert.equal(st?.type, 'checkbox', `${f}: show_welcome_kit missing`);
+    assert.equal(st.default, !!CFG.toggles.welcome_kit, `${f}: show_welcome_kit must follow config (off until the gifts and values are real)`);
+  }
+  const gb = schemaOf('tcm-01-05-first-screen.liquid').blocks.find(b => b.type === 'gift');
+  assert.ok(gb, 'no "gift" block type in the first-screen section');
+  for (const k of ['name', 'short', 'value', 'unlock', 'image', 'img_asset', 'alt', 'tag']) assert.ok(gb.settings.some(x => x.id === k), `gift block setting ${k} missing`);
+  const fs5 = Object.values(template.sections).find(x => x.type === 'tcm-01-05-first-screen');
+  assert.deepEqual((fs5.block_order || Object.keys(fs5.blocks)).map(k => fs5.blocks[k]).filter(b => b.type === 'gift').map(b => b.settings.name),
+    KIT.map(g => g.name), 'the template carries one gift block per config gift, in order');
+  // the live theme, default settings: no kit, no rating, the bar names the first free deal
+  const readPreview = f => fs.readFileSync(path.join(SHOP, '_preview', f), 'utf8');
+  const live = readPreview('index.html');
+  assert.ok(!/kit__g|id="kit-5"|class="rating|Welcome Kit/.test(live.replace(/<script[\s\S]*?<\/script>/g, '')), 'a kit or rating part on the default storefront');
+  const p0 = await open('shopify/_preview/index.html', 390, 844);
+  const s0 = await kitState(p0);
+  assert.ok(s0.ann.startsWith('The Welcome Offer') && s0.ann.includes(first.deal), `header bar: ${s0.ann}`);
+  await close(p0);
+  // the switch ticked on the live theme: the kit (real gifts) but never the sample rating
+  render('kit-live.html', '--toggles-on');
+  const p1 = await open('shopify/_preview/kit-live.html', 1440, 900);
+  const s1 = await kitState(p1);
+  assert.deepEqual(s1.tiles.map(t => [t.name, t.val, t.tag]), KIT.map(g => [g.name, g.value, 'Illustration']));
+  assert.deepEqual(s1.tiles.map(t => t.img), KIT.map(g => `../assets/tcm-photo-${g.image}-240.webp`), 'a gift tile without its theme picture');
+  const n = BOXES(DEF), mine = KIT.filter(g => n >= g.unlock_boxes);
+  assert.deepEqual(s1.tiles.map(t => t.on), KIT.map(g => n >= g.unlock_boxes), 'tiles lit for the default pack');
+  assert.deepEqual(s1.tiles.map(t => t.lock), KIT.map(g => n >= g.unlock_boxes ? '' : `With ${g.unlock_boxes} boxes`));
+  assert.equal(s1.worth, usd(KIT.reduce((a, g) => a + cents(g.value), 0)), 'the kit total adds up the gift values');
+  assert.deepEqual(s1.chips, PK.map(c => KIT.filter(g => BOXES(c) >= g.unlock_boxes).map(g => g.short)));
+  assert.deepEqual(s1.stack, mine.map(g => `Free gift: ${g.name} ${g.value}`), 'step 16 lists the gifts of the default pack');
+  assert.ok(s1.ann.includes('+ a free Welcome Kit'), 'the header bar names the kit once it is on');
+  assert.equal(s1.rating, '', 'the sample rating line on the live theme');
+  assert.deepEqual(p1.errors, []); assert.deepEqual(p1.failed, []);
+  await p1.click(`#packs-5 .pack__radio[value="${LAST.id}"]`);
+  assert.ok((await kitState(p1)).tiles.every(t => t.on), 'the largest pack lights every gift');
+  await close(p1);
+  // a preview theme: kit and the sample rating line, above the title, tagged Sample; nothing with the box unticked
+  render('kit-preview.html', '--role', 'unpublished');
+  render('kit-preview-off.html', '--role', 'unpublished', '--no-preview');
+  const pv = readPreview('kit-preview.html');
+  assert.match(pv, /class="rating"[\s\S]*?rating__tag">Sample</, 'the sample rating line is missing on the preview theme');
+  assert.ok(pv.indexOf('class="rating"') < pv.indexOf('<h1'), 'the rating line sits above the title');
+  assert.ok(/id="kit-5"/.test(pv) && (pv.match(/<li class="kit__g"/g) || []).length === KIT.length, 'the kit is missing on the preview theme');
+  assert.ok(!/class="rating"/.test(readPreview('kit-preview-off.html')) && !/id="kit-5"/.test(readPreview('kit-preview-off.html')), 'kit or rating with preview_samples unticked');
 });
 
 const founderOf = html => {

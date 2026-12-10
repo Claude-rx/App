@@ -585,6 +585,98 @@ test('offer: each card shows its bundle photo, the deal, the free boxes and the 
   await close(p);
 });
 
+// v8: the Welcome Offer. The free Welcome Kit and the rating line are samples until real (toggles.welcome_kit, sample builds);
+// the live page names the deal and the saving it can back, and nothing else.
+const KIT = (CFG.offer.kit && CFG.offer.kit.gifts) || [];
+const pctOf = x => x.was ? `${Math.round((money(x.was) - money(x.price)) * 100 / money(x.was))}%` : '';
+test('offer (live): no Welcome Kit and no rating; the bar names the first free deal; the checks back every saving', async () => {
+  const live = fs.readFileSync(path.join(SITE, 'index.html'), 'utf8');
+  for (const bad of ['id="kit-5"', 'kit__g', 'class="rating', 'Welcome Kit', 'data-kit-', '1,284'])
+    assert.ok(!live.includes(bad), `the live page carries a sample offer part: ${bad}`);
+  const p = await open(390, 844);
+  const first = PACKS.find(x => x.free);
+  const bar = await p.$eval('.ann', e => e.textContent.replace(/\s+/g, ' ').trim());
+  assert.ok(bar.startsWith('The Welcome Offer') && bar.includes(first.deal), `announcement bar: ${bar}`);
+  assert.ok(!/button|href/.test(await p.$eval('.ann', e => e.innerHTML)), 'the announcement bar is text only');
+  assert.deepEqual(await p.$$eval('.buy__legend', e => e.map(x => x.textContent)), ['CHOOSE YOUR PLASTER', 'CHOOSE YOUR WELCOME OFFER']);
+  assert.deepEqual(await p.$$eval('#packs-5 .pack', els => els.map(e => e.querySelector('.pack__flag')?.textContent || '')),
+    CFG.offer.packs.map(x => x.flag || ''), 'the live flags come from config ("Most gifts" waits for the kit)');
+  for (const f of CFG.offer.packs.map(x => x.flag).filter(Boolean)) assert.ok(!/most popular|best value|best seller/i.test(f), `a flag we cannot back: ${f}`);
+  const checks = () => p.$$eval('.buy__checks li:not([hidden])', e => e.map(x => x.textContent.replace(/\s+/g, ' ').trim()));
+  assert.deepEqual(await checks(), [`Save ${pctOf(DEFAULT)} vs single boxes`,
+    `${CFG.guarantee.guarantee_name}: ${CFG.guarantee.guarantee_days} nights on your own back, or your money back`, CFG.offer.shipping_line]);
+  await close(p);
+});
+
+test('offer (kit): the Welcome Kit lights up by pack (click, keys, step 16), with chips, a live sum and the value stack', async () => {
+  const out = path.join(SITE, '_test-kit.html');
+  const r = py(['tools/build_sections.py', '--on', 'sample', '--out', out]);
+  assert.equal(r.code, 0, r.out);
+  try {
+    const p = await open(1440, 900, { file: '_test-kit.html' });
+    const val = g => money(g.value), plus = gs => gs.some(g => String(g.value).includes('+')) ? '+' : '';
+    const mine = n => KIT.filter(g => n >= g.unlock_boxes);
+    const usd = v => `$${v.toLocaleString('en-US')}`;
+    const state = () => p.evaluate(() => {
+      const T = e => (e?.textContent || '').replace(/\s+/g, ' ').trim();
+      return {
+        tiles: [...document.querySelectorAll('#kit-5 .kit__g')].map(g => ({ name: T(g.querySelector('.kit__name')), on: g.classList.contains('is-on'),
+          lock: T(g.querySelector('.kit__lock')), tag: T(g.querySelector('.kit__tag')), val: T(g.querySelector('.kit__val s')) })),
+        sum: T(document.querySelector('[data-kit-sum]')), now: T(document.querySelector('[data-kit-now]')),
+        chips: Object.fromEntries([...document.querySelectorAll('#packs-5 .pack')].map(c => [c.dataset.pack, [...c.querySelectorAll('.pack__gift')].map(T)])),
+        stack: [...document.querySelectorAll('[data-stack] .stack-v__gift')].map(T),
+        total: T(document.querySelector('.stack-v__total [data-bind="total"]')), save: T(document.querySelector('.stack-v__total [data-bind="save"]')),
+        flag6: T(document.querySelector('#packs-5 .pack:last-child .pack__flag')) };
+    });
+    const expect = async (x, how) => {
+      const st = await state(), gs = mine(x.n);
+      assert.deepEqual(st.tiles.map(t => t.on), KIT.map(g => x.n >= g.unlock_boxes), `${how}: lit tiles`);
+      assert.deepEqual(st.tiles.map(t => t.lock), KIT.map(g => x.n >= g.unlock_boxes ? '' : `With ${g.unlock_boxes} boxes`), `${how}: lock labels`);
+      const worth = `${usd(gs.reduce((a, g) => a + val(g), 0))}${plus(gs)}`;
+      assert.equal(st.sum, `With this offer: ${gs.length} free gift${gs.length > 1 ? 's' : ''} worth ${worth}`, `${how}: the live sum`);
+      assert.equal(st.now, `${gs.length} free gift${gs.length > 1 ? 's' : ''} worth ${worth}`, `${how}: the check under the button`);
+      assert.deepEqual(st.stack, gs.map(g => `Free gift: ${g.name} ${g.value}`), `${how}: step 16 gift rows`);
+      const total = money(x.was) + gs.reduce((a, g) => a + val(g), 0);
+      assert.equal(st.total, `${usd(total)}${plus(gs)}`, `${how}: value stack total`);
+      assert.equal(st.save, `${usd(total - money(x.price))}${plus(gs)}`, `${how}: value stack saving`);
+      assert.equal(await atcLabel(p), ATC(x.price), `${how}: button`);
+      assert.equal(await p.$eval('[data-bind="pct"]', e => e.textContent), pctOf(x), `${how}: the percentage check`);
+    };
+    const st0 = await state();
+    assert.deepEqual(st0.tiles.map(t => t.name), KIT.map(g => g.name));
+    assert.deepEqual(st0.tiles.map(t => t.val), KIT.map(g => g.value));
+    assert.ok(st0.tiles.every(t => t.tag === 'Illustration'), 'every gift picture is tagged Illustration until real photos exist');
+    assert.deepEqual(st0.chips, Object.fromEntries(PACKS.map(x => [x.id, mine(x.n).map(g => g.short)])), 'each card lists its own gifts');
+    assert.equal(st0.flag6, CFG.offer.packs[CFG.offer.packs.length - 1].kit_flag || CFG.offer.packs[CFG.offer.packs.length - 1].flag);
+    const all = KIT.reduce((a, g) => a + val(g), 0);
+    assert.equal(await p.$eval('[data-kit-worth]', e => e.textContent), usd(all), 'the kit total is computed from the gift values');
+    assert.deepEqual(await p.$eval('#kit-5', k => ({ role: k.getAttribute('role'), label: document.getElementById(k.getAttribute('aria-labelledby'))?.textContent.trim(),
+      live: k.querySelector('[data-kit-sum]').getAttribute('aria-live') })), { role: 'group', label: `YOUR FREE WELCOME KIT Worth up to ${usd(all)}`, live: 'polite' });
+    await expect(DEFAULT, 'default');
+    await p.focus(`#packs-5 .pack__radio[value="${DEFAULT.id}"]`);
+    await p.keyboard.press('ArrowRight');
+    await expect(PACKS[PACKS.indexOf(DEFAULT) + 1], 'arrow key');
+    const small = PACKS[0];
+    await p.locator(`#packs-16 .pack__radio[value="${small.id}"]`).scrollIntoViewIfNeeded();
+    await p.click(`#packs-16 .pack__radio[value="${small.id}"]`);
+    await expect(small, 'step 16');
+    // the sample rating line sits above the title, tagged, only here
+    const rating = await p.$eval('.rating', e => ({ text: e.textContent.replace(/\s+/g, ' ').trim(), tag: e.querySelector('.rating__tag')?.textContent,
+      before: !!(e.compareDocumentPosition(document.querySelector('h1')) & Node.DOCUMENT_POSITION_FOLLOWING) }));
+    assert.equal(rating.tag, 'Sample');
+    assert.ok(rating.before, 'the rating line sits above the title');
+    assert.ok(/4\.8/.test(rating.text), rating.text);
+    assert.ok((await p.$eval('.ann', e => e.textContent)).includes('+ a free Welcome Kit'));
+    assert.deepEqual(p.failed, []);
+    assert.deepEqual(p.errors, []);
+    await close(p);
+    const q = py(['tools/qa_check.py', out, '--on', 'sample']);
+    assert.ok(!/ERROR (banned|CTAs|section order|\d+ (em|en) dash)/.test(q.out), q.out);
+  } finally {
+    fs.rmSync(out, { force: true });
+  }
+});
+
 // ================================================================= CART
 test('cart (prototype): Add to cart confirms the pack on screen without leaving the page', async () => {
   const p = await open();

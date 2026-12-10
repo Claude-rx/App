@@ -70,11 +70,11 @@
 <h3 class="h3">{{ section.settings.t_2b0d2e9 }}</h3>
 <p class="stack-v__sub">{{ section.settings.t_61a5fb7 }}</p>
 <ul class="stack-v__list stack-v__list--vals" data-stack="">
-<li><span><span data-bind="title">{% if product.options.size > 1 %}{{ tcm_dv.option2 | escape }}{% else %}{{ tcm_dv.title | escape }}{% endif %}</span> {{ section.settings.t_11ad52c }}</span><s class="stack-v__v" data-bind="boxval">{{ tcm_dv_was }}</s></li>
-<li>{{ section.settings.t_a6a49bc }}</li>
-<li>{{ section.settings.t_d2252cf }}</li>
+<li><span><span data-bind="title">{% if product.options.size > 1 %}{{ tcm_dv.option2 | escape }}{% else %}{{ tcm_dv.title | escape }}{% endif %}</span> {{ section.settings.t_11ad52c }}</span> <s class="stack-v__v" data-bind="boxval">{{ tcm_dv_was }}</s></li>
+<li>{{ section.settings.t_c34e9b9 }}</li>
+<li>{{ section.settings.t_1c96998 }}</li>
 </ul>
-<p class="stack-v__total"><span class="stack-v__was">{{ section.settings.t_7a9b1c0 }} <s data-bind="total">{{ tcm_dv_was }}</s></span><span class="stack-v__now">{{ section.settings.t_24345a1 }} <b data-bind="price">{{ tcm_dv.price | money_without_trailing_zeros }}</b></span><span class="stack-v__save">{{ section.settings.t_f0f1743 }} <span data-bind="save">{{ tcm_dv_save }}</span></span></p>
+<p class="stack-v__total"><span class="stack-v__was">{{ section.settings.t_7a9b1c0 }} <s data-bind="total">{{ tcm_dv_was }}</s></span> <span class="stack-v__now">{{ section.settings.t_24345a1 }} <b data-bind="price">{{ tcm_dv.price | money_without_trailing_zeros }}</b></span> <span class="stack-v__save">{{ section.settings.t_f0f1743 }} <span data-bind="save">{{ tcm_dv_save }}</span></span></p>
 </div>
 <p class="anchor">{{ section.settings.t_2036002 }} {% render 'tcm-per-day', variant: tcm_v2 %} {{ section.settings.t_830a1e0 }}</p>
       {%- if product.options.size > 1 -%}
@@ -175,15 +175,15 @@
   },
   {
    "type": "html",
-   "id": "t_a6a49bc",
-   "label": "Free US shipping on every offerFree",
-   "default": "<span>Free US shipping on every offer</span><b class=\"stack-v__v\">Free</b>"
+   "id": "t_c34e9b9",
+   "label": "Free US shipping on every offer Free",
+   "default": "<span>Free US shipping on every offer</span> <b class=\"stack-v__v\">Free</b>"
   },
   {
    "type": "html",
-   "id": "t_d2252cf",
+   "id": "t_1c96998",
    "label": "The 90-Night Promise: 90 nights to judge it on your …",
-   "default": "<span>The 90-Night Promise: 90 nights to judge it on your own back</span><b class=\"stack-v__v\">Included</b>"
+   "default": "<span>The 90-Night Promise: 90 nights to judge it on your own back</span> <b class=\"stack-v__v\">Included</b>"
   },
   {
    "type": "text",

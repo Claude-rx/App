@@ -103,9 +103,9 @@
           </div>
         </fieldset>
         <template data-toggle="welcome_kit"><div class="kit" id="kit-5" role="group" aria-labelledby="kit-5-h">
-          <p class="kit__h" id="kit-5-h"><span class="mono kit__k">YOUR FREE WELCOME KIT</span><span class="kit__worth">Worth up to <b data-kit-worth>{kit_worth}</b></span></p>
+          <p class="kit__h" id="kit-5-h"><span class="mono kit__k">YOUR FREE WELCOME KIT</span> <span class="kit__worth">Worth up to <b data-kit-worth>{kit_worth}</b></span></p>
           <ul class="kit__row">
-            {{#kit_gifts}}<li class="kit__g" data-unlock="{{unlock}}" data-short="{{short}}"><span class="kit__ph"><img src="assets/web/photo/{{image}}-240.webp" srcset="assets/web/photo/{{image}}-240.webp 240w, assets/web/photo/{{image}}-480.webp 480w" sizes="(min-width: 768px) 120px, 22vw" alt="{{alt}}" width="240" height="240" loading="lazy" decoding="async"><span class="kit__tag">Illustration</span></span><span class="kit__name">{{name}}</span><span class="kit__val"><s>{{value}}</s> <b>Free</b></span><span class="kit__lock"></span></li>{{/kit_gifts}}
+            {{#kit_gifts}}<li class="kit__g" data-unlock="{{unlock}}" data-short="{{short}}"><span class="kit__ph"><img src="assets/web/photo/{{image}}-240.webp" srcset="assets/web/photo/{{image}}-240.webp 240w, assets/web/photo/{{image}}-480.webp 480w" sizes="(min-width: 768px) 120px, 22vw" alt="{{alt}}" width="240" height="240" loading="lazy" decoding="async"><span class="kit__tag">Illustration</span></span><span class="kit__name">{{name}}</span> <span class="kit__val"><s>{{value}}</s> <b>Free</b></span> <span class="kit__lock"></span></li>{{/kit_gifts}}
           </ul>
           <p class="kit__sum" data-kit-sum aria-live="polite">With this offer: {kit_now}</p>
         </div></template>
