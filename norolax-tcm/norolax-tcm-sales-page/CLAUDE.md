@@ -43,8 +43,8 @@ The page must feel like an heirloom, not a drugstore: high perceived value throu
 | 10 | `docs/10-assets-manifest.md` | Every asset, where it goes, sizes |
 | 11 | `docs/11-build-and-shopify.md` | Static prototype, then Shopify sections |
 | 12 | `docs/12-qa-checklist.md` | What must pass before hand-back |
-| 13 | `docs/13-copy-edit-pass.md` | Every change Zed asked for since copy v2, and why (v3, v4, v5, the founder, the doctor sample, v6: the offer, the carousel, the paperwork, the reviews layout) |
-| 14 | `docs/14-doctor-hero-brief.md` | The doctor as the hero of 8f: a SAMPLE to show the real doctor. The story word for word, his facts, the eight-photo shot list, his public persona (bios, full story, voice, look, where he appears, a 60-second script), what he may say, the paperwork, how it goes live |
+| 13 | `docs/13-copy-edit-pass.md` | Every change Zed asked for since copy v2, and why (v3, v4, v5, the founder, the doctor sample, v6: the offer, the carousel, the paperwork, the reviews layout; v7: square gallery, SAMPLE parts on the preview theme; v8: root problem and root solution, the Chinese-American doctor, the gāoyào, the Welcome Offer, SAMPLE certificates and review wall) |
+| 14 | `docs/14-doctor-hero-brief.md` | The doctor as the hero of 8c (and his herbs in 8d): a SAMPLE to show the real doctor. The story word for word, his facts, the nine-photo shot list, his public persona (bios, full story, voice, look, where he appears, a 60-second script), what he may say, the paperwork, how it goes live |
 | 15 | `docs/15-testimonial-collection-plan.md` | Real social proof: how to collect reviews with photos, video testimonials and before/after stories (review app, when to ask, written release, incentives disclosed, what never to do) |
 | data | `config/page.config.json`, `config/ingredients.json` | Prices, packs, urgency, scarcity, toggles, ingredients |
 | look | `docs/05` (v4) | The current look. `reference/visual-reference/index.html` is the v1 print look, kept for reference: **not the structure** (its extra buttons break the two-CTA rule) and, since v4, not the look |
@@ -70,7 +70,7 @@ The page must feel like an heirloom, not a drugstore: high perceived value throu
 | Scarcity | `off` (origin line only) until inventory is live | config `scarcity` |
 | Hero video | to be shot; packaging composition meanwhile | config `toggles.hero_video` |
 | Reviews, practitioner, narrator, FDA listing, quality report | hidden until real | config `toggles` |
-| Hero of 8f | the founder; the doctor version is a SAMPLE (bracketed facts, AI stand-ins stamped SAMPLE) until a real, licensed doctor signs. Shown on the unpublished preview theme only | `toggles.doctor`, docs/14 |
+| Hero of 8c | the founder; the doctor version is a SAMPLE (bracketed facts, AI stand-ins stamped SAMPLE) until a real, licensed doctor signs. Shown on the unpublished preview theme only | `toggles.doctor`, docs/14 |
 | Real reviews, videos, before/after stories | collected per docs/15 (review app, day 10 and 21 asks, consent, disclosed incentives); step 18 hidden on the live store until real | docs/15 |
 | Active strengths, Drug Facts | placeholders until the label exists | docs/08 |
 
