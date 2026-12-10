@@ -12,7 +12,7 @@ Owner: Zed (CEO). Kit updated 8 Dec 2026. Store: norolax.com (Shopify).
 
 Tagline: **Ancestral ingredients. Modern medicine.** Seal phrase: **古方新制**, "the old formula, newly made".
 
-The page must feel like an heirloom, not a drugstore: high perceived value through restraint, the seal and real detail. Since v4 (10 Dec 2026) the look is premium-modern, "Indigo and Porcelain": soft serif headlines, white rounded cards, deep indigo bands and still-life photography (Zed rejected the paper-and-print look as cheap and pointed at im8health.com for the polish; we take the polish only, never their content or brand). docs/05 and docs/06 are the current system. Since v5 (10 Dec 2026, Zed: "show it the way the Chinese showed it") the story in steps 6 to 8 is told in classical Chinese paintings (`pt-*`, tagged Illustration, docs/06) and the hero, the founder, is on the page in the third person; only his name, real portrait and own words stay real-only (docs/09). A doctor can take the founder's place as the hero once a real, licensed one signs: the doctor version is built as a SAMPLE for Zed to show him (`toggles.doctor`, off; docs/14).
+The page must feel like an heirloom, not a drugstore: high perceived value through restraint, the seal and real detail. Since v4 (10 Dec 2026) the look is premium-modern, "Indigo and Porcelain": soft serif headlines, white rounded cards, deep indigo bands and still-life photography (Zed rejected the paper-and-print look as cheap and pointed at im8health.com for the polish; we take the polish only, never their content or brand). docs/05 and docs/06 are the current system. Since v5 (10 Dec 2026, Zed: "show it the way the Chinese showed it") the story in steps 6 to 8 is told in classical Chinese paintings (`pt-*`, tagged Illustration, docs/06) and the hero, the founder, is on the page in the third person; only his name, real portrait and own words stay real-only (docs/09). A doctor can take the founder's place as the hero once a real, licensed one signs: the doctor version is built as a SAMPLE for Zed to show him (`toggles.doctor`, off; docs/14). Since v6 (10 Dec 2026) the offer is **Buy 1 Get 1 Free** and **Buy 3 Get 2 Free** with bundle photos; the first-screen gallery is a carousel of square slides made from the page's own words (`npm run slides`); and steps 12 and 18 have SAMPLE layouts for the paperwork (FDA listing, facility, GMP, lab) and the reviews, seen only in the review build `npm run build:preview-samples`, never live until real (docs/13 v6).
 
 ## 2. Non-negotiables
 
@@ -43,8 +43,8 @@ The page must feel like an heirloom, not a drugstore: high perceived value throu
 | 10 | `docs/10-assets-manifest.md` | Every asset, where it goes, sizes |
 | 11 | `docs/11-build-and-shopify.md` | Static prototype, then Shopify sections |
 | 12 | `docs/12-qa-checklist.md` | What must pass before hand-back |
-| 13 | `docs/13-copy-edit-pass.md` | Every change Zed asked for since copy v2, and why (v3, v4, v5, the founder, the doctor sample) |
-| 14 | `docs/14-doctor-hero-brief.md` | The doctor as the hero of 8f: a SAMPLE to show the real doctor. The story word for word, his facts, the seven-photo shot list, his public persona (bios, full story, voice, look, where he appears, a 60-second script), what he may say, the paperwork, how it goes live |
+| 13 | `docs/13-copy-edit-pass.md` | Every change Zed asked for since copy v2, and why (v3, v4, v5, the founder, the doctor sample, v6: the offer, the carousel, the paperwork, the reviews layout) |
+| 14 | `docs/14-doctor-hero-brief.md` | The doctor as the hero of 8f: a SAMPLE to show the real doctor. The story word for word, his facts, the eight-photo shot list, his public persona (bios, full story, voice, look, where he appears, a 60-second script), what he may say, the paperwork, how it goes live |
 | data | `config/page.config.json`, `config/ingredients.json` | Prices, packs, urgency, scarcity, toggles, ingredients |
 | look | `docs/05` (v4) | The current look. `reference/visual-reference/index.html` is the v1 print look, kept for reference: **not the structure** (its extra buttons break the two-CTA rule) and, since v4, not the look |
 
@@ -62,7 +62,8 @@ The page must feel like an heirloom, not a drugstore: high perceived value throu
 | --- | --- | --- |
 | Logo | Proposal 01, The Seal House | `assets/brand/logo/` |
 | Chinese name | 诺络舒, native-speaker check pending | docs/04 |
-| Prices | 1 / 2 / 3 book boxes: $39 / $69 / $89, 10 plasters each | config `offer` |
+| Offer | Buy 1, get 1 free: 2 book boxes, 20 plasters, $39 · Buy 3, get 2 free: 5 book boxes, 50 plasters, $117 · a single box $39 (no card). The store still sells 1 / 2 / 3 boxes at $39 / $69 / $89 until Zed approves the variant change (BUILD.md) | config `offer`, docs/13 v6 |
+| Paperwork (step 12) | hidden until every number is real; SAMPLE stamps in the review build only. Never "FDA approved" | `toggles.certificates`, config `certificates` |
 | Guarantee | The 90-Night Promise, terms to confirm | config `guarantee` |
 | Urgency | off until the shipping cutoff is confirmed | config `urgency` |
 | Scarcity | `off` (origin line only) until inventory is live | config `scarcity` |

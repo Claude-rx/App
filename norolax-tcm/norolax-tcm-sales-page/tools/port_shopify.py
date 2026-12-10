@@ -87,7 +87,9 @@ def convert_url_attr(val):
 # ------------------------------------------------------------------ pre-render (source -> marked HTML)
 TPL_RE = re.compile(r'<template data-toggle(-off)?="([a-z_0-9]+)">((?:(?!<template).)*?)</template>', re.S)   # -off: kept while x is off
 SPECIAL = {'{price_1}': '⟦price_min⟧', '{selected_price}': '⟦sel_price⟧', '{selected_title}': '⟦sel_title⟧',
-           '{per_day_value_2}': '⟦perday_v2⟧', '{inventory}': '⟦inventory⟧', '/products/{shopify_handle}': '⟦product_url⟧'}
+           '{per_day_value_2}': '⟦perday_v2⟧', '{per_day_value_1}': '⟦perday_v2⟧', '{inventory}': '⟦inventory⟧',
+           '/products/{shopify_handle}': '⟦product_url⟧', '{selected_was}': '⟦sel_was⟧', '{selected_save}': '⟦sel_save⟧',
+           '{free_boxes_line}': '⟦free_line⟧'}
 
 
 OPT_DEFAULTS = {'urgency_cutoff_line': B.cfg['urgency'].get('urgency_cutoff_line') or ''}   # real line, shown only behind its toggle
@@ -110,6 +112,13 @@ DOCTOR_ALL = B.cfg.get('doctor', {})
 DOCTOR = {k: v for k, v in DOCTOR_ALL.items() if not k.startswith('_') and (not k.startswith('doctor_photo_') or k == 'doctor_photo_note')}
 DOCTOR_PHOTOS = [k for k in DOCTOR_ALL if k.startswith('doctor_photo_') and k != 'doctor_photo_note']
 OPT_DEFAULTS.update(DOCTOR)
+# 12 · the paperwork (config.certificates, v6): each number a text setting whose default is its [bracketed] placeholder.
+# tcm_certs_ok shows the panel on the storefront only when the switch is on and no number is blank or [bracketed].
+CERTS = {k: v for k, v in B.cfg.get('certificates', {}).items() if not k.startswith('_')}
+OPT_DEFAULTS.update(CERTS)
+OPT_LABELS.update({'cert_ndc': 'NDC from the FDA drug listing, e.g. NDC 12345-678-90', 'cert_fei': 'FEI number of the registered facility',
+                   'cert_facility': 'Factory name and place', 'cert_gmp': 'GMP standard, issuer and certificate number',
+                   'cert_lab': 'Independent lab name', 'cert_report': 'Lab report number and batch'})
 OPT_LABELS.update({'doctor_name': "Doctor's full name, as on the licence", 'doctor_short': 'Short name, e.g. Dr. Last',
                    'doctor_credential': 'Credential, e.g. DACM, L.Ac. or MD', 'doctor_city': 'City and state of the practice',
                    'doctor_years': 'Years in practice (a number)', 'doctor_trip_date': 'When the trip to Guizhou was (month and year)',
@@ -121,7 +130,7 @@ PICKER_LABELS = {'founder_photo': "Founder's photo (a real photo, never generate
 DOCTOR_SHOTS = {'doctor_photo_hero': ('the doctor with a Miao master', '16:9', 'hero'), 'doctor_photo_clinic': ('01 the clinic', '3:4', '01 clinic'),
                 'doctor_photo_study': ('02 the question', '3:4', '02 question'), 'doctor_photo_journey': ('03 Guizhou', '3:2', '03 Guizhou'),
                 'doctor_photo_maker': ('04 Qiandongnan', '3:2', '04 maker'), 'doctor_photo_apply': ('05 the new way', '3:2', '05 new way'),
-                'doctor_photo_portrait': ('portrait', '3:4', 'portrait')}
+                'doctor_photo_hold': ('holding the plaster', '1:1', 'holding'), 'doctor_photo_portrait': ('portrait', '3:4', 'portrait')}
 for _k, (_what, _ratio, _short) in DOCTOR_SHOTS.items():        # labels stay short: Shopify refused 75-character ones
     PICKER_LABELS[_k] = f'Doctor photo, {_short} {_ratio} (never generated)'
 # an image picker's <img>: alt ({placeholders} become the matching settings), sizes, widths, largest width
@@ -161,6 +170,7 @@ def prerender(src, toggles, opts=None, slots=None, pickers=None):
         return '<template data-toggle="%s">%s</template>' % (name, re.sub(r'<!--\s*(.*?)\s*-->', one, body, flags=re.S))
     src = re.sub(r'<template data-toggle="([a-z_0-9]+)">((?:(?!<template).)*?)</template>', slot, src, flags=re.S)
     src = re.sub(r'<!--(?!\s*NX).*?-->', '', src, flags=re.S)
+    src = re.sub(r'<template data-toggle="sample">(?:(?!<template).)*?</template>', '', src, flags=re.S)   # SAMPLE marks: review builds only
     src = re.sub(r'\{\{#packs\}\}.*?\{\{/packs\}\}', '⟦packs⟧', src, flags=re.S)
     src = re.sub(r'\{\{#styles\}\}.*?\{\{/styles\}\}', '⟦styles⟧', src, flags=re.S)
     src = src.replace('{{#has_styles}}', '⟦ifstyles⟧').replace('{{/has_styles}}', '⟦endstyles⟧')
@@ -176,7 +186,7 @@ def prerender(src, toggles, opts=None, slots=None, pickers=None):
         k, v = m.group(1), B.flat.get(m.group(1))
         if v is None:
             return m.group(0)
-        if k in FOUNDER or k in DOCTOR:                                # a founder or doctor fact: always its own line
+        if k in FOUNDER or k in DOCTOR or k in CERTS:                  # a founder, doctor or certificate fact: always its own line
             opts.append(k)
             return '⟦opt:%s⟧' % k
         if v == '':                                                     # empty in the config: an editable line, empty by default
@@ -456,6 +466,10 @@ def toggle_setting(name):
         return {'type': 'checkbox', 'id': 'show_doctor', 'label': "Show 8f as the doctor's story (real doctor only)", 'default': bool(B.cfg['toggles'][name]),
                 'info': "Real, licensed doctor and signed release only (docs/14). The store shows it once every doctor field below has no "
                         "[brackets] and all seven photos are chosen. Until then the founder's story shows."}
+    if name == 'certificates':
+        return {'type': 'checkbox', 'id': 'show_certificates', 'label': 'Show 12: the paperwork (real documents only)', 'default': False,
+                'info': 'Fill in every number below from the real document. The store shows the panel only once none is blank or in '
+                        '[brackets]. Never write "FDA approved": registration and listing are not approval.'}
     if name in REAL_TOGGLES:
         return {'type': 'checkbox', 'id': f'show_{name}', 'label': f'Show: {name.replace("_", " ")} (real only)', 'default': bool(B.cfg['toggles'][name])}
     if name.startswith('verify'):
@@ -466,6 +480,8 @@ def toggle_setting(name):
         return {'type': 'checkbox', 'id': 'show_offer_end', 'label': 'Show the offer end line (real date only)', 'default': False}
     if name == 'gifts':
         return {'type': 'checkbox', 'id': 'show_gifts', 'label': 'Show the gift line', 'default': False}
+    if name == 'free_boxes':
+        return None                                                   # driven by the variants' metafields, not a setting
     return None
 
 
@@ -480,6 +496,10 @@ def liquid_cond(name):
         return 'tcm_founder_ok'
     if name == 'doctor':
         return 'tcm_doctor_ok'
+    if name == 'free_boxes':
+        return 'tcm_free_line != blank'
+    if name == 'certificates':
+        return 'tcm_certs_ok'                              # only once a variant carries norolax.free_boxes and norolax.deal
     return f'section.settings.show_{name}'
 
 
@@ -489,6 +509,15 @@ def founder_guard():
     for k in FOUNDER:
         out += [f"    if section.settings.opt_{k} == blank or section.settings.opt_{k} contains '['", '      assign tcm_founder_ok = false', '    endif']
     out += [f'    if section.settings.{FOUNDER_PHOTO} == blank', '      assign tcm_founder_ok = false', '    endif', '  endunless', '-%}', '']
+    return '\n'.join(out)
+
+
+def certs_guard():
+    """tcm_certs_ok: the switch is on, and (outside the theme editor) every number is filled in without brackets."""
+    out = ['{%- liquid', '  assign tcm_certs_ok = section.settings.show_certificates', '  unless request.design_mode']
+    for k in CERTS:
+        out += [f"    if section.settings.opt_{k} == blank or section.settings.opt_{k} contains '['", '      assign tcm_certs_ok = false', '    endif']
+    out += ['  endunless', '-%}', '']
     return '\n'.join(out)
 
 
@@ -556,6 +585,9 @@ def finish(liquid, blocks_tpl):
         (r'⟦sel_price⟧', '{{ tcm_dv.price | money_without_trailing_zeros }}'),
         (r'⟦sel_title⟧', '{% if product.options.size > 1 %}{{ tcm_dv.option2 | escape }}{% else %}{{ tcm_dv.title | escape }}{% endif %}'),
         (r'⟦perday_v2⟧', "{% render 'tcm-per-day', variant: tcm_v2 %}"),
+        (r'⟦sel_was⟧', '{{ tcm_dv_was }}'),
+        (r'⟦sel_save⟧', '{{ tcm_dv_save }}'),
+        (r'⟦free_line⟧', '{{ tcm_free_line }}'),
         (r'⟦inventory⟧', '{{ tcm_inv }}'),
         (r'⟦sel_id⟧', '{{ tcm_dv.id }}'),
         (r'⟦route:([a-z_]+)⟧', r'{{ routes.\1 }}'),
@@ -576,6 +608,50 @@ PRELUDE = """{%- liquid
   assign tcm_dv = product.selected_variant | default: product.variants[1] | default: product.selected_or_first_available_variant
   assign tcm_v2 = product.variants[1] | default: product.selected_or_first_available_variant
   assign tcm_inv = product.selected_or_first_available_variant.inventory_quantity | default: 0
+  comment
+    v6 offer: the default pack's struck price ("as single boxes") and saving, and the free-boxes line of step 16, from
+    the variant metafields norolax.boxes, norolax.free_boxes and norolax.deal (docs/11). The single-box price is the
+    first variant of the same style (kept on sale at its regular price, so "free" stays true).
+  endcomment
+  assign tcm_words = 'no,one,two,three,four,five,six' | split: ','
+  assign tcm_n = 0
+  assign tcm_first = nil
+  assign tcm_free_line = ''
+  assign tcm_free_max = 0
+  assign tcm_dv_was = ''
+  assign tcm_dv_save = ''
+  for v in product.variants
+    if product.options.size > 1 and v.option1 != tcm_dv.option1
+      continue
+    endif
+    assign tcm_n = tcm_n | plus: 1
+    if tcm_n == 1
+      assign tcm_first = v.price
+    endif
+    assign b = v.metafields.norolax.boxes.value | default: tcm_n
+    if v.id == tcm_dv.id
+      assign single = tcm_first | times: b
+      if b > 1 and single > v.price
+        assign tcm_dv_was = single | money_without_trailing_zeros
+        assign tcm_dv_save = single | minus: v.price | money_without_trailing_zeros
+      endif
+    endif
+    assign f = v.metafields.norolax.free_boxes.value | default: 0
+    assign d = v.metafields.norolax.deal.value
+    if f > 0 and d != blank and v.metafields.norolax.hide_card.value != true
+      if f > tcm_free_max
+        assign tcm_free_max = f
+      endif
+      if tcm_free_line != ''
+        assign tcm_free_line = tcm_free_line | append: ', '
+      endif
+      assign dd = d | split: ',' | first
+      assign tcm_free_line = tcm_free_line | append: tcm_words[f] | append: ' with ' | append: dd
+    endif
+  endfor
+  if tcm_free_line != ''
+    assign tcm_free_line = 'Up to ' | append: tcm_words[tcm_free_max] | append: ' book boxes free: ' | append: tcm_free_line
+  endif
 -%}
 """
 
@@ -628,6 +704,8 @@ def convert(name, src, sid_name, extra_settings=(), pack_name=None, static=False
         liquid = founder_guard() + liquid
     if 'doctor' in toggles:
         liquid = doctor_guard() + liquid
+    if 'certificates' in toggles:
+        liquid = certs_guard() + liquid
     if pack_name:
         liquid = ("{%- assign tcm_pack_name = '" + pack_name + "' -%}\n{%- assign tcm_style_name = '"
                   + pack_name.replace('pack', 'style') + "' -%}\n" + liquid)
@@ -647,13 +725,18 @@ def convert(name, src, sid_name, extra_settings=(), pack_name=None, static=False
             seen.add(ts['id'])
             settings.append(ts)
     founder_head = doctor_head = False
-    opts = ([k for k in dict.fromkeys(opts) if k not in FOUNDER and k not in DOCTOR] + [k for k in FOUNDER if k in opts]   # facts in story order
-            + [k for k in DOCTOR if k in opts])
+    opts = ([k for k in dict.fromkeys(opts) if k not in FOUNDER and k not in DOCTOR and k not in CERTS] + [k for k in FOUNDER if k in opts]   # facts in story order
+            + [k for k in DOCTOR if k in opts] + [k for k in CERTS if k in opts])
+    certs_head = False
     for k in opts:
         if k in FOUNDER and not founder_head:
             founder_head = True
             settings.append({'type': 'header', 'content': "8f · The founder's signature (real only)",
                              'info': 'His own name, confirmed by him. [Brackets] mean not confirmed yet.'})
+        if k in CERTS and not certs_head:
+            certs_head = True
+            settings.append({'type': 'header', 'content': '12 · The paperwork (real documents only)',
+                             'info': 'Copy each number from the document itself. [Brackets] mean not in hand yet.'})
         if k in DOCTOR and not doctor_head:
             doctor_head = True
             settings.append({'type': 'header', 'content': '8f · The doctor (real doctor only)',
@@ -712,11 +795,17 @@ def convert_block_urls(h):
 
 # ------------------------------------------------------------------ snippets, layout, template
 SNIP_PACKS = """{%- comment -%}
-  Pack cards (steps 5 and 16) from the product's variants: 1, 2 and 3 book boxes.
+  Pack cards (steps 5 and 16) from the product's variants, at most three cards.
   Two options (Patch style x Pack): the cards show the default variant's style; tcm-page.js re-points them when the
-  style switch changes (window.NX_SHOPIFY.styles). One option: the first three variants.
-  Variant metafields: norolax.plasters (integer), norolax.pack_flag (text), norolax.pack_lines (list of text).
-  The struck price is the same boxes bought one at a time (that style's 1-box price x boxes), shown only when higher.
+  style switch changes (window.NX_SHOPIFY.styles). One option: the variants in order.
+  Variant metafields (namespace norolax, all optional):
+    boxes (integer)       book boxes in the pack, free ones included; default: the variant's place in its style
+    free_boxes (integer)  how many of them are free: the +N FREE badge on the photo
+    deal (text)           the card's headline, for example "Buy 1, get 1 free"; without it the box count is the headline
+    hide_card (boolean)   keep this variant on sale but off the cards (the single box whose price makes "free" true)
+    plasters (integer), pack_flag (text), pack_lines (list of text)
+  The struck price is the same boxes bought one at a time (that style's first variant price x boxes), shown only when higher;
+  the saving is the difference. The photo is the bundle shot for that many boxes (tcm-photo-nx-bundle-1..6).
 {%- endcomment -%}
 {%- liquid
   assign multi = false
@@ -724,16 +813,26 @@ SNIP_PACKS = """{%- comment -%}
     assign multi = true
   endif
   assign n = 0
+  assign shown = 0
 -%}
 {%- for variant in product.variants -%}
   {%- if multi and variant.option1 != default_variant.option1 -%}{%- continue -%}{%- endif -%}
-  {%- if n >= 3 -%}{%- break -%}{%- endif -%}
   {%- liquid
     assign n = n | plus: 1
     if n == 1
       assign first_price = variant.price
     endif
-    assign pid = n | append: '-box'
+  -%}
+  {%- if variant.metafields.norolax.hide_card.value == true -%}{%- continue -%}{%- endif -%}
+  {%- if shown >= 3 -%}{%- break -%}{%- endif -%}
+  {%- liquid
+    assign shown = shown | plus: 1
+    assign boxes = variant.metafields.norolax.boxes.value | default: n
+    assign img_n = boxes
+    if img_n > 6
+      assign img_n = 6
+    endif
+    assign pid = boxes | append: '-box'
     assign vtitle = variant.title
     if multi
       assign vtitle = variant.option2
@@ -744,15 +843,26 @@ SNIP_PACKS = """{%- comment -%}
     endif
     assign flag = variant.metafields.norolax.pack_flag.value
     assign lines = variant.metafields.norolax.pack_lines.value
-    assign single = first_price | times: n
+    assign deal = variant.metafields.norolax.deal.value
+    assign free = variant.metafields.norolax.free_boxes.value | default: 0
+    assign single = first_price | times: boxes
     assign price = variant.price | money_without_trailing_zeros
+    assign was = ''
+    assign save = ''
+    if boxes > 1 and single > variant.price
+      assign was = single | money_without_trailing_zeros
+      assign save = single | minus: variant.price | money_without_trailing_zeros
+    endif
+    assign img = 'tcm-photo-nx-bundle-' | append: img_n
   -%}
   <label class="pack{% if checked %} is-on{% endif %}" data-pack="{{ pid }}">
-    <input class="pack__radio" type="radio" name="{{ name }}" value="{{ pid }}" data-price="{{ price }}" data-title="{{ vtitle | escape }}" data-variant="{{ variant.id }}"{% if checked %} checked{% endif %}{% unless variant.available %} disabled{% endunless %}>
+    <input class="pack__radio" type="radio" name="{{ name }}" value="{{ pid }}" data-price="{{ price }}" data-title="{{ vtitle | escape }}" data-img="nx-bundle-{{ img_n }}" data-was="{{ was }}" data-save="{{ save }}" data-variant="{{ variant.id }}"{% if checked %} checked{% endif %}{% unless variant.available %} disabled{% endunless %}>
     {%- if flag != blank %}<span class="pack__flag">{{ flag | escape }}</span>{% endif %}
+    <span class="pack__img"><img src="{{ img | append: '-240.webp' | asset_url }}" srcset="{{ img | append: '-240.webp' | asset_url }} 240w, {{ img | append: '-480.webp' | asset_url }} 480w" sizes="96px" alt="" width="240" height="240" {% if name == 'pack' %}fetchpriority="low"{% else %}loading="lazy"{% endif %} decoding="async">{% if free > 0 %}<span class="pack__free">+{{ free }} free</span>{% endif %}</span>
+    {%- if deal != blank %}<span class="pack__deal">{{ deal | escape }}</span>{% endif %}
     <span class="pack__title">{{ vtitle | escape }}</span>
     <span class="pack__lines">{%- for line in lines -%}<span>{{ line | escape }}</span>{%- endfor -%}</span>
-    <span class="pack__foot"><span class="pack__price"><span class="pack__now">{{ price }}</span>{%- if n > 1 and single > variant.price -%}<s class="pack__was"><span class="pack__as">As single boxes </span>{{ single | money_without_trailing_zeros }}</s>{%- endif -%}</span><span class="pack__per">{% render 'tcm-per-day', variant: variant %} a day</span></span>
+    <span class="pack__foot"><span class="pack__price"><span class="pack__now">{{ price }}</span>{%- if was != blank -%}<s class="pack__was"><span class="pack__as">As single boxes </span>{{ was }}</s>{%- endif -%}</span><span class="pack__meta"><span class="pack__save"{% if save == blank %} hidden{% endif %}>You save {{ save }}</span><span class="pack__per">{% render 'tcm-per-day', variant: variant, boxes: boxes %} a day</span></span></span>
   </label>
 {%- endfor -%}
 """
@@ -768,15 +878,20 @@ SNIP_STYLES = """{%- comment -%}
 {%- endfor -%}
 """
 
-SNIP_PERDAY = """{%- comment -%} Price per plaster (one plaster a day): variant price / norolax.plasters (default 10 per box). {%- endcomment -%}
+SNIP_PERDAY = """{%- comment -%} Price per plaster (one plaster a day): variant price / norolax.plasters (default 10 per box: norolax.boxes,
+  else the boxes passed in, else the number the pack name starts with). {%- endcomment -%}
 {%- liquid
   assign plasters = variant.metafields.norolax.plasters.value | default: 0
   if plasters == 0
-    assign boxes = variant.title | split: ' ' | first | plus: 0
-    if boxes == 0
-      assign boxes = 1
+    assign b = variant.metafields.norolax.boxes.value | default: boxes | default: 0
+    if b == 0
+      assign pname = variant.option2 | default: variant.title
+      assign b = pname | split: ' ' | first | plus: 0
     endif
-    assign plasters = boxes | times: 10
+    if b == 0
+      assign b = 1
+    endif
+    assign plasters = b | times: 10
   endif
   assign cents = variant.price | times: 1.0 | divided_by: plasters | round
   echo cents | money
@@ -786,8 +901,11 @@ GALLERY_HEAD = """{%- comment -%}
   Step 1 gallery (generated by tools/port_shopify.py from site/sections/01-05-first-screen.html).
   "Main gallery shows: Product photos" shows the product's images; any image whose alt text contains "Model" carries
   the Model tag (docs/08). The default shows the kit photos: peel, press, wear in action (two frames fade over the
-  first; they load after the page and never with reduced motion), the still life, the herbal layer close up and two
-  model shots (tagged Model). Thumbnails swap the main image (tcm-page.js).
+  first; they load after the page and never with reduced motion), then the square story slides (the plaster, the
+  24-hour herb layer, the history, the story behind it, the comparison, the offer; tools/make_slides.mjs), the still
+  life, the herbal layer close up and two model shots (tagged Model). Thumbnails, the arrows and a swipe swap the main
+  image (tcm-page.js). The offer slide prints its prices in the picture, so it shows only while the store sells exactly
+  those packs at exactly those prices (tcm_offer_slide_ok, below).
 {%- endcomment -%}
 {%- if section.settings.gallery_source == 'product' -%}
   {%- assign imgs = product.media | where: 'media_type', 'image' -%}
@@ -816,6 +934,26 @@ PRODUCT_THUMBS = """{%- if imgs.size > 0 -%}
     {%- endif -%}"""
 
 
+def offer_slide_guard():
+    """tcm_offer_slide_ok: every pack the offer slide shows (config offer.packs), and the single box its struck price is
+    worked out from, is on sale in every patch style at the slide's price, read from the variant metafields
+    norolax.boxes and norolax.deal (docs/11). Any other price for those box counts, or a missing pack, leaves the slide out."""
+    cents = lambda v: int(round(float(str(v).replace('$', '').replace(',', '')) * 100))
+    o = B.cfg['offer']
+    want = [(1, cents(o['single_box_price']), '')] + [(int(pk['boxes']), cents(pk['price']), pk.get('deal', '')) for pk in o['packs']]
+    out = ['{%- liquid', '  # the offer slide shows its prices in the picture: only while the store sells exactly these packs', '  assign tcm_offer_slide_ok = true']
+    out += [f'  assign hit_{n} = false' for n, _, _ in want]
+    out += ['  for v in product.variants', '    assign b = v.metafields.norolax.boxes.value | default: 0']
+    for n, c, d in want:
+        cond = f'v.price == {c}' + (f" and v.metafields.norolax.deal.value == '{d}'" if d else '')
+        out += [f'    if b == {n}', f'      if {cond}', f'        assign hit_{n} = true', '      else', '        assign tcm_offer_slide_ok = false', '      endif', '    endif']
+    out += ['  endfor']
+    for n, _, _ in want:
+        out += [f'  if hit_{n} == false', '    assign tcm_offer_slide_ok = false', '  endif']
+    out += ['-%}']
+    return '\n'.join(out) + '\n'
+
+
 def _liquid_urls(html):
     return re.sub(r'assets/[A-Za-z0-9_./-]+\.(?:webp|png|svg|jpg)', lambda m: "{{ '%s' | asset_url }}" % asset_name(m.group(0)), html)
 
@@ -824,6 +962,7 @@ def gallery_snippet(fig_html):
     """The prototype's gallery figure, with its photos as theme assets and its alt text as section settings."""
     f = re.sub(r'\n {6}', '\n', fig_html)                            # dedent from the section file
     f = re.sub(r'\s*<template data-toggle="hero_video">.*?</template>', '', f, flags=re.S)
+    f = re.sub(r'\s*<template data-toggle="sample">.*?</template>', '', f, flags=re.S)   # SAMPLE frames: review builds only
     alts = re.findall(r'data-alt="([^"]*)"', f)
     for i, a in enumerate(alts, 1):                                    # every alt for image i -> its setting
         f = f.replace('data-alt="%s"' % a, 'data-alt="{{ section.settings.gallery_alt_%d | escape }}"' % i, 1)
@@ -832,7 +971,10 @@ def gallery_snippet(fig_html):
     thumbs = re.findall(r'<button type="button" class="gal__thumb.*?</button>', f, flags=re.S)
     thumbs_l = []
     for i, t in enumerate(thumbs, 1):
-        thumbs_l.append(re.sub(r'(<img [^>]*?)alt="[^"]*"', r'\1alt="{{ section.settings.gallery_alt_%d | escape }}"' % i, t))
+        t = re.sub(r'(<img [^>]*?)alt="[^"]*"', r'\1alt="{{ section.settings.gallery_alt_%d | escape }}"' % i, t)
+        if 'data-offer-slide' in t:                                    # its prices are in the picture: only while they match
+            t = '{%- if tcm_offer_slide_ok -%}' + t + '{%- endif -%}'
+        thumbs_l.append(t)
     chip = re.search(r'<span class="gal__chip">.*?</span>', f).group(0)
     f = f.replace(main, PRODUCT_MAIN.replace('%(img)s', _liquid_urls(main_l)))
     f = f.replace(chip, '{%- if section.settings.gallery_chip != blank -%}<span class="gal__chip">{{ section.settings.gallery_chip }}</span>{%- endif -%}')
@@ -846,12 +988,14 @@ def gallery_snippet(fig_html):
     if anim:                                                           # peel, press, wear: kit photos only
         f = f.replace(anim.group(0), "{%- unless section.settings.gallery_source == 'product' -%}" + _liquid_urls(anim.group(0)) + '{%- endunless -%}', 1)
     assert 'assets/' not in f.replace('| asset_url', ''), 'prototype path left in the gallery'
-    return GALLERY_HEAD + f.strip() + '\n'
+    assert 'sample' not in f.lower(), 'a SAMPLE frame reached the gallery snippet'
+    return GALLERY_HEAD + offer_slide_guard() + f.strip() + '\n'
 
 
 def gallery_settings(fig_html):
-    f = BeautifulSoup(fig_html, 'html.parser')
-    alts = [b['data-alt'] for b in f.select('.gal__thumb')]
+    f = BeautifulSoup(re.sub(r'<template data-toggle="sample">.*?</template>', '', fig_html, flags=re.S), 'html.parser')
+    frames = f.select('.gal__thumb')
+    alts = [b['data-alt'] for b in frames]
     chip = f.select_one('.gal__chip').get_text(strip=True)
     out = [{'type': 'header', 'content': 'Gallery'},
            {'type': 'select', 'id': 'gallery_source', 'label': 'Main gallery shows', 'default': 'art',
@@ -860,10 +1004,18 @@ def gallery_settings(fig_html):
             'info': 'Product photos: put the word Model in the alt text of every photo of a person (it shows the Model '
                     'tag) and use photos that match the book-box offer.'},
            {'type': 'text', 'id': 'gallery_chip', 'label': 'Image chip', 'default': chip}]
-    names = ('in action: peel, press, wear', 'still life, both shapes', 'herbal layer close up', 'model, neck', 'model, knee')
+    names = ('in action: peel, press, wear', 'slide, the plaster', 'slide, the 24-hour herb layer', 'slide, the history',
+             'slide, the story behind it', 'slide, the comparison', 'slide, the offer',
+             'still life, both shapes', 'herbal layer close up', 'model, neck', 'model, knee')
     assert len(alts) == len(names), f'gallery has {len(alts)} images, the settings name {len(names)}'
-    for i, (a, what) in enumerate(zip(alts, names), 1):
-        out.append({'type': 'text', 'id': f'gallery_alt_{i}', 'label': f'Alt text: {what}', 'default': a})
+    for i, (a, what, b) in enumerate(zip(alts, names, frames), 1):
+        st = {'type': 'textarea' if b.get('data-slide') else 'text', 'id': f'gallery_alt_{i}', 'label': f'Alt text: {what}', 'default': a}
+        if b.get('data-slide'):
+            st['info'] = 'Every word on the slide, so nothing is in the picture only. The slide itself is made by npm run slides.'
+        if b.get('data-offer-slide'):
+            st['info'] = ('Every word on the slide. Its prices are in the picture: it shows only while the product sells these '
+                          'packs at these prices (metafields norolax.boxes, norolax.deal). New prices: npm run slides.')
+        out.append(st)
     out.append({'type': 'video', 'id': 'hero_video', 'label': 'Hero video (muted loop, under 1.5 MB)',
                 'info': 'Shown only with "Show: hero video" on. Until then the peel, press, wear photos lead.'})
     return out
@@ -891,22 +1043,33 @@ def layout(fonts, hero_preload):
 <script>
   document.documentElement.classList.add('js');
   window.NX_SHOPIFY = {
-    variants: { {%- for v in product.variants limit: 3 -%}"{{ forloop.index }}-box": {{ v.id }}{% unless forloop.last %}, {% endunless %}{%- endfor -%} },
+    variants: {
+    {%- assign n = 0 -%}{%- assign k = 0 -%}
+    {%- for v in product.variants -%}
+      {%- if product.options.size > 1 and v.option1 != product.variants.first.option1 -%}{%- continue -%}{%- endif -%}
+      {%- assign n = n | plus: 1 -%}
+      {%- if v.metafields.norolax.hide_card.value == true or k >= 3 -%}{%- continue -%}{%- endif -%}
+      {%- assign k = k | plus: 1 -%}
+      {%- assign b = v.metafields.norolax.boxes.value | default: n -%}
+      {%- if k > 1 %}, {% endif -%}"{{ b }}-box": {{ v.id }}
+    {%- endfor -%} },
     styles: [
     {%- if product.options.size > 1 -%}
       {%- assign tcm_styles = product.variants | map: 'option1' | uniq -%}
       {%- for st in tcm_styles -%}
-        {%- assign n = 0 -%}
+        {%- assign n = 0 -%}{%- assign k = 0 -%}
         { "id": {{ st | handleize | json }}, "name": {{ st | json }}, "packs": {
         {%- for v in product.variants -%}
-          {%- if v.option1 == st and n < 3 -%}
-            {%- assign n = n | plus: 1 -%}
-            {%- if n == 1 -%}{%- assign first_price = v.price -%}{%- endif -%}
-            {%- assign single = first_price | times: n -%}
-            {%- capture per -%}{% render 'tcm-per-day', variant: v %} a day{%- endcapture -%}
-            {%- if n > 1 %}, {% endif -%}
-            "{{ n }}-box": { "variant": {{ v.id }}, "available": {{ v.available | json }}, "price": {{ v.price | money_without_trailing_zeros | json }}, "was": {% if n > 1 and single > v.price %}{{ single | money_without_trailing_zeros | json }}{% else %}null{% endif %}, "per": {{ per | strip | json }} }
-          {%- endif -%}
+          {%- if v.option1 != st -%}{%- continue -%}{%- endif -%}
+          {%- assign n = n | plus: 1 -%}
+          {%- if n == 1 -%}{%- assign first_price = v.price -%}{%- endif -%}
+          {%- if v.metafields.norolax.hide_card.value == true or k >= 3 -%}{%- continue -%}{%- endif -%}
+          {%- assign k = k | plus: 1 -%}
+          {%- assign b = v.metafields.norolax.boxes.value | default: n -%}
+          {%- assign single = first_price | times: b -%}
+          {%- capture per -%}{% render 'tcm-per-day', variant: v, boxes: b %} a day{%- endcapture -%}
+          {%- if k > 1 %}, {% endif -%}
+          "{{ b }}-box": { "variant": {{ v.id }}, "available": {{ v.available | json }}, "price": {{ v.price | money_without_trailing_zeros | json }}, "was": {% if b > 1 and single > v.price %}{{ single | money_without_trailing_zeros | json }}{% else %}null{% endif %}, "save": {% if b > 1 and single > v.price %}{{ single | minus: v.price | money_without_trailing_zeros | json }}{% else %}null{% endif %}, "per": {{ per | strip | json }} }
         {%- endfor -%}
         } }{% unless forloop.last %},{% endunless %}
       {%- endfor -%}
@@ -994,6 +1157,11 @@ def main():
             "{{ 'tcm-photo-nx-use-peel-800.webp' | asset_url }} 800w, {{ 'tcm-photo-nx-use-peel-1200.webp' | asset_url }} 1200w, "
             "{{ 'tcm-photo-nx-use-peel-1600.webp' | asset_url }} 1600w\" imagesizes=\"(min-width: 1024px) 600px, 100vw\" fetchpriority=\"high\">{%- endif %}\n")
     open(os.path.join(OUT, 'layout', 'tcm.liquid'), 'w').write(layout(''.join(pre), hero))
+    # the bundle photos (1 to 6 book boxes): tcm-packs.liquid and tcm-page.js name them from a variant's box count,
+    # so no page file spells them out
+    for nb in range(1, 7):
+        for w in (240, 480, 800, 1200):
+            asset_name(f'assets/web/photo/nx-bundle-{nb}-{w}.webp')
     # copy every referenced asset
     for path, name in sorted(report['assets']):
         src = os.path.join(ROOT, path)

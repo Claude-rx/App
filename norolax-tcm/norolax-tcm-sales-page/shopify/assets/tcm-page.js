@@ -23,7 +23,8 @@
     var r = radios.filter(function (x) { return x.checked; })[0] || radios[0];
     if (!r) return null;
     var st = currentStyle();
-    return { id: r.value, price: r.dataset.price, title: r.dataset.title, variant: r.dataset.variant,
+    return { id: r.value, price: r.dataset.price, title: r.dataset.title, variant: r.dataset.variant, img: r.dataset.img,
+      was: r.dataset.was, save: r.dataset.save,
       style: st ? st.id : null, style_name: st ? st.name : null };
   }
 
@@ -46,7 +47,19 @@
     if (!cur) return;
     $$('[data-bind="price"]').forEach(function (el) { el.textContent = cur.price; });
     $$('[data-bind="title"]').forEach(function (el) { el.textContent = cur.title; });
+    $$('[data-bind="was"]').forEach(function (el) { el.textContent = cur.was || ''; });
+    $$('[data-bind="save"]').forEach(function (el) { el.textContent = cur.save || ''; });
+    $$('.stack-v__total').forEach(function (el) { el.hidden = !cur.save; });
     $$('[data-bind-sr]').forEach(function (el) { el.textContent = cur.title + ', ' + cur.price; });
+    if (cur.img) $$('[data-bind-img]').forEach(function (img) {   /* step 16: the bundle photo follows the offer */
+      var old = img.getAttribute('data-bind-img');                 /* swap the id inside each URL: works for the prototype */
+      if (!old || old === cur.img) return;                         /* paths and for Shopify asset URLs alike */
+      img.srcset = img.srcset.split(old).join(cur.img);
+      img.src = img.getAttribute('src').split(old).join(cur.img);
+      var n = parseInt(cur.title, 10);
+      if (n) img.alt = img.alt.replace(/^\d+ Norolax book box(es)?/, n + ' Norolax book box' + (n > 1 ? 'es' : ''));
+      img.setAttribute('data-bind-img', cur.img);
+    });
     if (note) note.textContent = '';
     var idField = form && form.elements && form.elements.id;   // Shopify: the no-JS fallback field follows the choice
     var vid = cur.variant || (window.NX_SHOPIFY && window.NX_SHOPIFY.variants && window.NX_SHOPIFY.variants[cur.id]);
@@ -81,10 +94,14 @@
         if (!p) { r.disabled = true; return; }
         r.dataset.variant = p.variant;
         r.dataset.price = p.price;
+        r.dataset.was = p.was || '';
+        r.dataset.save = p.save || '';
         r.disabled = !p.available;
         if (!card) return;
         text(card, '.pack__now', p.price);
         text(card, '.pack__per', p.per);
+        var save = card.querySelector('.pack__save');
+        if (save) { save.hidden = !p.save; if (p.save) save.textContent = 'You save ' + p.save; }
         var was = card.querySelector('.pack__was');
         if (p.was && !was && wasTemplate) {
           was = wasTemplate.cloneNode(true);
@@ -210,17 +227,53 @@
   } else if (main) {
     main.classList.remove('is-anim');
   }
-  $$('.gal__thumb').forEach(function (t) {
-    t.addEventListener('click', function () {
-      $$('.gal__thumb').forEach(function (o) { o.classList.toggle('is-on', o === t); o.setAttribute('aria-pressed', o === t ? 'true' : 'false'); });
-      if (t.dataset.srcset) { img.srcset = t.dataset.srcset; } else { img.removeAttribute('srcset'); }
-      img.src = t.dataset.src;
-      img.alt = t.dataset.alt || '';
-      main.classList.toggle('is-anim', !!anim && t.dataset.anim === '1');
-      main.classList.toggle('is-contain', t.dataset.fit === 'contain');
-      main.classList.toggle('is-model', t.dataset.model === '1');   // the word Model shows on the main image too (docs/08)
+  var thumbs = $$('.gal__thumb');
+  var strip = $('.gal__thumbs');
+  var count = main && $('.gal__count', main);
+  var at = function () { for (var i = 0; i < thumbs.length; i++) if (thumbs[i].classList.contains('is-on')) return i; return 0; };
+  var show = function (t) {
+    thumbs.forEach(function (o) { o.classList.toggle('is-on', o === t); o.setAttribute('aria-pressed', o === t ? 'true' : 'false'); });
+    if (t.dataset.srcset) { img.srcset = t.dataset.srcset; } else { img.removeAttribute('srcset'); }
+    img.src = t.dataset.src;
+    img.alt = t.dataset.alt || '';
+    main.classList.toggle('is-anim', !!anim && t.dataset.anim === '1');
+    main.classList.toggle('is-contain', t.dataset.fit === 'contain');
+    main.classList.toggle('is-model', t.dataset.model === '1');   // the word Model shows on the main image too (docs/08)
+    main.classList.toggle('is-slide', t.dataset.slide === '1');   // a story slide: its own words, no chip or badge over it
+    main.classList.toggle('is-sample', t.dataset.sample === '1'); // review builds only: says SAMPLE on the main image too
+    if (count) count.textContent = (thumbs.indexOf(t) + 1) + ' / ' + thumbs.length;
+    if (strip) {                                                  // keep the chosen thumb in view: the strip scrolls, never the page
+      var r = t.getBoundingClientRect(), sr = strip.getBoundingClientRect();
+      if (r.left < sr.left || r.right > sr.right) strip.scrollBy({ left: r.left - sr.left - (sr.width - r.width) / 2, behavior: reduce ? 'auto' : 'smooth' });
+    }
+  };
+  var go = function (d) { if (thumbs.length > 1) show(thumbs[(at() + d + thumbs.length) % thumbs.length]); };
+  thumbs.forEach(function (t) {
+    t.addEventListener('click', function () { show(t); });
+    t.addEventListener('keydown', function (e) {                  // left and right arrows walk the strip
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      e.preventDefault();
+      go(e.key === 'ArrowRight' ? 1 : -1);
+      thumbs[at()].focus({ preventScroll: true });
     });
   });
+  if (main && thumbs.length > 1) {
+    $$('.gal__nav', main).forEach(function (b) {
+      b.hidden = false;
+      b.addEventListener('click', function () { go(b.classList.contains('gal__nav--next') ? 1 : -1); });
+    });
+    if (count) { count.hidden = false; count.textContent = (at() + 1) + ' / ' + thumbs.length; }
+    // swipe: a mostly sideways drag of 40 px or more on a touch screen or pen; a mouse uses the arrows
+    var x0 = null, y0 = 0;
+    main.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse') { x0 = e.clientX; y0 = e.clientY; } });
+    main.addEventListener('pointerup', function (e) {
+      if (x0 === null) return;
+      var dx = e.clientX - x0, dy = e.clientY - y0;
+      x0 = null;
+      if (Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(dy) * 1.5) go(dx < 0 ? 1 : -1);
+    });
+    main.addEventListener('pointercancel', function () { x0 = null; });
+  }
 
   /* ---------- 5 · review aid: add ?steps to the address to see the 20 steps of the structure labelled ---------- */
   if (/[?&]steps\b/.test(location.search)) {

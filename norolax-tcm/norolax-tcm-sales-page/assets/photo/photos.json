@@ -1,5 +1,5 @@
 {
-  "_note": "Product photography for the page, made with Kie.ai (GPT Image 2.5) from the real Norolax Contour patch photos as references, on Zed's instruction (8 Dec 2026). The patches match the real product; the people are AI models and carry a visible \"Model\" label wherever they appear. Replace any of these with real photography when it exists (docs/06 shot list): same name, run tools/make_photos.py. v3 (9 Dec 2026) adds the ch-* heritage scenes (Miao village, herbalist and apprentice, grinding, cooking the paste, the compress, a channel chart) and the nx-* story shots (problem, before, after, dream, peel, wear). kind: product, model (label \"Model\"), scene (label \"Illustrative scene\", plus \"models\" when people show), illustration (label \"Illustration\"). None of the ch-* people are real healers: they are never named or quoted. The founder chapter (step 8e, 10 Dec 2026) adds fd-route-map (a map of the Pacific, no text: the place labels are HTML), fd-journey and fd-handover. Those two are dramatizations of the founder's journey with models (back view and hands only). On Zed's request to see the hero (10 Dec 2026) the journey is also played by a model with his face visible: fd-hero-elder, fd-young, fd-california and fd-home, the same man throughout (fd-hero-elder is the face reference). He is never dressed or titled as a doctor, and the chapter says the photos are dramatizations played by models. The founder's portrait in the signature stays a real photo or nothing, never generated and carry \"Dramatization · Model(s)\". kind: dramatization (label \"Dramatization\", plus \"Model\" or \"Models\"). The founder's own portrait is never generated: it is a real photo or nothing. v4 (10 Dec 2026, the IM8-inspired redesign) retires the engravings from the page: the eleven ingredients (ing-*), the five things people try in step 9 (obj-*) and the letter in step 20 (care-letter) are now still-life photos, and the channel chart (ch-chart) and the route map (fd-route-map) were remade in the same porcelain and indigo look under the same names. kind: still (an object or an ingredient, no person, no label, like nx-herbs-flatlay). The engravings stay in assets/ for print and social use. v5 (10 Dec 2026, the story in steps 6 to 8) tells the past in classical Chinese paintings, on Zed's request (\"show the root problem the way the Chinese showed it, in that old drawing style\"): the pt-* plates, made with Kie.ai (GPT Image 2.5) in the gongbi and herbal-chart tradition on aged silk and paper, with no text, seals or signatures in the image. kind: painting (label \"Illustration\"). The painted figures are not photographs of anyone: \"person\" is false, they are never named or quoted, and none is presented as a real healer, doctor or customer. The present stays in photographs. Doctor hero samples (10 Dec 2026, Zed: \"create a whole persona around the doctor as a sample; I will give you the real doctor later\"): the sample-dr-* shots are AI stand-ins for the photos a real, licensed doctor will supply, the same made-up face throughout. Each master carries SAMPLE burned into the pixels and a band that says it is an AI stand-in, not a real doctor. kind: sample. They appear only in site/preview-doctor.html and the doctor brief (docs/14), never in site/index.html and never in the Shopify theme (the port drops them and tools/test_shopify.mjs checks). The real doctor's own photos replace them; a doctor's face is never generated.",
+  "_note": "Product photography for the page, made with Kie.ai (GPT Image 2.5) from the real Norolax Contour patch photos as references, on Zed's instruction (8 Dec 2026). The patches match the real product; the people are AI models and carry a visible \"Model\" label wherever they appear. Replace any of these with real photography when it exists (docs/06 shot list): same name, run tools/make_photos.py. v3 (9 Dec 2026) adds the ch-* heritage scenes (Miao village, herbalist and apprentice, grinding, cooking the paste, the compress, a channel chart) and the nx-* story shots (problem, before, after, dream, peel, wear). kind: product, model (label \"Model\"), scene (label \"Illustrative scene\", plus \"models\" when people show), illustration (label \"Illustration\"). None of the ch-* people are real healers: they are never named or quoted. The founder chapter (step 8e, 10 Dec 2026) adds fd-route-map (a map of the Pacific, no text: the place labels are HTML), fd-journey and fd-handover. Those two are dramatizations of the founder's journey with models (back view and hands only). On Zed's request to see the hero (10 Dec 2026) the journey is also played by a model with his face visible: fd-hero-elder, fd-young, fd-california and fd-home, the same man throughout (fd-hero-elder is the face reference). He is never dressed or titled as a doctor, and the chapter says the photos are dramatizations played by models. The founder's portrait in the signature stays a real photo or nothing, never generated and carry \"Dramatization · Model(s)\". kind: dramatization (label \"Dramatization\", plus \"Model\" or \"Models\"). The founder's own portrait is never generated: it is a real photo or nothing. v4 (10 Dec 2026, the IM8-inspired redesign) retires the engravings from the page: the eleven ingredients (ing-*), the five things people try in step 9 (obj-*) and the letter in step 20 (care-letter) are now still-life photos, and the channel chart (ch-chart) and the route map (fd-route-map) were remade in the same porcelain and indigo look under the same names. kind: still (an object or an ingredient, no person, no label, like nx-herbs-flatlay). The engravings stay in assets/ for print and social use. v5 (10 Dec 2026, the story in steps 6 to 8) tells the past in classical Chinese paintings, on Zed's request (\"show the root problem the way the Chinese showed it, in that old drawing style\"): the pt-* plates, made with Kie.ai (GPT Image 2.5) in the gongbi and herbal-chart tradition on aged silk and paper, with no text, seals or signatures in the image. kind: painting (label \"Illustration\"). The painted figures are not photographs of anyone: \"person\" is false, they are never named or quoted, and none is presented as a real healer, doctor or customer. The present stays in photographs. Doctor hero samples (10 Dec 2026, Zed: \"create a whole persona around the doctor as a sample; I will give you the real doctor later\"): the sample-dr-* shots are AI stand-ins for the photos a real, licensed doctor will supply, the same made-up face throughout. Each master carries SAMPLE burned into the pixels and a band that says it is an AI stand-in, not a real doctor. kind: sample. They appear only in site/preview-doctor.html and the doctor brief (docs/14), never in site/index.html and never in the Shopify theme (the port drops them and tools/test_shopify.mjs checks). The real doctor's own photos replace them; a doctor's face is never generated. v6 (10 Dec 2026, Zed: a better offer with Buy 1 Get 1 Free and Buy 3 Get 2 Free, with an image in the offer): nx-bundle-1 to 6 are composites, not generations: the middle book box of nx-box-trio pasted 1 to 6 times onto bundle-bg.jpg (the same table and wall with the boxes and the vase taken out), with a contact shadow and a faint reflection (tools/make_bundles.py). sample-dr-hold is one more doctor stand-in (white coat, holding the patch), stamped SAMPLE like the others (tools/stamp_sample.py). The sl-* slides (v6, Zed: \"the carousel explains the history, the product, the benefits, reviews, the comparison, the story behind and the offer, square images\") are not photos: tools/make_slides.mjs renders each one from the page's own words, tokens, fonts and photos, so no slide says what the page does not. kind: slide (no label; the painting on sl-story carries its own \"Illustration\" tag). Their alt text holds every word on the slide (assets/photo/slides.json). sl-reviews is a SAMPLE layout with bracketed fields, review builds only.",
   "photos": [
     {
       "name": "nx-still-duo",
@@ -464,6 +464,146 @@
       "person": true,
       "shows": "SAMPLE stand-in: the doctor pressing a plain herbal plaster onto a patient's lower back in his clinic",
       "kind": "sample"
+    },
+    {
+      "name": "nx-bundle-1",
+      "file": "nx-bundle-1.jpg",
+      "person": false,
+      "kind": "product",
+      "shows": "1 Norolax book box standing on the walnut table. Composited by tools/make_bundles.py from the middle box of nx-box-trio (the real logo already on it) onto bundle-bg.jpg, the same scene emptied; nothing generated in this step. Used by the offer cards"
+    },
+    {
+      "name": "nx-bundle-2",
+      "file": "nx-bundle-2.jpg",
+      "person": false,
+      "kind": "product",
+      "shows": "2 Norolax book boxes standing on the walnut table. Composited by tools/make_bundles.py from the middle box of nx-box-trio (the real logo already on it) onto bundle-bg.jpg, the same scene emptied; nothing generated in this step. Used by the offer cards"
+    },
+    {
+      "name": "nx-bundle-3",
+      "file": "nx-bundle-3.jpg",
+      "person": false,
+      "kind": "product",
+      "shows": "3 Norolax book boxes standing on the walnut table. Composited by tools/make_bundles.py from the middle box of nx-box-trio (the real logo already on it) onto bundle-bg.jpg, the same scene emptied; nothing generated in this step. Used by the offer cards"
+    },
+    {
+      "name": "nx-bundle-4",
+      "file": "nx-bundle-4.jpg",
+      "person": false,
+      "kind": "product",
+      "shows": "4 Norolax book boxes standing on the walnut table. Composited by tools/make_bundles.py from the middle box of nx-box-trio (the real logo already on it) onto bundle-bg.jpg, the same scene emptied; nothing generated in this step. Used by the offer cards"
+    },
+    {
+      "name": "nx-bundle-5",
+      "file": "nx-bundle-5.jpg",
+      "person": false,
+      "kind": "product",
+      "shows": "5 Norolax book boxes standing on the walnut table. Composited by tools/make_bundles.py from the middle box of nx-box-trio (the real logo already on it) onto bundle-bg.jpg, the same scene emptied; nothing generated in this step. Used by the offer cards"
+    },
+    {
+      "name": "nx-bundle-6",
+      "file": "nx-bundle-6.jpg",
+      "person": false,
+      "kind": "product",
+      "shows": "6 Norolax book boxes standing on the walnut table. Composited by tools/make_bundles.py from the middle box of nx-box-trio (the real logo already on it) onto bundle-bg.jpg, the same scene emptied; nothing generated in this step. Used by the offer cards"
+    },
+    {
+      "name": "sample-dr-hold",
+      "file": "sample-dr-hold.jpg",
+      "person": true,
+      "kind": "sample",
+      "shows": "SAMPLE stand-in: the doctor in a white coat holding up one Norolax lower-back plaster, in his consulting room. Kie.ai (GPT Image 2.5) from the stand-in portrait and the real patch photo; SAMPLE stamped by tools/stamp_sample.py. Review builds only, never live"
+    },
+    {
+      "name": "sl-product",
+      "file": "sl-product.jpg",
+      "person": false,
+      "kind": "slide",
+      "shows": "Square story slide for the step 1 gallery, rendered by tools/make_slides.mjs from the page's own words, tokens, fonts and photos (no new claims; prices from config). Every word is in its alt text (assets/photo/slides.json).",
+      "quality": {
+        "480": 84,
+        "800": 84,
+        "1200": 84,
+        "1600": 82
+      }
+    },
+    {
+      "name": "sl-benefits",
+      "file": "sl-benefits.jpg",
+      "person": false,
+      "kind": "slide",
+      "shows": "Square story slide for the step 1 gallery, rendered by tools/make_slides.mjs from the page's own words, tokens, fonts and photos (no new claims; prices from config). Every word is in its alt text (assets/photo/slides.json).",
+      "quality": {
+        "480": 84,
+        "800": 84,
+        "1200": 84,
+        "1600": 82
+      }
+    },
+    {
+      "name": "sl-history",
+      "file": "sl-history.jpg",
+      "person": false,
+      "kind": "slide",
+      "shows": "Square story slide for the step 1 gallery, rendered by tools/make_slides.mjs from the page's own words, tokens, fonts and photos (no new claims; prices from config). Every word is in its alt text (assets/photo/slides.json).",
+      "quality": {
+        "480": 84,
+        "800": 84,
+        "1200": 84,
+        "1600": 82
+      }
+    },
+    {
+      "name": "sl-story",
+      "file": "sl-story.jpg",
+      "person": false,
+      "kind": "slide",
+      "shows": "Square story slide for the step 1 gallery, rendered by tools/make_slides.mjs from the page's own words, tokens, fonts and photos (no new claims; prices from config). Every word is in its alt text (assets/photo/slides.json).",
+      "quality": {
+        "480": 84,
+        "800": 84,
+        "1200": 84,
+        "1600": 82
+      }
+    },
+    {
+      "name": "sl-compare",
+      "file": "sl-compare.jpg",
+      "person": false,
+      "kind": "slide",
+      "shows": "Square story slide for the step 1 gallery, rendered by tools/make_slides.mjs from the page's own words, tokens, fonts and photos (no new claims; prices from config). Every word is in its alt text (assets/photo/slides.json).",
+      "quality": {
+        "480": 84,
+        "800": 84,
+        "1200": 84,
+        "1600": 82
+      }
+    },
+    {
+      "name": "sl-reviews",
+      "file": "sl-reviews.jpg",
+      "person": false,
+      "kind": "slide",
+      "shows": "SAMPLE Square story slide for the step 1 gallery, rendered by tools/make_slides.mjs from the page's own words, tokens, fonts and photos (no new claims; prices from config). Every word is in its alt text (assets/photo/slides.json). Review builds only, never live.",
+      "quality": {
+        "480": 84,
+        "800": 84,
+        "1200": 84,
+        "1600": 82
+      }
+    },
+    {
+      "name": "sl-offer",
+      "file": "sl-offer.jpg",
+      "person": false,
+      "kind": "slide",
+      "shows": "Square story slide for the step 1 gallery, rendered by tools/make_slides.mjs from the page's own words, tokens, fonts and photos (no new claims; prices from config). Every word is in its alt text (assets/photo/slides.json).",
+      "quality": {
+        "480": 84,
+        "800": 84,
+        "1200": 84,
+        "1600": 82
+      }
     }
   ]
 }

@@ -2,6 +2,50 @@
   assign tcm_dv = product.selected_variant | default: product.variants[1] | default: product.selected_or_first_available_variant
   assign tcm_v2 = product.variants[1] | default: product.selected_or_first_available_variant
   assign tcm_inv = product.selected_or_first_available_variant.inventory_quantity | default: 0
+  comment
+    v6 offer: the default pack's struck price ("as single boxes") and saving, and the free-boxes line of step 16, from
+    the variant metafields norolax.boxes, norolax.free_boxes and norolax.deal (docs/11). The single-box price is the
+    first variant of the same style (kept on sale at its regular price, so "free" stays true).
+  endcomment
+  assign tcm_words = 'no,one,two,three,four,five,six' | split: ','
+  assign tcm_n = 0
+  assign tcm_first = nil
+  assign tcm_free_line = ''
+  assign tcm_free_max = 0
+  assign tcm_dv_was = ''
+  assign tcm_dv_save = ''
+  for v in product.variants
+    if product.options.size > 1 and v.option1 != tcm_dv.option1
+      continue
+    endif
+    assign tcm_n = tcm_n | plus: 1
+    if tcm_n == 1
+      assign tcm_first = v.price
+    endif
+    assign b = v.metafields.norolax.boxes.value | default: tcm_n
+    if v.id == tcm_dv.id
+      assign single = tcm_first | times: b
+      if b > 1 and single > v.price
+        assign tcm_dv_was = single | money_without_trailing_zeros
+        assign tcm_dv_save = single | minus: v.price | money_without_trailing_zeros
+      endif
+    endif
+    assign f = v.metafields.norolax.free_boxes.value | default: 0
+    assign d = v.metafields.norolax.deal.value
+    if f > 0 and d != blank and v.metafields.norolax.hide_card.value != true
+      if f > tcm_free_max
+        assign tcm_free_max = f
+      endif
+      if tcm_free_line != ''
+        assign tcm_free_line = tcm_free_line | append: ', '
+      endif
+      assign dd = d | split: ',' | first
+      assign tcm_free_line = tcm_free_line | append: tcm_words[f] | append: ' with ' | append: dd
+    endif
+  endfor
+  if tcm_free_line != ''
+    assign tcm_free_line = 'Up to ' | append: tcm_words[tcm_free_max] | append: ' book boxes free: ' | append: tcm_free_line
+  endif
 -%}
 {%- liquid
   assign tcm_doctor_ok = section.settings.show_doctor
@@ -55,6 +99,9 @@
       assign tcm_doctor_ok = false
     endif
     if section.settings.doctor_photo_apply == blank
+      assign tcm_doctor_ok = false
+    endif
+    if section.settings.doctor_photo_hold == blank
       assign tcm_doctor_ok = false
     endif
     if section.settings.doctor_photo_portrait == blank
@@ -234,7 +281,10 @@
       <div class="turn">
 <h4 class="h3 turn__h">{{ section.settings.t_f64304a }}</h4>
 <div class="turn__cols">
-<div class="turn__col">
+          {% if tcm_doctor_ok %}
+          <figure class="ph turn__hold">{% if section.settings.doctor_photo_hold != blank %}{%- assign tcm_alt = '' | append: section.settings.opt_doctor_short | append: ' holding up one Norolax plaster' -%}{{ section.settings.doctor_photo_hold | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '480, 800, 1200', sizes: '(min-width: 1024px) 320px, 100vw', alt: tcm_alt }}{% else %}<div class="bridge__empty"><img alt="" height="56" loading="lazy" src="{{ 'tcm-logo-norolax-seal.svg' | asset_url }}" width="56"/><span class="mono">{{ section.settings.t_1cdcfb4 }}</span></div>{% endif %}</figure>
+          {% endif %}
+          <div class="turn__col">
 <p class="mono turn__k">{{ section.settings.t_29e5e5d }}</p>
 <ul class="turn__list">
 {%- for block in section.blocks -%}{%- if block.type == 'turn-li' %}<li {{ block.shopify_attributes }}>{{ block.settings.b001 }}</li>
@@ -419,6 +469,11 @@
    "type": "image_picker",
    "id": "doctor_photo_apply",
    "label": "Doctor photo, 05 new way 3:2 (never generated)"
+  },
+  {
+   "type": "image_picker",
+   "id": "doctor_photo_hold",
+   "label": "Doctor photo, holding 1:1 (never generated)"
   },
   {
    "type": "image_picker",
@@ -1070,6 +1125,12 @@
    "id": "t_f64304a",
    "label": "The old way, made new.",
    "default": "The old way, <em>made new.</em>"
+  },
+  {
+   "type": "text",
+   "id": "t_1cdcfb4",
+   "label": "Real photo: holding the plaster",
+   "default": "Real photo: holding the plaster"
   },
   {
    "type": "text",

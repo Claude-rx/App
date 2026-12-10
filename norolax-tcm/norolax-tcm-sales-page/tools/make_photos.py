@@ -8,7 +8,7 @@ assets/photo/photos.json lists each photo: file, what it shows, whether it shows
 Output: assets/web/photo/{name}-{w}.webp at 480, 800, 1200 and 1600 px wide (never wider than the master),
 plus {name}-240.webp for gallery thumbnails (quality 68: they show at 64 to 110 px). A photo can lower the quality of
 some widths with "quality": {"800": 70} in photos.json: the three hero frames do, so the first screen stays light.
-Run: python3 tools/make_photos.py
+Run: python3 tools/make_photos.py [name ...]   (names: only those photos; none: all)
 """
 import json, os, sys
 from PIL import Image
@@ -24,7 +24,10 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     meta = json.load(open(os.path.join(ROOT, 'assets', 'photo', 'photos.json'), encoding='utf-8'))
     total = 0
+    only = set(sys.argv[1:])
     for p in meta['photos']:
+        if only and p['name'] not in only:
+            continue
         im = Image.open(os.path.join(SRC, p['file'])).convert('RGB')
         q = {**QUALITY, **{int(k): v for k, v in p.get('quality', {}).items()}}
         for w in WIDTHS:

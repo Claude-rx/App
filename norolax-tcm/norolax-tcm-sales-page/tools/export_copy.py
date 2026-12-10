@@ -202,6 +202,9 @@ class Deck:
             self.add()
             return
         if el.name == 'xtoggle':
+            kids = el.find_all(recursive=False)
+            if kids and all(is_hidden(k) for k in kids) and not any(str(t).strip() for t in el.find_all(string=True, recursive=False)):
+                return                                                 # only a decorative label (aria-hidden): no copy to list
             if not el.get_text(strip=True) and not el.find('img', alt=True) and not el.find('video', attrs={'aria-label': True}):
                 self.add()
                 self.add(f'> *{toggle_note(el["name"], el.has_attr("off"))}:* an empty slot, filled only with real content.')

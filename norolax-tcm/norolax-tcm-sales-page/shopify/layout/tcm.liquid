@@ -21,22 +21,33 @@
 <script>
   document.documentElement.classList.add('js');
   window.NX_SHOPIFY = {
-    variants: { {%- for v in product.variants limit: 3 -%}"{{ forloop.index }}-box": {{ v.id }}{% unless forloop.last %}, {% endunless %}{%- endfor -%} },
+    variants: {
+    {%- assign n = 0 -%}{%- assign k = 0 -%}
+    {%- for v in product.variants -%}
+      {%- if product.options.size > 1 and v.option1 != product.variants.first.option1 -%}{%- continue -%}{%- endif -%}
+      {%- assign n = n | plus: 1 -%}
+      {%- if v.metafields.norolax.hide_card.value == true or k >= 3 -%}{%- continue -%}{%- endif -%}
+      {%- assign k = k | plus: 1 -%}
+      {%- assign b = v.metafields.norolax.boxes.value | default: n -%}
+      {%- if k > 1 %}, {% endif -%}"{{ b }}-box": {{ v.id }}
+    {%- endfor -%} },
     styles: [
     {%- if product.options.size > 1 -%}
       {%- assign tcm_styles = product.variants | map: 'option1' | uniq -%}
       {%- for st in tcm_styles -%}
-        {%- assign n = 0 -%}
+        {%- assign n = 0 -%}{%- assign k = 0 -%}
         { "id": {{ st | handleize | json }}, "name": {{ st | json }}, "packs": {
         {%- for v in product.variants -%}
-          {%- if v.option1 == st and n < 3 -%}
-            {%- assign n = n | plus: 1 -%}
-            {%- if n == 1 -%}{%- assign first_price = v.price -%}{%- endif -%}
-            {%- assign single = first_price | times: n -%}
-            {%- capture per -%}{% render 'tcm-per-day', variant: v %} a day{%- endcapture -%}
-            {%- if n > 1 %}, {% endif -%}
-            "{{ n }}-box": { "variant": {{ v.id }}, "available": {{ v.available | json }}, "price": {{ v.price | money_without_trailing_zeros | json }}, "was": {% if n > 1 and single > v.price %}{{ single | money_without_trailing_zeros | json }}{% else %}null{% endif %}, "per": {{ per | strip | json }} }
-          {%- endif -%}
+          {%- if v.option1 != st -%}{%- continue -%}{%- endif -%}
+          {%- assign n = n | plus: 1 -%}
+          {%- if n == 1 -%}{%- assign first_price = v.price -%}{%- endif -%}
+          {%- if v.metafields.norolax.hide_card.value == true or k >= 3 -%}{%- continue -%}{%- endif -%}
+          {%- assign k = k | plus: 1 -%}
+          {%- assign b = v.metafields.norolax.boxes.value | default: n -%}
+          {%- assign single = first_price | times: b -%}
+          {%- capture per -%}{% render 'tcm-per-day', variant: v, boxes: b %} a day{%- endcapture -%}
+          {%- if k > 1 %}, {% endif -%}
+          "{{ b }}-box": { "variant": {{ v.id }}, "available": {{ v.available | json }}, "price": {{ v.price | money_without_trailing_zeros | json }}, "was": {% if b > 1 and single > v.price %}{{ single | money_without_trailing_zeros | json }}{% else %}null{% endif %}, "save": {% if b > 1 and single > v.price %}{{ single | minus: v.price | money_without_trailing_zeros | json }}{% else %}null{% endif %}, "per": {{ per | strip | json }} }
         {%- endfor -%}
         } }{% unless forloop.last %},{% endunless %}
       {%- endfor -%}

@@ -1,4 +1,6 @@
-<!-- 18 · Customer reviews with images. REAL ONLY: the build skips this file while toggles.reviews_wall is false. -->
+<!-- 18 · Customer reviews with images. REAL ONLY: the build skips this file while toggles.reviews_wall is false.
+     v6: the sample cards (toggles.sample, review builds only, never ported) show the layout with product-only photos and every
+     name, rating and word in [brackets]. -->
 <section class="band reviews" data-section="18-reviews" id="reviews">
   <div class="wrap">
     <div class="mf-title">
@@ -8,8 +10,77 @@
         <p class="mf-title__lede">Every review here is from a verified buyer, with their own photo, unedited, at every star level.</p>
       </div>
     </div>
+    <template data-toggle="sample"><div class="revs__sum" aria-label="Sample rating summary">
+      <span class="rev__stamp rev__stamp--sum" aria-hidden="true">Sample</span>
+      <p class="revs__avg">[4.x]</p>
+      <div><p class="rev__stars"><span aria-hidden="true">★★★★★</span></p><p class="revs__n">[number] verified reviews, every star level shown</p></div>
+      <ul class="revs__bars" aria-hidden="true"><li><span>5</span><i></i><b>[n]</b></li><li><span>4</span><i></i><b>[n]</b></li><li><span>3</span><i></i><b>[n]</b></li><li><span>2</span><i></i><b>[n]</b></li><li><span>1</span><i></i><b>[n]</b></li></ul>
+    </div>
+    <p class="revs__note">Sample layout: every [bracket] becomes a real, verified review with the buyer’s own photo, from the review app. Reviews of another listing never appear here as Norolax reviews.</p></template>
     <ul class="revs" id="reviews-list">
       <!-- Real reviews only, rendered by the review app (Judge.me, Okendo) or from a verified export. Never sample text. -->
+      <template data-toggle="sample">
+      <li class="rev"><span class="rev__stamp" aria-hidden="true">Sample</span>
+        <figure class="rev__ph"><img src="assets/web/photo/nx-use-peel-480.webp" srcset="assets/web/photo/nx-use-peel-480.webp 480w, assets/web/photo/nx-use-peel-800.webp 800w" sizes="(min-width: 1024px) 360px, (min-width: 768px) 45vw, 88vw" alt="Sample photo slot: the buyer's own photo goes here" width="480" height="480" loading="lazy" decoding="async"><figcaption class="ph__tag ph__tag--sample">Sample photo</figcaption></figure>
+        <div class="rev__body">
+          <p class="rev__stars" aria-label="[rating] out of 5"><span aria-hidden="true">★★★★★</span> <span class="rev__rating">[rating]</span></p>
+          <p class="rev__t">[Their headline, in their own words]</p>
+          <p class="rev__q">[What the first night was like: where it ached, where they put it, how long they wore it.]</p>
+          <p class="rev__by"><span class="rev__name">[First name, last initial]</span> <span class="rev__where">[City, State]</span></p>
+          <p class="rev__meta"><span class="rev__ver">[Verified buyer]</span> <span>[Patch: Lower back]</span> <span>[Date]</span></p>
+        </div>
+      </li>
+      <li class="rev"><span class="rev__stamp" aria-hidden="true">Sample</span>
+        <figure class="rev__ph"><img src="assets/web/photo/nx-bundle-2-480.webp" srcset="assets/web/photo/nx-bundle-2-480.webp 480w, assets/web/photo/nx-bundle-2-800.webp 800w" sizes="(min-width: 1024px) 360px, (min-width: 768px) 45vw, 88vw" alt="Sample photo slot: the buyer's own photo goes here" width="480" height="480" loading="lazy" decoding="async"><figcaption class="ph__tag ph__tag--sample">Sample photo</figcaption></figure>
+        <div class="rev__body">
+          <p class="rev__stars" aria-label="[rating] out of 5"><span aria-hidden="true">★★★★★</span> <span class="rev__rating">[rating]</span></p>
+          <p class="rev__t">[Why they came back for the second box]</p>
+          <p class="rev__q">[What made them order again, and who the free box went to.]</p>
+          <p class="rev__by"><span class="rev__name">[First name, last initial]</span> <span class="rev__where">[City, State]</span></p>
+          <p class="rev__meta"><span class="rev__ver">[Verified buyer]</span> <span>[Patch: Lower back]</span> <span>[Date]</span></p>
+        </div>
+      </li>
+      <li class="rev"><span class="rev__stamp" aria-hidden="true">Sample</span>
+        <figure class="rev__ph"><img src="assets/web/photo/nx-macro-layer-480.webp" srcset="assets/web/photo/nx-macro-layer-480.webp 480w, assets/web/photo/nx-macro-layer-800.webp 800w" sizes="(min-width: 1024px) 360px, (min-width: 768px) 45vw, 88vw" alt="Sample photo slot: the buyer's own photo goes here" width="480" height="480" loading="lazy" decoding="async"><figcaption class="ph__tag ph__tag--sample">Sample photo</figcaption></figure>
+        <div class="rev__body">
+          <p class="rev__stars" aria-label="[rating] out of 5"><span aria-hidden="true">★★★★★</span> <span class="rev__rating">[rating]</span></p>
+          <p class="rev__t">[How the cool, then warm felt]</p>
+          <p class="rev__q">[The feel on the skin over the day, and whether it stayed on through work and sleep.]</p>
+          <p class="rev__by"><span class="rev__name">[First name, last initial]</span> <span class="rev__where">[City, State]</span></p>
+          <p class="rev__meta"><span class="rev__ver">[Verified buyer]</span> <span>[Patch: Neck or knee]</span> <span>[Date]</span></p>
+        </div>
+      </li>
+      <li class="rev"><span class="rev__stamp" aria-hidden="true">Sample</span>
+        <figure class="rev__ph"><img src="assets/web/photo/nx-box-trio-480.webp" srcset="assets/web/photo/nx-box-trio-480.webp 480w, assets/web/photo/nx-box-trio-800.webp 800w" sizes="(min-width: 1024px) 360px, (min-width: 768px) 45vw, 88vw" alt="Sample photo slot: the buyer's own photo goes here" width="480" height="480" loading="lazy" decoding="async"><figcaption class="ph__tag ph__tag--sample">Sample photo</figcaption></figure>
+        <div class="rev__body">
+          <p class="rev__stars" aria-label="[rating] out of 5"><span aria-hidden="true">★★★★★</span> <span class="rev__rating">[rating]</span></p>
+          <p class="rev__t">[Their headline, translated word for word]</p>
+          <p class="rev__q">[The buyer’s own words, translated in full, nothing left out.]</p>
+          <p class="rev__src">Translated from Chinese · [platform, shop and date] · the same formula, sold in China as [Chinese product name]</p><p class="rev__by"><span class="rev__name">[First name, last initial]</span> <span class="rev__where">[City, State]</span></p>
+          <p class="rev__meta"><span class="rev__ver">[Verified buyer]</span> <span>[Patch: Lower back]</span> <span>[Date]</span></p>
+        </div>
+      </li>
+      <li class="rev"><span class="rev__stamp" aria-hidden="true">Sample</span>
+        <figure class="rev__ph"><img src="assets/web/photo/nx-still-duo-480.webp" srcset="assets/web/photo/nx-still-duo-480.webp 480w, assets/web/photo/nx-still-duo-800.webp 800w" sizes="(min-width: 1024px) 360px, (min-width: 768px) 45vw, 88vw" alt="Sample photo slot: the buyer's own photo goes here" width="480" height="480" loading="lazy" decoding="async"><figcaption class="ph__tag ph__tag--sample">Sample photo</figcaption></figure>
+        <div class="rev__body">
+          <p class="rev__stars" aria-label="[rating] out of 5"><span aria-hidden="true">★★★★★</span> <span class="rev__rating">[rating]</span></p>
+          <p class="rev__t">[What they tried before]</p>
+          <p class="rev__q">[The pills, pads or creams they had used, in their words, and how this compared for them.]</p>
+          <p class="rev__by"><span class="rev__name">[First name, last initial]</span> <span class="rev__where">[City, State]</span></p>
+          <p class="rev__meta"><span class="rev__ver">[Verified buyer]</span> <span>[Patch: Lower back]</span> <span>[Date]</span></p>
+        </div>
+      </li>
+      <li class="rev"><span class="rev__stamp" aria-hidden="true">Sample</span>
+        <figure class="rev__ph"><img src="assets/web/photo/nx-herbs-flatlay-480.webp" srcset="assets/web/photo/nx-herbs-flatlay-480.webp 480w, assets/web/photo/nx-herbs-flatlay-800.webp 800w" sizes="(min-width: 1024px) 360px, (min-width: 768px) 45vw, 88vw" alt="Sample photo slot: the buyer's own photo goes here" width="480" height="480" loading="lazy" decoding="async"><figcaption class="ph__tag ph__tag--sample">Sample photo</figcaption></figure>
+        <div class="rev__body">
+          <p class="rev__stars" aria-label="[rating] out of 5"><span aria-hidden="true">★★★★★</span> <span class="rev__rating">[rating]</span></p>
+          <p class="rev__t">[What they noticed about the herbs]</p>
+          <p class="rev__q">[The smell, the box, the leaflet: whatever they chose to write about.]</p>
+          <p class="rev__by"><span class="rev__name">[First name, last initial]</span> <span class="rev__where">[City, State]</span></p>
+          <p class="rev__meta"><span class="rev__ver">[Verified buyer]</span> <span>[Patch: Neck or knee]</span> <span>[Date]</span></p>
+        </div>
+      </li>
+      </template>
     </ul>
   </div>
 </section>

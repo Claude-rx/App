@@ -2,6 +2,50 @@
   assign tcm_dv = product.selected_variant | default: product.variants[1] | default: product.selected_or_first_available_variant
   assign tcm_v2 = product.variants[1] | default: product.selected_or_first_available_variant
   assign tcm_inv = product.selected_or_first_available_variant.inventory_quantity | default: 0
+  comment
+    v6 offer: the default pack's struck price ("as single boxes") and saving, and the free-boxes line of step 16, from
+    the variant metafields norolax.boxes, norolax.free_boxes and norolax.deal (docs/11). The single-box price is the
+    first variant of the same style (kept on sale at its regular price, so "free" stays true).
+  endcomment
+  assign tcm_words = 'no,one,two,three,four,five,six' | split: ','
+  assign tcm_n = 0
+  assign tcm_first = nil
+  assign tcm_free_line = ''
+  assign tcm_free_max = 0
+  assign tcm_dv_was = ''
+  assign tcm_dv_save = ''
+  for v in product.variants
+    if product.options.size > 1 and v.option1 != tcm_dv.option1
+      continue
+    endif
+    assign tcm_n = tcm_n | plus: 1
+    if tcm_n == 1
+      assign tcm_first = v.price
+    endif
+    assign b = v.metafields.norolax.boxes.value | default: tcm_n
+    if v.id == tcm_dv.id
+      assign single = tcm_first | times: b
+      if b > 1 and single > v.price
+        assign tcm_dv_was = single | money_without_trailing_zeros
+        assign tcm_dv_save = single | minus: v.price | money_without_trailing_zeros
+      endif
+    endif
+    assign f = v.metafields.norolax.free_boxes.value | default: 0
+    assign d = v.metafields.norolax.deal.value
+    if f > 0 and d != blank and v.metafields.norolax.hide_card.value != true
+      if f > tcm_free_max
+        assign tcm_free_max = f
+      endif
+      if tcm_free_line != ''
+        assign tcm_free_line = tcm_free_line | append: ', '
+      endif
+      assign dd = d | split: ',' | first
+      assign tcm_free_line = tcm_free_line | append: tcm_words[f] | append: ' with ' | append: dd
+    endif
+  endfor
+  if tcm_free_line != ''
+    assign tcm_free_line = 'Up to ' | append: tcm_words[tcm_free_max] | append: ' book boxes free: ' | append: tcm_free_line
+  endif
 -%}
 
 <section class="scarcity" data-section="17-scarcity" id="batch">

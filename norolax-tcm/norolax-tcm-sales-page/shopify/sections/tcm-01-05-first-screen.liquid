@@ -2,6 +2,50 @@
   assign tcm_dv = product.selected_variant | default: product.variants[1] | default: product.selected_or_first_available_variant
   assign tcm_v2 = product.variants[1] | default: product.selected_or_first_available_variant
   assign tcm_inv = product.selected_or_first_available_variant.inventory_quantity | default: 0
+  comment
+    v6 offer: the default pack's struck price ("as single boxes") and saving, and the free-boxes line of step 16, from
+    the variant metafields norolax.boxes, norolax.free_boxes and norolax.deal (docs/11). The single-box price is the
+    first variant of the same style (kept on sale at its regular price, so "free" stays true).
+  endcomment
+  assign tcm_words = 'no,one,two,three,four,five,six' | split: ','
+  assign tcm_n = 0
+  assign tcm_first = nil
+  assign tcm_free_line = ''
+  assign tcm_free_max = 0
+  assign tcm_dv_was = ''
+  assign tcm_dv_save = ''
+  for v in product.variants
+    if product.options.size > 1 and v.option1 != tcm_dv.option1
+      continue
+    endif
+    assign tcm_n = tcm_n | plus: 1
+    if tcm_n == 1
+      assign tcm_first = v.price
+    endif
+    assign b = v.metafields.norolax.boxes.value | default: tcm_n
+    if v.id == tcm_dv.id
+      assign single = tcm_first | times: b
+      if b > 1 and single > v.price
+        assign tcm_dv_was = single | money_without_trailing_zeros
+        assign tcm_dv_save = single | minus: v.price | money_without_trailing_zeros
+      endif
+    endif
+    assign f = v.metafields.norolax.free_boxes.value | default: 0
+    assign d = v.metafields.norolax.deal.value
+    if f > 0 and d != blank and v.metafields.norolax.hide_card.value != true
+      if f > tcm_free_max
+        assign tcm_free_max = f
+      endif
+      if tcm_free_line != ''
+        assign tcm_free_line = tcm_free_line | append: ', '
+      endif
+      assign dd = d | split: ',' | first
+      assign tcm_free_line = tcm_free_line | append: tcm_words[f] | append: ' with ' | append: dd
+    endif
+  endfor
+  if tcm_free_line != ''
+    assign tcm_free_line = 'Up to ' | append: tcm_words[tcm_free_max] | append: ' book boxes free: ' | append: tcm_free_line
+  endif
 -%}
 {%- assign tcm_pack_name = 'pack' -%}
 {%- assign tcm_style_name = 'style' -%}
@@ -40,7 +84,7 @@
 </fieldset>
         {%- endif -%}
         <fieldset class="packs" id="packs-5">
-<legend class="mono buy__legend">{{ section.settings.t_eba69bf }}</legend>
+<legend class="mono buy__legend">{{ section.settings.t_206bae9 }}</legend>
 <div class="packs__row">
           {%- render 'tcm-packs', product: product, name: tcm_pack_name, default_variant: tcm_dv -%}
           </div>
@@ -48,7 +92,7 @@
 <button class="mf-btn buy__atc" data-cta="primary" id="atc" type="submit">{{ section.settings.t_f0b4ba1 }} <span data-bind="price">{{ tcm_dv.price | money_without_trailing_zeros }}</span></button>
 <p aria-live="polite" class="buy__note" id="buy-note" role="status"></p>
 <div class="buy__foot">
-<p class="buy__under">{% if section.settings.show_cutoff %}<span>{{ section.settings.opt_urgency_cutoff_line }}</span><span aria-hidden="true"> · </span>{% endif %}<span>{{ section.settings.t_6f1ad31 }}</span></p>
+<p class="buy__under">{% if section.settings.show_cutoff %}<span>{{ section.settings.opt_urgency_cutoff_line }}</span><span aria-hidden="true"> · </span>{% endif %}<span>{{ section.settings.t_75e14dc }}</span></p>
 <div aria-label="Payment methods" class="buy__pay" role="group">{%- for type in shop.enabled_payment_types -%}{{ type | payment_type_svg_tag: class: 'pay__i' }}{%- endfor -%}</div>
 </div>
 <ul aria-label="Why it is safe to order" class="trust">
@@ -102,26 +146,68 @@
    "default": "The Norolax plaster in action: peel the liner, press it on over the ache, wear it up to 24 hours"
   },
   {
-   "type": "text",
+   "type": "textarea",
    "id": "gallery_alt_2",
+   "label": "Alt text: slide, the plaster",
+   "default": "THE PLASTER One thick herbal layer, worn right on the ache. Eleven Miao botanicals, kept whole. Cool first, then a gentle warmth. 17 × 25 cm, the whole lower back. Worn up to 24 hours, day and night.",
+   "info": "Every word on the slide, so nothing is in the picture only. The slide itself is made by npm run slides."
+  },
+  {
+   "type": "textarea",
+   "id": "gallery_alt_3",
+   "label": "Alt text: slide, the 24-hour herb layer",
+   "default": "THE 24-HOUR HERB LAYER Wear it all day. Sleep in it. On the spot, not through your stomach. Up to 24 hours, day and night. 17 × 25 cm, the whole lower back. All eleven botanicals, printed on the box. The 90-Night Promise: judge it on your own back for 90 nights, or your money back.",
+   "info": "Every word on the slide, so nothing is in the picture only. The slide itself is made by npm run slides."
+  },
+  {
+   "type": "textarea",
+   "id": "gallery_alt_4",
+   "label": "Alt text: slide, the history",
+   "default": "THE HISTORY · 苗医 Older than any pill in your cabinet. Miao medicine is believed to reach back at least 3,000 years. 外治 Aches treated from the outside, right on the spot. 祖传 Never written down. Handed down, master to apprentice. 2008 Miao bone-injury medicine from Leishan County joins China's national heritage list.",
+   "info": "Every word on the slide, so nothing is in the picture only. The slide itself is made by npm run slides."
+  },
+  {
+   "type": "textarea",
+   "id": "gallery_alt_5",
+   "label": "Alt text: slide, the story behind it",
+   "default": "THE STORY BEHIND IT · 古方新制 The old way, made new. An apprentice learned at the master's side: which root, which bark, how much, how long on the fire. The formula, kept whole, in a modern plaster made in Qiandongnan. Ancestral ingredients. Modern medicine.",
+   "info": "Every word on the slide, so nothing is in the picture only. The slide itself is made by npm run slides."
+  },
+  {
+   "type": "textarea",
+   "id": "gallery_alt_6",
+   "label": "Alt text: slide, the comparison",
+   "default": "WHY OTHER SOLUTIONS FALL SHORT Relief you wear, not swallow. Nothing to swallow: Norolax yes; pills no; heating pad yes; drugstore patch yes. No power or reheating: Norolax yes; pills yes; heating pad no; drugstore patch yes. Wear it while you move: Norolax yes, up to 24 hours; pills not applicable; heating pad no; drugstore patch varies. Covers the whole lower back: Norolax yes, 17 × 25 cm; pills not applicable; heating pad varies; drugstore patch often smaller. A tradition behind it: Norolax yes, Miao medicine; pills no; heating pad no; drugstore patch no.",
+   "info": "Every word on the slide, so nothing is in the picture only. The slide itself is made by npm run slides."
+  },
+  {
+   "type": "textarea",
+   "id": "gallery_alt_7",
+   "label": "Alt text: slide, the offer",
+   "default": "THE OFFER Stock up for the bad weeks. Buy 1, get 1 free 2 book boxes, 20 plasters $39 as single boxes $78 Buy 3, get 2 free 5 book boxes, 50 plasters $117 as single boxes $195 Free US shipping on every offer The 90-Night Promise",
+   "info": "Every word on the slide. Its prices are in the picture: it shows only while the product sells these packs at these prices (metafields norolax.boxes, norolax.deal). New prices: npm run slides."
+  },
+  {
+   "type": "text",
+   "id": "gallery_alt_8",
    "label": "Alt text: still life, both shapes",
    "default": "Norolax plasters in both shapes on rice paper, one liner peeled back to show the herbal layer"
   },
   {
    "type": "text",
-   "id": "gallery_alt_3",
+   "id": "gallery_alt_9",
    "label": "Alt text: herbal layer close up",
    "default": "Close up: the liner peeled back from the indigo cloth to show the thick herbal layer"
   },
   {
    "type": "text",
-   "id": "gallery_alt_4",
+   "id": "gallery_alt_10",
    "label": "Alt text: model, neck",
    "default": "Model wearing the neck or knee plaster at the base of her neck"
   },
   {
    "type": "text",
-   "id": "gallery_alt_5",
+   "id": "gallery_alt_11",
    "label": "Alt text: model, knee",
    "default": "Model wearing the neck or knee plaster on the knee, in a garden"
   },
@@ -197,9 +283,9 @@
   },
   {
    "type": "text",
-   "id": "t_eba69bf",
-   "label": "CHOOSE YOUR BOOK BOX",
-   "default": "CHOOSE YOUR BOOK BOX"
+   "id": "t_206bae9",
+   "label": "CHOOSE YOUR OFFER",
+   "default": "CHOOSE YOUR OFFER"
   },
   {
    "type": "text",
@@ -209,9 +295,9 @@
   },
   {
    "type": "text",
-   "id": "t_6f1ad31",
-   "label": "Free US shipping on 2 boxes or more",
-   "default": "Free US shipping on 2 boxes or more"
+   "id": "t_75e14dc",
+   "label": "Free US shipping on every offer",
+   "default": "Free US shipping on every offer"
   },
   {
    "type": "text",

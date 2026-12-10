@@ -60,8 +60,8 @@ The words in `{braces}` are yours to fill in (A4). Everything else is the draft;
 | 7 | 03 · GUIZHOU (photo 4) | {doctor_trip_length} in the Miao mountains, learning from the masters. |
 | 8 | 04 · QIANDONGNAN (photo 5) | With the maker who still keeps the eleven botanicals whole. |
 | 9 | 05 · THE NEW WAY (photo 6) | The old plaster, made into one you peel, press and wear for a day. |
-| 10 | The old way, *made new.* | KEPT FROM THE MASTERS: All eleven botanicals, together. Herbs on cloth, held to the skin. Worn right where it aches. MADE NEW: No wok and no fire. Nothing to warm. Peel, press, and get on with your day. One plaster, up to 24 hours. |
-| 11 | Your portrait (photo 7) and your words | "{doctor_quote}" |
+| 10 | The old way, *made new.* (photo 7 beside it) | KEPT FROM THE MASTERS: All eleven botanicals, together. Herbs on cloth, held to the skin. Worn right where it aches. MADE NEW: No wok and no fire. Nothing to warm. Peel, press, and get on with your day. One plaster, up to 24 hours. |
+| 11 | Your portrait (photo 8) and your words | "{doctor_quote}" |
 | 12 | Signature | **{doctor_name}, {doctor_credential}** · Licence: {doctor_licence} · {doctor_city} |
 | 13 | Note under the chapter | {doctor_disclosure} The words above are the doctor's own, agreed in writing. {doctor_photo_note} The paintings in this step are illustrations. |
 
@@ -100,7 +100,7 @@ happened, or remove it. We never soften a line into something vaguer that is sti
 
 No square brackets may be left in any field: the store refuses to show the chapter until they are all gone.
 
-### A5 · The seven photos
+### A5 · The eight photos
 
 **Real photos only. Your face is never generated, edited onto another body or "improved" with AI.** Ordinary colour
 and exposure correction is fine. The sample photos show the moment and the framing we want; yours do not have to match
@@ -121,7 +121,8 @@ it. Stops 01 to 04 always show as a 4:5 portrait; stop 05 shows as 3:2 on phones
 | 4 | Doctor photo, 03 Guizhou 3:2 | You walking up into a Miao village (stone steps, stilt houses, mountains) | Guizhou, on the trip | Travel clothes, a bag | Full figure or three quarters, the village behind you, your face turned so it can be seen | 3:2 landscape | 4:5 crop of the centre | `sample-dr-journey.jpg` |
 | 5 | Doctor photo, 04 maker 3:2 | You with the maker, weighing roots and bark on a hand scale | The maker's workshop in Qiandongnan | Travel clothes | You and the maker side by side over the herbs, hands and scale in frame | 3:2 landscape | 4:5 crop of the centre | `sample-dr-maker.jpg` |
 | 6 | Doctor photo, 05 new way 3:2 | You pressing a **real Norolax plaster** onto a lower back | Your clinic | What you really wear at work | Your hands and the plaster on the lower back in the centre, your face visible | 3:2 landscape | 3:2 phone, 4:5 desktop | `sample-dr-apply.jpg` |
-| 7 | Doctor photo, portrait 3:4 | Your portrait | Your consulting room, a soft window light | What you really wear at work | Head and shoulders, looking at the camera, a calm half smile | 3:4 portrait | 3:4 | `sample-dr-portrait.jpg` |
+| 7 | Doctor photo, holding 1:1 | You holding up one **real Norolax plaster**, still on its backing, toward the camera | Your consulting room | What you really wear at work (the sample: a white coat) | Waist up, the plaster at chest height in the centre, your face visible, a calm look | 1:1 square, or 4:5 with room to crop | 1:1, beside "The old way, made new." | `sample-dr-hold.jpg` |
+| 8 | Doctor photo, portrait 3:4 | Your portrait | Your consulting room, a soft window light | What you really wear at work | Head and shoulders, looking at the camera, a calm half smile | 3:4 portrait | 3:4 | `sample-dr-portrait.jpg` |
 
 Web copies of every sample, for phones: `assets/web/photo/sample-dr-*-800.webp`.
 
@@ -285,14 +286,14 @@ label claim, the safety line and the disclosure, always.
 
 #### A7.7 · Extra photos and video for the persona (optional, same shoot day)
 
-Shot on the same day as photos 2, 6 and 7, in your clinic. Same rules as A5.
+Shot on the same day as photos 2, 6, 7 and 8, in your clinic. Same rules as A5.
 
 | # | What | Moment | Framing | Size |
 | --- | --- | --- | --- | --- |
-| 8 | Headshot | Same as photo 7, framed square | Head and shoulders, centred, looking at the camera | 1:1, at least 2000 × 2000 |
-| 9 | Ad still | You in your consulting room holding a real Norolax box, looking at the camera | Waist up, the box at chest height, its front readable | 4:5, at least 1600 × 2000 |
-| 10 | Video to camera | You telling the story (A7.8), seated, in soft window light | Chest up, eyes to the lens, a clip-on microphone | 9:16 vertical, 4K or 1080p, 60 seconds plus a 30-second cut |
-| 11 | B-roll from the trip | The village, the master's hands with a root, the maker's scale | Whatever you filmed on the trip | Any; only real trip footage |
+| 9 | Headshot | Same as photo 8, framed square | Head and shoulders, centred, looking at the camera | 1:1, at least 2000 × 2000 |
+| 10 | Ad still | You in your consulting room holding a real Norolax box, looking at the camera | Waist up, the box at chest height, its front readable | 4:5, at least 1600 × 2000 |
+| 11 | Video to camera | You telling the story (A7.8), seated, in soft window light | Chest up, eyes to the lens, a clip-on microphone | 9:16 vertical, 4K or 1080p, 60 seconds plus a 30-second cut |
+| 12 | B-roll from the trip | The village, the master's hands with a root, the maker's scale | Whatever you filmed on the trip | Any; only real trip footage |
 
 #### A7.8 · Sample video script, "Meet {doctor_short}" (60 seconds)
 
@@ -340,12 +341,12 @@ Keep them in your own files. Only the facts that appear on the page go into the 
 
 1. Online Store → Themes → "NX TCM sales page (Zed publishes)" → Customize → the product page with the `tcm`
    template → section **TCM 08 solution mechanism**.
-2. Under **8f · The doctor (real doctor only)**: fill in every field (A4). Upload the seven photos into the seven
+2. Under **8f · The doctor (real doctor only)**: fill in every field (A4). Upload the eight photos into the eight
    pickers named "Doctor photo, … (never generated)" (A5). The alt text is built in from his short name (the picker's
    own alt field is not used).
 3. Tick **Show 8f as the doctor's story (real doctor only)**.
 4. The theme editor shows the doctor's chapter as soon as it is ticked (empty slots show as cards named "Real photo:
-   …"). The **storefront** shows it only when every field has no [brackets] and all seven photos are chosen; until
+   …"). The **storefront** shows it only when every field has no [brackets] and all eight photos are chosen; until
    then it keeps the founder's story. The doctor replaces the founder: the page never shows both.
 5. Preview with `?preview_theme_id=169965224155`, then publish the theme yourself.
 
@@ -369,11 +370,11 @@ padding.
 | --- | --- |
 | The chapter (either/or with the founder) | `site/sections/08-solution-mechanism.html`: `<template data-toggle-off="doctor">` founder, `<template data-toggle="doctor">` doctor |
 | Facts and photo slots | `config/page.config.json` → `doctor`, `toggles.doctor` (false) |
-| Sample photos | `assets/photo/src/sample-dr-*.jpg` (7), `assets/web/photo/sample-dr-*.webp`, `assets/photo/photos.json` (kind `sample`) |
+| Sample photos | `assets/photo/src/sample-dr-*.jpg` (8), `assets/web/photo/sample-dr-*.webp`, `assets/photo/photos.json` (kind `sample`) |
 | Review build | `npm run build:preview-doctor` → `site/preview-doctor.html` (not committed) |
 | Prototype tests | `tools/test_page.mjs`: the live page keeps the founder and has no doctor; the sample build shows the doctor's chapter in order, every sample photo tagged "Sample photo · replace"; with real facts and photos no sample, no bracket and no tag is left |
-| Shopify port | `tools/port_shopify.py`: the facts become settings, the photos seven image pickers, and the sample photos are **never ported** (an empty slot becomes a card); a Liquid guard (`tcm_doctor_ok`) checks the switch, every field for brackets and all seven photos |
-| Shopify tests | `tools/test_shopify.mjs`: the guard (off by default, off with any bracket or any photo missing, on in the theme editor), no sample file or "SAMPLE" in the theme, seven editor slots, the real render (alt text, order, no horizontal scroll) |
+| Shopify port | `tools/port_shopify.py`: the facts become settings, the photos eight image pickers, and the sample photos are **never ported** (an empty slot becomes a card); a Liquid guard (`tcm_doctor_ok`) checks the switch, every field for brackets and all eight photos |
+| Shopify tests | `tools/test_shopify.mjs`: the guard (off by default, off with any bracket or any photo missing, on in the theme editor), no sample file or "SAMPLE" in the theme, eight editor slots, the real render (alt text, order, no horizontal scroll) |
 
 ---
 
@@ -390,7 +391,7 @@ tag on the page. The Shopify port leaves the files out entirely, and a test chec
 | The master (photo 1) | An elderly Miao man in an indigo turban and jacket, showing a root across a table of dried herbs |
 | The maker (photo 5) | A Miao woman in an indigo headscarf weighing roots and bark on a hand scale |
 | The guide (photo 4) | A young Miao guide in an indigo jacket, pointing the way up the stone steps |
-| Files | `sample-dr-master` (2048 × 1152), `sample-dr-clinic`, `sample-dr-study`, `sample-dr-portrait` (1536 × 2048), `sample-dr-journey`, `sample-dr-maker`, `sample-dr-apply` (2048 × 1360) |
+| Files | `sample-dr-master` (2048 × 1152), `sample-dr-clinic`, `sample-dr-study`, `sample-dr-portrait` (1536 × 2048), `sample-dr-journey`, `sample-dr-maker`, `sample-dr-apply` (2048 × 1360), `sample-dr-hold` (2048 × 2048, v6: white coat, holding up one plaster; also the last frame of the gallery in the samples build) |
 
 The real doctor does not need to look like him, be a man, be American-born or wear a white coat. If the real doctor's
 story differs (a different city, a different credential, a woman, a Chinese-American who went back), the chapter is

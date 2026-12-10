@@ -19,7 +19,10 @@ Run `python3 tools/qa_check.py site/index.html` first; it covers the items marke
 - [ ] (auto) Red-flag line present in steps 10, 14 and 19
 - [ ] Urgency and scarcity show only true data (no timers, no invented counts); [VERIFY] lines are not on the page
 - [ ] Every photo of a person who is not a verified customer says "Model"
-- [ ] (auto) Step 8f: the live build shows the founder and carries nothing of the doctor sample (no `sample-dr-`, "Sample photo", `data-sample`); the review build `site/preview-doctor.html` tags every stand-in "Sample photo · replace"; the theme carries no sample file and the storefront shows the doctor only with every fact free of [brackets] and all seven real photos (docs/14)
+- [ ] (auto) Step 8f: the live build shows the founder and carries nothing of the doctor sample (no `sample-dr-`, "Sample photo", `data-sample`); the review build `site/preview-doctor.html` tags every stand-in "Sample photo · replace"; the theme carries no sample file and the storefront shows the doctor only with every fact free of [brackets] and all eight real photos (docs/14)
+- [ ] (auto) v6 offer: "free" and the struck price only while a single box sells at its regular price; the bigger pack never called "best value" while it costs more a plaster; the offer slide matches the config packs and prices (`npm run slides` after any change) and shows on Shopify only while the variants match
+- [ ] (auto) v6 slides: every line is on the page, the alt text holds every word, no banned word, no dash; the SAMPLE reviews slide and the doctor stand-in are in the samples build only
+- [ ] (auto) v6 paperwork and reviews: SAMPLE stamps and [brackets] only in `site/preview-samples.html`; never "FDA approved" or the FDA logo; the 21 CFR 207.77 line under the paperwork; no review copied from another listing (Tmall, 1688, Amazon)
 - [ ] Before `toggles.doctor` goes on: the paperwork in docs/14 B1 is signed, the licence is checked on the state board, and the doctor has signed off the chapter word for word
 
 ## Brand and design

@@ -55,9 +55,11 @@ const BANNED = [/\bcountdown\b/i, /\bhurry\b/i, /\bcure[sd]?\b/i, /\bheals?\b/i,
   /\bsciatica\b/i, /\barthritis\b/i, /\bherniat/i, /\bfibromyalgia\b/i, /\bneuropathy\b/i, /\bonly \d+ left\b/i, /\bselling out\b/i];
 const RED_FLAG = /numbness around the groin/i;
 const PACKS = CFG.offer.packs.map(p => {
-  const n = parseInt(p.id, 10);
-  return { id: p.id, price: p.price, title: `${n} book box${n > 1 ? 'es' : ''}` };
+  const n = p.boxes || parseInt(p.id, 10);
+  return { id: p.id, price: p.price, title: `${n} book box${n > 1 ? 'es' : ''}`, n, deal: p.deal, free: p.free_boxes || 0,
+    was: p.compare_at || null, img: p.image || `nx-bundle-${n}` };
 });
+const money = s => Number(String(s).replace(/[^\d.]/g, ''));
 const byId = id => PACKS.find(p => p.id === id);
 const DEFAULT = byId(CFG.offer.default_pack);
 const STYLES = CFG.offer.styles || [];
@@ -246,7 +248,7 @@ test('founder: the hero is on the live page, labelled and nameless; only his sig
 });
 
 const DR_STEPS = ['01 · THE CLINIC', '02 · THE QUESTION', '03 · GUIZHOU', '04 · QIANDONGNAN', '05 · THE NEW WAY'];
-const DR_PHOTOS = ['hero', 'clinic', 'study', 'journey', 'maker', 'apply', 'portrait'];
+const DR_PHOTOS = ['hero', 'clinic', 'study', 'journey', 'maker', 'apply', 'hold', 'portrait'];
 const drInfo = p => p.evaluate(() => {
   const f = document.querySelector('#founder');
   return { text: f.textContent.replace(/\s+/g, ' '), hasDoctor: !!f.querySelector('#doctor'), h: f.querySelector('#doctor h3')?.textContent.trim() || '',
@@ -280,7 +282,7 @@ test('doctor: the 8f doctor version is a sample behind toggles.doctor; the live 
   assert.deepEqual(info.steps, DR_STEPS);
   assert.deepEqual([info.kept, info.made], [3, 3], 'the doctor version shares the old way made new');
   assert.ok(!info.map && !/Born in China|California|Founder of Norolax/.test(info.text), 'a founder part shows in the doctor version');
-  assert.equal(info.imgs.length, 7, 'seven doctor photos: hero, five steps, portrait');
+  assert.equal(info.imgs.length, 8, 'eight doctor photos: hero, five steps, holding the plaster, portrait');
   for (const x of info.imgs) {
     assert.ok(x.sample && /^assets\/web\/photo\/sample-dr-[a-z]+-\d+\.webp$/.test(x.src), `not a stamped sample: ${x.src}`);
     assert.equal(x.tag, 'Sample photo · replace', `a sample without its tag: ${x.src}`);
@@ -320,7 +322,8 @@ test('doctor: with real facts and photos the doctor version shows them, with no 
     const p = await open(1440, 900, { file: '_test-doctor.html' });
     const info = await drInfo(p);
     assert.ok(info.hasDoctor && info.sign);
-    assert.equal(info.imgs.length, 7);
+    assert.equal(info.imgs.length, 8);
+    assert.ok(info.imgs.some(x => x.alt === 'Dr. Person holding up one Norolax plaster'), 'the holding-the-plaster alt names the doctor');
     assert.ok(info.imgs.every(x => !x.sample && !x.tag && x.src === 'assets/web/photo/fd-hero-elder-800.webp'), JSON.stringify(info.imgs));
     assert.ok(info.imgs.some(x => x.alt === 'Dr. Test Person, DACM, L.Ac.'), 'the portrait alt names the doctor');
     assert.ok(info.text.includes('Dr. Test Person, DACM, L.Ac., has treated aching backs in Austin, Texas for 22 years.'), 'the intro did not fill in');
@@ -463,32 +466,66 @@ test('styles: default style checked in both switches; a choice in step 5 or 16 s
   await close(p);
 });
 
-test('styles (Shopify): a style re-points every card (variant, price, struck price, per-day, sold out) and the cart', async () => {
+test('styles (Shopify): a style re-points every card (variant, price, struck price, saving, per-day, sold out) and the cart', async () => {
   const [a, b] = STYLES;
-  const table = [
-    { id: a.id, name: a.name, packs: { '1-box': { variant: 11, available: true, price: '$39', was: null, per: '$3.90 a day' },
-      '2-box': { variant: 12, available: true, price: '$69', was: '$78', per: '$3.45 a day' }, '3-box': { variant: 13, available: true, price: '$89', was: '$117', per: '$2.97 a day' } } },
-    { id: b.id, name: b.name, packs: { '1-box': { variant: 21, available: true, price: '$45', was: null, per: '$4.50 a day' },
-      '2-box': { variant: 22, available: true, price: '$79', was: '$90', per: '$3.95 a day' }, '3-box': { variant: 23, available: false, price: '$99', was: '$135', per: '$3.30 a day' } } },
-  ];
-  const p = await open(1440, 900, { init: `window.NX_SHOPIFY = ${JSON.stringify({ variants: { '1-box': 11, '2-box': 12, '3-box': 13 }, styles: table, after_add: '/cart' })};` });
+  const ids = PACKS.map(x => x.id);
+  const row = (base, soldLast) => Object.fromEntries(PACKS.map((x, i) => {
+    const price = money(x.price) + base, was = x.was ? money(x.was) + base * x.n : null;
+    return [x.id, { variant: (base ? 20 : 10) + i + 1, available: !(soldLast && i === PACKS.length - 1), price: `$${price}`,
+      was: was ? `$${was}` : null, save: was ? `$${was - price}` : null, per: `$${(price / (x.n * 10)).toFixed(2)} a day` }];
+  }));
+  const table = [{ id: a.id, name: a.name, packs: row(0, false) }, { id: b.id, name: b.name, packs: row(6, true) }];
+  const variants = Object.fromEntries(ids.map((id, i) => [id, 11 + i]));
+  const p = await open(1440, 900, { init: `window.NX_SHOPIFY = ${JSON.stringify({ variants, styles: table, after_add: '/cart' })};` });
   let body = null;
   await p.route('**/cart/add.js', async r => { body = JSON.parse(r.request().postData()); await r.fulfill({ status: 200, contentType: 'application/json', body: '{"items":[]}' }); });
   await p.route('**/cart', r => r.fulfill({ status: 200, contentType: 'text/html', body: '<title>Cart</title>cart' }));
-  await p.click(`#packs-5 .pack__radio[value="3-box"]`);
+  const last = ids[ids.length - 1];
+  await p.click(`#packs-5 .pack__radio[value="${last}"]`);
   await p.click(`#styles-5 .style__radio[value="${b.id}"]`);
   const cards = sid => p.$$eval(`#packs-${sid} .pack`, els => els.map(e => ({
     variant: e.querySelector('input').dataset.variant, disabled: e.querySelector('input').disabled,
     now: e.querySelector('.pack__now').textContent, per: e.querySelector('.pack__per').textContent,
-    was: e.querySelector('.pack__was:not([hidden])')?.lastChild.textContent || null })));
-  const want = Object.values(table[1].packs).map(x => ({ variant: String(x.variant), disabled: !x.available, now: x.price, per: x.per, was: x.was }));
+    was: e.querySelector('.pack__was:not([hidden])')?.lastChild.textContent || null,
+    save: e.querySelector('.pack__save:not([hidden])')?.textContent || null })));
+  const want = Object.values(table[1].packs).map(x => ({ variant: String(x.variant), disabled: !x.available, now: x.price, per: x.per,
+    was: x.was, save: x.save ? `You save ${x.save}` : null }));
   assert.deepEqual(await cards('5'), want);
   assert.deepEqual(await cards('16'), want);
-  assert.equal(await checked(p, 'packs-5'), '1-box', 'a sold-out pack must hand the choice to the first one in stock');
-  assert.equal(await atcLabel(p), 'Add to cart · $45');
-  await p.click(`#packs-5 .pack__radio[value="2-box"]`);
+  assert.equal(await checked(p, 'packs-5'), ids[0], 'a sold-out pack must hand the choice to the first one in stock');
+  assert.equal(await atcLabel(p), `Add to cart · ${table[1].packs[ids[0]].price}`);
+  assert.equal(await p.$eval('.stack-v__total [data-bind="save"]', e => e.textContent), table[1].packs[ids[0]].save || '');
   await Promise.all([p.waitForURL('**/cart'), p.click('#atc')]);
-  assert.deepEqual(body, { items: [{ id: 22, quantity: 1 }] });
+  assert.deepEqual(body, { items: [{ id: table[1].packs[ids[0]].variant, quantity: 1 }] });
+  await close(p);
+});
+
+test('offer: each card shows its bundle photo, the deal, the free boxes and the saving; step 16 follows the choice', async () => {
+  const p = await open(1440, 900);
+  for (const sid of ['5', '16']) {
+    const got = await p.$$eval(`#packs-${sid} .pack`, els => els.map(e => ({
+      id: e.dataset.pack, img: e.querySelector('.pack__img img').getAttribute('src'),
+      deal: e.querySelector('.pack__deal')?.textContent || null, free: e.querySelector('.pack__free')?.textContent || null,
+      save: e.querySelector('.pack__save')?.textContent || null })));
+    assert.deepEqual(got, PACKS.map(x => ({ id: x.id, img: `assets/web/photo/${x.img}-240.webp`, deal: x.deal || null,
+      free: x.free ? `+${x.free} free` : null, save: x.was ? `You save $${money(x.was) - money(x.price)}` : null })));
+  }
+  const art = () => p.$eval('[data-section="16-offer"] [data-bind-img]', i => ({ src: i.getAttribute('src'), alt: i.alt, srcset: i.srcset }));
+  assert.equal((await art()).src, `assets/web/photo/${DEFAULT.img}-1200.webp`);
+  const other = PACKS.find(x => x.id !== DEFAULT.id);
+  await p.click(`#packs-5 .pack__radio[value="${other.id}"]`);
+  const after = await art();
+  assert.equal(after.src, `assets/web/photo/${other.img}-1200.webp`);
+  assert.ok(after.srcset.split(',').every(x => x.includes(other.img)), after.srcset);
+  assert.match(after.alt, new RegExp(`^${other.n} Norolax book box`));
+  assert.equal(await p.$eval('.stack-v__total [data-bind="was"]', e => e.textContent), other.was || '');
+  assert.equal(await p.$eval('.stack-v__total [data-bind="price"]', e => e.textContent), other.price);
+  // every deal that says free is backed by a struck single-box price (FTC 16 CFR 251: the free box needs a real regular price)
+  for (const x of PACKS.filter(y => y.free)) {
+    assert.ok(x.was, `${x.id}: a free offer needs the single-box price`);
+    assert.equal(money(x.was), money(CFG.offer.single_box_price) * x.n, `${x.id}: struck price must be ${x.n} single boxes`);
+  }
+  assert.deepEqual(p.errors, []);
   await close(p);
 });
 
@@ -517,7 +554,7 @@ test('cart (Shopify): posts the chosen variant to /cart/add.js, then goes to the
 });
 
 test('cart (Shopify): a failed add re-enables the button and explains', async () => {
-  const p = await open(390, 844, { init: `window.NX_SHOPIFY = { variants: { '1-box': 1, '2-box': 2, '3-box': 3 } };` });
+  const p = await open(390, 844, { init: `window.NX_SHOPIFY = ${JSON.stringify({ variants: Object.fromEntries(PACKS.map((x, i) => [x.id, i + 1])) })};` });
   await p.route('**/cart/add.js', r => r.fulfill({ status: 422, contentType: 'application/json', body: '{"description":"sold out"}' }));
   await p.click('#atc');
   await p.waitForFunction(() => /Something went wrong/.test(document.querySelector('#buy-note').textContent));
@@ -564,26 +601,39 @@ for (const [w, h] of [[390, 844], [1440, 900]]) {
 }
 
 // ================================================================= GALLERY
-test('gallery: thumbnails swap image, alt, fit, the Model label and pressed state', async () => {
+const SLIDES = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets', 'photo', 'slides.json'), 'utf8')).slides;
+// the live gallery, in order: in action, the six story slides (not the SAMPLE reviews slide), then the photos
+const GAL_LIVE = ['nx-use-peel', 'sl-product', 'sl-benefits', 'sl-history', 'sl-story', 'sl-compare', 'sl-offer', 'nx-still-duo', 'nx-macro-layer', 'nx-model-neck', 'nx-model-knee'];
+const galState = p => p.evaluate(() => {
+  const m = document.querySelector('.gal__main');
+  return { src: document.querySelector('#gal-img').getAttribute('src'), alt: document.querySelector('#gal-img').alt,
+    contain: m.classList.contains('is-contain'), slide: m.classList.contains('is-slide'), sample: m.classList.contains('is-sample'),
+    modelShown: getComputedStyle(document.querySelector('.gal__model')).display !== 'none',
+    chip: getComputedStyle(document.querySelector('.gal__chip')).display !== 'none', age: getComputedStyle(document.querySelector('.gal__age')).display !== 'none',
+    count: document.querySelector('.gal__count').textContent, countShown: getComputedStyle(document.querySelector('.gal__count')).display !== 'none',
+    on: [...document.querySelectorAll('.gal__thumb')].findIndex(b => b.getAttribute('aria-pressed') === 'true'),
+    pressed: [...document.querySelectorAll('.gal__thumb')].map(b => b.getAttribute('aria-pressed')) };
+});
+test('gallery: thumbnails swap image, alt, fit, the Model label, the slide state and pressed state', async () => {
   const p = await open(1440, 900);
   const thumbs = await p.$$('.gal__thumb');
-  assert.equal(thumbs.length, 5);
+  assert.deepEqual(await p.$$eval('.gal__thumb', t => t.map(b => b.dataset.src.replace(/^assets\/web\/photo\//, '').replace(/-1200\.webp$/, ''))), GAL_LIVE,
+    'the live gallery: in action, six story slides, four photos');
   for (const [i, t] of thumbs.entries()) {
     await t.click();
-    const d = await t.evaluate(b => ({ src: b.dataset.src, alt: b.dataset.alt, fit: b.dataset.fit, model: b.dataset.model === '1', tag: !!b.querySelector('.gal__tag') }));
-    const st = await p.evaluate(() => ({
-      src: document.querySelector('#gal-img').getAttribute('src'), alt: document.querySelector('#gal-img').alt,
-      contain: document.querySelector('.gal__main').classList.contains('is-contain'),
-      modelShown: getComputedStyle(document.querySelector('.gal__model')).display !== 'none',
-      pressed: [...document.querySelectorAll('.gal__thumb')].map(b => b.getAttribute('aria-pressed')),
-      loaded: document.querySelector('#gal-img').complete,
-    }));
+    const d = await t.evaluate(b => ({ src: b.dataset.src, alt: b.dataset.alt, fit: b.dataset.fit, model: b.dataset.model === '1', slide: b.dataset.slide === '1',
+      tag: !!b.querySelector('.gal__tag'), sample: b.dataset.sample === '1' }));
+    const st = await galState(p);
     assert.equal(st.src, d.src);
     assert.equal(st.alt, d.alt);
     assert.equal(st.contain, d.fit === 'contain');
     assert.equal(st.modelShown, d.model, `"Model" shows on the main image exactly when a person is in it (thumb ${i + 1})`);
     assert.equal(d.tag, d.model, `thumb ${i + 1} carries the Model tag exactly when a person is in it`);
-    assert.deepEqual(st.pressed, [0, 1, 2, 3, 4].map(j => String(j === i)));
+    assert.equal(st.slide, d.slide, `the slide state follows the thumb (thumb ${i + 1})`);
+    assert.ok(!d.sample && !st.sample, 'a SAMPLE frame on the live page');
+    if (d.slide) assert.ok(!st.chip && !st.age, `no chip or seal badge over a story slide (thumb ${i + 1})`);
+    assert.deepEqual(st.pressed, thumbs.map((_, j) => String(j === i)));
+    if (i > 0) assert.ok(st.countShown && st.count === `${i + 1} / ${thumbs.length}`, `the counter says ${st.count}`);
     const animOn = await p.$eval('.gal__main', m => m.classList.contains('is-anim'));
     const wantAnim = await t.evaluate(b => b.dataset.anim === '1');
     assert.equal(animOn, wantAnim, `peel, press, wear plays only on the "in action" thumb (thumb ${i + 1})`);
@@ -591,6 +641,153 @@ test('gallery: thumbnails swap image, alt, fit, the Model label and pressed stat
   await thumbs[0].click();
   assert.match(await p.$eval('#gal-img', i => i.currentSrc), /nx-use-peel-(480|800|1200|1600)\.webp$/);
   assert.ok(await p.$eval('.gal__main', m => m.classList.contains('is-anim')), 'back on the first thumb, the animation returns');
+  assert.deepEqual(p.errors, []);
+  await close(p);
+});
+test('gallery: arrows, a swipe and the arrow keys walk every frame; the strip follows; the page never jumps', async () => {
+  const p = await open(1440, 900);
+  const n = GAL_LIVE.length;
+  assert.equal(await p.$eval('.gal__nav--next', b => getComputedStyle(b).opacity), '0', 'the arrows wait for a hover or a focus, off the slide words');
+  await p.hover('.gal__main');
+  await p.waitForTimeout(300);
+  assert.equal(await p.$eval('.gal__nav--next', b => getComputedStyle(b).opacity), '1', 'the arrows show on hover');
+  await p.click('.gal__nav--next');
+  assert.equal((await galState(p)).on, 1);
+  await p.click('.gal__nav--prev');
+  await p.click('.gal__nav--prev');
+  assert.equal((await galState(p)).on, n - 1, 'previous from the first frame goes round to the last');
+  await p.click('.gal__nav--next');
+  assert.equal((await galState(p)).on, 0, 'next from the last frame goes round to the first');
+  for (const lab of await p.$$eval('.gal__nav', b => b.map(x => x.getAttribute('aria-label')))) assert.match(lab, /^(Previous|Next) image$/);
+  // keys: from a focused thumb, right and left move the choice and the focus
+  await p.focus('.gal__thumb');
+  await p.keyboard.press('ArrowRight');
+  await p.keyboard.press('ArrowRight');
+  assert.equal((await galState(p)).on, 2);
+  assert.equal(await p.evaluate(() => [...document.querySelectorAll('.gal__thumb')].indexOf(document.activeElement)), 2, 'the focus follows the choice');
+  await p.keyboard.press('ArrowLeft');
+  assert.equal((await galState(p)).on, 1);
+  await close(p);
+  // a phone: a sideways swipe on the image moves one frame; a mostly vertical drag does nothing; the strip scrolls, the page does not
+  const q = await open(390, 844, { hasTouch: true, isMobile: true });
+  const swipe = (dx, dy) => q.evaluate(([dx, dy]) => {
+    const m = document.querySelector('.gal__main');
+    const r = m.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+    const ev = (type, cx, cy) => m.dispatchEvent(new PointerEvent(type, { pointerType: 'touch', clientX: cx, clientY: cy, bubbles: true, isPrimary: true }));
+    ev('pointerdown', x, y); ev('pointerup', x + dx, y + dy);
+  }, [dx, dy]);
+  assert.equal(await q.$eval('.gal__nav--next', b => getComputedStyle(b).display), 'none', 'no arrows on a touch screen: swipe');
+  assert.equal(await q.$eval('.gal__main', m => getComputedStyle(m).touchAction), 'pan-y', 'the page still scrolls up and down over the image');
+  await swipe(-120, 10);
+  assert.equal((await galState(q)).on, 1, 'a swipe to the left shows the next frame');
+  await swipe(110, -8);
+  assert.equal((await galState(q)).on, 0, 'a swipe to the right shows the previous frame');
+  await swipe(-30, 0);
+  await swipe(-60, 120);
+  assert.equal((await galState(q)).on, 0, 'a short or mostly vertical drag does not move the gallery');
+  const y0 = await q.evaluate(() => scrollY);
+  for (let i = 0; i < n - 1; i++) await swipe(-120, 0);
+  await q.waitForTimeout(400);
+  const strip = await q.evaluate(() => {
+    const s = document.querySelector('.gal__thumbs'), t = document.querySelector('.gal__thumb[aria-pressed="true"]');
+    const a = s.getBoundingClientRect(), b = t.getBoundingClientRect();
+    return { on: [...document.querySelectorAll('.gal__thumb')].indexOf(t), left: s.scrollLeft, inView: b.left >= a.left - 1 && b.right <= a.right + 1,
+      overflow: s.scrollWidth > s.clientWidth, y: scrollY, docW: document.documentElement.scrollWidth };
+  });
+  assert.equal(strip.on, n - 1);
+  assert.ok(strip.overflow && strip.left > 0 && strip.inView, `the chosen thumb scrolls into view in the strip: ${JSON.stringify(strip)}`);
+  assert.equal(strip.y, y0, 'choosing a frame never scrolls the page');
+  assert.equal(strip.docW, 390, 'the strip scrolls inside itself, never the page');
+  assert.deepEqual(q.errors, []);
+  await close(q);
+});
+test('slides: square, every word in the alt text, only page words, prices from config; SAMPLE frames only in review builds', async () => {
+  const live = fs.readFileSync(path.join(SITE, 'index.html'), 'utf8');
+  const crypto = await import('node:crypto');
+  const G = CFG.guarantee;
+  const key = JSON.stringify(CFG.offer.packs.map(p => [p.id, p.deal, p.price, p.compare_at, p.boxes, p.plasters, p.free_boxes]).concat([[CFG.offer.shipping_line, G.guarantee_name, G.guarantee_days]]));
+  const hash = crypto.createHash('sha1').update(key).digest('hex').slice(0, 12);
+  assert.deepEqual(SLIDES.map(x => x.id), ['sl-product', 'sl-benefits', 'sl-history', 'sl-story', 'sl-compare', 'sl-reviews', 'sl-offer']);
+  for (const sl of SLIDES) {
+    for (const w of [240, 480, 800, 1200, 1600]) assert.ok(fs.existsSync(path.join(ROOT, 'assets', 'web', 'photo', `${sl.id}-${w}.webp`)), `${sl.id}-${w}.webp missing: npm run slides`);
+    const src = path.join(ROOT, 'assets', 'photo', 'src', `${sl.id}.jpg`);
+    const jpg = fs.readFileSync(src);
+    let i = 2, size = null;                                         // the JPEG frame header gives the size
+    while (i < jpg.length) { const m = jpg[i + 1], len = jpg.readUInt16BE(i + 2); if (m >= 0xc0 && m <= 0xc2) { size = [jpg.readUInt16BE(i + 7), jpg.readUInt16BE(i + 5)]; break; } i += 2 + len; }
+    assert.deepEqual(size, [1600, 1600], `${sl.id} is not a 1600 px square`);
+    if (sl.config) assert.equal(sl.config, hash, `${sl.id} was drawn from other prices or another guarantee: run npm run slides`);
+    assert.ok(!/[–—]/.test(sl.alt), `a dash on ${sl.id}`);
+    for (const re of BANNED) assert.ok(!re.test(sl.alt), `banned word on ${sl.id}: ${re}`);
+    assert.ok(!/FDA|approved|clinically/i.test(sl.alt), `a regulatory claim on ${sl.id}`);
+    const enc = sl.alt.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+    if (sl.sample) {
+      assert.ok(sl.alt.startsWith('SAMPLE') && /\[[^\]]+\]/.test(sl.alt), `${sl.id} is a sample: stamped, with [bracketed] fields`);
+      assert.ok(!live.includes(sl.id), `the SAMPLE slide ${sl.id} is on the live page`);
+    } else {
+      assert.ok(live.includes(`data-alt="${enc}"`), `the live gallery's alt for ${sl.id} is not every word on the slide (slides.json)`);
+      assert.ok(!/\[/.test(sl.alt), `a [bracket] on the live slide ${sl.id}`);
+    }
+  }
+  const offer = SLIDES.find(x => x.id === 'sl-offer').alt;
+  for (const pk of CFG.offer.packs) for (const v of [pk.deal, pk.price, `as single boxes ${pk.compare_at}`, `${pk.boxes} book boxes, ${pk.plasters} plasters`])
+    assert.ok(offer.includes(v), `the offer slide does not say "${v}"`);
+  assert.ok(!/best value|best deal|save the most/i.test(offer), 'the offer slide ranks the packs');
+  // every slide line comes from the page (the words, not new claims): each sentence of a live slide is on the page or is a label
+  const text = live.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&#x27;|&#39;/g, "'").replace(/\s+/g, ' ');
+  for (const line of ['One thick herbal layer, worn right on the ache.', 'Cool first, then a gentle warmth.', 'Wear it all day. Sleep in it.', 'On the spot, not through your stomach.',
+    'Older than any pill in your cabinet.', 'Miao medicine is believed to reach back at least 3,000 years.', 'from the outside, right on the spot', 'Never written down. Handed down.', 'master to apprentice',
+    'The old way, made new.', 'The formula, kept whole, in a modern plaster made in Qiandongnan.', 'Relief you wear, not swallow.', 'Stock up for the bad weeks.'])
+    assert.ok(text.toLowerCase().includes(line.replace(/\.$/, '').toLowerCase()), `a slide line is not on the page: ${line}`);
+  // the review build: the SAMPLE reviews slide and the doctor stand-in join the strip, tagged and stamped
+  const r = py(['tools/build_sections.py', '--on', 'certificates', '--on', 'sample', '--on', 'reviews_wall', '--out', 'site/preview-samples.html']);
+  assert.equal(r.code, 0, r.out);
+  const q = py(['tools/qa_check.py', 'site/preview-samples.html', '--on', 'certificates', '--on', 'sample', '--on', 'reviews_wall']);
+  assert.match(q.out, /^0 error\(s\)/m, q.out);
+  const p = await open(1440, 900, { file: 'preview-samples.html' });
+  const g = await p.$$eval('.gal__thumb', t => t.map(b => ({ id: b.dataset.src.replace(/^assets\/web\/photo\//, '').replace(/-1200\.webp$/, ''), sample: b.dataset.sample === '1',
+    tag: b.querySelector('.gal__tag')?.textContent || '' })));
+  assert.deepEqual(g.map(x => x.id), [...GAL_LIVE.slice(0, 6), 'sl-reviews', ...GAL_LIVE.slice(6), 'sample-dr-hold']);
+  assert.deepEqual(g.filter(x => x.sample).map(x => x.id), ['sl-reviews', 'sample-dr-hold']);
+  assert.equal(g.find(x => x.id === 'sample-dr-hold').tag, 'Sample', 'the doctor stand-in thumb says Sample');
+  await p.click('.gal__thumb[data-src*="sample-dr-hold"]');
+  const st = await galState(p);
+  assert.ok(st.sample && /^Sample photo, an AI stand-in for the real doctor/.test(st.alt), 'the doctor stand-in says SAMPLE on the main image and in its alt');
+  assert.equal(await p.$eval('.gal__sample', e => getComputedStyle(e).display), 'block');
+  assert.deepEqual(p.errors, []);
+  await close(p);
+});
+test('samples: the paperwork panel and the review cards are SAMPLE layouts in the review build, absent from the live page', async () => {
+  const live = fs.readFileSync(path.join(SITE, 'index.html'), 'utf8');
+  for (const bad of ['class="docs"', 'doc__stamp', 'rev__stamp', 'revs__sum', 'Sample layout', 'data-sample'])
+    assert.ok(!live.includes(bad), `the live page carries a sample: ${bad}`);
+  assert.ok(!/FDA approved|approved by the FDA/i.test(live));
+  const p = await open(1440, 900, { file: 'preview-samples.html' });
+  const info = await p.evaluate(() => {
+    const d = document.querySelector('.docs'), revs = [...document.querySelectorAll('#reviews-list .rev')];
+    return { docs: d ? [...d.querySelectorAll('.doc')].map(x => ({ k: x.querySelector('.doc__k')?.textContent.trim(), stamp: !!x.querySelector('.doc__stamp'),
+      text: x.textContent.replace(/\s+/g, ' ') })) : [], fine: d?.querySelector('.docs__fine')?.textContent.replace(/\s+/g, ' ').trim() || '',
+      revs: revs.map(r => ({ stamp: !!r.querySelector('.rev__stamp'), img: r.querySelector('img')?.getAttribute('src') || '', tag: r.querySelector('.ph__tag')?.textContent.trim() || '',
+        text: r.textContent.replace(/\s+/g, ' ') })), sum: document.querySelector('.revs__sum')?.textContent.replace(/\s+/g, ' ') || '',
+      all: document.body.textContent.replace(/\s+/g, ' ') };
+  });
+  assert.equal(info.docs.length, 4, 'four documents: drug listing, facility registration, GMP, batch lab test');
+  for (const x of info.docs) {
+    assert.ok(x.stamp, `${x.k}: no SAMPLE stamp`);
+    assert.match(x.text, /\[[^\]]+\]/, `${x.k}: its number is not a [bracketed] placeholder`);
+  }
+  assert.match(info.fine, /FDA registration and listing are not FDA approval \(21 CFR 207\.77\)/);
+  assert.ok(!/\bapproved\b/i.test(info.all.replace(/not FDA approval/g, '')), 'the word "approved" in the samples build');
+  assert.ok(info.revs.length >= 6, `${info.revs.length} sample review cards`);
+  for (const r of info.revs) {
+    assert.ok(r.stamp, 'a sample review without its SAMPLE stamp');
+    assert.match(r.text, /\[First name, last initial\]/, 'a sample review with a made-up name');
+    assert.ok(/^assets\/web\/photo\/(nx|ing|obj)-/.test(r.img), `a sample review photo that is not a product photo: ${r.img}`);
+    assert.equal(r.tag, 'Sample photo');
+  }
+  assert.ok(info.revs.some(r => /Translated from Chinese/.test(r.text)), 'the translated-review layout is missing');
+  assert.match(info.sum, /\[4\.x\]/, 'the rating stays a [bracketed] placeholder');
+  assert.ok(!/[–—]/.test(info.all), 'a dash in the samples build');
+  assert.deepEqual(p.errors, []);
   await close(p);
 });
 

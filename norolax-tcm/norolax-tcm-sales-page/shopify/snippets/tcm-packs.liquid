@@ -1,9 +1,15 @@
 {%- comment -%}
-  Pack cards (steps 5 and 16) from the product's variants: 1, 2 and 3 book boxes.
+  Pack cards (steps 5 and 16) from the product's variants, at most three cards.
   Two options (Patch style x Pack): the cards show the default variant's style; tcm-page.js re-points them when the
-  style switch changes (window.NX_SHOPIFY.styles). One option: the first three variants.
-  Variant metafields: norolax.plasters (integer), norolax.pack_flag (text), norolax.pack_lines (list of text).
-  The struck price is the same boxes bought one at a time (that style's 1-box price x boxes), shown only when higher.
+  style switch changes (window.NX_SHOPIFY.styles). One option: the variants in order.
+  Variant metafields (namespace norolax, all optional):
+    boxes (integer)       book boxes in the pack, free ones included; default: the variant's place in its style
+    free_boxes (integer)  how many of them are free: the +N FREE badge on the photo
+    deal (text)           the card's headline, for example "Buy 1, get 1 free"; without it the box count is the headline
+    hide_card (boolean)   keep this variant on sale but off the cards (the single box whose price makes "free" true)
+    plasters (integer), pack_flag (text), pack_lines (list of text)
+  The struck price is the same boxes bought one at a time (that style's first variant price x boxes), shown only when higher;
+  the saving is the difference. The photo is the bundle shot for that many boxes (tcm-photo-nx-bundle-1..6).
 {%- endcomment -%}
 {%- liquid
   assign multi = false
@@ -11,16 +17,26 @@
     assign multi = true
   endif
   assign n = 0
+  assign shown = 0
 -%}
 {%- for variant in product.variants -%}
   {%- if multi and variant.option1 != default_variant.option1 -%}{%- continue -%}{%- endif -%}
-  {%- if n >= 3 -%}{%- break -%}{%- endif -%}
   {%- liquid
     assign n = n | plus: 1
     if n == 1
       assign first_price = variant.price
     endif
-    assign pid = n | append: '-box'
+  -%}
+  {%- if variant.metafields.norolax.hide_card.value == true -%}{%- continue -%}{%- endif -%}
+  {%- if shown >= 3 -%}{%- break -%}{%- endif -%}
+  {%- liquid
+    assign shown = shown | plus: 1
+    assign boxes = variant.metafields.norolax.boxes.value | default: n
+    assign img_n = boxes
+    if img_n > 6
+      assign img_n = 6
+    endif
+    assign pid = boxes | append: '-box'
     assign vtitle = variant.title
     if multi
       assign vtitle = variant.option2
@@ -31,14 +47,25 @@
     endif
     assign flag = variant.metafields.norolax.pack_flag.value
     assign lines = variant.metafields.norolax.pack_lines.value
-    assign single = first_price | times: n
+    assign deal = variant.metafields.norolax.deal.value
+    assign free = variant.metafields.norolax.free_boxes.value | default: 0
+    assign single = first_price | times: boxes
     assign price = variant.price | money_without_trailing_zeros
+    assign was = ''
+    assign save = ''
+    if boxes > 1 and single > variant.price
+      assign was = single | money_without_trailing_zeros
+      assign save = single | minus: variant.price | money_without_trailing_zeros
+    endif
+    assign img = 'tcm-photo-nx-bundle-' | append: img_n
   -%}
   <label class="pack{% if checked %} is-on{% endif %}" data-pack="{{ pid }}">
-    <input class="pack__radio" type="radio" name="{{ name }}" value="{{ pid }}" data-price="{{ price }}" data-title="{{ vtitle | escape }}" data-variant="{{ variant.id }}"{% if checked %} checked{% endif %}{% unless variant.available %} disabled{% endunless %}>
+    <input class="pack__radio" type="radio" name="{{ name }}" value="{{ pid }}" data-price="{{ price }}" data-title="{{ vtitle | escape }}" data-img="nx-bundle-{{ img_n }}" data-was="{{ was }}" data-save="{{ save }}" data-variant="{{ variant.id }}"{% if checked %} checked{% endif %}{% unless variant.available %} disabled{% endunless %}>
     {%- if flag != blank %}<span class="pack__flag">{{ flag | escape }}</span>{% endif %}
+    <span class="pack__img"><img src="{{ img | append: '-240.webp' | asset_url }}" srcset="{{ img | append: '-240.webp' | asset_url }} 240w, {{ img | append: '-480.webp' | asset_url }} 480w" sizes="96px" alt="" width="240" height="240" {% if name == 'pack' %}fetchpriority="low"{% else %}loading="lazy"{% endif %} decoding="async">{% if free > 0 %}<span class="pack__free">+{{ free }} free</span>{% endif %}</span>
+    {%- if deal != blank %}<span class="pack__deal">{{ deal | escape }}</span>{% endif %}
     <span class="pack__title">{{ vtitle | escape }}</span>
     <span class="pack__lines">{%- for line in lines -%}<span>{{ line | escape }}</span>{%- endfor -%}</span>
-    <span class="pack__foot"><span class="pack__price"><span class="pack__now">{{ price }}</span>{%- if n > 1 and single > variant.price -%}<s class="pack__was"><span class="pack__as">As single boxes </span>{{ single | money_without_trailing_zeros }}</s>{%- endif -%}</span><span class="pack__per">{% render 'tcm-per-day', variant: variant %} a day</span></span>
+    <span class="pack__foot"><span class="pack__price"><span class="pack__now">{{ price }}</span>{%- if was != blank -%}<s class="pack__was"><span class="pack__as">As single boxes </span>{{ was }}</s>{%- endif -%}</span><span class="pack__meta"><span class="pack__save"{% if save == blank %} hidden{% endif %}>You save {{ save }}</span><span class="pack__per">{% render 'tcm-per-day', variant: variant, boxes: boxes %} a day</span></span></span>
   </label>
 {%- endfor -%}

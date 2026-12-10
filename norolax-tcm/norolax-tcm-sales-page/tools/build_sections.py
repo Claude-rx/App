@@ -79,15 +79,41 @@ flat['selected_title'] = None  # filled below
 
 
 # ---------- loop data ----------
+def money(s):
+    return float(re.sub(r'[^\d.]', '', s)) if s else 0.0
+
+
+def fmt_money(v):
+    return f"${v:,.0f}" if abs(v - round(v)) < 0.005 else f"${v:,.2f}"
+
+
 def pack_view(i, pk):
-    n = int(re.match(r'\d+', pk['id']).group(0))
+    # v6: a pack can say how many boxes it holds and how many of them are free (Buy 1, get 1 free); older configs
+    # only had the leading number of the id ("2-box")
+    n = int(pk.get('boxes') or re.match(r'\d+', pk['id']).group(0))
     title = f"{n} book box" + ('es' if n > 1 else '')
+    free = int(pk.get('free_boxes') or 0)
+    img = pk.get('image') or f'nx-bundle-{min(max(n, 1), 6)}'
+    save = money(pk.get('compare_at')) - money(pk['price']) if pk.get('compare_at') else 0
     return dict(pk, idx=i, n=n, title=title, checked=pk['id'] == cfg['offer']['default_pack'],
                 has_compare=bool(pk.get('compare_at')), has_flag=bool(pk.get('flag')),
-                saving=None)
+                has_deal=bool(pk.get('deal')), has_free=free > 0,
+                free_label=f"+{free} free", img=img,
+                img_alt=f"{n} Norolax book box{'es' if n > 1 else ''} on a walnut table",
+                has_save=save > 0, saving=fmt_money(save) if save > 0 else '')
+
 
 packs = [pack_view(i, p) for i, p in enumerate(cfg['offer']['packs'], 1)]
 flat['selected_title'] = next(p['title'] for p in packs if p['checked'])
+_selp = next(p for p in packs if p['checked'])
+flat['default_img'] = _selp['img']
+flat['default_img_alt'] = _selp['img_alt']
+flat['selected_was'] = _selp.get('compare_at') or ''
+flat['selected_save'] = _selp['saving']
+_WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six']
+_free = [p for p in packs if p.get('free_boxes')]
+flat['free_boxes_line'] = (f"Up to {_WORDS[max(int(p['free_boxes']) for p in _free)]} book boxes free: " +
+                           ', '.join(f"{_WORDS[int(p['free_boxes'])]} with {p['deal'].split(',')[0]}" for p in _free)) if _free else ''
 
 
 def ing_view(i, it, group_index):
@@ -110,7 +136,8 @@ public_cfg = {
     'shopify_handle': cfg['product']['shopify_handle'],
     'currency': cfg['offer']['currency'],
     'default_pack': cfg['offer']['default_pack'],
-    'packs': [{'id': p['id'], 'title': p['title'], 'price': p['price'], 'plasters': p['plasters']} for p in packs],
+    'packs': [{'id': p['id'], 'title': p['title'], 'price': p['price'], 'plasters': p['plasters'], 'boxes': p['n'],
+               'deal': p.get('deal'), 'img': p['img']} for p in packs],
     'default_style': cfg['offer'].get('default_style'),
     'styles': [{'id': st['id'], 'name': st['name']} for st in styles],
 }
@@ -122,6 +149,8 @@ def toggle_on(name):
         return bool(cfg['urgency'].get('cutoff_enabled'))
     if name == 'offer_end':
         return bool(cfg['urgency'].get('offer_end_date'))
+    if name == 'free_boxes':
+        return bool(flat.get('free_boxes_line'))
     if name == 'gifts':
         return bool(cfg['offer'].get('gifts'))
     if name.startswith('scarcity_'):

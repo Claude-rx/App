@@ -94,6 +94,7 @@ Wrap steps 1 to 5 in one `<section class="atf">` with the print frame (2.4 px ci
 - Maker's licence or quality test report (**real-only**, `toggles.quality_report`, after Zed verifies what report GYDJ20250030 is).
 - Practitioner endorsement (**real-only**, `toggles.practitioner`).
 - Customer testimonials (**real-only**, shown in step 18).
+- v6, "The paperwork behind every box" (**real-only**, `toggles.certificates`): four document cards (FDA drug listing with the NDC, FDA facility registration with the FEI, GMP, a third-party lab report per batch) and the line "FDA registration and listing are not FDA approval". Every number stays [bracketed] until Zed has the document; SAMPLE stamps in the review build only.
 
 ### 13 · Big promise and dream outcome `13-big-promise`
 **Slide:** the significant benefits and the ultimate positive outcome.
@@ -122,7 +123,7 @@ Never invented numbers, never "selling fast" claims without data.
 
 ### 18 · Incorporate customer reviews with images `18-reviews`
 **Slide:** testimonials and images.
-**Build:** review cards with customer photos, star rating, date, "Verified buyer", every star level shown. **Real-only** (`toggles.reviews_wall`): hidden until there are real reviews. Never sample or invented reviews; never AI photos.
+**Build:** review cards with customer photos, star rating, date, "Verified buyer", every star level shown. **Real-only** (`toggles.reviews_wall`): hidden until there are real reviews. Never sample or invented reviews on the live page; never AI photos. v6: the finished layout is built as a SAMPLE (rating summary, six cards with every field [bracketed], one translated-review card format), seen only in `npm run build:preview-samples`.
 
 ### 19 · Address FAQs `19-faq`
 **Slide:** common questions and objections.
@@ -145,5 +146,6 @@ Never invented numbers, never "selling fast" claims without data.
 - The product is shown as an heirloom: the thread-bound book box, the seal, the numbered herbs, the plate.
 - Every number is set in mono like a pharmacopoeia entry (17 × 25 CM, 24 H, 11 BOTANICALS, BATCH NO.).
 - Generous space, slow rhythm, real paper texture; no discount-store badges, no red starbursts, no "SALE".
-- The offer is framed as what you get and what it replaces, never as a cheap price.
+- The offer is framed as what you get and what it replaces, never as a cheap price. v6: each card shows its bundle photo (the real number of book boxes, a +N FREE badge), the deal as the headline, the struck single-box price and the price a plaster.
+- v6, the first-screen carousel: square slides made from the page's own words (the plaster, the 24-hour herb layer, the history, the story behind it, the comparison, the offer), so the first screen tells the whole story at a glance.
 - Restraint is the luxury signal: one cinnabar button, one seal per view, one pattern per view.

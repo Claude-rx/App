@@ -195,6 +195,9 @@
       <div class="turn">
         <h4 class="h3 turn__h">The old way, <em>made new.</em></h4>
         <div class="turn__cols">
+          <template data-toggle="doctor">
+          <figure class="ph turn__hold">{{#doctor.doctor_photo_hold}}<img src="{{doctor.doctor_photo_hold}}" alt="{doctor_short} holding up one Norolax plaster" width="1200" height="1200" loading="lazy" decoding="async">{{/doctor.doctor_photo_hold}}{{^doctor.doctor_photo_hold}}<img data-sample src="assets/web/photo/sample-dr-hold-800.webp" srcset="assets/web/photo/sample-dr-hold-480.webp 480w, assets/web/photo/sample-dr-hold-800.webp 800w, assets/web/photo/sample-dr-hold-1200.webp 1200w" sizes="(min-width: 1024px) 320px, 100vw" alt="Sample photo, an AI stand-in for the real doctor: the doctor in a white coat holding up one Norolax plaster in his consulting room" width="800" height="800" loading="lazy" decoding="async"><span class="ph__tag ph__tag--sample">Sample photo · replace</span>{{/doctor.doctor_photo_hold}}</figure>
+          </template>
           <div class="turn__col">
             <p class="mono turn__k">KEPT FROM THE MASTERS</p>
             <ul class="turn__list">

@@ -6,6 +6,7 @@
     "build": "python3 tools/build_sections.py",
     "build:preview": "python3 tools/build_sections.py --on narrator --out site/preview-founder.html",
     "build:preview-doctor": "python3 tools/build_sections.py --on doctor --out site/preview-doctor.html",
+    "build:preview-samples": "python3 tools/build_sections.py --on certificates --on sample --on reviews_wall --out site/preview-samples.html",
     "qa": "python3 tools/qa_check.py site/index.html",
     "copy": "python3 tools/export_copy.py",
     "copy:check": "python3 tools/export_copy.py --check",
@@ -14,7 +15,8 @@
     "port": "python3 tools/port_shopify.py",
     "render:shopify": "node tools/render_shopify.mjs",
     "test:shopify": "node tools/test_shopify.mjs",
-    "check": "npm run build && npm run build:preview && npm run build:preview-doctor && npm run qa && npm run copy:check && npm test && npm run port && npm run test:shopify && npm run shoot"
+    "check": "npm run build && npm run build:preview && npm run build:preview-doctor && npm run build:preview-samples && npm run qa && npm run copy:check && npm test && npm run port && npm run test:shopify && npm run shoot",
+    "slides": "node tools/make_slides.mjs && python3 tools/make_photos.py sl-product sl-benefits sl-history sl-story sl-compare sl-reviews sl-offer"
   },
   "devDependencies": {
     "axe-core": "^4.10.0",

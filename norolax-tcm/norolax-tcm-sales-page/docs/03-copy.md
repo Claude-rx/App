@@ -50,10 +50,23 @@ Image alt: The Norolax plaster in action: peel the liner, press it on over the a
 **苗医** · 3,000 years of Miao medicine
 Image chip (mono): PEEL · PRESS · WEAR UP TO 24 HOURS
 - Thumbnail: In action: peel, press, wear · main image alt: The Norolax plaster in action: peel the liner, press it on over the ache, wear it up to 24 hours
+- Thumbnail: Slide: the plaster, explained · main image alt: THE PLASTER One thick herbal layer, worn right on the ache. Eleven Miao botanicals, kept whole. Cool first, then a gentle warmth. 17 × 25 cm, the whole lower back. Worn up to 24 hours, day and night.
+- Thumbnail: Slide: the 24-hour herb layer · main image alt: THE 24-HOUR HERB LAYER Wear it all day. Sleep in it. On the spot, not through your stomach. Up to 24 hours, day and night. 17 × 25 cm, the whole lower back. All eleven botanicals, printed on the box. The 90-Night Promise: judge it on your own back for 90 nights, or your money back.
+- Thumbnail: Slide: the history of Miao medicine · main image alt: THE HISTORY · 苗医 Older than any pill in your cabinet. Miao medicine is believed to reach back at least 3,000 years. 外治 Aches treated from the outside, right on the spot. 祖传 Never written down. Handed down, master to apprentice. 2008 Miao bone-injury medicine from Leishan County joins China's national heritage list.
+- Thumbnail: Slide: the story behind it · main image alt: THE STORY BEHIND IT · 古方新制 The old way, made new. An apprentice learned at the master's side: which root, which bark, how much, how long on the fire. The formula, kept whole, in a modern plaster made in Qiandongnan. Ancestral ingredients. Modern medicine.
+- Thumbnail: Slide: compared with pills, heating pads and drugstore patches · main image alt: WHY OTHER SOLUTIONS FALL SHORT Relief you wear, not swallow. Nothing to swallow: Norolax yes; pills no; heating pad yes; drugstore patch yes. No power or reheating: Norolax yes; pills yes; heating pad no; drugstore patch yes. Wear it while you move: Norolax yes, up to 24 hours; pills not applicable; heating pad no; drugstore patch varies. Covers the whole lower back: Norolax yes, 17 × 25 cm; pills not applicable; heating pad varies; drugstore patch often smaller. A tradition behind it: Norolax yes, Miao medicine; pills no; heating pad no; drugstore patch no.
+
+> *shown only when toggle `sample` is on (now off):*
+> - Thumbnail: Sample slide: the reviews layout · main image alt: SAMPLE REVIEWS · 口碑 From the people wearing it. [rating] out of 5 · [number] verified reviews [Their headline, in their own words] [What the first night was like, in their words.] [First name, last initial] · [City, State] · [Verified buyer] Sample layout: real, verified reviews only, from the review app.
+
+- Thumbnail: Slide: the offer · main image alt: THE OFFER Stock up for the bad weeks. Buy 1, get 1 free 2 book boxes, 20 plasters $39 as single boxes $78 Buy 3, get 2 free 5 book boxes, 50 plasters $117 as single boxes $195 Free US shipping on every offer The 90-Night Promise
 - Thumbnail: Both plaster shapes on rice paper · main image alt: Norolax plasters in both shapes on rice paper, one liner peeled back to show the herbal layer
 - Thumbnail: The herbal layer, close up · main image alt: Close up: the liner peeled back from the indigo cloth to show the thick herbal layer
 - Thumbnail: Model wearing the neck or knee plaster [labelled Model] · main image alt: Model wearing the neck or knee plaster at the base of her neck
 - Thumbnail: Model wearing the smaller plaster on the knee [labelled Model] · main image alt: Model wearing the neck or knee plaster on the knee, in a garden
+
+> *shown only when toggle `sample` is on (now off):*
+> - Thumbnail: Sample photo: the doctor holding the plaster [labelled Sample] · main image alt: Sample photo, an AI stand-in for the real doctor: the doctor in a white coat holding up one Norolax plaster
 
 ---
 
@@ -89,10 +102,9 @@ Guarantee line: **{guarantee_name}.** Judge it on your own back for {guarantee_d
 Label (mono): CHOOSE YOUR PATCH
 - Option: Lower back
 - Option: Neck or knee
-Label (mono): CHOOSE YOUR BOOK BOX
-- Card: 1 book box · 10 plasters · Standard shipping · $39 · $3.90 a day
-- Card: Our pick · 2 book boxes · 20 plasters · One for each of you · Free US shipping · $69 · ~~As single boxes $78~~ · $3.45 a day
-- Card: Best value · 3 book boxes · 30 plasters · Free US shipping · $89 · ~~As single boxes $117~~ · $2.97 a day
+Label (mono): CHOOSE YOUR OFFER
+- Card: Lowest price a plaster · +1 free · Buy 1, get 1 free · 2 book boxes · 20 plasters, one a day · Free US shipping · $39 · ~~As single boxes $78~~ · You save $39 · $1.95 a day
+- Card: Most plasters · +2 free · Buy 3, get 2 free · 5 book boxes · 50 plasters, almost two months · Free US shipping · $117 · ~~As single boxes $195~~ · You save $78 · $2.34 a day
 Button: **Add to cart · {selected_price}**
 
 [shown only when `urgency.cutoff_enabled` is set (real only): {urgency_cutoff_line}] {shipping_line}
@@ -272,6 +284,10 @@ Eyebrow (mono): 外治 WÀI ZHÌ · WHY THE OUTSIDE WAY WORKS
 >   - Image alt: Sample photo, an AI stand-in for the real doctor: the doctor pressing a herbal plaster onto a patient's lower back in the clinic [labelled Sample photo · replace]
 >
 H3: **The old way, *made new.***
+
+> *shown only when toggle `doctor` is on (now off):*
+> Image alt: Sample photo, an AI stand-in for the real doctor: the doctor in a white coat holding up one Norolax plaster in his consulting room [labelled Sample photo · replace]
+
 Mono: KEPT FROM THE MASTERS
 
 - All eleven botanicals, together.
@@ -426,6 +442,19 @@ H2: **Not a story we made up**
 - *shown only when toggle `quality_report` is on (now off):* QUALITY TESTED · {quality_report_line}
 - *shown only when toggle `practitioner` is on (now off):* an empty slot, filled only with real content.
 
+> *shown only when toggle `certificates` is on (now off):*
+> Eyebrow (mono): REGISTRATIONS AND QUALITY
+>
+> H3: **The paperwork behind every box**
+> Who makes it, where, and who checks it. Ask us for any of these documents and we send it.
+>
+> - US FDA · DRUG LISTING · Listed as an over-the-counter drug · {cert_ndc}
+> - US FDA · FACILITY REGISTRATION · Made in a registered drug facility · {cert_fei} · {cert_facility}
+> - GMP · MANUFACTURING · Made under Good Manufacturing Practice · {cert_gmp}
+> - THIRD-PARTY LAB · BATCH TESTED · Every batch checked by an outside lab · {cert_lab} · {cert_report}
+>
+> FDA registration and listing are not FDA approval (21 CFR 207.77). Drug Facts, lot number and expiry are printed on every box.
+>
 ---
 
 ## 13 · Big promise and dream outcome
@@ -511,28 +540,32 @@ You either get your days back, or you get your money back. There is no third opt
 
 ## 16 · Irresistible offer with urgency
 
-Image alt: Three Norolax book boxes, thread-bound in indigo flower cloth, on a walnut table with dried roots
+Image alt: {default_img_alt}
 Caption: Each box opens like an old thread-bound Chinese book. The kind of box you keep.
 Eyebrow (mono): THE OFFER
 
 H2: **Stock up for *the bad weeks.***
-Lede: One box at home, one at work. The next bad morning starts with a plaster already in the drawer.
+Lede: Buy one book box and the second is free. Or buy three and two more are free. One box at home, one at work: the next bad morning starts with a plaster already in the drawer.
 
-H3: **What's inside the book box**
-- {plasters_per_box} Norolax herbal plasters in the shape you choose
+H3: **What you get with every offer**
+- {plasters_per_box} Norolax herbal plasters in every book box, in the shape you choose
+- *shown only when toggle `free_boxes` is on (now off):* {free_boxes_line}
+- {shipping_line}
+- {guarantee_name}. {guarantee_short}
 - *[VERIFY] off until Zed confirms (`verify_unwritten_book`):* The Unwritten Book: the story, the eleven herbs and how to wear them, on a folded rice-paper leaflet
 - *[VERIFY] off until Zed confirms (`verify_placement_card`):* The placement card
 - *shown only when `offer.gifts` is set (real only):* {gift_lines}
 
-One massage, one chiropractor visit, a heating pad that ties you to a chair, a month of pills. Or a plaster that stays on the spot that aches, for about {per_day_value_2} a day.
+As single boxes ~~{selected_was}~~ · Today **{selected_price}** · You save {selected_save}
+
+One massage, one chiropractor visit, a heating pad that ties you to a chair, a month of pills. Or a plaster that stays on the spot that aches, for about {per_day_value_1} a day.
 
 Label (mono): CHOOSE YOUR PATCH
 - Option: Lower back
 - Option: Neck or knee
-Label (mono): CHOOSE YOUR BOOK BOX
-- Card: 1 book box · 10 plasters · Standard shipping · $39 · $3.90 a day
-- Card: Our pick · 2 book boxes · 20 plasters · One for each of you · Free US shipping · $69 · ~~As single boxes $78~~ · $3.45 a day
-- Card: Best value · 3 book boxes · 30 plasters · Free US shipping · $89 · ~~As single boxes $117~~ · $2.97 a day
+Label (mono): CHOOSE YOUR OFFER
+- Card: Lowest price a plaster · +1 free · Buy 1, get 1 free · 2 book boxes · 20 plasters, one a day · Free US shipping · $39 · ~~As single boxes $78~~ · You save $39 · $1.95 a day
+- Card: Most plasters · +2 free · Buy 3, get 2 free · 5 book boxes · 50 plasters, almost two months · Free US shipping · $117 · ~~As single boxes $195~~ · You save $78 · $2.34 a day
 {selected_title}, {selected_price}
 
 > *shown only when `urgency.cutoff_enabled` is set (real only):*
@@ -566,6 +599,26 @@ Mono: SMALL BATCHES FROM GUIZHOU · 黔东南
 >
 > H2: **From the people wearing it**
 > Every review here is from a verified buyer, with their own photo, unedited, at every star level.
+>
+> > *shown only when toggle `sample` is on (now off):*
+> > [4.x]
+> >
+> > [number] verified reviews, every star level shown
+> >
+> > Sample layout: every [bracket] becomes a real, verified review with the buyer’s own photo, from the review app. Reviews of another listing never appear here as Norolax reviews.
+> >
+> - *shown only when toggle `sample` is on (now off):* [rating] · [Their headline, in their own words] · [What the first night was like: where it ached, where they put it, how long they wore it.] · [First name, last initial] · [City, State] · [Verified buyer] · [Patch: Lower back] · [Date]
+>   - Image alt: Sample photo slot: the buyer's own photo goes here [labelled Sample photo]
+> - *shown only when toggle `sample` is on (now off):* [rating] · [Why they came back for the second box] · [What made them order again, and who the free box went to.] · [First name, last initial] · [City, State] · [Verified buyer] · [Patch: Lower back] · [Date]
+>   - Image alt: Sample photo slot: the buyer's own photo goes here [labelled Sample photo]
+> - *shown only when toggle `sample` is on (now off):* [rating] · [How the cool, then warm felt] · [The feel on the skin over the day, and whether it stayed on through work and sleep.] · [First name, last initial] · [City, State] · [Verified buyer] · [Patch: Neck or knee] · [Date]
+>   - Image alt: Sample photo slot: the buyer's own photo goes here [labelled Sample photo]
+> - *shown only when toggle `sample` is on (now off):* [rating] · [Their headline, translated word for word] · [The buyer’s own words, translated in full, nothing left out.] · Translated from Chinese · [platform, shop and date] · the same formula, sold in China as [Chinese product name] · [First name, last initial] · [City, State] · [Verified buyer] · [Patch: Lower back] · [Date]
+>   - Image alt: Sample photo slot: the buyer's own photo goes here [labelled Sample photo]
+> - *shown only when toggle `sample` is on (now off):* [rating] · [What they tried before] · [The pills, pads or creams they had used, in their words, and how this compared for them.] · [First name, last initial] · [City, State] · [Verified buyer] · [Patch: Lower back] · [Date]
+>   - Image alt: Sample photo slot: the buyer's own photo goes here [labelled Sample photo]
+> - *shown only when toggle `sample` is on (now off):* [rating] · [What they noticed about the herbs] · [The smell, the box, the leaflet: whatever they chose to write about.] · [First name, last initial] · [City, State] · [Verified buyer] · [Patch: Neck or knee] · [Date]
+>   - Image alt: Sample photo slot: the buyer's own photo goes here [labelled Sample photo]
 >
 ---
 

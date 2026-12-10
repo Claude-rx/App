@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""qa_check.py PAGE.html [--config config/page.config.json]
+"""qa_check.py PAGE.html [--config config/page.config.json] [--on TOGGLE ...]   (--on: a review build made with the same flags)
 
 Static checks for the Norolax TCM sales page, 20-step Long Landing Page Structure (stdlib only). Exit code 1 if any ERROR.
 Checks: section order, CTA count, banned words, dashes, retired names, placeholders,
@@ -85,7 +85,10 @@ def main():
     page = sys.argv[1]
     cfg_path = sys.argv[sys.argv.index('--config') + 1] if '--config' in sys.argv else os.path.join(ROOT, 'config', 'page.config.json')
     cfg = json.load(open(cfg_path, encoding='utf-8'))
-    toggles = cfg.get('toggles', {})
+    toggles = dict(cfg.get('toggles', {}))
+    for i, a in enumerate(sys.argv):                                   # --on x: a review build made with the same flag
+        if a == '--on' and i + 1 < len(sys.argv):
+            toggles[sys.argv[i + 1]] = True
     html = open(page, encoding='utf-8').read()
     p = P(); p.feed(html)
     errors, warns = [], []

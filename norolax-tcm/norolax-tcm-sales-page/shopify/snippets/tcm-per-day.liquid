@@ -1,12 +1,17 @@
-{%- comment -%} Price per plaster (one plaster a day): variant price / norolax.plasters (default 10 per box). {%- endcomment -%}
+{%- comment -%} Price per plaster (one plaster a day): variant price / norolax.plasters (default 10 per box: norolax.boxes,
+  else the boxes passed in, else the number the pack name starts with). {%- endcomment -%}
 {%- liquid
   assign plasters = variant.metafields.norolax.plasters.value | default: 0
   if plasters == 0
-    assign boxes = variant.title | split: ' ' | first | plus: 0
-    if boxes == 0
-      assign boxes = 1
+    assign b = variant.metafields.norolax.boxes.value | default: boxes | default: 0
+    if b == 0
+      assign pname = variant.option2 | default: variant.title
+      assign b = pname | split: ' ' | first | plus: 0
     endif
-    assign plasters = boxes | times: 10
+    if b == 0
+      assign b = 1
+    endif
+    assign plasters = b | times: 10
   endif
   assign cents = variant.price | times: 1.0 | divided_by: plasters | round
   echo cents | money

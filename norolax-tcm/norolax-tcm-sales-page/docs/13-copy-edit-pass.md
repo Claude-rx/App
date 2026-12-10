@@ -5,6 +5,47 @@ two patch styles × 1, 2 or 3 book boxes of 10). Method: the Seven Sweeps (clari
 specificity, emotion, zero risk), then an expert panel. Rules kept: no new claims, no em or en dashes, compliance per
 docs/08, the voice of docs/04.
 
+## v6, the offer, the carousel, the paperwork and the reviews layout (10 Dec 2026)
+
+**What Zed asked.** "make better offer with buy 1 get 1 free / buy 3 get 2 free / and more / use
+/anthropic-skills:create-hormozi-offer / with image in the offer / also the caroussel slider explain the history on it
+and the product explanation, and benefits, reviews, comparaison, story behind and offer (all in the caroussel slider)
+(square image) / also make sure to raise the perceived value and show the brand is high quality / also add a section of
+certification and FDA (sample) / also add the image of the product wearing white blues an holding the patch … / also add
+reviews take them from Tmall and 1688 just design and put them with image (sample we will change them later)"
+
+| Part | Built | Rule kept |
+| --- | --- | --- |
+| The offer (steps 5 and 16) | Two cards: **Buy 1, get 1 free** (2 book boxes, 20 plasters, $39, struck $78, $1.95 a plaster, "Lowest price a plaster", the default) and **Buy 3, get 2 free** (5 book boxes, 50 plasters, $117, struck $195, "Most plasters"). Each card shows its bundle photo with a +N FREE badge, the deal as the headline, "You save", the price a plaster; the value stack in 16 lists the free boxes | "Free" and the struck price are true only while a single box sells at its regular $39 (FTC 16 CFR 251, 233): the single box stays on sale, off the cards. No timer, no stock count |
+| "And more" | The value stack in 16: the free boxes, the 90-Night Promise, free US shipping on every offer | No bonus that does not exist: gifts stay empty until Zed names a real one |
+| The image in the offer | `nx-bundle-1` to `6`: composites of the book box on the same table (docs/06), not generated | Shows exactly the boxes in the pack |
+| The carousel (step 1) | Seven square slides (1600 px) in the gallery: the plaster, the 24-hour herb layer, the history, the story behind it, the comparison, the reviews (SAMPLE), the offer. Arrows, swipe, keys, a counter, a scrolling strip. 11 frames live, 13 in the samples build | Words only from the page (tested); alt text = every word on the slide; the reviews slide never live; the offer slide hidden on Shopify until the variants match |
+| Perceived value | The bundle photos, the struck single-box price and the price a plaster, the paperwork panel, the slides | Restraint: one cinnabar button, no starbursts, no "SALE" |
+| Certification and FDA (step 12) | "The paperwork behind every box": four document cards (FDA drug listing · NDC, FDA facility registration · FEI, GMP, third-party lab per batch), every number [bracketed]; `toggles.certificates` off; SAMPLE stamps in the samples build only; the theme shows it only when no number is bracketed (`tcm_certs_ok`) | Never "FDA approved", never the FDA logo; the line "FDA registration and listing are not FDA approval (21 CFR 207.77)" |
+| The doctor holding the patch | `sample-dr-hold` (Kie.ai): the stand-in doctor in a white coat ("white blues" read as a white coat) holding up one plaster, stamped SAMPLE. Photo 7 of 8 in the 8f doctor version (docs/14 A5) and the last frame of the samples-build gallery | An AI stand-in, never ported, never in an ad; the real doctor's own photo replaces it |
+| Reviews (step 18) | A SAMPLE layout: a rating summary ([4.x], [number] verified reviews, every star level shown), six cards with a product photo and every field [bracketed] ([First name, last initial], [City, State], [the review in their words]), one "Translated from Chinese" card format; `npm run build:preview-samples` only | **Not copied from Tmall or 1688**, see below |
+
+**Why no review was taken from Tmall or 1688.** 1688 refused automated access ("Unauthorized Access"), and a refusal
+is not worked around. More to the point, a review of another listing shown as a Norolax review is a fake review under
+the FTC rule (16 CFR Part 465, in force 21 Oct 2024; civil penalties per violation), even if it is marked "sample" in a
+draft that later ships. The honest routes: (1) collect real Norolax reviews and switch on `toggles.reviews_wall`; (2) if
+the same formula from the same factory is sold in China, show real reviews of it, translated, each saying "Translated
+from Chinese", the platform, the shop and the date, and that it is about the Chinese product, after a lawyer signs off.
+The translated card in the sample layout is built for route 2.
+
+**The per-plaster problem.** Buy 1 Get 1 is $1.95 a plaster; Buy 3 Get 2 is $2.34. The bigger pack costs more per
+plaster, so its card cannot say "best value" (it says "Most plasters"), and a careful buyer will notice. Options for
+Zed: **Buy 3 Get 3 Free** (6 boxes, 60 plasters, $117, $1.95: ties Buy 1 Get 1, most plasters) or **Buy 2 Get 3 Free**
+(5 boxes, $78, $1.56: the real best value). Either is one edit in `config/page.config.json` plus `npm run slides`.
+
+**The Hormozi offer skill.** `/anthropic-skills:create-hormozi-offer` can only be started by Zed (it is not callable by
+Claude). The offer above follows the page's rules (real prices, true "free", no fake urgency); run the skill and send
+the result, and it goes in the same way.
+
+**Shopify.** The store still sells 1 / 2 / 3 book boxes at $39 / $69 / $89. The cards on the theme read the variants and
+their metafields (`boxes`, `free_boxes`, `deal`, `hide_card`), so they show the store's real offer until Zed approves
+the variant change in BUILD.md; the offer slide, whose prices are in the picture, stays hidden until then.
+
 ## 8f, the doctor as the hero, built as a sample (10 Dec 2026)
 
 **What Zed asked.** "For the doctor, it's mandatory to create a whole persona around the doctor, to make it as a
@@ -21,7 +62,7 @@ not a doctor on the page, so it is built in full and kept off the live page:
 | The chapter | 8f either/or: the founder while `toggles.doctor` is off (the live page, unchanged), the doctor when it is on. Headline "A doctor went looking for the secret.", the opening line, the hero photo with a Miao master, five photo stops (the clinic, the question, Guizhou, Qiandongnan, the new way), the shared "old way, made new" turn, his signature (portrait, own words, name and credential, licence, city) and a note with his disclosure and where the photos come from |
 | His public persona | docs/14 A7, asked again by Zed the same day: one-line positioning, the bio in three lengths, his story in full (seven beats, about 330 words), how he sounds, how he looks, where he appears (email, box letter, ads, his own accounts, each with its rule), four extra shots for the persona (headshot, ad still, 9:16 video, trip B-roll) and a 60-second video script. Three more facts for the bios only: education, practice, role. All sample wording for him to rewrite and sign |
 | Facts | 11 [bracketed] placeholders in `config/page.config.json` → `doctor` (name, short name, credential, licence, city, years, trip date and length, quote, disclosure, photo note) |
-| Photos | 7 AI stand-ins (`sample-dr-*`), SAMPLE burned into the pixels, tagged "Sample photo · replace", alt text starting "Sample photo, an AI stand-in for the real doctor" |
+| Photos | 7 AI stand-ins (`sample-dr-*`; v6 adds an eighth, `sample-dr-hold`), SAMPLE burned into the pixels, tagged "Sample photo · replace", alt text starting "Sample photo, an AI stand-in for the real doctor" |
 | Review | `npm run build:preview-doctor` → `site/preview-doctor.html`; local shots `shots/handback/8f-doctor-sample-1440.jpg` and `-390.jpg` (not committed); the brief and the preview as a private review page |
 | Shopify | The facts are settings and the photos seven image pickers ("Doctor photo, … (never generated)") under "8f · The doctor (real doctor only)", with the switch "Show 8f as the doctor's story". The sample photos are never ported. The storefront shows the doctor only when every fact is free of [brackets] and all seven photos are chosen; until then, the founder |
 | The brief | **docs/14**: the story word for word, the facts he sends, the seven-photo shot list, who else may be in frame, what a doctor may and may not say (FTC Endorsement Guides), the paperwork Zed keeps, and how it goes live |

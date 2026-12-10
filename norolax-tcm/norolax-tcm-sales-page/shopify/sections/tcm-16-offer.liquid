@@ -2,6 +2,50 @@
   assign tcm_dv = product.selected_variant | default: product.variants[1] | default: product.selected_or_first_available_variant
   assign tcm_v2 = product.variants[1] | default: product.selected_or_first_available_variant
   assign tcm_inv = product.selected_or_first_available_variant.inventory_quantity | default: 0
+  comment
+    v6 offer: the default pack's struck price ("as single boxes") and saving, and the free-boxes line of step 16, from
+    the variant metafields norolax.boxes, norolax.free_boxes and norolax.deal (docs/11). The single-box price is the
+    first variant of the same style (kept on sale at its regular price, so "free" stays true).
+  endcomment
+  assign tcm_words = 'no,one,two,three,four,five,six' | split: ','
+  assign tcm_n = 0
+  assign tcm_first = nil
+  assign tcm_free_line = ''
+  assign tcm_free_max = 0
+  assign tcm_dv_was = ''
+  assign tcm_dv_save = ''
+  for v in product.variants
+    if product.options.size > 1 and v.option1 != tcm_dv.option1
+      continue
+    endif
+    assign tcm_n = tcm_n | plus: 1
+    if tcm_n == 1
+      assign tcm_first = v.price
+    endif
+    assign b = v.metafields.norolax.boxes.value | default: tcm_n
+    if v.id == tcm_dv.id
+      assign single = tcm_first | times: b
+      if b > 1 and single > v.price
+        assign tcm_dv_was = single | money_without_trailing_zeros
+        assign tcm_dv_save = single | minus: v.price | money_without_trailing_zeros
+      endif
+    endif
+    assign f = v.metafields.norolax.free_boxes.value | default: 0
+    assign d = v.metafields.norolax.deal.value
+    if f > 0 and d != blank and v.metafields.norolax.hide_card.value != true
+      if f > tcm_free_max
+        assign tcm_free_max = f
+      endif
+      if tcm_free_line != ''
+        assign tcm_free_line = tcm_free_line | append: ', '
+      endif
+      assign dd = d | split: ',' | first
+      assign tcm_free_line = tcm_free_line | append: tcm_words[f] | append: ' with ' | append: dd
+    endif
+  endfor
+  if tcm_free_line != ''
+    assign tcm_free_line = 'Up to ' | append: tcm_words[tcm_free_max] | append: ' book boxes free: ' | append: tcm_free_line
+  endif
 -%}
 {%- assign tcm_pack_name = 'pack-16' -%}
 {%- assign tcm_style_name = 'style-16' -%}
@@ -9,21 +53,25 @@
 <section class="band offer" data-section="16-offer" id="offer">
 <div class="wrap offer__grid">
 <figure class="ph offer__art">
-<img alt="Three Norolax book boxes, thread-bound in indigo flower cloth, on a walnut table with dried roots" decoding="async" height="1200" loading="lazy" sizes="(min-width: 1024px) 560px, 100vw" src="{{ 'tcm-photo-nx-box-trio-1200.webp' | asset_url }}" srcset="{{ 'tcm-photo-nx-box-trio-480.webp' | asset_url }} 480w, {{ 'tcm-photo-nx-box-trio-800.webp' | asset_url }} 800w, {{ 'tcm-photo-nx-box-trio-1200.webp' | asset_url }} 1200w" width="1200"/>
+<img alt="2 Norolax book boxes on a walnut table" data-bind-img="nx-bundle-2" decoding="async" height="1200" loading="lazy" sizes="(min-width: 1024px) 560px, 100vw" src="{{ 'tcm-photo-nx-bundle-2-1200.webp' | asset_url }}" srcset="{{ 'tcm-photo-nx-bundle-2-480.webp' | asset_url }} 480w, {{ 'tcm-photo-nx-bundle-2-800.webp' | asset_url }} 800w, {{ 'tcm-photo-nx-bundle-2-1200.webp' | asset_url }} 1200w" width="1200"/>
 <figcaption>{{ section.settings.t_d8b0d2f }}</figcaption>
 </figure>
 <div>
 <p class="eyebrow">{{ section.settings.t_8e7be82 }}</p>
 <h2 class="h2">{{ section.settings.t_1c1fd61 }}</h2>
-<p class="lede">{{ section.settings.t_2d7f852 }}</p>
+<p class="lede">{{ section.settings.t_ca134e2 }}</p>
 <div class="stack-v">
-<h3 class="h3">{{ section.settings.t_d499fae }}</h3>
+<h3 class="h3">{{ section.settings.t_52e16a2 }}</h3>
 <ul class="stack-v__list">
-<li>{{ section.settings.t_03655f3 }}</li>
+<li>{{ section.settings.t_944d730 }}</li>
+          {% if tcm_free_line != blank %}<li>{{ tcm_free_line }}</li>{% endif %}
+          <li>{{ section.settings.t_75e14dc }}</li>
+<li>{{ section.settings.t_af4004e }}</li>
           {% if section.settings.show_verify_unwritten_book %}<li>{{ section.settings.t_98737e7 }}</li>{% endif %}
           {% if section.settings.show_verify_placement_card %}<li>{{ section.settings.t_48decd8 }}</li>{% endif %}
           {% if section.settings.show_gifts %}<li>{{ section.settings.opt_gift_lines }}</li>{% endif %}
         </ul>
+<p class="stack-v__total"><span class="stack-v__was">{{ section.settings.t_4965f5e }} <s data-bind="was">{{ tcm_dv_was }}</s></span><span class="stack-v__now">{{ section.settings.t_24345a1 }} <b data-bind="price">{{ tcm_dv.price | money_without_trailing_zeros }}</b></span><span class="stack-v__save">{{ section.settings.t_f0f1743 }} <span data-bind="save">{{ tcm_dv_save }}</span></span></p>
 </div>
 <p class="anchor">{{ section.settings.t_2036002 }} {% render 'tcm-per-day', variant: tcm_v2 %} {{ section.settings.t_830a1e0 }}</p>
       {%- if product.options.size > 1 -%}
@@ -35,7 +83,7 @@
 </fieldset>
       {%- endif -%}
       <fieldset class="packs packs--mirror" id="packs-16">
-<legend class="mono buy__legend">{{ section.settings.t_eba69bf }}</legend>
+<legend class="mono buy__legend">{{ section.settings.t_206bae9 }}</legend>
 <div class="packs__row">
         {%- render 'tcm-packs', product: product, name: tcm_pack_name, default_variant: tcm_dv -%}
         </div>
@@ -122,22 +170,34 @@
    "default": "Stock up for <em>the bad weeks.</em>"
   },
   {
-   "type": "text",
-   "id": "t_2d7f852",
-   "label": "One box at home, one at work. The next bad morning s…",
-   "default": "One box at home, one at work. The next bad morning starts with a plaster already in the drawer."
+   "type": "textarea",
+   "id": "t_ca134e2",
+   "label": "Buy one book box and the second is free. Or buy thre…",
+   "default": "Buy one book box and the second is free. Or buy three and two more are free. One box at home, one at work: the next bad morning starts with a plaster already in the drawer."
   },
   {
    "type": "text",
-   "id": "t_d499fae",
-   "label": "What's inside the book box",
-   "default": "What's inside the book box"
+   "id": "t_52e16a2",
+   "label": "What you get with every offer",
+   "default": "What you get with every offer"
   },
   {
    "type": "text",
-   "id": "t_03655f3",
-   "label": "10 Norolax herbal plasters in the shape you choose",
-   "default": "10 Norolax herbal plasters in the shape you choose"
+   "id": "t_944d730",
+   "label": "10 Norolax herbal plasters in every book box, in the…",
+   "default": "10 Norolax herbal plasters in every book box, in the shape you choose"
+  },
+  {
+   "type": "text",
+   "id": "t_75e14dc",
+   "label": "Free US shipping on every offer",
+   "default": "Free US shipping on every offer"
+  },
+  {
+   "type": "text",
+   "id": "t_af4004e",
+   "label": "The 90-Night Promise. Write to us within 90 days for…",
+   "default": "The 90-Night Promise. Write to us within 90 days for a full refund. Final terms on our returns page."
   },
   {
    "type": "text",
@@ -150,6 +210,24 @@
    "id": "t_48decd8",
    "label": "The placement card",
    "default": "The placement card"
+  },
+  {
+   "type": "text",
+   "id": "t_4965f5e",
+   "label": "As single boxes",
+   "default": "As single boxes"
+  },
+  {
+   "type": "text",
+   "id": "t_24345a1",
+   "label": "Today",
+   "default": "Today"
+  },
+  {
+   "type": "text",
+   "id": "t_f0f1743",
+   "label": "You save",
+   "default": "You save"
   },
   {
    "type": "text",
@@ -171,9 +249,9 @@
   },
   {
    "type": "text",
-   "id": "t_eba69bf",
-   "label": "CHOOSE YOUR BOOK BOX",
-   "default": "CHOOSE YOUR BOOK BOX"
+   "id": "t_206bae9",
+   "label": "CHOOSE YOUR OFFER",
+   "default": "CHOOSE YOUR OFFER"
   }
  ]
 }

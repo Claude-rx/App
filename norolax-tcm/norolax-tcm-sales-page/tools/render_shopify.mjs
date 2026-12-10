@@ -8,14 +8,15 @@
 //   --images-only  the product has two images, the gallery setting stays at its default (kit photos)
 //   --unavailable 3-box        that pack is sold out in every style (neck-or-knee:3-box: in one style)
 //   --single-style             a one-option product (Pack only), as before the style switch
-//   --style-prices neck-or-knee=45,79,99   one style's pack prices
+//   --style-prices neck-or-knee=45,45,135   one style's variant prices, in variant order (the hidden single box first)
 //   --scarcity live_inventory  step 17 mode (off | live_inventory | batch_restock)
 //   --inventory 42             inventory of the first available variant
-//   --prices 1299.95,2399.95,3299.95   override the pack prices (long prices, to test the pack cards never overlap)
+//   --prices 1299.95,1299.95,3899.95   override the variant prices, in variant order (long prices, to test the cards never overlap)
 //   --design-mode              render as the theme editor does (request.design_mode is true)
 //   --founder-real             step 8f's signature holds a test name without brackets, and a photo is chosen
+//   --certs-real               step 12's paperwork: every number filled in without brackets
 //   --doctor                   switch 8f to the doctor's story (show_doctor; --toggles-on leaves it off, it replaces the founder)
-//   --doctor-real              --doctor, with every doctor fact filled in without brackets and all seven photos chosen
+//   --doctor-real              --doctor, with every doctor fact filled in without brackets and all eight photos chosen
 //   --doctor-blank opt_doctor_quote   leave one doctor setting at its default / empty (with --doctor-real)
 //
 // The mock product mirrors the live one: options Patch style (config offer.styles) x Pack (config offer.packs), the
@@ -49,6 +50,9 @@ const SINGLE = args.includes('--single-style');
 const DESIGN_MODE = args.includes('--design-mode');
 const FOUNDER_REAL = args.includes('--founder-real');
 const FOUNDER_TEST = { opt_founder_name: 'Test Founder', founder_photo: { src: '../assets/tcm-photo-fd-journey-800.webp', width: 800, height: 531, alt: '' } };
+const CERTS_REAL = args.includes('--certs-real');   // step 12's paperwork with every number filled in (test values, no brackets)
+const CERTS_TEST = { opt_cert_ndc: 'NDC 12345-678-90', opt_cert_fei: 'FEI 1234567890', opt_cert_facility: 'Test Factory, Kaili, Guizhou',
+  opt_cert_gmp: 'Test GMP standard, Test Issuer, No. 0001', opt_cert_lab: 'Test Lab Inc.', opt_cert_report: 'Report TL-0001, batch 0001' };
 const DOCTOR_REAL = args.includes('--doctor-real');
 const DOCTOR = DOCTOR_REAL || args.includes('--doctor');
 const DOCTOR_BLANK = args.flatMap((a, i) => a === '--doctor-blank' ? [args[i + 1]] : []);
@@ -57,21 +61,31 @@ const DOCTOR_TEST = { opt_doctor_name: 'Dr. Test Person', opt_doctor_short: 'Dr.
   opt_doctor_city: 'Austin, Texas', opt_doctor_years: '22', opt_doctor_trip_date: 'May 2026', opt_doctor_trip_length: 'Three weeks',
   opt_doctor_quote: "A test quote in the doctor's own words.", opt_doctor_licence: 'L.Ac., Texas, AC-0000',
   opt_doctor_disclosure: 'Dr. Person is a paid adviser to Norolax.', opt_doctor_photo_note: 'Photos from the trip and the clinic.',
-  ...Object.fromEntries(['hero', 'clinic', 'study', 'journey', 'maker', 'apply', 'portrait'].map(k => [`doctor_photo_${k}`, DR_PHOTO])) };
+  ...Object.fromEntries(['hero', 'clinic', 'study', 'journey', 'maker', 'apply', 'hold', 'portrait'].map(k => [`doctor_photo_${k}`, DR_PHOTO])) };
 const STYLE_PRICES = Object.fromEntries(args.flatMap((a, i) => a === '--style-prices' ? [args[i + 1].split('=')] : [])
   .map(([id, list]) => [id, list.split(',')]));
 
 // ---------------------------------------------------------------- mock store data
 const cents = s => Math.round(parseFloat(String(s).replace(/[^0-9.]/g, '')) * 100);
 const STYLES = SINGLE ? [null] : CFG.offer.styles;
-const variants = STYLES.flatMap((st, s) => CFG.offer.packs.map((p, i) => {
-  const n = parseInt(p.id, 10), pack = `${n} book box${n > 1 ? 'es' : ''}`;
+// v6 offer: the store keeps the single box on sale at its regular price (the price that makes "free" true) but off the
+// cards (norolax.hide_card), then the deals (norolax.boxes / free_boxes / deal). Configs whose first pack is the single
+// box (the v5 offer) need no extra variant.
+const PACKS_ALL = (CFG.offer.single_box_price && !CFG.offer.packs.some(p => (p.boxes || parseInt(p.id, 10)) === 1))
+  ? [{ id: '1-box', boxes: 1, plasters: CFG.offer.plasters_per_box || 10, price: CFG.offer.single_box_price, hide_card: true, lines: [] }, ...CFG.offer.packs]
+  : CFG.offer.packs;
+const variants = STYLES.flatMap((st, s) => PACKS_ALL.map((p, i) => {
+  const n = p.boxes || parseInt(p.id, 10), pack = `${n} book box${n > 1 ? 'es' : ''}`;
   const off = UNAVAILABLE && (UNAVAILABLE === p.id || UNAVAILABLE === `${st?.id}:${p.id}`);
+  const meta = { plasters: { value: p.plasters }, pack_flag: { value: p.flag || '' }, pack_lines: { value: p.lines || [] } };
+  if (p.boxes) meta.boxes = { value: p.boxes };
+  if (p.free_boxes) meta.free_boxes = { value: p.free_boxes };
+  if (p.deal) meta.deal = { value: p.deal };
+  if (p.hide_card) meta.hide_card = { value: true };
   return {
     id: 50000000000 + 100 * s + n, title: st ? `${st.name} / ${pack}` : pack, option1: st ? st.name : pack, option2: st ? pack : null,
     price: cents((st && STYLE_PRICES[st.id]?.[i]) ?? PRICES?.[i] ?? p.price), available: !off,
-    inventory_quantity: INVENTORY,
-    metafields: { norolax: { plasters: { value: p.plasters }, pack_flag: { value: p.flag || '' }, pack_lines: { value: p.lines } } },
+    inventory_quantity: INVENTORY, metafields: { norolax: meta },
   };
 }));
 const img = (src, alt, w, h) => ({ media_type: 'image', alt, preview_image: { src, width: w, height: h, alt } });
@@ -130,6 +144,7 @@ async function renderSection(id, type, entry) {
   }
   if (FOUNDER_REAL) for (const [k, v] of Object.entries(FOUNDER_TEST)) if (k in settings) settings[k] = v;
   if (DOCTOR && 'show_doctor' in settings) settings.show_doctor = true;
+  if (CERTS_REAL) for (const [k, v] of Object.entries(CERTS_TEST)) if (k in settings) settings[k] = v;
   if (DOCTOR_REAL) for (const [k, v] of Object.entries(DOCTOR_TEST)) if (k in settings && !DOCTOR_BLANK.includes(k)) settings[k] = v;
   const blockDefs = Object.fromEntries((schema.blocks || []).map(b => [b.type, b]));
   const blocks = (entry.block_order || []).map(bid => {

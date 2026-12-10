@@ -35,6 +35,21 @@ For step 9 objects swap the dish for nothing and the backdrop for cool porcelain
 
 The "modern medicine" half of the idea is shown with precision, not tech clichés: Figtree caps labels for figures and specs, big Fraunces numbers over thin rules, celadon (porcelain blue) panels, the comparison grid, the Drug Facts panel.
 
+## Slides and bundle photos (v6)
+
+- **Slides** (`sl-*`, square, 1600 px): the first-screen carousel. Not photos: `tools/make_slides.mjs` (`npm run slides`)
+  lays out the page's own words in the tokens and fonts over the page's photos, on paper or indigo. One idea per slide,
+  a mono eyebrow, a Fraunces headline, three or four short lines, at least 16 px when the slide shows at phone size.
+  Order: in action, the plaster, the 24-hour herb layer, the history (苗医, 外治, 祖传, 2008), the story behind it
+  (古方新制, the painting tagged Illustration), the comparison, [the reviews: SAMPLE, review build only], the offer,
+  then the still life, the close up and the two Model shots. A slide never says what the page does not; its alt text is
+  every word on it.
+- **Bundles** (`nx-bundle-1` to `6`): composites, not generations: the real-looking book box of `nx-box-trio` pasted 1
+  to 6 times onto the same table (`assets/photo/bundle-bg.jpg`) with a contact shadow (`tools/make_bundles.py`). The
+  card shows exactly the boxes the pack holds. Replace with a real photo of the real boxes when it exists.
+- **The paperwork** (step 12): document cards in porcelain and indigo, a small emblem, the number in mono. Never the
+  FDA logo or a seal that looks official.
+
 ## The engraved herbs (assets/herbs, archive since v4)
 
 Eleven engravings in charcoal, indigo and cream (800 px transparent WebP, `herb-{key}-{ink}.webp`) remain for print and social use. The page uses the still-life photos (`assets/photo/src/ing-{key}.jpg`, named in `config/ingredients.json` as `photo`). The original engraving look line, if print ever needs more:

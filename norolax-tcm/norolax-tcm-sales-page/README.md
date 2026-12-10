@@ -18,13 +18,13 @@ Claude Code reads `CLAUDE.md` automatically. It points to the twelve docs, the d
 | `config/` | `page.config.json` (product, prices, guarantee, toggles) and `ingredients.json` |
 | `assets/` | New Norolax logo set, product photography (`photo/`, web sizes in `web/photo/`), 11 engraved herbs in 3 inks and print ornaments (archive since v4, the page uses still-life photos), patterns, placement map, packaging concept, key visual, botanicals plate |
 | `reference/` | A working page in the right look (open `reference/visual-reference/index.html`), screenshots, the four logo proposal boards, the two persona research files, and a moodboard that must never be published |
-| `tools/` | `build_sections.py` (assembles the page), `qa_check.py` (structure, CTA, claims and accessibility checks), `shoot.mjs` (screenshots at 5 widths), `test_page.mjs` (29 prototype tests), `export_copy.py` (writes docs/03 from the page), `port_shopify.py` (Shopify port), `render_shopify.mjs` + `test_shopify.mjs` (theme render and 26 tests), photo, asset and font makers. See `BUILD.md` |
+| `tools/` | `build_sections.py` (assembles the page), `qa_check.py` (structure, CTA, claims and accessibility checks), `shoot.mjs` (screenshots at 5 widths), `test_page.mjs` (36 prototype tests), `export_copy.py` (writes docs/03 from the page), `port_shopify.py` (Shopify port), `render_shopify.mjs` + `test_shopify.mjs` (theme render and 31 tests), `make_slides.mjs` (the square gallery slides), photo, asset and font makers. See `BUILD.md` |
 | `site/` | The built prototype (`index.html` is generated; edit `sections/`, `page.css`, `page.js`) |
 | `shopify/` | The generated theme files (sections, snippets, layout, template, assets) |
 | `BUILD.md` | How to build, test, port and upload; the exact Shopify state; known issues |
 
 ## Defaults to confirm (Zed)
 
-Logo = Proposal 01 The Seal House · Chinese name 诺络舒 (native-speaker check) · prices $39 / $69 / $89 for 1 / 2 / 3 boxes of 10 · guarantee name The 90-Night Promise · camphor and menthol strengths from the supplier COA · the formula itself (docs/13 §0) · real product photos to replace the AI-made ones · Drug Facts label.
+Logo = Proposal 01 The Seal House · Chinese name 诺络舒 (native-speaker check) · the offer Buy 1 Get 1 Free ($39, 2 boxes) and Buy 3 Get 2 Free ($117, 5 boxes), a single box $39, and the Shopify variants to match (docs/13 v6) · guarantee name The 90-Night Promise · camphor and menthol strengths from the supplier COA · the formula itself (docs/13 §0) · real product photos to replace the AI-made ones · Drug Facts label.
 
 Change any of them in `config/page.config.json` and the page follows. Run everything with `npm run check` (see `BUILD.md`).

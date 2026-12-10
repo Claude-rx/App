@@ -32,7 +32,7 @@ site/
 
 **Sticky bar:** hidden until the buy box has scrolled out of view (IntersectionObserver on the Add to cart button). Hidden again while the Add to cart button is on screen. Button scrolls to the buy box and focuses the selected pack. Respect `env(safe-area-inset-bottom)`. Add `padding-bottom` to `body` equal to the bar height while it shows.
 
-**Gallery:** main image + thumbnails; swipe on mobile; first image `fetchpriority="high"`, others lazy.
+**Gallery:** main image + a scrolling strip of thumbnails; swipe on touch screens, arrows on hover, arrow keys on the thumbnails, a counter; the strip follows the choice and the page never jumps; first image `fetchpriority="high"`, others lazy. v6: square slides (`sl-*`, `npm run slides`) sit between the in-action shot and the still life; the offer slide shows on Shopify only while the store's variants match its packs and prices (`tcm_offer_slide_ok`); SAMPLE frames only in the samples build.
 
 **Tabs (buy box):** tabs on desktop, accordion on mobile, or accordion everywhere.
 

@@ -39,11 +39,21 @@ Someone whose back aches all day and worst when they sit, drive, lie down at nig
 
 ## The offer (placeholders until Zed confirms; all values in config)
 
-| Pack | Plasters | Price | Per day | Label |
-| --- | --- | --- | --- | --- |
-| 1 box | 10 | $39 | $3.90 | |
-| 2 boxes | 20 | $69 (save $9) | $3.45 | Most chosen · free US shipping · "one for each of you" |
-| 3 boxes | 30 | $89 (save $28) | $2.97 | Best value · free US shipping |
+v6 (10 Dec 2026, Zed: "buy 1 get 1 free / buy 3 get 2 free"). Two cards, each with its bundle photo:
+
+| Card | Boxes | Plasters | Price | A plaster | Struck price | Flag |
+| --- | --- | --- | --- | --- | --- | --- |
+| Buy 1, get 1 free (default) | 2 (1 paid, 1 free) | 20 | $39 | $1.95 | $78, the 2 boxes as single boxes | Lowest price a plaster · free US shipping |
+| Buy 3, get 2 free | 5 (3 paid, 2 free) | 50 | $117 | $2.34 | $195, the 5 boxes as single boxes | Most plasters · free US shipping |
+| Single box (no card) | 1 | 10 | $39 | $3.90 | | The regular price that keeps "free" and the struck price true (FTC 16 CFR 251 and 233) |
+
+- **Per plaster, the bigger pack costs more** ($2.34 against $1.95), so its card never says "best value". To make the
+  bigger pack the better deal: Buy 3 Get 3 Free (6 boxes, 60 plasters, $117, $1.95 a plaster) or Buy 2 Get 3 Free
+  (5 boxes, $78, $1.56). Zed decides; docs/13 v6.
+- **The store still sells 1 / 2 / 3 book boxes at $39 / $69 / $89** until Zed approves the variant change in BUILD.md.
+  Until then the Shopify cards show the store's real variants and the offer slide stays hidden (`tcm_offer_slide_ok`).
+
+The v2 to v5 packs, for the record: 1 box $39, 2 boxes $69, 3 boxes $89.
 
 - Guarantee: **The 90-Night Promise** (store-wide name at Norolax). Wording in the copy is a placeholder until the terms are final.
 - No timers, no stock counts, no "only today". A launch code only if it is real.

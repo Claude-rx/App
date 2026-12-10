@@ -20,8 +20,8 @@
 //              stays off the storefront until it is switched on AND the name is filled in without [brackets] AND a
 //              real photo is chosen; the theme editor shows it as soon as it is switched on.
 //   Doctor     8f's doctor version (docs/14) stays off the storefront until show_doctor is on AND every doctor fact is
-//              filled in without [brackets] AND all seven real photos are chosen; the founder's story shows until then.
-//              No SAMPLE stand-in reaches the theme; the editor shows seven empty photo slots.
+//              filled in without [brackets] AND all eight real photos are chosen; the founder's story shows until then.
+//              No SAMPLE stand-in reaches the theme; the editor shows eight empty photo slots.
 //   Media      the kit photos lead until the setting asks for product images; then the product's images show, and
 //              any image whose alt text says Model carries the Model tag.
 //   Payment    step 5 shows the store's own enabled payment icons (shop.enabled_payment_types), one per method.
@@ -51,7 +51,15 @@ const TYPES = new Set(['text', 'textarea', 'html', 'inline_richtext', 'richtext'
 const BANNED = [/\bcountdown\b/i, /\bhurry\b/i, /\bcure[sd]?\b/i, /\bheals?\b/i, /\bhealing\b/i, /\bfix(es|ed)?\b/i, /\brepair/i,
   /\bpermanent/i, /\bdetox/i, /\bFDA[- ]approved\b/i, /\bclinically\b/i, /\bmiracle\b/i, /\bmifang\b/i, /秘方/,
   /\bsciatica\b/i, /\barthritis\b/i, /\bherniat/i, /\bfibromyalgia\b/i, /\bneuropathy\b/i, /\bonly \d+ left\b/i, /\bselling out\b/i];
-const VID = n => 50000000000 + n;            // mock variant ids from tools/render_shopify.mjs
+const VID = n => 50000000000 + n;            // mock variant ids from tools/render_shopify.mjs (n = boxes, +100 for style 2)
+const BOXES = c => c.boxes || parseInt(c.id, 10);
+const PK = CFG.offer.packs, FIRST = PK[0], LAST = PK[PK.length - 1];
+const DEF = PK.find(x => x.id === CFG.offer.default_pack);
+const cents = v => Math.round(parseFloat(String(v).replace(/[^0-9.]/g, '')) * 100);
+const usd = c => '$' + (c / 100).toFixed(2).replace(/\.00$/, '');
+// the mock store keeps the single box on sale but off the cards when no pack is a single box (render_shopify.mjs)
+const HIDDEN_SINGLE = !!CFG.offer.single_box_price && !PK.some(c => BOXES(c) === 1);
+const ALL = HIDDEN_SINGLE ? [{ id: '1-box', boxes: 1, price: CFG.offer.single_box_price }, ...PK] : PK;
 
 const SCHEMA_RE = /\{%-?\s*schema\s*-?%\}([\s\S]*?)\{%-?\s*endschema\s*-?%\}/;
 const sectionFiles = fs.readdirSync(path.join(SHOP, 'sections')).filter(f => f.endsWith('.liquid'));
@@ -252,11 +260,18 @@ test('commerce: prices, per-day figures and struck prices come from the variants
     title: e.querySelector('.pack__title').textContent.trim(), per: e.querySelector('.pack__per').textContent.trim(),
     now: e.querySelector('.pack__now').textContent.trim(), was: e.querySelector('.pack__was')?.textContent.replace('As single boxes ', '').trim() || null,
     flag: e.querySelector('.pack__flag')?.textContent.trim() || null, lines: [...e.querySelectorAll('.pack__lines span')].map(s => s.textContent),
+    deal: e.querySelector('.pack__deal')?.textContent || null, free: e.querySelector('.pack__free')?.textContent || null,
+    save: e.querySelector('.pack__save:not([hidden])')?.textContent || null, img: e.querySelector('.pack__img img').getAttribute('src'),
     variant: e.querySelector('input').dataset.variant })));
-  assert.deepEqual(packs, CFG.offer.packs.map(c => {
-    const n = parseInt(c.id, 10);
-    return { title: `${n} book box${n > 1 ? 'es' : ''}`, per: c.per_day, now: c.price, was: c.compare_at, flag: c.flag, lines: c.lines, variant: String(VID(n)) };
+  assert.deepEqual(packs, PK.map(c => {
+    const n = BOXES(c);
+    return { title: `${n} book box${n > 1 ? 'es' : ''}`, per: c.per_day, now: c.price, was: c.compare_at || null, flag: c.flag || null, lines: c.lines,
+      deal: c.deal || null, free: c.free_boxes ? `+${c.free_boxes} free` : null,
+      save: c.compare_at ? `You save ${usd(cents(c.compare_at) - cents(c.price))}` : null,
+      img: `../assets/tcm-photo-nx-bundle-${Math.min(n, 6)}-240.webp`, variant: String(VID(n)) };
   }));
+  // the hidden single box keeps its regular price on sale (it is what makes "free" true) but never shows as a card
+  if (HIDDEN_SINGLE) assert.equal(await p.$$eval('.pack[data-pack="1-box"]', e => e.length), 0, 'the single box showed as a card');
   assert.equal(await p.$eval('#atc', b => b.textContent.replace(/\s+/g, ' ').trim()), `Add to cart · ${CFG.offer.packs.find(x => x.id === CFG.offer.default_pack).price}`);
   await close(p);
 });
@@ -265,11 +280,11 @@ test('commerce: the cart gets the chosen variant id, then the cart page opens', 
   const p = await open('shopify/_preview/index.html', 390, 844);
   let body = null;
   p.on('request', r => { if (r.url().endsWith('/cart/add.js')) body = r.postDataJSON(); });
-  await p.click('#packs-16 .pack[data-pack="3-box"]');
-  assert.equal(await p.$eval('#packs-5 .pack__radio:checked', r => r.value), '3-box', 'step 16 choice did not sync to step 5');
+  await p.click(`#packs-16 .pack[data-pack="${LAST.id}"]`);
+  assert.equal(await p.$eval('#packs-5 .pack__radio:checked', r => r.value), LAST.id, 'step 16 choice did not sync to step 5');
   await p.click('#atc');
   await p.waitForURL('**/cart');
-  assert.deepEqual(body, { items: [{ id: VID(3), quantity: 1 }] });
+  assert.deepEqual(body, { items: [{ id: VID(BOXES(LAST)), quantity: 1 }] });
   await close(p);
 });
 
@@ -277,36 +292,41 @@ test('commerce: without JavaScript the form posts the default variant to /cart/a
   const html = fs.readFileSync(path.join(SHOP, '_preview', 'index.html'), 'utf8');
   const form = html.match(/<form[^>]*id="buy-form"[^>]*>[\s\S]*?<\/form>/)[0];
   assert.match(form, /action="\/cart\/add"/);
-  const n = parseInt(CFG.offer.default_pack, 10);
-  assert.match(form, new RegExp(`<input[^>]*name="id"[^>]*value="${VID(n)}"`));
+  assert.match(form, new RegExp(`<input[^>]*name="id"[^>]*value="${VID(BOXES(DEF))}"`));
 });
 
 test('commerce: a sold-out pack cannot be chosen', async () => {
-  render('soldout.html', '--unavailable', '3-box');
+  render('soldout.html', '--unavailable', LAST.id);
   const p = await open('shopify/_preview/soldout.html', 390, 844);
-  assert.deepEqual(await p.$$eval('.pack__radio[value="3-box"]', rs => rs.map(r => r.disabled)), [true, true]);
+  assert.deepEqual(await p.$$eval(`.pack__radio[value="${LAST.id}"]`, rs => rs.map(r => r.disabled)), [true, true]);
   await close(p);
 });
 
 // ================================================================= PATCH STYLES
 test('styles: the switch lists the product styles; a style re-points the cards and the cart gets its variant', async () => {
-  render('styles.html', '--style-prices', 'neck-or-knee=45,79,99', '--unavailable', 'neck-or-knee:3-box');
+  const p2 = ALL.map(c => cents(c.price) + 600);                         // neck or knee: every variant $6 dearer
+  render('styles.html', '--style-prices', `neck-or-knee=${p2.map(c => (c / 100).toFixed(2)).join(',')}`, '--unavailable', `neck-or-knee:${LAST.id}`);
   const p = await open('shopify/_preview/styles.html', 1440, 900);
   let body = null;
   p.on('request', r => { if (r.url().endsWith('/cart/add.js')) body = r.postDataJSON(); });
   assert.deepEqual(await p.$$eval('#styles-5 .style__radio', rs => rs.map(r => [r.value, r.checked])), [['lower-back', true], ['neck-or-knee', false]]);
   assert.deepEqual(await p.$$eval('#styles-16 .style__name', e => e.map(x => x.textContent)), CFG.offer.styles.map(x => x.name));
-  await p.click('#packs-5 .pack__radio[value="3-box"]');
+  await p.click(`#packs-5 .pack__radio[value="${LAST.id}"]`);
   await p.click('#styles-5 .style__radio[value="neck-or-knee"]');
   const cards = await p.$$eval('#packs-16 .pack', els => els.map(e => [e.querySelector('input').dataset.variant, e.querySelector('input').disabled,
-    e.querySelector('.pack__now').textContent, e.querySelector('.pack__was:not([hidden])')?.lastChild.textContent || null, e.querySelector('.pack__per').textContent.trim()]));
-  assert.deepEqual(cards, [[String(VID(101)), false, '$45', null, '$4.50 a day'], [String(VID(102)), false, '$79', '$90', '$3.95 a day'], [String(VID(103)), true, '$99', '$135', '$3.30 a day']]);
-  assert.equal(await p.$eval('#packs-5 .pack__radio:checked', r => r.value), '1-box', 'sold-out pack kept selected');
-  assert.equal(await p.$eval('#atc', b => b.textContent.replace(/\s+/g, ' ').trim()), 'Add to cart · $45');
-  await p.click('#packs-5 .pack__radio[value="2-box"]');
+    e.querySelector('.pack__now').textContent, e.querySelector('.pack__was:not([hidden])')?.lastChild.textContent || null,
+    e.querySelector('.pack__save:not([hidden])')?.textContent || null, e.querySelector('.pack__per').textContent.trim()]));
+  const single = p2[0];
+  assert.deepEqual(cards, PK.map(c => {
+    const n = BOXES(c), price = p2[ALL.indexOf(c)], was = n > 1 && single * n > price ? single * n : null;
+    return [String(VID(100 + n)), c === LAST, usd(price), was ? usd(was) : null, was ? `You save ${usd(was - price)}` : null,
+      `$${(price / 100 / (c.plasters || n * 10)).toFixed(2)} a day`];
+  }));
+  assert.equal(await p.$eval('#packs-5 .pack__radio:checked', r => r.value), FIRST.id, 'sold-out pack kept selected');
+  assert.equal(await p.$eval('#atc', b => b.textContent.replace(/\s+/g, ' ').trim()), `Add to cart · ${usd(p2[ALL.indexOf(FIRST)])}`);
   await p.click('#atc');
   await p.waitForURL('**/cart');
-  assert.deepEqual(body, { items: [{ id: VID(102), quantity: 1 }] });
+  assert.deepEqual(body, { items: [{ id: VID(100 + BOXES(FIRST)), quantity: 1 }] });
   await close(p);
 });
 
@@ -315,15 +335,15 @@ test('styles: a one-option product shows no switch and keeps the pack cards work
   const html = fs.readFileSync(path.join(SHOP, '_preview', 'single.html'), 'utf8');
   assert.ok(!/class="styles"/.test(html), 'a style switch rendered for a one-option product');
   const p = await open('shopify/_preview/single.html', 390, 844);
-  assert.deepEqual(await p.$$eval('#packs-5 .pack__title', e => e.map(x => x.textContent)), CFG.offer.packs.map(c => { const n = parseInt(c.id, 10); return `${n} book box${n > 1 ? 'es' : ''}`; }));
-  assert.equal(await p.$eval('#sticky [data-bind="title"]', e => e.textContent), '2 book boxes');
+  assert.deepEqual(await p.$$eval('#packs-5 .pack__title', e => e.map(x => x.textContent)), PK.map(c => { const n = BOXES(c); return `${n} book box${n > 1 ? 'es' : ''}`; }));
+  assert.equal(await p.$eval('#sticky [data-bind="title"]', e => e.textContent), `${BOXES(DEF)} book box${BOXES(DEF) > 1 ? 'es' : ''}`);
   await close(p);
 });
 
 test('styles: the sticky bar and no-JS form use the pack name and default variant, not "style / pack"', async () => {
   const html = fs.readFileSync(path.join(SHOP, '_preview', 'index.html'), 'utf8');
   assert.ok(!/Lower back \/ /.test(html.replace(/<script[\s\S]*?<\/script>/g, '')), 'a combined variant title leaked into the page');
-  assert.match(html.match(/<form[^>]*id="buy-form"[^>]*>[\s\S]*?<\/form>/)[0], new RegExp(`name="id"[^>]*value="${VID(2)}"`));
+  assert.match(html.match(/<form[^>]*id="buy-form"[^>]*>[\s\S]*?<\/form>/)[0], new RegExp(`name="id"[^>]*value="${VID(BOXES(DEF))}"`));
 });
 
 // ================================================================= TOGGLES + MEDIA
@@ -361,6 +381,29 @@ test("founder: the hero renders on the storefront; his signature stays off by de
   assert.equal(s.settings.find(x => x.id === 'founder_photo').type, 'image_picker');
   assert.equal(s.settings.find(x => x.id === 'show_narrator').default, false);
   assert.match(s.settings.find(x => x.id === 'opt_founder_name').default, /\[/, 'the name default should be a [bracketed] placeholder');
+});
+
+test('certificates: the paperwork stays off the storefront until every number is real; never a SAMPLE mark or "FDA approved"', async () => {
+  const docsOf = h => (h.match(/<div[^>]*class="docs"[\s\S]*?<p class="docs__fine">[\s\S]*?<\/p>/) || [null])[0];
+  const def = fs.readFileSync(path.join(SHOP, '_preview', 'index.html'), 'utf8');
+  assert.equal(docsOf(def), null, 'the paperwork shows by default');
+  render('certs-bracketed.html', '--toggles-on');
+  assert.equal(docsOf(fs.readFileSync(path.join(SHOP, '_preview', 'certs-bracketed.html'), 'utf8')), null, 'the paperwork shows with [bracketed] numbers');
+  render('certs-editor.html', '--toggles-on', '--design-mode');
+  const ed = docsOf(fs.readFileSync(path.join(SHOP, '_preview', 'certs-editor.html'), 'utf8'));
+  assert.ok(ed && ed.includes('['), 'the theme editor does not show the paperwork to fill in');
+  render('certs-real.html', '--toggles-on', '--certs-real');
+  const real = docsOf(fs.readFileSync(path.join(SHOP, '_preview', 'certs-real.html'), 'utf8'));
+  assert.ok(real, 'the paperwork did not render with real numbers');
+  assert.ok(!real.includes('['), 'a bracket shows in the paperwork');
+  assert.ok(!/doc__stamp|>Sample</i.test(real), 'a SAMPLE mark reached the theme');
+  assert.ok(!/FDA[- ]approved|\bapproved\b/i.test(real), '"approved" in the paperwork');
+  assert.match(real, /not FDA approval \(21 CFR 207\.77\)/);
+  for (const v of ['NDC 12345-678-90', 'FEI 1234567890', 'Test Lab Inc.']) assert.ok(real.includes(v), `${v} missing`);
+  const p = await open('shopify/_preview/certs-real.html', 390, 844);
+  assert.equal(await p.$$eval('.docs .doc', e => e.length), 4);
+  assert.deepEqual(p.errors, []);
+  await close(p);
 });
 
 test('founder: the theme editor shows the signature to fill in; with a real name and photo it signs the end of step 8', async () => {
@@ -413,9 +456,9 @@ test('founder: the theme editor shows the signature to fill in; with a real name
 
 const DR_KEYS = ['doctor_name', 'doctor_short', 'doctor_credential', 'doctor_city', 'doctor_years', 'doctor_trip_date', 'doctor_trip_length',
   'doctor_quote', 'doctor_licence', 'doctor_disclosure', 'doctor_photo_note'];
-const DR_PICKERS = ['hero', 'clinic', 'study', 'journey', 'maker', 'apply', 'portrait'].map(k => `doctor_photo_${k}`);
+const DR_PICKERS = ['hero', 'clinic', 'study', 'journey', 'maker', 'apply', 'hold', 'portrait'].map(k => `doctor_photo_${k}`);
 const hasDoctor = file => /id="doctor"/.test(founderOf(fs.readFileSync(path.join(SHOP, '_preview', file), 'utf8')));
-test("doctor: the founder's story stays on the storefront until the doctor is real (switch on, no [brackets], seven photos)", () => {
+test("doctor: the founder's story stays on the storefront until the doctor is real (switch on, no [brackets], eight photos)", () => {
   render('doctor-off.html');
   assert.ok(!hasDoctor('doctor-off.html'), 'the doctor version rendered with the switch off');
   render('doctor-brackets.html', '--doctor');
@@ -452,7 +495,7 @@ test('doctor: no SAMPLE stand-in ever reaches the theme; the editor shows empty 
   render('doctor-editor.html', '--doctor', '--design-mode');
   const ed = founderOf(fs.readFileSync(path.join(SHOP, '_preview', 'doctor-editor.html'), 'utf8'));
   assert.ok(/id="doctor"/.test(ed), 'the theme editor did not show the doctor version with the switch on');
-  assert.equal((ed.match(/class="bridge__empty"/g) || []).length, 7, 'the editor should show seven empty photo slots');
+  assert.equal((ed.match(/class="bridge__empty"/g) || []).length, 8, 'the editor should show eight empty photo slots');
   assert.ok(!/fd-hero-elder|bridge__map/.test(ed), "the founder's story shows beside the doctor's in the editor");
   assert.ok(!/Liquid error/i.test(ed), 'Liquid error in the doctor editor render');
 });
@@ -481,11 +524,11 @@ test("doctor: with real facts and photos the storefront tells the doctor's story
   assert.deepEqual(info.order, ['bridge__intro', 'bridge__hero', 'bridge__steps', 'turn', 'bridge__sign--dr', 'bridge__note']);
   assert.deepEqual(info.steps, ['01 · THE CLINIC', '02 · THE QUESTION', '03 · GUIZHOU', '04 · QIANDONGNAN', '05 · THE NEW WAY']);
   assert.equal(info.turn, 6, 'the old way made new: three kept, three new');
-  assert.equal(info.imgs.length, 7);
+  assert.equal(info.imgs.length, 8);
   assert.ok(info.imgs.every(x => x.src.endsWith('tcm-photo-fd-journey-800.webp') && x.loading === 'lazy' && x.sizes), JSON.stringify(info.imgs));
   assert.deepEqual(info.imgs.map(x => x.alt), ['Dr. Person with a Miao master healer in Guizhou', 'Dr. Person in the clinic, explaining the lower back to a patient',
     'Dr. Person reading an old book of Chinese medicine', 'Dr. Person walking up into a Miao village in Guizhou', 'Dr. Person with the maker in Qiandongnan, weighing the herbs',
-    "Dr. Person pressing a Norolax plaster onto a patient's lower back", 'Dr. Test Person, DACM, L.Ac.']);
+    "Dr. Person pressing a Norolax plaster onto a patient's lower back", 'Dr. Person holding up one Norolax plaster', 'Dr. Test Person, DACM, L.Ac.']);
   for (const t of ['Dr. Test Person, DACM, L.Ac., has treated aching backs in Austin, Texas for 22 years.', 'Dr. Person with a Miao master healer in Guizhou, May 2026.',
     'Three weeks in the Miao mountains', "A test quote in the doctor's own words.", 'Licence: L.Ac., Texas, AC-0000'])
     assert.ok(info.text.includes(t), `"${t}" missing from the doctor chapter`);
@@ -513,7 +556,8 @@ test('media: product photos stay out of the gallery until the setting asks for t
   const p = await open('shopify/_preview/images.html', 390, 844);
   assert.match(await p.$eval('#gal-img', i => i.getAttribute('src')), /tcm-photo-nx-use-peel-1200\.webp$/);
   const thumbs = await p.$$eval('.gal__thumb', t => t.map(b => [b.dataset.model === '1', !!b.querySelector('.gal__tag')]));
-  assert.deepEqual(thumbs, [[false, false], [false, false], [false, false], [true, true], [true, true]], 'five kit photos, the two of people tagged Model');
+  assert.deepEqual(thumbs, [...Array(9).fill([false, false]), [true, true], [true, true]],
+    'in action, six story slides, the still life and the close up, then the two of people tagged Model');
   // peel, press, wear: the two frames are theme assets behind data-src, each tagged Model
   const anim = await p.evaluate(() => ({
     on: document.querySelector('.gal__main').classList.contains('is-anim'),
@@ -525,6 +569,51 @@ test('media: product photos stay out of the gallery until the setting asks for t
   assert.equal(anim.tags, 2);
   assert.deepEqual(p.failed, []);
   await close(p);
+});
+
+test('gallery: the story slides are theme assets; the offer slide shows only while the store sells its packs at its prices; no SAMPLE frame', async () => {
+  const SLIDES = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets', 'photo', 'slides.json'), 'utf8')).slides;
+  const live = SLIDES.filter(x => !x.sample).map(x => x.id);
+  const frames = p => p.$$eval('.gal__thumb', t => t.map(b => ({ src: b.dataset.src, alt: b.dataset.alt, slide: b.dataset.slide === '1' })));
+  // prices as in config: every slide, the offer one included, each with every word on it as its alt text
+  const p = await open('shopify/_preview/index.html', 1440, 900);
+  const f = await frames(p);
+  const ids = f.filter(x => x.slide).map(x => (x.src.match(/tcm-photo-(sl-[a-z]+)-1200\.webp/) || [])[1]);
+  assert.deepEqual(ids, live, 'the six live slides, in order, as theme assets');
+  for (const x of f.filter(x => x.slide)) {
+    const sl = SLIDES.find(y => x.src.includes(`tcm-photo-${y.id}-1200`));
+    assert.equal(x.alt, sl.alt, `${sl.id}: the theme's alt is not every word on the slide`);
+  }
+  await p.click('.gal__thumb:nth-child(2)');
+  await p.hover('.gal__main');
+  await p.click('.gal__nav--next');
+  assert.equal(await p.$$eval('.gal__thumb', t => t.findIndex(b => b.getAttribute('aria-pressed') === 'true')), 2, 'the arrows work in the theme');
+  assert.deepEqual(p.failed, []);
+  await close(p);
+  // any other price or deal, in any style, or a missing pack: the slide with the old prices stays out; the rest stay
+  for (const [out, flags] of [['offer-style-price.html', ['--style-prices', 'neck-or-knee=39,45,117']],
+    ['offer-prices.html', ['--prices', '39,39,119']], ['offer-single.html', ['--prices', '35,39,117']]]) {
+    render(out, ...flags);
+    const q = await open(`shopify/_preview/${out}`, 390, 844);
+    const g = await frames(q);
+    assert.ok(!g.some(x => /sl-offer/.test(x.src)), `${out}: the offer slide shows prices the store does not charge`);
+    assert.equal(g.filter(x => x.slide).length, live.length - 1, `${out}: the other slides stay`);
+    await close(q);
+  }
+  // the snippet itself: the guard reads the variant metafields; no SAMPLE frame, tag or stand-in anywhere in the theme
+  const snip = fs.readFileSync(path.join(SHOP, 'snippets', 'tcm-gallery.liquid'), 'utf8');
+  assert.match(snip, /\{%- if tcm_offer_slide_ok -%\}<button[^>]*tcm-photo-sl-offer-1200/);
+  for (const pk of CFG.offer.packs) assert.ok(snip.includes(`v.metafields.norolax.deal.value == '${pk.deal}'`), `the guard does not check "${pk.deal}"`);
+  for (const file of walk(SHOP).filter(x => !x.includes('_preview') && !x.endsWith('.css') && !x.endsWith('.webp'))) {   // the CSS may style a sample; it never shows one
+    const t = fs.readFileSync(file, 'utf8');
+    assert.ok(!/sl-reviews|sample-dr-hold|data-sample|gal__sample"/.test(t), `${path.relative(SHOP, file)} carries a SAMPLE frame`);
+  }
+  // the editor: one alt text per frame, the slides' as a text area (every word on the slide)
+  const schema = JSON.parse(fs.readFileSync(path.join(SHOP, 'sections', 'tcm-01-05-first-screen.liquid'), 'utf8').match(/\{% schema %\}([\s\S]*?)\{% endschema %\}/)[1]);
+  const alts = schema.settings.filter(x => /^gallery_alt_\d+$/.test(x.id));
+  assert.equal(alts.length, 11);
+  assert.deepEqual(alts.map(x => x.type), ['text', ...Array(6).fill('textarea'), ...Array(4).fill('text')]);
+  assert.match(alts[6].info, /shows only while the product sells/);
 });
 
 test('payment: step 5 shows one icon per payment method the store has switched on', async () => {
@@ -559,7 +648,7 @@ test('media: product images replace the art in the gallery when the setting says
 
 // ================================================================= LAYOUT + a11y
 const packOverlaps = p => p.$$eval('.pack', cards => {
-  const bad = [], parts = ['.pack__radio', '.pack__title', '.pack__lines', '.pack__per', '.pack__now', '.pack__was', '.pack__flag'];
+  const bad = [], parts = ['.pack__radio', '.pack__img', '.pack__deal', '.pack__title', '.pack__lines', '.pack__save', '.pack__per', '.pack__now', '.pack__was', '.pack__flag'];
   const hit = (a, b) => a.left < b.right - 0.5 && b.left < a.right - 0.5 && a.top < b.bottom - 0.5 && b.top < a.bottom - 0.5;
   for (const c of cards) {
     if (!c.offsetParent) continue;
@@ -572,7 +661,7 @@ const packOverlaps = p => p.$$eval('.pack', cards => {
 });
 
 test('layout: pack cards never overlap, with real prices and with long ones, 360 to 1920', async () => {
-  render('longprices.html', '--prices', '1299.95,2399.95,3299.95');
+  render('longprices.html', '--prices', ALL.map((c, i) => (1299.95 + 1100 * i).toFixed(2)).join(','));
   const bad = [];
   for (const file of ['index.html', 'longprices.html']) for (const w of [360, 390, 768, 1024, 1180, 1280, 1440, 1920]) {
     const p = await open(`shopify/_preview/${file}`, w, 900);

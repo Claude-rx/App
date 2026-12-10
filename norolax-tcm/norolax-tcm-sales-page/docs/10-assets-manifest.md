@@ -137,7 +137,7 @@ The key visual (reference for step 13, and for ads and the OG image) and the Ele
 | `norolax-eleven-botanicals-plate-1200x1600.jpg` | 215 KB | 1200 × 1600 |
 | `norolax-key-visual-1600x900.jpg` | 241 KB | 1600 × 900 |
 
-## `assets/photo/` (photography and paintings, v3: 22 photos; 8e adds 7; v4 adds 17 stills; v5 adds 11 paintings; the 8f doctor sample adds 7 stand-ins)
+## `assets/photo/` (photography and paintings, v3: 22 photos; 8e adds 7; v4 adds 17 stills; v5 adds 11 paintings; the 8f doctor sample adds 7 stand-ins; v6 adds 6 bundles, 7 slides and 1 stand-in)
 
 Masters in `assets/photo/src/` (JPEG); `tools/make_photos.py` writes `assets/web/photo/{name}-{240,480,800,1200,1600}.webp`.
 `assets/photo/photos.json` lists each one. **All AI-made** with Kie.ai (GPT Image 2.5), the product shots from the real
@@ -175,6 +175,7 @@ the boxes exist, and if the shipped box differs from the concept.
 | `sample-dr-maker` | sample | The stand-in doctor beside a Miao herbal maker weighing roots and bark on a hand scale (2048 × 1360). SAMPLE watermark and band in the pixels; review build only, never ported, never published (docs/14) | stand-in (Sample photo · replace) | 8f doctor stop 04, `toggles.doctor` |
 | `sample-dr-apply` | sample | The stand-in doctor pressing a plain herbal plaster onto a patient's lower back in the clinic (2048 × 1360). SAMPLE watermark and band in the pixels; review build only, never ported, never published (docs/14) | stand-in (Sample photo · replace) | 8f doctor stop 05, `toggles.doctor` |
 | `sample-dr-portrait` | sample | The stand-in doctor's portrait in a consulting room, white coat, looking at the camera (1536 × 2048). SAMPLE watermark and band in the pixels; review build only, never ported, never published (docs/14) | stand-in (Sample photo · replace) | 8f doctor signature, `toggles.doctor` |
+| `sample-dr-hold` | sample | v6: the stand-in doctor in a white coat holding up one Norolax plaster in his consulting room (2048 square). SAMPLE watermark and band in the pixels; review builds only (8f doctor version, last gallery frame of the samples build), never ported | yes (AI stand-in) | 8f, 1 |
 | `ch-village` | scene | A Miao village of dark wooden stilt houses below karst peaks and rice terraces in morning mist (no people) | no | 17 (8a until v5) |
 | `ch-elder` | scene | An elderly Miao herbalist shows a root to a young apprentice beside trays of drying herbs (models) | yes | off the page since v5 (8c until then) |
 | `ch-grind` | scene | Weathered hands roll an iron boat grinder over bark and roots (hands only) | no | off the page since v5 (8c until then) |
@@ -208,6 +209,14 @@ the boxes exist, and if the shipped box differs from the concept.
 | `pt-grind` | painting | An old healer rolls an iron grinding wheel over dried roots and bark (2048 × 1536) | no (painted) | 8d |
 | `pt-cook` | painting | A woman in Miao dress stirs a dark herbal paste in an iron wok over a wood fire (2048 × 1536) | no (painted) | 8d |
 | `pt-press` | painting | An old healer presses a herbal plaster onto the lower back of a seated man (2048 × 1536) | no (painted) | 8d |
+| `nx-bundle-1` to `nx-bundle-6` | product | v6 composites: 1 to 6 book boxes on the same walnut table (the middle box of `nx-box-trio` on `bundle-bg.jpg`, `tools/make_bundles.py`). The pack cards use 2 and 5 | no | 5, 16 |
+| `sl-product` | slide | "THE PLASTER": what the plaster is (one herbal layer, eleven botanicals, cool then warm, 17 × 25 cm, up to 24 hours) over the close-up | no | 1 |
+| `sl-benefits` | slide | "THE 24-HOUR HERB LAYER": wear it all day, on the spot, the size, all eleven printed, the guarantee line | no | 1 |
+| `sl-history` | slide | "THE HISTORY · 苗医": 3,000 years (believed), 外治, 祖传, 2008 heritage list | no | 1 |
+| `sl-story` | slide | "THE STORY BEHIND IT · 古方新制": the apprentice, the formula kept whole, the tagline; the painting tagged Illustration | no (painted) | 1 |
+| `sl-compare` | slide | "WHY OTHER SOLUTIONS FALL SHORT": the comparison table of step 9 | no | 1 |
+| `sl-reviews` | slide | SAMPLE review layout with [bracketed] fields; samples build only, never ported | no | 1 |
+| `sl-offer` | slide | "THE OFFER": the two bundles, deals, prices and struck prices from the config. On Shopify only while the variants match (`tcm_offer_slide_ok`); re-render with `npm run slides` after a price change | no | 1 |
 
 ## Not for publishing
 

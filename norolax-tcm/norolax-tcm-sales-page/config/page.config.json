@@ -38,50 +38,46 @@
     "_styles_note": "Shopify option 1 (Patch style). Ids are the Shopify handle of each option value. Same price for both styles until Zed says otherwise.",
     "packs": [
       {
-        "id": "1-box",
-        "name": "1 box",
-        "plasters": 10,
-        "price": "$39",
-        "compare_at": null,
-        "per_day": "$3.90 a day",
-        "flag": null,
-        "lines": [
-          "10 plasters",
-          "Standard shipping"
-        ]
-      },
-      {
         "id": "2-box",
-        "name": "2 boxes",
+        "deal": "Buy 1, get 1 free",
+        "paid_boxes": 1,
+        "free_boxes": 1,
+        "boxes": 2,
         "plasters": 20,
-        "price": "$69",
+        "price": "$39",
         "compare_at": "$78",
-        "per_day": "$3.45 a day",
-        "flag": "Our pick",
+        "per_day": "$1.95 a day",
+        "flag": "Lowest price a plaster",
+        "image": "nx-bundle-2",
         "lines": [
-          "20 plasters",
-          "One for each of you",
+          "20 plasters, one a day",
           "Free US shipping"
         ]
       },
       {
-        "id": "3-box",
-        "name": "3 boxes",
-        "plasters": 30,
-        "price": "$89",
-        "compare_at": "$117",
-        "per_day": "$2.97 a day",
-        "flag": "Best value",
+        "id": "5-box",
+        "deal": "Buy 3, get 2 free",
+        "paid_boxes": 3,
+        "free_boxes": 2,
+        "boxes": 5,
+        "plasters": 50,
+        "price": "$117",
+        "compare_at": "$195",
+        "per_day": "$2.34 a day",
+        "flag": "Most plasters",
+        "image": "nx-bundle-5",
         "lines": [
-          "30 plasters",
+          "50 plasters, almost two months",
           "Free US shipping"
         ]
       }
     ],
     "gifts": [],
     "launch_code": null,
-    "shipping_line": "Free US shipping on 2 boxes or more",
-    "gift_lines": ""
+    "shipping_line": "Free US shipping on every offer",
+    "gift_lines": "",
+    "_offer_note": "v6 (10 Dec 2026, Zed): Buy 1 Get 1 Free and Buy 3 Get 2 Free. The regular price of one box stays $39 (the Shopify 1-box variant keeps selling at it), so 'free' and the struck 'as single boxes' price are true (FTC 16 CFR 251 and 233). deal = the headline of the card; image = the bundle picture (assets/photo/photos.json nx-bundle-N). Per plaster, Buy 3 Get 2 ($2.34) costs more than Buy 1 Get 1 ($1.95): the card never says 'best value'; see docs/13.",
+    "single_box_price": "$39"
   },
   "guarantee": {
     "needs_confirmation": true,
@@ -90,6 +86,15 @@
     "guarantee_short": "Write to us within 90 days for a full refund. Final terms on our returns page.",
     "guarantee_text": "Wear it through real days and real nights. If it does not help, write to us within 90 days for a full refund. Final terms are set with the offer and shown on our returns page.",
     "guarantee_name_caps": "THE 90-NIGHT PROMISE"
+  },
+  "certificates": {
+    "_note": "v6 (10 Dec 2026): step 12 \"The paperwork behind every box\". Real-only (toggles.certificates). Every fact stays [bracketed] until Zed has the document in hand; the theme shows the panel only when none is bracketed. Never \"FDA approved\", never the FDA logo: registration and listing are not approval (21 CFR 207.77). The SAMPLE stamps show only in review builds (--on sample) and never reach the theme.",
+    "cert_ndc": "[NDC 00000-000-00]",
+    "cert_fei": "[FEI 0000000000]",
+    "cert_facility": "[factory name], Qiandongnan, Guizhou",
+    "cert_gmp": "[GMP standard, issuer, certificate number]",
+    "cert_lab": "[independent lab name]",
+    "cert_report": "[report number, batch]"
   },
   "delivery": {
     "needs_confirmation": true,
@@ -126,6 +131,7 @@
     "doctor_photo_journey": "",
     "doctor_photo_maker": "",
     "doctor_photo_apply": "",
+    "doctor_photo_hold": "",
     "doctor_photo_portrait": ""
   },
   "cta": {
@@ -143,7 +149,9 @@
     "quality_report": false,
     "saying_band": true,
     "hero_video": false,
-    "doctor": false
+    "doctor": false,
+    "certificates": false,
+    "sample": false
   },
   "seo": {
     "title": "Norolax Herbal Back Plaster · The Miao secret, made modern",
