@@ -48,7 +48,10 @@ docs/09 forbids it by name. **Done instead:** the hero is now in front of the re
 Authority without a fake doctor comes from what is real: the elder and the old way (step 8), the founder who signs
 the chapter with a real photo, and, if one ever agrees, a real licensed practitioner in step 12
 (`toggles.practitioner`). Still hidden on the store until the founder's facts and photo are in (table above). The
-tests now check the order of the chapter, every journey tag and alt text, and the disclosure line.
+tests now check the order of the chapter, every journey tag and alt text, and the disclosure line. On theme
+169965224155 since commit 6b857c8 (12 files: 10 new `tcm-photo-fd-*` images, `tcm-page.css`, section 08; md5
+checked); the storefront still hides the chapter, as it should. Shots: `shots/handback/8e-founder-1440.jpg` and
+`-390.jpg` (the review build).
 
 ## Status after v3 (9 Dec 2026): image-led, half the words in the story
 
@@ -75,7 +78,8 @@ dashes. Two kit rules are bent on purpose and need Zed's yes:
 
 v3 is on theme 169965224155 (unpublished): all 136 files of the manifest match commit 510eda4 by md5, and the storefront preview renders 19 of 19 sections with 0 Liquid errors and 54 of 54 images. `shots/handback/v3-structure-map-1440.jpg` and `-390.jpg` show every live section under its step number and slide name.
 
-These 40 older files are still on the theme and nothing references them. Delete them once Zed agrees:
+These 42 older files are still on the theme and nothing references them (40 from v1 and v2, plus the two 1200 px
+journey and handover photos that the rebuilt 8e no longer uses). Delete them once Zed agrees:
 
 - `assets/tcm-eng-01-mountain-village-charcoal-480.webp`
 - `assets/tcm-eng-01-mountain-village-cream-480.webp`
@@ -117,6 +121,8 @@ These 40 older files are still on the theme and nothing references them. Delete 
 - `assets/tcm-print-leaves-1600x900.svg`
 - `assets/tcm-print-mountain-walnut.svg`
 - `assets/tcm-scene-placement-map.svg`
+- `assets/tcm-photo-fd-handover-1200.webp`
+- `assets/tcm-photo-fd-journey-1200.webp`
 
 ## Status after v2 (8 Dec 2026)
 

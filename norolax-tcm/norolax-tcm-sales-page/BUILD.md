@@ -1,7 +1,7 @@
 # BUILD.md · how this page is built, tested and shipped
 
 The kit (CLAUDE.md, docs/01 to 12) says **what** the page is. This file says **how** the build works, what the tests
-cover, and the exact Shopify state. Last updated 10 Dec 2026 (step 8e, the founder chapter, added; v3 on the theme).
+cover, and the exact Shopify state. Last updated 10 Dec 2026 (step 8e, the founder chapter, added and rebuilt so the hero is seen as a labelled dramatization; v3 on the theme).
 
 ## Quick start
 
@@ -58,7 +58,7 @@ assets/photo/src/*.jpg ─► tools/make_photos.py ─► assets/web/photo/*.web
 | Theme tests | 26 / 26 pass |
 | Lighthouse (prototype, served over HTTP) | v1: Performance 96 mobile, 99 desktop; Accessibility, Best practices, SEO 100. Not re-run since (photos added in v2 and v3) |
 | First screen on a phone (2x) | v3: 750 KB over 21 files, fonts included (budget 800, checked by `test_page`); plus 100 KB of below-the-fold images Chrome fetches early. The hero preload now comes from `#gal-img` itself (v2 kept preloading the old hero) |
-| Real storefront (unpublished theme preview) | With 8e (10 Dec 2026, commit bcf1586): HTTP 200 at 390 and 1440, 19 of 19 visible sections, 0 Liquid errors, 54 of 54 images, the 8e styles loaded and the founder chapter correctly hidden (switch off, facts in brackets). v3, 10 Dec 2026: HTTP 200 at 390 and 1440, 19 of 19 visible sections, 0 Liquid errors, 54 of 54 images loaded after a full scroll, no failed `tcm-` request, the peel, press, wear loop running (`is-ready`), no horizontal scroll. The two console errors are Shopify's own (the shop.app frame policy and a 403 outside `tcm-` files) |
+| Real storefront (unpublished theme preview) | With the visible-hero 8e (10 Dec 2026, commit 6b857c8): HTTP 200 at 390 and 1440, 19 of 19 visible sections, 0 Liquid errors, 54 of 54 images, no failed request, the new 8e styles loaded and the founder chapter correctly hidden. With 8e (10 Dec 2026, commit bcf1586): HTTP 200 at 390 and 1440, 19 of 19 visible sections, 0 Liquid errors, 54 of 54 images, the 8e styles loaded and the founder chapter correctly hidden (switch off, facts in brackets). v3, 10 Dec 2026: HTTP 200 at 390 and 1440, 19 of 19 visible sections, 0 Liquid errors, 54 of 54 images loaded after a full scroll, no failed `tcm-` request, the peel, press, wear loop running (`is-ready`), no horizontal scroll. The two console errors are Shopify's own (the shop.app frame policy and a 403 outside `tcm-` files) |
 
 Lighthouse: `CHROME_PATH=/opt/pw-browsers/chromium npx lighthouse http://localhost:8080/site/ --chrome-flags="--headless --no-sandbox"`
 (add `--preset=desktop` for desktop).
@@ -69,7 +69,7 @@ Store `rjwgcf-2h.myshopify.com` (norolax.com).
 
 | What | Value |
 | --- | --- |
-| Theme | **169965224155** "NX TCM sales page (Zed publishes)", role **UNPUBLISHED**, a duplicate of the live theme. All 145 files of `shopify-manifest.json` match the repo: 132 from commit 510eda4 and the 13 that 8e changed or added from commit bcf1586 (9 `tcm-photo-fd-*` images, `tcm-page.css`, `tcm-page.js`, sections 08 and 10), md5 checked file by file, 10 Dec 2026. 40 older `tcm-` files are still on the theme and referenced by nothing (v1: `tcm-hero-*`, `tcm-print-*`, `tcm-pattern-*`, `tcm-scene-*`, the eight scene and five day engravings; v2: the 320 and cream herb engravings, two CJK font subsets ending `92c9af`, three photo sizes no longer used); the list is in docs/13. Delete them once Zed agrees. Nothing was written to the live theme |
+| Theme | **169965224155** "NX TCM sales page (Zed publishes)", role **UNPUBLISHED**, a duplicate of the live theme. All 153 files of `shopify-manifest.json` match the repo: 132 from commit 510eda4, the 13 that 8e changed or added from commit bcf1586, and the 12 that the visible-hero 8e changed or added from commit 6b857c8 (10 `tcm-photo-fd-*` images, `tcm-page.css`, section 08), md5 checked file by file, 10 Dec 2026. 42 older `tcm-` files are still on the theme and referenced by nothing (v1: `tcm-hero-*`, `tcm-print-*`, `tcm-pattern-*`, `tcm-scene-*`, the eight scene and five day engravings; v2: the 320 and cream herb engravings, two CJK font subsets ending `92c9af`, three photo sizes no longer used; 8e: the 1200 px journey and handover photos); the list is in docs/13. Delete them once Zed agrees. Nothing was written to the live theme |
 | Product | **10463634850011** "Norolax Contour Patches for Lower Back, Neck & Shoulders", handle `norolax-contour-patches`, template suffix **`tcm`**, status ACTIVE but **not published to the Online Store**, inventory not tracked |
 | Options | `Patch style`: Lower back, Neck or knee · `Pack`: 1 book box, 2 book boxes, 3 book boxes |
 | Old draft | 10477961019611 "Norolax Herbal Back Plaster", DRAFT, made earlier in the build and no longer used. Safe to delete once Zed agrees |
