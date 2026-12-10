@@ -26,6 +26,53 @@ dashes. Two kit rules are bent on purpose and need Zed's yes:
 - **CLAUDE.md rule 9** ("never AI-generate the product or people presented as customers"): all photography is AI-made
   at Zed's request; nobody is presented as a customer (Model and Illustrative scene tags everywhere).
 
+### On the theme (10 Dec 2026)
+
+v3 is on theme 169965224155 (unpublished): all 136 files of the manifest match commit 510eda4 by md5, and the storefront preview renders 19 of 19 sections with 0 Liquid errors and 54 of 54 images. `shots/handback/v3-structure-map-1440.jpg` and `-390.jpg` show every live section under its step number and slide name.
+
+These 40 older files are still on the theme and nothing references them. Delete them once Zed agrees:
+
+- `assets/tcm-eng-01-mountain-village-charcoal-480.webp`
+- `assets/tcm-eng-01-mountain-village-cream-480.webp`
+- `assets/tcm-eng-02-unwritten-book-charcoal-480.webp`
+- `assets/tcm-eng-02-unwritten-book-cream-480.webp`
+- `assets/tcm-eng-03-herbal-compress-charcoal-480.webp`
+- `assets/tcm-eng-03-herbal-compress-cream-480.webp`
+- `assets/tcm-eng-04-scroll-seal-charcoal-480.webp`
+- `assets/tcm-eng-04-scroll-seal-cream-480.webp`
+- `assets/tcm-eng-10-day-0700-kitchen-charcoal-320.webp`
+- `assets/tcm-eng-11-day-0900-car-charcoal-320.webp`
+- `assets/tcm-eng-12-day-1500-park-charcoal-320.webp`
+- `assets/tcm-eng-13-day-1900-dinner-charcoal-320.webp`
+- `assets/tcm-eng-14-day-2300-bedside-charcoal-320.webp`
+- `assets/tcm-font-nx-ma-shan-zheng-400-normal-text-92c9af.woff2`
+- `assets/tcm-font-nx-noto-serif-sc-400-normal-text-92c9af.woff2`
+- `assets/tcm-herb-duzhong-charcoal-320.webp`
+- `assets/tcm-herb-duzhong-cream-320.webp`
+- `assets/tcm-herb-jiulongteng-cream-320.webp`
+- `assets/tcm-herb-sanqi-charcoal-320.webp`
+- `assets/tcm-herb-sanqi-cream-320.webp`
+- `assets/tcm-herb-wuxiang-cream-320.webp`
+- `assets/tcm-herb-xuduan-cream-320.webp`
+- `assets/tcm-herb-xuejie-charcoal-320.webp`
+- `assets/tcm-herb-xuejie-cream-320.webp`
+- `assets/tcm-hero-botanicals-plate-300.webp`
+- `assets/tcm-hero-botanicals-plate-900.webp`
+- `assets/tcm-hero-hero-composition-1240.webp`
+- `assets/tcm-hero-hero-composition-240.webp`
+- `assets/tcm-hero-hero-composition-620.webp`
+- `assets/tcm-hero-hero-composition-860.webp`
+- `assets/tcm-hero-placement-map-240.webp`
+- `assets/tcm-pattern-flower-cloth-swatch.svg`
+- `assets/tcm-photo-nx-model-back-1200.webp`
+- `assets/tcm-photo-nx-model-back-240.webp`
+- `assets/tcm-photo-nx-model-bedside-1600.webp`
+- `assets/tcm-print-fret-corner.svg`
+- `assets/tcm-print-leaves-1440x900.svg`
+- `assets/tcm-print-leaves-1600x900.svg`
+- `assets/tcm-print-mountain-walnut.svg`
+- `assets/tcm-scene-placement-map.svg`
+
 ## Status after v2 (8 Dec 2026)
 
 Zed's review of the first build ("looks cheap, images are weak, copy doesn't sell") turned these proposals into the
