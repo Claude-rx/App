@@ -69,7 +69,7 @@
 <ul aria-label="Five more before and after scenes, played by models" class="ba__list" role="list" tabindex="0">
 {%- for block in section.blocks -%}{%- if block.type == 'ba-card' %}<li class="ba__card" {{ block.shopify_attributes }}>
 <figure class="ba__half"><div class="ph"><img alt="{{ block.settings.a_alt | escape }}" decoding="async" height="480" loading="lazy" sizes="(min-width: 1024px) 200px, 40vw" src="{% if block.settings.image %}{{ block.settings.image | image_url: width: 640 }}{% else %}{{ block.settings.img_asset | asset_url }}{% endif %}" width="480"/><span class="ph__tag">{{ block.settings.b001 }}</span></div><figcaption>{{ block.settings.b002 }}</figcaption></figure>
-<figure class="ba__half ba__fig--after"><div class="ph"><img alt="The same model that afternoon, reaching up to a high shelf, a lower back plaster showing under her sweater" decoding="async" height="480" loading="lazy" sizes="(min-width: 1024px) 200px, 40vw" src="{{ 'tcm-photo-nx-ba-desk-after-480.webp' | asset_url }}" srcset="{{ 'tcm-photo-nx-ba-desk-after-240.webp' | asset_url }} 240w, {{ 'tcm-photo-nx-ba-desk-after-480.webp' | asset_url }} 480w, {{ 'tcm-photo-nx-ba-desk-after-800.webp' | asset_url }} 800w" width="480"/><span class="ph__tag">{{ block.settings.b003 }}</span></div><figcaption src="{{ block.settings.a_src | escape }}">{{ block.settings.b004 }}</figcaption></figure>
+<figure class="ba__half ba__fig--after"><div class="ph"><img alt="{{ block.settings.a_alt_2 | escape }}" decoding="async" height="480" loading="lazy" sizes="(min-width: 1024px) 200px, 40vw" src="{% if block.settings.image_2 %}{{ block.settings.image_2 | image_url: width: 640 }}{% else %}{{ block.settings.img_asset_2 | asset_url }}{% endif %}" width="480"/><span class="ph__tag">{{ block.settings.b003 }}</span></div><figcaption>{{ block.settings.b004 }}</figcaption></figure>
 </li>
 {% endif -%}{%- endfor -%}
 
@@ -188,7 +188,7 @@
     {
      "type": "text",
      "id": "img_asset",
-     "label": "Engraving file (theme asset)",
+     "label": "Image file (theme asset)",
      "default": "tcm-photo-nx-ba-desk-before-480.webp"
     },
     {
@@ -204,9 +204,20 @@
     },
     {
      "type": "text",
-     "id": "a_src",
-     "label": "Src",
-     "default": "assets/web/photo/nx-ba-desk-after-480.webp"
+     "id": "img_asset_2",
+     "label": "Image 2 file (theme asset)",
+     "default": "tcm-photo-nx-ba-desk-after-480.webp"
+    },
+    {
+     "type": "image_picker",
+     "id": "image_2",
+     "label": "Replace image 2 with a photo"
+    },
+    {
+     "type": "text",
+     "id": "a_alt_2",
+     "label": "Alt 2",
+     "default": "The same model that afternoon, reaching up to a high shelf, a lower back plaster showing under her sweater"
     }
    ]
   }

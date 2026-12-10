@@ -26,6 +26,16 @@ the same person appears in both. The plaster is matched from `nx-use-wear` (clou
 Miao pattern, worn across the lower back; the neck shape is the trefoil). Checked one by one for the plaster's shape and
 the same face across each pair.
 
+**Port fix found before the live check (10 Dec 2026).** Step 11's cards hold two photos each. The Shopify port made
+only a card's first photo editable; the second stayed hard-coded to the first card's "after" (the desk), so every card
+showed the desk photo as its "after", and the second photo's file landed on its caption as a stray `src`. Fixed in
+`tools/port_shopify.py`: a block can hold several photos (`image`, `image_2`, `img_asset_2`, `a_alt_2`), and the
+template positions are taken before a caption's text is merged into one setting. The LiquidJS mock also gave an unset
+photo picker `''`, which Liquid reads as true, so it drew every block photo empty (23 on the page, steps 8, 9, 11 and
+14) where the store draws the theme file; an unset picker is now nil, as in Shopify. Two new theme tests: every step
+shows the same pictures as the prototype, in order, with the same alt text (step 11: ten different photos); a `src` or
+`alt` sits only on an image. Both fail on the old port.
+
 ## v6, the offer, the carousel, the paperwork and the reviews layout (10 Dec 2026)
 
 **What Zed asked.** "make better offer with buy 1 get 1 free / buy 3 get 2 free / and more / use

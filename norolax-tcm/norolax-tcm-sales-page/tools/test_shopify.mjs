@@ -263,6 +263,38 @@ for (const w of [390, 1440]) {
   });
 }
 
+test('parity: every step shows the same pictures, in the same order, with the same alt text (a block with two photos keeps both)', async () => {
+  // file name without folder, theme prefix or width: assets/web/photo/nx-ba-lift-after-480.webp and
+  // ../assets/tcm-photo-nx-ba-lift-after-480.webp are both nx-ba-lift-after
+  const pics = page => page.$$eval('[data-section] img', els => els.map(e => {
+    let n = (e.getAttribute('src') || '').split('?')[0].split('/').pop().replace(/^tcm-/, '');
+    n = n.replace(/^(eng|herb|hero|photo|logo|print|pattern|scene|pack|kv|font)-/, '').replace(/(-\d+)?\.(webp|png|jpe?g|svg|gif)$/, '');
+    const step = e.closest('[data-section]').dataset.section;
+    // a gallery thumb in the theme carries its frame's editable alt (one setting per frame), the prototype a short label
+    const thumb = step === '01-hero' && !!e.closest('button');
+    return { step, n, alt: thumb ? '(thumb)' : e.getAttribute('alt') || '' };
+  }));
+  const a = await open('site/index.html', 1440, 900), s = await open('shopify/_preview/index.html', 1440, 900);
+  const A = await pics(a), S = await pics(s);
+  await close(a); await close(s);
+  for (const step of [...new Set(A.map(x => x.step))]) {
+    assert.deepEqual(S.filter(x => x.step === step), A.filter(x => x.step === step), `pictures differ in step ${step}`);
+  }
+  const cards = S.filter(x => x.step === '11-before-after' && x.n.startsWith('nx-ba-'));
+  assert.equal(new Set(cards.map(x => x.n)).size, 10, 'step 11: five before/after cards need ten different photos');
+});
+
+test('liquid: a src, srcset or alt only ever sits on an image (or a media element), never on text', () => {
+  const bad = [];
+  for (const f of sectionFiles) {
+    const body = fs.readFileSync(path.join(SHOP, 'sections', f), 'utf8').replace(SCHEMA_RE, '');
+    for (const m of body.matchAll(/<([a-z][a-z0-9]*)\b[^>]*?\s(src|srcset|alt)="/g)) {
+      if (!['img', 'source', 'iframe', 'video', 'audio', 'script', 'embed', 'track', 'input'].includes(m[1])) bad.push(`${f}: ${m[2]} on <${m[1]}>`);
+    }
+  }
+  assert.deepEqual(bad, []);
+});
+
 // ================================================================= COMMERCE
 test('commerce: prices, per-day figures and struck prices come from the variants', async () => {
   const p = await open('shopify/_preview/index.html', 1440, 900);

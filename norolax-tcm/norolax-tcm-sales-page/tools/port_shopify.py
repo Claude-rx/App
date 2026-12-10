@@ -430,14 +430,19 @@ def blockify(root, section_scope, blocks_out, schema_blocks):
             clone = BeautifulSoup(str(it), 'html.parser').find(True)
             extract(clone, sc)
             instances.append(sc.settings)
-        extract(tpl, bscope)
+        nodes = [tpl] + tpl.find_all(True)                               # before extract: it can merge child tags into one text unit,
+        extract(tpl, bscope)                                             # which would shift the indices of per_attr
         if any(len(i) != len(bscope.settings) for i in instances):
             continue                                                     # not truly uniform once text is split
         for i, s in enumerate(bscope.settings):                           # widest type wins (text < textarea < inline < html)
             order = ['text', 'textarea', 'inline_richtext', 'html']
             s['type'] = max((inst[i]['type'] for inst in instances), key=order.index)
-        nodes = [tpl] + tpl.find_all(True)
         attr_settings = []
+        img_n = {}                                                       # a block can hold several images (step 11: before and after)
+
+        def nth_id(base):
+            n = img_n[base] = img_n.get(base, 0) + 1
+            return base if n == 1 else f'{base}_{n}', n
         for (t_i, a), vals in per_attr.items():
             node = nodes[t_i]
             if a == 'open':
@@ -448,23 +453,23 @@ def blockify(root, section_scope, blocks_out, schema_blocks):
                 for inst, v in zip(instances, vals):
                     inst.append({'id': sid, 'default': v is not None})
             elif a in ('src', 'data-src') and node.name in ('img', 'button'):
-                sid = 'img_asset' if a == 'src' else 'img_full'
-                attr_settings.append({'type': 'text', 'id': sid, 'label': 'Engraving file (theme asset)', 'default': asset_name(vals[0]) if vals[0] and 'assets/' in vals[0] else (vals[0] or '')})
+                sid, n = nth_id('img_asset' if a == 'src' else 'img_full')
+                nth = '' if n == 1 else f' {n}'
+                attr_settings.append({'type': 'text', 'id': sid, 'label': f'Image{nth} file (theme asset)', 'default': asset_name(vals[0]) if vals[0] and 'assets/' in vals[0] else (vals[0] or '')})
                 if a == 'src':
-                    attr_settings.append({'type': 'image_picker', 'id': 'image', 'label': 'Replace with a photo'})
-                    node.attrs['src'] = '⟦bimg⟧'
+                    pick = 'image' if n == 1 else f'image_{n}'
+                    attr_settings.append({'type': 'image_picker', 'id': pick, 'label': 'Replace with a photo' if n == 1 else f'Replace image{nth} with a photo'})
+                    node.attrs['src'] = '⟦bimg⟧' if n == 1 else f'⟦bimg:{n}⟧'
                     node.attrs.pop('srcset', None)
                 else:
-                    node.attrs[a] = '⟦bassetfull⟧'
+                    node.attrs[a] = '⟦bassetfull⟧' if n == 1 else f'⟦bassetfull:{n}⟧'
                 for inst, v in zip(instances, vals):
                     inst.append({'id': sid, 'default': asset_name(v) if v and 'assets/' in v else (v or '')})
             elif a == 'srcset':
                 node.attrs.pop('srcset', None)
             else:
-                sid = 'a_' + re.sub(r'[^a-z]', '_', a)
-                if any(x.get('id') == sid for x in attr_settings):
-                    continue
-                attr_settings.append({'type': 'text', 'id': sid, 'label': a.replace('-', ' ').capitalize(), 'default': vals[0] or ''})
+                sid, n = nth_id('a_' + re.sub(r'[^a-z]', '_', a))         # a second varying alt gets its own setting, never the first's text
+                attr_settings.append({'type': 'text', 'id': sid, 'label': a.replace('-', ' ').capitalize() + ('' if n == 1 else f' {n}'), 'default': vals[0] or ''})
                 node.attrs[a] = '⟦battr:%s⟧' % sid
                 for inst, v in zip(instances, vals):
                     inst.append({'id': sid, 'default': v or ''})
@@ -595,9 +600,11 @@ def finish(liquid, blocks_tpl):
                                 "{%- for block in section.blocks -%}{%- if block.type == '" + btype + "' %}" + h + "\n{% endif -%}{%- endfor -%}")
     repl = [
         (r'⟦set:(section|block)\.settings\.([a-z0-9_]+)⟧', r'{{ \1.settings.\2 }}'),
-        (r'⟦battr:([a-z_]+)⟧', r'{{ block.settings.\1 | escape }}'),
+        (r'⟦battr:([a-z_0-9]+)⟧', r'{{ block.settings.\1 | escape }}'),
         (r'⟦bimg⟧', "{% if block.settings.image %}{{ block.settings.image | image_url: width: 640 }}{% else %}{{ block.settings.img_asset | asset_url }}{% endif %}"),
+        (r'⟦bimg:([0-9]+)⟧', r"{% if block.settings.image_\1 %}{{ block.settings.image_\1 | image_url: width: 640 }}{% else %}{{ block.settings.img_asset_\1 | asset_url }}{% endif %}"),
         (r'⟦bassetfull⟧', "{{ block.settings.img_full | asset_url }}"),
+        (r'⟦bassetfull:([0-9]+)⟧', r"{{ block.settings.img_full_\1 | asset_url }}"),
         (r'⟦if:([a-z_0-9]+)⟧', lambda m: '{% if ' + liquid_cond(m.group(1)) + ' %}'),
         (r'⟦endif⟧', '{% endif %}'),
         (r'⟦ifnot:([a-z_0-9]+)⟧', lambda m: '{% unless ' + liquid_cond(m.group(1)) + ' %}'),

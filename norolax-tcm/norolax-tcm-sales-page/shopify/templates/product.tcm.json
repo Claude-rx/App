@@ -243,7 +243,8 @@
       "b004": "<span class=\"mono ba__t\">WITH NOROLAX · 15:10</span><span class=\"ba__sm\">On under the sweater since breakfast. Up to the top shelf.</span>",
       "img_asset": "tcm-photo-nx-ba-desk-before-480.webp",
       "a_alt": "Model at a home desk, one hand pressed to her lower back",
-      "a_src": "assets/web/photo/nx-ba-desk-after-480.webp"
+      "img_asset_2": "tcm-photo-nx-ba-desk-after-480.webp",
+      "a_alt_2": "The same model that afternoon, reaching up to a high shelf, a lower back plaster showing under her sweater"
      }
     },
     "b02": {
@@ -255,7 +256,8 @@
       "b004": "<span class=\"mono ba__t\">WITH NOROLAX · 18:30</span><span class=\"ba__sm\">Worn under the work shirt all shift. Sitting down at the end of it.</span>",
       "img_asset": "tcm-photo-nx-ba-lift-before-480.webp",
       "a_alt": "Model bending to lift a toolbox off a pickup truck, one hand on his lower back",
-      "a_src": "assets/web/photo/nx-ba-lift-after-480.webp"
+      "img_asset_2": "tcm-photo-nx-ba-lift-after-480.webp",
+      "a_alt_2": "The same model that evening, sitting on the tailgate with a bottle of water, a lower back plaster showing under his shirt"
      }
     },
     "b03": {
@@ -267,7 +269,8 @@
       "b004": "<span class=\"mono ba__t\">WITH NOROLAX · 17:00</span><span class=\"ba__sm\">A plaster on since lunch. Picked up.</span>",
       "img_asset": "tcm-photo-nx-ba-grandkid-before-480.webp",
       "a_alt": "Model, a grandmother, bending toward her toddler granddaughter with a hand on her lower back",
-      "a_src": "assets/web/photo/nx-ba-grandkid-after-480.webp"
+      "img_asset_2": "tcm-photo-nx-ba-grandkid-after-480.webp",
+      "a_alt_2": "The same model that afternoon in the garden, holding her granddaughter on her hip, both laughing"
      }
     },
     "b04": {
@@ -279,7 +282,8 @@
       "b004": "<span class=\"mono ba__t\">WITH NOROLAX · 19:20</span><span class=\"ba__sm\">On since the drive in. Catch in the yard.</span>",
       "img_asset": "tcm-photo-nx-ba-drive-before-480.webp",
       "a_alt": "Model getting out of his car, a hand on his lower back",
-      "a_src": "assets/web/photo/nx-ba-drive-after-480.webp"
+      "img_asset_2": "tcm-photo-nx-ba-drive-after-480.webp",
+      "a_alt_2": "The same model that evening, throwing a ball to his son in the backyard"
      }
     },
     "b05": {
@@ -291,7 +295,8 @@
       "b004": "<span class=\"mono ba__t\">WITH NOROLAX · 2:30</span><span class=\"ba__sm\">Worn to bed. A different 2:30.</span>",
       "img_asset": "tcm-photo-nx-ba-night-before-480.webp",
       "a_alt": "Model awake in bed at night, a hand on her lower back",
-      "a_src": "assets/web/photo/nx-ba-night-after-480.webp"
+      "img_asset_2": "tcm-photo-nx-ba-night-after-480.webp",
+      "a_alt_2": "The same model on another night, asleep on her side, a lower back plaster showing"
      }
     }
    },

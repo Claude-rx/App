@@ -132,7 +132,9 @@ function loadSection(type) {
   const schema = JSON.parse(src.match(SCHEMA_RE)[1]);
   return { body: src.replace(SCHEMA_RE, ''), schema };
 }
-const defaults = list => Object.fromEntries((list || []).filter(s => s.id).map(s => [s.id, s.default ?? (s.type === 'checkbox' ? false : '')]));
+// An unset picker is nil in Shopify, so `{% if block.settings.image %}` is false; '' would be true in Liquid and render src="".
+const NIL_TYPES = ['image_picker', 'video', 'product', 'collection', 'page', 'blog', 'article', 'link_list'];
+const defaults = list => Object.fromEntries((list || []).filter(s => s.id).map(s => [s.id, s.default ?? (s.type === 'checkbox' ? false : NIL_TYPES.includes(s.type) ? null : '')]));
 
 async function renderSection(id, type, entry) {
   const { body, schema } = loadSection(type);
