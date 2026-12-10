@@ -55,11 +55,12 @@ Wrap steps 1 to 5 in one `<section class="atf">` with the print frame (2.4 px ci
 ### 8 · Detail the solution mechanism: TCM first `08-solution-mechanism`
 **Slide:** how the solution works, the special features or technology.
 **Zed's order:** this step is **the TCM explanation**, before the product appears. It is the longest, most beautiful step of the page.
-**Build, four parts in one section:**
-- **8a · The secret of the mountains** (walnut band): brush column 祖传, the story in four chapters with cinnabar numeral discs (一 the mountain, 二 the secret that was never written down, 三 the outside way, 四 the recognition), the linocut mountain `assets/print/print-mountain-walnut.svg`, source line.
-- **8b · The saying** (optional, `toggles.saying_band`): 百草皆药 / 人人会医 as a vertical couplet with the seal.
-- **8c · 外治, the outside way: why it works** (paper): headline, four reasons as numbered rows, the analogy set large in Cormorant italic, the pill-versus-plaster diagram (two simple ink figures).
-- **8d · The facts, plainly** (celadon evidence box, mono heading).
+**Build, five parts in one section** (v3, 9 Dec 2026, image-led; 8e added 10 Dec 2026):
+- **8a · The place**: the Miao village photo full width (Illustrative scene), eyebrow THE ROOT SOLUTION · 苗医外治, the headline "The secret they never wrote down." and one line.
+- **8b · How old it is** (indigo band): a five-stop timeline (3,000+ years · 祖传 by memory · 2008 national heritage · 2016 the law · today, with the seal) and the source line.
+- **8c · How the healers did it** (paper): four photos numbered 一 to 四 (know the herbs, grind by hand, cook it down, press it on the ache), tagged Illustrative scene (· Models).
+- **8d · 外治, why the outside way works** (paper-deep): three icons (it goes where the ache is, it stays all day, you feel it working).
+- **8e · The bridge: the hero of the story** (walnut band, **real only**, `toggles.narrator`, Zed 10 Dec 2026): the founder, born in China, a life in America, who went back to Guizhou, found the maker and brought the secret home in a modern plaster. It closes the root solution and hands over to the product. First person, the founder's own facts only (docs/09 narrator rule): never a doctor, never a medical title. Parts: the founder's real portrait (a real photo or a placeholder card, never generated) with name and "Founder of Norolax"; eyebrow THE BRIDGE · 寻根 BACK TO THE ROOTS, the headline "Someone had to carry it across.", one line and the pull quote "I did not change the secret. I changed how you wear it."; an engraved Pacific map (Illustration) with the route from 贵州 Guizhou to the founder's US home (pins are HTML, so the place names stay editable); five stops (China, America, Guizhou, Qiandongnan, home); two dramatization photos of the journey (back view and hands only, tagged Dramatization · Model(s)). Every fact comes from `config.founder` ([brackets] = not confirmed yet). The live build leaves it out until `toggles.narrator` is on; `npm run build:preview` writes `site/preview-founder.html` to review it. On Shopify it is a checkbox plus one setting per fact and a photo picker, and the storefront shows it only once every fact is filled in without brackets and a real photo is chosen (the theme editor shows it as soon as it is switched on).
 
 ### 9 · Clarify why other solutions fall short `09-others-fall-short`
 **Slide:** limitations of other available solutions.
@@ -74,7 +75,7 @@ Wrap steps 1 to 5 in one `<section class="atf">` with the print frame (2.4 px ci
 - **10c · Then and now**: the two-panel comparison (THEN on paper-raised with the dragon's blood engraving; NOW on celadon with the seal).
 - **10d · The secret, revealed: the eleven botanicals**: section title with 古方本草 vertical, the 4-column herb grid (engraving, specimen label, literal meaning), the cooling row (borneol, camphor, menthol), the US-label note. Data: `config/ingredients.json`.
 - **10e · Why only Norolax** (five reasons as rows) and the **honest-limit box** with the red-flag line.
-- Optional narrator block, **real-only** (`toggles.narrator`): a real founder or a real licensed practitioner telling how they found the maker, with disclosure. Never invented.
+- The narrator slot moved to **8e** (Zed, 10 Dec 2026): the founder is the hero who bridges the old way (step 8) and the new plaster (this step). A real licensed practitioner, if one ever agrees, goes in step 12 (`toggles.practitioner`).
 
 ### 11 · Include before and after scenarios `11-before-after`
 **Slide:** visuals or anecdotes that illustrate the transformation.

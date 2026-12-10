@@ -137,7 +137,7 @@ The key visual (reference for step 13, and for ads and the OG image) and the Ele
 | `norolax-eleven-botanicals-plate-1200x1600.jpg` | 215 KB | 1200 × 1600 |
 | `norolax-key-visual-1600x900.jpg` | 241 KB | 1600 × 900 |
 
-## `assets/photo/` (photography, v3: 22 photos)
+## `assets/photo/` (photography, v3: 22 photos; 8e adds 3)
 
 Masters in `assets/photo/src/` (JPEG); `tools/make_photos.py` writes `assets/web/photo/{name}-{240,480,800,1200,1600}.webp`.
 `assets/photo/photos.json` lists each one. **All AI-made** with Kie.ai (GPT Image 2.5), the product shots from the real
@@ -159,6 +159,9 @@ the boxes exist, and if the shipped box differs from the concept.
 | `nx-model-knee` | model | The smaller patch worn on the front of a gardener's knee | yes | 1 to 5, 14 |
 | `nx-model-bedside` | model | Evening: a wife presses the patch onto her husband's lower back | yes | 19 |
 | `nx-herbs-flatlay` | product | Dried Miao herbs on rice paper: notoginseng, teasel root, stretch-sinew grass, vines, cynanchum and dragon's blood resin | no | 10 |
+| `fd-route-map` | illustration | An engraved map of the Pacific: Guizhou's karst mountains on the left, the coast of California on the right, no text (the place names and route are HTML/SVG on top) | no | 8e |
+| `fd-journey` | dramatization | A traveller seen from behind, canvas bag on the shoulder, walks up stone steps into a Miao village at dawn | yes (back view) | 8e |
+| `fd-handover` | dramatization | Hands only: an elder Miao herbalist hands the indigo plaster to younger hands, the old black paste on cloth beside them | yes (hands) | 8e |
 | `ch-village` | scene | A Miao village of dark wooden stilt houses below karst peaks and rice terraces in morning mist (no people) | no | 8, 17 |
 | `ch-elder` | scene | An elderly Miao herbalist shows a root to a young apprentice beside trays of drying herbs (models) | yes | 8 |
 | `ch-grind` | scene | Weathered hands roll an iron boat grinder over bark and roots (hands only) | no | 8 |

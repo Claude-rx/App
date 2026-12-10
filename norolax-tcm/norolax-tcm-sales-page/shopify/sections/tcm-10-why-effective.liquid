@@ -134,10 +134,7 @@
 <p>{{ section.settings.t_f0b1a66 }}</p>
 </aside>
 </div>
-    {% if section.settings.show_narrator %}
-    <div class="wrap"><figure class="narrator"><blockquote><p>{{ section.settings.t_396c6c8 }}</p></blockquote></figure></div>
-    {% endif %}
-  </div>
+</div>
 </section>
 
 {% schema %}
@@ -146,12 +143,6 @@
  "tag": "div",
  "class": "tcm-section",
  "settings": [
-  {
-   "type": "checkbox",
-   "id": "show_narrator",
-   "label": "Show: narrator (real only)",
-   "default": false
-  },
   {
    "type": "header",
    "content": "Copy (docs/03, word for word)"
@@ -383,12 +374,6 @@
    "id": "t_f0b1a66",
    "label": "Relief is temporary. This plaster will not change yo…",
    "default": "Relief is temporary. This plaster will not change your spine, your discs or your nerves. If you have weakness in a leg, numbness around the groin, or any change in bladder or bowel control, do not wait: see a doctor today."
-  },
-  {
-   "type": "text",
-   "id": "t_396c6c8",
-   "label": "[The real narrator's own words, name, credentials an…",
-   "default": "[The real narrator's own words, name, credentials and disclosure go here.]"
   }
  ],
  "blocks": [

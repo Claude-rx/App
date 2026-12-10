@@ -1,6 +1,7 @@
 <!-- 8 · Detail the solution mechanism: Traditional Chinese Medicine FIRST (the product appears in step 10).
      A photo story: the place, how old it is, the healers at work, why the outside way works. The people pictured are
-     models in illustrative scenes (labelled on every photo): never named, never quoted (docs/09 narrator rule). -->
+     models in illustrative scenes (labelled on every photo): never named, never quoted (docs/09 narrator rule).
+     8e closes the step with the hero: the founder who carried the secret across (Zed, 10 Dec 2026). It is real-only. -->
 <section class="solution" data-section="08-solution-mechanism" id="secret">
 
   <!-- 8a · the place -->
@@ -71,4 +72,48 @@
       </ul>
     </div>
   </div>
+
+  <!-- 8e · THE BRIDGE: the hero of the story is the founder, who carried the secret from Guizhou to America (Zed, 10 Dec
+       2026). Real only (docs/09 narrator rule, toggles.narrator): every fact comes from config.founder and is the founder's
+       own, confirmed by them; brackets mean "not confirmed yet". The founder's portrait is a real photo or nothing, never
+       generated. The two photos are dramatizations with models (back view, hands), labelled as such. -->
+  <template data-toggle="narrator">
+  <div class="band band--walnut bridge" id="founder" data-stepmark="8 · The hero: the founder's journey">
+    <div class="wrap">
+      <div class="bridge__top">
+        <figure class="bridge__me">
+          {{#founder.founder_photo}}<img src="{{founder.founder_photo}}" alt="The founder of Norolax" width="800" height="1000" loading="lazy" decoding="async">{{/founder.founder_photo}}{{^founder.founder_photo}}<div class="bridge__empty"><img src="assets/brand/logo/norolax-seal.svg" alt="" width="56" height="56" loading="lazy"><span class="mono">Real photo of the founder</span></div>{{/founder.founder_photo}}
+          <figcaption><b>{founder_name}</b><span class="mono">Founder of Norolax</span></figcaption>
+        </figure>
+        <div class="bridge__intro">
+          <p class="eyebrow">THE BRIDGE · <span lang="zh-Hans">寻根</span> BACK TO THE ROOTS</p>
+          <h3 class="h2">Someone had to carry it across.</h3>
+          <p class="lede">I was born in China and built my life in America. This is how the old secret came home with me.</p>
+          <blockquote class="bridge__q"><p>"I did not change the secret. I changed how you wear it."</p></blockquote>
+        </div>
+      </div>
+
+      <figure class="bridge__map">
+        <img src="assets/web/photo/fd-route-map-1600.webp" srcset="assets/web/photo/fd-route-map-800.webp 800w, assets/web/photo/fd-route-map-1200.webp 1200w, assets/web/photo/fd-route-map-1600.webp 1600w" sizes="(min-width: 1280px) 1200px, 100vw" alt="An engraved map of the Pacific: the mountains of Guizhou, China, on the left, the coast of California on the right, and the route between them" width="1600" height="686" loading="lazy" decoding="async">
+        <svg class="bridge__route" viewBox="0 0 1000 429" preserveAspectRatio="none" aria-hidden="true"><path d="M96 211C300 30 660 25 864 191"/></svg>
+        <span class="bridge__pin bridge__pin--cn"><i></i><span class="bridge__lab"><b lang="zh-Hans">贵州</b> GUIZHOU</span></span>
+        <span class="bridge__pin bridge__pin--us"><i></i><span class="bridge__lab">{founder_home_short}</span></span>
+        <span class="ph__tag">Illustration</span>
+      </figure>
+
+      <ol class="bridge__steps">
+        <li><span class="mono">01 · CHINA</span><p>Born in {founder_origin}.</p></li>
+        <li><span class="mono">02 · AMERICA</span><p>A life in {founder_home}, where a sore back meant another bottle of pills.</p></li>
+        <li><span class="mono">03 · GUIZHOU</span><p>Back to the Miao mountains, to find the old way.</p></li>
+        <li><span class="mono">04 · QIANDONGNAN</span><p>A maker who still keeps the eleven botanicals whole.</p></li>
+        <li><span class="mono">05 · HOME</span><p>The old secret, in a plaster you peel, press and wear for a day.</p></li>
+      </ol>
+
+      <div class="bridge__pics">
+        <figure class="ph"><img src="assets/web/photo/fd-journey-800.webp" srcset="assets/web/photo/fd-journey-480.webp 480w, assets/web/photo/fd-journey-800.webp 800w, assets/web/photo/fd-journey-1200.webp 1200w" sizes="(min-width: 1024px) 590px, 100vw" alt="Dramatization with a model seen from behind: a traveller with a canvas bag walks up stone steps into a Miao village at dawn" width="800" height="531" loading="lazy" decoding="async"><span class="ph__tag">Dramatization · Model</span><figcaption>Back to the mountains.</figcaption></figure>
+        <figure class="ph"><img src="assets/web/photo/fd-handover-800.webp" srcset="assets/web/photo/fd-handover-480.webp 480w, assets/web/photo/fd-handover-800.webp 800w, assets/web/photo/fd-handover-1200.webp 1200w" sizes="(min-width: 1024px) 590px, 100vw" alt="Dramatization with models, hands only: an elder Miao herbalist hands a Norolax plaster to younger hands, the old black paste beside them" width="800" height="531" loading="lazy" decoding="async"><span class="ph__tag">Dramatization · Models</span><figcaption>The old way, handed to the new.</figcaption></figure>
+      </div>
+    </div>
+  </div>
+  </template>
 </section>

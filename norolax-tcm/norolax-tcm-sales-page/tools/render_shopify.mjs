@@ -12,6 +12,8 @@
 //   --scarcity live_inventory  step 17 mode (off | live_inventory | batch_restock)
 //   --inventory 42             inventory of the first available variant
 //   --prices 1299.95,2399.95,3299.95   override the pack prices (long prices, to test the pack cards never overlap)
+//   --design-mode              render as the theme editor does (request.design_mode is true)
+//   --founder-real             step 8e's founder fields hold test facts without brackets, and a photo is chosen
 //
 // The mock product mirrors the live one: options Patch style (config offer.styles) x Pack (config offer.packs), the
 // variants in Shopify's order (style 1's packs, then style 2's). Ids: 50000000000 + 100 x (style - 1) + boxes.
@@ -41,6 +43,10 @@ const SCARCITY = opt('--scarcity', null);
 const INVENTORY = parseInt(opt('--inventory', '120'), 10);
 const PRICES = opt('--prices', null)?.split(',');
 const SINGLE = args.includes('--single-style');
+const DESIGN_MODE = args.includes('--design-mode');
+const FOUNDER_REAL = args.includes('--founder-real');
+const FOUNDER_TEST = { opt_founder_name: 'Test Founder', opt_founder_origin: 'Testtown, China', opt_founder_home: 'Testville, California',
+  opt_founder_home_short: 'TESTVILLE', founder_photo: { src: '../assets/tcm-photo-fd-journey-800.webp', width: 800, height: 531, alt: '' } };
 const STYLE_PRICES = Object.fromEntries(args.flatMap((a, i) => a === '--style-prices' ? [args[i + 1].split('=')] : [])
   .map(([id, list]) => [id, list.split(',')]));
 
@@ -111,6 +117,7 @@ async function renderSection(id, type, entry) {
   if (TOGGLES_ON) {
     for (const s of schema.settings) if (s.type === 'checkbox' && s.id.startsWith('show_')) settings[s.id] = true;
   }
+  if (FOUNDER_REAL) for (const [k, v] of Object.entries(FOUNDER_TEST)) if (k in settings) settings[k] = v;
   const blockDefs = Object.fromEntries((schema.blocks || []).map(b => [b.type, b]));
   const blocks = (entry.block_order || []).map(bid => {
     const b = entry.blocks[bid];
@@ -123,7 +130,7 @@ async function renderSection(id, type, entry) {
 
 const ctx = extra => ({
   product, routes, shop: { name: 'Norolax', enabled_payment_types: ['visa', 'master', 'american_express', 'paypal', 'apple_pay', 'google_pay'] },
-  request: { locale: { iso_code: 'en' } },
+  request: { locale: { iso_code: 'en' }, design_mode: DESIGN_MODE },
   page_title: CFG.seo.title, page_description: CFG.seo.description, canonical_url: `https://norolax.com${product.url}`,
   content_for_header: '', ...extra,
 });

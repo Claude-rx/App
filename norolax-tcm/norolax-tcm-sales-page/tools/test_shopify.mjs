@@ -14,8 +14,10 @@
 //              the same place with the same height at 390 and 1440 px.
 //   Commerce   prices, per-day figures and struck single-box prices come from the variants; the cart posts the
 //              chosen variant id; the no-JS form posts the default variant; a sold-out pack cannot be chosen.
-//   Toggles    with every real-only setting on, each hidden line renders (cutoff, gift, verify lines, narrator,
+//   Toggles    with every real-only setting on, each hidden line renders (cutoff, gift, verify lines,
 //              scarcity modes); live inventory shows only under the threshold.
+//   Founder    step 8e stays off the storefront until it is switched on AND every founder fact is filled in without
+//              [brackets] AND a real photo is chosen; the theme editor shows it as soon as it is switched on.
 //   Media      the kit photos lead until the setting asks for product images; then the product's images show, and
 //              any image whose alt text says Model carries the Model tag.
 //   Payment    step 5 shows the store's own enabled payment icons (shop.enabled_payment_types), one per method.
@@ -328,6 +330,62 @@ test('toggles: every real-only line renders when switched on', async () => {
   assert.ok(steps.includes('18-reviews'), 'step 18 did not render');
   const html = fs.readFileSync(path.join(SHOP, '_preview', 'toggles.html'), 'utf8');
   assert.ok(!/Liquid error/i.test(html), 'Liquid error in the toggles render');
+  await close(p);
+});
+
+const founderOf = html => {
+  const m = html.match(/<div class="band band--walnut bridge"[^>]*\bid="founder"[\s\S]*?<div class="bridge__pics">[\s\S]*?<\/div>\s*<\/div>\s*<\/div>/);
+  return m ? m[0] : '';
+};
+test('founder: 8e stays off the storefront by default, and while a fact has [brackets] or no photo is chosen', () => {
+  render('founder-off.html');
+  const plain = fs.readFileSync(path.join(SHOP, '_preview', 'founder-off.html'), 'utf8');
+  assert.equal(founderOf(plain), '', 'the founder chapter rendered with the switch off');
+  render('founder-brackets.html', '--toggles-on');
+  assert.equal(founderOf(fs.readFileSync(path.join(SHOP, '_preview', 'founder-brackets.html'), 'utf8')), '',
+    'the founder chapter rendered on the storefront with [bracketed] facts and no photo');
+  const s = schemaOf('tcm-08-solution-mechanism.liquid');
+  const ids = s.settings.map(x => x.id);
+  for (const k of ['show_narrator', 'opt_founder_name', 'opt_founder_origin', 'opt_founder_home', 'opt_founder_home_short', 'founder_photo'])
+    assert.ok(ids.includes(k), `setting ${k} missing`);
+  assert.equal(s.settings.find(x => x.id === 'founder_photo').type, 'image_picker');
+  assert.equal(s.settings.find(x => x.id === 'show_narrator').default, false);
+  for (const k of ['opt_founder_name', 'opt_founder_origin', 'opt_founder_home', 'opt_founder_home_short'])
+    assert.match(s.settings.find(x => x.id === k).default, /\[/, `${k} default should be a [bracketed] placeholder`);
+});
+
+test('founder: the theme editor shows 8e to fill in; with real facts and a photo it renders at the end of step 8', async () => {
+  render('founder-editor.html', '--toggles-on', '--design-mode');
+  const ed = founderOf(fs.readFileSync(path.join(SHOP, '_preview', 'founder-editor.html'), 'utf8'));
+  assert.ok(ed, 'the theme editor did not show the founder chapter');
+  assert.match(ed, /bridge__empty/, 'no photo placeholder in the editor view');
+  render('founder-real.html', '--toggles-on', '--founder-real');
+  const html = fs.readFileSync(path.join(SHOP, '_preview', 'founder-real.html'), 'utf8');
+  assert.ok(!/Liquid error/i.test(html), 'Liquid error in the founder render');
+  const ch = founderOf(html);
+  assert.ok(ch, 'the founder chapter did not render with real facts and a photo');
+  assert.ok(!ch.includes('['), 'a bracket shows in the founder chapter');
+  assert.ok(!/bridge__empty/.test(ch), 'the placeholder shows although a photo is chosen');
+  const p = await open('shopify/_preview/founder-real.html', 1440, 900);
+  const info = await p.evaluate(() => {
+    const f = document.querySelector('#founder');
+    const s8 = document.querySelector('[data-section="08-solution-mechanism"]');
+    const next = s8.nextElementSibling ? s8.nextElementSibling.querySelector('[data-section]') || s8.nextElementSibling : null;
+    return { inside: s8.contains(f), last: s8.lastElementChild === f, text: f.innerText,
+      photo: f.querySelector('.bridge__me img')?.getAttribute('alt'), pins: f.querySelectorAll('.bridge__pin').length,
+      steps: f.querySelectorAll('.bridge__steps li').length, tags: [...f.querySelectorAll('.ph__tag')].map(t => t.textContent.trim()),
+      after: document.querySelector('[data-section="09-others-fall-short"]').getBoundingClientRect().top > f.getBoundingClientRect().bottom - 1 };
+  });
+  assert.deepEqual(p.errors, []);
+  assert.ok(info.inside && info.last, 'the founder chapter is not the last part of step 8');
+  assert.ok(info.after, 'step 9 does not follow the founder chapter');
+  assert.equal(info.photo, 'The founder of Norolax');
+  assert.equal(info.pins, 2);
+  assert.equal(info.steps, 5);
+  assert.deepEqual(info.tags, ['Illustration', 'Dramatization · Model', 'Dramatization · Models']);
+  for (const t of ['Test Founder', 'Born in Testtown, China.', 'A life in Testville, California', 'TESTVILLE'])
+    assert.ok(info.text.includes(t), `"${t}" missing from the founder chapter`);
+  assert.ok(!/[\u2013\u2014]/.test(info.text), 'a dash in the founder chapter');
   await close(p);
 });
 

@@ -102,6 +102,14 @@
     "company_name": "COLTRADE HONGKONG LIMITED",
     "company_address": "Room 507B, 5/F, Mirror Tower, 61 Mody Road, Tsim Sha Tsui, Kowloon, Hong Kong"
   },
+  "founder": {
+    "_rule": "Real only (docs/09 narrator rule). The founder chapter (step 8e) is the story's hero: born in China, a life in America, back to Guizhou, found the maker, brought it home. Every value here is the founder's real fact, confirmed by them; brackets mean not confirmed yet. The chapter renders only when toggles.narrator is true, and Shopify also keeps it hidden while the name still has a bracket. The portrait is a real photo (path under assets/) or empty, never generated.",
+    "founder_name": "[Founder's name]",
+    "founder_origin": "[hometown], China",
+    "founder_home": "[city], California",
+    "founder_home_short": "[CALIFORNIA]",
+    "founder_photo": ""
+  },
   "cta": {
     "_rule": "Only two CTAs: the buy-box Add to cart and the sticky bar (scrolls to the buy box, hides while Add to cart is visible).",
     "add_to_cart_label": "Add to cart · {selected_price}",

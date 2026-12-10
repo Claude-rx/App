@@ -1,13 +1,13 @@
 # BUILD.md · how this page is built, tested and shipped
 
 The kit (CLAUDE.md, docs/01 to 12) says **what** the page is. This file says **how** the build works, what the tests
-cover, and the exact Shopify state. Last updated 10 Dec 2026 (v3 uploaded and checked on the theme).
+cover, and the exact Shopify state. Last updated 10 Dec 2026 (step 8e, the founder chapter, added; v3 on the theme).
 
 ## Quick start
 
 ```bash
 npm install            # liquidjs + axe-core (Playwright and Chromium are already on the machine)
-npm run check          # build → QA → copy deck check → 28 prototype tests → port → 24 theme tests → screenshots
+npm run check          # build (+ the 8e review build) → QA → copy deck check → 29 prototype tests → port → 26 theme tests → screenshots
 ```
 
 Open `site/index.html` in a browser for the prototype. `shots/` holds the screenshots (gitignored).
@@ -35,15 +35,15 @@ assets/photo/src/*.jpg ─► tools/make_photos.py ─► assets/web/photo/*.web
 
 | Tool | npm | What it does |
 | --- | --- | --- |
-| `tools/build_sections.py` | `build` | Assembles `site/index.html` from `site/sections/` with a small mustache subset (`{key}` from the flattened config, `{{#list}}…{{/list}}` loops for packs, styles, herbs, ingredients). Toggled-off sections are left out, not hidden. Writes the public `NX_CONFIG` (packs, styles, prices, toggles) |
+| `tools/build_sections.py` | `build` | Assembles `site/index.html` from `site/sections/` with a small mustache subset (`{key}` from the flattened config, `{{#list}}…{{/list}}` loops for packs, styles, herbs, ingredients). Toggled-off sections are left out, not hidden. Writes the public `NX_CONFIG` (packs, styles, prices, toggles). `--on narrator --out site/preview-founder.html` (`npm run build:preview`) switches a real-only toggle on for a review build only; it refuses to write `site/index.html` |
 | `tools/export_copy.py` | `copy`, `copy:check` | Writes `docs/03-copy.md` from the section files in page order: every heading, line, button, caption, table cell, FAQ answer and image alt, under the 20 step titles, with real-only and [VERIFY] blocks marked by their toggle. `--check` exits 1 when the deck is out of date (part of `npm run check`) |
 | `tools/qa_check.py` | `qa` | Structure (20 steps in order, `data-section` ids), the two-CTA rule, banned words and claims (docs/08), the red-flag line in 10, 14 and 19, no em or en dashes, alt text, tokens only. Must report 0 errors |
-| `tools/test_page.mjs` | `test` | 28 Playwright tests on the prototype: build and toggles, structure and the two CTAs, pack and style sync between steps 5 and 16, cart (prototype and Shopify), sticky bar per width, gallery (thumbnails, and the peel, press, wear frames: loaded after the page, never with reduced motion), FAQ, keyboard and focus, links, no horizontal scroll 360 to 1920, steps 1 to 5 above the fold, body text size (ledes and FAQ answers), rendered-text compliance, asset loading and first-screen weight (below-the-fold images Chrome fetches early are reported apart), axe WCAG 2.1 AA |
+| `tools/test_page.mjs` | `test` | 29 Playwright tests on the prototype: build and toggles, the founder chapter (absent from the live build; in the review build the last part of step 8, every photo tagged, no medical title, no dashes), structure and the two CTAs, pack and style sync between steps 5 and 16, cart (prototype and Shopify), sticky bar per width, gallery (thumbnails, and the peel, press, wear frames: loaded after the page, never with reduced motion), FAQ, keyboard and focus, links, no horizontal scroll 360 to 1920, steps 1 to 5 above the fold, body text size (ledes and FAQ answers), rendered-text compliance, asset loading and first-screen weight (below-the-fold images Chrome fetches early are reported apart), axe WCAG 2.1 AA |
 | `tools/shoot.mjs` | `shoot` | Full-page screenshots at 360, 390, 768, 1024 and 1440 into `shots/`, with an overflow and failed-request report. Served over local HTTP by `tools/serve.mjs`, so fonts load as online |
 | `tools/shoot_sections.mjs` | | Review aid: the first screen as a visitor sees it, then one screenshot per step |
 | `tools/port_shopify.py` | `port` | Ports the prototype to Shopify: `sections/tcm-NN-id.liquid` with `{% schema %}` (every copy line editable, defaults = docs/03), snippets (packs, styles, per-day, gallery), `layout/theme.tcm.liquid`, `templates/product.tcm.json`, `assets/tcm-page.css`, `assets/tcm-page.js`, `tcm-`-prefixed images and fonts, and `shopify-manifest.json`. A section's copy line gets an id from its own text (`t_` + 7 hex of SHA-1), so a re-port never moves text Zed edited in the theme editor onto another line; block fields stay positional slots (`b001`…) |
-| `tools/render_shopify.mjs` | `render:shopify` | Renders the port with LiquidJS against a mock that mirrors the real product (2 styles × 3 book boxes, variant metafields). Flags: `--single-style`, `--style-prices id=a,b,c`, `--unavailable style:3-box`, `--images-only`, `--prices`. Output in `shopify/_preview/` (gitignored) |
-| `tools/test_shopify.mjs` | `test:shopify` | 24 tests on the rendered theme: schema validity (incl. the 50-character label limit), stable copy ids, template order, every Liquid file parses, compliant defaults, text and layout parity with the prototype, prices from the variants, cart and no-JS form, sold-out packs, the style switch (re-pointing, one-option product, sticky title), toggles, live scarcity, gallery source and the Model tag, payment icons from the store's enabled methods, no card overlap and no horizontal scroll 360 to 1920, axe WCAG 2.1 AA |
+| `tools/render_shopify.mjs` | `render:shopify` | Renders the port with LiquidJS against a mock that mirrors the real product (2 styles × 3 book boxes, variant metafields). Flags: `--single-style`, `--style-prices id=a,b,c`, `--unavailable style:3-box`, `--images-only`, `--prices`, `--design-mode` (as the theme editor), `--founder-real` (8e's facts filled in, a photo chosen). Output in `shopify/_preview/` (gitignored) |
+| `tools/test_shopify.mjs` | `test:shopify` | 26 tests on the rendered theme: the founder chapter's guard (off by default, off while a fact has [brackets] or no photo is chosen, shown in the theme editor, in place at the end of step 8 with real facts), schema validity (incl. the 50-character label limit), stable copy ids, template order, every Liquid file parses, compliant defaults, text and layout parity with the prototype, prices from the variants, cart and no-JS form, sold-out packs, the style switch (re-pointing, one-option product, sticky title), toggles, live scarcity, gallery source and the Model tag, payment icons from the store's enabled methods, no card overlap and no horizontal scroll 360 to 1920, axe WCAG 2.1 AA |
 | `tools/make_photos.py` | | Turns the product photography masters in `assets/photo/src/` into WebP at 240, 480, 800, 1200 and 1600 px with per-width quality (thumbnails lighter). `assets/photo/photos.json` lists each photo and whether it shows a person (Model label). Needs Pillow |
 | `tools/make_fonts.py` | | Self-hosts the fonts as WOFF2; Chinese fonts subset to the glyphs the copy uses |
 | `tools/make_web_assets.py` | | Turns the engraving and hero masters into transparent, single-ink WebP at web sizes (needs Pillow) |
@@ -54,8 +54,8 @@ assets/photo/src/*.jpg ─► tools/make_photos.py ─► assets/web/photo/*.web
 | Check | Result |
 | --- | --- |
 | `qa_check.py` | 0 errors |
-| Prototype tests | 28 / 28 pass |
-| Theme tests | 24 / 24 pass |
+| Prototype tests | 29 / 29 pass |
+| Theme tests | 26 / 26 pass |
 | Lighthouse (prototype, served over HTTP) | v1: Performance 96 mobile, 99 desktop; Accessibility, Best practices, SEO 100. Not re-run since (photos added in v2 and v3) |
 | First screen on a phone (2x) | v3: 750 KB over 21 files, fonts included (budget 800, checked by `test_page`); plus 100 KB of below-the-fold images Chrome fetches early. The hero preload now comes from `#gal-img` itself (v2 kept preloading the old hero) |
 | Real storefront (unpublished theme preview) | v3, 10 Dec 2026: HTTP 200 at 390 and 1440, 19 of 19 visible sections, 0 Liquid errors, 54 of 54 images loaded after a full scroll, no failed `tcm-` request, the peel, press, wear loop running (`is-ready`), no horizontal scroll. The two console errors are Shopify's own (the shop.app frame policy and a 403 outside `tcm-` files) |

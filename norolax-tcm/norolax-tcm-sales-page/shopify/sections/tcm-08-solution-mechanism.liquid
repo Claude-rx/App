@@ -3,6 +3,26 @@
   assign tcm_v2 = product.variants[1] | default: product.selected_or_first_available_variant
   assign tcm_inv = product.selected_or_first_available_variant.inventory_quantity | default: 0
 -%}
+{%- liquid
+  assign tcm_founder_ok = section.settings.show_narrator
+  unless request.design_mode
+    if section.settings.opt_founder_name == blank or section.settings.opt_founder_name contains '['
+      assign tcm_founder_ok = false
+    endif
+    if section.settings.opt_founder_origin == blank or section.settings.opt_founder_origin contains '['
+      assign tcm_founder_ok = false
+    endif
+    if section.settings.opt_founder_home == blank or section.settings.opt_founder_home contains '['
+      assign tcm_founder_ok = false
+    endif
+    if section.settings.opt_founder_home_short == blank or section.settings.opt_founder_home_short contains '['
+      assign tcm_founder_ok = false
+    endif
+    if section.settings.founder_photo == blank
+      assign tcm_founder_ok = false
+    endif
+  endunless
+-%}
 
 <section class="solution" data-section="08-solution-mechanism" id="secret">
 <div class="place">
@@ -66,6 +86,44 @@
 </ul>
 </div>
 </div>
+
+  
+  {% if tcm_founder_ok %}
+  <div class="band band--walnut bridge" data-stepmark="8 · The hero: the founder's journey" id="founder">
+<div class="wrap">
+<div class="bridge__top">
+<figure class="bridge__me">
+          {% if section.settings.founder_photo != blank %}{{ section.settings.founder_photo | image_url: width: 1000 | image_tag: loading: 'lazy', widths: '400, 700, 1000', sizes: '(min-width: 768px) 420px, 100vw', alt: 'The founder of Norolax' }}{% else %}<div class="bridge__empty"><img alt="" height="56" loading="lazy" src="{{ 'tcm-logo-norolax-seal.svg' | asset_url }}" width="56"/><span class="mono">{{ section.settings.t_40b81fc }}</span></div>{% endif %}
+          <figcaption><b>{{ section.settings.opt_founder_name }}</b><span class="mono">{{ section.settings.t_bc2e745 }}</span></figcaption>
+</figure>
+<div class="bridge__intro">
+<p class="eyebrow">{{ section.settings.t_cfef299 }}</p>
+<h3 class="h2">{{ section.settings.t_0c944b4 }}</h3>
+<p class="lede">{{ section.settings.t_4830489 }}</p>
+<blockquote class="bridge__q"><p>{{ section.settings.t_131e772 }}</p></blockquote>
+</div>
+</div>
+<figure class="bridge__map">
+<img alt="An engraved map of the Pacific: the mountains of Guizhou, China, on the left, the coast of California on the right, and the route between them" decoding="async" height="686" loading="lazy" sizes="(min-width: 1280px) 1200px, 100vw" src="{{ 'tcm-photo-fd-route-map-1600.webp' | asset_url }}" srcset="{{ 'tcm-photo-fd-route-map-800.webp' | asset_url }} 800w, {{ 'tcm-photo-fd-route-map-1200.webp' | asset_url }} 1200w, {{ 'tcm-photo-fd-route-map-1600.webp' | asset_url }} 1600w" width="1600"/>
+<svg aria-hidden="true" class="bridge__route" preserveAspectRatio="none" viewBox="0 0 1000 429"><path d="M96 211C300 30 660 25 864 191"></path></svg>
+<span class="bridge__pin bridge__pin--cn"><i></i><span class="bridge__lab"><b lang="zh-Hans">贵州</b> {{ section.settings.t_830ad7d }}</span></span>
+<span class="bridge__pin bridge__pin--us"><i></i><span class="bridge__lab">{{ section.settings.opt_founder_home_short }}</span></span>
+<span class="ph__tag">{{ section.settings.t_df33417 }}</span>
+</figure>
+<ol class="bridge__steps">
+<li><span class="mono">{{ section.settings.t_22b0db5 }}</span><p>{{ section.settings.t_a214203 }} {{ section.settings.opt_founder_origin }}.</p></li>
+<li><span class="mono">{{ section.settings.t_d1ecd15 }}</span><p>{{ section.settings.t_d51fa3f }} {{ section.settings.opt_founder_home }}{{ section.settings.t_3f9564e }}</p></li>
+<li><span class="mono">{{ section.settings.t_c80497c }}</span><p>{{ section.settings.t_57fbaf3 }}</p></li>
+<li><span class="mono">{{ section.settings.t_84f9b63 }}</span><p>{{ section.settings.t_86221a1 }}</p></li>
+<li><span class="mono">{{ section.settings.t_f5ba536 }}</span><p>{{ section.settings.t_89be0e6 }}</p></li>
+</ol>
+<div class="bridge__pics">
+<figure class="ph"><img alt="Dramatization with a model seen from behind: a traveller with a canvas bag walks up stone steps into a Miao village at dawn" decoding="async" height="531" loading="lazy" sizes="(min-width: 1024px) 590px, 100vw" src="{{ 'tcm-photo-fd-journey-800.webp' | asset_url }}" srcset="{{ 'tcm-photo-fd-journey-480.webp' | asset_url }} 480w, {{ 'tcm-photo-fd-journey-800.webp' | asset_url }} 800w, {{ 'tcm-photo-fd-journey-1200.webp' | asset_url }} 1200w" width="800"/><span class="ph__tag">{{ section.settings.t_0d12f40 }}</span><figcaption>{{ section.settings.t_cb85af3 }}</figcaption></figure>
+<figure class="ph"><img alt="Dramatization with models, hands only: an elder Miao herbalist hands a Norolax plaster to younger hands, the old black paste beside them" decoding="async" height="531" loading="lazy" sizes="(min-width: 1024px) 590px, 100vw" src="{{ 'tcm-photo-fd-handover-800.webp' | asset_url }}" srcset="{{ 'tcm-photo-fd-handover-480.webp' | asset_url }} 480w, {{ 'tcm-photo-fd-handover-800.webp' | asset_url }} 800w, {{ 'tcm-photo-fd-handover-1200.webp' | asset_url }} 1200w" width="800"/><span class="ph__tag">{{ section.settings.t_ca2baa3 }}</span><figcaption>{{ section.settings.t_6a69f5d }}</figcaption></figure>
+</div>
+</div>
+</div>
+  {% endif %}
 </section>
 
 {% schema %}
@@ -74,6 +132,47 @@
  "tag": "div",
  "class": "tcm-section",
  "settings": [
+  {
+   "type": "checkbox",
+   "id": "show_narrator",
+   "label": "Show 8e: the founder chapter (real only)",
+   "default": false,
+   "info": "The store shows it only once every founder field below is filled in without [brackets] and a real photo is chosen. The theme editor shows it as soon as this is on, so it can be filled in."
+  },
+  {
+   "type": "header",
+   "content": "8e · The founder (real facts only)",
+   "info": "Each fact is the founder's own, confirmed by them. [Brackets] mean not confirmed yet."
+  },
+  {
+   "type": "text",
+   "id": "opt_founder_name",
+   "label": "Founder's name (as they sign it)",
+   "default": "[Founder's name]"
+  },
+  {
+   "type": "text",
+   "id": "opt_founder_origin",
+   "label": "Born in (hometown, China)",
+   "default": "[hometown], China"
+  },
+  {
+   "type": "text",
+   "id": "opt_founder_home",
+   "label": "Lives in (city, state)",
+   "default": "[city], California"
+  },
+  {
+   "type": "text",
+   "id": "opt_founder_home_short",
+   "label": "Map pin (state or city, capitals)",
+   "default": "[CALIFORNIA]"
+  },
+  {
+   "type": "image_picker",
+   "id": "founder_photo",
+   "label": "Founder's photo (a real photo, never generated)"
+  },
   {
    "type": "header",
    "content": "Copy (docs/03, word for word)"
@@ -287,6 +386,144 @@
    "id": "t_c75a0dd",
    "label": "The cool of menthol first, then the warmth of campho…",
    "default": "The cool of menthol first, then the warmth of camphor."
+  },
+  {
+   "type": "text",
+   "id": "t_40b81fc",
+   "label": "Real photo of the founder",
+   "default": "Real photo of the founder"
+  },
+  {
+   "type": "text",
+   "id": "t_bc2e745",
+   "label": "Founder of Norolax",
+   "default": "Founder of Norolax"
+  },
+  {
+   "type": "html",
+   "id": "t_cfef299",
+   "label": "THE BRIDGE · 寻根 BACK TO THE ROOTS",
+   "default": "THE BRIDGE · <span lang=\"zh-Hans\">寻根</span> BACK TO THE ROOTS"
+  },
+  {
+   "type": "text",
+   "id": "t_0c944b4",
+   "label": "Someone had to carry it across.",
+   "default": "Someone had to carry it across."
+  },
+  {
+   "type": "text",
+   "id": "t_4830489",
+   "label": "I was born in China and built my life in America. Th…",
+   "default": "I was born in China and built my life in America. This is how the old secret came home with me."
+  },
+  {
+   "type": "text",
+   "id": "t_131e772",
+   "label": "\"I did not change the secret. I changed how you wear…",
+   "default": "\"I did not change the secret. I changed how you wear it.\""
+  },
+  {
+   "type": "text",
+   "id": "t_830ad7d",
+   "label": "GUIZHOU",
+   "default": "GUIZHOU"
+  },
+  {
+   "type": "text",
+   "id": "t_df33417",
+   "label": "Illustration",
+   "default": "Illustration"
+  },
+  {
+   "type": "text",
+   "id": "t_22b0db5",
+   "label": "01 · CHINA",
+   "default": "01 · CHINA"
+  },
+  {
+   "type": "text",
+   "id": "t_a214203",
+   "label": "Born in",
+   "default": "Born in"
+  },
+  {
+   "type": "text",
+   "id": "t_d1ecd15",
+   "label": "02 · AMERICA",
+   "default": "02 · AMERICA"
+  },
+  {
+   "type": "text",
+   "id": "t_d51fa3f",
+   "label": "A life in",
+   "default": "A life in"
+  },
+  {
+   "type": "text",
+   "id": "t_3f9564e",
+   "label": ", where a sore back meant another bottle of pills.",
+   "default": ", where a sore back meant another bottle of pills."
+  },
+  {
+   "type": "text",
+   "id": "t_c80497c",
+   "label": "03 · GUIZHOU",
+   "default": "03 · GUIZHOU"
+  },
+  {
+   "type": "text",
+   "id": "t_57fbaf3",
+   "label": "Back to the Miao mountains, to find the old way.",
+   "default": "Back to the Miao mountains, to find the old way."
+  },
+  {
+   "type": "text",
+   "id": "t_84f9b63",
+   "label": "04 · QIANDONGNAN",
+   "default": "04 · QIANDONGNAN"
+  },
+  {
+   "type": "text",
+   "id": "t_86221a1",
+   "label": "A maker who still keeps the eleven botanicals whole.",
+   "default": "A maker who still keeps the eleven botanicals whole."
+  },
+  {
+   "type": "text",
+   "id": "t_f5ba536",
+   "label": "05 · HOME",
+   "default": "05 · HOME"
+  },
+  {
+   "type": "text",
+   "id": "t_89be0e6",
+   "label": "The old secret, in a plaster you peel, press and wea…",
+   "default": "The old secret, in a plaster you peel, press and wear for a day."
+  },
+  {
+   "type": "text",
+   "id": "t_0d12f40",
+   "label": "Dramatization · Model",
+   "default": "Dramatization · Model"
+  },
+  {
+   "type": "text",
+   "id": "t_cb85af3",
+   "label": "Back to the mountains.",
+   "default": "Back to the mountains."
+  },
+  {
+   "type": "text",
+   "id": "t_ca2baa3",
+   "label": "Dramatization · Models",
+   "default": "Dramatization · Models"
+  },
+  {
+   "type": "text",
+   "id": "t_6a69f5d",
+   "label": "The old way, handed to the new.",
+   "default": "The old way, handed to the new."
   }
  ]
 }

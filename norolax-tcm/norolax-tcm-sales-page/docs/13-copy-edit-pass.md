@@ -5,6 +5,32 @@ two patch styles × 1, 2 or 3 book boxes of 10). Method: the Seven Sweeps (clari
 specificity, emotion, zero risk), then an expert panel. Rules kept: no new claims, no em or en dashes, compliance per
 docs/08, the voice of docs/04.
 
+## Step 8e, the founder as the hero (10 Dec 2026)
+
+Zed: "After the root solution, we need to introduce the hero… originally from China but living in California… back to
+discover the secret… the bridge between the old way and the new mechanism of the patch… make him the hero of the
+story." Zed first asked for a doctor; an invented doctor is a fake endorsement (docs/08, docs/09), so Claude asked
+whether a real one exists, and Zed chose **the founder as the hero instead**.
+
+Built as **8e "The bridge"**, the last part of step 8, right before step 9: the founder's real portrait, "Someone had
+to carry it across.", a first-person line and pull quote, an engraved Pacific map with the route Guizhou → the US, five
+stops (China, America, Guizhou, Qiandongnan, home) and two dramatization photos. The 20-step order is unchanged; the
+old step 10 narrator slot is gone (8e replaces it).
+
+It is **off** on the live page and on the store until the founder confirms the facts:
+
+| Needed from the founder | Where it goes |
+| --- | --- |
+| Name as they sign it | `founder.founder_name`, Shopify "Founder's name" |
+| Hometown in China | `founder.founder_origin` ("Born in …") |
+| City and state in the US, and the map pin (the map shows the West Coast; for another state, the pin still sits on the coast as "the US") | `founder.founder_home`, `founder.founder_home_short` |
+| A real portrait (not generated), 4:5, at least 1000 px wide | Shopify "Founder's photo"; prototype `founder.founder_photo` (a path under `assets/`) |
+| Written OK on every line: "I was born in China and built my life in America", "a sore back meant another bottle of pills", "Back to the Miao mountains, to find the old way", "A maker who still keeps the eleven botanicals whole", and the quote "I did not change the secret. I changed how you wear it." | the section file, then `npm run copy` |
+
+Then: `toggles.narrator: true` (prototype) and "Show 8e" in the theme editor (Shopify). Review it now with
+`npm run build:preview` (writes `site/preview-founder.html`) or in the theme editor, which shows it as soon as it is
+switched on. Shots: `shots/handback/8e-founder-1440.png` and `-390.png`.
+
 ## Status after v3 (9 Dec 2026): image-led, half the words in the story
 
 Zed's review of v2: "not following our structure", "not using Chinese images", "not showing the root solution and why

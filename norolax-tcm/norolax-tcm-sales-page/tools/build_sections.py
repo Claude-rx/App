@@ -17,6 +17,9 @@
   report numbers) and is never shipped to the browser.
 
 Run: python3 tools/build_sections.py            (writes site/index.html)
+     python3 tools/build_sections.py --on narrator --out site/preview-founder.html
+                                                  (a review build with a real-only block switched on: never shipped,
+                                                   never ported; npm run build:preview)
      python3 tools/build_sections.py --config other.json --out site/other.html"""
 import glob, html, json, os, re, sys
 
@@ -32,6 +35,11 @@ def arg(name, default):
 CFG_PATH = arg('--config', os.path.join(ROOT, 'config', 'page.config.json'))
 OUT_PATH = arg('--out', os.path.join(SITE, 'index.html'))
 cfg = json.load(open(CFG_PATH, encoding='utf-8'))
+PREVIEW_ON = [sys.argv[i + 1] for i, a in enumerate(sys.argv[:-1]) if a == '--on']
+for _name in PREVIEW_ON:                          # review builds only: the port and the live build never see this flag
+    assert _name in cfg['toggles'], f'--on {_name}: no such toggle'
+    assert os.path.abspath(OUT_PATH) != os.path.join(SITE, 'index.html'), '--on needs its own --out (never site/index.html)'
+    cfg['toggles'][_name] = True
 ingredients = json.load(open(os.path.join(ROOT, 'config', 'ingredients.json'), encoding='utf-8'))
 TOGGLED = {'18-reviews': 'reviews_wall'}
 NUMERALS = '一二三四五六七八九十'

@@ -239,6 +239,13 @@
       b.textContent = 'STEP ' + n + ' · ' + NAMES[n];
       el.insertBefore(b, el.firstChild);
     });
+    $$('[data-stepmark]').forEach(function (el) {   // a chapter inside a step that carries its own label (8e, the founder)
+      var b = document.createElement('span');
+      b.className = 'stepmark';
+      b.setAttribute('aria-hidden', 'true');
+      b.textContent = 'STEP ' + el.dataset.stepmark;
+      el.insertBefore(b, el.firstChild);
+    });
     var faq = $('[data-section="19-faq"]');
     if (faq && !$('[data-section="18-reviews"]')) {
       var m = document.createElement('p');

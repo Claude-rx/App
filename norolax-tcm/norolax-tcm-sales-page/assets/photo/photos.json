@@ -1,5 +1,5 @@
 {
-  "_note": "Product photography for the page, made with Kie.ai (GPT Image 2.5) from the real Norolax Contour patch photos as references, on Zed's instruction (8 Dec 2026). The patches match the real product; the people are AI models and carry a visible \"Model\" label wherever they appear. Replace any of these with real photography when it exists (docs/06 shot list): same name, run tools/make_photos.py. v3 (9 Dec 2026) adds the ch-* heritage scenes (Miao village, herbalist and apprentice, grinding, cooking the paste, the compress, a channel chart) and the nx-* story shots (problem, before, after, dream, peel, wear). kind: product, model (label \"Model\"), scene (label \"Illustrative scene\", plus \"models\" when people show), illustration (label \"Illustration\"). None of the ch-* people are real healers: they are never named or quoted.",
+  "_note": "Product photography for the page, made with Kie.ai (GPT Image 2.5) from the real Norolax Contour patch photos as references, on Zed's instruction (8 Dec 2026). The patches match the real product; the people are AI models and carry a visible \"Model\" label wherever they appear. Replace any of these with real photography when it exists (docs/06 shot list): same name, run tools/make_photos.py. v3 (9 Dec 2026) adds the ch-* heritage scenes (Miao village, herbalist and apprentice, grinding, cooking the paste, the compress, a channel chart) and the nx-* story shots (problem, before, after, dream, peel, wear). kind: product, model (label \"Model\"), scene (label \"Illustrative scene\", plus \"models\" when people show), illustration (label \"Illustration\"). None of the ch-* people are real healers: they are never named or quoted. The founder chapter (step 8e, 10 Dec 2026) adds fd-route-map (an engraved map of the Pacific, no text: the place labels are HTML), fd-journey and fd-handover. Those two are dramatizations of the founder's journey with models (back view and hands only, so no invented face stands in for the real founder) and carry \"Dramatization · Model(s)\". kind: dramatization (label \"Dramatization\", plus \"Model\" or \"Models\"). The founder's own portrait is never generated: it is a real photo or nothing.",
   "photos": [
     {
       "name": "nx-still-duo",
@@ -170,6 +170,27 @@
       "person": false,
       "kind": "scene",
       "shows": "The old way: black herbal paste spread by hand on coarse homespun cloth, an iron wok of paste and a wooden spatula beside it"
+    },
+    {
+      "name": "fd-route-map",
+      "file": "fd-route-map.jpg",
+      "person": false,
+      "kind": "illustration",
+      "shows": "An engraved antique-style map of the Pacific: southwest China and its karst peaks on the left, the California coast on the right, no text"
+    },
+    {
+      "name": "fd-journey",
+      "file": "fd-journey.jpg",
+      "person": true,
+      "kind": "dramatization",
+      "shows": "Dramatization, model seen from behind: a traveller with a canvas bag walks up stone steps into a Miao village at dawn, mist and rice terraces below"
+    },
+    {
+      "name": "fd-handover",
+      "file": "fd-handover.jpg",
+      "person": true,
+      "kind": "dramatization",
+      "shows": "Dramatization, models, hands only: an elder Miao herbalist hands a Norolax plaster to younger hands, the old black paste on homespun cloth beside them"
     }
   ]
 }

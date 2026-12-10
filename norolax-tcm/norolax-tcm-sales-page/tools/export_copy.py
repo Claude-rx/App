@@ -146,11 +146,14 @@ def inline(el):
 
 
 def model_note(img):
-    """' [labelled Model]' when the photo carries the visible Model tag (docs/08): a tag right beside the image."""
+    """' [labelled …]' with the visible tag's own words (Model, Illustrative scene, Illustration, Dramatization · Model…),
+    when the photo carries one (docs/08): a tag right beside the image. The gallery's tag is the Model tag."""
     box = img.parent
-    if box is not None and box.find(class_=['ph__tag', 'gal__tag'], recursive=False):
-        return ' [labelled Model]'
-    return ''
+    tag = box.find(class_=['ph__tag', 'gal__tag'], recursive=False) if box is not None else None
+    if tag is None:
+        return ''
+    words = re.sub(r'\s+', ' ', tag.get_text()).strip() or 'Model'
+    return f' [labelled {words}]'
 
 
 def label_for(el):

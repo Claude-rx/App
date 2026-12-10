@@ -5,6 +5,8 @@
 //        axe-core (npm install), Python 3 for the build checks.
 //
 // What it covers
+//   Founder    step 8e (the founder's journey) is real-only: absent from the live build; the review build
+//              (npm run build:preview) shows it as the last part of step 8, every photo labelled, no dashes.
 //   Build      default build resolves every placeholder; a toggles-on build renders every real-only block,
 //              [VERIFY] blocks never render, no <template> survives, and qa_check passes on both.
 //   Structure  19 steps in docs/02 order (18 hidden), one h1, exactly two CTAs, no other buy links.
@@ -176,6 +178,43 @@ test('build: every real-only block renders when its toggle is on; [VERIFY] block
     fs.rmSync(out, { force: true });
     fs.rmSync(tmp, { recursive: true, force: true });
   }
+});
+
+test('founder: 8e is absent from the live build and closes step 8 in the review build', async () => {
+  const live = fs.readFileSync(path.join(SITE, 'index.html'), 'utf8');
+  assert.ok(!live.includes('id="founder"'), 'the founder chapter is in the live build with toggles.narrator off');
+  assert.equal(CFG.toggles.narrator, false, 'toggles.narrator must stay off until the founder confirms every fact');
+  const r = py(['tools/build_sections.py', '--on', 'narrator', '--out', 'site/preview-founder.html']);
+  assert.equal(r.code, 0, r.out);
+  const bad = py(['tools/build_sections.py', '--on', 'narrator']);
+  assert.notEqual(bad.code, 0, '--on without its own --out must refuse to overwrite site/index.html');
+  assert.ok(!fs.readFileSync(path.join(SITE, 'index.html'), 'utf8').includes('id="founder"'), 'site/index.html was overwritten');
+  const p = await open(1440, 900, { file: 'preview-founder.html' });
+  const info = await p.evaluate(() => {
+    const f = document.querySelector('#founder');
+    const s8 = document.querySelector('[data-section="08-solution-mechanism"]');
+    return { last: s8.lastElementChild === f, next: s8.nextElementSibling?.dataset.section, text: f.innerText,
+      empty: !!f.querySelector('.bridge__empty'), pins: [...f.querySelectorAll('.bridge__lab')].map(x => x.textContent.trim()),
+      steps: f.querySelectorAll('.bridge__steps li').length, tags: [...f.querySelectorAll('.ph__tag')].map(t => t.textContent.trim()),
+      imgs: [...f.querySelectorAll('img')].map(i => [i.getAttribute('alt'), i.loading]) };
+  });
+  assert.deepEqual(p.errors, []);
+  assert.ok(info.last, 'the founder chapter is not the last part of step 8');
+  assert.equal(info.next, '09-others-fall-short');
+  assert.ok(info.empty, 'no photo set: the placeholder card must show (the portrait is never generated)');
+  assert.deepEqual(info.pins, ['贵州 GUIZHOU', CFG.founder.founder_home_short]);
+  assert.equal(info.steps, 5);
+  assert.deepEqual(info.tags, ['Illustration', 'Dramatization · Model', 'Dramatization · Models']);
+  assert.ok(info.imgs.every(([alt, loading]) => alt !== null && loading === 'lazy'), 'an image without alt or not lazy');
+  assert.ok(!/[\u2013\u2014]/.test(info.text), 'a dash in the founder chapter');
+  for (const re of BANNED) assert.ok(!re.test(info.text), `banned word in the founder chapter: ${re}`);
+  assert.ok(!/\b(Dr\.?|doctor|physician|M\.D\.|licensed)\b/i.test(info.text), 'a medical title in the founder chapter');
+  for (const w of [390, 1440]) {
+    await p.setViewportSize({ width: w, height: 900 });
+    const sw = await p.evaluate(() => document.documentElement.scrollWidth);
+    assert.equal(sw, w, `horizontal scroll at ${w} in the review build`);
+  }
+  await close(p);
 });
 
 // ================================================================= STRUCTURE

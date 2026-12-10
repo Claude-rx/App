@@ -124,7 +124,7 @@ H2: **Sitting hurts. Lying down hurts. And the pills only last so long.**
 Eyebrow (mono): THE ROOT CAUSE
 
 H2: **Your ache lives in one spot. Your pills go everywhere else.**
-Image alt: An old-style Chinese channel chart of the back, its red lines running down to the lower back [labelled Model]
+Image alt: An old-style Chinese channel chart of the back, its red lines running down to the lower back [labelled Illustration]
 Caption: 痛则不通 · **"Where there is pain, there is no free flow."** An old principle of Chinese medicine, which always treated an ache where it lives.
 Mono: A PILL · THE LONG WAY ROUND
 
@@ -148,7 +148,7 @@ Mono: THE OUTSIDE WAY · ON THE SPOT
 
 ### 8a · the place
 
-Image alt: A Miao village of dark wooden houses on stilts below misty karst peaks and rice terraces [labelled Model]
+Image alt: A Miao village of dark wooden houses on stilts below misty karst peaks and rice terraces [labelled Illustrative scene]
 Eyebrow (mono): THE ROOT SOLUTION · 苗医外治
 
 H2: **The secret they never wrote down.**
@@ -185,6 +185,32 @@ Eyebrow (mono): 外治 WÀI ZHÌ · WHY THE OUTSIDE WAY WORKS
 - **It goes where the ache is.** · Nothing takes the long way round.
 - **It stays while you live your day.** · One plaster, up to 24 hours.
 - **You feel it working.** · The cool of menthol first, then the warmth of camphor.
+
+### 8e · THE BRIDGE: the hero of the story is the founder, who carried the secret from Guizhou to America
+
+> *shown only when toggle `narrator` is on (now off):*
+> Real photo of the founder
+>
+> Caption: **{founder_name}** · Founder of Norolax
+> Eyebrow (mono): THE BRIDGE · 寻根 BACK TO THE ROOTS
+>
+> H2: **Someone had to carry it across.**
+> Lede: I was born in China and built my life in America. This is how the old secret came home with me.
+>
+> Pull quote: "I did not change the secret. I changed how you wear it."
+> Image alt: An engraved map of the Pacific: the mountains of Guizhou, China, on the left, the coast of California on the right, and the route between them [labelled Illustration]
+> **贵州** GUIZHOU
+> {founder_home_short}
+> - 01 · CHINA · Born in {founder_origin}.
+> - 02 · AMERICA · A life in {founder_home}, where a sore back meant another bottle of pills.
+> - 03 · GUIZHOU · Back to the Miao mountains, to find the old way.
+> - 04 · QIANDONGNAN · A maker who still keeps the eleven botanicals whole.
+> - 05 · HOME · The old secret, in a plaster you peel, press and wear for a day.
+>
+> Image alt: Dramatization with a model seen from behind: a traveller with a canvas bag walks up stone steps into a Miao village at dawn [labelled Dramatization · Model]
+> Caption: Back to the mountains.
+> Image alt: Dramatization with models, hands only: an elder Miao herbalist hands a Norolax plaster to younger hands, the old black paste beside them [labelled Dramatization · Models]
+> Caption: The old way, handed to the new.
 
 ---
 
@@ -223,7 +249,7 @@ H3: **Relief you wear, not swallow**
 Eyebrow (mono): 古方新制 · WHY IT WORKS
 
 H2: **The whole secret, in one plaster.**
-Image alt: The old way: black herbal paste spread by hand on coarse cloth, beside the iron wok it was cooked in [labelled Model]
+Image alt: The old way: black herbal paste spread by hand on coarse cloth, beside the iron wok it was cooked in [labelled Illustrative scene]
 Caption: 古 THENA black paste from an iron wok, spread by hand, made on the day for one valley.
 Image alt: Norolax plasters in both shapes on rice paper, with dried herbs and indigo cloth
 Caption: 今 NOWThe same eleven botanicals in a clean plaster. Peel, press, wear up to 24 hours.
@@ -279,9 +305,6 @@ Note: In the US, camphor and menthol are the active ingredients. The eight herbs
 H3: **The honest limit.**
 Relief is temporary. This plaster will not change your spine, your discs or your nerves. If you have weakness in a leg, numbness around the groin, or any change in bladder or bowel control, do not wait: see a doctor today.
 
-> *shown only when toggle `narrator` is on (now off):*
-> Pull quote: [The real narrator's own words, name, credentials and disclosure go here.]
-
 ---
 
 ## 11 · Before and after scenarios
@@ -318,7 +341,7 @@ H2: **Not a story we made up**
 
 ## 13 · Big promise and dream outcome
 
-Image alt: Models, a couple in their sixties, walking hand in hand over misty hills at golden hour [labelled Model]
+Image alt: Models, a couple in their sixties, walking hand in hand over misty hills at golden hour [labelled Models]
 千年苗医 · 万年苗药
 
 Mono: A Miao saying: a thousand years of healers, ten thousand years of herbs
@@ -460,7 +483,7 @@ Mono: SMALL BATCHES FROM GUIZHOU · 黔东南
 ## 19 · FAQ
 
 H2: **Before you buy: the honest answers**
-Image alt: Models at home in the evening: a woman presses a Norolax plaster onto her husband's lower back [labelled Model]
+Image alt: Models at home in the evening: a woman presses a Norolax plaster onto her husband's lower back [labelled Models]
 Caption: Yes, you can sleep in it.
 **Q: What is the "secret"?**
 A: Not a hidden ingredient: we print all eleven. The secret is the Miao way of treating the body from the outside, kept in memory and passed down for generations, now made into a modern plaster.

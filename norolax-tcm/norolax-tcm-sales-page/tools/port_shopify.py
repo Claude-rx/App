@@ -86,11 +86,26 @@ SPECIAL = {'{price_1}': '⟦price_min⟧', '{selected_price}': '⟦sel_price⟧'
 OPT_DEFAULTS = {'urgency_cutoff_line': B.cfg['urgency'].get('urgency_cutoff_line') or ''}   # real line, shown only behind its toggle
 OPT_LABELS = {'urgency_cutoff_line': 'Shipping cutoff line (confirm the time first)', 'gift_lines': 'Gift line (real gift only)',
               'offer_end_line': 'Offer end line (real end date only)'}
+# 8e · the founder (config.founder): each fact is its own text setting, its default the config value ([brackets] until the
+# founder confirms it). The portrait is an image_picker. tcm_founder_ok keeps the chapter off the storefront until every
+# fact is filled in without brackets and a photo is chosen; the theme editor always shows it (to fill it in).
+FOUNDER = {k: v for k, v in B.cfg.get('founder', {}).items() if not k.startswith('_') and k != 'founder_photo'}
+FOUNDER_PHOTO = 'founder_photo'
+OPT_DEFAULTS.update(FOUNDER)
+OPT_LABELS.update({'founder_name': "Founder's name (as they sign it)", 'founder_origin': 'Born in (hometown, China)',
+                   'founder_home': 'Lives in (city, state)', 'founder_home_short': 'Map pin (state or city, capitals)'})
 
 
-def prerender(src, toggles, opts=None, slots=None):
+def prerender(src, toggles, opts=None, slots=None, pickers=None):
     opts = [] if opts is None else opts
     slots = {} if slots is None else slots
+    pickers = [] if pickers is None else pickers
+    # the founder's portrait: a real photo picked in the theme editor, else the placeholder card
+    def photo(m):
+        pickers.append(FOUNDER_PHOTO)
+        return '⟦ifimg:%s⟧⟦imgtag:%s⟧⟦elseimg⟧%s⟦endimg⟧' % (FOUNDER_PHOTO, FOUNDER_PHOTO, m.group(1))
+    src = re.sub(r'\{\{#founder\.founder_photo\}\}.*?\{\{/founder\.founder_photo\}\}\{\{\^founder\.founder_photo\}\}(.*?)\{\{/founder\.founder_photo\}\}',
+                 photo, src, flags=re.S)
     # a comment inside a real-only block is a content slot (for example the practitioner card): an empty HTML setting
     def slot(m):
         name, body = m.group(1), m.group(2)
@@ -115,6 +130,9 @@ def prerender(src, toggles, opts=None, slots=None):
         k, v = m.group(1), B.flat.get(m.group(1))
         if v is None:
             return m.group(0)
+        if k in FOUNDER:                                               # a founder fact: always its own line
+            opts.append(k)
+            return '⟦opt:%s⟧' % k
         if v == '':                                                     # empty in the config: an editable line, empty by default
             opts.append(k)
             return '⟦opt:%s⟧' % k
@@ -384,6 +402,10 @@ def blockify(root, section_scope, blocks_out, schema_blocks):
 
 # ------------------------------------------------------------------ section conversion
 def toggle_setting(name):
+    if name == 'narrator':
+        return {'type': 'checkbox', 'id': 'show_narrator', 'label': 'Show 8e: the founder chapter (real only)', 'default': bool(B.cfg['toggles'][name]),
+                'info': 'The store shows it only once every founder field below is filled in without [brackets] and a real photo is '
+                        'chosen. The theme editor shows it as soon as this is on, so it can be filled in.'}
     if name in REAL_TOGGLES:
         return {'type': 'checkbox', 'id': f'show_{name}', 'label': f'Show: {name.replace("_", " ")} (real only)', 'default': bool(B.cfg['toggles'][name])}
     if name.startswith('verify'):
@@ -404,7 +426,18 @@ def liquid_cond(name):
         if mode == 'live_inventory':
             c += " and tcm_inv > 0 and tcm_inv < section.settings.scarcity_threshold"
         return c
+    if name == 'narrator':
+        return 'tcm_founder_ok'
     return f'section.settings.show_{name}'
+
+
+def founder_guard():
+    """tcm_founder_ok: the switch is on, and (outside the theme editor) every founder fact is real and a photo is chosen."""
+    out = ['{%- liquid', '  assign tcm_founder_ok = section.settings.show_narrator', '  unless request.design_mode']
+    for k in FOUNDER:
+        out += [f"    if section.settings.opt_{k} == blank or section.settings.opt_{k} contains '['", '      assign tcm_founder_ok = false', '    endif']
+    out += [f'    if section.settings.{FOUNDER_PHOTO} == blank', '      assign tcm_founder_ok = false', '    endif', '  endunless', '-%}', '']
+    return '\n'.join(out)
 
 
 def finish(liquid, blocks_tpl):
@@ -419,6 +452,11 @@ def finish(liquid, blocks_tpl):
         (r'⟦if:([a-z_0-9]+)⟧', lambda m: '{% if ' + liquid_cond(m.group(1)) + ' %}'),
         (r'⟦endif⟧', '{% endif %}'),
         (r'⟦opt:([a-z_0-9]+)⟧', r'{{ section.settings.opt_\1 }}'),
+        (r'⟦ifimg:([a-z_0-9]+)⟧', r'{% if section.settings.\1 != blank %}'),
+        (r'⟦imgtag:([a-z_0-9]+)⟧', r"{{ section.settings.\1 | image_url: width: 1000 | image_tag: loading: 'lazy', widths: '400, 700, 1000', "
+                                   r"sizes: '(min-width: 768px) 420px, 100vw', alt: 'The founder of Norolax' }}"),
+        (r'⟦elseimg⟧', '{% else %}'),
+        (r'⟦endimg⟧', '{% endif %}'),
         (r'⟦slot:([a-z_0-9]+)⟧', r'{{ section.settings.slot_\1 }}'),
         (r'⟦asset:([^⟧]+)⟧', lambda m: liquid_asset(m.group(1))),
         (r'⟦packs⟧', "{%- render 'tcm-packs', product: product, name: tcm_pack_name, default_variant: tcm_dv -%}"),
@@ -454,8 +492,8 @@ PRELUDE = """{%- liquid
 
 
 def convert(name, src, sid_name, extra_settings=(), pack_name=None, static=False):
-    toggles, opts, slots = [], [], {}
-    marked = prerender(src, toggles, opts, slots)
+    toggles, opts, slots, pickers = [], [], {}, []
+    marked = prerender(src, toggles, opts, slots, pickers)
     if name == '01-05-first-screen':                                    # the gallery is its own snippet (product media)
         fig = re.search(r'<figure class="gal">.*?</figure>', src, flags=re.S).group(0)
         extra_settings = gallery_settings(fig)
@@ -497,6 +535,8 @@ def convert(name, src, sid_name, extra_settings=(), pack_name=None, static=False
     for btype in schema_blocks:
         blocks_tpl[btype] = restore_svg_case(convert_block_urls(report['block_html'][btype]))
     liquid = finish(body, blocks_tpl)
+    if 'narrator' in toggles:
+        liquid = founder_guard() + liquid
     if pack_name:
         liquid = ("{%- assign tcm_pack_name = '" + pack_name + "' -%}\n{%- assign tcm_style_name = '"
                   + pack_name.replace('pack', 'style') + "' -%}\n" + liquid)
@@ -515,11 +555,19 @@ def convert(name, src, sid_name, extra_settings=(), pack_name=None, static=False
         if ts and ts['id'] not in seen:
             seen.add(ts['id'])
             settings.append(ts)
-    for k in dict.fromkeys(opts):
+    founder_head = False
+    opts = [k for k in dict.fromkeys(opts) if k not in FOUNDER] + [k for k in FOUNDER if k in opts]   # the founder's facts in story order
+    for k in opts:
+        if k in FOUNDER and not founder_head:
+            founder_head = True
+            settings.append({'type': 'header', 'content': '8e · The founder (real facts only)',
+                             'info': 'Each fact is the founder\'s own, confirmed by them. [Brackets] mean not confirmed yet.'})
         st = {'type': 'text', 'id': f'opt_{k}', 'label': OPT_LABELS.get(k, k.replace('_', ' ').capitalize())}
         if OPT_DEFAULTS.get(k):
             st['default'] = OPT_DEFAULTS[k]
         settings.append(st)
+    for k in dict.fromkeys(pickers):
+        settings.append({'type': 'image_picker', 'id': k, 'label': "Founder's photo (a real photo, never generated)"})
     for k, info in slots.items():
         settings.append({'type': 'html', 'id': f'slot_{k}', 'label': f'{k.replace("_", " ").capitalize()} card (real only)', 'info': info[:200]})
     if scope.settings:
