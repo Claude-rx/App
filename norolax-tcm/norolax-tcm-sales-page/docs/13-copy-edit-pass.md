@@ -44,7 +44,7 @@ the result, and it goes in the same way.
 
 **Shopify.** The store still sells 1 / 2 / 3 book boxes at $39 / $69 / $89. The cards on the theme read the variants and
 their metafields (`boxes`, `free_boxes`, `deal`, `hide_card`), so they show the store's real offer until Zed approves
-the variant change in BUILD.md; the offer slide, whose prices are in the picture, stays hidden until then.
+the variant change in BUILD.md; the offer slide, whose prices are in the picture, stays hidden until then. With three cards in a row (the store today), the photo sits on top of each card at desktop width so the headline keeps the card's width.
 
 ## 8f, the doctor as the hero, built as a sample (10 Dec 2026)
 

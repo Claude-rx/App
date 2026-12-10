@@ -455,6 +455,8 @@ button { font: inherit; }
   .pack__foot { margin-top: 10px; padding-top: 10px; }
   .pack__was { font-size: 12.5px; }
   .pack__save, .pack__per { font-size: 13px; }
+  .packs__row:has(> .pack:nth-child(3)) > .pack { grid-template-columns: minmax(0, 1fr) 18px; grid-template-areas: "img img" "deal radio" "title title" "lines lines" "foot foot"; row-gap: 4px; }   /* three cards (the store's variants before the v6 offer): the photo on top, so the headline keeps the card's width */
+  .packs__row:has(> .pack:nth-child(3)) .pack__img { aspect-ratio: 2 / 1; margin-bottom: 8px; }
   .buy__foot { grid-template-columns: auto auto; justify-content: space-between; align-items: center; }
   .buy__under { text-align: left; }
   .buy__pay { justify-content: flex-end; }
