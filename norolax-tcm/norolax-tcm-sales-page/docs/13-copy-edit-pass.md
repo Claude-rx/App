@@ -29,7 +29,7 @@ It is **off** on the live page and on the store until the founder confirms the f
 
 Then: `toggles.narrator: true` (prototype) and "Show 8e" in the theme editor (Shopify). Review it now with
 `npm run build:preview` (writes `site/preview-founder.html`) or in the theme editor, which shows it as soon as it is
-switched on. Shots: `shots/handback/8e-founder-1440.png` and `-390.png`.
+switched on. Shots: `shots/handback/8e-founder-1440.jpg` and `-390.jpg`. On theme 169965224155 since commit bcf1586 (13 files, md5 checked); hidden there until the facts are in.
 
 ## Status after v3 (9 Dec 2026): image-led, half the words in the story
 
