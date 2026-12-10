@@ -5,6 +5,7 @@
 - Steps switched off in config.toggles are skipped entirely (18-reviews -> reviews_wall).
 - Real-only blocks inside a step: wrap them in <template data-toggle="name">. The block is unwrapped when
   config.toggles[name] is true and removed from the build when it is false (never hidden with CSS).
+  <template data-toggle-off="name"> is the other half of an either/or: kept while the toggle is off (blocks may nest).
   data-toggle="cutoff" follows urgency.cutoff_enabled; data-toggle="offer_end" follows urgency.offer_end_date;
   data-toggle="gifts" follows offer.gifts; data-toggle="scarcity_<mode>" renders only for that scarcity.mode.
 - Loops: a small Mustache subset. {{#packs}}...{{/packs}} repeats for each pack, {{#herbs}} / {{#cooling}} for the
@@ -18,6 +19,7 @@
 
 Run: python3 tools/build_sections.py            (writes site/index.html)
      python3 tools/build_sections.py --on narrator --out site/preview-founder.html
+     python3 tools/build_sections.py --on doctor --out site/preview-doctor.html
                                                   (a review build with a real-only block switched on: never shipped,
                                                    never ported; npm run build:preview)
      python3 tools/build_sections.py --config other.json --out site/other.html"""
@@ -129,10 +131,12 @@ def toggle_on(name):
     return bool(cfg['toggles'].get(name, False))
 
 
-TEMPLATE_RE = re.compile(r'<template data-toggle="([a-z_0-9]+)">(.*?)</template>', re.S)
+# innermost first (the body holds no other <template>), so blocks can nest: data-toggle="x" keeps its body when x is on,
+# data-toggle-off="x" keeps it when x is off (the other half of an either/or, for example 8f: the doctor or the founder)
+TEMPLATE_RE = re.compile(r'<template data-toggle(-off)?="([a-z_0-9]+)">((?:(?!<template).)*?)</template>', re.S)
 def apply_toggles(text):
     while True:
-        new = TEMPLATE_RE.sub(lambda m: m.group(2) if toggle_on(m.group(1)) else '', text)
+        new = TEMPLATE_RE.sub(lambda m: m.group(3) if toggle_on(m.group(2)) != bool(m.group(1)) else '', text)
         if new == text:
             return text
         text = new

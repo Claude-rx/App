@@ -8,6 +8,8 @@
 //   Founder    step 8f (the hero, the founder's journey) is on the live page as the last part of step 8: third person,
 //              no name, every photo labelled; only his signature (name, real portrait, own words) is real-only and
 //              shows in the review build (npm run build:preview).
+//   Doctor     the 8f doctor version (docs/14) is a SAMPLE behind toggles.doctor: bracketed facts, seven SAMPLE-stamped
+//              stand-in photos, only in site/preview-doctor.html; the live page keeps the founder; real facts fill in cleanly.
 //   Story      steps 6 to 8 tell the past in classical paintings (all tagged Illustration, no "Model"), with the
 //              three sayings, the three causes, the eight-stop history, three mountain herbs and their sources.
 //   Build      default build resolves every placeholder; a toggles-on build renders every real-only block,
@@ -240,6 +242,94 @@ test('founder: the hero is on the live page, labelled and nameless; only his sig
       assert.equal(sw, w, `horizontal scroll at ${w} in ${file}`);
     }
     await close(p);
+  }
+});
+
+const DR_STEPS = ['01 · THE CLINIC', '02 · THE QUESTION', '03 · GUIZHOU', '04 · QIANDONGNAN', '05 · THE NEW WAY'];
+const DR_PHOTOS = ['hero', 'clinic', 'study', 'journey', 'maker', 'apply', 'portrait'];
+const drInfo = p => p.evaluate(() => {
+  const f = document.querySelector('#founder');
+  return { text: f.textContent.replace(/\s+/g, ' '), hasDoctor: !!f.querySelector('#doctor'), h: f.querySelector('#doctor h3')?.textContent.trim() || '',
+    order: [...f.querySelector('.wrap').children].map(c => c.classList[c.classList.length - 1]),
+    steps: [...f.querySelectorAll('.bridge__steps li .mono')].map(x => x.textContent.trim()),
+    kept: f.querySelectorAll('.turn__col:not(.turn__col--new) li').length, made: f.querySelectorAll('.turn__col--new li').length,
+    imgs: [...f.querySelectorAll('figure img')].map(i => ({ src: i.getAttribute('src'), alt: i.getAttribute('alt') || '', sample: i.hasAttribute('data-sample'),
+      loading: i.loading, ok: i.complete, tag: i.parentElement.querySelector('.ph__tag')?.textContent.trim() || '' })),
+    note: f.querySelector('.bridge__note')?.textContent.trim() || '', map: !!f.querySelector('.bridge__map'), sign: !!f.querySelector('.bridge__sign--dr') };
+});
+test('doctor: the 8f doctor version is a sample behind toggles.doctor; the live page keeps the founder', async () => {
+  assert.equal(CFG.toggles.doctor, false, 'toggles.doctor must stay off until a real, licensed doctor has signed off (docs/14)');
+  for (const [k, v] of Object.entries(CFG.doctor).filter(([k]) => k.startsWith('doctor_') && !k.startsWith('doctor_photo_') || k === 'doctor_photo_note'))
+    assert.match(v, /^\[.+\]$/, `config doctor.${k} must stay a [bracketed] placeholder until the real doctor sends it`);
+  for (const k of DR_PHOTOS) assert.equal(CFG.doctor[`doctor_photo_${k}`], '', `doctor_photo_${k} must stay empty until a real photo exists`);
+  const live = fs.readFileSync(path.join(SITE, 'index.html'), 'utf8');
+  for (const bad of ['id="doctor"', 'sample-dr-', 'data-sample', 'Sample photo', 'ph__tag--sample', 'A doctor went looking'])
+    assert.ok(!live.includes(bad), `the live build carries the doctor sample: ${bad}`);
+  const r = py(['tools/build_sections.py', '--on', 'doctor', '--out', 'site/preview-doctor.html']);
+  assert.equal(r.code, 0, r.out);
+  const q = py(['tools/qa_check.py', 'site/preview-doctor.html']);
+  assert.match(q.out, /^0 error\(s\)/m, q.out);
+  const p = await open(1440, 900, { file: 'preview-doctor.html' });
+  await p.evaluate(async () => { for (const i of document.querySelectorAll('#founder img')) i.loading = 'eager';
+    await Promise.all([...document.querySelectorAll('#founder img')].map(i => i.decode().catch(() => 0))); });
+  const info = await drInfo(p);
+  assert.deepEqual(p.errors, []);
+  assert.ok(info.hasDoctor, 'the doctor intro is missing from the preview');
+  assert.equal(info.h, 'A doctor went looking for the secret.');
+  assert.deepEqual(info.order, ['bridge__intro', 'bridge__hero', 'bridge__steps', 'turn', 'bridge__sign--dr', 'bridge__note']);
+  assert.deepEqual(info.steps, DR_STEPS);
+  assert.deepEqual([info.kept, info.made], [3, 3], 'the doctor version shares the old way made new');
+  assert.ok(!info.map && !/Born in China|California|Founder of Norolax/.test(info.text), 'a founder part shows in the doctor version');
+  assert.equal(info.imgs.length, 7, 'seven doctor photos: hero, five steps, portrait');
+  for (const x of info.imgs) {
+    assert.ok(x.sample && /^assets\/web\/photo\/sample-dr-[a-z]+-\d+\.webp$/.test(x.src), `not a stamped sample: ${x.src}`);
+    assert.equal(x.tag, 'Sample photo · replace', `a sample without its tag: ${x.src}`);
+    assert.match(x.alt, /^Sample photo, an AI stand-in for the real doctor: /, `a sample whose alt does not say so: ${x.src}`);
+    assert.ok(x.ok, `a sample did not load: ${x.src}`);
+  }
+  for (const k of ['doctor_name', 'doctor_short', 'doctor_credential', 'doctor_city', 'doctor_years', 'doctor_trip_date', 'doctor_trip_length', 'doctor_quote', 'doctor_licence', 'doctor_disclosure', 'doctor_photo_note'])
+    assert.ok(info.text.includes(CFG.doctor[k]), `placeholder ${k} does not show in the preview`);
+  assert.ok(info.note.startsWith(CFG.doctor.doctor_disclosure) && info.note.endsWith('The paintings in this step are illustrations.'), info.note);
+  assert.ok(!/[–—]/.test(info.text), 'a dash in the doctor chapter');
+  for (const re of BANNED) assert.ok(!re.test(info.text), `banned word in the doctor chapter: ${re}`);
+  for (const w of [390, 1440]) {
+    await p.setViewportSize({ width: w, height: 900 });
+    assert.equal(await p.evaluate(() => document.documentElement.scrollWidth), w, `horizontal scroll at ${w} in preview-doctor.html`);
+  }
+  await close(p);
+});
+test('doctor: with real facts and photos the doctor version shows them, with no sample left', async () => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'nx-dr-'));
+  const cfg = structuredClone(CFG);
+  cfg.toggles.doctor = true;
+  Object.assign(cfg.doctor, { doctor_name: 'Dr. Test Person', doctor_short: 'Dr. Person', doctor_credential: 'DACM, L.Ac.', doctor_city: 'Austin, Texas',
+    doctor_years: '22', doctor_trip_date: 'May 2026', doctor_trip_length: 'Three weeks', doctor_quote: 'A test quote in the doctor\'s own words.',
+    doctor_licence: 'L.Ac., Texas, AC-0000', doctor_disclosure: 'Dr. Person is a paid adviser to Norolax.', doctor_photo_note: 'Photos from the trip.' });
+  for (const k of DR_PHOTOS) cfg.doctor[`doctor_photo_${k}`] = 'assets/web/photo/fd-hero-elder-800.webp';
+  const cfgPath = path.join(tmp, 'doctor.json');
+  fs.writeFileSync(cfgPath, JSON.stringify(cfg));
+  const out = path.join(SITE, '_test-doctor.html');
+  try {
+    const r = py(['tools/build_sections.py', '--config', cfgPath, '--out', out]);
+    assert.equal(r.code, 0, r.out);
+    const html = fs.readFileSync(out, 'utf8');
+    for (const bad of ['sample-dr-', 'data-sample', 'Sample photo', '[', '{']) {
+      const f = html.slice(html.indexOf('id="founder"'), html.indexOf('data-section="09-others-fall-short"'));
+      assert.ok(!f.includes(bad), `the filled-in doctor chapter still carries "${bad}"`);
+    }
+    const p = await open(1440, 900, { file: '_test-doctor.html' });
+    const info = await drInfo(p);
+    assert.ok(info.hasDoctor && info.sign);
+    assert.equal(info.imgs.length, 7);
+    assert.ok(info.imgs.every(x => !x.sample && !x.tag && x.src === 'assets/web/photo/fd-hero-elder-800.webp'), JSON.stringify(info.imgs));
+    assert.ok(info.imgs.some(x => x.alt === 'Dr. Test Person, DACM, L.Ac.'), 'the portrait alt names the doctor');
+    assert.ok(info.text.includes('Dr. Test Person, DACM, L.Ac., has treated aching backs in Austin, Texas for 22 years.'), 'the intro did not fill in');
+    assert.ok(info.text.includes('Licence: L.Ac., Texas, AC-0000'), 'the licence line did not fill in');
+    assert.ok(info.note.startsWith('Dr. Person is a paid adviser to Norolax.'), info.note);
+    await close(p);
+  } finally {
+    fs.rmSync(out, { force: true });
+    fs.rmSync(tmp, { recursive: true, force: true });
   }
 });
 

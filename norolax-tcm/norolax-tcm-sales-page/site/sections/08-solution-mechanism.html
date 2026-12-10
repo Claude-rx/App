@@ -134,13 +134,18 @@
     </div>
   </div>
 
-  <!-- 8f · THE HERO: the founder, who carried the secret from Guizhou to California (Zed, 10 Dec 2026: "we must have the
-       hero"). Third person, only the facts Zed gave (docs/09): born in China, a life in California, back to Guizhou, the
-       maker in Qiandongnan. No name, no medical title. The journey is a dramatization played by a model (the same man in
-       every photo), every photo tagged, and the note at the end says so. Then the turn from the old way to the new.
-       His name, his real portrait and his own words stay real-only (toggles.narrator): a real photo or nothing. -->
-  <div class="band band--walnut bridge" id="founder" data-stepmark="8 · The hero: the founder's journey">
+  <!-- 8f · THE HERO: the founder now, the doctor once real (Zed, 10 Dec 2026: "we must have the hero"). One of two versions.
+       The founder's version is the live one: third person, only the facts Zed gave (docs/09), no name, no medical title, a
+       dramatization played by a model, his signature real-only (toggles.narrator).
+       The doctor's version (toggles.doctor, docs/14) is Zed's chosen hero: a doctor who went to China to learn the secret and
+       turned the old way into the new one. It is a SAMPLE until a real, licensed doctor signs off: every fact is a [bracketed]
+       placeholder from config.doctor and every photo an AI stand-in stamped SAMPLE. It never goes live as a sample: the live
+       build keeps the toggle off, and Shopify shows it only with every fact filled in and all seven real photos chosen.
+       Never invent a doctor, a credential or a licence, and never generate the real doctor's face. The turn from the old
+       way to the new one is shared by both versions. -->
+  <div class="band band--walnut bridge" id="founder" data-stepmark="8 · The hero">
     <div class="wrap">
+      <template data-toggle-off="doctor">
       <div class="bridge__intro">
         <p class="eyebrow">THE HERO · <span lang="zh-Hans">寻根</span> BACK TO THE ROOTS</p>
         <h3 class="h2">Someone had to <em>carry it across.</em></h3>
@@ -168,6 +173,24 @@
         <li><figure class="ph"><img src="assets/web/photo/fd-handover-800.webp" srcset="assets/web/photo/fd-handover-480.webp 480w, assets/web/photo/fd-handover-800.webp 800w" sizes="(min-width: 1024px) 230px, 50vw" alt="Dramatization with models, hands only: an elder Miao herbalist hands a Norolax plaster to younger hands, the old black paste beside them" width="800" height="531" loading="lazy" decoding="async"><span class="ph__tag">Dramatization · Models</span></figure><span class="mono">04 · QIANDONGNAN</span><p>A maker who still keeps the eleven botanicals whole.</p></li>
         <li><figure class="ph"><img src="assets/web/photo/fd-home-800.webp" srcset="assets/web/photo/fd-home-480.webp 480w, assets/web/photo/fd-home-800.webp 800w, assets/web/photo/fd-home-1200.webp 1200w" sizes="(min-width: 1024px) 230px, 100vw" alt="Dramatization with a model: the founder on his back porch at golden hour, holding a Norolax plaster with its liner half peeled" width="800" height="531" loading="lazy" decoding="async"><span class="ph__tag">Dramatization · Model</span></figure><span class="mono">05 · HOME</span><p>The old secret, in a plaster you peel, press and wear for a day.</p></li>
       </ol>
+      </template>
+      <template data-toggle="doctor">
+      <div class="bridge__intro" id="doctor">
+        <p class="eyebrow">THE HERO · <span lang="zh-Hans">寻根</span> BACK TO THE ROOTS</p>
+        <h3 class="h2">A doctor went looking <em>for the secret.</em></h3>
+        <p class="lede">{doctor_name}, {doctor_credential}, has treated aching backs in {doctor_city} for {doctor_years} years. When the pills kept wearing off for patients, {doctor_short} went to the Miao mountains of Guizhou to learn the old way from the masters, and to bring it back.</p>
+      </div>
+
+      <figure class="ph bridge__hero">{{#doctor.doctor_photo_hero}}<img src="{{doctor.doctor_photo_hero}}" alt="{doctor_short} with a Miao master healer in Guizhou" width="1600" height="900" loading="lazy" decoding="async">{{/doctor.doctor_photo_hero}}{{^doctor.doctor_photo_hero}}<img data-sample src="assets/web/photo/sample-dr-master-1600.webp" srcset="assets/web/photo/sample-dr-master-480.webp 480w, assets/web/photo/sample-dr-master-800.webp 800w, assets/web/photo/sample-dr-master-1200.webp 1200w, assets/web/photo/sample-dr-master-1600.webp 1600w" sizes="(min-width: 1280px) 1200px, 100vw" alt="Sample photo, an AI stand-in for the real doctor: the doctor learning from an elderly Miao master healer at a table of dried herbs in Guizhou" width="1600" height="900" loading="lazy" decoding="async"><span class="ph__tag ph__tag--sample">Sample photo · replace</span>{{/doctor.doctor_photo_hero}}<figcaption>{doctor_short} with a Miao master healer in Guizhou, {doctor_trip_date}.</figcaption></figure>
+
+      <ol class="bridge__steps">
+        <li><figure class="ph">{{#doctor.doctor_photo_clinic}}<img src="{{doctor.doctor_photo_clinic}}" alt="{doctor_short} in the clinic, explaining the lower back to a patient" width="800" height="1067" loading="lazy" decoding="async">{{/doctor.doctor_photo_clinic}}{{^doctor.doctor_photo_clinic}}<img data-sample src="assets/web/photo/sample-dr-clinic-800.webp" srcset="assets/web/photo/sample-dr-clinic-480.webp 480w, assets/web/photo/sample-dr-clinic-800.webp 800w, assets/web/photo/sample-dr-clinic-1200.webp 1200w" sizes="(min-width: 1024px) 230px, 50vw" alt="Sample photo, an AI stand-in for the real doctor: the doctor in his clinic explaining the lower spine to a patient on a spine model" width="800" height="1067" loading="lazy" decoding="async"><span class="ph__tag ph__tag--sample">Sample photo · replace</span>{{/doctor.doctor_photo_clinic}}</figure><span class="mono">01 · THE CLINIC</span><p>{doctor_years} years of patients whose backs ached by the end of every day.</p></li>
+        <li><figure class="ph">{{#doctor.doctor_photo_study}}<img src="{{doctor.doctor_photo_study}}" alt="{doctor_short} reading an old book of Chinese medicine" width="800" height="1067" loading="lazy" decoding="async">{{/doctor.doctor_photo_study}}{{^doctor.doctor_photo_study}}<img data-sample src="assets/web/photo/sample-dr-study-800.webp" srcset="assets/web/photo/sample-dr-study-480.webp 480w, assets/web/photo/sample-dr-study-800.webp 800w, assets/web/photo/sample-dr-study-1200.webp 1200w" sizes="(min-width: 1024px) 230px, 50vw" alt="Sample photo, an AI stand-in for the real doctor: the doctor at night reading an old illustrated book of Chinese medicine" width="800" height="1067" loading="lazy" decoding="async"><span class="ph__tag ph__tag--sample">Sample photo · replace</span>{{/doctor.doctor_photo_study}}</figure><span class="mono">02 · THE QUESTION</span><p>Why did the oldest healers treat an ache from the outside, right where it sits?</p></li>
+        <li><figure class="ph bridge__ph--journey">{{#doctor.doctor_photo_journey}}<img src="{{doctor.doctor_photo_journey}}" alt="{doctor_short} walking up into a Miao village in Guizhou" width="800" height="531" loading="lazy" decoding="async">{{/doctor.doctor_photo_journey}}{{^doctor.doctor_photo_journey}}<img data-sample src="assets/web/photo/sample-dr-journey-800.webp" srcset="assets/web/photo/sample-dr-journey-480.webp 480w, assets/web/photo/sample-dr-journey-800.webp 800w, assets/web/photo/sample-dr-journey-1200.webp 1200w, assets/web/photo/sample-dr-journey-1600.webp 1600w" sizes="(min-width: 1024px) 230px, 50vw" alt="Sample photo, an AI stand-in for the real doctor: the doctor with a backpack climbing stone steps into a Miao village with a young guide" width="800" height="531" loading="lazy" decoding="async"><span class="ph__tag ph__tag--sample">Sample photo · replace</span>{{/doctor.doctor_photo_journey}}</figure><span class="mono">03 · GUIZHOU</span><p>{doctor_trip_length} in the Miao mountains, learning from the masters.</p></li>
+        <li><figure class="ph">{{#doctor.doctor_photo_maker}}<img src="{{doctor.doctor_photo_maker}}" alt="{doctor_short} with the maker in Qiandongnan, weighing the herbs" width="800" height="531" loading="lazy" decoding="async">{{/doctor.doctor_photo_maker}}{{^doctor.doctor_photo_maker}}<img data-sample src="assets/web/photo/sample-dr-maker-800.webp" srcset="assets/web/photo/sample-dr-maker-480.webp 480w, assets/web/photo/sample-dr-maker-800.webp 800w, assets/web/photo/sample-dr-maker-1200.webp 1200w, assets/web/photo/sample-dr-maker-1600.webp 1600w" sizes="(min-width: 1024px) 230px, 50vw" alt="Sample photo, an AI stand-in for the real doctor: the doctor beside a Miao herbal maker weighing roots and bark on a hand scale" width="800" height="531" loading="lazy" decoding="async"><span class="ph__tag ph__tag--sample">Sample photo · replace</span>{{/doctor.doctor_photo_maker}}</figure><span class="mono">04 · QIANDONGNAN</span><p>With the maker who still keeps the eleven botanicals whole.</p></li>
+        <li><figure class="ph">{{#doctor.doctor_photo_apply}}<img src="{{doctor.doctor_photo_apply}}" alt="{doctor_short} pressing a Norolax plaster onto a patient's lower back" width="800" height="531" loading="lazy" decoding="async">{{/doctor.doctor_photo_apply}}{{^doctor.doctor_photo_apply}}<img data-sample src="assets/web/photo/sample-dr-apply-800.webp" srcset="assets/web/photo/sample-dr-apply-480.webp 480w, assets/web/photo/sample-dr-apply-800.webp 800w, assets/web/photo/sample-dr-apply-1200.webp 1200w, assets/web/photo/sample-dr-apply-1600.webp 1600w" sizes="(min-width: 1024px) 230px, 50vw" alt="Sample photo, an AI stand-in for the real doctor: the doctor pressing a herbal plaster onto a patient's lower back in the clinic" width="800" height="531" loading="lazy" decoding="async"><span class="ph__tag ph__tag--sample">Sample photo · replace</span>{{/doctor.doctor_photo_apply}}</figure><span class="mono">05 · THE NEW WAY</span><p>The old plaster, made into one you peel, press and wear for a day.</p></li>
+      </ol>
+      </template>
 
       <div class="turn">
         <h4 class="h3 turn__h">The old way, <em>made new.</em></h4>
@@ -191,6 +214,7 @@
         </div>
       </div>
 
+      <template data-toggle-off="doctor">
       <template data-toggle="narrator">
       <div class="bridge__sign">
         <figure class="bridge__me">
@@ -203,6 +227,17 @@
       </div>
       </template>
       <p class="bridge__note">The journey photos are dramatizations: the founder and the people in the story are played by models. The paintings in this step are illustrations.</p>
+      </template>
+      <template data-toggle="doctor">
+      <div class="bridge__sign bridge__sign--dr">
+        <figure class="ph bridge__me">{{#doctor.doctor_photo_portrait}}<img src="{{doctor.doctor_photo_portrait}}" alt="{doctor_name}, {doctor_credential}" width="800" height="1067" loading="lazy" decoding="async">{{/doctor.doctor_photo_portrait}}{{^doctor.doctor_photo_portrait}}<img data-sample src="assets/web/photo/sample-dr-portrait-800.webp" srcset="assets/web/photo/sample-dr-portrait-480.webp 480w, assets/web/photo/sample-dr-portrait-800.webp 800w, assets/web/photo/sample-dr-portrait-1200.webp 1200w" sizes="(min-width: 768px) 420px, 100vw" alt="Sample photo, an AI stand-in for the real doctor: the doctor's portrait in the consulting room" width="800" height="1067" loading="lazy" decoding="async"><span class="ph__tag ph__tag--sample">Sample photo · replace</span>{{/doctor.doctor_photo_portrait}}</figure>
+        <div class="bridge__words">
+          <blockquote class="bridge__q"><p>"{doctor_quote}"</p></blockquote>
+          <p class="bridge__by"><b>{doctor_name}, {doctor_credential}</b><span class="mono">Licence: {doctor_licence}</span><span class="mono">{doctor_city}</span></p>
+        </div>
+      </div>
+      <p class="bridge__note">{doctor_disclosure} The words above are the doctor's own, agreed in writing. {doctor_photo_note} The paintings in this step are illustrations.</p>
+      </template>
     </div>
   </div>
 </section>

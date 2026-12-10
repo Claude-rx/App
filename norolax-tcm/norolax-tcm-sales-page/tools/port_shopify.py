@@ -85,7 +85,7 @@ def convert_url_attr(val):
 
 
 # ------------------------------------------------------------------ pre-render (source -> marked HTML)
-TPL_RE = re.compile(r'<template data-toggle="([a-z_0-9]+)">((?:(?!<template).)*?)</template>', re.S)
+TPL_RE = re.compile(r'<template data-toggle(-off)?="([a-z_0-9]+)">((?:(?!<template).)*?)</template>', re.S)   # -off: kept while x is off
 SPECIAL = {'{price_1}': '⟦price_min⟧', '{selected_price}': '⟦sel_price⟧', '{selected_title}': '⟦sel_title⟧',
            '{per_day_value_2}': '⟦perday_v2⟧', '{inventory}': '⟦inventory⟧', '/products/{shopify_handle}': '⟦product_url⟧'}
 
@@ -101,6 +101,31 @@ FOUNDER = {k: v for k, v in B.cfg.get('founder', {}).items() if not k.startswith
 FOUNDER_PHOTO = 'founder_photo'
 OPT_DEFAULTS.update(FOUNDER)
 OPT_LABELS.update({'founder_name': "Founder's name (as they sign it)"})
+# 8f · the doctor (config.doctor, docs/14): Zed's chosen hero, a SAMPLE until a real, licensed doctor signs off. Every fact is
+# a text setting whose default is its [bracketed] placeholder; the seven photos are image pickers (the prototype's SAMPLE
+# stand-ins never reach the theme: each picker's empty state is a placeholder card). tcm_doctor_ok shows the doctor's version
+# only when the switch is on, every fact is filled in without [brackets] and all seven real photos are chosen; otherwise the
+# founder's version shows (data-toggle-off="doctor"). The theme editor shows the doctor's version as soon as the switch is on.
+DOCTOR_ALL = B.cfg.get('doctor', {})
+DOCTOR = {k: v for k, v in DOCTOR_ALL.items() if not k.startswith('_') and (not k.startswith('doctor_photo_') or k == 'doctor_photo_note')}
+DOCTOR_PHOTOS = [k for k in DOCTOR_ALL if k.startswith('doctor_photo_') and k != 'doctor_photo_note']
+OPT_DEFAULTS.update(DOCTOR)
+OPT_LABELS.update({'doctor_name': "Doctor's full name, as on the licence", 'doctor_short': 'Short name, e.g. Dr. Last',
+                   'doctor_credential': 'Credential, e.g. DACM, L.Ac. or MD', 'doctor_city': 'City and state of the practice',
+                   'doctor_years': 'Years in practice (a number)', 'doctor_trip_date': 'When the trip to Guizhou was (month and year)',
+                   'doctor_trip_length': 'How long the trip was, e.g. Three weeks', 'doctor_quote': "The doctor's own words, agreed in writing",
+                   'doctor_licence': 'Licence: type, state and number', 'doctor_disclosure': 'Disclosure: how the doctor is connected to Norolax',
+                   'doctor_photo_note': 'Photo note: real or re-created'})
+OPT_TEXTAREA = {'doctor_quote', 'doctor_disclosure', 'doctor_photo_note'}
+PICKER_LABELS = {'founder_photo': "Founder's photo (a real photo, never generated)"}
+DOCTOR_SHOTS = {'doctor_photo_hero': ('the doctor with a Miao master', '16:9'), 'doctor_photo_clinic': ('01 the clinic', '3:4'),
+                'doctor_photo_study': ('02 the question', '3:4'), 'doctor_photo_journey': ('03 Guizhou', '3:2'),
+                'doctor_photo_maker': ('04 Qiandongnan', '3:2'), 'doctor_photo_apply': ('05 the new way', '3:2'),
+                'doctor_photo_portrait': ('portrait', '3:4')}
+for _k, (_what, _ratio) in DOCTOR_SHOTS.items():
+    PICKER_LABELS[_k] = f"Doctor's photo: {_what} ({_ratio}, real, never generated)"
+# an image picker's <img>: alt ({placeholders} become the matching settings), sizes, widths, largest width
+IMG_SPECS = {'founder_photo': {'alt': 'The founder of Norolax', 'sizes': '(min-width: 768px) 420px, 100vw', 'widths': '400, 700, 1000', 'width': 1000}}
 
 
 def prerender(src, toggles, opts=None, slots=None, pickers=None):
@@ -113,6 +138,20 @@ def prerender(src, toggles, opts=None, slots=None, pickers=None):
         return '⟦ifimg:%s⟧⟦imgtag:%s⟧⟦elseimg⟧%s⟦endimg⟧' % (FOUNDER_PHOTO, FOUNDER_PHOTO, m.group(1))
     src = re.sub(r'\{\{#founder\.founder_photo\}\}.*?\{\{/founder\.founder_photo\}\}\{\{\^founder\.founder_photo\}\}(.*?)\{\{/founder\.founder_photo\}\}',
                  photo, src, flags=re.S)
+    # the doctor's photos: a real photo picked in the theme editor, else a placeholder card. The prototype's SAMPLE stand-in
+    # (the {{^doctor.x}} branch) is dropped here, so no sample image or label ever reaches the theme.
+    def dr_photo(m):
+        key, real, sample = m.group(1), m.group(2), m.group(3)
+        assert key in DOCTOR_SHOTS, f'no shot label for {key}'
+        pickers.append(key)
+        ri, si = BeautifulSoup(real, 'html.parser').img, BeautifulSoup(sample, 'html.parser').img
+        ws = sorted(int(x.split()[-1][:-1]) for x in si['srcset'].split(','))
+        IMG_SPECS[key] = {'alt': ri['alt'], 'sizes': si['sizes'], 'widths': ', '.join(map(str, ws)), 'width': ws[-1]}
+        opts.extend(re.findall(r'\{([a-z_0-9]+)\}', ri['alt']))
+        card = ('<div class="bridge__empty"><img src="assets/brand/logo/norolax-seal.svg" alt="" width="56" height="56" loading="lazy">'
+                '<span class="mono">Real photo: %s</span></div>' % DOCTOR_SHOTS[key][0])
+        return '⟦ifimg:%s⟧⟦imgtag:%s⟧⟦elseimg⟧%s⟦endimg⟧' % (key, key, card)
+    src = re.sub(r'\{\{#doctor\.(doctor_photo_[a-z]+)\}\}(.*?)\{\{/doctor\.\1\}\}\{\{\^doctor\.\1\}\}(.*?)\{\{/doctor\.\1\}\}', dr_photo, src, flags=re.S)
     # a comment inside a real-only block is a content slot (for example the practitioner card): an empty HTML setting
     def slot(m):
         name, body = m.group(1), m.group(2)
@@ -128,7 +167,7 @@ def prerender(src, toggles, opts=None, slots=None, pickers=None):
     for k, v in SPECIAL.items():
         src = src.replace(k, v)
     while True:                                                        # innermost <template> first
-        new = TPL_RE.sub(lambda m: (toggles.append(m.group(1)) or '') + '⟦if:%s⟧%s⟦endif⟧' % (m.group(1), m.group(2)), src)
+        new = TPL_RE.sub(lambda m: (toggles.append(m.group(2)) or '') + ('⟦ifnot:%s⟧%s⟦endunless⟧' if m.group(1) else '⟦if:%s⟧%s⟦endif⟧') % (m.group(2), m.group(3)), src)
         if new == src:
             break
         src = new
@@ -137,7 +176,7 @@ def prerender(src, toggles, opts=None, slots=None, pickers=None):
         k, v = m.group(1), B.flat.get(m.group(1))
         if v is None:
             return m.group(0)
-        if k in FOUNDER:                                               # a founder fact: always its own line
+        if k in FOUNDER or k in DOCTOR:                                # a founder or doctor fact: always its own line
             opts.append(k)
             return '⟦opt:%s⟧' % k
         if v == '':                                                     # empty in the config: an editable line, empty by default
@@ -279,7 +318,7 @@ def find_groups(root):
         kids = [k for k in parent.children if isinstance(k, Tag)]
         if any(MARK.search(str(k)) and str(k).strip().startswith('⟦if') for k in parent.children if isinstance(k, NavigableString)):
             continue
-        if any(isinstance(k, NavigableString) and '⟦if:' in str(k) for k in parent.children):
+        if any(isinstance(k, NavigableString) and ('⟦if:' in str(k) or '⟦ifnot:' in str(k)) for k in parent.children):
             continue
         sig = lambda k: (k.name, ' '.join(k.get('class', [])))
         by = {}
@@ -413,6 +452,11 @@ def toggle_setting(name):
         return {'type': 'checkbox', 'id': 'show_narrator', 'label': "Show 8f: the founder's signature (real only)", 'default': bool(B.cfg['toggles'][name]),
                 'info': 'His real name, his real photo and his own words. The store shows it only once the name below is filled in '
                         'without [brackets] and a real photo is chosen. The theme editor shows it as soon as this is on, so it can be filled in.'}
+    if name == 'doctor':
+        return {'type': 'checkbox', 'id': 'show_doctor', 'label': "Show 8f as the doctor's story (real doctor only)", 'default': bool(B.cfg['toggles'][name]),
+                'info': "A real, licensed doctor with a signed release (docs/14). The store shows it only when every 8f doctor field below is "
+                        "filled in without [brackets] and all seven photos are chosen; until then the founder's story shows. The theme editor "
+                        "shows it as soon as this is on, so it can be filled in."}
     if name in REAL_TOGGLES:
         return {'type': 'checkbox', 'id': f'show_{name}', 'label': f'Show: {name.replace("_", " ")} (real only)', 'default': bool(B.cfg['toggles'][name])}
     if name.startswith('verify'):
@@ -435,6 +479,8 @@ def liquid_cond(name):
         return c
     if name == 'narrator':
         return 'tcm_founder_ok'
+    if name == 'doctor':
+        return 'tcm_doctor_ok'
     return f'section.settings.show_{name}'
 
 
@@ -445,6 +491,42 @@ def founder_guard():
         out += [f"    if section.settings.opt_{k} == blank or section.settings.opt_{k} contains '['", '      assign tcm_founder_ok = false', '    endif']
     out += [f'    if section.settings.{FOUNDER_PHOTO} == blank', '      assign tcm_founder_ok = false', '    endif', '  endunless', '-%}', '']
     return '\n'.join(out)
+
+
+def doctor_guard():
+    """tcm_doctor_ok: the switch is on, and (outside the theme editor) every doctor fact is filled in without brackets and all
+    seven real photos are chosen."""
+    out = ['{%- liquid', '  assign tcm_doctor_ok = section.settings.show_doctor', '  unless request.design_mode']
+    for k in DOCTOR:
+        out += [f"    if section.settings.opt_{k} == blank or section.settings.opt_{k} contains '['", '      assign tcm_doctor_ok = false', '    endif']
+    for k in DOCTOR_PHOTOS:
+        out += [f'    if section.settings.{k} == blank', '      assign tcm_doctor_ok = false', '    endif']
+    out += ['  endunless', '-%}', '']
+    return '\n'.join(out)
+
+
+def liquid_str(text):
+    """A Liquid expression for text whose {placeholders} are opt_ settings: 'a' | append: section.settings.opt_x | append: 'b'."""
+    parts = re.split(r'\{([a-z_0-9]+)\}', text)
+    def lit(t):
+        q = "'" if "'" not in t else '"'
+        assert q not in t, t
+        return q + t + q
+    expr = [lit(parts[0])]
+    for i in range(1, len(parts), 2):
+        expr.append('append: section.settings.opt_' + parts[i])
+        if parts[i + 1]:
+            expr.append('append: ' + lit(parts[i + 1]))
+    return ' | '.join(expr)
+
+
+def imgtag(key):
+    sp = IMG_SPECS[key]
+    tag = (f"{{{{ section.settings.{key} | image_url: width: {sp['width']} | image_tag: loading: 'lazy', widths: '{sp['widths']}', "
+           f"sizes: '{sp['sizes']}', alt: %s }}}}")
+    if '{' not in sp['alt']:
+        return tag % ("'" + sp['alt'] + "'")
+    return '{%- assign tcm_alt = ' + liquid_str(sp['alt']) + ' -%}' + tag % 'tcm_alt'
 
 
 def finish(liquid, blocks_tpl):
@@ -458,10 +540,11 @@ def finish(liquid, blocks_tpl):
         (r'⟦bassetfull⟧', "{{ block.settings.img_full | asset_url }}"),
         (r'⟦if:([a-z_0-9]+)⟧', lambda m: '{% if ' + liquid_cond(m.group(1)) + ' %}'),
         (r'⟦endif⟧', '{% endif %}'),
+        (r'⟦ifnot:([a-z_0-9]+)⟧', lambda m: '{% unless ' + liquid_cond(m.group(1)) + ' %}'),
+        (r'⟦endunless⟧', '{% endunless %}'),
         (r'⟦opt:([a-z_0-9]+)⟧', r'{{ section.settings.opt_\1 }}'),
         (r'⟦ifimg:([a-z_0-9]+)⟧', r'{% if section.settings.\1 != blank %}'),
-        (r'⟦imgtag:([a-z_0-9]+)⟧', r"{{ section.settings.\1 | image_url: width: 1000 | image_tag: loading: 'lazy', widths: '400, 700, 1000', "
-                                   r"sizes: '(min-width: 768px) 420px, 100vw', alt: 'The founder of Norolax' }}"),
+        (r'⟦imgtag:([a-z_0-9]+)⟧', lambda m: imgtag(m.group(1))),
         (r'⟦elseimg⟧', '{% else %}'),
         (r'⟦endimg⟧', '{% endif %}'),
         (r'⟦slot:([a-z_0-9]+)⟧', r'{{ section.settings.slot_\1 }}'),
@@ -544,6 +627,8 @@ def convert(name, src, sid_name, extra_settings=(), pack_name=None, static=False
     liquid = finish(body, blocks_tpl)
     if 'narrator' in toggles:
         liquid = founder_guard() + liquid
+    if 'doctor' in toggles:
+        liquid = doctor_guard() + liquid
     if pack_name:
         liquid = ("{%- assign tcm_pack_name = '" + pack_name + "' -%}\n{%- assign tcm_style_name = '"
                   + pack_name.replace('pack', 'style') + "' -%}\n" + liquid)
@@ -562,19 +647,24 @@ def convert(name, src, sid_name, extra_settings=(), pack_name=None, static=False
         if ts and ts['id'] not in seen:
             seen.add(ts['id'])
             settings.append(ts)
-    founder_head = False
-    opts = [k for k in dict.fromkeys(opts) if k not in FOUNDER] + [k for k in FOUNDER if k in opts]   # the founder's facts in story order
+    founder_head = doctor_head = False
+    opts = ([k for k in dict.fromkeys(opts) if k not in FOUNDER and k not in DOCTOR] + [k for k in FOUNDER if k in opts]   # facts in story order
+            + [k for k in DOCTOR if k in opts])
     for k in opts:
         if k in FOUNDER and not founder_head:
             founder_head = True
             settings.append({'type': 'header', 'content': "8f · The founder's signature (real only)",
                              'info': 'His own name, confirmed by him. [Brackets] mean not confirmed yet.'})
-        st = {'type': 'text', 'id': f'opt_{k}', 'label': OPT_LABELS.get(k, k.replace('_', ' ').capitalize())}
+        if k in DOCTOR and not doctor_head:
+            doctor_head = True
+            settings.append({'type': 'header', 'content': '8f · The doctor (real doctor only)',
+                             'info': "Every fact from the doctor, in writing (docs/14). [Brackets] mean not confirmed yet."})
+        st = {'type': 'textarea' if k in OPT_TEXTAREA else 'text', 'id': f'opt_{k}', 'label': OPT_LABELS.get(k, k.replace('_', ' ').capitalize())}
         if OPT_DEFAULTS.get(k):
             st['default'] = OPT_DEFAULTS[k]
         settings.append(st)
     for k in dict.fromkeys(pickers):
-        settings.append({'type': 'image_picker', 'id': k, 'label': "Founder's photo (a real photo, never generated)"})
+        settings.append({'type': 'image_picker', 'id': k, 'label': PICKER_LABELS[k]})
     for k, info in slots.items():
         settings.append({'type': 'html', 'id': f'slot_{k}', 'label': f'{k.replace("_", " ").capitalize()} card (real only)', 'info': info[:200]})
     if scope.settings:

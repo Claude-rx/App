@@ -228,29 +228,49 @@ Eyebrow (mono): 外治 WÀI ZHÌ · WHY THE OUTSIDE WAY WORKS
 - **It stays while you live your day.** · One plaster, up to 24 hours.
 - **You feel it working.** · The cool of menthol first, then the warmth of camphor.
 
-### 8f · THE HERO: the founder, who carried the secret from Guizhou to California
+### 8f · THE HERO: the founder now, the doctor once real
 
-Eyebrow (mono): THE HERO · 寻根 BACK TO THE ROOTS
-
-H2: **Someone had to *carry it across.***
-Lede: Our founder was born in China and built his life in California. He went back to the Miao mountains to learn the old way from the masters, and to bring it back.
-
-Image alt: Dramatization with models: the founder, played by a model, sits across a table of dried herbs from an elder Miao herbalist as she shows him a root [labelled Dramatization · Models]
-Caption: Back in Guizhou, learning the old way.
-Image alt: A relief map of the Pacific: the mountains of Guizhou, China, on the left, the coast of California on the right, and the route between them [labelled Illustration]
-**贵州** GUIZHOU
-CALIFORNIA
-- 01 · CHINA · Born in China.
-  - Image alt: Dramatization with models: a boy and his grandmother at a street stall of dried herbs in a small town in China [labelled Dramatization · Models]
-- 02 · CALIFORNIA · A life in California, where a sore back meant another bottle of pills.
-  - Image alt: Dramatization with a model: the founder in a sunny California kitchen, one hand on his lower back, a pill bottle on the counter [labelled Dramatization · Model]
-- 03 · GUIZHOU · Back to the Miao mountains, to learn the old way from the masters.
-  - Image alt: Dramatization with a model seen from behind: a traveller with a canvas bag walks up stone steps into a Miao village at dawn [labelled Dramatization · Model]
-- 04 · QIANDONGNAN · A maker who still keeps the eleven botanicals whole.
-  - Image alt: Dramatization with models, hands only: an elder Miao herbalist hands a Norolax plaster to younger hands, the old black paste beside them [labelled Dramatization · Models]
-- 05 · HOME · The old secret, in a plaster you peel, press and wear for a day.
-  - Image alt: Dramatization with a model: the founder on his back porch at golden hour, holding a Norolax plaster with its liner half peeled [labelled Dramatization · Model]
-
+> *shown while toggle `doctor` is off (now off, so this is the live version):*
+> Eyebrow (mono): THE HERO · 寻根 BACK TO THE ROOTS
+>
+> H2: **Someone had to *carry it across.***
+> Lede: Our founder was born in China and built his life in California. He went back to the Miao mountains to learn the old way from the masters, and to bring it back.
+>
+> Image alt: Dramatization with models: the founder, played by a model, sits across a table of dried herbs from an elder Miao herbalist as she shows him a root [labelled Dramatization · Models]
+> Caption: Back in Guizhou, learning the old way.
+> Image alt: A relief map of the Pacific: the mountains of Guizhou, China, on the left, the coast of California on the right, and the route between them [labelled Illustration]
+> **贵州** GUIZHOU
+> CALIFORNIA
+> - 01 · CHINA · Born in China.
+>   - Image alt: Dramatization with models: a boy and his grandmother at a street stall of dried herbs in a small town in China [labelled Dramatization · Models]
+> - 02 · CALIFORNIA · A life in California, where a sore back meant another bottle of pills.
+>   - Image alt: Dramatization with a model: the founder in a sunny California kitchen, one hand on his lower back, a pill bottle on the counter [labelled Dramatization · Model]
+> - 03 · GUIZHOU · Back to the Miao mountains, to learn the old way from the masters.
+>   - Image alt: Dramatization with a model seen from behind: a traveller with a canvas bag walks up stone steps into a Miao village at dawn [labelled Dramatization · Model]
+> - 04 · QIANDONGNAN · A maker who still keeps the eleven botanicals whole.
+>   - Image alt: Dramatization with models, hands only: an elder Miao herbalist hands a Norolax plaster to younger hands, the old black paste beside them [labelled Dramatization · Models]
+> - 05 · HOME · The old secret, in a plaster you peel, press and wear for a day.
+>   - Image alt: Dramatization with a model: the founder on his back porch at golden hour, holding a Norolax plaster with its liner half peeled [labelled Dramatization · Model]
+>
+> *shown only when toggle `doctor` is on (now off):*
+> Eyebrow (mono): THE HERO · 寻根 BACK TO THE ROOTS
+>
+> H2: **A doctor went looking *for the secret.***
+> Lede: {doctor_name}, {doctor_credential}, has treated aching backs in {doctor_city} for {doctor_years} years. When the pills kept wearing off for patients, {doctor_short} went to the Miao mountains of Guizhou to learn the old way from the masters, and to bring it back.
+>
+> Image alt: Sample photo, an AI stand-in for the real doctor: the doctor learning from an elderly Miao master healer at a table of dried herbs in Guizhou [labelled Sample photo · replace]
+> Caption: {doctor_short} with a Miao master healer in Guizhou, {doctor_trip_date}.
+> - 01 · THE CLINIC · {doctor_years} years of patients whose backs ached by the end of every day.
+>   - Image alt: Sample photo, an AI stand-in for the real doctor: the doctor in his clinic explaining the lower spine to a patient on a spine model [labelled Sample photo · replace]
+> - 02 · THE QUESTION · Why did the oldest healers treat an ache from the outside, right where it sits?
+>   - Image alt: Sample photo, an AI stand-in for the real doctor: the doctor at night reading an old illustrated book of Chinese medicine [labelled Sample photo · replace]
+> - 03 · GUIZHOU · {doctor_trip_length} in the Miao mountains, learning from the masters.
+>   - Image alt: Sample photo, an AI stand-in for the real doctor: the doctor with a backpack climbing stone steps into a Miao village with a young guide [labelled Sample photo · replace]
+> - 04 · QIANDONGNAN · With the maker who still keeps the eleven botanicals whole.
+>   - Image alt: Sample photo, an AI stand-in for the real doctor: the doctor beside a Miao herbal maker weighing roots and bark on a hand scale [labelled Sample photo · replace]
+> - 05 · THE NEW WAY · The old plaster, made into one you peel, press and wear for a day.
+>   - Image alt: Sample photo, an AI stand-in for the real doctor: the doctor pressing a herbal plaster onto a patient's lower back in the clinic [labelled Sample photo · replace]
+>
 H3: **The old way, *made new.***
 Mono: KEPT FROM THE MASTERS
 
@@ -264,14 +284,23 @@ Mono: MADE NEW
 - Peel, press, and get on with your day.
 - One plaster, up to 24 hours.
 
-> *shown only when toggle `narrator` is on (now off):*
-> Real photo of the founder
+> *shown while toggle `doctor` is off (now off, so this is the live version):*
 >
-> Pull quote: "I did not change the secret. I changed how you wear it."
-> **{founder_name}** · Founder of Norolax
+> > *shown only when toggle `narrator` is on (now off):*
+> > Real photo of the founder
+> >
+> > Pull quote: "I did not change the secret. I changed how you wear it."
+> > **{founder_name}** · Founder of Norolax
+> >
+> The journey photos are dramatizations: the founder and the people in the story are played by models. The paintings in this step are illustrations.
 >
-The journey photos are dramatizations: the founder and the people in the story are played by models. The paintings in this step are illustrations.
-
+> *shown only when toggle `doctor` is on (now off):*
+> Image alt: Sample photo, an AI stand-in for the real doctor: the doctor's portrait in the consulting room [labelled Sample photo · replace]
+> Pull quote: "{doctor_quote}"
+> **{doctor_name}, {doctor_credential}** · Licence: {doctor_licence} · {doctor_city}
+>
+> {doctor_disclosure} The words above are the doctor's own, agreed in writing. {doctor_photo_note} The paintings in this step are illustrations.
+>
 ---
 
 ## 9 · Clarify why other solutions fall short

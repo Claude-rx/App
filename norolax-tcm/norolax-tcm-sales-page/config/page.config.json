@@ -107,6 +107,27 @@
     "founder_name": "[Founder's name]",
     "founder_photo": ""
   },
+  "doctor": {
+    "_rule": "Real only (docs/14, docs/08, docs/09). Zed, 10 Dec 2026: the hero of the story is a doctor who went to China to learn the secret and turned the old way into the new one. Until a real, licensed doctor agrees in writing, this is a SAMPLE: every fact below is a [bracketed] placeholder, the photos are AI stand-ins stamped SAMPLE, and toggles.doctor stays false, so the live page shows the founder's version of 8f. Shopify shows the doctor's version only when 'Show 8f as the doctor's story' is on, every fact is filled in without [brackets] and all seven real photos are chosen. Never invent a doctor, a name, a credential or a licence, and never generate the real doctor's face.",
+    "doctor_name": "[Dr. First Last]",
+    "doctor_short": "[Dr. Last]",
+    "doctor_credential": "[Credential, e.g. DACM, L.Ac. or MD]",
+    "doctor_city": "[City, State]",
+    "doctor_years": "[number]",
+    "doctor_trip_date": "[month and year]",
+    "doctor_trip_length": "[How long, e.g. Three weeks]",
+    "doctor_quote": "[Sample wording, to be rewritten by the doctor: In Guizhou I watched the old healers treat an ache right where it sits. I wanted that for my patients, without the wok and the fire.]",
+    "doctor_licence": "[Licence type, state and number]",
+    "doctor_disclosure": "[Disclosure: how the doctor is connected to Norolax, e.g. Dr. Last is a paid adviser to Norolax.]",
+    "doctor_photo_note": "[Photos: say they are from the doctor's own trip and clinic, or say which ones were re-created.]",
+    "doctor_photo_hero": "",
+    "doctor_photo_clinic": "",
+    "doctor_photo_study": "",
+    "doctor_photo_journey": "",
+    "doctor_photo_maker": "",
+    "doctor_photo_apply": "",
+    "doctor_photo_portrait": ""
+  },
   "cta": {
     "_rule": "Only two CTAs: the buy-box Add to cart and the sticky bar (scrolls to the buy box, hides while Add to cart is visible).",
     "add_to_cart_label": "Add to cart · {selected_price}",
@@ -121,7 +142,8 @@
     "fda_listing": false,
     "quality_report": false,
     "saying_band": true,
-    "hero_video": false
+    "hero_video": false,
+    "doctor": false
   },
   "seo": {
     "title": "Norolax Herbal Back Plaster · The Miao secret, made modern",

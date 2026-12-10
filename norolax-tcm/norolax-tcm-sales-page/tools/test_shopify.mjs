@@ -19,6 +19,9 @@
 //   Founder    step 8f, the hero's story, always renders (third person, no name, every photo labelled); his signature
 //              stays off the storefront until it is switched on AND the name is filled in without [brackets] AND a
 //              real photo is chosen; the theme editor shows it as soon as it is switched on.
+//   Doctor     8f's doctor version (docs/14) stays off the storefront until show_doctor is on AND every doctor fact is
+//              filled in without [brackets] AND all seven real photos are chosen; the founder's story shows until then.
+//              No SAMPLE stand-in reaches the theme; the editor shows seven empty photo slots.
 //   Media      the kit photos lead until the setting asks for product images; then the product's images show, and
 //              any image whose alt text says Model carries the Model tag.
 //   Payment    step 5 shows the store's own enabled payment icons (shop.enabled_payment_types), one per method.
@@ -402,6 +405,93 @@ test('founder: the theme editor shows the signature to fill in; with a real name
     assert.ok(info.text.includes(t), `"${t}" missing from the founder chapter`);
   assert.ok(!/[–—]/.test(info.text), 'a dash in the founder chapter');
   assert.ok(!/\b(Dr\.?|doctor|physician|M\.D\.|licensed)\b/i.test(info.text), 'a medical title in the founder chapter');
+  await close(p);
+});
+
+const DR_KEYS = ['doctor_name', 'doctor_short', 'doctor_credential', 'doctor_city', 'doctor_years', 'doctor_trip_date', 'doctor_trip_length',
+  'doctor_quote', 'doctor_licence', 'doctor_disclosure', 'doctor_photo_note'];
+const DR_PICKERS = ['hero', 'clinic', 'study', 'journey', 'maker', 'apply', 'portrait'].map(k => `doctor_photo_${k}`);
+const hasDoctor = file => /id="doctor"/.test(founderOf(fs.readFileSync(path.join(SHOP, '_preview', file), 'utf8')));
+test("doctor: the founder's story stays on the storefront until the doctor is real (switch on, no [brackets], seven photos)", () => {
+  render('doctor-off.html');
+  assert.ok(!hasDoctor('doctor-off.html'), 'the doctor version rendered with the switch off');
+  render('doctor-brackets.html', '--doctor');
+  const br = founderOf(fs.readFileSync(path.join(SHOP, '_preview', 'doctor-brackets.html'), 'utf8'));
+  assert.ok(br && !/id="doctor"/.test(br) && /fd-hero-elder/.test(br), 'with [bracketed] facts the storefront must keep the founder');
+  for (const k of [...DR_KEYS.map(k => `opt_${k}`), ...DR_PICKERS]) {
+    render('doctor-missing.html', '--doctor-real', '--doctor-blank', k);
+    assert.ok(!hasDoctor('doctor-missing.html'), `the doctor version rendered with ${k} not filled in`);
+  }
+  const s = schemaOf('tcm-08-solution-mechanism.liquid');
+  const by = Object.fromEntries(s.settings.filter(x => x.id).map(x => [x.id, x]));
+  assert.equal(by.show_doctor?.type, 'checkbox');
+  assert.equal(by.show_doctor.default, false, 'show_doctor must default to off');
+  assert.ok(s.settings.some(x => x.type === 'header' && x.content === '8f · The doctor (real doctor only)'), 'no doctor header in the theme editor');
+  for (const k of DR_KEYS) {
+    assert.ok(by[`opt_${k}`], `setting opt_${k} missing`);
+    assert.match(by[`opt_${k}`].default, /^\[.+\]$/, `opt_${k} default should be a [bracketed] placeholder`);
+  }
+  for (const k of DR_PICKERS) {
+    assert.equal(by[k]?.type, 'image_picker', `picker ${k} missing`);
+    assert.match(by[k].label, /never generated/, `picker ${k} must say the photo is never generated`);
+  }
+});
+
+test('doctor: no SAMPLE stand-in ever reaches the theme; the editor shows empty photo slots instead', () => {
+  const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.name === '_preview' ? [] : e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]);
+  const files = walk(SHOP);
+  assert.deepEqual(files.filter(f => /sample/i.test(path.basename(f))), [], 'a sample file is in the theme');
+  for (const f of files.filter(f => /\.(liquid|json|js|css)$/.test(f))) {
+    const t = fs.readFileSync(f, 'utf8');
+    assert.ok(!/sample-dr|Sample photo|AI stand-in/i.test(t), `${path.relative(SHOP, f)} carries the doctor sample`);
+    if (!f.endsWith('.css')) assert.ok(!/data-sample|ph__tag--sample/.test(t), `${path.relative(SHOP, f)} carries a sample hook`);
+  }
+  render('doctor-editor.html', '--doctor', '--design-mode');
+  const ed = founderOf(fs.readFileSync(path.join(SHOP, '_preview', 'doctor-editor.html'), 'utf8'));
+  assert.ok(/id="doctor"/.test(ed), 'the theme editor did not show the doctor version with the switch on');
+  assert.equal((ed.match(/class="bridge__empty"/g) || []).length, 7, 'the editor should show seven empty photo slots');
+  assert.ok(!/fd-hero-elder|bridge__map/.test(ed), "the founder's story shows beside the doctor's in the editor");
+  assert.ok(!/Liquid error/i.test(ed), 'Liquid error in the doctor editor render');
+});
+
+test("doctor: with real facts and photos the storefront tells the doctor's story, then the shared turn", async () => {
+  render('doctor-real.html', '--doctor-real');
+  const html = fs.readFileSync(path.join(SHOP, '_preview', 'doctor-real.html'), 'utf8');
+  assert.ok(!/Liquid error/i.test(html), 'Liquid error in the doctor render');
+  const ch = founderOf(html);
+  assert.ok(/id="doctor"/.test(ch), 'the doctor version did not render');
+  assert.ok(!/[[\]]|\{\{|⟦/.test(ch.replace(/<[^>]+>/g, '')), 'a bracket or an unrendered tag in the doctor chapter');
+  assert.ok(!/bridge__empty|bridge__map|fd-hero-elder|bridge__sign"/.test(ch), 'a placeholder or a founder part shows in the doctor chapter');
+  const p = await open('shopify/_preview/doctor-real.html', 1440, 900);
+  const info = await p.evaluate(() => {
+    const f = document.querySelector('#founder');
+    const s8 = document.querySelector('[data-section="08-solution-mechanism"]');
+    return { last: s8.lastElementChild === f, text: f.textContent.replace(/\s+/g, ' '), h: f.querySelector('#doctor h3')?.textContent.trim(),
+      order: [...f.querySelector('.wrap').children].map(c => c.classList[c.classList.length - 1]),
+      steps: [...f.querySelectorAll('.bridge__steps li .mono')].map(x => x.textContent.trim()), turn: f.querySelectorAll('.turn li').length,
+      imgs: [...f.querySelectorAll('figure img')].map(i => ({ src: i.getAttribute('src'), alt: i.getAttribute('alt'), loading: i.getAttribute('loading'), sizes: i.getAttribute('sizes') })),
+      note: f.querySelector('.bridge__note')?.textContent.trim() || '' };
+  });
+  assert.deepEqual(p.errors, []);
+  assert.ok(info.last, 'the doctor chapter is not the last part of step 8');
+  assert.equal(info.h, 'A doctor went looking for the secret.');
+  assert.deepEqual(info.order, ['bridge__intro', 'bridge__hero', 'bridge__steps', 'turn', 'bridge__sign--dr', 'bridge__note']);
+  assert.deepEqual(info.steps, ['01 · THE CLINIC', '02 · THE QUESTION', '03 · GUIZHOU', '04 · QIANDONGNAN', '05 · THE NEW WAY']);
+  assert.equal(info.turn, 6, 'the old way made new: three kept, three new');
+  assert.equal(info.imgs.length, 7);
+  assert.ok(info.imgs.every(x => x.src.endsWith('tcm-photo-fd-journey-800.webp') && x.loading === 'lazy' && x.sizes), JSON.stringify(info.imgs));
+  assert.deepEqual(info.imgs.map(x => x.alt), ['Dr. Person with a Miao master healer in Guizhou', 'Dr. Person in the clinic, explaining the lower back to a patient',
+    'Dr. Person reading an old book of Chinese medicine', 'Dr. Person walking up into a Miao village in Guizhou', 'Dr. Person with the maker in Qiandongnan, weighing the herbs',
+    "Dr. Person pressing a Norolax plaster onto a patient's lower back", 'Dr. Test Person, DACM, L.Ac.']);
+  for (const t of ['Dr. Test Person, DACM, L.Ac., has treated aching backs in Austin, Texas for 22 years.', 'Dr. Person with a Miao master healer in Guizhou, May 2026.',
+    'Three weeks in the Miao mountains', "A test quote in the doctor's own words.", 'Licence: L.Ac., Texas, AC-0000'])
+    assert.ok(info.text.includes(t), `"${t}" missing from the doctor chapter`);
+  assert.ok(info.note.startsWith('Dr. Person is a paid adviser to Norolax.') && info.note.endsWith('The paintings in this step are illustrations.'), info.note);
+  assert.ok(!/[–—]/.test(info.text), 'a dash in the doctor chapter');
+  for (const w of [390, 1440]) {
+    await p.setViewportSize({ width: w, height: 900 });
+    assert.equal(await p.evaluate(() => document.documentElement.scrollWidth), w, `horizontal scroll at ${w} in the doctor render`);
+  }
   await close(p);
 });
 

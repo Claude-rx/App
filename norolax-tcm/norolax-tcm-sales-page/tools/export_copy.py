@@ -66,7 +66,11 @@ NO_SEP = {'b', 'strong', 'i', 'em', 'br', 'sup', 'sub', 'a', 'code', 'small'}
 SKIP = {'svg', 'input', 'video', 'source', 'script', 'style', 'template', 'select', 'option'}
 
 
-def toggle_note(name):
+def toggle_note(name, off=False):
+    if off:                                                            # <template data-toggle-off="x">: the other half of an either/or
+        state = 'on' if B.cfg['toggles'].get(name) else 'off'
+        live = ', so this is the live version' if state == 'off' else ''
+        return f'shown while toggle `{name}` is off (now {state}{live})'
     if name.startswith('verify'):
         return f'[VERIFY] off until Zed confirms (`{name}`)'
     if name.startswith('scarcity_'):
@@ -80,9 +84,9 @@ def toggle_note(name):
 
 def prepare(src):
     """Templates -> <xtoggle name>, step comments '<!-- 8a · title -->' -> <xsub>, mustache loops rendered."""
-    tpl = re.compile(r'<template data-toggle="([a-z_0-9]+)">((?:(?!<template).)*?)</template>', re.S)
+    tpl = re.compile(r'<template data-toggle(-off)?="([a-z_0-9]+)">((?:(?!<template).)*?)</template>', re.S)
     while True:
-        new = tpl.sub(lambda m: '<xtoggle name="%s">%s</xtoggle>' % (m.group(1), m.group(2)), src)
+        new = tpl.sub(lambda m: '<xtoggle name="%s"%s>%s</xtoggle>' % (m.group(2), ' off="1"' if m.group(1) else '', m.group(3)), src)
         if new == src:
             break
         src = new
@@ -119,7 +123,7 @@ def inline(el):
         if c.name == 'xtoggle':
             t = inline(c).strip(' ·')
             if t:
-                out.append(f' [{toggle_note(c["name"])}: {t}] ')
+                out.append(f' [{toggle_note(c["name"], c.has_attr("off"))}: {t}] ')
             continue
         raw = c.get_text()
         txt = inline(c).strip()
@@ -200,13 +204,13 @@ class Deck:
         if el.name == 'xtoggle':
             if not el.get_text(strip=True) and not el.find('img', alt=True) and not el.find('video', attrs={'aria-label': True}):
                 self.add()
-                self.add(f'> *{toggle_note(el["name"])}:* an empty slot, filled only with real content.')
+                self.add(f'> *{toggle_note(el["name"], el.has_attr("off"))}:* an empty slot, filled only with real content.')
                 self.add()
                 return
             self.add()
             old = self.prefix
             self.prefix = old + '> '
-            self.add(f'*{toggle_note(el["name"])}:*')
+            self.add(f'*{toggle_note(el["name"], el.has_attr("off"))}:*')
             self.walk(el)
             self.prefix = old
             self.add()
@@ -232,13 +236,13 @@ class Deck:
                 if isinstance(c, Tag) and c.name == 'li':
                     items.append((c, None))
                 elif isinstance(c, Tag) and c.name == 'xtoggle':
-                    items += [(li, c['name']) for li in c.find_all('li', recursive=False)]
+                    items += [(li, (c['name'], c.has_attr('off'))) for li in c.find_all('li', recursive=False)]
             for li, tog in items:
                 if is_hidden(li):
                     continue
                 t = inline(li)
                 if tog:
-                    self.add(f'- *{toggle_note(tog)}:* {t or "an empty slot, filled only with real content."}')
+                    self.add(f'- *{toggle_note(*tog)}:* {t or "an empty slot, filled only with real content."}')
                 elif t:
                     self.add(f'- {t}')
                 for i in li.find_all('img'):

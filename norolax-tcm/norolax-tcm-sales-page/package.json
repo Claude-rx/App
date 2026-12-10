@@ -5,6 +5,7 @@
   "scripts": {
     "build": "python3 tools/build_sections.py",
     "build:preview": "python3 tools/build_sections.py --on narrator --out site/preview-founder.html",
+    "build:preview-doctor": "python3 tools/build_sections.py --on doctor --out site/preview-doctor.html",
     "qa": "python3 tools/qa_check.py site/index.html",
     "copy": "python3 tools/export_copy.py",
     "copy:check": "python3 tools/export_copy.py --check",
@@ -13,7 +14,7 @@
     "port": "python3 tools/port_shopify.py",
     "render:shopify": "node tools/render_shopify.mjs",
     "test:shopify": "node tools/test_shopify.mjs",
-    "check": "npm run build && npm run build:preview && npm run qa && npm run copy:check && npm test && npm run port && npm run test:shopify && npm run shoot"
+    "check": "npm run build && npm run build:preview && npm run build:preview-doctor && npm run qa && npm run copy:check && npm test && npm run port && npm run test:shopify && npm run shoot"
   },
   "devDependencies": {
     "axe-core": "^4.10.0",
