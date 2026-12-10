@@ -44,7 +44,7 @@ The page must feel like an heirloom, not a drugstore: high perceived value throu
 | 11 | `docs/11-build-and-shopify.md` | Static prototype, then Shopify sections |
 | 12 | `docs/12-qa-checklist.md` | What must pass before hand-back |
 | 13 | `docs/13-copy-edit-pass.md` | Every change Zed asked for since copy v2, and why (v3, v4, v5, the founder, the doctor sample) |
-| 14 | `docs/14-doctor-hero-brief.md` | The doctor as the hero of 8f: a SAMPLE to show the real doctor. The story word for word, his facts, the seven-photo shot list, what he may say, the paperwork, how it goes live |
+| 14 | `docs/14-doctor-hero-brief.md` | The doctor as the hero of 8f: a SAMPLE to show the real doctor. The story word for word, his facts, the seven-photo shot list, his public persona (bios, full story, voice, look, where he appears, a 60-second script), what he may say, the paperwork, how it goes live |
 | data | `config/page.config.json`, `config/ingredients.json` | Prices, packs, urgency, scarcity, toggles, ingredients |
 | look | `docs/05` (v4) | The current look. `reference/visual-reference/index.html` is the v1 print look, kept for reference: **not the structure** (its extra buttons break the two-CTA rule) and, since v4, not the look |
 

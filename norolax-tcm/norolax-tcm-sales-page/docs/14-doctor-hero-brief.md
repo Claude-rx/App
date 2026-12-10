@@ -7,8 +7,10 @@ Zed, 10 Dec 2026: "For the doctor, it's mandatory to create a whole persona arou
 as an authority figure, to be the hero of the story… make it as a sample. At the end, I can give you the real doctor
 with the real name… so I can show to the real doctor, and he can take the same content."
 
-**How to use this file.** Part A is for the doctor: send it to him with the preview. Part B is for Zed: what has to
-be on file before the chapter goes live, and how it goes live. Part C is the sample persona, which is never published.
+**How to use this file.** Part A is for the doctor: send it to him with the preview. A1 to A6 are his chapter on
+the page; A7 is the rest of his public persona (bios, his story in full, voice, look, where he appears, extra shots, a
+60-second video script). Part B is for Zed: what has to be on file before the chapter goes live, and how it goes
+live. Part C is the sample persona, which is never published.
 
 **See it.** `npm run build:preview-doctor` writes `site/preview-doctor.html` (the whole page, with the doctor's
 chapter in step 8f). Screenshots, local only (`shots/` is not committed): `shots/handback/8f-doctor-sample-1440.jpg`
@@ -174,6 +176,139 @@ endorsements. If in doubt, we use your name with your credential and no title.
 **Safety stays on the page.** Step 10, 14 and 19 carry the line: leg weakness, numbness around the groin, or changes
 in bladder or bowel control mean see a doctor today. Nothing in your chapter may contradict it.
 
+### A7 · You in public: the persona beyond the page
+
+Step 8f makes you the hero of the page. This part makes you the same person everywhere else Norolax speaks: the
+bios, your story told in full, how you sound, how you look, where you appear and what to film. **It is all sample
+wording, written to show you the shape.** The `{braces}` are your facts (A4, plus three more for the bios below);
+the rest you rewrite until every sentence is true for you and sounds like you. Nothing here goes out until you have
+signed it word for word (B1).
+
+**Three more facts, for the bios only** (they do not appear in step 8f):
+
+| Field | Example | Rule |
+| --- | --- | --- |
+| `doctor_education` | a doctorate in acupuncture and Chinese medicine (DACM) | Degree and school as awarded |
+| `doctor_practice` | The Lee Clinic | The name of your clinic as patients know it |
+| `doctor_role` | advises Norolax on the formula and how it is worn | What you really do for Norolax, in plain words |
+
+#### A7.1 · Who you are, in one line
+
+> {doctor_name}, {doctor_credential}, has treated aching backs in {doctor_city} for {doctor_years} years, and went to
+> the Miao mountains of Guizhou to learn the old outside way from the masters.
+
+This is the idea every other line serves: **a working clinician who went to the source.** Not a celebrity, not a
+scientist, not a mystic: someone who sees aching backs every day and took the trouble to go and learn.
+
+#### A7.2 · Your bio, in three lengths
+
+**One line** (ad byline, social profile, podcast listing; under 140 characters; the disclosure travels with it):
+
+> {doctor_credential} · {doctor_years} years treating aching backs in {doctor_city} · Learned the Miao outside way in
+> Guizhou · Adviser to Norolax
+
+**Short, about 60 words** (emails, the step 12 card if used, a press note):
+
+> {doctor_name}, {doctor_credential}, has treated aching backs in {doctor_city} for {doctor_years} years. In
+> {doctor_trip_date} {doctor_short} went to the Miao mountains of Guizhou to learn the old outside way (外治) from the
+> masters, and met the maker who still keeps the eleven botanicals whole. Today {doctor_short} {doctor_role}.
+> {doctor_disclosure}
+
+**Long, about 150 words** (an About page, a press kit, a podcast introduction):
+
+> {doctor_name}, {doctor_credential}, earned {doctor_education} and has treated aching backs at {doctor_practice} in
+> {doctor_city} for {doctor_years} years. Many of the people {doctor_short} sees sit all day, stand all day or lift
+> for a living, and many had tried pills that wore off long before the day was done.
+>
+> That sent {doctor_short} back to an old question in Chinese medicine: why did the oldest masters treat an ache from
+> the outside, right where it sits? In {doctor_trip_date} {doctor_short} went to the Miao mountains of Guizhou, where
+> the outside way (外治) has passed from master to apprentice by memory, never in a book. {doctor_trip_length} in the
+> villages ended in Qiandongnan, with the maker who still keeps the eleven botanicals whole.
+>
+> Today {doctor_short} {doctor_role}: the plaster that carries the old formula in a form you peel, press and wear for
+> up to 24 hours. {doctor_disclosure}
+
+Check before you sign: "many of the people you see" and "pills that wore off" must match your own practice.
+
+#### A7.3 · Your story, told in full
+
+For the welcome email, a video, an interview or a podcast: the same story as step 8f, at the length of a
+conversation. **First person, sample wording, about 330 words.** Seven beats; keep the beats, rewrite the words.
+
+| Beat | What it does | Sample wording |
+| --- | --- | --- |
+| 1 · The clinic | Where you stand: every day, real backs | "For {doctor_years} years I have treated aching backs in {doctor_city}. Teachers, nurses, drivers, people who sit all day and people who lift all day. So many of them told me the same thing: the pill in the morning was worn off by the afternoon, and the ache was back." |
+| 2 · The question | What sent you | "I kept coming back to one question from the old books. Why did the oldest Chinese masters treat an ache from the outside, right where it sits? The Miao of Guizhou still do. I wanted to see it with my own eyes." |
+| 3 · The road | The effort it took | "In {doctor_trip_date} I went to the Miao mountains of Guizhou. The last part of the way was on foot, up stone steps between wooden houses, with a young guide pointing the way." |
+| 4 · The master | What was handed to you | "The master had no book. He had his hands, his memory and a table of roots and bark. He showed me how the herbs are chosen, how they are kept together, and why they are held on the skin, right where the ache is. He learned it the same way, from the master before him." |
+| 5 · The maker | Where the formula lives today | "In Qiandongnan I met the maker. Eleven botanicals, weighed by hand and kept whole, the way the masters keep them." |
+| 6 · The new way | What changed and what did not | "The old plasters were cooked over a fire and warmed before you wore them. Norolax keeps the formula and leaves out the wok and the fire. You peel it, press it on and get on with your day, for up to 24 hours." |
+| 7 · Why my name is on it | The honest stake | "I won't tell you it does more than it does. It is for the temporary relief of minor aches and pains of muscles and joints. If you ever have leg weakness, numbness around the groin, or changes in bladder or bowel control, see a doctor today. For the everyday ache of a back that works hard, this is the old way, made new. [Your connection to Norolax, in your own words, for example: Norolax pays me as an adviser.]" |
+
+Beats 3 to 5 describe real people and real moments: change every detail that did not happen (A3). Beat 7 keeps the
+label claim, the safety line and the disclosure, always.
+
+#### A7.4 · How you sound
+
+- **A teacher, not a salesman.** Calm, plain, curious. You explain; you never push.
+- **Short sentences, real things:** roots, bark, cloth, steps, hands, a back at the end of the day.
+- **"I saw, I asked, I learned"**, never "studies show". Your experience is the authority; you do not borrow one.
+- **Respect for the masters and the maker.** They are your teachers, never props, never "exotic", never "ancient
+  secrets the experts don't want you to know".
+- **Words you use:** the old way, the outside way, the masters, the maker, an ache, a back that works hard, peel,
+  press, wear.
+- **Words you never use:** everything in A6, plus miracle, breakthrough, guaranteed, game changer, "doctors hate",
+  "big pharma". No fear, no hype, no countdowns.
+
+#### A7.5 · How you look
+
+- **You, as you are.** The clothes you really wear at work, the clothes you really travelled in. No costume.
+- **Colours that sit with the brand:** indigo, navy, white, undyed linen, warm wood. No loud patterns or other brands'
+  logos.
+- **Light:** natural window light, soft and warm, the calm of the porcelain photos on the page (docs/06).
+- **Places:** your clinic, your study, the village, the maker's workshop. Real places only.
+- **Props, real only:** your own books, your spine model, a real Norolax box or plaster. A white coat or a
+  stethoscope only if you really use them. No diplomas you do not hold. No lab, no test tubes (they suggest testing
+  that was not done).
+- **Never:** an AI-made or AI-edited face, stock photos, a re-staged trip shown as the real trip.
+
+#### A7.6 · Where you appear
+
+| Place | What you do there | Rule |
+| --- | --- | --- |
+| Sales page, step 8f | The hero chapter (A3) | Built; goes live with the switch (B2) |
+| Sales page, step 12 (optional) | A practitioner card with a different line from 8f | `toggles.practitioner`; never the same words twice |
+| Welcome email | Your story in full (A7.3), signed by you | The disclosure in the email itself |
+| A letter in the box (optional) | The short bio and how to wear it, about 120 words | Reviewed and signed like the page |
+| Ads (Meta, TikTok, Google) | The 4:5 still and the 60-second video (A7.7, A7.8) | Only after B1; disclosure in the ad text; never the sample photos; each platform's health ad rules |
+| Your own social accounts, interviews | The bios and the story | You disclose too: the platform's paid partnership label or "#ad" |
+
+#### A7.7 · Extra photos and video for the persona (optional, same shoot day)
+
+Shot on the same day as photos 2, 6 and 7, in your clinic. Same rules as A5.
+
+| # | What | Moment | Framing | Size |
+| --- | --- | --- | --- | --- |
+| 8 | Headshot | Same as photo 7, framed square | Head and shoulders, centred, looking at the camera | 1:1, at least 2000 × 2000 |
+| 9 | Ad still | You in your consulting room holding a real Norolax box, looking at the camera | Waist up, the box at chest height, its front readable | 4:5, at least 1600 × 2000 |
+| 10 | Video to camera | You telling the story (A7.8), seated, in soft window light | Chest up, eyes to the lens, a clip-on microphone | 9:16 vertical, 4K or 1080p, 60 seconds plus a 30-second cut |
+| 11 | B-roll from the trip | The village, the master's hands with a root, the maker's scale | Whatever you filmed on the trip | Any; only real trip footage |
+
+#### A7.8 · Sample video script, "Meet {doctor_short}" (60 seconds)
+
+| Time | Picture | You say |
+| --- | --- | --- |
+| 0:00 | You, to camera | "For {doctor_years} years I've treated aching backs in {doctor_city}." |
+| 0:05 | Your clinic (photo 2 or footage) | "So many patients told me the same thing: the pill wears off by the afternoon." |
+| 0:12 | The old book; the stone steps of the village | "So I went to find out why the oldest Chinese masters treated an ache from the outside. The Miao of Guizhou still do." |
+| 0:24 | The master's hands and a root; the maker's scale | "A master showed me how. No book, just his hands and his memory. And a maker who still keeps all eleven botanicals together." |
+| 0:38 | You pressing the plaster onto a lower back | "Norolax is that old plaster, made new. No wok, no fire. Peel, press, and wear it for up to 24 hours." |
+| 0:50 | You, to camera | "For the temporary relief of minor aches and pains of muscles and joints. The old way, made new." |
+| On screen | Throughout the last 10 seconds | {doctor_name}, {doctor_credential} · {doctor_disclosure} · "Model" on the back in the press shot · "Dramatization" on any re-created moment |
+
+The 30-second cut keeps 0:00, 0:24, 0:38 and 0:50. Any footage that is not from the trip is labelled as a later
+visit or left out.
+
 ---
 
 ## Part B · For Zed: before the doctor goes live
@@ -197,7 +332,7 @@ Keep them in your own files. Only the facts that appear on the page go into the 
 - [ ] **Proof of the trip** kept on file: the original photos with their dates, tickets or the visa page. If an ad
       platform, a payment provider or a regulator asks, the story can be shown to be true.
 - [ ] **Ads:** Meta, TikTok and Google review health products and expert claims strictly; run ads with his name or
-      face only once the above is done, and never use the sample photos in any ad.
+      face only once the above is done, and never use the sample photos in any ad. The ad still and the video are in A7.7.
 
 ### B2 · How it goes live
 
