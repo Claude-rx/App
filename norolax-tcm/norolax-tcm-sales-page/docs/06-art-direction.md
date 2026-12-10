@@ -1,28 +1,29 @@
 # 06 · Art direction and imagery
 
-Reference style: Kobe Chong's "Traditional Chinese Medicine Concourse 2026" for Watsons Malaysia (Behance gallery 253312641): vintage botanical engravings, printmaking texture, specimen labels, big calligraphy over a khaki mountain, a cinnabar fret frame, faint carved leaves. We follow the spirit, never copy it.
+**v4 (10 Dec 2026): the page is photographic.** Zed found the printed look (engravings, woodblock texture, paper grain) weak and cheap next to premium wellness brands, and pointed at im8health.com for the level of polish. From v4 every image on the page is a photograph or a photographic render, set in soft white cards on warm porcelain or inside deep indigo bands. The engravings stay in `assets/` for print, packaging inserts and social posts, never on the page. We take only the polish from IM8, never its content, wording, layout of claims, logo or brand assets.
 
-## The house style: the print
+## The house style: porcelain still life
 
-Every illustration is printed, not drawn.
+- **Grounds:** seamless warm porcelain (#F3EEE7) for ingredients and heritage objects, cool porcelain grey (#EEF0F2) for the everyday things people tried (step 9). Soft daylight from the upper left, one soft contact shadow, nothing else in the frame.
+- **The celadon dish:** every ingredient sits on the same pale celadon porcelain dish, shot at the same three-quarter angle and scale, so the eleven read as one set (`ing-*`).
+- **Objects, not people,** wherever the page argues (step 9 pills, heating pad, drugstore patch, mat, massage table; step 20 the brush and letter).
+- **Deep bands:** the channel chart and the route map are remade in the same world: a porcelain figure with indigo and red channel lines (`ch-chart`, labelled Illustration, cropped at the hips), a midnight-indigo relief map with no text (`fd-route-map`; the place labels are HTML, so they stay translatable and true).
+- **Honesty chips** stay on every image that needs one: Model, Illustrative scene (plus Models), Dramatization (plus Model or Models), Illustration. Still lifes of objects and ingredients carry none, like the herb flat lay.
+- **Never:** glowing skin, blue "pain" overlays, red-hot zones, molecules, lab-coat stock, neon, glossy 3D plastic, a cinnabar background.
 
-- **One ink.** Charcoal `#37342A` on paper `#FBF6EA`. Alternatives are whole prints in one other ink: indigo `#1F3552`, or cream on walnut/indigo. Never mix inks inside one illustration.
-- **Engraved, not outlined.** Dense hatching, heavy blacks in the shadows, white cut lines for highlights, rough printed edges, paper grain in the ink.
-- **Specimen labels** under every herb: vertical rule, vertical Chinese name, English name, literal meaning.
-- **The calligraphy is the headline** in the promise band: 千年苗医 / 万年苗药 in Noto Serif SC 900 with the print filter, over the khaki mountain.
-- **Frame and ground:** thin cinnabar rule with fret corners on the buy box and promise band only. Carved leaves at about 30 percent behind those two only.
+Look line for new stills (GPT Image 2.5, 1:1, 1K):
+
+> premium e-commerce still-life photograph, square; [the subject] on a pale celadon porcelain dish, three-quarter overhead angle, centred, filling about half the frame; seamless warm porcelain backdrop (#F3EEE7), soft diffused daylight from the upper left, one gentle contact shadow; clean, minimal, high-end wellness brand photography; no text, no logo, no hands, no people.
+
+For step 9 objects swap the dish for nothing and the backdrop for cool porcelain grey (#EEF0F2). Make the subject read at 170 px: the first drugstore patch (white on grey) vanished, the second is a tan patch half peeled from a white liner.
 
 ## The modern layer
 
-The "modern medicine" half of the idea is shown with precision, not with tech clichés:
-- IBM Plex Mono caps for figures and specs, the measuring ruler, celadon panels, clean tables, the Drug Facts panel.
-- Never: glowing skin, blue "pain" overlays, red-hot zones, 3D renders, lab-coat stock photos, molecules, heat waves.
+The "modern medicine" half of the idea is shown with precision, not tech clichés: Figtree caps labels for figures and specs, big Fraunces numbers over thin rules, celadon (porcelain blue) panels, the comparison grid, the Drug Facts panel.
 
-## The engraved herbs (assets/herbs)
+## The engraved herbs (assets/herbs, archive since v4)
 
-Eleven ingredients as they look in an apothecary drawer: bark strips, sliced roots, resin lumps, crystals. Each comes in charcoal (default on paper), indigo and cream (on dark grounds), as 800 px transparent WebP (`herb-{key}-{ink}.webp`). The 1600 px PNG masters are in the separate Mifang_Herb_Engravings pack if print ever needs them. Sizes on the page: 200 to 300 px around the promise band, 160 to 230 px in grids, never under 96 px.
-
-If more are needed, generate with GPT Image 2.5 or Nano Banana Pro, 1:1, using this look line, then convert to one transparent ink:
+Eleven engravings in charcoal, indigo and cream (800 px transparent WebP, `herb-{key}-{ink}.webp`) remain for print and social use. The page uses the still-life photos (`assets/photo/src/ing-{key}.jpg`, named in `config/ingredients.json` as `photo`). The original engraving look line, if print ever needs more:
 
 > antique apothecary engraving from a 19th-century Chinese pharmacopoeia, printed in one dark charcoal ink, dense parallel and cross hatching, heavy solid blacks in the shadows, crisp white cut lines for highlights, rough woodblock print texture with slight ink spread, isolated and centred on plain off-white paper, generous margin, no colour, no text, no labels, no frame, no background scene.
 
@@ -43,10 +44,10 @@ Rules: light retouching only. Any person who is not a real customer is labelled 
 
 ## Heritage imagery
 
-The **Moodboard** files in `reference/moodboard-do-not-publish/` belong to others: they show the mood (Miao harvest, mortar, black paste, Qing export paintings, meridian charts) and are **never** published. Use our own engravings, the linocut mountain and the scene drawings instead, or licensed footage from Guizhou later.
+The **Moodboard** files in `reference/moodboard-do-not-publish/` belong to others: they show the mood (Miao harvest, mortar, black paste, Qing export paintings, meridian charts) and are **never** published. Use our own photographs and illustrative scenes (labelled), or licensed footage from Guizhou later.
 
 Respect: the Miao are a living people. No costume mash-ups, no dragons and imperial gold, no Japanese zen props (no ensō circles), no fortune-cookie clichés, no red-and-gold New Year overload.
 
 ## What this page never looks like
 
-Clinical white with teal; the stock smiling grandmother; neon or glow; gradients and glossy plastic; more than one pattern in a view; cinnabar as a background.
+Clinical white with teal; the stock smiling grandmother; neon; glossy plastic; more than one pattern in a view; cinnabar as a background; and, since v4, the cheap-print look: paper grain, woodblock texture, hatched engravings on the page.

@@ -5,6 +5,27 @@ two patch styles × 1, 2 or 3 book boxes of 10). Method: the Seven Sweeps (clari
 specificity, emotion, zero risk), then an expert panel. Rules kept: no new claims, no em or en dashes, compliance per
 docs/08, the voice of docs/04.
 
+## v4, the premium redesign (10 Dec 2026)
+
+Zed, on v3: "Not good enough. The printing seems very weak and very cheap. Try to get inspired from IM8
+(im8health.com)." **What changed is the look, not the words or the order:** the 20 steps, every line of copy, every
+honesty label, the two CTAs and the compliance lines are the same. We took IM8's level of polish, not its content: no
+wording, claim, layout of claims, logo or asset of theirs is on the page.
+
+| v3 (the print) | v4 (indigo and porcelain) |
+| --- | --- |
+| Cream paper, brown walnut band, hairline-ruled square cards | Warm porcelain and stone grounds, white rounded cards with soft shadows, deep indigo and night bands with a soft glow |
+| Cormorant Garamond 600, Source Serif 4, IBM Plex Mono caps | Fraunces 400 to 450 (soft, optical size 72) with one italic accent per heading, Figtree for reading and labels. Fonts weigh 297 KB in all (was 560 KB) |
+| Square cinnabar button | Cinnabar pill with a soft red shadow (still the only red besides the seal and prices) |
+| Engraved herbs, engraved objects, an antique channel chart, an engraved map, a brush-and-letter engraving | Still-life photos: eleven ingredients on one celadon dish, five everyday objects, the letter; a porcelain channel figure; a midnight-indigo relief map with a gold route |
+| Ticks and crosses in text, a moss green | Filled circle icons in indigo and grey |
+| Mono stamp labels on photos | Glass pill chips (Model, Illustrative scene, Dramatization, Illustration) |
+
+Only text changes: the alt text of the 19 replaced images (they now say what the photo shows), and `<em>` accents on
+16 headings (no word moved). `docs/03-copy.md` was regenerated and matches the page. Found and fixed on the way: the
+indigo focus ring was invisible on the deep bands (now gold there). The engravings stay in `assets/` for print and
+social use. Design system: docs/05; art direction: docs/06; the new photos: docs/10 and `assets/photo/photos.json`.
+
 ## Step 8e, the founder as the hero (10 Dec 2026)
 
 Zed: "After the root solution, we need to introduce the hero… originally from China but living in California… back to

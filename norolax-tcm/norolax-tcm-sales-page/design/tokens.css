@@ -1,74 +1,83 @@
-/* Norolax · Traditional Chinese Medicine line · design tokens (8 Dec 2026)
+/* Norolax · Traditional Chinese Medicine line · design tokens, v4 "Indigo and Porcelain" (10 Dec 2026)
    One source of truth for colour, type, spacing, radius and shadow.
-   Two layers: the ANCESTRAL layer (print, paper, ink, cinnabar) carries the story;
-   the MODERN layer (celadon, mono type, ruler) carries facts, specs and the "Now" side.
-   Names match design/components.css (mf- classes), so both files work together. */
+   v4 retires the print look (rice paper, engraving ink, walnut, mono labels): Zed found it "weak and cheap" and pointed
+   at im8health.com. We take IM8's level of polish, not its look: the brand's own colours lead (Miao indigo for the
+   deep bands, porcelain for the grounds, cinnabar only for the seal, the one primary button and prices), a soft
+   warm serif for headlines, a clean grotesk for reading and labels, white cards with soft shadows, pill controls.
+   Token NAMES are unchanged from v3, so design/components.css and site/page.css keep working; docs/05 maps old to new.
+   Contrast (WCAG): ink on porcelain 15:1, ink-muted on stone 6.1:1, cinnabar on white 7.4:1, gold on indigo-deep 9:1. */
 
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Noto+Serif+SC:wght@600;900&family=Ma+Shan+Zheng&family=IBM+Plex+Mono:wght@500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,72,300..600,100;1,72,300..600,100&family=Figtree:ital,wght@0,400..700;1,400..500&family=Noto+Serif+SC:wght@400;600;900&family=Ma+Shan+Zheng&display=swap');
 
-:root, [data-theme="paper"] {
-  /* ground */
-  --paper: #FBF6EA;          /* page ground: warm rice paper */
-  --paper-raised: #FFFDF7;   /* cards, buy box, slips */
-  --paper-deep: #F2EBDA;     /* alternating sections */
-  --line: #D8CDB2;           /* hairlines, double rules */
-  --line-strong: #8C7B5E;    /* control borders (3:1) */
+:root, [data-theme="porcelain"] {
+  /* grounds */
+  --paper: #F6F2EC;          /* page ground: warm porcelain */
+  --paper-raised: #FFFFFF;   /* cards, buy box, tables */
+  --paper-deep: #EFE9E1;     /* alternating bands: stone */
+  --line: #E3DCD1;           /* hairlines */
+  --line-strong: #857E72;    /* control borders (3.3:1 on stone, 4:1 on white) */
 
   /* ink */
-  --ink: #2F2C24;            /* body text 12.9:1 on paper */
-  --ink-muted: #5E5546;      /* captions, pinyin, meta (6.8:1) */
-  --print: #37342A;          /* engravings, calligraphy, print rules */
+  --ink: #121D33;            /* body text: indigo ink, 15:1 on porcelain */
+  --ink-muted: #4E566A;      /* captions, meta (6.1:1 on stone) */
+  --print: #121D33;          /* legacy name: the engraved art is retired from the page */
 
   /* accents */
-  --cinnabar: #A3261C;       /* seal red: seal, ONE primary button per screen, prices */
-  --on-cinnabar: #FBF4E8;
+  --cinnabar: #A3261C;       /* seal red: the seal, the ONE primary button, prices. Nothing else. */
+  --on-cinnabar: #FFF8F0;
   --cinnabar-text: #A3261C;
-  --khaki: #BFB392;          /* the mountain, carved leaves (decor only, never text) */
-  --gold: #C9AE74;           /* small rules on dark grounds only */
+  --cinnabar-deep: #7E1A12;  /* the primary button's pressed state */
+  --khaki: #BFB392;          /* decor only, never text */
+  --gold: #E2C48C;           /* italic accents, rules and labels on the deep bands only (10:1 on indigo-deep) */
 
   /* deep grounds */
-  --indigo: #1F3552;         /* Miao indigo: announcement bar, footer, the cloth, story bands */
-  --indigo-deep: #142338;
-  --on-indigo: #F1E8D6;
-  --walnut: #3A2A1F;         /* dark wood: story band, film sections */
-  --on-walnut: #F1E8D6;
-  --moss: #4A5733;           /* positive ticks on paper */
+  --indigo: #1C2E52;         /* Miao indigo: ticks, selected controls, the Norolax column */
+  --indigo-deep: #0F1C33;    /* the deep story bands */
+  --indigo-glow: #2B4675;    /* the soft radial light on the deep bands (decor only) */
+  --on-indigo: #F5EFE6;
+  --night: #0A1324;          /* the deepest band: the founder's chapter, the closing */
+  --walnut: #0A1324;         /* legacy name, now night: the brown band is retired */
+  --on-walnut: #F5EFE6;
+  --moss: #1C2E52;           /* legacy name for "positive": ticks are indigo since v4 */
 
-  /* modern layer ("Now") */
-  --celadon: #E3EBE4;        /* 青瓷 porcelain glaze: the "Now" panel, spec cards */
-  --celadon-line: #B9C9BE;
-  --on-celadon: #1F3552;     /* indigo text on celadon (10:1) */
+  /* modern layer ("Now"): porcelain blue */
+  --celadon: #E9EFF2;
+  --celadon-line: #C9D6DD;
+  --on-celadon: #1C2E52;     /* indigo text on porcelain blue (11.6:1) */
 
   /* legacy names used by components.css */
-  --art-mat: #FBF6EA;
+  --art-mat: #F6F2EC;
   --wash: #B9BE8F;
   --silver: #B9B6AE;
   --thread: #B4AE3C;
-  --focus-ring: #1F3552;
+  --focus-ring: #1C2E52;
 
   /* type */
-  --font-logo: "Cinzel", "Cormorant Garamond", Georgia, serif;          /* logo + small-caps labels only */
-  --font-display: "Cormorant Garamond", "Noto Serif SC", Georgia, serif; /* headlines */
-  --font-text: "Source Serif 4", "Noto Serif SC", Georgia, serif;        /* body: 19px on sales pages */
-  --font-cn: "Noto Serif SC", "Songti SC", serif;                        /* Chinese text; 900 for the big saying */
-  --font-brush: "Ma Shan Zheng", "Noto Serif SC", serif;                 /* 1 to 4 brush characters only */
-  --font-mono: "IBM Plex Mono", ui-monospace, monospace;                 /* specs, rulers, the modern layer */
+  --font-logo: "Fraunces", Georgia, serif;                                       /* the logo is an SVG; this is for small-caps fallbacks */
+  --font-display: "Fraunces", "Noto Serif SC", Georgia, serif;                   /* headlines, big numbers, quotes: weight 400 to 500 */
+  --font-text: "Figtree", "Helvetica Neue", Arial, "Noto Serif SC", sans-serif;  /* reading text, UI, prices: 17 px phone, 19 px desktop */
+  --font-label: "Figtree", "Helvetica Neue", Arial, sans-serif;                  /* eyebrows and tags: 700, uppercase, tracked */
+  --font-mono: var(--font-label);                                                /* legacy name: the mono labels became Figtree labels */
+  --font-cn: "Noto Serif SC", "Songti SC", serif;                                /* Chinese text */
+  --font-brush: "Ma Shan Zheng", "Noto Serif SC", serif;                         /* 1 to 4 brush characters only */
 
   /* spacing (4-pt scale) */
   --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 24px;
-  --space-6: 32px; --space-7: 48px; --space-8: 72px; --space-9: 112px;
+  --space-6: 32px; --space-7: 48px; --space-8: 72px; --space-9: 128px;
 
-  /* radius: paper is square */
-  --radius-none: 0px; --radius-s: 3px; --radius-m: 8px; --radius-pill: 999px;
+  /* radius: porcelain is soft */
+  --radius-none: 0px; --radius-s: 8px; --radius-m: 16px; --radius-l: 24px; --radius-pill: 999px;
 
-  /* shadow: paper on a table */
-  --shadow-paper: 0 1px 0 rgba(30,26,22,.08), 0 10px 24px -14px rgba(30,26,22,.45);
-  --shadow-stamp: inset 0 -3px 0 rgba(0,0,0,.22);
-  --shadow-cta: 0 4px 0 #6E150F, 0 10px 22px rgba(163,38,28,.28);
+  /* shadow: a card lifted off the table */
+  --shadow-card: 0 1px 2px rgba(15, 28, 51, .05), 0 18px 40px -22px rgba(15, 28, 51, .22);
+  --shadow-lift: 0 2px 6px rgba(15, 28, 51, .06), 0 28px 60px -28px rgba(15, 28, 51, .34);
+  --shadow-paper: var(--shadow-card);       /* legacy name */
+  --shadow-stamp: 0 10px 24px -12px rgba(163, 38, 28, .55);
+  --shadow-cta: 0 12px 28px -12px rgba(163, 38, 28, .6);
 
   /* layout */
   --container: 1200px;
-  --gutter: 16px;
+  --gutter: 20px;
 }
 
 /* Base used by the reference page; keep or replace in the build */

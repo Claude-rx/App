@@ -12,7 +12,7 @@ Owner: Zed (CEO). Kit updated 8 Dec 2026. Store: norolax.com (Shopify).
 
 Tagline: **Ancestral ingredients. Modern medicine.** Seal phrase: **古方新制**, "the old formula, newly made".
 
-The page must feel like an heirloom, not a drugstore: high perceived value through restraint, paper, print, the seal and real detail.
+The page must feel like an heirloom, not a drugstore: high perceived value through restraint, the seal and real detail. Since v4 (10 Dec 2026) the look is premium-modern, "Indigo and Porcelain": soft serif headlines, white rounded cards, deep indigo bands and still-life photography (Zed rejected the paper-and-print look as cheap and pointed at im8health.com for the polish; we take the polish only, never their content or brand). docs/05 and docs/06 are the current system.
 
 ## 2. Non-negotiables
 
@@ -36,7 +36,7 @@ The page must feel like an heirloom, not a drugstore: high perceived value throu
 | 3 | `docs/03-copy.md` | Final copy for every step (v2, generated from the page by `tools/export_copy.py`) |
 | 4 | `docs/04-brand-identity.md` | Name, logo, seal, voice, words we use and never use |
 | 5 | `docs/05-design-system.md` | Colour, type, layout, components, ornament, motion, accessibility |
-| 6 | `docs/06-art-direction.md` | Print style, engravings, photography and video shot list |
+| 6 | `docs/06-art-direction.md` | Porcelain still-life photography (v4), honesty chips, the engraving archive, shot list |
 | 7 | `docs/07-buyer-persona.md` | Who we write for, their words, which step uses each finding |
 | 8 | `docs/08-claims-and-compliance.md` | What we can and cannot say, label and safety text |
 | 9 | `docs/09-story-and-sources.md` | Heritage facts with sources, the eleven ingredients, narrator rule |
@@ -44,7 +44,7 @@ The page must feel like an heirloom, not a drugstore: high perceived value throu
 | 11 | `docs/11-build-and-shopify.md` | Static prototype, then Shopify sections |
 | 12 | `docs/12-qa-checklist.md` | What must pass before hand-back |
 | data | `config/page.config.json`, `config/ingredients.json` | Prices, packs, urgency, scarcity, toggles, ingredients |
-| look | `reference/visual-reference/index.html` | The right visual language (open in a browser). **Not the structure** and its extra buttons break the two-CTA rule: take the look only |
+| look | `docs/05` (v4) | The current look. `reference/visual-reference/index.html` is the v1 print look, kept for reference: **not the structure** (its extra buttons break the two-CTA rule) and, since v4, not the look |
 
 ## 4. How to work
 
@@ -77,8 +77,9 @@ design/tokens.css        the only source of colours, fonts, spacing
 design/components.css    ready mf- components
 config/                  page.config.json, ingredients.json
 assets/brand/logo/       logo set (SVG, PNG, favicon); proposals/ for reference
-assets/herbs/            11 engraved herbs x 3 inks (transparent WebP, 800 px)
-assets/print/            leaves, fret frame and corner, linocut mountains, print filter
+assets/herbs/            11 engraved herbs x 3 inks (archive since v4: print and social only)
+assets/print/            leaves, fret frame and corner, linocut mountains, print filter (archive since v4)
+assets/photo/            photography masters (src/) and photos.json; web sizes in assets/web/photo/
 assets/patterns/         indigo flower cloth, Miao trim
 assets/scenes/           placement map, mountain elders
 assets/packaging/        book box and pouch concept

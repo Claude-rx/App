@@ -47,7 +47,7 @@ The four logo proposals, reference only.
 
 ## `assets/herbs/`
 
-Engraved herbs: charcoal on paper (default), indigo, cream on dark. Steps 10c (xuejie), 10d (grid), 13 (both sides).
+Engraved herbs: charcoal on paper (default), indigo, cream on dark. **Archive since v4 (10 Dec 2026):** the page shows the still-life photos `ing-*` (below) instead; keep these for print, inserts and social posts.
 
 | File | Size | Dimensions |
 | --- | --- | --- |
@@ -137,7 +137,7 @@ The key visual (reference for step 13, and for ads and the OG image) and the Ele
 | `norolax-eleven-botanicals-plate-1200x1600.jpg` | 215 KB | 1200 × 1600 |
 | `norolax-key-visual-1600x900.jpg` | 241 KB | 1600 × 900 |
 
-## `assets/photo/` (photography, v3: 22 photos; 8e adds 7)
+## `assets/photo/` (photography, v3: 22 photos; 8e adds 7; v4 adds 17 stills)
 
 Masters in `assets/photo/src/` (JPEG); `tools/make_photos.py` writes `assets/web/photo/{name}-{240,480,800,1200,1600}.webp`.
 `assets/photo/photos.json` lists each one. **All AI-made** with Kie.ai (GPT Image 2.5), the product shots from the real
@@ -161,7 +161,7 @@ the boxes exist, and if the shipped box differs from the concept.
 | `nx-model-knee` | model | The smaller patch worn on the front of a gardener's knee | yes | 1 to 5, 14 |
 | `nx-model-bedside` | model | Evening: a wife presses the patch onto her husband's lower back | yes | 19 |
 | `nx-herbs-flatlay` | product | Dried Miao herbs on rice paper: notoginseng, teasel root, stretch-sinew grass, vines, cynanchum and dragon's blood resin | no | 10 |
-| `fd-route-map` | illustration | An engraved map of the Pacific: Guizhou's karst mountains on the left, the coast of California on the right, no text (the place names and route are HTML/SVG on top) | no | 8e |
+| `fd-route-map` | illustration | v4: a midnight-indigo relief map of the Pacific: Guizhou's karst mountains on the left, the coast of California on the right, faint graticule, no text (the place names, pins and gold route are HTML/SVG on top) | no | 8e |
 | `fd-journey` | dramatization | A traveller seen from behind, canvas bag on the shoulder, walks up stone steps into a Miao village at dawn | yes (back view) | 8e |
 | `fd-handover` | dramatization | Hands only: an elder Miao herbalist hands the indigo plaster to younger hands, the old black paste on cloth beside them | yes (hands) | 8e |
 | `fd-hero-elder` | dramatization | The hero (a man about 50, navy shirt, notebook) sits across a table of dried herbs from the elder Miao herbalist of `ch-elder` as she shows him a root | yes (face) | 8e |
@@ -173,7 +173,7 @@ the boxes exist, and if the shipped box differs from the concept.
 | `ch-grind` | scene | Weathered hands roll an iron boat grinder over bark and roots (hands only) | no | 8 |
 | `ch-paste` | scene | A dark herbal paste cooks down in an iron wok over a wood fire | no | 8 |
 | `ch-compress` | scene | An elderly Miao healer presses a herbal plaster onto a farmer's lower back (models) | yes | 8 |
-| `ch-chart` | illustration | Antique-style channel chart of the back, cropped at the waist: a line-drawn figure with red channel lines down to the lower back, no text | no | 7 |
+| `ch-chart` | illustration | v4: a porcelain figure of the back, cropped at the hips, with the old channel lines in indigo and red points down to the lower back, no text (1200 px square) | no | 7 |
 | `nx-problem` | model | A man in his late fifties climbs out of a pickup, one hand on his lower back | yes | 6 |
 | `nx-before` | model | Dawn: a woman in her early fifties sits on the edge of the bed, hand on her lower back | yes | 11 |
 | `nx-after` | model | The same woman later, kneeling in her vegetable garden with a basket of tomatoes, smiling | yes | 11 |
@@ -183,6 +183,13 @@ the boxes exist, and if the shipped box differs from the concept.
 | `nx-use-press` | model | Hands press the lower back plaster onto a lower back and smooth it from the middle out (model, no face) | yes | 1 to 5, 14 |
 | `nx-box-trio` | product | Three thread-bound indigo book boxes on walnut with rice paper and dried roots. A render of the packaging concept (assets/packaging); the Norolax logo is the real SVG composited onto the cream band, never redrawn | no | 16 |
 | `ch-old-plaster` | scene | The old way: black herbal paste spread by hand on coarse homespun cloth, an iron wok of paste and a wooden spatula beside it | no | 10 |
+| `ing-duzhong` … `ing-bohenao` (11) | still | The eleven ingredients, one per photo, each on the same pale celadon dish on warm porcelain (1024 px square; `config/ingredients.json` names each as `photo`) | no | 10d |
+| `obj-pills` | still | A tipped amber pill bottle with white tablets, cool porcelain grey | no | 9 |
+| `obj-heating-pad` | still | A folded grey electric heating pad with its cord and controller | no | 9 |
+| `obj-store-patch` | still | A small thin tan adhesive patch half peeled from its white backing | no | 9 |
+| `obj-mat` | still | A rolled grey exercise mat standing on end | no | 9 |
+| `obj-massage-table` | still | An empty folding massage table | no | 9 |
+| `care-letter` | still | A brush on a celadon rest beside a handwritten letter | no | 20 |
 
 ## Not for publishing
 

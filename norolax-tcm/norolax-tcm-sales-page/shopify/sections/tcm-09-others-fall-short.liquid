@@ -8,10 +8,10 @@
 <div class="wrap">
 <div class="others__head">
 <p class="eyebrow">{{ section.settings.t_bb81235 }}</p>
-<h2 class="h2">{{ section.settings.t_6cf688b }}</h2>
+<h2 class="h2">{{ section.settings.t_0011fa4 }}</h2>
 </div>
 <ul class="tried">
-{%- for block in section.blocks -%}{%- if block.type == 'tried-card' %}<li class="tried__card" {{ block.shopify_attributes }}><img alt="{{ block.settings.a_alt | escape }}" decoding="async" height="320" loading="lazy" src="{% if block.settings.image %}{{ block.settings.image | image_url: width: 640 }}{% else %}{{ block.settings.img_asset | asset_url }}{% endif %}" width="320"/><h3>{{ block.settings.b001 }}</h3><span class="mono tried__tag">{{ block.settings.b002 }}</span></li>
+{%- for block in section.blocks -%}{%- if block.type == 'tried-card' %}<li class="tried__card" {{ block.shopify_attributes }}><img alt="{{ block.settings.a_alt | escape }}" decoding="async" height="480" loading="lazy" sizes="(min-width: 1024px) 220px, 50vw" src="{% if block.settings.image %}{{ block.settings.image | image_url: width: 640 }}{% else %}{{ block.settings.img_asset | asset_url }}{% endif %}" width="480"/><h3>{{ block.settings.b001 }}</h3><span class="mono tried__tag">{{ block.settings.b002 }}</span></li>
 {% endif -%}{%- endfor -%}
 
 
@@ -52,10 +52,10 @@
    "default": "WHY OTHER SOLUTIONS FALL SHORT"
   },
   {
-   "type": "text",
-   "id": "t_6cf688b",
+   "type": "inline_richtext",
+   "id": "t_0011fa4",
    "label": "Everything you tried was aimed somewhere else.",
-   "default": "Everything you tried was aimed somewhere else."
+   "default": "Everything you tried was aimed <em>somewhere else.</em>"
   },
   {
    "type": "text",
@@ -295,7 +295,7 @@
      "type": "text",
      "id": "img_asset",
      "label": "Engraving file (theme asset)",
-     "default": "tcm-eng-05-pill-bottle-charcoal-320.webp"
+     "default": "tcm-photo-obj-pills-480.webp"
     },
     {
      "type": "image_picker",
@@ -306,7 +306,7 @@
      "type": "text",
      "id": "a_alt",
      "label": "Alt",
-     "default": "Engraving of a tipped pill bottle with tablets"
+     "default": "A tipped amber pill bottle with white tablets"
     }
    ]
   }

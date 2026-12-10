@@ -10,7 +10,7 @@ heal, fix, repair, permanent or detox; no disease named as a target; never "FDA 
 ratings, doctors, statistics, timers or stock counts; "Model" on every photo of a person; the red-flag line in steps
 10, 14 and 19; no em or en dashes. `{placeholders}` come from `config/page.config.json`.
 
-How to read it: **H1/H2/H3** are headings; *Eyebrow*, *Mono* and *Image chip* lines are set in IBM Plex Mono caps;
+How to read it: **H1/H2/H3** are headings; *Eyebrow*, *Mono* and *Image chip* lines are set in Figtree caps;
 *Image alt* is what a screen reader says for a picture; lines inside a quote (`>`) show only when the named
 toggle is on; [VERIFY] lines stay off the live page until Zed confirms them.
 
@@ -63,7 +63,7 @@ Persona pill: Can't sit, can't sleep, tired of pills?
 
 Eyebrow (mono): THE OLD MIAO SECRET, MADE MODERN · 古方新制
 
-H1: **Press it on where your back aches. Wear it all day. Sleep in it.**
+H1: **Press it on where your back aches. Wear it all day. *Sleep in it.***
 
 ---
 
@@ -111,7 +111,7 @@ Use line: For the temporary relief of minor aches and pains of muscles and joint
 Image alt: Model climbing out of a pickup truck, one hand pressed to his lower back [labelled Model]
 Eyebrow (mono): THE PROBLEM
 
-H2: **Sitting hurts. Lying down hurts. And the pills only last so long.**
+H2: **Sitting hurts. Lying down hurts. *And the pills only last so long.***
 - **The drive.** Shifting in your seat by the second exit.
 - **The night.** No position that works.
 - **The morning.** First steps holding the counter.
@@ -123,8 +123,8 @@ H2: **Sitting hurts. Lying down hurts. And the pills only last so long.**
 
 Eyebrow (mono): THE ROOT CAUSE
 
-H2: **Your ache lives in one spot. Your pills go everywhere else.**
-Image alt: An old-style Chinese channel chart of the back, its red lines running down to the lower back [labelled Illustration]
+H2: **Your ache lives in one spot. *Your pills go everywhere else.***
+Image alt: A porcelain figure of the back with the old channel lines drawn in indigo and red, running down to the lower back [labelled Illustration]
 Caption: 痛则不通 · **"Where there is pain, there is no free flow."** An old principle of Chinese medicine, which always treated an ache where it lives.
 Mono: A PILL · THE LONG WAY ROUND
 
@@ -151,7 +151,7 @@ Mono: THE OUTSIDE WAY · ON THE SPOT
 Image alt: A Miao village of dark wooden houses on stilts below misty karst peaks and rice terraces [labelled Illustrative scene]
 Eyebrow (mono): THE ROOT SOLUTION · 苗医外治
 
-H2: **The secret they never wrote down.**
+H2: **The secret they never *wrote down.***
 Lede: In the mountains of Guizhou, Miao healers treated aches from the outside, and passed the know-how down by memory.
 
 ### 8b · how old it is
@@ -168,7 +168,7 @@ Sources: China Daily (11 Apr 2025); China's national intangible cultural heritag
 
 Eyebrow (mono): THE OLD WAY, BY HAND
 
-H2: **How the healers did it**
+H2: **How the healers *did it***
 - **Know the herbs.** Taught by an elder, never from a book.
   - Image alt: Models in an illustrative scene: an elderly Miao herbalist shows a root to a young apprentice beside trays of dried herbs [labelled Illustrative scene · Models]
 - **Grind by hand.** Roots, bark and vines from the mountain.
@@ -191,12 +191,12 @@ Eyebrow (mono): 外治 WÀI ZHÌ · WHY THE OUTSIDE WAY WORKS
 > *shown only when toggle `narrator` is on (now off):*
 > Eyebrow (mono): THE BRIDGE · 寻根 BACK TO THE ROOTS
 >
-> H2: **Someone had to carry it across.**
+> H2: **Someone had to *carry it across.***
 > Lede: I was born in China and built my life in America. This is how the old secret came home with me.
 >
 > Image alt: Dramatization with models: the founder, played by a model, sits across a table of dried herbs from an elder Miao herbalist as she shows him a root [labelled Dramatization · Models]
 > Caption: Back in Guizhou, learning the old way.
-> Image alt: An engraved map of the Pacific: the mountains of Guizhou, China, on the left, the coast of California on the right, and the route between them [labelled Illustration]
+> Image alt: A relief map of the Pacific: the mountains of Guizhou, China, on the left, the coast of California on the right, and the route between them [labelled Illustration]
 > **贵州** GUIZHOU
 > {founder_home_short}
 > - 01 · CHINA · Born in {founder_origin}.
@@ -223,17 +223,17 @@ Eyebrow (mono): 外治 WÀI ZHÌ · WHY THE OUTSIDE WAY WORKS
 
 Eyebrow (mono): WHY OTHER SOLUTIONS FALL SHORT
 
-H2: **Everything you tried was aimed somewhere else.**
+H2: **Everything you tried was aimed *somewhere else.***
 - **Pills** · WEAR OFF
-  - Image alt: Engraving of a tipped pill bottle with tablets
+  - Image alt: A tipped amber pill bottle with white tablets
 - **Heating pad** · TIED TO A CHAIR
-  - Image alt: Engraving of an electric heating pad with its cord and plug
+  - Image alt: A folded electric heating pad with its cord and controller
 - **Drugstore patches** · TOO SMALL, TOO THIN
-  - Image alt: Engraving of a small thin adhesive patch peeled from its backing
+  - Image alt: A small thin adhesive patch peeled from its backing
 - **Stretches** · HARD TO START
-  - Image alt: Engraving of a rolled exercise mat
+  - Image alt: A rolled exercise mat standing on end
 - **Chiropractor, massage** · A DAY OR TWO
-  - Image alt: Engraving of an empty massage table
+  - Image alt: An empty folding massage table
 
 H3: **Relief you wear, not swallow**
 | [screen reader: What matters] | Norolax | Daily pain pills | Heating pad | Drugstore patch |
@@ -253,7 +253,7 @@ H3: **Relief you wear, not swallow**
 
 Eyebrow (mono): 古方新制 · WHY IT WORKS
 
-H2: **The whole secret, in one plaster.**
+H2: **The whole secret, *in one plaster.***
 Image alt: The old way: black herbal paste spread by hand on coarse cloth, beside the iron wok it was cooked in [labelled Illustrative scene]
 Caption: 古 THENA black paste from an iron wok, spread by hand, made on the day for one valley.
 Image alt: Norolax plasters in both shapes on rice paper, with dried herbs and indigo cloth
@@ -275,33 +275,33 @@ H2: **Thick enough to see. Wide enough for a whole back.**
 
 Chinese: 古方本草
 
-H2: **The secret was never a hidden ingredient.**
+H2: **The secret was never a *hidden ingredient.***
 Lede: It was the know-how: which herbs, together, and how to wear them. So we print every one.
 
 Image alt: Dried Miao herbs laid out on rice paper: roots, bark, vines, grass and dragon's blood resin
 - 杜仲 · Eucommia bark · Snap it and silver threads stretch between the halves
-  - Image alt: Engraving of eucommia bark
+  - Image alt: Dried eucommia bark on a celadon dish
 - 伸筋草 · Stretch-sinew grass · "The grass that stretches the sinews"
-  - Image alt: Engraving of stretch-sinew grass
+  - Image alt: A bundle of dried stretch-sinew grass on a celadon dish
 - 续断 · Teasel root · "Mend what is broken"
-  - Image alt: Engraving of teasel root
+  - Image alt: Dried teasel roots on a celadon dish
 - 九龙藤 · Nine-dragon vine · A liana that twists like a dragon
-  - Image alt: Engraving of nine-dragon vine
+  - Image alt: Nine-dragon vine and its cut slices on a celadon dish
 - 三七 · Notoginseng · "Three-seven": three stalks, seven leaflets
-  - Image alt: Engraving of notoginseng
+  - Image alt: Dried notoginseng roots on a celadon dish
 - 血竭 · Dragon's blood · A dark red resin long used in plasters
-  - Image alt: Engraving of dragon's blood
+  - Image alt: Dragon's blood resin and powder on a celadon dish
 - 徐长卿 · Xu Changqing herb · Named after a healer of the same name
-  - Image alt: Engraving of Xu Changqing herb
+  - Image alt: Xu Changqing roots on a celadon dish
 - 五香血藤 · Five-fragrance blood vine · A mountain vine with red berry globes
-  - Image alt: Engraving of five-fragrance blood vine
+  - Image alt: Slices of five-fragrance blood vine on a celadon dish
 
 - 冰片 **Borneol** · "Ice flakes": the cool scent
-  - Image alt: Engraving of borneol
+  - Image alt: Borneol crystals on a celadon dish
 - 樟脑 **Camphor** · Active ingredient, from the camphor tree: the warmth
-  - Image alt: Engraving of camphor
+  - Image alt: Camphor blocks on a celadon dish
 - 薄荷脑 **Menthol** · Active ingredient, from mint: the cool you feel first
-  - Image alt: Engraving of menthol
+  - Image alt: Menthol crystals and a mint sprig on a celadon dish
 
 Note: In the US, camphor and menthol are the active ingredients. The eight herbs and borneol are part of the traditional formula and appear on the label as inactive ingredients.
 
@@ -316,7 +316,7 @@ Relief is temporary. This plaster will not change your spine, your discs or your
 
 Eyebrow (mono): BEFORE AND AFTER
 
-H2: **Same Tuesday. Different back.**
+H2: **Same Tuesday. *Different back.***
 Image alt: Model at dawn, sitting on the edge of her bed with one hand on her lower back [labelled Model]
 Caption: BEFORE · 6:30 · First steps of the day, holding your back.
 Image alt: The same model later that day, kneeling in her vegetable garden with a basket of tomatoes, smiling [labelled Model]
@@ -351,7 +351,7 @@ Image alt: Models, a couple in their sixties, walking hand in hand over misty hi
 
 Mono: A Miao saying: a thousand years of healers, ten thousand years of herbs
 
-Tagline: Ancestral ingredients. Modern medicine.
+Tagline: Ancestral ingredients. *Modern medicine.*
 
 Lede: The drive without counting exits. Dinner to the last bite. A night without counting the hours to the next pill.
 
@@ -366,7 +366,7 @@ Lede: The drive without counting exits. Dinner to the last bite. A night without
 
 Eyebrow (mono): HOW TO USE IT
 
-H2: **Peel. Press. Wear it through your day.**
+H2: **Peel. Press. *Wear it through your day.***
 - Peel. · Clean, dry skin. Lift the liner.
   - Image alt: Hands peel the paper liner off a Norolax plaster to show the brown herbal layer
 - Press. · Over the ache, centred. Smooth it from the middle out.
@@ -418,7 +418,7 @@ Do not use on wounds or damaged, broken or irritated skin. Do not use with a hea
 
 Eyebrow (mono): {guarantee_name_caps}
 
-H2: **Judge it on your own back.**
+H2: **Judge it on *your own back.***
 Lede: {guarantee_text}
 
 You either get your days back, or you get your money back. There is no third option.
@@ -431,7 +431,7 @@ Image alt: Three Norolax book boxes, thread-bound in indigo flower cloth, on a w
 Caption: Each box opens like an old thread-bound Chinese book. The kind of box you keep.
 Eyebrow (mono): THE OFFER
 
-H2: **Stock up for the bad weeks.**
+H2: **Stock up for *the bad weeks.***
 Lede: One box at home, one at work. The next bad morning starts with a plaster already in the drawer.
 
 H3: **What's inside the book box**
@@ -487,7 +487,7 @@ Mono: SMALL BATCHES FROM GUIZHOU · 黔东南
 
 ## 19 · FAQ
 
-H2: **Before you buy: the honest answers**
+H2: **Before you buy: *the honest answers***
 Image alt: Models at home in the evening: a woman presses a Norolax plaster onto her husband's lower back [labelled Models]
 Caption: Yes, you can sleep in it.
 **Q: What is the "secret"?**
@@ -542,7 +542,7 @@ A: {guarantee_short}
 
 ## 20 · Customer service
 
-Image alt: Engraving of a brush resting on a handwritten letter
+Image alt: A brush resting beside a handwritten letter
 Eyebrow (mono): CUSTOMER SERVICE
 
 H2: **A real person answers**
@@ -551,6 +551,6 @@ Lede: Write to {support_email}, before or after you order. We answer every messa
 {company_name} · {company_address}
 
 Image alt: Norolax · Traditional Chinese Medicine
-Tonight, sit through dinner.
+Tonight, *sit through dinner.*
 
 P.S. Tonight is a good night to find out. One plaster stays on the spot that aches, day and night, and {guarantee_name} means you risk nothing.

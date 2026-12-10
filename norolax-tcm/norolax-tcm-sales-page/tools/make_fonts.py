@@ -5,8 +5,10 @@ Why: design/tokens.css and design/components.css load Google Fonts with @import.
 chain (page -> tokens.css -> fonts.googleapis.com -> fonts.gstatic.com) plus about 1.5 MB of Chinese font slices.
 This script downloads only what the page uses:
 
-  Latin   Cormorant Garamond 500/600/700/500 italic, Source Serif 4 400/600/400 italic (optical sizes),
-          IBM Plex Mono 500/600; latin and latin-ext subsets only (latin-ext covers pinyin tone marks).
+  Latin   v4 (10 Dec 2026): Fraunces (display; variable weight 300 to 600, upright and italic, with the optical
+          size pinned at 72 and the SOFT axis at 100: the soft, warm cut, and half the bytes of the full variable font) and Figtree (text and labels; variable weight 400 to 700, italic 400 to 500).
+          latin and latin-ext subsets only (latin-ext covers pinyin tone marks). Until v3 the page used
+          Cormorant Garamond, Source Serif 4 and IBM Plex Mono; docs/05 says why they were retired.
   Chinese Noto Serif SC 400/600/900 and Ma Shan Zheng, subset with Google's text= parameter to exactly the
           Chinese characters found in site/sections/*.html, config/*.json and sections/*.liquid, plus ASCII.
           Cinzel is not loaded: the logo is an SVG with outlined type.
@@ -22,9 +24,8 @@ OUT = os.path.join(ROOT, 'assets', 'fonts')
 UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'
 API = 'https://fonts.googleapis.com/css2?'
 
-LATIN = ['Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500',
-         'Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400',
-         'IBM+Plex+Mono:wght@500;600']
+LATIN = ['Fraunces:ital,opsz,wght,SOFT@0,72,300..600,100;1,72,300..600,100',
+         'Figtree:ital,wght@0,400..700;1,400..500']
 CJK = ['Noto+Serif+SC:wght@400;600;900', 'Ma+Shan+Zheng']
 KEEP_SUBSETS = {'latin', 'latin-ext'}
 CJK_RE = re.compile(r'[　-〿㐀-䶿一-鿿＀-￯]')

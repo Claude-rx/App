@@ -38,12 +38,12 @@ Global: announcement bar, header (logo + anchors), **sticky bar** (the second an
 
 ## High perceived value: make it feel like an heirloom
 
-- Rice paper ground, engraved herbs with specimen labels, the cinnabar seal, the thread-bound book box, carved leaves and the fret frame on the first screen and step 13 only.
-- Numbers set like a pharmacopoeia entry in IBM Plex Mono caps (17 × 25 CM · 24 H · 11 BOTANICALS · BATCH).
-- Big calm type (Cormorant Garamond headlines, Source Serif 4 body at 19 px), generous space, slow rhythm.
+- v4 (10 Dec 2026), "Indigo and Porcelain": warm porcelain grounds, white rounded cards with soft shadows, deep indigo bands with a soft glow, the cinnabar seal, the thread-bound book box, still-life photography (the eleven ingredients on one celadon dish). The paper-and-engraving look of v1 to v3 is retired from the page (docs/05, docs/06).
+- Numbers set large and quiet (Fraunces) over thin rules, labels in Figtree caps (17 × 25 CM · 24 H · 11 BOTANICALS).
+- Big calm type (Fraunces 400 headlines with one italic accent, Figtree body at 19 px), generous space, slow rhythm.
 - One cinnabar button, one seal and one pattern per view. No discount-store badges, starbursts or "SALE".
 - The offer is framed as what you get and what it replaces, never as a cheap price.
-- Match `reference/visual-reference/index.html` for the look (its section order and extra buttons are not the spec).
+- The look is docs/05 (v4). `reference/visual-reference/index.html` shows the v1 print look: its section order and extra buttons are not the spec, and since v4 neither is its look.
 
 ## Hard rules
 

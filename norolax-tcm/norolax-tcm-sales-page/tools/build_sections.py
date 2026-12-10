@@ -25,6 +25,13 @@ import glob, html, json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
+
+
+def first_screen_families():
+    """The first family of --font-display and --font-text in design/tokens.css: the headline and body fonts of the
+    first screen, preloaded so the hero text never swaps late. Read from the tokens, so a type change needs no edit here."""
+    tokens = open(os.path.join(ROOT, 'design', 'tokens.css'), encoding='utf-8').read()
+    return [re.search(r'--font-%s:\s*"([^"]+)"' % k, tokens).group(1) for k in ('display', 'text')]
 SITE = os.path.join(ROOT, 'site')
 
 
@@ -87,8 +94,8 @@ def ing_view(i, it, group_index):
     return dict(it, num=NUMERALS[group_index] if group_index < len(NUMERALS) else str(group_index + 1),
                 no=f'{group_index + 1:02d}', active=active,
                 meaning_line=('Active ingredient, ' + meaning[0].lower() + meaning[1:]) if active else meaning,
-                img480=it['images']['charcoal'].replace('assets/herbs/', 'assets/web/herbs/').replace('.webp', '-480.webp'),
-                img320=it['images']['charcoal'].replace('assets/herbs/', 'assets/web/herbs/').replace('.webp', '-320.webp'))
+                img480=f"assets/web/photo/{it['photo']}-480.webp",   # v4: still-life photos (assets/photo/photos.json)
+                img240=f"assets/web/photo/{it['photo']}-240.webp")
 
 herbs = [ing_view(i, it, n) for n, (i, it) in enumerate([(i, it) for i, it in enumerate(ingredients) if it['group'] == 'herb'])]
 cooling = [ing_view(i, it, n) for n, (i, it) in enumerate([(i, it) for i, it in enumerate(ingredients) if it['group'] == 'cooling'])]
@@ -214,7 +221,7 @@ def main():
         if os.path.exists(fonts_path):
             parts.append(read('assets', 'fonts', 'fonts.css').replace("url('nx-", "url('assets/fonts/nx-"))
             faces = json.load(open(os.path.join(ROOT, 'assets', 'fonts', 'fonts.json'), encoding='utf-8'))['faces']
-            for fam in ('Cormorant Garamond', 'Source Serif 4'):          # headline and body: the first-screen fonts
+            for fam in first_screen_families():          # headline and body: the first-screen fonts
                 f = next((x for x in faces if x['family'] == fam and x['style'] == 'normal' and x['subset'] == 'latin'), None)
                 if f and f['file'] not in preload:
                     preload.append(f['file'])

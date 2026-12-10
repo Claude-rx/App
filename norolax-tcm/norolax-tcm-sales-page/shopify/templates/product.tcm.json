@@ -65,8 +65,8 @@
      "settings": {
       "b001": "Pills",
       "b002": "WEAR OFF",
-      "img_asset": "tcm-eng-05-pill-bottle-charcoal-320.webp",
-      "a_alt": "Engraving of a tipped pill bottle with tablets"
+      "img_asset": "tcm-photo-obj-pills-480.webp",
+      "a_alt": "A tipped amber pill bottle with white tablets"
      }
     },
     "b02": {
@@ -74,8 +74,8 @@
      "settings": {
       "b001": "Heating pad",
       "b002": "TIED TO A CHAIR",
-      "img_asset": "tcm-eng-06-heating-pad-charcoal-320.webp",
-      "a_alt": "Engraving of an electric heating pad with its cord and plug"
+      "img_asset": "tcm-photo-obj-heating-pad-480.webp",
+      "a_alt": "A folded electric heating pad with its cord and controller"
      }
     },
     "b03": {
@@ -83,8 +83,8 @@
      "settings": {
       "b001": "Drugstore patches",
       "b002": "TOO SMALL, TOO THIN",
-      "img_asset": "tcm-eng-07-store-patch-charcoal-320.webp",
-      "a_alt": "Engraving of a small thin adhesive patch peeled from its backing"
+      "img_asset": "tcm-photo-obj-store-patch-480.webp",
+      "a_alt": "A small thin adhesive patch peeled from its backing"
      }
     },
     "b04": {
@@ -92,8 +92,8 @@
      "settings": {
       "b001": "Stretches",
       "b002": "HARD TO START",
-      "img_asset": "tcm-eng-08-exercise-mat-charcoal-320.webp",
-      "a_alt": "Engraving of a rolled exercise mat"
+      "img_asset": "tcm-photo-obj-mat-480.webp",
+      "a_alt": "A rolled exercise mat standing on end"
      }
     },
     "b05": {
@@ -101,8 +101,8 @@
      "settings": {
       "b001": "Chiropractor, massage",
       "b002": "A DAY OR TWO",
-      "img_asset": "tcm-eng-09-massage-table-charcoal-320.webp",
-      "a_alt": "Engraving of an empty massage table"
+      "img_asset": "tcm-photo-obj-massage-table-480.webp",
+      "a_alt": "An empty folding massage table"
      }
     }
    },

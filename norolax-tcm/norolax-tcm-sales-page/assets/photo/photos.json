@@ -1,5 +1,5 @@
 {
-  "_note": "Product photography for the page, made with Kie.ai (GPT Image 2.5) from the real Norolax Contour patch photos as references, on Zed's instruction (8 Dec 2026). The patches match the real product; the people are AI models and carry a visible \"Model\" label wherever they appear. Replace any of these with real photography when it exists (docs/06 shot list): same name, run tools/make_photos.py. v3 (9 Dec 2026) adds the ch-* heritage scenes (Miao village, herbalist and apprentice, grinding, cooking the paste, the compress, a channel chart) and the nx-* story shots (problem, before, after, dream, peel, wear). kind: product, model (label \"Model\"), scene (label \"Illustrative scene\", plus \"models\" when people show), illustration (label \"Illustration\"). None of the ch-* people are real healers: they are never named or quoted. The founder chapter (step 8e, 10 Dec 2026) adds fd-route-map (an engraved map of the Pacific, no text: the place labels are HTML), fd-journey and fd-handover. Those two are dramatizations of the founder's journey with models (back view and hands only). On Zed's request to see the hero (10 Dec 2026) the journey is also played by a model with his face visible: fd-hero-elder, fd-young, fd-california and fd-home, the same man throughout (fd-hero-elder is the face reference). He is never dressed or titled as a doctor, and the chapter says the photos are dramatizations played by models. The founder's portrait in the signature stays a real photo or nothing, never generated and carry \"Dramatization · Model(s)\". kind: dramatization (label \"Dramatization\", plus \"Model\" or \"Models\"). The founder's own portrait is never generated: it is a real photo or nothing.",
+  "_note": "Product photography for the page, made with Kie.ai (GPT Image 2.5) from the real Norolax Contour patch photos as references, on Zed's instruction (8 Dec 2026). The patches match the real product; the people are AI models and carry a visible \"Model\" label wherever they appear. Replace any of these with real photography when it exists (docs/06 shot list): same name, run tools/make_photos.py. v3 (9 Dec 2026) adds the ch-* heritage scenes (Miao village, herbalist and apprentice, grinding, cooking the paste, the compress, a channel chart) and the nx-* story shots (problem, before, after, dream, peel, wear). kind: product, model (label \"Model\"), scene (label \"Illustrative scene\", plus \"models\" when people show), illustration (label \"Illustration\"). None of the ch-* people are real healers: they are never named or quoted. The founder chapter (step 8e, 10 Dec 2026) adds fd-route-map (a map of the Pacific, no text: the place labels are HTML), fd-journey and fd-handover. Those two are dramatizations of the founder's journey with models (back view and hands only). On Zed's request to see the hero (10 Dec 2026) the journey is also played by a model with his face visible: fd-hero-elder, fd-young, fd-california and fd-home, the same man throughout (fd-hero-elder is the face reference). He is never dressed or titled as a doctor, and the chapter says the photos are dramatizations played by models. The founder's portrait in the signature stays a real photo or nothing, never generated and carry \"Dramatization · Model(s)\". kind: dramatization (label \"Dramatization\", plus \"Model\" or \"Models\"). The founder's own portrait is never generated: it is a real photo or nothing. v4 (10 Dec 2026, the IM8-inspired redesign) retires the engravings from the page: the eleven ingredients (ing-*), the five things people try in step 9 (obj-*) and the letter in step 20 (care-letter) are now still-life photos, and the channel chart (ch-chart) and the route map (fd-route-map) were remade in the same porcelain and indigo look under the same names. kind: still (an object or an ingredient, no person, no label, like nx-herbs-flatlay). The engravings stay in assets/ for print and social use.",
   "photos": [
     {
       "name": "nx-still-duo",
@@ -94,7 +94,7 @@
       "file": "ch-chart.jpg",
       "person": false,
       "kind": "illustration",
-      "shows": "Antique-style channel chart of the back, cropped at the waist: a line-drawn figure with red channel lines down to the lower back, no text"
+      "shows": "A porcelain figure of the back, cropped at the hips, with the old channel lines drawn in indigo and red down to the lower back"
     },
     {
       "name": "nx-problem",
@@ -176,7 +176,7 @@
       "file": "fd-route-map.jpg",
       "person": false,
       "kind": "illustration",
-      "shows": "An engraved antique-style map of the Pacific: southwest China and its karst peaks on the left, the California coast on the right, no text"
+      "shows": "A midnight-indigo relief map of the Pacific, no text: Guizhou on the left, the California coast on the right (the place labels are HTML)"
     },
     {
       "name": "fd-journey",
@@ -219,6 +219,125 @@
       "person": true,
       "kind": "dramatization",
       "shows": "Dramatization, model: the same man on his back porch at golden hour, holding the indigo plaster with its liner half peeled (product from nx-macro-layer)"
+    },
+    {
+      "name": "ing-duzhong",
+      "file": "ing-duzhong.jpg",
+      "person": false,
+      "shows": "Dried eucommia bark on a celadon dish, silver threads between the halves",
+      "kind": "still"
+    },
+    {
+      "name": "ing-shenjincao",
+      "file": "ing-shenjincao.jpg",
+      "person": false,
+      "shows": "A tied bundle of dried stretch-sinew grass on a celadon dish",
+      "kind": "still"
+    },
+    {
+      "name": "ing-xuduan",
+      "file": "ing-xuduan.jpg",
+      "person": false,
+      "shows": "Dried teasel roots and slices on a celadon dish",
+      "kind": "still"
+    },
+    {
+      "name": "ing-jiulongteng",
+      "file": "ing-jiulongteng.jpg",
+      "person": false,
+      "shows": "A twisted length of nine-dragon vine with cut slices on a celadon dish",
+      "kind": "still"
+    },
+    {
+      "name": "ing-sanqi",
+      "file": "ing-sanqi.jpg",
+      "person": false,
+      "shows": "Dried notoginseng roots on a celadon dish",
+      "kind": "still"
+    },
+    {
+      "name": "ing-xuejie",
+      "file": "ing-xuejie.jpg",
+      "person": false,
+      "shows": "Dragon's blood resin and powder on a celadon dish",
+      "kind": "still"
+    },
+    {
+      "name": "ing-xuchangqing",
+      "file": "ing-xuchangqing.jpg",
+      "person": false,
+      "shows": "Xu Changqing roots and a flowering stem on a celadon dish",
+      "kind": "still"
+    },
+    {
+      "name": "ing-wuxiang",
+      "file": "ing-wuxiang.jpg",
+      "person": false,
+      "shows": "Slices of five-fragrance blood vine on a celadon dish",
+      "kind": "still"
+    },
+    {
+      "name": "ing-bingpian",
+      "file": "ing-bingpian.jpg",
+      "person": false,
+      "shows": "Borneol crystals on a celadon dish",
+      "kind": "still"
+    },
+    {
+      "name": "ing-zhangnao",
+      "file": "ing-zhangnao.jpg",
+      "person": false,
+      "shows": "Camphor blocks and a camphor leaf on a celadon dish",
+      "kind": "still"
+    },
+    {
+      "name": "ing-bohenao",
+      "file": "ing-bohenao.jpg",
+      "person": false,
+      "shows": "Menthol crystals and a mint sprig on a celadon dish",
+      "kind": "still"
+    },
+    {
+      "name": "obj-pills",
+      "file": "obj-pills.jpg",
+      "person": false,
+      "shows": "A tipped amber pill bottle with white tablets",
+      "kind": "still"
+    },
+    {
+      "name": "obj-heating-pad",
+      "file": "obj-heating-pad.jpg",
+      "person": false,
+      "shows": "A folded grey electric heating pad with its cord and controller",
+      "kind": "still"
+    },
+    {
+      "name": "obj-store-patch",
+      "file": "obj-store-patch.jpg",
+      "person": false,
+      "shows": "A small thin tan adhesive patch half peeled from its white backing",
+      "kind": "still"
+    },
+    {
+      "name": "obj-mat",
+      "file": "obj-mat.jpg",
+      "person": false,
+      "shows": "A rolled grey exercise mat standing on end",
+      "kind": "still"
+    },
+    {
+      "name": "obj-massage-table",
+      "file": "obj-massage-table.jpg",
+      "person": false,
+      "shows": "An empty folding massage table",
+      "kind": "still"
+    },
+    {
+      "name": "care-letter",
+      "file": "care-letter.jpg",
+      "person": false,
+      "shows": "A brush resting on a celadon rest beside a handwritten letter",
+      "kind": "still"
     }
   ]
 }

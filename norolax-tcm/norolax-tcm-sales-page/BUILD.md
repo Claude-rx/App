@@ -1,7 +1,7 @@
 # BUILD.md · how this page is built, tested and shipped
 
 The kit (CLAUDE.md, docs/01 to 12) says **what** the page is. This file says **how** the build works, what the tests
-cover, and the exact Shopify state. Last updated 10 Dec 2026 (step 8e, the founder chapter, added and rebuilt so the hero is seen as a labelled dramatization; v3 on the theme).
+cover, and the exact Shopify state. Last updated 10 Dec 2026 (v4, the premium redesign: Fraunces and Figtree, porcelain and indigo, still-life photos instead of engravings; docs/05, docs/06, docs/13).
 
 ## Quick start
 
@@ -44,9 +44,9 @@ assets/photo/src/*.jpg ─► tools/make_photos.py ─► assets/web/photo/*.web
 | `tools/port_shopify.py` | `port` | Ports the prototype to Shopify: `sections/tcm-NN-id.liquid` with `{% schema %}` (every copy line editable, defaults = docs/03), snippets (packs, styles, per-day, gallery), `layout/theme.tcm.liquid`, `templates/product.tcm.json`, `assets/tcm-page.css`, `assets/tcm-page.js`, `tcm-`-prefixed images and fonts, and `shopify-manifest.json`. A section's copy line gets an id from its own text (`t_` + 7 hex of SHA-1), so a re-port never moves text Zed edited in the theme editor onto another line; block fields stay positional slots (`b001`…) |
 | `tools/render_shopify.mjs` | `render:shopify` | Renders the port with LiquidJS against a mock that mirrors the real product (2 styles × 3 book boxes, variant metafields). Flags: `--single-style`, `--style-prices id=a,b,c`, `--unavailable style:3-box`, `--images-only`, `--prices`, `--design-mode` (as the theme editor), `--founder-real` (8e's facts filled in, a photo chosen). Output in `shopify/_preview/` (gitignored) |
 | `tools/test_shopify.mjs` | `test:shopify` | 26 tests on the rendered theme: the founder chapter's guard (off by default, off while a fact has [brackets] or no photo is chosen, shown in the theme editor, in place at the end of step 8 with real facts, same order and Dramatization tags as the prototype), schema validity (incl. the 50-character label limit), stable copy ids, template order, every Liquid file parses, compliant defaults, text and layout parity with the prototype, prices from the variants, cart and no-JS form, sold-out packs, the style switch (re-pointing, one-option product, sticky title), toggles, live scarcity, gallery source and the Model tag, payment icons from the store's enabled methods, no card overlap and no horizontal scroll 360 to 1920, axe WCAG 2.1 AA |
-| `tools/make_photos.py` | | Turns the product photography masters in `assets/photo/src/` into WebP at 240, 480, 800, 1200 and 1600 px with per-width quality (thumbnails lighter). `assets/photo/photos.json` lists each photo and whether it shows a person (Model label). Needs Pillow |
-| `tools/make_fonts.py` | | Self-hosts the fonts as WOFF2; Chinese fonts subset to the glyphs the copy uses |
-| `tools/make_web_assets.py` | | Turns the engraving and hero masters into transparent, single-ink WebP at web sizes (needs Pillow) |
+| `tools/make_photos.py` | | Turns the photography masters in `assets/photo/src/` into WebP at 240, 480, 800, 1200 and 1600 px (never wider than the master) with per-width quality (thumbnails lighter). `assets/photo/photos.json` lists each photo, its kind and whether it shows a person (Model label). The ingredient cards take `ing-{key}` from `config/ingredients.json` (`photo`). Needs Pillow |
+| `tools/make_fonts.py` | | Self-hosts the fonts as WOFF2 (v4: Fraunces pinned at optical size 72 and SOFT 100, Figtree; latin and latin-ext), Chinese fonts subset to the glyphs the copy uses; writes `assets/fonts/fonts.css` and `fonts.json` and removes faces no longer used. The first-screen preloads follow `--font-display` and `--font-text` in `design/tokens.css`, so a font change needs no edit in the build or the port |
+| `tools/make_web_assets.py` | | Turns the engraving and hero masters into transparent, single-ink WebP at web sizes (needs Pillow). Since v4 the engravings are archive (print and social), not on the page |
 | `tools/raster_hero.mjs` | | Renders the step-1 packaging composition and the placement-map thumbnail to PNG (then `make_web_assets.py`) |
 
 ## Measured
@@ -57,7 +57,7 @@ assets/photo/src/*.jpg ─► tools/make_photos.py ─► assets/web/photo/*.web
 | Prototype tests | 29 / 29 pass |
 | Theme tests | 26 / 26 pass |
 | Lighthouse (prototype, served over HTTP) | v1: Performance 96 mobile, 99 desktop; Accessibility, Best practices, SEO 100. Not re-run since (photos added in v2 and v3) |
-| First screen on a phone (2x) | v3: 750 KB over 21 files, fonts included (budget 800, checked by `test_page`); plus 100 KB of below-the-fold images Chrome fetches early. The hero preload now comes from `#gal-img` itself (v2 kept preloading the old hero) |
+| First screen on a phone (2x) | v4: 621 KB over 19 files, fonts included, plus 66 KB below the fold fetched early (the lighter fonts saved 129 KB). v3: 750 KB over 21 files, fonts included (budget 800, checked by `test_page`); plus 100 KB of below-the-fold images Chrome fetches early. The hero preload now comes from `#gal-img` itself (v2 kept preloading the old hero) |
 | Real storefront (unpublished theme preview) | With the visible-hero 8e (10 Dec 2026, commit 6b857c8): HTTP 200 at 390 and 1440, 19 of 19 visible sections, 0 Liquid errors, 54 of 54 images, no failed request, the new 8e styles loaded and the founder chapter correctly hidden. With 8e (10 Dec 2026, commit bcf1586): HTTP 200 at 390 and 1440, 19 of 19 visible sections, 0 Liquid errors, 54 of 54 images, the 8e styles loaded and the founder chapter correctly hidden (switch off, facts in brackets). v3, 10 Dec 2026: HTTP 200 at 390 and 1440, 19 of 19 visible sections, 0 Liquid errors, 54 of 54 images loaded after a full scroll, no failed `tcm-` request, the peel, press, wear loop running (`is-ready`), no horizontal scroll. The two console errors are Shopify's own (the shop.app frame policy and a 403 outside `tcm-` files) |
 
 Lighthouse: `CHROME_PATH=/opt/pw-browsers/chromium npx lighthouse http://localhost:8080/site/ --chrome-flags="--headless --no-sandbox"`

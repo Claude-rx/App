@@ -30,6 +30,13 @@ from bs4 import BeautifulSoup, NavigableString, Comment, Tag
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
+
+
+def first_screen_families():
+    """The first family of --font-display and --font-text in design/tokens.css: the headline and body fonts of the
+    first screen, preloaded so the hero text never swaps late. Read from the tokens, so a type change needs no edit here."""
+    tokens = open(os.path.join(ROOT, 'design', 'tokens.css'), encoding='utf-8').read()
+    return [re.search(r'--font-%s:\s*"([^"]+)"' % k, tokens).group(1) for k in ('display', 'text')]
 OUT = os.path.join(ROOT, 'shopify')
 sys.argv = sys.argv[:1]
 sys.path.insert(0, HERE)
@@ -890,7 +897,7 @@ def main():
     shutil.copy(os.path.join(ROOT, 'site', 'page.js'), os.path.join(OUT, 'assets', 'tcm-page.js'))
     faces = json.load(open(os.path.join(ROOT, 'assets', 'fonts', 'fonts.json')))['faces']
     pre = []
-    for fam in ('Cormorant Garamond', 'Source Serif 4'):
+    for fam in first_screen_families():
         f = next(x for x in faces if x['family'] == fam and x['style'] == 'normal' and x['subset'] == 'latin')
         pre.append("<link rel=\"preload\" as=\"font\" type=\"font/woff2\" href=\"{{ '%s' | asset_url }}\" crossorigin>\n" % asset_name('assets/fonts/' + f['file']))
     hero = ("{%- assign tcm_media = product.media | where: 'media_type', 'image' -%}{%- if tcm_media.size == 0 -%}"

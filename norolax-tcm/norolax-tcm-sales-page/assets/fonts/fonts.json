@@ -1,185 +1,85 @@
 {
- "chinese_characters": "一七万三不东九二五人今仲会传伸冰则制医千南卿口古四外师年徐授断新方本杜樟治片痛百皆碑祖竭筋络续脑舒苗草药荷薄藤血诺通遗长非香黔龙",
+ "chinese_characters": "一七万三不东九二五今仲传伸冰则制医千南卿口古四外寻州年徐断新方本杜根樟治片痛碑祖竭筋络续脑舒苗草药荷薄藤血诺贵通遗长非香黔龙",
  "faces": [
   {
    "subset": "latin-ext",
-   "family": "Cormorant Garamond",
+   "family": "Figtree",
    "style": "italic",
-   "weight": "500",
+   "weight": "400 500",
    "stretch": null,
    "unicode_range": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF",
-   "file": "nx-cormorant-garamond-500-italic-latin-ext.woff2",
-   "bytes": 20388
+   "file": "nx-figtree-400-500-italic-latin-ext.woff2",
+   "bytes": 10376
   },
   {
    "subset": "latin",
-   "family": "Cormorant Garamond",
+   "family": "Figtree",
    "style": "italic",
-   "weight": "500",
+   "weight": "400 500",
    "stretch": null,
    "unicode_range": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD",
-   "file": "nx-cormorant-garamond-500-italic-latin.woff2",
-   "bytes": 23924
+   "file": "nx-figtree-400-500-italic-latin.woff2",
+   "bytes": 20928
   },
   {
    "subset": "latin-ext",
-   "family": "Cormorant Garamond",
+   "family": "Figtree",
    "style": "normal",
-   "weight": "500",
+   "weight": "400 700",
    "stretch": null,
    "unicode_range": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF",
-   "file": "nx-cormorant-garamond-500-normal-latin-ext.woff2",
-   "bytes": 33736
+   "file": "nx-figtree-400-700-normal-latin-ext.woff2",
+   "bytes": 10280
   },
   {
    "subset": "latin",
-   "family": "Cormorant Garamond",
+   "family": "Figtree",
    "style": "normal",
-   "weight": "500",
+   "weight": "400 700",
    "stretch": null,
    "unicode_range": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD",
-   "file": "nx-cormorant-garamond-500-normal-latin.woff2",
-   "bytes": 37640
+   "file": "nx-figtree-400-700-normal-latin.woff2",
+   "bytes": 20156
   },
   {
    "subset": "latin-ext",
-   "family": "Cormorant Garamond",
-   "style": "normal",
-   "weight": "600",
-   "stretch": null,
-   "unicode_range": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF",
-   "file": "nx-cormorant-garamond-500-normal-latin-ext.woff2",
-   "bytes": 33736
-  },
-  {
-   "subset": "latin",
-   "family": "Cormorant Garamond",
-   "style": "normal",
-   "weight": "600",
-   "stretch": null,
-   "unicode_range": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD",
-   "file": "nx-cormorant-garamond-500-normal-latin.woff2",
-   "bytes": 37640
-  },
-  {
-   "subset": "latin-ext",
-   "family": "Cormorant Garamond",
-   "style": "normal",
-   "weight": "700",
-   "stretch": null,
-   "unicode_range": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF",
-   "file": "nx-cormorant-garamond-500-normal-latin-ext.woff2",
-   "bytes": 33736
-  },
-  {
-   "subset": "latin",
-   "family": "Cormorant Garamond",
-   "style": "normal",
-   "weight": "700",
-   "stretch": null,
-   "unicode_range": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD",
-   "file": "nx-cormorant-garamond-500-normal-latin.woff2",
-   "bytes": 37640
-  },
-  {
-   "subset": "latin-ext",
-   "family": "IBM Plex Mono",
-   "style": "normal",
-   "weight": "500",
-   "stretch": null,
-   "unicode_range": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF",
-   "file": "nx-ibm-plex-mono-500-normal-latin-ext.woff2",
-   "bytes": 13400
-  },
-  {
-   "subset": "latin",
-   "family": "IBM Plex Mono",
-   "style": "normal",
-   "weight": "500",
-   "stretch": null,
-   "unicode_range": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD",
-   "file": "nx-ibm-plex-mono-500-normal-latin.woff2",
-   "bytes": 14904
-  },
-  {
-   "subset": "latin-ext",
-   "family": "IBM Plex Mono",
-   "style": "normal",
-   "weight": "600",
-   "stretch": null,
-   "unicode_range": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF",
-   "file": "nx-ibm-plex-mono-600-normal-latin-ext.woff2",
-   "bytes": 14320
-  },
-  {
-   "subset": "latin",
-   "family": "IBM Plex Mono",
-   "style": "normal",
-   "weight": "600",
-   "stretch": null,
-   "unicode_range": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD",
-   "file": "nx-ibm-plex-mono-600-normal-latin.woff2",
-   "bytes": 15588
-  },
-  {
-   "subset": "latin-ext",
-   "family": "Source Serif 4",
+   "family": "Fraunces",
    "style": "italic",
-   "weight": "400",
+   "weight": "300 600",
    "stretch": null,
    "unicode_range": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF",
-   "file": "nx-source-serif-4-400-italic-latin-ext.woff2",
-   "bytes": 43980
+   "file": "nx-fraunces-300-600-italic-latin-ext.woff2",
+   "bytes": 42016
   },
   {
    "subset": "latin",
-   "family": "Source Serif 4",
+   "family": "Fraunces",
    "style": "italic",
-   "weight": "400",
+   "weight": "300 600",
    "stretch": null,
    "unicode_range": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD",
-   "file": "nx-source-serif-4-400-italic-latin.woff2",
-   "bytes": 50544
+   "file": "nx-fraunces-300-600-italic-latin.woff2",
+   "bytes": 46808
   },
   {
    "subset": "latin-ext",
-   "family": "Source Serif 4",
+   "family": "Fraunces",
    "style": "normal",
-   "weight": "400",
+   "weight": "300 600",
    "stretch": null,
    "unicode_range": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF",
-   "file": "nx-source-serif-4-400-normal-latin-ext.woff2",
-   "bytes": 100872
+   "file": "nx-fraunces-300-600-normal-latin-ext.woff2",
+   "bytes": 34012
   },
   {
    "subset": "latin",
-   "family": "Source Serif 4",
+   "family": "Fraunces",
    "style": "normal",
-   "weight": "400",
+   "weight": "300 600",
    "stretch": null,
    "unicode_range": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD",
-   "file": "nx-source-serif-4-400-normal-latin.woff2",
-   "bytes": 122360
-  },
-  {
-   "subset": "latin-ext",
-   "family": "Source Serif 4",
-   "style": "normal",
-   "weight": "600",
-   "stretch": null,
-   "unicode_range": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF",
-   "file": "nx-source-serif-4-400-normal-latin-ext.woff2",
-   "bytes": 100872
-  },
-  {
-   "subset": "latin",
-   "family": "Source Serif 4",
-   "style": "normal",
-   "weight": "600",
-   "stretch": null,
-   "unicode_range": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD",
-   "file": "nx-source-serif-4-400-normal-latin.woff2",
-   "bytes": 122360
+   "file": "nx-fraunces-300-600-normal-latin.woff2",
+   "bytes": 37556
   },
   {
    "subset": "text",
@@ -187,9 +87,9 @@
    "style": "normal",
    "weight": "400",
    "stretch": null,
-   "unicode_range": "U+20-7e, U+4e00, U+4e03, U+4e07, U+4e09, U+4e0d, U+4e1c, U+4e5d, U+4e8c, U+4e94, U+4eba, U+4eca, U+4ef2, U+4f1a, U+4f20, U+4f38, U+51b0, U+5219, U+5236, U+533b, U+5343, U+5357, U+537f, U+53e3-53e4, U+56db, U+5916, U+5e08, U+5e74, U+5f90, U+6388, U+65ad, U+65b0, U+65b9, U+672c, U+675c, U+6a1f, U+6cbb, U+7247, U+75db, U+767e, U+7686, U+7891, U+7956, U+7aed, U+7b4b, U+7edc, U+7eed, U+8111, U+8212, U+82d7, U+8349, U+836f, U+8377, U+8584, U+85e4, U+8840, U+8bfa, U+901a, U+9057, U+957f, U+975e, U+9999, U+9ed4, U+9f99",
-   "file": "nx-ma-shan-zheng-400-normal-text-bf6bec.woff2",
-   "bytes": 37908
+   "unicode_range": "U+20-7e, U+4e00, U+4e03, U+4e07, U+4e09, U+4e0d, U+4e1c, U+4e5d, U+4e8c, U+4e94, U+4eca, U+4ef2, U+4f20, U+4f38, U+51b0, U+5219, U+5236, U+533b, U+5343, U+5357, U+537f, U+53e3-53e4, U+56db, U+5916, U+5bfb, U+5dde, U+5e74, U+5f90, U+65ad, U+65b0, U+65b9, U+672c, U+675c, U+6839, U+6a1f, U+6cbb, U+7247, U+75db, U+7891, U+7956, U+7aed, U+7b4b, U+7edc, U+7eed, U+8111, U+8212, U+82d7, U+8349, U+836f, U+8377, U+8584, U+85e4, U+8840, U+8bfa, U+8d35, U+901a, U+9057, U+957f, U+975e, U+9999, U+9ed4, U+9f99",
+   "file": "nx-ma-shan-zheng-400-normal-text-6c76f7.woff2",
+   "bytes": 37328
   },
   {
    "subset": "text",
@@ -197,9 +97,9 @@
    "style": "normal",
    "weight": "400",
    "stretch": null,
-   "unicode_range": "U+20-7e, U+4e00, U+4e03, U+4e07, U+4e09, U+4e0d, U+4e1c, U+4e5d, U+4e8c, U+4e94, U+4eba, U+4eca, U+4ef2, U+4f1a, U+4f20, U+4f38, U+51b0, U+5219, U+5236, U+533b, U+5343, U+5357, U+537f, U+53e3-53e4, U+56db, U+5916, U+5e08, U+5e74, U+5f90, U+6388, U+65ad, U+65b0, U+65b9, U+672c, U+675c, U+6a1f, U+6cbb, U+7247, U+75db, U+767e, U+7686, U+7891, U+7956, U+7aed, U+7b4b, U+7edc, U+7eed, U+8111, U+8212, U+82d7, U+8349, U+836f, U+8377, U+8584, U+85e4, U+8840, U+8bfa, U+901a, U+9057, U+957f, U+975e, U+9999, U+9ed4, U+9f99",
-   "file": "nx-noto-serif-sc-400-normal-text-bf6bec.woff2",
-   "bytes": 46312
+   "unicode_range": "U+20-7e, U+4e00, U+4e03, U+4e07, U+4e09, U+4e0d, U+4e1c, U+4e5d, U+4e8c, U+4e94, U+4eca, U+4ef2, U+4f20, U+4f38, U+51b0, U+5219, U+5236, U+533b, U+5343, U+5357, U+537f, U+53e3-53e4, U+56db, U+5916, U+5bfb, U+5dde, U+5e74, U+5f90, U+65ad, U+65b0, U+65b9, U+672c, U+675c, U+6839, U+6a1f, U+6cbb, U+7247, U+75db, U+7891, U+7956, U+7aed, U+7b4b, U+7edc, U+7eed, U+8111, U+8212, U+82d7, U+8349, U+836f, U+8377, U+8584, U+85e4, U+8840, U+8bfa, U+8d35, U+901a, U+9057, U+957f, U+975e, U+9999, U+9ed4, U+9f99",
+   "file": "nx-noto-serif-sc-400-normal-text-6c76f7.woff2",
+   "bytes": 44952
   },
   {
    "subset": "text",
@@ -207,9 +107,9 @@
    "style": "normal",
    "weight": "600",
    "stretch": null,
-   "unicode_range": "U+20-7e, U+4e00, U+4e03, U+4e07, U+4e09, U+4e0d, U+4e1c, U+4e5d, U+4e8c, U+4e94, U+4eba, U+4eca, U+4ef2, U+4f1a, U+4f20, U+4f38, U+51b0, U+5219, U+5236, U+533b, U+5343, U+5357, U+537f, U+53e3-53e4, U+56db, U+5916, U+5e08, U+5e74, U+5f90, U+6388, U+65ad, U+65b0, U+65b9, U+672c, U+675c, U+6a1f, U+6cbb, U+7247, U+75db, U+767e, U+7686, U+7891, U+7956, U+7aed, U+7b4b, U+7edc, U+7eed, U+8111, U+8212, U+82d7, U+8349, U+836f, U+8377, U+8584, U+85e4, U+8840, U+8bfa, U+901a, U+9057, U+957f, U+975e, U+9999, U+9ed4, U+9f99",
-   "file": "nx-noto-serif-sc-400-normal-text-bf6bec.woff2",
-   "bytes": 46312
+   "unicode_range": "U+20-7e, U+4e00, U+4e03, U+4e07, U+4e09, U+4e0d, U+4e1c, U+4e5d, U+4e8c, U+4e94, U+4eca, U+4ef2, U+4f20, U+4f38, U+51b0, U+5219, U+5236, U+533b, U+5343, U+5357, U+537f, U+53e3-53e4, U+56db, U+5916, U+5bfb, U+5dde, U+5e74, U+5f90, U+65ad, U+65b0, U+65b9, U+672c, U+675c, U+6839, U+6a1f, U+6cbb, U+7247, U+75db, U+7891, U+7956, U+7aed, U+7b4b, U+7edc, U+7eed, U+8111, U+8212, U+82d7, U+8349, U+836f, U+8377, U+8584, U+85e4, U+8840, U+8bfa, U+8d35, U+901a, U+9057, U+957f, U+975e, U+9999, U+9ed4, U+9f99",
+   "file": "nx-noto-serif-sc-400-normal-text-6c76f7.woff2",
+   "bytes": 44952
   },
   {
    "subset": "text",
@@ -217,9 +117,9 @@
    "style": "normal",
    "weight": "900",
    "stretch": null,
-   "unicode_range": "U+20-7e, U+4e00, U+4e03, U+4e07, U+4e09, U+4e0d, U+4e1c, U+4e5d, U+4e8c, U+4e94, U+4eba, U+4eca, U+4ef2, U+4f1a, U+4f20, U+4f38, U+51b0, U+5219, U+5236, U+533b, U+5343, U+5357, U+537f, U+53e3-53e4, U+56db, U+5916, U+5e08, U+5e74, U+5f90, U+6388, U+65ad, U+65b0, U+65b9, U+672c, U+675c, U+6a1f, U+6cbb, U+7247, U+75db, U+767e, U+7686, U+7891, U+7956, U+7aed, U+7b4b, U+7edc, U+7eed, U+8111, U+8212, U+82d7, U+8349, U+836f, U+8377, U+8584, U+85e4, U+8840, U+8bfa, U+901a, U+9057, U+957f, U+975e, U+9999, U+9ed4, U+9f99",
-   "file": "nx-noto-serif-sc-400-normal-text-bf6bec.woff2",
-   "bytes": 46312
+   "unicode_range": "U+20-7e, U+4e00, U+4e03, U+4e07, U+4e09, U+4e0d, U+4e1c, U+4e5d, U+4e8c, U+4e94, U+4eca, U+4ef2, U+4f20, U+4f38, U+51b0, U+5219, U+5236, U+533b, U+5343, U+5357, U+537f, U+53e3-53e4, U+56db, U+5916, U+5bfb, U+5dde, U+5e74, U+5f90, U+65ad, U+65b0, U+65b9, U+672c, U+675c, U+6839, U+6a1f, U+6cbb, U+7247, U+75db, U+7891, U+7956, U+7aed, U+7b4b, U+7edc, U+7eed, U+8111, U+8212, U+82d7, U+8349, U+836f, U+8377, U+8584, U+85e4, U+8840, U+8bfa, U+8d35, U+901a, U+9057, U+957f, U+975e, U+9999, U+9ed4, U+9f99",
+   "file": "nx-noto-serif-sc-400-normal-text-6c76f7.woff2",
+   "bytes": 44952
   }
  ]
 }

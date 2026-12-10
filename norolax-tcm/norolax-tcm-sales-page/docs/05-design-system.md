@@ -1,90 +1,95 @@
-# 05 · Design system
+# 05 · Design system (v4, "Indigo and Porcelain", 10 Dec 2026)
 
-Import `design/tokens.css` first, then `design/components.css` (optional ready components), then your page CSS. Use tokens only; no raw hex in components.
+Import `design/tokens.css` first, then `design/components.css` (optional ready components), then the page CSS. Use tokens only; no raw hex in components (`tools/qa_check.py` warns on any).
+
+**Why v4.** Zed's verdict on v3: "the printing seems very weak and very cheap". The paper, engraving and woodblock look read as craft, not as a premium brand. v4 takes the *design language* of premium modern wellness sites (Zed pointed at im8health.com): a soft editorial serif at light weights, a clean grotesk for reading, warm porcelain grounds, white rounded cards with soft shadows, deep coloured bands with a glow, pill buttons, big quiet numbers and real photography. We borrow none of IM8's content, words, logo or brand assets: only the level of polish. The Norolax identity (the seal, 诺络舒, Miao indigo, the old formula made new) stays exactly as it was.
 
 ## Colour
 
 | Token | Hex | Use |
 | --- | --- | --- |
-| `--paper` | #FBF6EA | Page ground everywhere |
-| `--paper-raised` | #FFFDF7 | Cards, buy box, slips, THEN panel |
-| `--paper-deep` | #F2EBDA | Alternate sections |
-| `--line` / `--line-strong` | #D8CDB2 / #8C7B5E | Hairlines and double rules / control borders |
-| `--ink` | #2F2C24 | Body and headings |
-| `--ink-muted` | #5E5546 | Captions, pinyin, meta |
-| `--print` | #37342A | Engravings, calligraphy, print rules |
-| `--cinnabar` | #A3261C | The seal, ONE primary button per screen, prices |
-| `--khaki` | #BFB392 | The mountain and carved leaves (decor only) |
-| `--indigo` | #1F3552 | Announcement bar, footer, persona pill, the cloth |
-| `--walnut` | #3A2A1F | The story band, the final band |
-| `--celadon` | #E3EBE4 | The modern layer: NOW panel, evidence box, spec cards, Norolax column |
-| `--on-celadon` | #1F3552 | Text on celadon |
-| `--moss` | #4A5733 | Positive ticks on paper |
+| `--paper` | #F6F2EC | Page ground: warm porcelain |
+| `--paper-raised` | #FFFFFF | Cards, the buy box, tables, the comparison grid |
+| `--paper-deep` | #EFE9E1 | Alternating bands: stone |
+| `--line` / `--line-strong` | #E3DCD1 / #857E72 | Hairlines / control borders (radio rings, pack cards) |
+| `--ink` | #121D33 | Body and headings: indigo ink, never pure black |
+| `--ink-muted` | #4E566A | Captions, meta, notes |
+| `--indigo` | #1C2E52 | Italic accents in headings, ticks, selected controls, the Norolax column, labels |
+| `--indigo-deep` / `--night` | #0F1C33 / #0A1324 | The deep bands (the secret, the promise, the founder, the closing, the footer) |
+| `--indigo-glow` | #2B4675 | The soft radial light on the deep bands (decor only) |
+| `--on-indigo` | #F5EFE6 | Text on the deep bands |
+| `--gold` | #E2C48C | Italic accents, rules and labels **on the deep bands only** |
+| `--celadon` / `--celadon-line` / `--on-celadon` | #E9EFF2 / #C9D6DD / #1C2E52 | The modern layer: porcelain blue (selected pack, icon discs, the Norolax column tint) |
+| `--cinnabar` | #A3261C | The seal, the ONE primary button, prices. Nothing else |
+| `--cinnabar-deep` | #7E1A12 | The primary button's hover and pressed state |
+| `--khaki` | #BFB392 | Decor only, never text |
 
-Proportion on a screen: about 70 paper, 20 ink, 7 indigo or walnut, 3 cinnabar. If a screen looks red, it is wrong. Never a cinnabar background larger than a button.
+**Legacy names stay so nothing breaks:** `--walnut` now points at night (the brown band is retired), `--moss` at indigo (ticks are indigo), `--print` at ink, `--font-mono` at the label face, `--shadow-paper` at the card shadow. `design/tokens.local.css` is the kit's first draft, referenced by nothing; ignore it.
 
-Contrast (measured): ink on paper 12.9:1, ink-muted on paper 6.8:1 (6.2:1 on paper-deep), on-indigo on indigo 10.2:1, on-celadon on celadon 10.2:1, cream on cinnabar 6.7:1, cinnabar text on paper 6.8:1, cream on walnut 11.3:1. Keep it that way.
+Proportion on a screen: about 65 porcelain and white, 25 ink and indigo, 7 deep band, 3 cinnabar. Never a cinnabar background larger than a button.
+
+Contrast (measured, WCAG): ink on porcelain 15.1:1, on white 16.8:1; ink-muted on porcelain 6.6:1, on stone 6.1:1; indigo on porcelain 12.1:1; on-indigo on indigo-deep 14.9:1, on night 16.2:1; gold on indigo-deep 10.1:1, on night 11.1:1; cream on cinnabar 7.0:1; cinnabar on porcelain 6.6:1, on white 7.4:1; on-celadon on celadon 11.6:1; line-strong (non-text) 3.3:1 on stone, 4.0:1 on white.
 
 ## Type
 
-| Role | Face | Desktop | Mobile |
-| --- | --- | --- | --- |
-| Display XL (H1, one per page) | Cormorant Garamond 600 | 56/60 | 38/42 |
-| Display L (section heads) | Cormorant Garamond 600 | 46/52 | 34/40 |
-| Heading (cards) | Cormorant Garamond 600 | 28/34 | 24/30 |
-| English caps line | Cormorant Garamond 600, caps, +0.035em | 50/52 | 30/34 |
-| Body L (all running copy) | Source Serif 4 400 | 19/31 | 17/28 |
-| Body (cards, FAQ) | Source Serif 4 400 | 17/28 | 17/27 |
-| Caption | Source Serif 4 400 | 14/21 | 14/21 |
-| Mono label / spec | IBM Plex Mono 500/600, caps, +0.12em | 14 | 12 |
-| Calligraphy (the saying) | Noto Serif SC 900 + print filter | 100 | 56 to 64 |
-| Brush column (2 to 4 chars) | Ma Shan Zheng | 42 | 32 |
-| Chinese labels | Noto Serif SC 600 | 15 | 15 |
-| Logo, small caps labels | Cinzel 600 (only inside the logo files and tiny labels) | | |
+Two families plus the Chinese faces, self-hosted (`tools/make_fonts.py` writes `assets/fonts/`: latin and latin-ext subsets, plus only the Chinese glyphs the page uses).
 
+| Role | Face | Phone | Desktop (1024+) |
+| --- | --- | --- | --- |
+| H1 (one per page) | Fraunces 420, -0.024em | 40/44 | 46/50 (42/45 on short laptop screens) |
+| H2 (section heads) | Fraunces 400, -0.024em | 36/41 | 48/52, 56/60 at 1280+ |
+| H3 (cards) | Fraunces 450, -0.015em | 25/30 | 27/32, 28/34 at 1280+ |
+| Accent inside a heading | Fraunces italic, same weight; indigo on light, gold on deep bands | | |
+| Big caps line, closing line | Fraunces 400 | 40/44, 42/46 | up to 60/62, 68/70 |
+| Big numbers (3,000+, 17 × 25, prices) | Fraunces 400 lining figures; prices Figtree 700 tabular | | |
+| Body (all running copy) | Figtree 400 | 17/28 | 19/32 |
+| Caption, note | Figtree 400 | 14 to 16 | 14 to 16 |
+| Eyebrow | Figtree 700, caps, +0.16em, indigo (gold on deep) | 12 | 12.5 |
+| Label, tag, chip | Figtree 600 to 700, caps, +0.08 to 0.12em | 10.5 to 11.5 | 11.5 to 12 |
+| Chinese labels and lines | Noto Serif SC 400/600 | 15 | 15 |
+| Brush column (1 to 4 characters) | Ma Shan Zheng | 32 to 38 | 42 to 46 |
+
+- **Fraunces** is pinned at optical size 72 and SOFT 100 (`tools/make_fonts.py`): the soft, rounded display cut at half the bytes of the full variable font. Never above weight 500 on the page: premium reads light.
+- **Accent rule:** one italic phrase per heading, at most, in `<em>`. It carries no claim: it marks the turn of the line ("Wear it all day. *Sleep in it.*").
 - Running text max 62 characters per line. `text-wrap: balance` on headings.
-- Chinese longer than six characters is always Noto Serif SC, never brush.
-- Vertical Chinese: `writing-mode: vertical-rl`.
-- Self-host the fonts for production (latin subsets plus only the CJK glyphs used); Google Fonts is fine for the prototype.
+- Chinese longer than six characters is always Noto Serif SC, never brush. Vertical Chinese: `writing-mode: vertical-rl`.
+- The logo is the SVG in `assets/brand/logo/`; its own lettering is never retyped in a web font.
 
 ## Layout
 
-- Container 1200 px, gutter 16 px mobile, 24 px desktop. Sections breathe: 72 px vertical padding desktop, 48 px mobile.
-- Breakpoints: 390 (design), 768, 1024, 1440 (design).
-- Paper is square: cards radius 0, buttons and inputs 3 px, product images 8 px, pills 999 px.
-- Borders are thin ink or `--line` hairlines, often doubled (outer rule, inner rule 6 px in), like a printed plate. No coloured left-border cards.
-- Shadows: `--shadow-paper` for lifted cards and the product only; `--shadow-cta` for the cinnabar button.
+- Container 1200 px. Gutter 20 px phone, 28 px tablet, 32 px desktop.
+- Bands breathe: 80 px vertical padding phone, 104 px tablet, 128 px desktop.
+- Breakpoints: 390 (design), 768, 1024, 1280, 1440 (design).
+- **Porcelain is soft:** cards 16 to 24 px radius, photographs 16 px (24 px when they lead a section), buttons and tags pills (999 px), thumbnails 8 px.
+- **Cards** are white on porcelain or stone with `--shadow-card`; no borders. A selected card gets the celadon tint and the indigo ring.
+- **Deep bands** (`.band--indigo`, `.band--walnut`): two soft radial glows of `--indigo-glow` over indigo-deep or night. Never a flat black, never a busy pattern.
+- Hairlines are `--line`; the only ruled lists are the problem list, the specs and the FAQ.
 
-## Components (in design/components.css, prefix `mf-`)
+## Components (design/components.css, prefix `mf-`, plus the page's own)
 
 | Component | Use on this page |
 | --- | --- |
-| `mf-btn` (cinnabar) | The single Add to cart (step 5). The sticky bar button uses `mf-btn` too |
+| `mf-btn` (cinnabar pill, Figtree 700 caps, `--shadow-cta`) | The single Add to cart (step 5) and the sticky bar button |
 | `mf-title` | Titles with a vertical Chinese column (steps 10d 古方本草, 18 口碑) |
-| `mf-saying` | 百草皆药 / 人人会医 couplet, step 8b (optional, `toggles.saying_band`) |
-| `mf-chapter` | The four chapters of the secret with numeral discs (step 8a) |
 | `mf-promise` | The round promise seal with 诺 (step 15) |
 | `mf-review` | Review cards with photos (step 18, real only) |
-| `mf-tag` | Small fact tags |
-| `mf-trim` | The Miao trim divider, max once per screen |
-
-New components you will build (keep the same token discipline): pack selector cards (steps 5 and 16, synced), sticky bar, loop diagram (7), pill vs plaster diagram (8c), evidence box (8d), plaster layer diagram (10b), then/now panels (10c), before/after day table (11), certificate wall (12), the spec ruler (13), value stack (16), batch line (17), accordion FAQ (19).
-
-**The spec ruler** (signature of the modern layer): a 1.5 px indigo baseline with small ticks every 13 px and tall ticks every 65 px, then a mono caps line under it with cinnabar middle dots. See `.nt-spec` in `reference/visual-reference/index.html`.
-
-**The print frame** (signature of the ancestral layer): 2.4 px cinnabar rules inset 31 px, with `fret-corner.svg` mirrored into the four corners. Used on the first screen (steps 1 to 5) only. Carved leaves sit behind the first screen and step 13 only.
-
-**Specimen label** (under every engraving): 1.4 px vertical ink rule, Chinese name vertical (Noto Serif SC 600, 15 px), English name (Cormorant 600, 19 to 21 px), optional literal meaning in italic.
+| Pack cards (steps 5 and 16, synced) | White cards, radio + title + price; selected = celadon tint + indigo ring; flags are indigo pills |
+| Photo chip (`.ph__tag`) | Glass pill (white 90 percent, blur) with the honesty label: Model, Illustrative scene, Dramatization, Illustration |
+| Comparison grid (step 9) | White card, radius 24, the Norolax column in indigo with a celadon body; yes/no as filled circle icons (mask images, no emoji) |
+| Ingredient cards (step 10d) | White card: square still-life photo on top, Chinese name, English name, one line of meaning |
+| Big-number row (steps 10b, 13) | Fraunces numbers over a 1 px rule, a short Figtree caption under |
+| Timeline (step 8) | Gold dots on a thin gold line inside the deep band |
+| Sticky bar | White glass bar, product name, price, cinnabar pill |
 
 ## Motion
 
-Slow and physical: a seal pressed (scale 1.06 to 1, 200 ms), ink fading in (opacity 0 to 1, 300 ms), the sticky bar sliding up (280 ms). Respect `prefers-reduced-motion`. No bouncing, no parallax, no auto-playing carousels.
+Quiet: the sticky bar slides up (280 ms), the chart spot pulses slowly (2.4 s), cards never bounce. Respect `prefers-reduced-motion` (the pulse and the slide stop). No parallax, no auto-playing carousels.
 
 ## Accessibility
 
-- Visible focus: 2 px gap in the ground colour, then a 2 px indigo ring.
+- Visible focus: 2 px gap in the ground colour, then a 2 px indigo ring (gold on deep bands).
 - Touch targets 44 px minimum. Pack cards are real radio inputs with labels.
-- All engravings have alt text ("Engraving of eucommia bark"); purely decorative ornaments `alt=""`.
+- Every photo has alt text that says what is in it ("Dried eucommia bark on a celadon dish"); decorative ornaments `alt=""`.
 - Chinese text has `lang="zh-Hans"`.
-- The FAQ uses `<details>`/`<summary>`. Tabs use proper roles or are accordions on mobile.
-- The comparison table scrolls inside its own container on mobile; the page body never scrolls sideways.
+- The FAQ uses `<details>`/`<summary>`. The comparison grid scrolls inside its own card on phones; the page body never scrolls sideways.
+- Body text never under 17 px on phones and 19 px on desktop (`tools/test_page.mjs` checks it).

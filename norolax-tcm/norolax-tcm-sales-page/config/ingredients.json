@@ -7,12 +7,13 @@
     "meaning": "Snap it and silver threads stretch between the halves",
     "us_label_role": "inactive",
     "group": "herb",
+    "photo": "ing-duzhong",
     "images": {
       "charcoal": "assets/herbs/herb-duzhong-charcoal.webp",
       "indigo": "assets/herbs/herb-duzhong-indigo.webp",
       "cream": "assets/herbs/herb-duzhong-cream.webp"
     },
-    "alt": "Engraving of eucommia bark"
+    "alt": "Dried eucommia bark on a celadon dish"
   },
   {
     "key": "shenjincao",
@@ -22,12 +23,13 @@
     "meaning": "\"The grass that stretches the sinews\"",
     "us_label_role": "inactive",
     "group": "herb",
+    "photo": "ing-shenjincao",
     "images": {
       "charcoal": "assets/herbs/herb-shenjincao-charcoal.webp",
       "indigo": "assets/herbs/herb-shenjincao-indigo.webp",
       "cream": "assets/herbs/herb-shenjincao-cream.webp"
     },
-    "alt": "Engraving of stretch-sinew grass"
+    "alt": "A bundle of dried stretch-sinew grass on a celadon dish"
   },
   {
     "key": "xuduan",
@@ -37,12 +39,13 @@
     "meaning": "\"Mend what is broken\"",
     "us_label_role": "inactive",
     "group": "herb",
+    "photo": "ing-xuduan",
     "images": {
       "charcoal": "assets/herbs/herb-xuduan-charcoal.webp",
       "indigo": "assets/herbs/herb-xuduan-indigo.webp",
       "cream": "assets/herbs/herb-xuduan-cream.webp"
     },
-    "alt": "Engraving of teasel root"
+    "alt": "Dried teasel roots on a celadon dish"
   },
   {
     "key": "jiulongteng",
@@ -52,12 +55,13 @@
     "meaning": "A liana that twists like a dragon",
     "us_label_role": "inactive",
     "group": "herb",
+    "photo": "ing-jiulongteng",
     "images": {
       "charcoal": "assets/herbs/herb-jiulongteng-charcoal.webp",
       "indigo": "assets/herbs/herb-jiulongteng-indigo.webp",
       "cream": "assets/herbs/herb-jiulongteng-cream.webp"
     },
-    "alt": "Engraving of nine-dragon vine"
+    "alt": "Nine-dragon vine and its cut slices on a celadon dish"
   },
   {
     "key": "sanqi",
@@ -67,12 +71,13 @@
     "meaning": "\"Three-seven\": three stalks, seven leaflets",
     "us_label_role": "inactive",
     "group": "herb",
+    "photo": "ing-sanqi",
     "images": {
       "charcoal": "assets/herbs/herb-sanqi-charcoal.webp",
       "indigo": "assets/herbs/herb-sanqi-indigo.webp",
       "cream": "assets/herbs/herb-sanqi-cream.webp"
     },
-    "alt": "Engraving of notoginseng"
+    "alt": "Dried notoginseng roots on a celadon dish"
   },
   {
     "key": "xuejie",
@@ -82,12 +87,13 @@
     "meaning": "A dark red resin long used in plasters",
     "us_label_role": "inactive",
     "group": "herb",
+    "photo": "ing-xuejie",
     "images": {
       "charcoal": "assets/herbs/herb-xuejie-charcoal.webp",
       "indigo": "assets/herbs/herb-xuejie-indigo.webp",
       "cream": "assets/herbs/herb-xuejie-cream.webp"
     },
-    "alt": "Engraving of dragon's blood"
+    "alt": "Dragon's blood resin and powder on a celadon dish"
   },
   {
     "key": "xuchangqing",
@@ -97,12 +103,13 @@
     "meaning": "Named after a healer of the same name",
     "us_label_role": "inactive",
     "group": "herb",
+    "photo": "ing-xuchangqing",
     "images": {
       "charcoal": "assets/herbs/herb-xuchangqing-charcoal.webp",
       "indigo": "assets/herbs/herb-xuchangqing-indigo.webp",
       "cream": "assets/herbs/herb-xuchangqing-cream.webp"
     },
-    "alt": "Engraving of Xu Changqing herb"
+    "alt": "Xu Changqing roots on a celadon dish"
   },
   {
     "key": "wuxiang",
@@ -112,12 +119,13 @@
     "meaning": "A mountain vine with red berry globes",
     "us_label_role": "inactive",
     "group": "herb",
+    "photo": "ing-wuxiang",
     "images": {
       "charcoal": "assets/herbs/herb-wuxiang-charcoal.webp",
       "indigo": "assets/herbs/herb-wuxiang-indigo.webp",
       "cream": "assets/herbs/herb-wuxiang-cream.webp"
     },
-    "alt": "Engraving of five-fragrance blood vine"
+    "alt": "Slices of five-fragrance blood vine on a celadon dish"
   },
   {
     "key": "bingpian",
@@ -127,12 +135,13 @@
     "meaning": "\"Ice flakes\": the cool scent",
     "us_label_role": "inactive",
     "group": "cooling",
+    "photo": "ing-bingpian",
     "images": {
       "charcoal": "assets/herbs/herb-bingpian-charcoal.webp",
       "indigo": "assets/herbs/herb-bingpian-indigo.webp",
       "cream": "assets/herbs/herb-bingpian-cream.webp"
     },
-    "alt": "Engraving of borneol"
+    "alt": "Borneol crystals on a celadon dish"
   },
   {
     "key": "zhangnao",
@@ -142,12 +151,13 @@
     "meaning": "From the camphor tree: the warmth",
     "us_label_role": "active",
     "group": "cooling",
+    "photo": "ing-zhangnao",
     "images": {
       "charcoal": "assets/herbs/herb-zhangnao-charcoal.webp",
       "indigo": "assets/herbs/herb-zhangnao-indigo.webp",
       "cream": "assets/herbs/herb-zhangnao-cream.webp"
     },
-    "alt": "Engraving of camphor"
+    "alt": "Camphor blocks on a celadon dish"
   },
   {
     "key": "bohenao",
@@ -157,11 +167,12 @@
     "meaning": "From mint: the cool you feel first",
     "us_label_role": "active",
     "group": "cooling",
+    "photo": "ing-bohenao",
     "images": {
       "charcoal": "assets/herbs/herb-bohenao-charcoal.webp",
       "indigo": "assets/herbs/herb-bohenao-indigo.webp",
       "cream": "assets/herbs/herb-bohenao-cream.webp"
     },
-    "alt": "Engraving of menthol"
+    "alt": "Menthol crystals and a mint sprig on a celadon dish"
   }
 ]

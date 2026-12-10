@@ -41,7 +41,7 @@ heal, fix, repair, permanent or detox; no disease named as a target; never "FDA 
 ratings, doctors, statistics, timers or stock counts; "Model" on every photo of a person; the red-flag line in steps
 10, 14 and 19; no em or en dashes. `{placeholders}` come from `config/page.config.json`.
 
-How to read it: **H1/H2/H3** are headings; *Eyebrow*, *Mono* and *Image chip* lines are set in IBM Plex Mono caps;
+How to read it: **H1/H2/H3** are headings; *Eyebrow*, *Mono* and *Image chip* lines are set in Figtree caps;
 *Image alt* is what a screen reader says for a picture; lines inside a quote (`>`) show only when the named
 toggle is on; [VERIFY] lines stay off the live page until Zed confirms them.
 
