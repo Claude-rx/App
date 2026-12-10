@@ -25,7 +25,8 @@ Editing in the theme editor
   Chinese art text, SVG figures and separators stay in code (design, not copy).
 
 Prices are never copied from the config: packs, the Add to cart label, the sticky bar and the per-day figures
-read the product's variants (variant metafields norolax.plasters / pack_flag / pack_lines carry the rest)."""
+read the product's variants (variant metafields norolax.plasters / pack_flag / pack_lines carry the rest; v8: the
+product metafield norolax.default_boxes, an integer, picks the pack chosen on arrival)."""
 import glob, hashlib, html, json, os, re, shutil, sys
 from bs4 import BeautifulSoup, NavigableString, Comment, Tag
 
@@ -661,6 +662,19 @@ def finish(liquid, blocks_tpl):
 
 PRELUDE = """{%- liquid
   assign tcm_dv = product.selected_variant | default: product.variants[1] | default: product.selected_or_first_available_variant
+  comment
+    v8: the pack chosen on arrival is the product metafield norolax.default_boxes (4: Buy 2, Get 2 Free), the first
+    variant with that many boxes (the first style); without it, the second variant as before.
+  endcomment
+  assign tcm_db = product.metafields.norolax.default_boxes.value | default: 0
+  if product.selected_variant == blank and tcm_db > 0
+    for v in product.variants
+      if v.metafields.norolax.boxes.value == tcm_db
+        assign tcm_dv = v
+        break
+      endif
+    endfor
+  endif
   assign tcm_v2 = product.variants[1] | default: product.selected_or_first_available_variant
   assign tcm_inv = product.selected_or_first_available_variant.inventory_quantity | default: 0
   comment
@@ -970,7 +984,7 @@ GIFT_BLOCK = {'type': 'gift', 'name': 'Welcome Kit gift', 'settings': [
     {'type': 'image_picker', 'id': 'image', 'label': 'Photo of the gift (square)'},
     {'type': 'text', 'id': 'img_asset', 'label': 'Picture file without a photo (theme asset)', 'default': 'tcm-photo-gift-guide',
      'info': 'The theme picture used until a photo is chosen: name without -240.webp.'},
-    {'type': 'text', 'id': 'alt', 'label': 'Picture description (alt text)', 'default': ''},
+    {'type': 'text', 'id': 'alt', 'label': 'Picture description (alt text)', 'info': 'Empty: the gift name.'},
     {'type': 'text', 'id': 'tag', 'label': 'Picture label', 'default': 'Illustration',
      'info': 'Illustration until it is a real photo of the real gift; then leave it empty.'},
 ]}

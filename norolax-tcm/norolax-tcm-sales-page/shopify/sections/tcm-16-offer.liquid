@@ -1,5 +1,18 @@
 {%- liquid
   assign tcm_dv = product.selected_variant | default: product.variants[1] | default: product.selected_or_first_available_variant
+  comment
+    v8: the pack chosen on arrival is the product metafield norolax.default_boxes (4: Buy 2, Get 2 Free), the first
+    variant with that many boxes (the first style); without it, the second variant as before.
+  endcomment
+  assign tcm_db = product.metafields.norolax.default_boxes.value | default: 0
+  if product.selected_variant == blank and tcm_db > 0
+    for v in product.variants
+      if v.metafields.norolax.boxes.value == tcm_db
+        assign tcm_dv = v
+        break
+      endif
+    endfor
+  endif
   assign tcm_v2 = product.variants[1] | default: product.selected_or_first_available_variant
   assign tcm_inv = product.selected_or_first_available_variant.inventory_quantity | default: 0
   comment
@@ -55,6 +68,15 @@
 -%}
 {%- assign tcm_pack_name = 'pack-16' -%}
 {%- assign tcm_style_name = 'style-16' -%}
+{%- liquid
+  # SAMPLE parts: preview theme only. theme.role is main on the live theme, so they never show there.
+  assign tcm_preview = false
+  if section.settings.preview_samples
+    if theme.role == 'unpublished' or theme.role == 'development'
+      assign tcm_preview = true
+    endif
+  endif
+-%}
 
 <section class="band offer" data-section="16-offer" id="offer">
 <div class="wrap offer__grid">
@@ -65,7 +87,7 @@
 <div>
 <p class="eyebrow">{{ section.settings.t_c9f1712 }}</p>
 <h2 class="h2">{{ section.settings.t_c9e0c6a }}</h2>
-<p class="lede">{{ section.settings.t_9054034 }}</p>
+<p class="lede">{{ section.settings.t_bdd9d58 }}{% if section.settings.show_welcome_kit or tcm_preview %} {{ section.settings.t_0d19fe7 }}{% endif %} {{ section.settings.t_a20251b }}</p>
 <div class="stack-v">
 <h3 class="h3">{{ section.settings.t_2b0d2e9 }}</h3>
 <p class="stack-v__sub">{{ section.settings.t_61a5fb7 }}</p>
@@ -73,7 +95,9 @@
 <li><span><span data-bind="title">{% if product.options.size > 1 %}{{ tcm_dv.option2 | escape }}{% else %}{{ tcm_dv.title | escape }}{% endif %}</span> {{ section.settings.t_11ad52c }}</span> <s class="stack-v__v" data-bind="boxval">{{ tcm_dv_was }}</s></li>
 <li>{{ section.settings.t_c34e9b9 }}</li>
 <li>{{ section.settings.t_1c96998 }}</li>
-</ul>
+          {% if section.settings.show_verify_unwritten_book %}<li>{{ section.settings.t_61bbe75 }}</li>{% endif %}
+          {% if section.settings.show_verify_placement_card %}<li>{{ section.settings.t_fc6008c }}</li>{% endif %}
+        </ul>
 <p class="stack-v__total"><span class="stack-v__was">{{ section.settings.t_7a9b1c0 }} <s data-bind="total">{{ tcm_dv_was }}</s></span> <span class="stack-v__now">{{ section.settings.t_24345a1 }} <b data-bind="price">{{ tcm_dv.price | money_without_trailing_zeros }}</b></span> <span class="stack-v__save">{{ section.settings.t_f0f1743 }} <span data-bind="save">{{ tcm_dv_save }}</span></span></p>
 </div>
 <p class="anchor">{{ section.settings.t_2036002 }} {% render 'tcm-per-day', variant: tcm_v2 %} {{ section.settings.t_830a1e0 }}</p>
@@ -104,6 +128,31 @@
  "tag": "div",
  "class": "tcm-section",
  "settings": [
+  {
+   "type": "checkbox",
+   "id": "preview_samples",
+   "label": "Preview theme only: show the SAMPLE parts",
+   "default": true,
+   "info": "The SAMPLE doctor, paperwork and frames show while this theme is unpublished, for review. Never on the live theme: they switch off by themselves once it is published."
+  },
+  {
+   "type": "checkbox",
+   "id": "show_welcome_kit",
+   "label": "Show: welcome kit (real only)",
+   "default": false
+  },
+  {
+   "type": "checkbox",
+   "id": "show_verify_unwritten_book",
+   "label": "[VERIFY] unwritten book: only after Zed confirms",
+   "default": false
+  },
+  {
+   "type": "checkbox",
+   "id": "show_verify_placement_card",
+   "label": "[VERIFY] placement card: only after Zed confirms",
+   "default": false
+  },
   {
    "type": "checkbox",
    "id": "show_cutoff",
@@ -150,10 +199,22 @@
    "default": "Why buy one box <em>when the second is free?</em>"
   },
   {
-   "type": "textarea",
-   "id": "t_9054034",
-   "label": "Every pack is the same deal: buy some, get the same …",
-   "default": "Every pack is the same deal: buy some, get the same again free. Two boxes, four or six, and the bigger the pack, the more of the Welcome Kit comes with it. One box by the bed, one at work, one in the car: the next bad morning starts with a plaster already in reach."
+   "type": "text",
+   "id": "t_bdd9d58",
+   "label": "Every pack is the same deal: pay for one, two or thr…",
+   "default": "Every pack is the same deal: pay for one, two or three boxes and get the same number again, free."
+  },
+  {
+   "type": "text",
+   "id": "t_0d19fe7",
+   "label": "The bigger the pack, the more of the free Welcome Ki…",
+   "default": "The bigger the pack, the more of the free Welcome Kit comes with it."
+  },
+  {
+   "type": "text",
+   "id": "t_a20251b",
+   "label": "One box by the bed, one at work, one in the car: the…",
+   "default": "One box by the bed, one at work, one in the car: the next bad morning starts with a plaster already in reach."
   },
   {
    "type": "text",
@@ -184,6 +245,18 @@
    "id": "t_1c96998",
    "label": "The 90-Night Promise: 90 nights to judge it on your …",
    "default": "<span>The 90-Night Promise: 90 nights to judge it on your own back</span> <b class=\"stack-v__v\">Included</b>"
+  },
+  {
+   "type": "html",
+   "id": "t_61bbe75",
+   "label": "The Unwritten Book: the story, the eleven herbs and …",
+   "default": "<span>The Unwritten Book: the story, the eleven herbs and how to wear them, on a folded rice-paper leaflet</span> <b class=\"stack-v__v\">Included</b>"
+  },
+  {
+   "type": "html",
+   "id": "t_fc6008c",
+   "label": "The placement card Included",
+   "default": "<span>The placement card</span> <b class=\"stack-v__v\">Included</b>"
   },
   {
    "type": "text",

@@ -100,6 +100,8 @@ const product = {
   title: CFG.product.product_name, handle: CFG.product.shopify_handle, url: `/products/${CFG.product.shopify_handle}`,
   price_min: Math.min(...variants.map(v => v.price)), variants, media, featured_image: media[0]?.preview_image || null,
   selected_variant: null, selected_or_first_available_variant: variants[0], first_available_variant: variants[0],
+  // v8: the pack chosen on arrival (product metafield norolax.default_boxes), from config offer.default_pack
+  metafields: { norolax: { default_boxes: { value: (p => p && (p.boxes || parseInt(p.id, 10)))(CFG.offer.packs.find(p => p.id === CFG.offer.default_pack)) || 0 } } },
 };
 const routes = { root_url: '/', cart_url: '/cart', cart_add_url: '/cart/add', all_products_collection_url: '/collections/all' };
 

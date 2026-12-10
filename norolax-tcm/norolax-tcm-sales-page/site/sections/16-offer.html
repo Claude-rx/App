@@ -8,7 +8,7 @@
     <div>
       <p class="eyebrow">THE WELCOME OFFER</p>
       <h2 class="h2">Why buy one box <em>when the second is free?</em></h2>
-      <p class="lede">Every pack is the same deal: buy some, get the same again free. Two boxes, four or six, and the bigger the pack, the more of the Welcome Kit comes with it. One box by the bed, one at work, one in the car: the next bad morning starts with a plaster already in reach.</p>
+      <p class="lede">Every pack is the same deal: pay for one, two or three boxes and get the same number again, free.<template data-toggle="welcome_kit"> The bigger the pack, the more of the free Welcome Kit comes with it.</template> One box by the bed, one at work, one in the car: the next bad morning starts with a plaster already in reach.</p>
       <div class="stack-v">
         <h3 class="h3">Everything in your Welcome Offer</h3>
         <p class="stack-v__sub">What it would cost if you bought it all separately</p>
@@ -16,6 +16,8 @@
           <li><span><span data-bind="title">{selected_title}</span> of Norolax herbal plasters, {plasters_per_box} in every box, in the shape you choose</span> <s class="stack-v__v" data-bind="boxval">{selected_was}</s></li>
           <li><span>{shipping_line}</span> <b class="stack-v__v">Free</b></li>
           <li><span>{guarantee_name}: {guarantee_days} nights to judge it on your own back</span> <b class="stack-v__v">Included</b></li>
+          <template data-toggle="verify_unwritten_book"><li><span>The Unwritten Book: the story, the eleven herbs and how to wear them, on a folded rice-paper leaflet</span> <b class="stack-v__v">Included</b></li></template>
+          <template data-toggle="verify_placement_card"><li><span>The placement card</span> <b class="stack-v__v">Included</b></li></template>
         </ul>
         <p class="stack-v__total"><span class="stack-v__was">Total value <s data-bind="total">{selected_was}</s></span> <span class="stack-v__now">Today <b data-bind="price">{selected_price}</b></span> <span class="stack-v__save">You save <span data-bind="save">{selected_save}</span></span></p>
       </div>

@@ -1,5 +1,18 @@
 {%- liquid
   assign tcm_dv = product.selected_variant | default: product.variants[1] | default: product.selected_or_first_available_variant
+  comment
+    v8: the pack chosen on arrival is the product metafield norolax.default_boxes (4: Buy 2, Get 2 Free), the first
+    variant with that many boxes (the first style); without it, the second variant as before.
+  endcomment
+  assign tcm_db = product.metafields.norolax.default_boxes.value | default: 0
+  if product.selected_variant == blank and tcm_db > 0
+    for v in product.variants
+      if v.metafields.norolax.boxes.value == tcm_db
+        assign tcm_dv = v
+        break
+      endif
+    endfor
+  endif
   assign tcm_v2 = product.variants[1] | default: product.selected_or_first_available_variant
   assign tcm_inv = product.selected_or_first_available_variant.inventory_quantity | default: 0
   comment
@@ -211,7 +224,7 @@
    "type": "textarea",
    "id": "gallery_alt_7",
    "label": "Alt text: slide, the offer",
-   "default": "THE OFFER Stock up for the bad weeks. Buy 1, Get 1 Free 2 book boxes, 20 plasters $39 as single boxes $78 Buy 2, Get 2 Free 4 book boxes, 40 plasters $78 as single boxes $156 Buy 3, Get 3 Free 6 book boxes, 60 plasters $117 as single boxes $234 Free US shipping on every offer The 90-Night Promise",
+   "default": "THE WELCOME OFFER Why buy one box when the second is free? Buy 1, Get 1 Free 2 book boxes, 20 plasters $39 as single boxes $78 Buy 2, Get 2 Free 4 book boxes, 40 plasters $78 as single boxes $156 Buy 3, Get 3 Free 6 book boxes, 60 plasters $117 as single boxes $234 Free US shipping on every offer The 90-Night Promise",
    "info": "Every word on the slide. Its prices are in the picture: it shows only while the product sells these packs at these prices (metafields norolax.boxes, norolax.deal). New prices: npm run slides."
   },
   {
@@ -481,7 +494,7 @@
      "type": "text",
      "id": "alt",
      "label": "Picture description (alt text)",
-     "default": ""
+     "info": "Empty: the gift name."
     },
     {
      "type": "text",

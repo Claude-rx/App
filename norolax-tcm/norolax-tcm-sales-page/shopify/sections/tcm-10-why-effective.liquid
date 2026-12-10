@@ -1,5 +1,18 @@
 {%- liquid
   assign tcm_dv = product.selected_variant | default: product.variants[1] | default: product.selected_or_first_available_variant
+  comment
+    v8: the pack chosen on arrival is the product metafield norolax.default_boxes (4: Buy 2, Get 2 Free), the first
+    variant with that many boxes (the first style); without it, the second variant as before.
+  endcomment
+  assign tcm_db = product.metafields.norolax.default_boxes.value | default: 0
+  if product.selected_variant == blank and tcm_db > 0
+    for v in product.variants
+      if v.metafields.norolax.boxes.value == tcm_db
+        assign tcm_dv = v
+        break
+      endif
+    endfor
+  endif
   assign tcm_v2 = product.variants[1] | default: product.selected_or_first_available_variant
   assign tcm_inv = product.selected_or_first_available_variant.inventory_quantity | default: 0
   comment
