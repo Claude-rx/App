@@ -178,7 +178,7 @@
     "founder_photo": ""
   },
   "doctor": {
-    "_rule": "Real only (docs/14, docs/08, docs/09). Zed, 10 Dec 2026: the hero of the story is a doctor who went to China to learn the secret and turned the old way into the new one; since v8 a Chinese-American doctor, born and raised in California in a family from China, whose own back began to ache at 40, who saw the elders in China still climbing at eighty and flew to Guizhou for the secret. Until a real, licensed doctor agrees in writing, this is a SAMPLE: every fact below is a [bracketed] placeholder, the photos are AI stand-ins stamped SAMPLE, and toggles.doctor stays false, so the live page shows the founder's version of the hero. Shopify shows the doctor's version only when 'Show 8f as the doctor's story' is on, every fact is filled in without [brackets] and all nine real photos are chosen. Never invent a doctor, a name, a credential, a licence or a life story, and never generate the real doctor's face.",
+    "_rule": "Real only (docs/14, docs/08, docs/09). Zed, 10 Dec 2026: the hero of the story is a doctor who went to China to learn the secret and turned the old way into the new one; since v8 a Chinese-American doctor, born and raised in California in a family from China, whose own back began to ache at 40, who saw the elders in China still climbing at eighty and flew to Guizhou for the secret. Until a real, licensed doctor agrees in writing, this is a SAMPLE: every fact below is a [bracketed] placeholder, the photos are AI stand-ins stamped SAMPLE, and toggles.doctor stays false, so the live page shows the founder's version of the hero. Shopify shows the doctor's version only when 'Show the doctor's story in step 6' is on, every fact is filled in without [brackets] and all eleven real photos are chosen (v9: the story is told in step 6, in acts). Never invent a doctor, a name, a credential, a licence or a life story, and never generate the real doctor's face.",
     "doctor_name": "[Dr. First Last]",
     "doctor_short": "[Dr. Last]",
     "doctor_credential": "[Credential, e.g. DACM, L.Ac. or MD]",
@@ -194,13 +194,15 @@
     "doctor_photo_note": "[Photos: say they are from the doctor's own trip and clinic, or say which ones were re-created.]",
     "doctor_photo_hero": "",
     "doctor_photo_clinic": "",
+    "doctor_photo_roots": "",
     "doctor_photo_elders": "",
     "doctor_photo_journey": "",
     "doctor_photo_maker": "",
     "doctor_photo_apply": "",
     "doctor_photo_hold": "",
     "doctor_photo_portrait": "",
-    "doctor_photo_herbs": ""
+    "doctor_photo_herbs": "",
+    "doctor_photo_home": ""
   },
   "cta": {
     "_rule": "Only two CTAs: the buy-box Add to cart and the sticky bar (scrolls to the buy box, hides while Add to cart is visible).",

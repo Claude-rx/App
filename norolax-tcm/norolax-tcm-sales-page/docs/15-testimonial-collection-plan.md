@@ -73,7 +73,7 @@ The FTC no longer accepts "results not typical" as a defence: if a story is bett
 ## 5. What the page shows meanwhile
 
 - **Live store:** step 18 hidden; step 11 shows the model scenes with their caption; step 12 shows only real proof.
-- **Unpublished preview theme** (`theme.role` unpublished, "Preview theme only: show the SAMPLE parts" ticked): the SAMPLE review cards, the three video slots, the stamped paperwork, the SAMPLE doctor in 8f and in frame 2 of the gallery. Publishing the theme switches all of them off by itself.
+- **Unpublished preview theme** (`theme.role` unpublished, "Preview theme only: show the SAMPLE parts" ticked): the SAMPLE review cards, the three video slots, the stamped paperwork, the SAMPLE doctor in step 6 (eleven photos across the acts, v9) and in frame 2 of the gallery. Publishing the theme switches all of them off by itself.
 
 ## 6. Release template (short form, to adapt with a lawyer)
 
@@ -90,5 +90,5 @@ Starting point, checked on the store on 10 Dec 2026: 4 orders in all, none of th
 | Reviews with a buyer's photo | 30 (wall opens at 10) | 18, review app block | Waiting on the first orders and the app |
 | Video testimonials with a release | 6 (3 on the page) | 18 video slots | Layout built (SAMPLE) |
 | Real before/after stories with a release | 3 | 11, `real_before_after` | Slot built |
-| A real, licensed doctor | 1 | 8f | Brief ready (docs/14); SAMPLE on the preview theme |
+| A real, licensed doctor | 1 | 6 (the nine acts) | Brief ready (docs/14); SAMPLE on the preview theme |
 | Paperwork numbers (listing, facility, GMP, lab) | 4 | 12 | Layout built (SAMPLE); numbers from the documents |

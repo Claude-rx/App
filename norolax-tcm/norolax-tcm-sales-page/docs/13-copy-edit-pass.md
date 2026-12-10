@@ -5,6 +5,60 @@ two patch styles × 1, 2 or 3 book boxes of 10). Method: the Seven Sweeps (clari
 specificity, emotion, zero risk), then an expert panel. Rules kept: no new claims, no em or en dashes, compliance per
 docs/08, the voice of docs/04.
 
+## v9, the whole story in step 6, in nine acts (10 Dec 2026)
+
+**What Zed asked** (in order): "the whole story from Act 0 to the final act must be explained not as a small part,
+but shown in the 6th page with images, and the whole travel and whole story"; "make sure that the [doctor] is always
+holding the right shape of the product"; "explain more the root problem and more the root solution. Then introduce
+the travel, the whole story, and show how it's hard to get the ingredients, and then introduce the shift from the
+traditional way to make the same secret recipe as a modern [plaster]"; "focus more on the storytelling… the root
+problem, the root solution, how hard to get this ingredient, and how it's made by thousands of years, and how the
+secret is finally discovered by the doctors, making it as a modern plaster. They need to feel the whole heritage and
+the whole story."
+
+**What changed.**
+- **Step 6 is the whole story, in nine acts, each with a picture.** A story index under the step (THE WHOLE STORY ·
+  来龙去脉) links every act; the header's "The secret" now opens it, the footer's "The Miao" opens act 3.
+  - **Act 0 · 痛 The ache:** the v8 problem, word for word (the anatomical plate, the four moments, what it takes from you).
+  - **Act 1 · 根 The root problem (new):** "Why it keeps coming back." The ache feeds itself in a circle: tight, stiff,
+    guarded, stuck. "That is the root problem: one spot, tight and tired, all day long. Whatever helps has to stay on
+    that spot all day too." Then the hero's own ache: the founder in California with a pill bottle (live), or the
+    doctor's back at 40 (SAMPLE).
+  - **Act 2 · 问 The question:** where the hero comes from; the doctor's family kitchen and the elders of eighty; "What
+    did they know that we had forgotten?"
+  - **Act 3 · 通 The root solution (more):** the Miao outside way, then how it meets the root: many herbs together (a
+    gāoyào), right on the spot, left on for hours; Wu Shiji's 外治之理即内治之理 (1864); "One spot, all day. The root
+    solution for the root problem."
+  - **Act 4 · 路 The journey (the whole travel):** the flight over the karst mountains (new photo, no person), the map,
+    the village steps and the master.
+  - **Act 5 · 山 The mountain (how hard the herbs are to reach):** a new photo of the old way of gathering, on foot up
+    the mountain, then the three rare herbs (moved from 8e). The doctor version adds what the masters showed him: the
+    eleven botanicals, kept together.
+  - **Act 6 · 传 Three thousand years:** master to apprentice (moved from 8f, the lede now opens on "Miao medicine is
+    believed to reach back three thousand years, passed from master to apprentice"), what the master teaches, then
+    the history (moved from 8g).
+  - **Act 7 · 新 The shift (new):** "The same eleven botanicals. A new way to wear them." The old paste and the modern
+    plaster side by side (new photo), the maker in Qiandongnan, the old way made new.
+  - **Final act · 家 Home:** home again with the old way in his hands; the signature (real only); 古方新制, "The old
+    formula, newly made. Ancestral ingredients. Modern medicine."
+- **Step 8 is shorter:** the plaster itself ("A gāoyào: the old outside way, made to wear."), the eleven botanicals in
+  the brand's own voice in both versions, why the outside way works. The hero, the mountain, the master and the history
+  moved to step 6.
+- **The doctor** has eleven photos (new: `roots`, the family kitchen; `home`), in story order; the theme editor's
+  pickers are numbered 1 to 11 with the crop each needs; the Shopify settings moved from `tcm-08` to `tcm-06`; docs/14
+  A2, A3 and A5 rewritten act by act.
+- **The real shape, every time.** Every photo that shows the plaster shows its real shape: a wide indigo cloud with
+  scalloped edges and a rounded lobe at each end. Re-made: `nx-use-peel`, `fd-home`, `fd-handover`, `sample-dr-hold`,
+  `sample-dr-herbs`, `sample-dr-apply`, `sample-rv-3`, `sample-rv-5`; new: `st-then-now`, `sample-dr-home`. New photos
+  without the plaster: `st-flight`, `st-gather`, `sample-dr-roots`.
+
+**What was not done, and why.**
+- **"Discovered by the doctors" as invention.** The doctor finds the secret and brings it home; he never invents it
+  (docs/08). The maker in Qiandongnan makes the plaster.
+- **Our herbs as wild-gathered.** Act 5 shows "the old way of gathering"; nothing says ours are picked wild.
+- **"Thousands of years" as a fact.** Said as "believed to reach back three thousand years", as the sources allow
+  (docs/09).
+
 ## v8, the root problem, the plaster as the root solution, the Chinese-American doctor, the Welcome Offer, realistic samples (10 Dec 2026)
 
 **What Zed asked** (one afternoon, in order): the doctor must be Chinese ("originally from China, but born and grew in

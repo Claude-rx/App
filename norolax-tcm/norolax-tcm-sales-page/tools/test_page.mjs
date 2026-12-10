@@ -187,11 +187,49 @@ test('build: every real-only block renders when its toggle is on; [VERIFY] block
   }
 });
 
-const HERO_TAGS = ['Dramatization · Models', 'Illustration', 'Dramatization · Models', 'Dramatization · Model', 'Dramatization · Model', 'Dramatization · Models', 'Dramatization · Model'];
+// v9 (Zed, 10 Dec 2026: "the whole story from Act 0 to the final act… shown in the 6th page with images"): step 6 tells
+// the whole story in nine acts, each with its own picture. The hero is the founder on the live page (a model, no name,
+// signature real-only) and the doctor in the SAMPLE build (toggles.doctor, docs/14).
+const ACTS = ['act-0', 'act-1', 'act-2', 'act-3', 'act-4', 'act-5', 'act-6', 'act-7', 'act-8'];
+const ACT_KEYS = ['ACT 0 · 痛 THE ACHE', 'ACT 1 · 根 THE ROOT PROBLEM', 'ACT 2 · 问 THE QUESTION', 'ACT 3 · 通 THE ROOT SOLUTION · 苗医外治',
+  'ACT 4 · 路 THE JOURNEY · 寻根 BACK TO THE ROOTS', 'ACT 5 · 山 THE MOUNTAIN · 山中采药', 'ACT 6 · 传 THREE THOUSAND YEARS · 师徒相传',
+  'ACT 7 · 新 THE SHIFT · 古方新制', 'FINAL ACT · 家 HOME'];
+const heads = (two, four) => ['How long has your back been running your day?', 'Why it keeps coming back.', two,
+  'The other way. The one they never wrote down.', four, 'Some of the eleven take years to reach.', 'Never written down. Handed down.',
+  'The same eleven botanicals. A new way to wear them.', 'Home again, with the old way in his hands.'];
+const FOUNDER_HEADS = heads('Born in China. A life in California.', 'Someone had to carry it across.');
+const DOCTOR_HEADS = heads('A California doctor with roots in China.', 'A California doctor went back for the secret.');
+// every tagged picture of the founder's story, in page order: the past painted (Illustration), the present photographed
+const HERO_FIGS = [['pb-back', 'Illustration'], ['fd-california', 'Dramatization · Model'], ['fd-young', 'Dramatization · Models'],
+  ['pt-mountain', 'Illustration'], ['st-flight', 'Dramatization'], ['fd-route-map', 'Illustration'], ['fd-journey', 'Dramatization · Model'],
+  ['fd-hero-elder', 'Dramatization · Models'], ['st-gather', 'Dramatization · Model'], ['pt-sanqi', 'Illustration'], ['pt-duzhong', 'Illustration'],
+  ['pt-xuejie', 'Illustration'], ['pt-transmit', 'Illustration'], ['pt-grind', 'Illustration'], ['pt-cook', 'Illustration'], ['pt-press', 'Illustration'],
+  ['st-then-now', 'Dramatization'], ['fd-handover', 'Dramatization · Models'], ['fd-home', 'Dramatization · Model']];
 const HERO_NOTE = 'The journey photos are dramatizations: the founder and the people in the story are played by models. The paintings in this step are illustrations.';
-test('founder: the hero is on the live page, labelled and nameless; only his signature is real-only', async () => {
+const storyInfo = p => p.evaluate(() => {
+  const P = document.querySelector('#problem');
+  const t = x => (x?.textContent || '').replace(/\s+/g, ' ').trim();
+  const last = c => c.classList[c.classList.length - 1];
+  return {
+    nav: [...P.querySelectorAll('.acts a')].map(a => a.getAttribute('href')), acts: [...P.querySelectorAll('.act')].map(a => a.id),
+    keys: [...P.querySelectorAll('.act')].map(a => t(a.querySelector('.eyebrow'))), heads: [...P.querySelectorAll('.act')].map(a => t(a.querySelector('h2, h3'))),
+    pictured: [...P.querySelectorAll('.act')].map(a => a.querySelectorAll('img').length), text: t(P), inner: P.innerText,
+    hasDoctor: !!P.querySelector('#act-1 #doctor'), empty: !!P.querySelector('.bridge__empty'),
+    pins: [...P.querySelectorAll('.bridge__lab')].map(x => x.textContent.trim()),
+    kept: P.querySelectorAll('.turn__col:not(.turn__col--new) li').length, made: P.querySelectorAll('.turn__col--new li').length,
+    end: [...P.querySelector('#act-8 .wrap').children].map(last), note: t(P.querySelector('#act-8 .bridge__note')),
+    figs: [...P.querySelectorAll('figure')].filter(f => f.querySelector('img') && f.querySelector('.ph__tag')).map(f => ({
+      src: f.querySelector('img').getAttribute('src'), alt: f.querySelector('img').getAttribute('alt') || '', tag: t(f.querySelector('.ph__tag')),
+      sample: f.querySelector('img').hasAttribute('data-sample') })),
+    imgs: [...P.querySelectorAll('img')].map(i => ({ src: i.getAttribute('src'), alt: i.getAttribute('alt'), loading: i.loading, ok: i.complete,
+      sample: i.hasAttribute('data-sample'), tag: t(i.parentElement.querySelector('.ph__tag')) })),
+    masters: t(P.querySelector('#act-5 .who--herbs .who__k')), herbsH: t(document.querySelector('#herbs h3')),
+  };
+});
+const nameOf = src => (src.match(/photo\/([a-z-]+?)-\d+\.webp$/) || [, src])[1];
+test('founder: the whole story is on the live page in nine acts, the hero labelled and nameless; only his signature is real-only', async () => {
   const live = fs.readFileSync(path.join(SITE, 'index.html'), 'utf8');
-  assert.ok(live.includes('id="founder"'), 'the hero chapter is missing from the live build (Zed, 10 Dec 2026: "we must have the hero")');
+  assert.ok(live.includes('id="act-8"') && live.includes('Someone had to'), 'the hero is missing from the live story (Zed, 10 Dec 2026: "we must have the hero")');
   assert.ok(!live.includes('bridge__sign'), "the founder's signature is in the live build with toggles.narrator off");
   assert.equal(CFG.toggles.narrator, false, "toggles.narrator must stay off until the founder's real name and photo exist");
   const r = py(['tools/build_sections.py', '--on', 'narrator', '--out', 'site/preview-founder.html']);
@@ -201,43 +239,35 @@ test('founder: the hero is on the live page, labelled and nameless; only his sig
   assert.ok(!fs.readFileSync(path.join(SITE, 'index.html'), 'utf8').includes('bridge__sign'), 'site/index.html was overwritten');
   for (const [file, signed] of [['index.html', false], ['preview-founder.html', true]]) {
     const p = await open(1440, 900, { file });
-    const info = await p.evaluate(() => {
-      const f = document.querySelector('#founder');
-      const s8 = document.querySelector('[data-section="08-solution-mechanism"]');
-      return { after: f.previousElementSibling?.classList.contains('reveal'), next: f.nextElementSibling?.id, text: f.innerText,
-        empty: !!f.querySelector('.bridge__empty'), pins: [...f.querySelectorAll('.bridge__lab')].map(x => x.textContent.trim()),
-        steps: [...f.querySelectorAll('.bridge__steps li')].map(li => li.innerText.replace(/\s+/g, ' ').trim()),
-        kept: f.querySelectorAll('.turn__col:not(.turn__col--new) li').length, made: f.querySelectorAll('.turn__col--new li').length,
-        figs: [...f.querySelectorAll('figure')].filter(x => x.querySelector('.ph__tag')).map(x => ({ tag: x.querySelector('.ph__tag').textContent.trim(),
-          alt: x.querySelector('img')?.getAttribute('alt') || '', src: x.querySelector('img')?.getAttribute('src') || '', ph: x.classList.contains('ph') })),
-        order: [...f.querySelector('.wrap').children].map(c => c.classList[c.classList.length - 1]),
-        note: f.querySelector('.bridge__note')?.textContent.trim() || '',
-        imgs: [...f.querySelectorAll('img')].map(i => [i.getAttribute('alt'), i.loading]) };
-    });
+    const info = await storyInfo(p);
     assert.deepEqual(p.errors, []);
-    assert.ok(info.after, `${file}: the hero chapter must follow the answer (8b, the plaster) in step 8`);
-    assert.equal(info.next, 'herbs', `${file}: the eleven botanicals must follow the hero`);
+    assert.deepEqual(info.acts, ACTS, `${file}: the nine acts are not all there, in order`);
+    assert.deepEqual(info.nav, ACTS.map(a => '#' + a), `${file}: the story index must link every act`);
+    assert.deepEqual(info.keys, ACT_KEYS);
+    assert.deepEqual(info.heads, FOUNDER_HEADS);
+    assert.ok(info.pictured.every(n => n >= 1), `${file}: every act is shown with a picture (${info.pictured})`);
+    assert.ok(!info.hasDoctor, `${file}: the doctor shows on the founder's page`);
     assert.deepEqual(info.pins, ['贵州 GUIZHOU', 'CALIFORNIA']);
-    assert.equal(info.steps.length, 5);
-    assert.ok(info.steps[0].endsWith('Born in China.') && info.steps[1].includes('A life in California'), `${file}: the journey lost its facts`);
+    assert.ok(info.text.includes('Born in China.') && info.text.includes('A life in California') && info.text.includes('Our founder went back to the Miao mountains of Guizhou'), `${file}: the journey lost its facts`);
     assert.deepEqual([info.kept, info.made], [3, 3], `${file}: the old way made new needs three kept and three new`);
-    assert.deepEqual(info.figs.map(x => x.tag), HERO_TAGS);
-    for (const x of info.figs.filter(x => x.ph)) {
-      assert.match(x.tag, /^Dramatization · Models?$/, `a story photo without its Dramatization tag: ${x.src}`);
-      assert.match(x.alt, /^Dramatization with (a model|models)/, `a story photo whose alt does not say Dramatization: ${x.src}`);
+    assert.deepEqual(info.figs.map(x => [nameOf(x.src), x.tag]), HERO_FIGS, `${file}: the pictures of the story or their tags changed`);
+    for (const x of info.figs) {
+      if (/^Dramatization with/.test(x.alt)) assert.match(x.tag, /^Dramatization · Models?$/, `a person played by a model without the Model tag: ${x.src}`);
+      if (/Model/.test(x.tag)) assert.match(x.alt, /^Dramatization with (a model|models)/, `a Model photo whose alt does not say so: ${x.src}`);
+      if (/\/pt-/.test(x.src)) assert.match(x.alt, /^A classical Chinese/, `a painting whose alt does not say what it is: ${x.src}`);
     }
-    assert.match(info.figs[0].src, /fd-hero-elder/, 'the chapter must open on the hero with the elder');
-    assert.deepEqual(info.order, ['bridge__intro', 'bridge__hero', 'bridge__map', 'bridge__steps', 'turn', ...(signed ? ['bridge__sign'] : []), 'bridge__note']);
+    assert.deepEqual(info.end, ['bridge__intro', 'wide', ...(signed ? ['bridge__sign'] : []), 'bridge__note', 'story__end']);
     assert.equal(info.note, HERO_NOTE);
     if (signed) assert.ok(info.empty, 'no photo set: the placeholder card must show (the portrait is never generated)');
     else {
-      assert.ok(!/[[\]{}]/.test(info.text), 'a bracket or placeholder shows in the live hero chapter');
+      assert.ok(!/[[\]{}]/.test(info.text), 'a bracket or placeholder shows in the live story');
       assert.ok(!info.text.includes(CFG.founder.founder_name.replace(/[[\]]/g, '')), 'the founder is named before his signature is real');
     }
-    assert.ok(info.imgs.every(([alt, loading]) => alt !== null && loading === 'lazy'), 'an image without alt or not lazy');
-    assert.ok(!/[–—]/.test(info.text), 'a dash in the founder chapter');
-    for (const re of BANNED) assert.ok(!re.test(info.text), `banned word in the founder chapter: ${re}`);
-    assert.ok(!/\b(Dr\.?|doctor|physician|M\.D\.|licensed)\b/i.test(info.text), 'a medical title in the founder chapter');
+    assert.ok(info.imgs.every(x => x.alt !== null && (x.loading === 'lazy' || x.alt === '')), 'an image without alt, or a picture that is not lazy');
+    assert.ok(!/[–—]/.test(info.text), 'a dash in the story');
+    for (const re of BANNED) assert.ok(!re.test(info.text), `banned word in the story: ${re}`);
+    assert.ok(!/\b(Dr\.?|doctor|physician|M\.D\.|licensed)\b/i.test(info.text), 'a medical title in the founder story');
+    assert.equal(info.herbsH, 'The secret was never a hidden ingredient.', 'step 8 tells the eleven botanicals in the brand voice');
     for (const w of [390, 1440]) {
       await p.setViewportSize({ width: w, height: 900 });
       const sw = await p.evaluate(() => document.documentElement.scrollWidth);
@@ -247,50 +277,44 @@ test('founder: the hero is on the live page, labelled and nameless; only his sig
   }
 });
 
-const DR_STEPS = ['01 · THE ACHE', '02 · THE ELDERS', '03 · GUIZHOU', '04 · QIANDONGNAN', '05 · THE NEW WAY'];
-const DR_PHOTOS = ['hero', 'clinic', 'elders', 'journey', 'maker', 'apply', 'hold', 'portrait', 'herbs'];
-const drInfo = p => p.evaluate(() => {
-  const f = document.querySelector('#founder');
-  return { text: f.textContent.replace(/\s+/g, ' '), hasDoctor: !!f.querySelector('#doctor'), h: f.querySelector('#doctor h3')?.textContent.trim() || '',
-    order: [...f.querySelector('.wrap').children].map(c => c.classList[c.classList.length - 1]),
-    steps: [...f.querySelectorAll('.bridge__steps li .mono')].map(x => x.textContent.trim()),
-    kept: f.querySelectorAll('.turn__col:not(.turn__col--new) li').length, made: f.querySelectorAll('.turn__col--new li').length,
-    imgs: [...f.querySelectorAll('figure img')].map(i => ({ src: i.getAttribute('src'), alt: i.getAttribute('alt') || '', sample: i.hasAttribute('data-sample'),
-      loading: i.loading, ok: i.complete, tag: i.parentElement.querySelector('.ph__tag')?.textContent.trim() || '' })),
-    note: f.querySelector('.bridge__note')?.textContent.trim() || '', map: !!f.querySelector('.bridge__map'), sign: !!f.querySelector('.bridge__sign--dr'),
-    herbsH: document.querySelector('#herbs .herbs__head h3')?.textContent.trim() || '',
-    herbsImg: [...document.querySelectorAll('#herbs .herbs__ph img')].map(i => ({ src: i.getAttribute('src'), alt: i.getAttribute('alt') || '', sample: i.hasAttribute('data-sample'),
-      ok: i.complete, tag: i.parentElement.querySelector('.ph__tag')?.textContent.trim() || '' })) };
-});
-test('doctor: the 8c doctor version is a sample behind toggles.doctor; the live page keeps the founder', async () => {
+const DR_PHOTOS = ['clinic', 'roots', 'elders', 'journey', 'hero', 'herbs', 'maker', 'hold', 'home', 'apply', 'portrait'];
+test('doctor: the doctor version of the story is a sample behind toggles.doctor; the live page keeps the founder', async () => {
   assert.equal(CFG.toggles.doctor, false, 'toggles.doctor must stay off until a real, licensed doctor has signed off (docs/14)');
   for (const [k, v] of Object.entries(CFG.doctor).filter(([k]) => k.startsWith('doctor_') && !k.startsWith('doctor_photo_') || k === 'doctor_photo_note'))
     assert.match(v, /^\[.+\]$/, `config doctor.${k} must stay a [bracketed] placeholder until the real doctor sends it`);
+  assert.deepEqual(Object.keys(CFG.doctor).filter(k => k.startsWith('doctor_photo_') && k !== 'doctor_photo_note').map(k => k.slice(13)).sort(), [...DR_PHOTOS].sort(),
+    'config.doctor must list the eleven photo slots');
   for (const k of DR_PHOTOS) assert.equal(CFG.doctor[`doctor_photo_${k}`], '', `doctor_photo_${k} must stay empty until a real photo exists`);
   const live = fs.readFileSync(path.join(SITE, 'index.html'), 'utf8');
-  for (const bad of ['id="doctor"', 'sample-dr-', 'data-sample', 'Sample photo', 'ph__tag--sample', 'A California doctor', 'What the masters showed'])
+  for (const bad of ['id="doctor"', 'sample-dr-', 'data-sample', 'Sample photo', 'ph__tag--sample', 'A California doctor', 'What the masters showed', 'WHAT THE MASTERS SHOWED'])
     assert.ok(!live.includes(bad), `the live build carries the doctor sample: ${bad}`);
   const r = py(['tools/build_sections.py', '--on', 'doctor', '--out', 'site/preview-doctor.html']);
   assert.equal(r.code, 0, r.out);
   const q = py(['tools/qa_check.py', 'site/preview-doctor.html']);
   assert.match(q.out, /^0 error\(s\)/m, q.out);
   const p = await open(1440, 900, { file: 'preview-doctor.html' });
-  await p.evaluate(async () => { for (const i of document.querySelectorAll('#founder img, #herbs img')) i.loading = 'eager';
-    await Promise.all([...document.querySelectorAll('#founder img, #herbs img')].map(i => i.decode().catch(() => 0))); });
-  const info = await drInfo(p);
+  await p.evaluate(async () => { for (const i of document.querySelectorAll('#problem img')) i.loading = 'eager';
+    await Promise.all([...document.querySelectorAll('#problem img')].map(i => i.decode().catch(() => 0))); });
+  const info = await storyInfo(p);
   assert.deepEqual(p.errors, []);
-  assert.ok(info.hasDoctor, 'the doctor intro is missing from the preview');
-  assert.equal(info.h, 'A California doctor went back for the secret.');
-  assert.deepEqual(info.order, ['bridge__intro', 'bridge__hero', 'bridge__steps', 'turn', 'bridge__sign--dr', 'bridge__note']);
-  assert.deepEqual(info.steps, DR_STEPS);
+  assert.deepEqual(info.acts, ACTS);
+  assert.deepEqual(info.keys, ACT_KEYS);
+  assert.deepEqual(info.heads, DOCTOR_HEADS);
+  assert.ok(info.pictured.every(n => n >= 1), `every act is shown with a picture (${info.pictured})`);
+  assert.ok(info.hasDoctor, 'the doctor is missing from act 1 of the preview');
   assert.deepEqual([info.kept, info.made], [3, 3], 'the doctor version shares the old way made new');
-  assert.ok(!info.map && !/Born in China|Founder of Norolax|Someone had to/.test(info.text), 'a founder part shows in the doctor version');
+  assert.ok(!/Born in China|Founder of Norolax|Someone had to|Our founder|OUR FOUNDER/.test(info.text), 'a founder part shows in the doctor version');
+  assert.ok(!info.imgs.some(x => /\/fd-(?!route-map)/.test(x.src)), 'a founder photo shows in the doctor version');
   assert.ok(/born and raised in California/.test(info.text) && info.text.includes(`at ${CFG.doctor.doctor_age}`), 'the Chinese-American story lost its facts');
-  assert.equal(info.imgs.length, 8, 'eight doctor photos in the hero: hero, five steps, holding the plaster, portrait');
-  assert.equal(info.herbsH, `What the masters showed ${CFG.doctor.doctor_short}: eleven botanicals, kept together.`, 'the herbs heading speaks of the doctor');
-  assert.equal(info.herbsImg.length, 1, 'the ninth doctor photo, with the eleven herbs');
-  for (const x of [...info.imgs, ...info.herbsImg]) {
-    assert.ok(x.sample && /^assets\/web\/photo\/sample-dr-[a-z]+-\d+\.webp$/.test(x.src), `not a stamped sample: ${x.src}`);
+  assert.equal(info.masters, 'WHAT THE MASTERS SHOWED HIM', 'act 5: what the masters showed the doctor');
+  assert.equal(info.herbsH, 'The secret was never a hidden ingredient.', 'step 8 keeps the brand voice in both versions');
+  assert.deepEqual(info.end, ['bridge__intro', 'duo', 'bridge__sign--dr', 'bridge__note', 'story__end']);
+  const dr = info.imgs.filter(x => x.sample);
+  assert.equal(dr.length, DR_PHOTOS.length, 'eleven doctor photos across the acts');
+  assert.deepEqual(dr.map(x => x.src.match(/sample-dr-([a-z]+)-/)[1]), ['clinic', 'roots', 'elders', 'journey', 'master', 'herbs', 'maker', 'hold', 'home', 'apply', 'portrait'],
+    'the doctor photos are not in story order');
+  for (const x of dr) {
+    assert.match(x.src, /^assets\/web\/photo\/sample-dr-[a-z]+-\d+\.webp$/, `not a stamped sample: ${x.src}`);
     assert.equal(x.tag, 'Sample photo · replace', `a sample without its tag: ${x.src}`);
     assert.match(x.alt, /^Sample photo, an AI stand-in for the real doctor: /, `a sample whose alt does not say so: ${x.src}`);
     assert.ok(x.ok, `a sample did not load: ${x.src}`);
@@ -298,8 +322,8 @@ test('doctor: the 8c doctor version is a sample behind toggles.doctor; the live 
   for (const k of ['doctor_name', 'doctor_short', 'doctor_credential', 'doctor_city', 'doctor_roots', 'doctor_age', 'doctor_years', 'doctor_trip_date', 'doctor_trip_length', 'doctor_quote', 'doctor_licence', 'doctor_disclosure', 'doctor_photo_note'])
     assert.ok(info.text.includes(CFG.doctor[k]), `placeholder ${k} does not show in the preview`);
   assert.ok(info.note.startsWith(CFG.doctor.doctor_disclosure) && info.note.endsWith('The paintings in this step are illustrations.'), info.note);
-  assert.ok(!/[–—]/.test(info.text), 'a dash in the doctor chapter');
-  for (const re of BANNED) assert.ok(!re.test(info.text), `banned word in the doctor chapter: ${re}`);
+  assert.ok(!/[–—]/.test(info.text), 'a dash in the doctor story');
+  for (const re of BANNED) assert.ok(!re.test(info.text), `banned word in the doctor story: ${re}`);
   for (const w of [390, 1440]) {
     await p.setViewportSize({ width: w, height: 900 });
     assert.equal(await p.evaluate(() => document.documentElement.scrollWidth), w, `horizontal scroll at ${w} in preview-doctor.html`);
@@ -314,7 +338,8 @@ test('doctor: with real facts and photos the doctor version shows them, with no 
     doctor_roots: 'Guangdong', doctor_age: '40',
     doctor_years: '22', doctor_trip_date: 'May 2026', doctor_trip_length: 'Three weeks', doctor_quote: 'A test quote in the doctor\'s own words.',
     doctor_licence: 'L.Ac., Texas, AC-0000', doctor_disclosure: 'Dr. Person is a paid adviser to Norolax.', doctor_photo_note: 'Photos from the trip.' });
-  for (const k of DR_PHOTOS) cfg.doctor[`doctor_photo_${k}`] = 'assets/web/photo/fd-hero-elder-800.webp';
+  const REAL = 'assets/web/photo/fd-hero-elder-800.webp';
+  for (const k of DR_PHOTOS) cfg.doctor[`doctor_photo_${k}`] = REAL;
   const cfgPath = path.join(tmp, 'doctor.json');
   fs.writeFileSync(cfgPath, JSON.stringify(cfg));
   const out = path.join(SITE, '_test-doctor.html');
@@ -322,22 +347,22 @@ test('doctor: with real facts and photos the doctor version shows them, with no 
     const r = py(['tools/build_sections.py', '--config', cfgPath, '--out', out]);
     assert.equal(r.code, 0, r.out);
     const html = fs.readFileSync(out, 'utf8');
-    for (const bad of ['sample-dr-', 'data-sample', 'Sample photo', '[', '{']) {
-      const f = html.slice(html.indexOf('id="founder"'), html.indexOf('data-section="09-others-fall-short"'));
-      assert.ok(!f.includes(bad), `the filled-in doctor chapter still carries "${bad}"`);
-    }
+    const story = html.slice(html.indexOf('data-section="06-problem"'), html.indexOf('data-section="07-'));
+    for (const bad of ['sample-dr-', 'data-sample', 'Sample photo', '[', '{'])
+      assert.ok(!story.includes(bad), `the filled-in doctor story still carries "${bad}"`);
     const p = await open(1440, 900, { file: '_test-doctor.html' });
-    const info = await drInfo(p);
-    assert.ok(info.hasDoctor && info.sign);
-    assert.equal(info.imgs.length, 8);
-    assert.ok(info.imgs.some(x => x.alt === 'Dr. Person holding up one Norolax plaster'), 'the holding-the-plaster alt names the doctor');
-    assert.ok([...info.imgs, ...info.herbsImg].every(x => !x.sample && !x.tag && x.src === 'assets/web/photo/fd-hero-elder-800.webp'), JSON.stringify(info.imgs));
-    assert.deepEqual(info.herbsImg.map(x => x.alt), ['Dr. Person with the eleven botanicals and a Norolax plaster']);
-    assert.equal(info.herbsH, 'What the masters showed Dr. Person: eleven botanicals, kept together.');
-    assert.ok(info.imgs.some(x => x.alt === 'Dr. Test Person, DACM, L.Ac.'), 'the portrait alt names the doctor');
-    assert.ok(info.text.includes('Dr. Test Person, DACM, L.Ac., was born and raised in California, in a family from Guangdong. For 22 years he has treated aching backs in Austin, Texas. Then, at 40, his own lower back began to ache'), 'the intro did not fill in');
-    assert.ok(info.text.includes('22 years treating aching backs. Then, at 40, his own began to ache.'), 'step 01 did not fill in');
-    assert.ok(info.text.includes('Licence: L.Ac., Texas, AC-0000'), 'the licence line did not fill in');
+    const info = await storyInfo(p);
+    assert.ok(info.hasDoctor && info.end.includes('bridge__sign--dr'));
+    const dr = info.imgs.filter(x => x.src === REAL);
+    assert.equal(dr.length, DR_PHOTOS.length, 'eleven real doctor photos');
+    assert.ok(dr.every(x => !x.sample && !x.tag), JSON.stringify(dr));
+    for (const alt of ['Dr. Person holding up one Norolax plaster', 'Dr. Test Person, DACM, L.Ac.', 'Dr. Person with the eleven botanicals and a Norolax plaster'])
+      assert.ok(dr.some(x => x.alt === alt), `the alt does not name the doctor: ${alt}`);
+    for (const line of ['Dr. Test Person, DACM, L.Ac., has treated aching backs in Austin, Texas for 22 years. Then, at 40, his own lower back began to ache',
+      'Dr. Person was born and raised in California, in a family from Guangdong.', 'So Dr. Person flew to the Miao mountains of Guizhou. Three weeks in the mountains',
+      'Dr. Person with a Miao master healer in Guizhou, May 2026.', 'Dr. Person found the maker who still keeps the eleven botanicals whole.',
+      'Home in Austin, Texas, with the old outside way', 'Licence: L.Ac., Texas, AC-0000'])
+      assert.ok(info.text.includes(line), `did not fill in: ${line}`);
     assert.ok(info.note.startsWith('Dr. Person is a paid adviser to Norolax.'), info.note);
     await close(p);
   } finally {
@@ -346,27 +371,29 @@ test('doctor: with real facts and photos the doctor version shows them, with no 
   }
 });
 
-test('story: steps 6 to 8 show the root problem, the root cause and the root solution; the past in classical paintings, with sources', async () => {
+test('story: step 6 tells the root problem, the root solution and the journey in acts; 7 why the usual fixes fall short; 8 the plaster; the past painted, with sources', async () => {
   const p = await open(1440, 900);
   const info = await p.evaluate(() => {
     const fig = f => ({ img: f.querySelector('img')?.getAttribute('src') || '', alt: f.querySelector('img')?.getAttribute('alt') || '', tag: f.querySelector('.ph__tag')?.textContent.trim() || '' });
     const s8 = document.querySelector('#secret');
     const txt = sel => [...document.querySelectorAll(sel)].map(x => x.textContent.replace(/\s+/g, ' ').trim());
     return {
-      s6: [...document.querySelectorAll('#problem figure')].map(fig), s7: [...document.querySelectorAll('#root figure')].map(fig),
-      // the past (8a place, 8e mountain, 8f master): paintings only; 8b (the plaster), the hero and 8d (the herbs) are the present
-      s8: [...s8.children].filter(c => ['place', 'mount', 'master'].some(k => c.classList.contains(k))).flatMap(c => [...c.querySelectorAll('figure')]).map(fig),
+      plate: fig(document.querySelector('#act-0 figure')),
+      painted: [...document.querySelectorAll('#problem figure, #root figure')].filter(f => /\/pt-/.test(f.querySelector('img')?.getAttribute('src') || '')).map(fig),
       parts: [...s8.children].map(c => c.classList[c.classList.length - 1]),
       sayings: [...document.querySelectorAll('.saying')].map(x => [x.querySelector('[lang="zh-Hans"]')?.textContent.trim(), x.querySelector('b')?.textContent.trim()]),
       causes: txt('#root .cause__k'), routes: txt('#root .route__h'), why: txt('#root .route__why'),
       pains: txt('#problem .pains b'), toll: txt('#problem .toll__list li'), h6: txt('#problem h2')[0],
-      reveal: { h: txt('#secret .reveal h3')[0], img: s8.querySelector('.reveal img')?.getAttribute('src') || '', name: txt('#secret .reveal__name')[0] },
-      herbs: txt('#herbs .herb__use'), herbEn: txt('#herbs .herb__en'), cool: document.querySelectorAll('#herbs .cool__item').length,
+      loop: txt('#act-1 .loop__k'), loopEnd: txt('#act-1 .loop__end')[0], ask: txt('#act-2 .ask')[0],
+      ways: txt('#problem .ways__list h4'), waysEnd: txt('#problem .ways__end')[0],
+      gather: fig(document.querySelector('#act-5 .mount__ph')), shift: fig(document.querySelector('#act-7 .wide')),
+      reveal: { h: txt('#secret .reveal h2, #secret .reveal h3')[0], img: s8.querySelector('.reveal img')?.getAttribute('src') || '', name: txt('#secret .reveal__name')[0] },
+      herbs: txt('#herbs .herb__use'), cool: document.querySelectorAll('#herbs .cool__item').length,
       herbNote: txt('#herbs .note'), inStep10: !!document.querySelector('#plaster #herbs, #plaster .herbgrid'),
-      history: [...document.querySelectorAll('.age__line li')].map(li => (li.querySelector('.age__n')?.textContent || li.querySelector('.age__k').textContent).trim()),
-      rares: txt('.rare__en'), craft: document.querySelectorAll('.master .craft__i').length,
-      srcs: txt('#root .src, #secret .age .src, #secret .mount .src'),
-      zh: [...document.querySelectorAll('.saying__cn, .cause__cn, .rare__cn, .reveal__cn, .herb__cn')].every(x => x.closest('[lang="zh-Hans"]')),
+      history: [...document.querySelectorAll('#problem .age__line li')].map(li => (li.querySelector('.age__n')?.textContent || li.querySelector('.age__k').textContent).trim()),
+      rares: txt('#act-5 .rare__en'), craft: document.querySelectorAll('#act-6 .craft__i').length,
+      srcs: txt('#root .src, #problem .age .src, #problem .mount .src'),
+      zh: [...document.querySelectorAll('.saying__cn, .cause__cn, .rare__cn, .reveal__cn, .herb__cn, .acts__cn, .story__cn')].every(x => x.closest('[lang="zh-Hans"]')),
       xs: [...document.querySelectorAll('#others .xs__card')].map(c => ({ k: c.querySelector('.xs__k').textContent.replace(/\s+/g, ' ').trim(),
         facts: [...c.querySelectorAll('.xs__facts b')].map(b => b.textContent.trim()), cap: c.querySelector('.xs__cap')?.textContent.trim() })),
       h9: txt('#others h2')[0], cmp: txt('#others .cmp tbody th'), label: txt('#plaster .layer__label')[0] || '',
@@ -374,19 +401,28 @@ test('story: steps 6 to 8 show the root problem, the root cause and the root sol
     };
   });
   assert.deepEqual(p.errors, []);
-  // step 6: the root problem itself, no figure in pain (v8): the anatomical plate, tagged Illustration; the body, then the life
-  assert.equal(info.s6.length, 1);
-  assert.match(info.s6[0].img, /\/pb-back-\d+\.webp$/, 'step 6 must show the root problem plate, not a person in pain');
-  assert.equal(info.s6[0].tag, 'Illustration');
-  assert.match(info.s6[0].alt, /^An anatomical drawing of the lower back/);
+  // act 0: the root problem itself, no figure in pain (v8): the anatomical plate, tagged Illustration; the body, then the life
+  assert.match(info.plate.img, /\/pb-back-\d+\.webp$/, 'act 0 must show the root problem plate, not a person in pain');
+  assert.equal(info.plate.tag, 'Illustration');
+  assert.match(info.plate.alt, /^An anatomical drawing of the lower back/);
   assert.match(info.h6, /\?$/, 'step 6 asks its question');
   assert.deepEqual(info.pains, ['The morning.', 'The drive.', 'The grandkids.', 'The night.']);
   assert.equal(info.toll.length, 5, 'what it takes from you: five lines');
-  // the past is painted: every picture in steps 7 and 8a, 8e, 8f is a pt-* painting tagged Illustration; no "Model" tag
-  const painted = [...info.s7, ...info.s8];
-  assert.equal(painted.length, 1 + 1 + 1 + 3 + 1 + 3, 'the number of paintings in steps 7 and 8 changed');
-  for (const f of painted) {
-    assert.match(f.img, /\/pt-[a-z]+-\d+\.webp$/, `not a painting: ${f.img}`);
+  // act 1: the root problem, a circle; act 2: the question; act 3: the root solution, the outside way
+  assert.deepEqual(info.loop, ['TIGHT', 'STIFF', 'GUARDED', 'STUCK']);
+  assert.match(info.loopEnd, /^That is the root problem: one spot, tight and tired, all day long\./);
+  assert.equal(info.ask, 'What did they know that we had forgotten?');
+  assert.equal(info.ways.length, 3, 'three ways the outside way meets the root');
+  assert.match(info.waysEnd, /^One spot, all day\. The root solution for the root problem\./);
+  // act 5: how hard the herbs are to reach; act 7: the shift, the old paste and the plaster in its real shape
+  assert.match(info.gather.img, /\/st-gather-\d+\.webp$/);
+  assert.equal(info.gather.tag, 'Dramatization · Model');
+  assert.match(info.shift.img, /\/st-then-now-\d+\.webp$/);
+  assert.match(info.shift.alt, /a wide indigo cloud with scalloped edges/, 'act 7 shows the plaster in its real shape: say so');
+  // the past is painted: every pt-* picture in steps 6 and 7 is tagged Illustration; no "Model" tag
+  // v9: act 5 opens on a photograph of the old way of gathering (st-gather, Dramatization · Model) in place of the pt-gather painting
+  assert.equal(info.painted.length, 9, 'the number of paintings in steps 6 and 7 changed');
+  for (const f of info.painted) {
     assert.equal(f.tag, 'Illustration', `a painting without its Illustration tag: ${f.img}`);
     assert.match(f.alt, /^A classical (Chinese|channel)/, `a painting whose alt does not say what it is: ${f.img}`);
   }
@@ -395,23 +431,23 @@ test('story: steps 6 to 8 show the root problem, the root cause and the root sol
   assert.deepEqual(info.routes, ['A PILL · THE LONG WAY ROUND', 'A HEATING PAD · TIED TO A CHAIR', 'A THIN DRUGSTORE PATCH · HALF A DAY', 'THE OUTSIDE WAY · ON THE SPOT']);
   assert.equal(info.why.length, 4);
   assert.ok(/8 to 12 hours/.test(info.why[2]) && /typically/.test(info.why[2]), 'the drugstore patch wear time is what its label typically says, nothing more');
-  // step 8: the answer first (the plaster), the hero, the eleven botanicals as tradition, then the past
-  assert.deepEqual(info.parts, ['place', 'reveal', 'bridge', 'herbs', 'mount', 'master', 'age', 'why']);
-  assert.match(info.reveal.img, /\/nx-still-duo-\d+\.webp$/, '8b opens on the plaster itself');
+  // step 8: the answer (the plaster), the eleven botanicals as tradition, why the outside way works; the story moved to step 6
+  assert.deepEqual(info.parts, ['reveal', 'herbs', 'why']);
+  assert.match(info.reveal.img, /\/nx-still-duo-\d+\.webp$/, '8a opens on the plaster itself');
   assert.equal(info.reveal.h, 'A gāoyào: the old outside way, made to wear.');
   assert.match(info.reveal.name, /gāoyào · the Chinese herbal plaster\. Not a patch\./);
-  assert.ok(!info.inStep10, 'the eleven botanicals moved to step 8');
+  assert.ok(!info.inStep10, 'the eleven botanicals stay in step 8');
   assert.equal(info.herbs.length, 8, 'eight herbs, each with its tradition');
   for (const h of info.herbs) assert.match(h, /^In (Chinese|Miao folk|the folk) medicine|^In the folk medicine of southern China/, `a herb line is not told as tradition: ${h}`);
   assert.equal(info.cool, 3);
   assert.ok(info.herbNote.some(n => n.startsWith('In the US, camphor and menthol are the active ingredients.')), 'the US actives line');
   assert.ok(info.herbNote.some(n => /told as tradition/.test(n) && /not a claim/.test(n)), 'the tradition note');
-  assert.deepEqual(info.sayings.map(x => x[0].replace(/\s/g, '')), ['通则不痛痛则不通', '千年苗医万年苗药']);
+  assert.deepEqual(info.sayings.map(x => x[0].replace(/\s/g, '')), ['外治之理即内治之理', '千年苗医万年苗药', '通则不痛痛则不通']);
   assert.ok(info.sayings.every(x => /^".+"$/.test(x[1])), 'a saying without its English in quotes');
   assert.deepEqual(info.history, ['3,000+', '2,000+', '1864', '2008', 'TODAY']);
   assert.deepEqual(info.rares, ['Notoginseng', 'Eucommia bark', "Dragon's blood"]);
   assert.equal(info.craft, 3);
-  assert.equal(info.srcs.length, 3, 'steps 7, 8g and 8e each end with their sources');
+  assert.equal(info.srcs.length, 3, 'step 7, the history and the mountain each end with their sources');
   assert.ok(info.srcs.every(t => /^(Sources:|The lines in quotes are from)/.test(t)), 'a sources line lost its lead');
   assert.ok(info.zh, 'Chinese text not tagged zh-Hans');
   // step 9: not a patch, a gāoyào: the cross-section, what is inside one plaster, the table

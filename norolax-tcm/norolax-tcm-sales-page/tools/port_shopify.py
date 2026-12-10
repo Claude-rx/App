@@ -99,7 +99,7 @@ SPECIAL = {'{price_1}': '⟦price_min⟧', '{selected_price}': '⟦sel_price⟧'
 OPT_DEFAULTS = {'urgency_cutoff_line': B.cfg['urgency'].get('urgency_cutoff_line') or ''}   # real line, shown only behind its toggle
 OPT_LABELS = {'urgency_cutoff_line': 'Shipping cutoff line (confirm the time first)', 'gift_lines': 'Gift line (real gift only)',
               'offer_end_line': 'Offer end line (real end date only)'}
-# 8c (8f before v8) · the founder's signature (config.founder): since v5 the hero's story is always on the page, in the third person and
+# 6 (8c in v8, 8f before) · the founder's signature (config.founder): since v5 the hero's story is always on the page, in the third person and
 # without a name; only the signature is real-only. The name is a text setting, its default the config value ([brackets]
 # until the founder confirms it), and the portrait is an image_picker. tcm_founder_ok keeps the signature off the storefront
 # until the name is filled in without brackets and a photo is chosen; the theme editor always shows it (to fill it in).
@@ -107,12 +107,13 @@ FOUNDER = {k: v for k, v in B.cfg.get('founder', {}).items() if not k.startswith
 FOUNDER_PHOTO = 'founder_photo'
 OPT_DEFAULTS.update(FOUNDER)
 OPT_LABELS.update({'founder_name': "Founder's name (as they sign it)"})
-# 8c (8f before v8) · the doctor (config.doctor, docs/14): Zed's chosen hero, a SAMPLE until a real, licensed doctor signs off. Every fact is
-# a text setting whose default is its [bracketed] placeholder; the nine photos are image pickers (the prototype's SAMPLE
+# 6 (8c in v8, 8f before) · the doctor (config.doctor, docs/14): Zed's chosen hero, a SAMPLE until a real, licensed doctor signs off. Every fact is
+# a text setting whose default is its [bracketed] placeholder; the eleven photos are image pickers (the prototype's SAMPLE
 # stand-ins never reach the theme: each picker's empty state is a placeholder card). tcm_doctor_ok shows the doctor's version
-# only when the switch is on, every fact is filled in without [brackets] and all nine real photos are chosen; otherwise the
+# only when the switch is on, every fact is filled in without [brackets] and all eleven real photos are chosen; otherwise the
 # founder's version shows (data-toggle-off="doctor"). The theme editor shows the doctor's version as soon as the switch is on.
-# v8: the doctor is Chinese-American (doctor_roots, doctor_age) and the ninth photo, the eleven herbs, sits in 8d (#herbs).
+# v8: the doctor is Chinese-American (doctor_roots, doctor_age). v9: the whole story is told in step 6, in acts (Act 0 to the
+# final act), so the doctor's settings live on tcm-06-problem; two photos joined (roots, home): eleven in all.
 DOCTOR_ALL = B.cfg.get('doctor', {})
 DOCTOR = {k: v for k, v in DOCTOR_ALL.items() if not k.startswith('_') and (not k.startswith('doctor_photo_') or k == 'doctor_photo_note')}
 DOCTOR_PHOTOS = [k for k in DOCTOR_ALL if k.startswith('doctor_photo_') and k != 'doctor_photo_note']
@@ -134,11 +135,13 @@ OPT_LABELS.update({'doctor_name': "Doctor's full name, as on the licence", 'doct
                    'doctor_photo_note': 'Photo note: real or re-created'})
 OPT_TEXTAREA = {'doctor_quote', 'doctor_disclosure', 'doctor_photo_note'}
 PICKER_LABELS = {'founder_photo': "Founder's photo (a real photo, never generated)"}
-DOCTOR_SHOTS = {'doctor_photo_hero': ('the doctor with a Miao master', '16:9', 'hero'), 'doctor_photo_clinic': ('01 his own ache', '3:4', '01 ache'),
-                'doctor_photo_elders': ('02 the elders', '3:4', '02 elders'), 'doctor_photo_journey': ('03 Guizhou', '3:2', '03 Guizhou'),
-                'doctor_photo_maker': ('04 Qiandongnan', '3:2', '04 maker'), 'doctor_photo_apply': ('05 the new way', '3:2', '05 new way'),
-                'doctor_photo_hold': ('holding the plaster', '1:1', 'holding'), 'doctor_photo_portrait': ('portrait', '3:4', 'portrait'),
-                'doctor_photo_herbs': ('the eleven herbs', '3:2', 'herbs')}
+DOCTOR_SHOTS = {   # v9: story order, act by act; the ratio is how the page crops it (docs/14 A5)
+    'doctor_photo_clinic': ('act 1, his own ache', '4:5', '1 ache'), 'doctor_photo_roots': ('act 2, the family kitchen', '4:3', '2 roots'),
+    'doctor_photo_elders': ('act 2, the elders', '4:3', '3 elders'), 'doctor_photo_journey': ('act 4, Guizhou', '4:3', '4 Guizhou'),
+    'doctor_photo_hero': ('act 4, with a Miao master', '4:3', '5 master'), 'doctor_photo_herbs': ('act 5, the eleven herbs', '3:2', '6 herbs'),
+    'doctor_photo_maker': ('act 7, Qiandongnan', '3:2', '7 maker'), 'doctor_photo_hold': ('act 7, holding the plaster', '1:1', '8 holding'),
+    'doctor_photo_home': ('final act, home', '4:3', '9 home'), 'doctor_photo_apply': ('final act, the new way', '4:3', '10 new way'),
+    'doctor_photo_portrait': ('final act, portrait', '3:4', '11 portrait')}
 for _k, (_what, _ratio, _short) in DOCTOR_SHOTS.items():        # labels stay short: Shopify refused 75-character ones
     PICKER_LABELS[_k] = f'Doctor photo, {_short} {_ratio} (never generated)'
 # Preview theme only (11 Dec 2026, Zed: "I didn't see any doctor"): while THIS theme is unpublished and preview_samples is
@@ -496,13 +499,13 @@ def blockify(root, section_scope, blocks_out, schema_blocks):
 # ------------------------------------------------------------------ section conversion
 def toggle_setting(name):
     if name == 'narrator':
-        return {'type': 'checkbox', 'id': 'show_narrator', 'label': "Show 8c: the founder's signature (real only)", 'default': bool(B.cfg['toggles'][name]),
+        return {'type': 'checkbox', 'id': 'show_narrator', 'label': "Show 6: the founder's signature (real only)", 'default': bool(B.cfg['toggles'][name]),
                 'info': 'His real name, his real photo and his own words. The store shows it only once the name below is filled in '
                         'without [brackets] and a real photo is chosen. The theme editor shows it as soon as this is on, so it can be filled in.'}
     if name == 'doctor':
-        return {'type': 'checkbox', 'id': 'show_doctor', 'label': "Show 8c as the doctor's story (real doctor only)", 'default': bool(B.cfg['toggles'][name]),
+        return {'type': 'checkbox', 'id': 'show_doctor', 'label': "Show 6 as the doctor's story (real doctor only)", 'default': bool(B.cfg['toggles'][name]),
                 'info': "Real, licensed doctor and signed release only (docs/14). The store shows it once every doctor field below has no "
-                        "[brackets] and all nine photos are chosen. Until then the founder's story shows."}
+                        "[brackets] and all eleven photos are chosen. Until then the founder's story shows."}
     if name == 'certificates':
         return {'type': 'checkbox', 'id': 'show_certificates', 'label': 'Show 12: the paperwork (real documents only)', 'default': False,
                 'info': 'Fill in every number below from the real document. The store shows the panel only once none is blank or in '
@@ -573,7 +576,7 @@ def certs_guard():
 
 def doctor_guard():
     """tcm_doctor_ok: the switch is on, and (outside the theme editor) every doctor fact is filled in without brackets and all
-    seven real photos are chosen."""
+    eleven real photos are chosen (every doctor_photo_ key in config.doctor)."""
     out = ['{%- liquid', '  assign tcm_doctor_ok = section.settings.show_doctor', '  unless request.design_mode']
     for k in DOCTOR:
         out += [f"    if section.settings.opt_{k} == blank or section.settings.opt_{k} contains '['", '      assign tcm_doctor_ok = false', '    endif']
@@ -824,7 +827,7 @@ def convert(name, src, sid_name, extra_settings=(), pack_name=None, static=False
     for k in opts:
         if k in FOUNDER and not founder_head:
             founder_head = True
-            settings.append({'type': 'header', 'content': "8c · The founder's signature (real only)",
+            settings.append({'type': 'header', 'content': "6 · The founder's signature (real only)",
                              'info': 'His own name, confirmed by him. [Brackets] mean not confirmed yet.'})
         if k in CERTS and not certs_head:
             certs_head = True
@@ -832,7 +835,7 @@ def convert(name, src, sid_name, extra_settings=(), pack_name=None, static=False
                              'info': 'Copy each number from the document itself. [Brackets] mean not in hand yet.'})
         if k in DOCTOR and not doctor_head:
             doctor_head = True
-            settings.append({'type': 'header', 'content': '8c · The doctor (real doctor only)',
+            settings.append({'type': 'header', 'content': '6 · The doctor (real doctor only)',
                              'info': "Every fact from the doctor, in writing (docs/14). [Brackets] mean not confirmed yet."})
         st = {'type': 'textarea' if k in OPT_TEXTAREA else 'text', 'id': f'opt_{k}', 'label': OPT_LABELS.get(k, k.replace('_', ' ').capitalize())}
         if OPT_DEFAULTS.get(k):

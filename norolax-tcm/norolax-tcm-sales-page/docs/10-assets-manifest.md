@@ -87,7 +87,7 @@ Engraved herbs: charcoal on paper (default), indigo, cream on dark. **Archive si
 
 ## `assets/print/`
 
-Ancestral-layer ornaments: carved leaves (behind the first screen and step 13 only), fret frame and corner (first screen), linocut mountains (step 8a uses the walnut one), print-filter.svg (calligraphy texture in step 13).
+Ancestral-layer ornaments: carved leaves (behind the first screen and step 13 only), fret frame and corner (first screen), linocut mountains (the walnut one was in step 8a until v4; archive since), print-filter.svg (calligraphy texture in step 13).
 
 | File | Size | Dimensions |
 | --- | --- | --- |
@@ -113,7 +113,7 @@ Indigo flower cloth (gallery swatch, pouch band, sticky thumb background) and th
 
 ## `assets/scenes/`
 
-placement-map.svg (step 14, step 1 thumbnail). mountain-elders.svg (optional, step 8a).
+placement-map.svg (step 14, step 1 thumbnail). mountain-elders.svg (archive since v4).
 
 | File | Size | Dimensions |
 | --- | --- | --- |
@@ -137,16 +137,16 @@ The key visual (reference for step 13, and for ads and the OG image) and the Ele
 | `norolax-eleven-botanicals-plate-1200x1600.jpg` | 215 KB | 1200 × 1600 |
 | `norolax-key-visual-1600x900.jpg` | 241 KB | 1600 × 900 |
 
-## `assets/photo/` (photography and paintings, v3: 22 photos; 8e adds 7; v4 adds 17 stills; v5 adds 11 paintings; the 8f doctor sample adds 7 stand-ins; v6 adds 6 bundles, 7 slides and 1 stand-in)
+## `assets/photo/` (photography and paintings, v3: 22 photos; 8e adds 7; v4 adds 17 stills; v5 adds 11 paintings; the doctor sample adds 7 stand-ins; v6 adds 6 bundles, 7 slides and 1 stand-in; v8 adds the root-problem plate and 3 stand-ins; v9 adds 3 story stills and 2 stand-ins and re-makes every photo that shows the plaster in its real shape)
 
 Masters in `assets/photo/src/` (JPEG); `tools/make_photos.py` writes `assets/web/photo/{name}-{240,480,800,1200,1600}.webp`. Photos marked `"thumb": true` in `photos.json` (the 15 first-screen gallery frames) also get `{name}-160.webp`, which phones at 2x and desktops load for the thumb strip (v8: keeps the first screen under its 800 KB budget).
 `assets/photo/photos.json` lists each one. **All AI-made** with Kie.ai (GPT Image 2.5), the product shots from the real
 Contour patch photos as references (Zed's choice, 8 Dec 2026). Every photo of a person carries a visible **Model** tag;
 every scene of Miao healers, villages and the old way carries **Illustrative scene** (and **Models** when people are in
-it): no named healer, no quote, no invented narrator (docs/09). The 8e journey photos carry **Dramatization · Model(s)**:
+it): no named healer, no quote, no invented narrator (docs/09). The founder's journey photos (`fd-*`, step 6 since v9) carry **Dramatization · Model(s)**:
 one model plays the founder, the same man in `fd-hero-elder`, `fd-california` and `fd-home` (made from `fd-hero-elder`
-as the reference), never in a white coat or with a title; the founder's own portrait is never generated. v5 adds the **paintings** (`pt-*`, kind painting, tag **Illustration**): classical Chinese plates for the story in steps 6 to 8, no text or seals inside the image, the painted figures never named or quoted (docs/06). Replace with real photography of the real box and
-plaster before launch (docs/06 shot list); the file names and sizes can stay the same.
+as the reference), never in a white coat or with a title; the founder's own portrait is never generated. v5 adds the **paintings** (`pt-*`, kind painting, tag **Illustration**): classical Chinese plates for the story (since v9 most of them sit in the acts of step 6; `pt-chart` in step 7), no text or seals inside the image, the painted figures never named or quoted (docs/06). Replace with real photography of the real box and
+plaster before launch (docs/06 shot list); the file names and sizes can stay the same. **v9 rule: every photo that shows the plaster shows it in its real shape**, the wide indigo cloud with scalloped edges and a rounded lobe at each end, white Miao flowers on deep indigo cloth (25 × 17 cm); `nx-use-peel`, `fd-handover`, `fd-home`, `sample-dr-herbs`, `-hold` and `-apply` were re-made from the real product photo for this.
 
 `nx-box-trio` is a render of the packaging concept (`assets/packaging/`): the Norolax logo on its cream band is the real
 `norolax-logo.svg`, rendered and printed onto the band by multiply blend, never redrawn. Swap it for a real photo once
@@ -161,21 +161,25 @@ the boxes exist, and if the shipped box differs from the concept.
 | `nx-model-knee` | model | The smaller patch worn on the front of a gardener's knee | yes | 1 to 5, 14 |
 | `nx-model-bedside` | model | Evening: a wife presses the patch onto her husband's lower back | yes | 19 |
 | `nx-herbs-flatlay` | product | Dried Miao herbs on rice paper: notoginseng, teasel root, stretch-sinew grass, vines, cynanchum and dragon's blood resin | no | 10 |
-| `fd-route-map` | illustration | v4: a midnight-indigo relief map of the Pacific: Guizhou's karst mountains on the left, the coast of California on the right, faint graticule, no text (the place names, pins and gold route are HTML/SVG on top) | no | 8f |
-| `fd-journey` | dramatization | A traveller seen from behind, canvas bag on the shoulder, walks up stone steps into a Miao village at dawn | yes (back view) | 8f |
-| `fd-handover` | dramatization | Hands only: an elder Miao herbalist hands the indigo plaster to younger hands, the old black paste on cloth beside them | yes (hands) | 8f |
-| `fd-hero-elder` | dramatization | The hero (a man about 50, navy shirt, notebook) sits across a table of dried herbs from the elder Miao herbalist of `ch-elder` as she shows him a root | yes (face) | 8f |
-| `fd-young` | dramatization | 1970s photo look: a boy beside his grandmother at a street stall of dried herbs in a small Chinese town | yes (face) | 8f |
-| `fd-california` | dramatization | The same man in a sunny California kitchen, one hand on his lower back, an unlabelled pill bottle on the counter | yes (face) | 8f |
-| `fd-home` | dramatization | The same man on his back porch at golden hour holding the indigo plaster, liner half peeled | yes (face) | 8f |
-| `sample-dr-master` | sample | A doctor (an AI stand-in) learning from an elderly Miao master healer at a table of dried herbs in Guizhou (2048 × 1152). SAMPLE watermark and band in the pixels; review build only, never ported, never published (docs/14) | stand-in (Sample photo · replace) | 8f doctor hero photo, `toggles.doctor` |
-| `sample-dr-clinic` | sample | The stand-in doctor in a white coat explaining the lower spine to a patient on a spine model (1536 × 2048). SAMPLE watermark and band in the pixels; review build only, never ported, never published (docs/14) | stand-in (Sample photo · replace) | 8f doctor stop 01, `toggles.doctor` |
-| `sample-dr-study` | sample | The stand-in doctor at night reading an old illustrated book of Chinese medicine (1536 × 2048). SAMPLE watermark and band in the pixels; review build only, never ported, never published (docs/14) | stand-in (Sample photo · replace) | 8f doctor stop 02, `toggles.doctor` |
-| `sample-dr-journey` | sample | The stand-in doctor with a backpack at the stone steps into a Miao village, a young guide pointing the way (2048 × 1360). SAMPLE watermark and band in the pixels; review build only, never ported, never published (docs/14) | stand-in (Sample photo · replace) | 8f doctor stop 03, `toggles.doctor` |
-| `sample-dr-maker` | sample | The stand-in doctor beside a Miao herbal maker weighing roots and bark on a hand scale (2048 × 1360). SAMPLE watermark and band in the pixels; review build only, never ported, never published (docs/14) | stand-in (Sample photo · replace) | 8f doctor stop 04, `toggles.doctor` |
-| `sample-dr-apply` | sample | The stand-in doctor pressing a plain herbal plaster onto a patient's lower back in the clinic (2048 × 1360). SAMPLE watermark and band in the pixels; review build only, never ported, never published (docs/14) | stand-in (Sample photo · replace) | 8f doctor stop 05, `toggles.doctor` |
-| `sample-dr-portrait` | sample | The stand-in doctor's portrait in a consulting room, white coat, looking at the camera (1536 × 2048). SAMPLE watermark and band in the pixels; review build only, never ported, never published (docs/14) | stand-in (Sample photo · replace) | 8f doctor signature, `toggles.doctor` |
-| `sample-dr-hold` | sample | v6: the stand-in doctor in a white coat holding up one Norolax plaster in his consulting room (2048 square). SAMPLE watermark and band in the pixels; review builds only (8f doctor version, last gallery frame of the samples build), never ported | yes (AI stand-in) | 8f, 1 |
+| `fd-route-map` | illustration | v4: a midnight-indigo relief map of the Pacific: Guizhou's karst mountains on the left, the coast of California on the right, faint graticule, no text (the place names, pins and gold route are HTML/SVG on top) | no | 6 (act 4) |
+| `fd-journey` | dramatization | A traveller seen from behind, canvas bag on the shoulder, walks up stone steps into a Miao village at dawn | yes (back view) | 6 (act 4) |
+| `fd-handover` | dramatization | Hands only: an elder Miao herbalist hands one plaster, in its real shape (the wide indigo cloud with scalloped edges), to younger hands, the old black paste on hemp cloth and the iron wok beside them (v9 re-made) | yes (hands) | 6 (act 7) |
+| `fd-hero-elder` | dramatization | The hero (a man about 50, navy shirt, notebook) sits across a table of dried herbs from the elder Miao herbalist of `ch-elder` as she shows him a root | yes (face) | 6 (act 4) |
+| `fd-young` | dramatization | 1970s photo look: a boy beside his grandmother at a street stall of dried herbs in a small Chinese town | yes (face) | 6 (act 2) |
+| `fd-california` | dramatization | The same man in a sunny California kitchen, one hand on his lower back, an unlabelled pill bottle on the counter | yes (face) | 6 (act 1) |
+| `fd-home` | dramatization | The same man on his back porch at golden hour peeling back the liner of one plaster in its real shape (v9 re-made) | yes (face) | 6 (final act) |
+| `sample-dr-clinic` | sample | v8: the ache at 40: the stand-in doctor in his California clinic, half up from his desk chair, a hand pressed to his own lower back (1536 × 2048). SAMPLE watermark and band in the pixels. Shown only in the doctor review builds and on the unpublished preview theme (`tcm_preview`), never on the live store; replace with the real doctor's photo (docs/14 A5) | yes (AI stand-in, **Sample photo · replace**) | 6 (act 1 · photo 1), `toggles.doctor` |
+| `sample-dr-roots` | sample | v9: a family-album photo of the early 1990s, a Chinese-American boy and his grandmother in a California kitchen, jars of dried herbs on the counter (2048 × 1360). SAMPLE watermark and band in the pixels. Shown only in the doctor review builds and on the unpublished preview theme (`tcm_preview`), never on the live store; replace with the real doctor's photo (docs/14 A5) | yes (AI stand-in, **Sample photo · replace**) | 6 (act 2 · photo 2), `toggles.doctor` |
+| `sample-dr-elders` | sample | v8: on a family visit to China, an elder in her eighties climbs steep stone steps with a basket on her back, the stand-in doctor beside her (1536 × 2048). SAMPLE watermark and band in the pixels. Shown only in the doctor review builds and on the unpublished preview theme (`tcm_preview`), never on the live store; replace with the real doctor's photo (docs/14 A5) | yes (AI stand-in, **Sample photo · replace**) | 6 (act 2 · photo 3), `toggles.doctor` |
+| `sample-dr-journey` | sample | v8: the stand-in doctor with a backpack on the stone steps into a Miao village in Guizhou, a young guide pointing the way (2048 × 1360). SAMPLE watermark and band in the pixels. Shown only in the doctor review builds and on the unpublished preview theme (`tcm_preview`), never on the live store; replace with the real doctor's photo (docs/14 A5) | yes (AI stand-in, **Sample photo · replace**) | 6 (act 4 · photo 4), `toggles.doctor` |
+| `sample-dr-master` | sample | v8: the stand-in doctor taking notes while an elderly Miao master healer holds up a root, in a wooden house in Guizhou (2048 × 1152). SAMPLE watermark and band in the pixels. Shown only in the doctor review builds and on the unpublished preview theme (`tcm_preview`), never on the live store; replace with the real doctor's photo (docs/14 A5) | yes (AI stand-in, **Sample photo · replace**) | 6 (act 4 · photo 5), `toggles.doctor` |
+| `sample-dr-herbs` | sample | v9 re-made: the stand-in doctor at a table of the eleven botanicals in small heaps, holding up one plaster in its real shape and pointing to the red resin (2048 × 1360). SAMPLE watermark and band in the pixels. Shown only in the doctor review builds and on the unpublished preview theme (`tcm_preview`), never on the live store; replace with the real doctor's photo (docs/14 A5) | yes (AI stand-in, **Sample photo · replace**) | 6 (act 5 · photo 6), `toggles.doctor` |
+| `sample-dr-maker` | sample | v8: the stand-in doctor beside a Miao herbal maker weighing roots and bark on a brass hand scale (2048 × 1360). SAMPLE watermark and band in the pixels. Shown only in the doctor review builds and on the unpublished preview theme (`tcm_preview`), never on the live store; replace with the real doctor's photo (docs/14 A5) | yes (AI stand-in, **Sample photo · replace**) | 6 (act 7 · photo 7), `toggles.doctor` |
+| `sample-dr-hold` | sample | v9 re-made: the stand-in doctor in a white coat holding up one plaster in its real shape with both hands (2048 square). SAMPLE watermark and band in the pixels. Shown only in the doctor review builds and on the unpublished preview theme (`tcm_preview`), never on the live store; replace with the real doctor's photo (docs/14 A5) | yes (AI stand-in, **Sample photo · replace**) | 6 (act 7 · photo 8, and the last gallery frame of the samples build), `toggles.doctor` |
+| `sample-dr-home` | sample | v9: the stand-in doctor at his kitchen table at golden hour, the book box open, holding one plaster in its real shape (2048 × 1360). SAMPLE watermark and band in the pixels. Shown only in the doctor review builds and on the unpublished preview theme (`tcm_preview`), never on the live store; replace with the real doctor's photo (docs/14 A5) | yes (AI stand-in, **Sample photo · replace**) | 6 (final act · photo 9), `toggles.doctor` |
+| `sample-dr-apply` | sample | v9 re-made: the stand-in doctor pressing one plaster in its real shape onto the lower back of a male patient in his fifties, seen from behind (2048 × 1360). SAMPLE watermark and band in the pixels. Shown only in the doctor review builds and on the unpublished preview theme (`tcm_preview`), never on the live store; replace with the real doctor's photo (docs/14 A5) | yes (AI stand-in, **Sample photo · replace**) | 6 (final act · photo 10), `toggles.doctor` |
+| `sample-dr-portrait` | sample | v8: the stand-in doctor's portrait in his consulting room, white coat, looking at the camera (1536 × 2048). SAMPLE watermark and band in the pixels. Shown only in the doctor review builds and on the unpublished preview theme (`tcm_preview`), never on the live store; replace with the real doctor's photo (docs/14 A5) | yes (AI stand-in, **Sample photo · replace**) | 6 (final act · photo 11 (the signature)), `toggles.doctor` |
+| `sample-dr-study` | sample | The stand-in doctor at night reading an old illustrated book of Chinese medicine (1536 × 2048). SAMPLE stamped; kept for reference | yes (AI stand-in) | off the page since v8 |
 | `ch-village` | scene | A Miao village of dark wooden stilt houses below karst peaks and rice terraces in morning mist (no people) | no | 17 (8a until v5) |
 | `ch-elder` | scene | An elderly Miao herbalist shows a root to a young apprentice beside trays of drying herbs (models) | yes | off the page since v5 (8c until then) |
 | `ch-grind` | scene | Weathered hands roll an iron boat grinder over bark and roots (hands only) | no | off the page since v5 (8c until then) |
@@ -197,7 +201,7 @@ the boxes exist, and if the shipped box differs from the concept.
 | `nx-model-porch` | model | v7: a man at ease in a rocking chair on a porch, evening light (no plaster in view) | yes | 14 |
 | `nx-model-stretch` | model | v7: a gentle kneeling stretch on a mat, the plaster showing. **Ads and social only**: the page promises no floor stretches | yes | none |
 | `nx-dream` | model | A couple in their sixties walk hand in hand over misty hills at golden hour | yes | 13 |
-| `nx-use-peel` | product | Hands peel the liner off an indigo flower-cloth patch to show the brown herbal layer | no | 1 to 5, 14 |
+| `nx-use-peel` | product | Hands peel the white liner off one plaster in its real shape (the wide indigo cloud with scalloped edges, white Miao flowers) to show the brown herbal layer (v9 re-made from the real product photo) | no | 1 to 5, 14 |
 | `nx-use-wear` | model | A woman reaches for a kitchen shelf; the patch shows on her lower back | yes | 1 to 5, 14 |
 | `nx-use-press` | model | Hands press the lower back plaster onto a lower back and smooth it from the middle out (model, no face) | yes | 1 to 5, 14 |
 | `nx-box-trio` | product | Three thread-bound indigo book boxes on walnut with rice paper and dried roots. A render of the packaging concept (assets/packaging); the Norolax logo is the real SVG composited onto the cream band, never redrawn | no | 16 |
@@ -209,17 +213,21 @@ the boxes exist, and if the shipped box differs from the concept.
 | `obj-mat` | still | A rolled grey exercise mat standing on end | no | 9 |
 | `obj-massage-table` | still | An empty folding massage table | no | 9 |
 | `care-letter` | still | A brush on a celadon rest beside a handwritten letter | no | 20 |
-| `pt-problem` | painting | Gongbi on aged silk: a scholar in a grey robe rises stiffly from his writing desk, one hand on his lower back (2048 × 1360) | no (painted) | 6 |
+| `pt-problem` | painting | Gongbi on aged silk: a scholar in a grey robe rises stiffly from his writing desk, one hand on his lower back (2048 × 1360) | no (painted) | off the page since v8 (6 until then; `pb-back` took its place) |
 | `pt-chart` | painting | A classical channel chart on aged paper: a man from the back, red channels either side of the spine, blue down the centre, meeting at the waist (2048 square; the ache spot is HTML) | no (painted) | 7 |
-| `pt-mountain` | painting | Blue-green landscape: misty karst peaks, pines, a waterfall, a Miao village and porters above a calm river (2048 × 1152) | no (painted) | 8a |
-| `pt-gather` | painting | A herb gatherer with a basket on his back climbs a cliff above the clouds (2048 × 1536) | no (painted) | 8c |
-| `pt-sanqi` | painting | Herbal plate: notoginseng, red berries, leaves, knobbly root (1536 × 2048) | no | 8c |
-| `pt-duzhong` | painting | Herbal plate: eucommia leaves, winged seeds, a snapped piece of bark with silver threads (1536 × 2048) | no | 8c |
-| `pt-xuejie` | painting | Herbal plate: a dragon's blood tree on a limestone rock, red resin weeping, resin lumps below (1536 × 2048) | no | 8c |
-| `pt-transmit` | painting | An old master holds up a root and guides a young apprentice's hand over baskets of herbs; right third bare silk (2048 × 1152, shown cropped 5:4) | no (painted) | 8d |
-| `pt-grind` | painting | An old healer rolls an iron grinding wheel over dried roots and bark (2048 × 1536) | no (painted) | 8d |
-| `pt-cook` | painting | A woman in Miao dress stirs a dark herbal paste in an iron wok over a wood fire (2048 × 1536) | no (painted) | 8d |
-| `pt-press` | painting | An old healer presses a herbal plaster onto the lower back of a seated man (2048 × 1536) | no (painted) | 8d |
+| `pt-mountain` | painting | Blue-green landscape: misty karst peaks, pines, a waterfall, a Miao village and porters above a calm river (2048 × 1152) | no (painted) | 6 (act 3) |
+| `pt-gather` | painting | A herb gatherer with a basket on his back climbs a cliff above the clouds (2048 × 1536) | no (painted) | off the page since v9 (8c until then; the `st-gather` still took its place in act 5) |
+| `pt-sanqi` | painting | Herbal plate: notoginseng, red berries, leaves, knobbly root (1536 × 2048) | no | 6 (act 5) |
+| `pt-duzhong` | painting | Herbal plate: eucommia leaves, winged seeds, a snapped piece of bark with silver threads (1536 × 2048) | no | 6 (act 5) |
+| `pt-xuejie` | painting | Herbal plate: a dragon's blood tree on a limestone rock, red resin weeping, resin lumps below (1536 × 2048) | no | 6 (act 5) |
+| `pt-transmit` | painting | An old master holds up a root and guides a young apprentice's hand over baskets of herbs; right third bare silk (2048 × 1152, shown cropped 5:4) | no (painted) | 6 (act 6) |
+| `pt-grind` | painting | An old healer rolls an iron grinding wheel over dried roots and bark (2048 × 1536) | no (painted) | 6 (act 6) |
+| `pt-cook` | painting | A woman in Miao dress stirs a dark herbal paste in an iron wok over a wood fire (2048 × 1536) | no (painted) | 6 (act 6) |
+| `pt-press` | painting | An old healer presses a herbal plaster onto the lower back of a seated man (2048 × 1536) | no (painted) | 6 (act 6) |
+| `pb-back` | illustration | v8, the root problem: an anatomical plate of the lower back from behind, the deep back muscles in indigo line work, a warm cinnabar glow where they are tight and tired, the flow lines fading at that spot; no text (1536 × 2048). Tag **Illustration** | no | 6 (act 0) |
+| `st-flight` | dramatization | v9: through an airplane window at sunrise, the karst peaks of Guizhou rising out of white mist, the wing in view (2048 × 1152). Tag **Dramatization** | no | 6 (act 4) |
+| `st-gather` | dramatization | v9: an elderly Miao herb gatherer in indigo climbs a steep stone path at dawn, a basket of roots and bark on her back, terraces and karst peaks below (2048 × 1360). The old way of gathering: the page never says our herbs are wild-gathered. Tags **Dramatization · Model** | yes | 6 (act 5) |
+| `st-then-now` | dramatization | v9 still life: THEN, black herbal paste on frayed hemp cloth with an iron wok and a charcoal brazier; NOW, one plaster in its real shape with its liner peeled back; eucommia bark, notoginseng and dragon's blood resin between them (2048 × 1360). Tag **Dramatization** | no | 6 (act 7) |
 | `nx-bundle-1` to `nx-bundle-6` | product | v6 composites: 1 to 6 book boxes on the same walnut table (the middle box of `nx-box-trio` on `bundle-bg.jpg`, `tools/make_bundles.py`). The pack cards use 2 and 5 | no | 5, 16 |
 | `sl-product` | slide | "THE PLASTER": what the plaster is (one herbal layer, eleven botanicals, cool then warm, 17 × 25 cm, up to 24 hours) over the close-up | no | 1 |
 | `sl-benefits` | slide | "THE 24-HOUR HERB LAYER": wear it all day, on the spot, the size, all eleven printed, the guarantee line | no | 1 |

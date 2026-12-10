@@ -1248,6 +1248,119 @@ button { font: inherit; }
 }
 /* ==== /v8 STORY ==== */
 
+/* ==== v9 STORY ==== (10 Dec 2026, Zed: "the whole story from Act 0 to the final act… in the 6th page with images"):
+   step 6 tells the story in nine acts. The act index at the top, the circle of the root problem (act 1), the hero beside
+   his photo (.who), two photos side by side (.duo), the question (act 2), the three ways of the outside way (act 3), wide
+   story photos (.wide) and the seal phrase at the end. Blocks moved up from step 8 (place, bridge, mount, master, age,
+   turn) keep their v5 to v8 rules. Design tokens only; cinnabar stays on the seal, the one button and prices. */
+.act, .acts { scroll-margin-top: 72px; }
+.acts { padding-block: var(--space-5); background: var(--paper-raised); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.acts__k { color: var(--indigo); margin-bottom: var(--space-3); }
+.acts__list { display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x proximity; padding-bottom: 4px; scrollbar-width: none; }
+.acts__list::-webkit-scrollbar { display: none; }
+.acts__list li { flex: none; scroll-snap-align: start; }
+.acts__list a { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 14px 6px 6px; border: 1px solid var(--line-strong); border-radius: var(--radius-pill); background: var(--paper); color: var(--ink); font-size: 15px; line-height: 1; text-decoration: none; white-space: nowrap; }
+.acts__list a:hover { border-color: var(--indigo); }
+.acts__list b { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--indigo); color: var(--on-indigo); font-family: var(--font-label); font-size: 12px; font-weight: 700; }
+.acts__cn { font-family: var(--font-brush); font-size: 20px; color: var(--indigo); }
+
+.act__head { max-width: 760px; }
+.act__head .lede { color: var(--ink); }
+
+/* act 1 · the circle of the root problem */
+.loop { display: grid; gap: var(--space-5); margin-top: var(--space-7); counter-reset: none; }
+.loop li { position: relative; display: grid; align-content: start; gap: 6px; padding: var(--space-5); background: var(--paper); border-radius: var(--radius-l); box-shadow: var(--shadow-card); }
+.loop li::after { content: "\2193"; position: absolute; left: 50%; bottom: calc(-1 * var(--space-5)); transform: translate(-50%, 50%); display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--paper-raised); color: var(--indigo); font-size: 16px; line-height: 1; z-index: 1; }
+.loop li:last-child::after { content: "\21BA"; }
+.loop__n { font-family: var(--font-display); font-weight: 400; font-size: 44px; line-height: 1; letter-spacing: -.03em; color: var(--indigo); }
+.loop__k { color: var(--ink-muted); }
+.loop li p { font-size: 17px; line-height: 26px; }
+.loop__end { max-width: 760px; margin-top: var(--space-8); font-size: 18px; line-height: 28px; }
+.loop__end b { display: block; font-family: var(--font-display); font-weight: 450; font-size: 28px; line-height: 34px; letter-spacing: -.015em; margin-bottom: 4px; color: var(--indigo); }
+
+/* the hero beside his photo (acts 1, 2, 5, 7) */
+.who { display: grid; gap: var(--space-5); align-items: center; margin-top: var(--space-7); padding-top: var(--space-7); border-top: 1px solid var(--line-strong); }
+.act__head + .who, .bridge__intro + .who { border-top: 0; padding-top: 0; }
+#act-2 .who { margin-top: 0; padding-top: 0; border-top: 0; }
+.who__ph img { aspect-ratio: 3 / 2; object-fit: cover; }
+.who__ph--tall img { aspect-ratio: 4 / 5; object-position: 50% 30%; }
+.who__ph img[data-sample] { object-position: 50% 100%; }   /* keep the burned-in SAMPLE band in frame */
+.who__k { color: var(--indigo); margin-bottom: var(--space-3); }
+.who__p { font-family: var(--font-display); font-weight: 400; font-size: 23px; line-height: 31px; letter-spacing: -.012em; max-width: 30em; text-wrap: pretty; }
+.who__txt .lede { color: var(--ink); }
+.who--dark { border-top-color: color-mix(in srgb, var(--gold) 40%, transparent); }
+.who--dark .who__k { color: var(--gold); }
+.who--dark .who__p { color: var(--on-walnut); }
+.who--herbs { margin-top: var(--space-7); }
+
+/* two photos side by side (acts 2, 4, final) */
+.duo { display: grid; gap: var(--space-5); margin-top: var(--space-6); }
+.duo__ph img { aspect-ratio: 4 / 3; object-fit: cover; }
+.duo__ph img[data-sample] { object-position: 50% 100%; }
+.bridge .duo__ph figcaption, .bridge .wide figcaption { color: color-mix(in srgb, var(--on-walnut) 80%, transparent); }
+
+/* act 2 · the question */
+.ask { margin: var(--space-8) auto 0; max-width: 18em; text-align: center; font-family: var(--font-display); font-style: italic; font-weight: 400; font-size: 32px; line-height: 39px; letter-spacing: -.02em; text-wrap: balance; }
+.ask em { font-style: italic; color: var(--indigo); }
+
+/* act 3 · how the outside way meets the root */
+.ways__k { color: var(--gold); margin-bottom: var(--space-5); }
+.ways__list { display: grid; gap: var(--space-4); }
+.ways__list li { display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: 14px; align-content: start; padding: var(--space-5); border-radius: var(--radius-l); border: 1px solid color-mix(in srgb, var(--on-indigo) 22%, transparent); background: color-mix(in srgb, var(--on-indigo) 6%, transparent); }
+.ways__list i { grid-row: span 2; font-style: normal; font-family: var(--font-brush); font-size: 34px; line-height: 1; color: var(--gold); }
+.ways__list h4 { font-family: var(--font-display); font-weight: 450; font-size: 23px; line-height: 29px; letter-spacing: -.012em; }
+.ways__list p { margin-top: 6px; font-size: 17px; line-height: 26px; color: color-mix(in srgb, var(--on-indigo) 88%, transparent); }
+.ways__foot { display: grid; gap: var(--space-6); margin-top: var(--space-7); padding-top: var(--space-6); border-top: 1px solid color-mix(in srgb, var(--gold) 40%, transparent); }
+.ways .saying { margin-top: 0; color: var(--on-indigo); }
+.ways .saying__cn { color: var(--gold); border-right-color: color-mix(in srgb, var(--gold) 50%, transparent); }
+.ways__end { font-size: 18px; line-height: 28px; color: color-mix(in srgb, var(--on-indigo) 90%, transparent); }
+.ways__end b { display: block; font-family: var(--font-display); font-weight: 450; font-size: 28px; line-height: 34px; letter-spacing: -.015em; color: var(--gold); margin-bottom: 4px; }
+
+/* wide story photos (acts 4, 7, final) */
+.wide { margin: var(--space-6) calc(-1 * var(--gutter)) 0; }
+.wide img { aspect-ratio: 16 / 9; object-fit: cover; border-radius: 0; }
+.wide figcaption { padding-inline: var(--gutter); }
+.wide figcaption b { font-weight: 600; }
+.wide .ph__tag { left: auto; right: 12px; }
+
+/* act 5 · the gatherer's caption on the light band */
+.mount__ph figcaption { color: var(--ink-muted); }
+
+/* final act · the seal phrase */
+.story__end { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 12px 18px; margin-top: var(--space-8); padding-top: var(--space-7); border-top: 1px solid color-mix(in srgb, var(--gold) 40%, transparent); text-align: center; font-size: 17px; line-height: 26px; color: color-mix(in srgb, var(--on-indigo) 88%, transparent); }
+.story__end img { width: 52px; height: 52px; }
+.story__cn { font-family: var(--font-brush); font-size: 34px; line-height: 1; letter-spacing: .06em; color: var(--gold); }
+.story__end b { font-family: var(--font-display); font-weight: 450; font-size: 22px; letter-spacing: -.01em; color: var(--on-indigo); }
+.home .bridge__note { color: color-mix(in srgb, var(--on-indigo) 72%, transparent); }
+
+@media (min-width: 768px) {
+  .who { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: var(--space-7); }
+  .who--flip { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); }
+  .who--flip .who__ph { order: 2; }
+  .duo { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ways__list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ways__list li { grid-template-columns: 1fr; }
+  .ways__list i { grid-row: auto; margin-bottom: var(--space-3); }
+  .wide { margin-inline: 0; }
+  .wide img { border-radius: var(--radius-l); }
+  .wide figcaption { padding-inline: 0; }
+  .ask { font-size: 40px; line-height: 47px; }
+}
+@media (min-width: 1024px) {
+  .acts__list { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); overflow: visible; }
+  .acts__list a { flex-direction: column; align-items: flex-start; gap: 6px; min-height: 0; height: 100%; padding: 10px 12px 12px; border-radius: var(--radius-m); white-space: normal; font-size: 14px; line-height: 18px; }
+  .acts__cn { font-size: 22px; }
+  .loop { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-6); }
+  .loop li::after { content: "\2192"; left: auto; right: calc(-1 * var(--space-6) / 2); top: 50%; bottom: auto; transform: translate(50%, -50%); }
+  .loop li:last-child::after { content: "\21BA"; right: 18px; top: 22px; transform: none; background: var(--paper-deep); }
+  .who { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 72px; }
+  .who--flip { grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); }
+  .who__p { font-size: 27px; line-height: 36px; }
+  .ways__foot { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 72px; align-items: center; }
+  .duo { gap: var(--space-6); }
+}
+/* ==== /v9 STORY ==== */
+
 /* ==== v8 OFFER ==== (10 Dec 2026, Zed: "a better offer, more gifts, a mystery gift, a better design"; IM8's buy box as the
    model, in our tokens): the announcement bar, the SAMPLE rating line, the pack cards as stacked rows at every width (the
    bundle photo left, the deal as the headline), the free Welcome Kit tiles, the checks under the button and the step 16

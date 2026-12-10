@@ -148,9 +148,10 @@ Use line: For the temporary relief of minor aches and pains of muscles and joint
 
 ## 6 · State the problem clearly
 
+Nav: **0** · 痛 The ache · **1** · 根 The root · **2** · 问 The question · **3** · 通 The other way · **4** · 路 The journey · **5** · 山 The mountain · **6** · 传 3,000 years · **7** · 新 The shift · **8** · 家 Home
 Image alt: An anatomical drawing of the lower back from behind: the deep back muscles in indigo line, a warm red glow where they are tight and tired, the flow lines fading out at that spot [labelled Illustration]
 Caption: Not in your head. Not in your stomach. **In the muscles that hold you up all day.**
-Eyebrow (mono): THE PROBLEM
+Eyebrow (mono): ACT 0 · 痛 THE ACHE
 
 H2: **How long has your back been *running your day?***
 Lede: It lives in one place: the deep muscles of your lower back. Hours of sitting, lifting and standing leave them tight and tired, and the ache settles in. Then it starts making your decisions for you.
@@ -167,6 +168,217 @@ Mono: AND WHAT IT TAKES FROM YOU
 - Feeling old before your time.
 - The quiet fear that this is forever.
 - One more pill, and the worry that comes with it.
+
+Eyebrow (mono): ACT 1 · 根 THE ROOT PROBLEM
+
+H2: **Why it keeps *coming back.***
+Lede: The ache is not random. It feeds itself in a circle, and every morning the circle starts again.
+
+- **1** · TIGHT · Hours of sitting, lifting and standing leave the deep muscles of your lower back tight and tired.
+- **2** · STIFF · Tight muscles hold you stiff. In the old Chinese view, the flow through that spot slows down.
+- **3** · GUARDED · You move less, to spare it.
+- **4** · STUCK · Moving less leaves it tighter still. And the circle closes.
+
+**That is the root problem:** one spot, tight and tired, all day long. Whatever helps has to stay on that spot all day too.
+
+> *shown while toggle `doctor` is off (now off, so this is the live version):*
+> Image alt: Dramatization with a model: the founder in a sunny California kitchen, one hand on his lower back, a pill bottle on the counter [labelled Dramatization · Model]
+> Mono: OUR FOUNDER KNEW THIS CIRCLE
+>
+> He built his life in California, where a sore back meant another bottle of pills.
+>
+> *shown only when toggle `doctor` is on (now off):*
+> Image alt: Sample photo, an AI stand-in for the real doctor: the doctor in his California clinic, half up from his desk chair, a hand pressed to his own lower back, wincing [labelled Sample photo · replace]
+> Mono: EVEN A DOCTOR'S BACK
+>
+> {doctor_name}, {doctor_credential}, has treated aching backs in {doctor_city} for {doctor_years} years. Then, at {doctor_age}, his own lower back began to ache, and his knees after it. He knew every usual answer by heart. Now he needed one for himself.
+>
+> *shown while toggle `doctor` is off (now off, so this is the live version):*
+> Image alt: Dramatization with models: a boy and his grandmother at a street stall of dried herbs in a small town in China [labelled Dramatization · Models]
+> Eyebrow (mono): ACT 2 · 问 THE QUESTION
+>
+> H2: **Born in China. *A life in California.***
+> Lede: Our founder was born in China and built his life in California. Back home, long before pills, the old healers had treated an ache another way.
+>
+> *shown only when toggle `doctor` is on (now off):*
+> Eyebrow (mono): ACT 2 · 问 THE QUESTION
+>
+> H2: **A California doctor *with roots in China.***
+> Lede: {doctor_short} was born and raised in California, in a family from {doctor_roots}. On visits to family in China he saw grandparents of eighty still climbing the hill steps every day, baskets on their backs.
+>
+> Image alt: Sample photo, an AI stand-in for the real doctor: a family-album photo of a Chinese-American boy and his grandmother in a sunny California kitchen, glass jars of dried herbs on the counter [labelled Sample photo · replace]
+> Caption: Two worlds, one kitchen.
+> Image alt: Sample photo, an AI stand-in for the real doctor: an elderly grandmother with a bamboo basket on her back climbing steep stone steps in a hillside village in China, the doctor climbing beside her [labelled Sample photo · replace]
+> Caption: Eighty, and still climbing.
+
+What did they know *that we had forgotten?*
+
+Image alt: A classical Chinese landscape painting: misty karst peaks, pines and a small village above a calm river [labelled Illustration]
+Eyebrow (mono): ACT 3 · 通 THE ROOT SOLUTION · 苗医外治
+
+H2: **The other way. *The one they never wrote down.***
+Lede: High in the mountains of Guizhou, Miao healers treated aches from the outside, right on the spot. They never wrote it down. They handed it on, by memory, for generations.
+
+Mono: HOW THE OUTSIDE WAY MEETS THE ROOT
+
+- **Many herbs, together.** · Roots, bark, vines and resin, cooked down into one thick paste: a gāoyào (膏药 ).
+- **Right on the spot.** · Spread on cloth and pressed onto the ache itself. Nothing swallowed, nothing taking the long way round.
+- **Left on for hours.** · The herbs stay where the ache is, while you get on with your day.
+
+外治之理 / 即内治之理 · **"The outside way rests on the same principles as the medicine you swallow."** Wu Shiji, 1864.
+
+**One spot, all day.** The root solution for the root problem. But the know-how stayed in the mountains.
+
+Eyebrow (mono): ACT 4 · 路 THE JOURNEY · 寻根 BACK TO THE ROOTS
+
+> *shown while toggle `doctor` is off (now off, so this is the live version):*
+> H2: **Someone had to *carry it across.***
+> Lede: Our founder went back to the Miao mountains of Guizhou to learn the old way from the masters, and to bring it back.
+>
+> *shown only when toggle `doctor` is on (now off):*
+> H2: **A California doctor went back *for the secret.***
+> Lede: So {doctor_short} flew to the Miao mountains of Guizhou. {doctor_trip_length} in the mountains, learning the old outside way from the masters.
+>
+Image alt: Through an airplane window at sunrise: green karst peaks of Guizhou rising out of white mist, the edge of the wing in view [labelled Dramatization]
+Caption: Over the karst mountains of Guizhou.
+Image alt: A relief map of the Pacific: the mountains of Guizhou, China, on the left, the coast of California on the right, and the route between them [labelled Illustration]
+**贵州** GUIZHOU
+CALIFORNIA
+
+> *shown while toggle `doctor` is off (now off, so this is the live version):*
+> Image alt: Dramatization with a model seen from behind: a traveller with a canvas bag walks up stone steps into a Miao village at dawn [labelled Dramatization · Model]
+> Caption: Up the stone steps, into the Miao mountains.
+> Image alt: Dramatization with models: the founder, played by a model, sits across a table of dried herbs from an elder Miao herbalist as she shows him a root [labelled Dramatization · Models]
+> Caption: Back in Guizhou, learning the old way.
+
+> *shown only when toggle `doctor` is on (now off):*
+> Image alt: Sample photo, an AI stand-in for the real doctor: the doctor with a backpack climbing stone steps into a Miao village in the Guizhou mountains, a young Miao guide pointing the way [labelled Sample photo · replace]
+> Caption: Up the stone steps, into the Miao mountains.
+> Image alt: Sample photo, an AI stand-in for the real doctor: the doctor taking notes at a table of roots and bark while an elderly Miao master healer in an indigo turban holds up a root, in a wooden house in Guizhou [labelled Sample photo · replace]
+> Caption: {doctor_short} with a Miao master healer in Guizhou, {doctor_trip_date}.
+
+Image alt: Dramatization with a model: an elderly Miao herb gatherer in an indigo jacket climbs a steep stone path at dawn with a basket of roots and bark on her back, mist and karst peaks far below [labelled Dramatization · Model]
+Caption: The old way of gathering: on foot, up the mountain.
+Eyebrow (mono): ACT 5 · 山 THE MOUNTAIN · 山中采药
+
+H2: **Some of the eleven *take years to reach.***
+Lede: The old healers climbed for their herbs: roots on shaded slopes, bark from old trees, resin from the cliffs. Three of the eleven still cannot be hurried.
+
+- 三七 · **Notoginseng** · THREE YEARS IN THE GROUND · Grown in shade on the high slopes of Wenshan, Yunnan, 1,500 to 1,800 metres up. The root is dug after about three years, and the field then rests for years before it is planted again.
+  - Image alt: A classical Chinese herbal plate: notoginseng, with its red berries, leaves and knobbly root [labelled Illustration]
+- 杜仲 · **Eucommia bark** · BARK FROM OLD TREES · The only living species of its family. The bark is peeled from trees ten to twenty years old. Snap it, and silver threads stretch between the halves.
+  - Image alt: A classical Chinese herbal plate: eucommia, with its leaves, winged seeds and a snapped piece of bark showing silver threads [labelled Illustration]
+- 血竭 · **Dragon's blood** · RESIN FROM THE CLIFFS · From a slow-growing tree on sunny limestone cliffs, 1,300 to 1,700 metres up, in Yunnan and Guangxi. The red resin forms only where the tree is wounded. In the wild, the tree is protected in China.
+  - Image alt: A classical Chinese herbal plate: a dragon's blood tree on a limestone rock, red resin weeping from its trunk [labelled Illustration]
+
+**The secret was never one rare herb.** It is all eleven, kept together. Every one is printed on the box.
+
+> *shown only when toggle `doctor` is on (now off):*
+> Image alt: Sample photo, an AI stand-in for the real doctor: the doctor at a table of eleven small heaps of dried botanicals, holding up one indigo cloud-shaped plaster and pointing to the red dragon's blood resin [labelled Sample photo · replace]
+> Mono: WHAT THE MASTERS SHOWED HIM
+>
+> Eleven botanicals, kept together. The secret was never one hidden ingredient. It was the know-how: which herbs, together, and how to wear them.
+>
+Sources: field studies of notoginseng in Wenshan (PubMed Central PMC9476719, PMC7584786); the Arnold Arboretum of Harvard University on eucommia; botanical studies of Dracaena cochinchinensis (PubMed Central PMC6270834; Forests, 2020).
+
+Image alt: A classical Chinese painting: an old master holds up a root and guides the hand of a young apprentice beside baskets of herbs [labelled Illustration]
+Eyebrow (mono): ACT 6 · 传 THREE THOUSAND YEARS · 师徒相传
+
+H2: **Never written down. *Handed down.***
+Lede: Miao medicine is believed to reach back three thousand years, passed from master to apprentice. The apprentice learned at the master's side: which root, which bark, how much, how long on the fire. In Leishan, one Miao family of healers has kept its practice for nine generations.
+
+千年苗医 / 万年苗药 · **"A thousand years of Miao healers, ten thousand years of Miao medicine."** A Miao saying.
+
+Mono: WHAT THE MASTER TEACHES
+
+- **Grind by hand.** Roots, bark and vines from the mountain.
+  - Image alt: A classical Chinese painting: an old healer rolls an iron grinding wheel over dried roots and bark [labelled Illustration]
+- **Cook it down.** To a black paste, in an iron wok.
+  - Image alt: A classical Chinese painting: a woman in Miao dress stirs a dark herbal paste in an iron wok over a wood fire [labelled Illustration]
+- **Press it on the ache.** Warmed, spread on cloth, worn on the spot.
+  - Image alt: A classical Chinese painting: an old healer presses a herbal plaster onto the lower back of a seated man [labelled Illustration]
+
+Eyebrow (mono): THE HISTORY · 源远流长
+
+H2: **Older than any pill *in your cabinet.***
+- **3,000+** · YEARS · MIAO MEDICINE · Miao medicine is believed to reach back at least 3,000 years.
+- **2,000+** · YEARS · THE CLASSIC · The Huangdi Neijing, the root text of Chinese medicine, sees the body as one whole. UNESCO keeps it on its Memory of the World register.
+- **1864** · THE OUTSIDE WAY · Wu Shiji prints his book on outside treatment: it rests on the same principles as medicine you swallow. Only the method differs.
+- **2008** · NATIONAL HERITAGE · Miao bone-injury medicine from Leishan County joins China's national heritage list.
+- TODAY · The formula, kept whole, in a modern plaster made in Qiandongnan.
+
+Sources: China Daily (11 Apr 2025); UNESCO Memory of the World register (Huang Di Nei Jing); Wu Shiji, 理瀹骈文 (1864); China's national intangible cultural heritage register, item Ⅸ-15.
+
+Eyebrow (mono): ACT 7 · 新 THE SHIFT · 古方新制
+
+H2: **The same eleven botanicals. *A new way to wear them.***
+Lede: The old gāoyào had to be cooked in an iron wok, warmed over a fire and spread on cloth by hand, every time. The maker in Qiandongnan keeps the eleven botanicals whole and sets them in one thick herbal layer on soft indigo cloth, ready to peel and press.
+
+Image alt: Then and now on a walnut table: on the left, black herbal paste on frayed hemp cloth beside an iron wok; on the right, a Norolax plaster, a wide indigo cloud with scalloped edges, its liner peeled back to show the herb layer; eucommia bark, notoginseng roots and dragon's blood resin between them [labelled Dramatization]
+Caption: **Then:** black paste on hemp cloth, cooked in an iron wok. **Now:** the same botanicals in one thick herbal layer on indigo cloth.
+
+> *shown while toggle `doctor` is off (now off, so this is the live version):*
+> Image alt: Dramatization with models, hands only: an elder Miao herbalist hands a Norolax plaster, a wide indigo cloud with scalloped edges, to younger hands, the old black paste beside them [labelled Dramatization · Models]
+> Mono: THE MAKER · QIANDONGNAN
+>
+> A maker who still keeps the eleven botanicals whole.
+>
+> *shown only when toggle `doctor` is on (now off):*
+> Image alt: Sample photo, an AI stand-in for the real doctor: the doctor beside a Miao herbal maker weighing roots and bark on a brass hand scale [labelled Sample photo · replace]
+> Mono: THE MAKER · QIANDONGNAN
+>
+> {doctor_short} found the maker who still keeps the eleven botanicals whole.
+>
+H3: **The old way, *made new.***
+
+> *shown only when toggle `doctor` is on (now off):*
+> Image alt: Sample photo, an AI stand-in for the real doctor: the doctor in a white coat holding up one Norolax plaster, a wide indigo cloud with scalloped edges, in his consulting room [labelled Sample photo · replace]
+
+Mono: KEPT FROM THE MASTERS
+
+- All eleven botanicals, together.
+- Herbs on cloth, held to the skin.
+- Worn right where it aches.
+
+Mono: MADE NEW
+
+- No wok and no fire. Nothing to warm.
+- Peel, press, and get on with your day.
+- One plaster, up to 24 hours.
+
+Eyebrow (mono): FINAL ACT · 家 HOME
+
+H2: **Home again, *with the old way in his hands.***
+
+> *shown while toggle `doctor` is off (now off, so this is the live version):*
+> Lede: The old secret, in a plaster you peel, press and wear for a day.
+>
+> *shown only when toggle `doctor` is on (now off):*
+> Lede: Home in {doctor_city}, with the old outside way in a plaster you peel, press and wear for a day.
+>
+> *shown while toggle `doctor` is off (now off, so this is the live version):*
+> Image alt: Dramatization with a model: the founder on his back porch at golden hour, holding a Norolax plaster, a wide indigo cloud with scalloped edges, its liner half peeled [labelled Dramatization · Model]
+>
+> > *shown only when toggle `narrator` is on (now off):*
+> > Real photo of the founder
+> >
+> > Pull quote: "I did not change the secret. I changed how you wear it."
+> > **{founder_name}** · Founder of Norolax
+> >
+> The journey photos are dramatizations: the founder and the people in the story are played by models. The paintings in this step are illustrations.
+>
+> *shown only when toggle `doctor` is on (now off):*
+> Image alt: Sample photo, an AI stand-in for the real doctor: the doctor at his kitchen table at golden hour beside an open indigo book box, holding one plaster, a wide indigo cloud with scalloped edges [labelled Sample photo · replace]
+> Caption: Home, with the secret in his hands.
+> Image alt: Sample photo, an AI stand-in for the real doctor: the doctor in a white coat pressing one Norolax plaster, a wide indigo cloud with scalloped edges, across a patient's lower back [labelled Sample photo · replace]
+> Caption: The old plaster, made into one you peel, press and wear for a day.
+> Image alt: Sample photo, an AI stand-in for the real doctor: a Chinese-American doctor in his forties, in a white coat over an indigo shirt and thin metal glasses, in his consulting room [labelled Sample photo · replace]
+> Pull quote: "{doctor_quote}"
+> **{doctor_name}, {doctor_credential}** · Licence: {doctor_licence} · {doctor_city}
+>
+> {doctor_disclosure} The words above are the doctor's own, agreed in writing. {doctor_photo_note} The paintings in this step are illustrations.
+>
+古方新制 · **The old formula, newly made.** Ancestral ingredients. Modern medicine.
 
 ---
 
@@ -231,15 +443,7 @@ Eleven botanicals in one thick layer, worn right where it aches, for up to 24 ho
 
 ## 8 · Detail the solution mechanism
 
-### 8a · the place: the other way, the one nobody told you about
-
-Image alt: A classical Chinese landscape painting: misty karst peaks, pines and a small village above a calm river [labelled Illustration]
-Eyebrow (mono): THE ROOT SOLUTION · 苗医外治
-
-H2: **The other way. *The one they never wrote down.***
-Lede: High in the mountains of Guizhou, Miao healers treated aches from the outside, right on the spot. They never wrote it down. They handed it on, by memory, for generations.
-
-### 8b · the answer, in your hands
+### 8a · the answer, in your hands
 
 Image alt: Norolax plasters in both shapes on rice paper, with dried herbs and indigo cloth
 Eyebrow (mono): THE ROOT SOLUTION, IN YOUR HANDS
@@ -249,101 +453,14 @@ Lede: Norolax keeps the Miao way whole: eleven botanicals in one thick herbal la
 
 膏药 · **gāoyào** · the Chinese herbal plaster. *Not a patch.*
 
-### 8c · THE HERO: the founder now, the doctor once real
+### 8b · the eleven botanicals
 
-> *shown while toggle `doctor` is off (now off, so this is the live version):*
-> Eyebrow (mono): THE HERO · 寻根 BACK TO THE ROOTS
->
-> H2: **Someone had to *carry it across.***
-> Lede: Our founder was born in China and built his life in California. He went back to the Miao mountains to learn the old way from the masters, and to bring it back.
->
-> Image alt: Dramatization with models: the founder, played by a model, sits across a table of dried herbs from an elder Miao herbalist as she shows him a root [labelled Dramatization · Models]
-> Caption: Back in Guizhou, learning the old way.
-> Image alt: A relief map of the Pacific: the mountains of Guizhou, China, on the left, the coast of California on the right, and the route between them [labelled Illustration]
-> **贵州** GUIZHOU
-> CALIFORNIA
-> - 01 · CHINA · Born in China.
->   - Image alt: Dramatization with models: a boy and his grandmother at a street stall of dried herbs in a small town in China [labelled Dramatization · Models]
-> - 02 · CALIFORNIA · A life in California, where a sore back meant another bottle of pills.
->   - Image alt: Dramatization with a model: the founder in a sunny California kitchen, one hand on his lower back, a pill bottle on the counter [labelled Dramatization · Model]
-> - 03 · GUIZHOU · Back to the Miao mountains, to learn the old way from the masters.
->   - Image alt: Dramatization with a model seen from behind: a traveller with a canvas bag walks up stone steps into a Miao village at dawn [labelled Dramatization · Model]
-> - 04 · QIANDONGNAN · A maker who still keeps the eleven botanicals whole.
->   - Image alt: Dramatization with models, hands only: an elder Miao herbalist hands a Norolax plaster to younger hands, the old black paste beside them [labelled Dramatization · Models]
-> - 05 · HOME · The old secret, in a plaster you peel, press and wear for a day.
->   - Image alt: Dramatization with a model: the founder on his back porch at golden hour, holding a Norolax plaster with its liner half peeled [labelled Dramatization · Model]
->
-> *shown only when toggle `doctor` is on (now off):*
-> Eyebrow (mono): THE HERO · 寻根 BACK TO THE ROOTS
->
-> H2: **A California doctor went back *for the secret.***
-> Lede: {doctor_name}, {doctor_credential}, was born and raised in California, in a family from {doctor_roots}. For {doctor_years} years he has treated aching backs in {doctor_city}. Then, at {doctor_age}, his own lower back began to ache, and his knees after it. On visits to family in China he had seen grandparents of eighty still climbing the hill steps every day. So {doctor_short} flew to the Miao mountains of Guizhou to learn the old outside way from the masters, and to bring it home.
->
-> Image alt: Sample photo, an AI stand-in for the real doctor: the doctor taking notes at a table of roots and bark while an elderly Miao master healer in an indigo turban holds up a root, in a wooden house in Guizhou [labelled Sample photo · replace]
-> Caption: {doctor_short} with a Miao master healer in Guizhou, {doctor_trip_date}.
-> - 01 · THE ACHE · {doctor_years} years treating aching backs. Then, at {doctor_age}, his own began to ache.
->   - Image alt: Sample photo, an AI stand-in for the real doctor: the doctor in his California clinic, half up from his desk chair, a hand pressed to his own lower back, wincing [labelled Sample photo · replace]
-> - 02 · THE ELDERS · On family visits to China, grandparents of eighty still climbed the hill steps every day.
->   - Image alt: Sample photo, an AI stand-in for the real doctor: an elderly grandmother with a bamboo basket on her back climbing steep stone steps in a hillside village in China, the doctor climbing beside her [labelled Sample photo · replace]
-> - 03 · GUIZHOU · {doctor_trip_length} in the Miao mountains, learning from the masters.
->   - Image alt: Sample photo, an AI stand-in for the real doctor: the doctor with a backpack climbing stone steps into a Miao village in the Guizhou mountains, a young Miao guide pointing the way [labelled Sample photo · replace]
-> - 04 · QIANDONGNAN · With the maker who still keeps the eleven botanicals whole.
->   - Image alt: Sample photo, an AI stand-in for the real doctor: the doctor beside a Miao herbal maker weighing roots and bark on a brass hand scale [labelled Sample photo · replace]
-> - 05 · THE NEW WAY · The old plaster, made into one you peel, press and wear for a day.
->   - Image alt: Sample photo, an AI stand-in for the real doctor: the doctor in a white coat pressing an indigo flower-cloth plaster onto a patient's lower back [labelled Sample photo · replace]
->
-H3: **The old way, *made new.***
+Chinese: 古方本草
 
-> *shown only when toggle `doctor` is on (now off):*
-> Image alt: Sample photo, an AI stand-in for the real doctor: the doctor in a white coat holding up one indigo flower-cloth plaster in his consulting room [labelled Sample photo · replace]
+H2: **The secret was never a *hidden ingredient.***
+Lede: It was the know-how: which herbs, together, and how to wear them. In Miao and Chinese medicine, each of the eleven has its place. So we print every one.
 
-Mono: KEPT FROM THE MASTERS
-
-- All eleven botanicals, together.
-- Herbs on cloth, held to the skin.
-- Worn right where it aches.
-
-Mono: MADE NEW
-
-- No wok and no fire. Nothing to warm.
-- Peel, press, and get on with your day.
-- One plaster, up to 24 hours.
-
-> *shown while toggle `doctor` is off (now off, so this is the live version):*
->
-> > *shown only when toggle `narrator` is on (now off):*
-> > Real photo of the founder
-> >
-> > Pull quote: "I did not change the secret. I changed how you wear it."
-> > **{founder_name}** · Founder of Norolax
-> >
-> The journey photos are dramatizations: the founder and the people in the story are played by models. The paintings in this step are illustrations.
->
-> *shown only when toggle `doctor` is on (now off):*
-> Image alt: Sample photo, an AI stand-in for the real doctor: a Chinese-American doctor in his forties, in a white coat over an indigo shirt and thin metal glasses, in his consulting room [labelled Sample photo · replace]
-> Pull quote: "{doctor_quote}"
-> **{doctor_name}, {doctor_credential}** · Licence: {doctor_licence} · {doctor_city}
->
-> {doctor_disclosure} The words above are the doctor's own, agreed in writing. {doctor_photo_note} The paintings in this step are illustrations.
->
-### 8d · what the masters showed: the eleven botanicals
-
-> *shown only when toggle `doctor` is on (now off):*
-> Chinese: 古方本草
->
-> H2: **What the masters showed {doctor_short}: *eleven botanicals, kept together.***
-> Lede: The secret was never one hidden ingredient. It was the know-how: which herbs, together, and how to wear them. Here is each one, and what Miao and Chinese medicine have long used it for.
->
-> Image alt: Sample photo, an AI stand-in for the real doctor: the doctor at a table of eleven small heaps of dried botanicals, holding a plaster and pointing to the red dragon's blood resin [labelled Sample photo · replace]
-
-> *shown while toggle `doctor` is off (now off, so this is the live version):*
-> Chinese: 古方本草
->
-> H2: **The secret was never a *hidden ingredient.***
-> Lede: It was the know-how: which herbs, together, and how to wear them. In Miao and Chinese medicine, each of the eleven has its place. So we print every one.
->
-> Image alt: Dried Miao herbs laid out on rice paper: roots, bark, vines, grass and dragon's blood resin
-
+Image alt: Dried Miao herbs laid out on rice paper: roots, bark, vines, grass and dragon's blood resin
 - 杜仲 · Eucommia bark · Snap it and silver threads stretch between the halves · In Chinese medicine, a classic herb for the lower back and the knees.
   - Image alt: Dried eucommia bark on a celadon dish
 - 伸筋草 · Stretch-sinew grass · "The grass that stretches the sinews" · In Chinese medicine, used to ease stiff sinews and free the channels.
@@ -372,58 +489,7 @@ Note: In the US, camphor and menthol are the active ingredients. The eight herbs
 
 Note: What each herb is used for is told as tradition, from Chinese and Miao medicine. It is not a claim about what it does in this plaster.
 
-### 8e · from the mountain: three of the eleven, and why they cannot be hurried
-
-Image alt: A classical Chinese painting: a herb gatherer with a basket on his back climbs a cliff path above the clouds [labelled Illustration]
-Eyebrow (mono): FROM THE MOUNTAIN · 山中采药
-
-H2: **Some of the eleven *take years to reach.***
-Lede: The old healers climbed for their herbs: roots on shaded slopes, bark from old trees, resin from the cliffs. Three of the eleven still cannot be hurried.
-
-- 三七 · **Notoginseng** · THREE YEARS IN THE GROUND · Grown in shade on the high slopes of Wenshan, Yunnan, 1,500 to 1,800 metres up. The root is dug after about three years, and the field then rests for years before it is planted again.
-  - Image alt: A classical Chinese herbal plate: notoginseng, with its red berries, leaves and knobbly root [labelled Illustration]
-- 杜仲 · **Eucommia bark** · BARK FROM OLD TREES · The only living species of its family. The bark is peeled from trees ten to twenty years old. Snap it, and silver threads stretch between the halves.
-  - Image alt: A classical Chinese herbal plate: eucommia, with its leaves, winged seeds and a snapped piece of bark showing silver threads [labelled Illustration]
-- 血竭 · **Dragon's blood** · RESIN FROM THE CLIFFS · From a slow-growing tree on sunny limestone cliffs, 1,300 to 1,700 metres up, in Yunnan and Guangxi. The red resin forms only where the tree is wounded. In the wild, the tree is protected in China.
-  - Image alt: A classical Chinese herbal plate: a dragon's blood tree on a limestone rock, red resin weeping from its trunk [labelled Illustration]
-
-**The secret was never one rare herb.** It is all eleven, kept together. Every one is printed on the box.
-
-Sources: field studies of notoginseng in Wenshan (PubMed Central PMC9476719, PMC7584786); the Arnold Arboretum of Harvard University on eucommia; botanical studies of Dracaena cochinchinensis (PubMed Central PMC6270834; Forests, 2020).
-
-### 8f · master to apprentice, and what the master teaches
-
-Image alt: A classical Chinese painting: an old master holds up a root and guides the hand of a young apprentice beside baskets of herbs [labelled Illustration]
-Eyebrow (mono): MASTER TO APPRENTICE · 师徒相传
-
-H2: **Never written down. *Handed down.***
-Lede: An apprentice learned at the master's side: which root, which bark, how much, how long on the fire. In Leishan, one Miao family of healers has kept its practice for nine generations.
-
-千年苗医 / 万年苗药 · **"A thousand years of Miao healers, ten thousand years of Miao medicine."** A Miao saying.
-
-Mono: WHAT THE MASTER TEACHES
-
-- **Grind by hand.** Roots, bark and vines from the mountain.
-  - Image alt: A classical Chinese painting: an old healer rolls an iron grinding wheel over dried roots and bark [labelled Illustration]
-- **Cook it down.** To a black paste, in an iron wok.
-  - Image alt: A classical Chinese painting: a woman in Miao dress stirs a dark herbal paste in an iron wok over a wood fire [labelled Illustration]
-- **Press it on the ache.** Warmed, spread on cloth, worn on the spot.
-  - Image alt: A classical Chinese painting: an old healer presses a herbal plaster onto the lower back of a seated man [labelled Illustration]
-
-### 8g · the history, condensed
-
-Eyebrow (mono): THE HISTORY · 源远流长
-
-H2: **Older than any pill *in your cabinet.***
-- **3,000+** · YEARS · MIAO MEDICINE · Miao medicine is believed to reach back at least 3,000 years.
-- **2,000+** · YEARS · THE CLASSIC · The Huangdi Neijing, the root text of Chinese medicine, sees the body as one whole. UNESCO keeps it on its Memory of the World register.
-- **1864** · THE OUTSIDE WAY · Wu Shiji prints his book on outside treatment: it rests on the same principles as medicine you swallow. Only the method differs.
-- **2008** · NATIONAL HERITAGE · Miao bone-injury medicine from Leishan County joins China's national heritage list.
-- TODAY · The formula, kept whole, in a modern plaster made in Qiandongnan.
-
-Sources: China Daily (11 Apr 2025); UNESCO Memory of the World register (Huang Di Nei Jing); Wu Shiji, 理瀹骈文 (1864); China's national intangible cultural heritage register, item Ⅸ-15.
-
-### 8h · 外治, why the outside way works
+### 8c · 外治, why the outside way works
 
 Eyebrow (mono): 外治 WÀI ZHÌ · WHY THE OUTSIDE WAY WORKS
 

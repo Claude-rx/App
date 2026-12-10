@@ -129,61 +129,40 @@
      "settings": {
       "b001": "One more pill, and the worry that comes with it."
      }
-    }
-   },
-   "block_order": [
-    "b01",
-    "b02",
-    "b03",
-    "b04",
-    "b05"
-   ]
-  },
-  "problem-mechanism": {
-   "type": "tcm-07-problem-mechanism",
-   "settings": {}
-  },
-  "solution-mechanism": {
-   "type": "tcm-08-solution-mechanism",
-   "settings": {},
-   "blocks": {
-    "b01": {
-     "type": "turn-li",
-     "settings": {
-      "b001": "All eleven botanicals, together."
-     }
-    },
-    "b02": {
-     "type": "turn-li",
-     "settings": {
-      "b001": "Herbs on cloth, held to the skin."
-     }
-    },
-    "b03": {
-     "type": "turn-li",
-     "settings": {
-      "b001": "Worn right where it aches."
-     }
-    },
-    "b04": {
-     "type": "turn-li-2",
-     "settings": {
-      "b001": "No wok and no fire. Nothing to warm."
-     }
-    },
-    "b05": {
-     "type": "turn-li-2",
-     "settings": {
-      "b001": "Peel, press, and get on with your day."
-     }
     },
     "b06": {
-     "type": "turn-li-2",
+     "type": "loop-li",
      "settings": {
-      "b001": "One plaster, up to 24 hours."
+      "b001": "1",
+      "b002": "TIGHT",
+      "b003": "Hours of sitting, lifting and standing leave the deep muscles of your lower back tight and tired."
      }
     },
     "b07": {
+     "type": "loop-li",
+     "settings": {
+      "b001": "2",
+      "b002": "STIFF",
+      "b003": "Tight muscles hold you stiff. In the old Chinese view, the flow through that spot slows down."
+     }
+    },
+    "b08": {
+     "type": "loop-li",
+     "settings": {
+      "b001": "3",
+      "b002": "GUARDED",
+      "b003": "You move less, to spare it."
+     }
+    },
+    "b09": {
+     "type": "loop-li",
+     "settings": {
+      "b001": "4",
+      "b002": "STUCK",
+      "b003": "Moving less leaves it tighter still. And the circle closes."
+     }
+    },
+    "b10": {
      "type": "craft-i",
      "settings": {
       "b001": "Illustration",
@@ -192,7 +171,7 @@
       "a_alt": "A classical Chinese painting: an old healer rolls an iron grinding wheel over dried roots and bark"
      }
     },
-    "b08": {
+    "b11": {
      "type": "craft-i",
      "settings": {
       "b001": "Illustration",
@@ -201,13 +180,49 @@
       "a_alt": "A classical Chinese painting: a woman in Miao dress stirs a dark herbal paste in an iron wok over a wood fire"
      }
     },
-    "b09": {
+    "b12": {
      "type": "craft-i",
      "settings": {
       "b001": "Illustration",
       "b002": "<i aria-hidden=\"true\" lang=\"zh-Hans\">三</i><span><b>Press it on the ache.</b> Warmed, spread on cloth, worn on the spot.</span>",
       "img_asset": "tcm-photo-pt-press-800.webp",
       "a_alt": "A classical Chinese painting: an old healer presses a herbal plaster onto the lower back of a seated man"
+     }
+    },
+    "b13": {
+     "type": "turn-li",
+     "settings": {
+      "b001": "All eleven botanicals, together."
+     }
+    },
+    "b14": {
+     "type": "turn-li",
+     "settings": {
+      "b001": "Herbs on cloth, held to the skin."
+     }
+    },
+    "b15": {
+     "type": "turn-li",
+     "settings": {
+      "b001": "Worn right where it aches."
+     }
+    },
+    "b16": {
+     "type": "turn-li-2",
+     "settings": {
+      "b001": "No wok and no fire. Nothing to warm."
+     }
+    },
+    "b17": {
+     "type": "turn-li-2",
+     "settings": {
+      "b001": "Peel, press, and get on with your day."
+     }
+    },
+    "b18": {
+     "type": "turn-li-2",
+     "settings": {
+      "b001": "One plaster, up to 24 hours."
      }
     }
    },
@@ -220,8 +235,25 @@
     "b06",
     "b07",
     "b08",
-    "b09"
+    "b09",
+    "b10",
+    "b11",
+    "b12",
+    "b13",
+    "b14",
+    "b15",
+    "b16",
+    "b17",
+    "b18"
    ]
+  },
+  "problem-mechanism": {
+   "type": "tcm-07-problem-mechanism",
+   "settings": {}
+  },
+  "solution-mechanism": {
+   "type": "tcm-08-solution-mechanism",
+   "settings": {}
   },
   "others-fall-short": {
    "type": "tcm-09-others-fall-short",

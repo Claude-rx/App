@@ -13,10 +13,10 @@
 //   --inventory 42             inventory of the first available variant
 //   --prices 1299.95,1299.95,3899.95   override the variant prices, in variant order (long prices, to test the cards never overlap)
 //   --design-mode              render as the theme editor does (request.design_mode is true)
-//   --founder-real             step 8f's signature holds a test name without brackets, and a photo is chosen
+//   --founder-real             step 6's signature (the final act) holds a test name without brackets, and a photo is chosen
 //   --certs-real               step 12's paperwork: every number filled in without brackets
-//   --doctor                   switch 8f to the doctor's story (show_doctor; --toggles-on leaves it off, it replaces the founder)
-//   --doctor-real              --doctor, with every doctor fact filled in without brackets and all nine photos chosen
+//   --doctor                   switch step 6 to the doctor's story (show_doctor; --toggles-on leaves it off, it replaces the founder)
+//   --doctor-real              --doctor, with every doctor fact filled in without brackets and all eleven photos chosen
 //   --doctor-blank opt_doctor_quote   leave one doctor setting at its default / empty (with --doctor-real)
 //   --role unpublished         theme.role (default main, the live theme): unpublished or development turns on the SAMPLE preview
 //   --no-preview               preview_samples unticked in every section (the SAMPLE parts stay off even on a preview theme)
@@ -65,7 +65,7 @@ const DOCTOR_TEST = { opt_doctor_name: 'Dr. Test Person', opt_doctor_short: 'Dr.
   opt_doctor_city: 'Austin, Texas', opt_doctor_roots: 'Guangdong', opt_doctor_age: '40', opt_doctor_years: '22', opt_doctor_trip_date: 'May 2026', opt_doctor_trip_length: 'Three weeks',
   opt_doctor_quote: "A test quote in the doctor's own words.", opt_doctor_licence: 'L.Ac., Texas, AC-0000',
   opt_doctor_disclosure: 'Dr. Person is a paid adviser to Norolax.', opt_doctor_photo_note: 'Photos from the trip and the clinic.',
-  ...Object.fromEntries(['hero', 'clinic', 'elders', 'journey', 'maker', 'apply', 'hold', 'portrait', 'herbs'].map(k => [`doctor_photo_${k}`, DR_PHOTO])) };
+  ...Object.fromEntries(['clinic', 'roots', 'elders', 'journey', 'hero', 'herbs', 'maker', 'hold', 'home', 'apply', 'portrait'].map(k => [`doctor_photo_${k}`, DR_PHOTO])) };
 const STYLE_PRICES = Object.fromEntries(args.flatMap((a, i) => a === '--style-prices' ? [args[i + 1].split('=')] : [])
   .map(([id, list]) => [id, list.split(',')]));
 

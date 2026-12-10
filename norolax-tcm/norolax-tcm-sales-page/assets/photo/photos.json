@@ -133,12 +133,13 @@
       "file": "nx-use-peel.jpg",
       "person": false,
       "kind": "product",
-      "shows": "Hands peel the liner off an indigo flower-cloth patch to show the brown herbal layer",
+      "shows": "Hands peel the white liner off one Norolax plaster on linen, the brown herbal layer showing; the plaster in its real shape: the wide indigo cloud with scalloped edges, white diamond lattice of Miao flowers (v9, 10 Dec 2026, regenerated with Kie.ai GPT Image 2.5 from the real product photo nr-pack-back-1)",
       "quality": {
         "800": 70,
         "1200": 72
       },
-      "thumb": true
+      "thumb": true,
+      "made": "Kie.ai GPT Image 2.5, 10 Dec 2026 (v9: real plaster shape)"
     },
     {
       "name": "nx-use-wear",
@@ -195,7 +196,8 @@
       "file": "fd-handover.jpg",
       "person": true,
       "kind": "dramatization",
-      "shows": "Dramatization, models, hands only: an elder Miao herbalist hands a Norolax plaster to younger hands, the old black paste on homespun cloth beside them"
+      "shows": "Dramatization, models, hands only: an elder Miao herbalist hands one plaster to younger hands, the old black paste on hemp cloth and the iron wok beside them; the plaster in its real shape: the wide indigo cloud with scalloped edges, white diamond lattice of Miao flowers (v9, 10 Dec 2026, regenerated with Kie.ai GPT Image 2.5 from the real product photo nr-pack-back-1)",
+      "made": "Kie.ai GPT Image 2.5, 10 Dec 2026 (v9: real plaster shape)"
     },
     {
       "name": "fd-hero-elder",
@@ -223,7 +225,8 @@
       "file": "fd-home.jpg",
       "person": true,
       "kind": "dramatization",
-      "shows": "Dramatization, model: the same man on his back porch at golden hour, holding the indigo plaster with its liner half peeled (product from nx-macro-layer)"
+      "shows": "Dramatization, model: the founder on his back porch at golden hour, peeling back the liner of one plaster; the plaster in its real shape: the wide indigo cloud with scalloped edges, white diamond lattice of Miao flowers (v9, 10 Dec 2026, regenerated with Kie.ai GPT Image 2.5 from the real product photo nr-pack-back-1)",
+      "made": "Kie.ai GPT Image 2.5, 10 Dec 2026 (v9: real plaster shape)"
     },
     {
       "name": "ing-duzhong",
@@ -467,7 +470,7 @@
       "name": "sample-dr-apply",
       "file": "sample-dr-apply.jpg",
       "person": true,
-      "shows": "SAMPLE stand-in (v8, Chinese-American persona: born and raised in California, about 43): in his clinic, white coat, pressing one indigo flower-cloth plaster onto a patient's lower back (patient from behind). Kie.ai (GPT Image 2.5) from the stand-in portrait and the real patch photo; SAMPLE stamped. Never live",
+      "shows": "SAMPLE stand-in (v9, Chinese-American persona: born and raised in California, about 43): in his clinic, white coat, pressing one indigo flower-cloth plaster in its real shape (a wide scalloped cloud with a rounded lobe at each end) onto the lower back of a male patient in his fifties, seen from behind, grey t-shirt lifted. Kie.ai (GPT Image 2.5) from the stand-in portrait and the real plaster photo; SAMPLE stamped. Never live",
       "kind": "sample"
     },
     {
@@ -517,8 +520,9 @@
       "file": "sample-dr-hold.jpg",
       "person": true,
       "kind": "sample",
-      "shows": "SAMPLE stand-in (v8, Chinese-American persona: born and raised in California, about 43): in a white coat in his consulting room, holding up one indigo flower-cloth lower-back plaster toward the camera. Kie.ai (GPT Image 2.5) from the stand-in portrait and the real patch photo; SAMPLE stamped. Also frame 2 of the gallery on the preview theme. Never live",
-      "thumb": true
+      "shows": "SAMPLE stand-in (Chinese-American persona, about 43): in a white coat in his consulting room, holding up one plaster with both hands; the plaster in its real shape: the wide indigo cloud with scalloped edges, white diamond lattice of Miao flowers (v9, 10 Dec 2026, regenerated with Kie.ai GPT Image 2.5 from the real product photo nr-pack-back-1). SAMPLE stamped. Also frame 2 of the gallery on the preview theme. Never live",
+      "thumb": true,
+      "made": "Kie.ai GPT Image 2.5, 10 Dec 2026 (v9: real plaster shape)"
     },
     {
       "name": "sl-product",
@@ -761,8 +765,8 @@
       "file": "sample-dr-herbs.jpg",
       "person": true,
       "kind": "sample",
-      "shows": "SAMPLE stand-in (v8, Chinese-American persona: born and raised in California, about 43): at a wooden table with eleven small heaps of dried botanicals on rice paper (roots, bark, vine, grass, red resin, white crystals), holding one plaster and pointing to the red resin, explaining. Kie.ai (GPT Image 2.5) from the stand-in portrait and the real patch photo; SAMPLE stamped. Never live (v8, step 8: the doctor explains the eleven)",
-      "made": "Kie.ai GPT Image 2.5, 10 Dec 2026 (v8)"
+      "shows": "SAMPLE stand-in (Chinese-American persona, about 43): at a table of eleven small heaps of dried botanicals on rice paper, holding up one plaster and pointing to the red resin; the plaster in its real shape: the wide indigo cloud with scalloped edges, white diamond lattice of Miao flowers (v9, 10 Dec 2026, regenerated with Kie.ai GPT Image 2.5 from the real product photo nr-pack-back-1). SAMPLE stamped. Never live (v9: step 6, act 5)",
+      "made": "Kie.ai GPT Image 2.5, 10 Dec 2026 (v9: real plaster shape)"
     },
     {
       "name": "sample-rv-1",
@@ -785,8 +789,8 @@
       "file": "sample-rv-3.jpg",
       "person": true,
       "kind": "sample",
-      "shows": "SAMPLE review photo (v8): an unboxing on a white kitchen counter: the Norolax book box open, four indigo flower-cloth plasters fanned out, one liner peeled, a coffee mug and a phone. Kie.ai GPT Image 2.5, 10 Dec 2026 (v8) (product photos as references where the box or plaster shows); SAMPLE stamped (\"AI stand-in, not a real customer\"). A layout stand-in for the buyer's own photo: review builds and the preview theme only, never live",
-      "made": "Kie.ai GPT Image 2.5, 10 Dec 2026 (v8)"
+      "shows": "SAMPLE review photo: an unboxing on a white marble counter, the Norolax book box open, four plasters fanned out, one liner lifted, a coffee mug; the plaster in its real shape: the wide indigo cloud with scalloped edges, white diamond lattice of Miao flowers (v9, 10 Dec 2026, regenerated with Kie.ai GPT Image 2.5 from the real product photo nr-pack-back-1). SAMPLE stamped (\"AI stand-in, not a real customer\"). Review builds and the preview theme only, never live",
+      "made": "Kie.ai GPT Image 2.5, 10 Dec 2026 (v9: real plaster shape)"
     },
     {
       "name": "sample-rv-4",
@@ -801,8 +805,8 @@
       "file": "sample-rv-5.jpg",
       "person": true,
       "kind": "sample",
-      "shows": "SAMPLE review photo (v8): a contractor about 52 at his pickup tailgate on a job site, grinning, holding up one indigo flower-cloth plaster. Kie.ai GPT Image 2.5, 10 Dec 2026 (v8) (product photos as references where the box or plaster shows); SAMPLE stamped (\"AI stand-in, not a real customer\"). A layout stand-in for the buyer's own photo: review builds and the preview theme only, never live",
-      "made": "Kie.ai GPT Image 2.5, 10 Dec 2026 (v8)"
+      "shows": "SAMPLE review photo: a contractor in his fifties on his pickup tailgate at a job site, grinning, holding up one plaster; the plaster in its real shape: the wide indigo cloud with scalloped edges, white diamond lattice of Miao flowers (v9, 10 Dec 2026, regenerated with Kie.ai GPT Image 2.5 from the real product photo nr-pack-back-1). SAMPLE stamped (\"AI stand-in, not a real customer\"). Review builds and the preview theme only, never live",
+      "made": "Kie.ai GPT Image 2.5, 10 Dec 2026 (v9: real plaster shape)"
     },
     {
       "name": "sample-rv-6",
@@ -898,6 +902,46 @@
       "kind": "illustration",
       "shows": "The root problem (v8, step 6): an anatomical plate of the lower back seen from behind, the deep back muscles in indigo line work, a warm cinnabar glow over the lower back where they are tight and tired, the flow lines fading out at that spot; no text. Kie.ai GPT Image 2.5, 10 Dec 2026 (v8); tagged Illustration",
       "made": "Kie.ai GPT Image 2.5, 10 Dec 2026 (v8)"
+    },
+    {
+      "name": "sample-dr-roots",
+      "file": "sample-dr-roots.jpg",
+      "person": true,
+      "kind": "sample",
+      "shows": "SAMPLE stand-in (v9, step 6 act 2): a family-album photo of the early 1990s, a Chinese-American boy and his grandmother in a sunny California kitchen, glass jars of dried herbs on the counter, palm trees through the window. Kie.ai GPT Image 2.5, text to image; SAMPLE stamped. Replace with a real childhood photo of the doctor, if he has one. Never live",
+      "made": "Kie.ai GPT Image 2.5, 10 Dec 2026 (v9)"
+    },
+    {
+      "name": "sample-dr-home",
+      "file": "sample-dr-home.jpg",
+      "person": true,
+      "kind": "sample",
+      "shows": "SAMPLE stand-in (v9, step 6 final act): the doctor at home at his kitchen table at golden hour, the indigo book box open beside him, holding one plaster with a quiet smile; the plaster in its real shape: the wide indigo cloud with scalloped edges, white diamond lattice of Miao flowers (v9, 10 Dec 2026, regenerated with Kie.ai GPT Image 2.5 from the real product photo nr-pack-back-1). SAMPLE stamped. Never live",
+      "made": "Kie.ai GPT Image 2.5, 10 Dec 2026 (v9)"
+    },
+    {
+      "name": "st-gather",
+      "file": "st-gather.jpg",
+      "person": true,
+      "kind": "dramatization",
+      "shows": "Dramatization, model (v9, step 6 act 5): an elderly Miao herb gatherer in indigo climbs a steep stone path at dawn with a basket of roots and bark on her back, mist, terraces and karst peaks far below. The old way of gathering; never says our herbs are wild-gathered",
+      "made": "Kie.ai GPT Image 2.5, 10 Dec 2026 (v9)"
+    },
+    {
+      "name": "st-flight",
+      "file": "st-flight.jpg",
+      "person": false,
+      "kind": "dramatization",
+      "shows": "Dramatization (v9, step 6 act 4): through an airplane window at sunrise, the karst peaks of Guizhou rising out of white mist, the wing in view",
+      "made": "Kie.ai GPT Image 2.5, 10 Dec 2026 (v9)"
+    },
+    {
+      "name": "st-then-now",
+      "file": "st-then-now.jpg",
+      "person": false,
+      "kind": "dramatization",
+      "shows": "Dramatization still life (v9, step 6 act 7): THEN, black herbal paste on frayed hemp cloth with an iron wok and a charcoal brazier; NOW, one Norolax plaster with its liner peeled back; eucommia bark, notoginseng and dragon's blood resin between them; the plaster in its real shape: the wide indigo cloud with scalloped edges, white diamond lattice of Miao flowers (v9, 10 Dec 2026, regenerated with Kie.ai GPT Image 2.5 from the real product photo nr-pack-back-1)",
+      "made": "Kie.ai GPT Image 2.5, 10 Dec 2026 (v9)"
     }
   ]
 }

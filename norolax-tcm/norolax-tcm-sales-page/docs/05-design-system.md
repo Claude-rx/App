@@ -78,11 +78,20 @@ Two families plus the Chinese faces, self-hosted (`tools/make_fonts.py` writes `
 | Comparison grid (step 9) | White card, radius 24, the Norolax column in indigo with a celadon body; yes/no as filled circle icons (mask images, no emoji) |
 | Ingredient cards (step 10d) | White card: square still-life photo on top, Chinese name, English name, one line of meaning |
 | Big-number row (steps 10b, 13) | Fraunces numbers over a 1 px rule, a short Figtree caption under |
-| Timeline (step 8b) | Gold dots on a thin gold line inside the deep band; v5: eight stops, four per row on desktop, each with its own rule |
-| Saying (`.saying`, steps 6, 7, 8d, v5) | A classical line: the Chinese in a vertical column beside a hairline (brush for up to four characters; two columns of four in Noto Serif SC, `.saying__cn--pair`), the English in quotes in Fraunces 500, the attribution in Figtree under it |
+| Timeline (step 8b until v9; the age band of step 6 act 6 since) | Gold dots on a thin gold line inside the deep band; v5: eight stops, four per row on desktop, each with its own rule |
+| Saying (`.saying`, steps 6 and 7, v5; the ways band of act 3 and act 6 since v9) | A classical line: the Chinese in a vertical column beside a hairline (brush for up to four characters; two columns of four in Noto Serif SC, `.saying__cn--pair`), the English in quotes in Fraunces 500, the attribution in Figtree under it |
 | Cause cards (step 7, v5) | White cards, two brush characters set vertically on the left (久坐, 寒湿, 劳损), an indigo caps label, the Neijing line in Fraunces, the everyday line in Figtree |
-| Herbal plate cards (step 8c, v5) | White card, the painted plate 4:5 on top, the Chinese name, the English name in Fraunces, a caps label, the sourced fact |
-| Old way, made new (step 8f, v5) | Two cards on the walnut band: KEPT FROM THE MASTERS as a translucent outline card with gold rings, MADE NEW as a white porcelain card with indigo dots |
+| Herbal plate cards (step 6 act 5 since v9; 8c in v5) | White card, the painted plate 4:5 on top, the Chinese name, the English name in Fraunces, a caps label, the sourced fact |
+| Old way, made new (step 6 act 7 since v9; 8f in v5) | Two cards on the walnut band: KEPT FROM THE MASTERS as a translucent outline card with gold rings, MADE NEW as a white porcelain card with indigo dots |
+| Story index (`.acts`, step 6, v9) | A light band under the step 6 headline: the label THE WHOLE STORY · 来龙去脉, then nine pill links (an indigo number disc, the act's brush character, the act name) that scroll sideways on a phone and jump to `#act-0` … `#act-8` (`scroll-margin-top` 72 px) |
+| Act head (`.act__head`, step 6, v9) | Each act opens with a caps eyebrow (ACT N · character · name), a Fraunces headline and a lede, max 760 px |
+| The circle (`.loop`, act 1, v9) | The root problem as a loop: white numbered cards joined by indigo arrows, the last arrow turning back to the first; then a two-line end in Fraunces |
+| Hero beside his photo (`.who`, acts 1, 2, 5, 7, v9) | The photo (3:2, or 4:5 tall) beside a caps key and a Fraunces line; `.who--dark` on the walnut band. A stand-in keeps its SAMPLE band in frame (`object-position` bottom) |
+| Two photos (`.duo`, acts 2, 4, final, v9) | Two 4:3 photos side by side from 768 px, stacked on a phone, each with a caption and its honesty tag |
+| The question (`.ask`, act 2, v9) | One centred Fraunces italic line, the key word in indigo |
+| The three ways (`.ways`, act 3, v9) | On the indigo band: three cards with a gold brush character, a Fraunces title and two lines, then a saying and a two-line end in gold |
+| Wide story photo (`.wide`, acts 4, 7, final, v9) | Full-bleed 16:9 photo with a caption in the gutter and its tag on the right |
+| Seal phrase end (`.story__end`, final act, v9) | The seal, 古方新制 and its English, centred under a gold hairline |
 | Sticky bar | White glass bar, product name, price, cinnabar pill |
 
 ## Motion
