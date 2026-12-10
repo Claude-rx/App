@@ -48,6 +48,15 @@
   endif
 -%}
 {%- liquid
+  # SAMPLE parts: preview theme only. theme.role is main on the live theme, so they never show there.
+  assign tcm_preview = false
+  if section.settings.preview_samples
+    if theme.role == 'unpublished' or theme.role == 'development'
+      assign tcm_preview = true
+    endif
+  endif
+-%}
+{%- liquid
   assign tcm_doctor_ok = section.settings.show_doctor
   unless request.design_mode
     if section.settings.opt_doctor_name == blank or section.settings.opt_doctor_name contains '['
@@ -236,7 +245,7 @@
 </div>
 <div class="band band--walnut bridge" data-stepmark="8 · The hero" id="founder">
 <div class="wrap">
-      {% unless tcm_doctor_ok %}
+      {% unless tcm_doctor_ok or tcm_preview %}
       <div class="bridge__intro">
 <p class="eyebrow">{{ section.settings.t_b025b0a }}</p>
 <h3 class="h2">{{ section.settings.t_e7d6e98 }}</h3>
@@ -262,27 +271,27 @@
 <li><figure class="ph"><img alt="Dramatization with a model: the founder on his back porch at golden hour, holding a Norolax plaster with its liner half peeled" decoding="async" height="531" loading="lazy" sizes="(min-width: 1024px) 230px, 100vw" src="{{ 'tcm-photo-fd-home-800.webp' | asset_url }}" srcset="{{ 'tcm-photo-fd-home-480.webp' | asset_url }} 480w, {{ 'tcm-photo-fd-home-800.webp' | asset_url }} 800w, {{ 'tcm-photo-fd-home-1200.webp' | asset_url }} 1200w" width="800"/><span class="ph__tag">{{ section.settings.t_0d12f40_3 }}</span></figure><span class="mono">{{ section.settings.t_f5ba536 }}</span><p>{{ section.settings.t_89be0e6 }}</p></li>
 </ol>
       {% endunless %}
-      {% if tcm_doctor_ok %}
+      {% if tcm_doctor_ok or tcm_preview %}
       <div class="bridge__intro" id="doctor">
 <p class="eyebrow">{{ section.settings.t_b025b0a_2 }}</p>
 <h3 class="h2">{{ section.settings.t_02a2dd8 }}</h3>
 <p class="lede">{{ section.settings.opt_doctor_name }}, {{ section.settings.opt_doctor_credential }}{{ section.settings.t_b5dab22 }} {{ section.settings.opt_doctor_city }} {{ section.settings.t_43eef9a }} {{ section.settings.opt_doctor_years }} {{ section.settings.t_f918a56 }} {{ section.settings.opt_doctor_short }} {{ section.settings.t_4a462c0 }}</p>
 </div>
-<figure class="ph bridge__hero">{% if section.settings.doctor_photo_hero != blank %}{%- assign tcm_alt = '' | append: section.settings.opt_doctor_short | append: ' with a Miao master healer in Guizhou' -%}{{ section.settings.doctor_photo_hero | image_url: width: 1600 | image_tag: loading: 'lazy', widths: '480, 800, 1200, 1600', sizes: '(min-width: 1280px) 1200px, 100vw', alt: tcm_alt }}{% else %}<div class="bridge__empty"><img alt="" height="56" loading="lazy" src="{{ 'tcm-logo-norolax-seal.svg' | asset_url }}" width="56"/><span class="mono">{{ section.settings.t_76bb168 }}</span></div>{% endif %}<figcaption>{{ section.settings.opt_doctor_short }} {{ section.settings.t_de7b6cc }} {{ section.settings.opt_doctor_trip_date }}.</figcaption></figure>
+<figure class="ph bridge__hero">{% if section.settings.doctor_photo_hero != blank %}{%- assign tcm_alt = '' | append: section.settings.opt_doctor_short | append: ' with a Miao master healer in Guizhou' -%}{{ section.settings.doctor_photo_hero | image_url: width: 1600 | image_tag: loading: 'lazy', widths: '480, 800, 1200, 1600', sizes: '(min-width: 1280px) 1200px, 100vw', alt: tcm_alt }}{% elsif tcm_preview %}<img alt="Sample photo, an AI stand-in for the real doctor: the doctor learning from an elderly Miao master healer at a table of dried herbs in Guizhou" data-sample="" decoding="async" height="900" loading="lazy" sizes="(min-width: 1280px) 1200px, 100vw" src="{{ 'tcm-photo-sample-dr-master-1600.webp' | asset_url }}" srcset="{{ 'tcm-photo-sample-dr-master-480.webp' | asset_url }} 480w, {{ 'tcm-photo-sample-dr-master-800.webp' | asset_url }} 800w, {{ 'tcm-photo-sample-dr-master-1200.webp' | asset_url }} 1200w, {{ 'tcm-photo-sample-dr-master-1600.webp' | asset_url }} 1600w" width="1600"/><span class="ph__tag ph__tag--sample">{{ section.settings.t_737154c }}</span>{% else %}<div class="bridge__empty"><img alt="" height="56" loading="lazy" src="{{ 'tcm-logo-norolax-seal.svg' | asset_url }}" width="56"/><span class="mono">{{ section.settings.t_76bb168 }}</span></div>{% endif %}<figcaption>{{ section.settings.opt_doctor_short }} {{ section.settings.t_de7b6cc }} {{ section.settings.opt_doctor_trip_date }}.</figcaption></figure>
 <ol class="bridge__steps">
-<li><figure class="ph">{% if section.settings.doctor_photo_clinic != blank %}{%- assign tcm_alt = '' | append: section.settings.opt_doctor_short | append: ' in the clinic, explaining the lower back to a patient' -%}{{ section.settings.doctor_photo_clinic | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '480, 800, 1200', sizes: '(min-width: 1024px) 230px, 50vw', alt: tcm_alt }}{% else %}<div class="bridge__empty"><img alt="" height="56" loading="lazy" src="{{ 'tcm-logo-norolax-seal.svg' | asset_url }}" width="56"/><span class="mono">{{ section.settings.t_2c97739 }}</span></div>{% endif %}</figure><span class="mono">{{ section.settings.t_a42c754 }}</span><p>{{ section.settings.opt_doctor_years }} {{ section.settings.t_eb0b595 }}</p></li>
-<li><figure class="ph">{% if section.settings.doctor_photo_study != blank %}{%- assign tcm_alt = '' | append: section.settings.opt_doctor_short | append: ' reading an old book of Chinese medicine' -%}{{ section.settings.doctor_photo_study | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '480, 800, 1200', sizes: '(min-width: 1024px) 230px, 50vw', alt: tcm_alt }}{% else %}<div class="bridge__empty"><img alt="" height="56" loading="lazy" src="{{ 'tcm-logo-norolax-seal.svg' | asset_url }}" width="56"/><span class="mono">{{ section.settings.t_e6696ff }}</span></div>{% endif %}</figure><span class="mono">{{ section.settings.t_b34683c }}</span><p>{{ section.settings.t_87ab2e9 }}</p></li>
-<li><figure class="ph bridge__ph--journey">{% if section.settings.doctor_photo_journey != blank %}{%- assign tcm_alt = '' | append: section.settings.opt_doctor_short | append: ' walking up into a Miao village in Guizhou' -%}{{ section.settings.doctor_photo_journey | image_url: width: 1600 | image_tag: loading: 'lazy', widths: '480, 800, 1200, 1600', sizes: '(min-width: 1024px) 230px, 50vw', alt: tcm_alt }}{% else %}<div class="bridge__empty"><img alt="" height="56" loading="lazy" src="{{ 'tcm-logo-norolax-seal.svg' | asset_url }}" width="56"/><span class="mono">{{ section.settings.t_8bcbfa0 }}</span></div>{% endif %}</figure><span class="mono">{{ section.settings.t_c80497c_2 }}</span><p>{{ section.settings.opt_doctor_trip_length }} {{ section.settings.t_daeb793 }}</p></li>
-<li><figure class="ph">{% if section.settings.doctor_photo_maker != blank %}{%- assign tcm_alt = '' | append: section.settings.opt_doctor_short | append: ' with the maker in Qiandongnan, weighing the herbs' -%}{{ section.settings.doctor_photo_maker | image_url: width: 1600 | image_tag: loading: 'lazy', widths: '480, 800, 1200, 1600', sizes: '(min-width: 1024px) 230px, 50vw', alt: tcm_alt }}{% else %}<div class="bridge__empty"><img alt="" height="56" loading="lazy" src="{{ 'tcm-logo-norolax-seal.svg' | asset_url }}" width="56"/><span class="mono">{{ section.settings.t_f46bbf6 }}</span></div>{% endif %}</figure><span class="mono">{{ section.settings.t_84f9b63_2 }}</span><p>{{ section.settings.t_b9d3642 }}</p></li>
-<li><figure class="ph">{% if section.settings.doctor_photo_apply != blank %}{%- assign tcm_alt = '' | append: section.settings.opt_doctor_short | append: " pressing a Norolax plaster onto a patient's lower back" -%}{{ section.settings.doctor_photo_apply | image_url: width: 1600 | image_tag: loading: 'lazy', widths: '480, 800, 1200, 1600', sizes: '(min-width: 1024px) 230px, 50vw', alt: tcm_alt }}{% else %}<div class="bridge__empty"><img alt="" height="56" loading="lazy" src="{{ 'tcm-logo-norolax-seal.svg' | asset_url }}" width="56"/><span class="mono">{{ section.settings.t_b9c9147 }}</span></div>{% endif %}</figure><span class="mono">{{ section.settings.t_1911aa6 }}</span><p>{{ section.settings.t_8f52621 }}</p></li>
+<li><figure class="ph">{% if section.settings.doctor_photo_clinic != blank %}{%- assign tcm_alt = '' | append: section.settings.opt_doctor_short | append: ' in the clinic, explaining the lower back to a patient' -%}{{ section.settings.doctor_photo_clinic | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '480, 800, 1200', sizes: '(min-width: 1024px) 230px, 50vw', alt: tcm_alt }}{% elsif tcm_preview %}<img alt="Sample photo, an AI stand-in for the real doctor: the doctor in his clinic explaining the lower spine to a patient on a spine model" data-sample="" decoding="async" height="1067" loading="lazy" sizes="(min-width: 1024px) 230px, 50vw" src="{{ 'tcm-photo-sample-dr-clinic-800.webp' | asset_url }}" srcset="{{ 'tcm-photo-sample-dr-clinic-480.webp' | asset_url }} 480w, {{ 'tcm-photo-sample-dr-clinic-800.webp' | asset_url }} 800w, {{ 'tcm-photo-sample-dr-clinic-1200.webp' | asset_url }} 1200w" width="800"/><span class="ph__tag ph__tag--sample">{{ section.settings.t_737154c_2 }}</span>{% else %}<div class="bridge__empty"><img alt="" height="56" loading="lazy" src="{{ 'tcm-logo-norolax-seal.svg' | asset_url }}" width="56"/><span class="mono">{{ section.settings.t_2c97739 }}</span></div>{% endif %}</figure><span class="mono">{{ section.settings.t_a42c754 }}</span><p>{{ section.settings.opt_doctor_years }} {{ section.settings.t_eb0b595 }}</p></li>
+<li><figure class="ph">{% if section.settings.doctor_photo_study != blank %}{%- assign tcm_alt = '' | append: section.settings.opt_doctor_short | append: ' reading an old book of Chinese medicine' -%}{{ section.settings.doctor_photo_study | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '480, 800, 1200', sizes: '(min-width: 1024px) 230px, 50vw', alt: tcm_alt }}{% elsif tcm_preview %}<img alt="Sample photo, an AI stand-in for the real doctor: the doctor at night reading an old illustrated book of Chinese medicine" data-sample="" decoding="async" height="1067" loading="lazy" sizes="(min-width: 1024px) 230px, 50vw" src="{{ 'tcm-photo-sample-dr-study-800.webp' | asset_url }}" srcset="{{ 'tcm-photo-sample-dr-study-480.webp' | asset_url }} 480w, {{ 'tcm-photo-sample-dr-study-800.webp' | asset_url }} 800w, {{ 'tcm-photo-sample-dr-study-1200.webp' | asset_url }} 1200w" width="800"/><span class="ph__tag ph__tag--sample">{{ section.settings.t_737154c_3 }}</span>{% else %}<div class="bridge__empty"><img alt="" height="56" loading="lazy" src="{{ 'tcm-logo-norolax-seal.svg' | asset_url }}" width="56"/><span class="mono">{{ section.settings.t_e6696ff }}</span></div>{% endif %}</figure><span class="mono">{{ section.settings.t_b34683c }}</span><p>{{ section.settings.t_87ab2e9 }}</p></li>
+<li><figure class="ph bridge__ph--journey">{% if section.settings.doctor_photo_journey != blank %}{%- assign tcm_alt = '' | append: section.settings.opt_doctor_short | append: ' walking up into a Miao village in Guizhou' -%}{{ section.settings.doctor_photo_journey | image_url: width: 1600 | image_tag: loading: 'lazy', widths: '480, 800, 1200, 1600', sizes: '(min-width: 1024px) 230px, 50vw', alt: tcm_alt }}{% elsif tcm_preview %}<img alt="Sample photo, an AI stand-in for the real doctor: the doctor with a backpack climbing stone steps into a Miao village with a young guide" data-sample="" decoding="async" height="531" loading="lazy" sizes="(min-width: 1024px) 230px, 50vw" src="{{ 'tcm-photo-sample-dr-journey-800.webp' | asset_url }}" srcset="{{ 'tcm-photo-sample-dr-journey-480.webp' | asset_url }} 480w, {{ 'tcm-photo-sample-dr-journey-800.webp' | asset_url }} 800w, {{ 'tcm-photo-sample-dr-journey-1200.webp' | asset_url }} 1200w, {{ 'tcm-photo-sample-dr-journey-1600.webp' | asset_url }} 1600w" width="800"/><span class="ph__tag ph__tag--sample">{{ section.settings.t_737154c_4 }}</span>{% else %}<div class="bridge__empty"><img alt="" height="56" loading="lazy" src="{{ 'tcm-logo-norolax-seal.svg' | asset_url }}" width="56"/><span class="mono">{{ section.settings.t_8bcbfa0 }}</span></div>{% endif %}</figure><span class="mono">{{ section.settings.t_c80497c_2 }}</span><p>{{ section.settings.opt_doctor_trip_length }} {{ section.settings.t_daeb793 }}</p></li>
+<li><figure class="ph">{% if section.settings.doctor_photo_maker != blank %}{%- assign tcm_alt = '' | append: section.settings.opt_doctor_short | append: ' with the maker in Qiandongnan, weighing the herbs' -%}{{ section.settings.doctor_photo_maker | image_url: width: 1600 | image_tag: loading: 'lazy', widths: '480, 800, 1200, 1600', sizes: '(min-width: 1024px) 230px, 50vw', alt: tcm_alt }}{% elsif tcm_preview %}<img alt="Sample photo, an AI stand-in for the real doctor: the doctor beside a Miao herbal maker weighing roots and bark on a hand scale" data-sample="" decoding="async" height="531" loading="lazy" sizes="(min-width: 1024px) 230px, 50vw" src="{{ 'tcm-photo-sample-dr-maker-800.webp' | asset_url }}" srcset="{{ 'tcm-photo-sample-dr-maker-480.webp' | asset_url }} 480w, {{ 'tcm-photo-sample-dr-maker-800.webp' | asset_url }} 800w, {{ 'tcm-photo-sample-dr-maker-1200.webp' | asset_url }} 1200w, {{ 'tcm-photo-sample-dr-maker-1600.webp' | asset_url }} 1600w" width="800"/><span class="ph__tag ph__tag--sample">{{ section.settings.t_737154c_5 }}</span>{% else %}<div class="bridge__empty"><img alt="" height="56" loading="lazy" src="{{ 'tcm-logo-norolax-seal.svg' | asset_url }}" width="56"/><span class="mono">{{ section.settings.t_f46bbf6 }}</span></div>{% endif %}</figure><span class="mono">{{ section.settings.t_84f9b63_2 }}</span><p>{{ section.settings.t_b9d3642 }}</p></li>
+<li><figure class="ph">{% if section.settings.doctor_photo_apply != blank %}{%- assign tcm_alt = '' | append: section.settings.opt_doctor_short | append: " pressing a Norolax plaster onto a patient's lower back" -%}{{ section.settings.doctor_photo_apply | image_url: width: 1600 | image_tag: loading: 'lazy', widths: '480, 800, 1200, 1600', sizes: '(min-width: 1024px) 230px, 50vw', alt: tcm_alt }}{% elsif tcm_preview %}<img alt="Sample photo, an AI stand-in for the real doctor: the doctor pressing a herbal plaster onto a patient's lower back in the clinic" data-sample="" decoding="async" height="531" loading="lazy" sizes="(min-width: 1024px) 230px, 50vw" src="{{ 'tcm-photo-sample-dr-apply-800.webp' | asset_url }}" srcset="{{ 'tcm-photo-sample-dr-apply-480.webp' | asset_url }} 480w, {{ 'tcm-photo-sample-dr-apply-800.webp' | asset_url }} 800w, {{ 'tcm-photo-sample-dr-apply-1200.webp' | asset_url }} 1200w, {{ 'tcm-photo-sample-dr-apply-1600.webp' | asset_url }} 1600w" width="800"/><span class="ph__tag ph__tag--sample">{{ section.settings.t_737154c_6 }}</span>{% else %}<div class="bridge__empty"><img alt="" height="56" loading="lazy" src="{{ 'tcm-logo-norolax-seal.svg' | asset_url }}" width="56"/><span class="mono">{{ section.settings.t_b9c9147 }}</span></div>{% endif %}</figure><span class="mono">{{ section.settings.t_1911aa6 }}</span><p>{{ section.settings.t_8f52621 }}</p></li>
 </ol>
       {% endif %}
 
       <div class="turn">
 <h4 class="h3 turn__h">{{ section.settings.t_f64304a }}</h4>
 <div class="turn__cols">
-          {% if tcm_doctor_ok %}
-          <figure class="ph turn__hold">{% if section.settings.doctor_photo_hold != blank %}{%- assign tcm_alt = '' | append: section.settings.opt_doctor_short | append: ' holding up one Norolax plaster' -%}{{ section.settings.doctor_photo_hold | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '480, 800, 1200', sizes: '(min-width: 1024px) 320px, 100vw', alt: tcm_alt }}{% else %}<div class="bridge__empty"><img alt="" height="56" loading="lazy" src="{{ 'tcm-logo-norolax-seal.svg' | asset_url }}" width="56"/><span class="mono">{{ section.settings.t_1cdcfb4 }}</span></div>{% endif %}</figure>
+          {% if tcm_doctor_ok or tcm_preview %}
+          <figure class="ph turn__hold">{% if section.settings.doctor_photo_hold != blank %}{%- assign tcm_alt = '' | append: section.settings.opt_doctor_short | append: ' holding up one Norolax plaster' -%}{{ section.settings.doctor_photo_hold | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '480, 800, 1200', sizes: '(min-width: 1024px) 320px, 100vw', alt: tcm_alt }}{% elsif tcm_preview %}<img alt="Sample photo, an AI stand-in for the real doctor: the doctor in a white coat holding up one Norolax plaster in his consulting room" data-sample="" decoding="async" height="800" loading="lazy" sizes="(min-width: 1024px) 320px, 100vw" src="{{ 'tcm-photo-sample-dr-hold-800.webp' | asset_url }}" srcset="{{ 'tcm-photo-sample-dr-hold-480.webp' | asset_url }} 480w, {{ 'tcm-photo-sample-dr-hold-800.webp' | asset_url }} 800w, {{ 'tcm-photo-sample-dr-hold-1200.webp' | asset_url }} 1200w" width="800"/><span class="ph__tag ph__tag--sample">{{ section.settings.t_737154c_7 }}</span>{% else %}<div class="bridge__empty"><img alt="" height="56" loading="lazy" src="{{ 'tcm-logo-norolax-seal.svg' | asset_url }}" width="56"/><span class="mono">{{ section.settings.t_1cdcfb4 }}</span></div>{% endif %}</figure>
           {% endif %}
           <div class="turn__col">
 <p class="mono turn__k">{{ section.settings.t_29e5e5d }}</p>
@@ -305,7 +314,7 @@
 </div>
 </div>
 
-      {% unless tcm_doctor_ok %}
+      {% unless tcm_doctor_ok or tcm_preview %}
       {% if tcm_founder_ok %}
       <div class="bridge__sign">
 <figure class="bridge__me">
@@ -319,9 +328,9 @@
       {% endif %}
       <p class="bridge__note">{{ section.settings.t_5b2dedb }}</p>
       {% endunless %}
-      {% if tcm_doctor_ok %}
+      {% if tcm_doctor_ok or tcm_preview %}
       <div class="bridge__sign bridge__sign--dr">
-<figure class="ph bridge__me">{% if section.settings.doctor_photo_portrait != blank %}{%- assign tcm_alt = '' | append: section.settings.opt_doctor_name | append: ', ' | append: section.settings.opt_doctor_credential -%}{{ section.settings.doctor_photo_portrait | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '480, 800, 1200', sizes: '(min-width: 768px) 420px, 100vw', alt: tcm_alt }}{% else %}<div class="bridge__empty"><img alt="" height="56" loading="lazy" src="{{ 'tcm-logo-norolax-seal.svg' | asset_url }}" width="56"/><span class="mono">{{ section.settings.t_1fe1385 }}</span></div>{% endif %}</figure>
+<figure class="ph bridge__me">{% if section.settings.doctor_photo_portrait != blank %}{%- assign tcm_alt = '' | append: section.settings.opt_doctor_name | append: ', ' | append: section.settings.opt_doctor_credential -%}{{ section.settings.doctor_photo_portrait | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '480, 800, 1200', sizes: '(min-width: 768px) 420px, 100vw', alt: tcm_alt }}{% elsif tcm_preview %}<img alt="Sample photo, an AI stand-in for the real doctor: the doctor's portrait in the consulting room" data-sample="" decoding="async" height="1067" loading="lazy" sizes="(min-width: 768px) 420px, 100vw" src="{{ 'tcm-photo-sample-dr-portrait-800.webp' | asset_url }}" srcset="{{ 'tcm-photo-sample-dr-portrait-480.webp' | asset_url }} 480w, {{ 'tcm-photo-sample-dr-portrait-800.webp' | asset_url }} 800w, {{ 'tcm-photo-sample-dr-portrait-1200.webp' | asset_url }} 1200w" width="800"/><span class="ph__tag ph__tag--sample">{{ section.settings.t_737154c_8 }}</span>{% else %}<div class="bridge__empty"><img alt="" height="56" loading="lazy" src="{{ 'tcm-logo-norolax-seal.svg' | asset_url }}" width="56"/><span class="mono">{{ section.settings.t_1fe1385 }}</span></div>{% endif %}</figure>
 <div class="bridge__words">
 <blockquote class="bridge__q"><p>"{{ section.settings.opt_doctor_quote }}"</p></blockquote>
 <p class="bridge__by"><b>{{ section.settings.opt_doctor_name }}, {{ section.settings.opt_doctor_credential }}</b><span class="mono">{{ section.settings.t_38aec7f }} {{ section.settings.opt_doctor_licence }}</span><span class="mono">{{ section.settings.opt_doctor_city }}</span></p>
@@ -339,6 +348,13 @@
  "tag": "div",
  "class": "tcm-section",
  "settings": [
+  {
+   "type": "checkbox",
+   "id": "preview_samples",
+   "label": "Preview theme only: show the SAMPLE parts",
+   "default": true,
+   "info": "The SAMPLE doctor, paperwork and frames show while this theme is unpublished, for review. Never on the live theme: they switch off by themselves once it is published."
+  },
   {
    "type": "checkbox",
    "id": "show_doctor",
@@ -1020,6 +1036,12 @@
   },
   {
    "type": "text",
+   "id": "t_737154c",
+   "label": "Sample photo · replace",
+   "default": "Sample photo · replace"
+  },
+  {
+   "type": "text",
    "id": "t_76bb168",
    "label": "Real photo: the doctor with a Miao master",
    "default": "Real photo: the doctor with a Miao master"
@@ -1029,6 +1051,12 @@
    "id": "t_de7b6cc",
    "label": "with a Miao master healer in Guizhou,",
    "default": "with a Miao master healer in Guizhou,"
+  },
+  {
+   "type": "text",
+   "id": "t_737154c_2",
+   "label": "Sample photo · replace",
+   "default": "Sample photo · replace"
   },
   {
    "type": "text",
@@ -1050,6 +1078,12 @@
   },
   {
    "type": "text",
+   "id": "t_737154c_3",
+   "label": "Sample photo · replace",
+   "default": "Sample photo · replace"
+  },
+  {
+   "type": "text",
    "id": "t_e6696ff",
    "label": "Real photo: 02 the question",
    "default": "Real photo: 02 the question"
@@ -1065,6 +1099,12 @@
    "id": "t_87ab2e9",
    "label": "Why did the oldest healers treat an ache from the ou…",
    "default": "Why did the oldest healers treat an ache from the outside, right where it sits?"
+  },
+  {
+   "type": "text",
+   "id": "t_737154c_4",
+   "label": "Sample photo · replace",
+   "default": "Sample photo · replace"
   },
   {
    "type": "text",
@@ -1086,6 +1126,12 @@
   },
   {
    "type": "text",
+   "id": "t_737154c_5",
+   "label": "Sample photo · replace",
+   "default": "Sample photo · replace"
+  },
+  {
+   "type": "text",
    "id": "t_f46bbf6",
    "label": "Real photo: 04 Qiandongnan",
    "default": "Real photo: 04 Qiandongnan"
@@ -1101,6 +1147,12 @@
    "id": "t_b9d3642",
    "label": "With the maker who still keeps the eleven botanicals…",
    "default": "With the maker who still keeps the eleven botanicals whole."
+  },
+  {
+   "type": "text",
+   "id": "t_737154c_6",
+   "label": "Sample photo · replace",
+   "default": "Sample photo · replace"
   },
   {
    "type": "text",
@@ -1125,6 +1177,12 @@
    "id": "t_f64304a",
    "label": "The old way, made new.",
    "default": "The old way, <em>made new.</em>"
+  },
+  {
+   "type": "text",
+   "id": "t_737154c_7",
+   "label": "Sample photo · replace",
+   "default": "Sample photo · replace"
   },
   {
    "type": "text",
@@ -1167,6 +1225,12 @@
    "id": "t_5b2dedb",
    "label": "The journey photos are dramatizations: the founder a…",
    "default": "The journey photos are dramatizations: the founder and the people in the story are played by models. The paintings in this step are illustrations."
+  },
+  {
+   "type": "text",
+   "id": "t_737154c_8",
+   "label": "Sample photo · replace",
+   "default": "Sample photo · replace"
   },
   {
    "type": "text",

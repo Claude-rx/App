@@ -48,6 +48,15 @@
   endif
 -%}
 {%- liquid
+  # SAMPLE parts: preview theme only. theme.role is main on the live theme, so they never show there.
+  assign tcm_preview = false
+  if section.settings.preview_samples
+    if theme.role == 'unpublished' or theme.role == 'development'
+      assign tcm_preview = true
+    endif
+  endif
+-%}
+{%- liquid
   assign tcm_certs_ok = section.settings.show_certificates
   unless request.design_mode
     if section.settings.opt_cert_ndc == blank or section.settings.opt_cert_ndc contains '['
@@ -88,17 +97,17 @@
       {% if section.settings.show_quality_report %}<li class="cert"><p class="mono cert__l">{{ section.settings.t_1847fd0 }}</p><p class="cert__t">{{ section.settings.t_2624ea3 }}</p></li>{% endif %}
       {% if section.settings.show_practitioner %}<li class="cert cert--wide">{{ section.settings.slot_practitioner }}</li>{% endif %}
     </ul>
-    {% if tcm_certs_ok %}<div aria-labelledby="docs-h" class="docs">
+    {% if tcm_certs_ok or tcm_preview %}<div aria-labelledby="docs-h" class="docs">
 <div class="docs__head">
 <p class="eyebrow">{{ section.settings.t_c8e2e62 }}</p>
 <h3 class="h3 docs__h" id="docs-h">{{ section.settings.t_b2a5d48 }}</h3>
 <p class="docs__lede">{{ section.settings.t_fb415b2 }}</p>
 </div>
 <ul class="docs__row">
-<li class="doc"><span aria-hidden="true" class="doc__em"></span><p class="mono doc__k">{{ section.settings.t_0fad0f9 }}</p><p class="doc__t">{{ section.settings.t_b801f07 }}</p><p class="doc__n">{{ section.settings.opt_cert_ndc }}</p></li>
-<li class="doc"><span aria-hidden="true" class="doc__em"></span><p class="mono doc__k">{{ section.settings.t_f6499e4 }}</p><p class="doc__t">{{ section.settings.t_9397da2 }}</p><p class="doc__n">{{ section.settings.opt_cert_fei }}</p><p class="doc__s">{{ section.settings.opt_cert_facility }}</p></li>
-<li class="doc"><span aria-hidden="true" class="doc__em"></span><p class="mono doc__k">{{ section.settings.t_d810f6f }}</p><p class="doc__t">{{ section.settings.t_3585014 }}</p><p class="doc__n">{{ section.settings.opt_cert_gmp }}</p></li>
-<li class="doc"><span aria-hidden="true" class="doc__em"></span><p class="mono doc__k">{{ section.settings.t_119721d }}</p><p class="doc__t">{{ section.settings.t_642e6f8 }}</p><p class="doc__n">{{ section.settings.opt_cert_lab }}</p><p class="doc__s">{{ section.settings.opt_cert_report }}</p></li>
+<li class="doc">{% if tcm_preview %}<span aria-hidden="true" class="doc__stamp">{{ section.settings.t_58fabfa }}</span>{% endif %}<span aria-hidden="true" class="doc__em"></span><p class="mono doc__k">{{ section.settings.t_0fad0f9 }}</p><p class="doc__t">{{ section.settings.t_b801f07 }}</p><p class="doc__n">{{ section.settings.opt_cert_ndc }}</p></li>
+<li class="doc">{% if tcm_preview %}<span aria-hidden="true" class="doc__stamp">{{ section.settings.t_58fabfa_2 }}</span>{% endif %}<span aria-hidden="true" class="doc__em"></span><p class="mono doc__k">{{ section.settings.t_f6499e4 }}</p><p class="doc__t">{{ section.settings.t_9397da2 }}</p><p class="doc__n">{{ section.settings.opt_cert_fei }}</p><p class="doc__s">{{ section.settings.opt_cert_facility }}</p></li>
+<li class="doc">{% if tcm_preview %}<span aria-hidden="true" class="doc__stamp">{{ section.settings.t_58fabfa_3 }}</span>{% endif %}<span aria-hidden="true" class="doc__em"></span><p class="mono doc__k">{{ section.settings.t_d810f6f }}</p><p class="doc__t">{{ section.settings.t_3585014 }}</p><p class="doc__n">{{ section.settings.opt_cert_gmp }}</p></li>
+<li class="doc">{% if tcm_preview %}<span aria-hidden="true" class="doc__stamp">{{ section.settings.t_58fabfa_4 }}</span>{% endif %}<span aria-hidden="true" class="doc__em"></span><p class="mono doc__k">{{ section.settings.t_119721d }}</p><p class="doc__t">{{ section.settings.t_642e6f8 }}</p><p class="doc__n">{{ section.settings.opt_cert_lab }}</p><p class="doc__s">{{ section.settings.opt_cert_report }}</p></li>
 </ul>
 <p class="docs__fine">{{ section.settings.t_e2f157c }}</p>
 </div>{% endif %}
@@ -111,6 +120,13 @@
  "tag": "div",
  "class": "tcm-section",
  "settings": [
+  {
+   "type": "checkbox",
+   "id": "preview_samples",
+   "label": "Preview theme only: show the SAMPLE parts",
+   "default": true,
+   "info": "The SAMPLE doctor, paperwork and frames show while this theme is unpublished, for review. Never on the live theme: they switch off by themselves once it is published."
+  },
   {
    "type": "checkbox",
    "id": "show_fda_listing",
@@ -327,6 +343,12 @@
   },
   {
    "type": "text",
+   "id": "t_58fabfa",
+   "label": "Sample",
+   "default": "Sample"
+  },
+  {
+   "type": "text",
    "id": "t_0fad0f9",
    "label": "US FDA · DRUG LISTING",
    "default": "US FDA · DRUG LISTING"
@@ -336,6 +358,12 @@
    "id": "t_b801f07",
    "label": "Listed as an over-the-counter drug",
    "default": "Listed as an over-the-counter drug"
+  },
+  {
+   "type": "text",
+   "id": "t_58fabfa_2",
+   "label": "Sample",
+   "default": "Sample"
   },
   {
    "type": "text",
@@ -351,6 +379,12 @@
   },
   {
    "type": "text",
+   "id": "t_58fabfa_3",
+   "label": "Sample",
+   "default": "Sample"
+  },
+  {
+   "type": "text",
    "id": "t_d810f6f",
    "label": "GMP · MANUFACTURING",
    "default": "GMP · MANUFACTURING"
@@ -360,6 +394,12 @@
    "id": "t_3585014",
    "label": "Made under Good Manufacturing Practice",
    "default": "Made under Good Manufacturing Practice"
+  },
+  {
+   "type": "text",
+   "id": "t_58fabfa_4",
+   "label": "Sample",
+   "default": "Sample"
   },
   {
    "type": "text",

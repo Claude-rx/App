@@ -245,6 +245,7 @@
     if (strip) {                                                  // keep the chosen thumb in view: the strip scrolls, never the page
       var r = t.getBoundingClientRect(), sr = strip.getBoundingClientRect();
       if (r.left < sr.left || r.right > sr.right) strip.scrollBy({ left: r.left - sr.left - (sr.width - r.width) / 2, behavior: reduce ? 'auto' : 'smooth' });
+      if (r.top < sr.top || r.bottom > sr.bottom) strip.scrollBy({ top: r.top - sr.top - (sr.height - r.height) / 2, behavior: reduce ? 'auto' : 'smooth' });   // the desktop rail scrolls down
     }
   };
   var go = function (d) { if (thumbs.length > 1) show(thumbs[(at() + d + thumbs.length) % thumbs.length]); };

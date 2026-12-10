@@ -50,6 +50,10 @@ Image alt: The Norolax plaster in action: peel the liner, press it on over the a
 **苗医** · 3,000 years of Miao medicine
 Image chip (mono): PEEL · PRESS · WEAR UP TO 24 HOURS
 - Thumbnail: In action: peel, press, wear · main image alt: The Norolax plaster in action: peel the liner, press it on over the ache, wear it up to 24 hours
+
+> *shown only when toggle `sample` is on (now off):*
+> - Thumbnail: Sample photo: the doctor holding the plaster [labelled Sample] · main image alt: Sample photo, an AI stand-in for the real doctor: the doctor in a white coat holding up one Norolax plaster
+
 - Thumbnail: Slide: the plaster, explained · main image alt: THE PLASTER One thick herbal layer, worn right on the ache. Eleven Miao botanicals, kept whole. Cool first, then a gentle warmth. 17 × 25 cm, the whole lower back. Worn up to 24 hours, day and night.
 - Thumbnail: Slide: the 24-hour herb layer · main image alt: THE 24-HOUR HERB LAYER Wear it all day. Sleep in it. On the spot, not through your stomach. Up to 24 hours, day and night. 17 × 25 cm, the whole lower back. All eleven botanicals, printed on the box. The 90-Night Promise: judge it on your own back for 90 nights, or your money back.
 - Thumbnail: Slide: the history of Miao medicine · main image alt: THE HISTORY · 苗医 Older than any pill in your cabinet. Miao medicine is believed to reach back at least 3,000 years. 外治 Aches treated from the outside, right on the spot. 祖传 Never written down. Handed down, master to apprentice. 2008 Miao bone-injury medicine from Leishan County joins China's national heritage list.
@@ -64,9 +68,8 @@ Image chip (mono): PEEL · PRESS · WEAR UP TO 24 HOURS
 - Thumbnail: The herbal layer, close up · main image alt: Close up: the liner peeled back from the indigo cloth to show the thick herbal layer
 - Thumbnail: Model wearing the neck or knee plaster [labelled Model] · main image alt: Model wearing the neck or knee plaster at the base of her neck
 - Thumbnail: Model wearing the smaller plaster on the knee [labelled Model] · main image alt: Model wearing the neck or knee plaster on the knee, in a garden
-
-> *shown only when toggle `sample` is on (now off):*
-> - Thumbnail: Sample photo: the doctor holding the plaster [labelled Sample] · main image alt: Sample photo, an AI stand-in for the real doctor: the doctor in a white coat holding up one Norolax plaster
+- Thumbnail: Model pressing the plaster on under her scrubs [labelled Model] · main image alt: Model in navy scrubs in a staff locker room, pressing the lower back plaster on before a shift
+- Thumbnail: Model couple: he presses the plaster onto her back [labelled Model] · main image alt: Model couple in a kitchen: he smooths the lower back plaster onto her back, both smiling
 
 ---
 
@@ -421,6 +424,23 @@ Image alt: Model at dawn, sitting on the edge of her bed with one hand on her lo
 Caption: BEFORE · 6:30 · First steps of the day, holding your back.
 Image alt: The same model later that day, kneeling in her vegetable garden with a basket of tomatoes, smiling [labelled Model]
 Caption: WITH NOROLAX · 16:00 · A plaster on since the morning. Back in the garden.
+H3: **Five more ordinary days.**
+- BEFORE · 9:40 · Two hours into the workday. · WITH NOROLAX · 15:10 · On under the sweater since breakfast. Up to the top shelf.
+  - Image alt: Model at a home desk, one hand pressed to her lower back [labelled Model]
+  - Image alt: The same model that afternoon, reaching up to a high shelf, a lower back plaster showing under her sweater [labelled Model]
+- BEFORE · 7:15 · The toolbox off the truck. · WITH NOROLAX · 18:30 · Worn under the work shirt all shift. Sitting down at the end of it.
+  - Image alt: Model bending to lift a toolbox off a pickup truck, one hand on his lower back [labelled Model]
+  - Image alt: The same model that evening, sitting on the tailgate with a bottle of water, a lower back plaster showing under his shirt [labelled Model]
+- BEFORE · 10:00 · She wants to be picked up. · WITH NOROLAX · 17:00 · A plaster on since lunch. Picked up.
+  - Image alt: Model, a grandmother, bending toward her toddler granddaughter with a hand on her lower back [labelled Model]
+  - Image alt: The same model that afternoon in the garden, holding her granddaughter on her hip, both laughing [labelled Model]
+- BEFORE · 8:05 · Out of the car after the commute. · WITH NOROLAX · 19:20 · On since the drive in. Catch in the yard.
+  - Image alt: Model getting out of his car, a hand on his lower back [labelled Model]
+  - Image alt: The same model that evening, throwing a ball to his son in the backyard [labelled Model]
+- BEFORE · 2:30 · Awake again. No position works. · WITH NOROLAX · 2:30 · Worn to bed. A different 2:30.
+  - Image alt: Model awake in bed at night, a hand on her lower back [labelled Model]
+  - Image alt: The same model on another night, asleep on her side, a lower back plaster showing [labelled Model]
+
 Illustrative scenes with models, not customer results. Relief is temporary and results vary.
 
 > *shown only when toggle `real_before_after` is on (now off):* an empty slot, filled only with real content.
@@ -488,6 +508,18 @@ H2: **Peel. Press. *Wear it through your day.***
   - Image alt: Model reaching for a kitchen shelf, the Norolax plaster on her lower back [labelled Model]
 
 **Never here:** on broken, irritated or numb skin, on the face, near the eyes, or under a heating pad.
+
+H3: **One plaster, under whatever you wear.**
+- 6:45 · BEFORE THE SHIFT · On under the scrubs.
+  - Image alt: Model in navy scrubs in a staff locker room, pressing a lower back plaster on [labelled Model]
+- 11:00 · AT THE DESK · The neck shape, under a loose collar.
+  - Image alt: Model at a cafe table with a laptop, the neck plaster worn at the base of her neck [labelled Model]
+- 13:00 · A FRESH ONE · Peel, press, back to lunch.
+  - Image alt: Model at a kitchen table peeling the liner off a lower back plaster [labelled Model]
+- 19:00 · A HELPING HAND · Someone to press it on.
+  - Image alt: Model couple in a kitchen: he smooths a lower back plaster onto her back, both smiling [labelled Model]
+- 21:00 · FEET UP · Still on, under the cardigan.
+  - Image alt: Model resting in a rocking chair on a porch in the evening light, at ease [labelled Model]
 
 H3: **Two shapes, the same herbal layer**
 Image alt: Model wearing the lower back plaster [labelled Model]
@@ -606,6 +638,12 @@ Mono: SMALL BATCHES FROM GUIZHOU · 黔东南
 > > [number] verified reviews, every star level shown
 > >
 > > Sample layout: every [bracket] becomes a real, verified review with the buyer’s own photo, from the review app. Reviews of another listing never appear here as Norolax reviews.
+> >
+> > *shown only when toggle `sample` is on (now off):*
+> > H3: **In their own words, on video**
+> > - [0:45] · [Their first night: where it ached, where they put it, how it felt by morning] · [First name, last initial] · [Age · City, State] · [Verified buyer · filmed with written consent] · [Patch: Lower back]
+> > - [1:10] · [What they had tried before, and how this compared for them] · [First name, last initial] · [Age · City, State] · [Verified buyer · filmed with written consent] · [Patch: Lower back]
+> > - [0:50] · [A week of wearing it at work, in their own words] · [First name, last initial] · [Age · City, State] · [Verified buyer · filmed with written consent] · [Patch: Neck or knee]
 > >
 > - *shown only when toggle `sample` is on (now off):* [rating] · [Their headline, in their own words] · [What the first night was like: where it ached, where they put it, how long they wore it.] · [First name, last initial] · [City, State] · [Verified buyer] · [Patch: Lower back] · [Date]
 >   - Image alt: Sample photo slot: the buyer's own photo goes here [labelled Sample photo]

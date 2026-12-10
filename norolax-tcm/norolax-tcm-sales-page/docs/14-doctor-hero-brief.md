@@ -15,6 +15,9 @@ live. Part C is the sample persona, which is never published.
 **See it.** `npm run build:preview-doctor` writes `site/preview-doctor.html` (the whole page, with the doctor's
 chapter in step 8f). Screenshots, local only (`shots/` is not committed): `shots/handback/8f-doctor-sample-1440.jpg`
 and `-390.jpg`. The same preview, with this brief as a page, is in the private review artifact listed in the hand-back.
+**On the store (v7, 10 Dec 2026):** the unpublished preview theme shows the SAMPLE doctor too, in 8f and as frame 2 of
+the gallery, while "Preview theme only: show the SAMPLE parts" is ticked. The live theme never shows him until he is
+real: the preview mode reads `theme.role` and switches off by itself when the theme is published.
 
 ---
 
@@ -373,8 +376,8 @@ padding.
 | Sample photos | `assets/photo/src/sample-dr-*.jpg` (8), `assets/web/photo/sample-dr-*.webp`, `assets/photo/photos.json` (kind `sample`) |
 | Review build | `npm run build:preview-doctor` → `site/preview-doctor.html` (not committed) |
 | Prototype tests | `tools/test_page.mjs`: the live page keeps the founder and has no doctor; the sample build shows the doctor's chapter in order, every sample photo tagged "Sample photo · replace"; with real facts and photos no sample, no bracket and no tag is left |
-| Shopify port | `tools/port_shopify.py`: the facts become settings, the photos eight image pickers, and the sample photos are **never ported** (an empty slot becomes a card); a Liquid guard (`tcm_doctor_ok`) checks the switch, every field for brackets and all eight photos |
-| Shopify tests | `tools/test_shopify.mjs`: the guard (off by default, off with any bracket or any photo missing, on in the theme editor), no sample file or "SAMPLE" in the theme, eight editor slots, the real render (alt text, order, no horizontal scroll) |
+| Shopify port | `tools/port_shopify.py`: the facts become settings, the photos eight image pickers; a Liquid guard (`tcm_doctor_ok`) checks the switch, every field for brackets and all eight photos. Since v7 the stamped sample photos are theme assets that render **only on an unpublished or development theme** with "Preview theme only: show the SAMPLE parts" ticked (`tcm_preview`); an empty slot otherwise stays a card |
+| Shopify tests | `tools/test_shopify.mjs`: the guard (off by default, off with any bracket or any photo missing, on in the theme editor); on the live theme (role main) no SAMPLE part in six render modes; on a preview theme the doctor and his eight stand-ins in 8f and frame 2 of the gallery; eight editor slots on the live theme; the real render (alt text, order, no horizontal scroll) |
 
 ---
 

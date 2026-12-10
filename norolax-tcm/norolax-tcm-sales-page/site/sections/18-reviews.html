@@ -1,6 +1,7 @@
 <!-- 18 · Customer reviews with images. REAL ONLY: the build skips this file while toggles.reviews_wall is false.
-     v6: the sample cards (toggles.sample, review builds only, never ported) show the layout with product-only photos and every
-     name, rating and word in [brackets]. -->
+     v6: the sample cards (toggles.sample, review builds only; on Shopify the unpublished preview theme only) show the layout
+     with product-only photos and every name, rating and word in [brackets]. v7 adds three video slots for real buyers' own
+     videos (docs/15: how to collect them, with written consent). -->
 <section class="band reviews" data-section="18-reviews" id="reviews">
   <div class="wrap">
     <div class="mf-title">
@@ -17,6 +18,35 @@
       <ul class="revs__bars" aria-hidden="true"><li><span>5</span><i></i><b>[n]</b></li><li><span>4</span><i></i><b>[n]</b></li><li><span>3</span><i></i><b>[n]</b></li><li><span>2</span><i></i><b>[n]</b></li><li><span>1</span><i></i><b>[n]</b></li></ul>
     </div>
     <p class="revs__note">Sample layout: every [bracket] becomes a real, verified review with the buyer’s own photo, from the review app. Reviews of another listing never appear here as Norolax reviews.</p></template>
+    <template data-toggle="sample"><div class="vids">
+      <h3 class="h3 vids__h">In their own words, on video</h3>
+      <ul class="vids__list" role="list">
+        <li class="vid"><span class="rev__stamp" aria-hidden="true">Sample</span>
+          <div class="vid__frame" role="img" aria-label="Sample video slot: a verified buyer's own video goes here"><span class="vid__play" aria-hidden="true"></span><span class="mono vid__len">[0:45]</span></div>
+          <div class="vid__body">
+            <p class="vid__t">[Their first night: where it ached, where they put it, how it felt by morning]</p>
+            <p class="rev__by"><span class="rev__name">[First name, last initial]</span> <span class="rev__where">[Age · City, State]</span></p>
+            <p class="rev__meta"><span class="rev__ver">[Verified buyer · filmed with written consent]</span> <span>[Patch: Lower back]</span></p>
+          </div>
+        </li>
+        <li class="vid"><span class="rev__stamp" aria-hidden="true">Sample</span>
+          <div class="vid__frame" role="img" aria-label="Sample video slot: a verified buyer's own video goes here"><span class="vid__play" aria-hidden="true"></span><span class="mono vid__len">[1:10]</span></div>
+          <div class="vid__body">
+            <p class="vid__t">[What they had tried before, and how this compared for them]</p>
+            <p class="rev__by"><span class="rev__name">[First name, last initial]</span> <span class="rev__where">[Age · City, State]</span></p>
+            <p class="rev__meta"><span class="rev__ver">[Verified buyer · filmed with written consent]</span> <span>[Patch: Lower back]</span></p>
+          </div>
+        </li>
+        <li class="vid"><span class="rev__stamp" aria-hidden="true">Sample</span>
+          <div class="vid__frame" role="img" aria-label="Sample video slot: a verified buyer's own video goes here"><span class="vid__play" aria-hidden="true"></span><span class="mono vid__len">[0:50]</span></div>
+          <div class="vid__body">
+            <p class="vid__t">[A week of wearing it at work, in their own words]</p>
+            <p class="rev__by"><span class="rev__name">[First name, last initial]</span> <span class="rev__where">[Age · City, State]</span></p>
+            <p class="rev__meta"><span class="rev__ver">[Verified buyer · filmed with written consent]</span> <span>[Patch: Neck or knee]</span></p>
+          </div>
+        </li>
+      </ul>
+    </div></template>
     <ul class="revs" id="reviews-list">
       <!-- Real reviews only, rendered by the review app (Judge.me, Okendo) or from a verified export. Never sample text. -->
       <template data-toggle="sample">

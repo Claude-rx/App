@@ -21,7 +21,11 @@
 //              real photo is chosen; the theme editor shows it as soon as it is switched on.
 //   Doctor     8f's doctor version (docs/14) stays off the storefront until show_doctor is on AND every doctor fact is
 //              filled in without [brackets] AND all eight real photos are chosen; the founder's story shows until then.
-//              No SAMPLE stand-in reaches the theme; the editor shows eight empty photo slots.
+//              The editor shows eight empty photo slots on the live theme.
+//   Preview    the SAMPLE parts (the doctor's AI stand-ins, frame 2 of the gallery, the paperwork stamps, the review
+//              cards) render only while theme.role is unpublished or development AND preview_samples is ticked; on
+//              the live theme (role main) not one of them renders, whatever else is switched on. Step 18 renders
+//              nothing on the live theme until show_reviews_wall is ticked; real reviews come from a review app block.
 //   Media      the kit photos lead until the setting asks for product images; then the product's images show, and
 //              any image whose alt text says Model carries the Model tag.
 //   Payment    step 5 shows the store's own enabled payment icons (shop.enabled_payment_types), one per method.
@@ -143,6 +147,7 @@ test('schema: every section schema is valid for Shopify', () => {
     };
     check(s.settings, f);
     for (const b of s.blocks || []) {
+      if (b.type === '@app') { if (Object.keys(b).length !== 1) problems.push(`${f}: an @app block takes no name or settings`); continue; }   // an app's own block
       if (!b.name || b.name.length > 25) problems.push(`${f} block ${b.type}: name over 25 characters`);
       check(b.settings, `${f} block ${b.type}`);
     }
@@ -170,11 +175,16 @@ test('schema: a copy line\'s id comes from its own text, so a re-port never move
   assert.deepEqual(problems, []);
 });
 
-test('template: docs/02 order, tcm layout, step 18 hidden, only known settings and blocks', () => {
+test('template: docs/02 order, tcm layout, step 18 guarded, only known settings and blocks', () => {
   assert.equal(template.layout, 'tcm');
   assert.deepEqual(template.order, ORDER);
   assert.ok(template.order.length <= 25, 'more than 25 sections');
-  assert.equal(!!template.sections.reviews.disabled, !CFG.toggles.reviews_wall, 'step 18 must stay hidden until real reviews exist');
+  // step 18 guards itself (show_reviews_wall, or the SAMPLE preview), so the template keeps it enabled
+  const rv = fs.readFileSync(path.join(SHOP, 'sections', 'tcm-18-reviews.liquid'), 'utf8').replace(SCHEMA_RE, '');
+  assert.match(rv, /\{%- if section\.settings\.show_reviews_wall or tcm_preview -%\}\n[\s\S]*<section class="band reviews"[\s\S]*<\/section>\s*\{%- endif -%\}\s*$/, 'step 18 is not wrapped in its guard');
+  const rs = schemaOf('tcm-18-reviews.liquid');
+  assert.equal(rs.settings.find(x => x.id === 'show_reviews_wall')?.default, !!CFG.toggles.reviews_wall, 'show_reviews_wall must follow config (off until real reviews)');
+  assert.ok((rs.blocks || []).some(b => b.type === '@app'), 'step 18 takes no review app block');
   for (const [key, entry] of Object.entries(template.sections)) {
     const schema = schemaOf(`${entry.type}.liquid`);
     const known = new Set((schema.settings || []).map(s => s.id));
@@ -215,7 +225,7 @@ test('copy: every schema default is compliant (banned words, no em or en dashes)
   const bad = [];
   for (const f of sectionFiles) {
     const s = schemaOf(f);
-    const all = [...(s.settings || []), ...(s.blocks || []).flatMap(b => b.settings)];
+    const all = [...(s.settings || []), ...(s.blocks || []).flatMap(b => b.settings || [])];
     for (const st of all) {
       if (typeof st.default !== 'string') continue;
       const text = st.default.replace(/<[^>]+>/g, ' ');
@@ -483,15 +493,42 @@ test("doctor: the founder's story stays on the storefront until the doctor is re
   }
 });
 
-test('doctor: no SAMPLE stand-in ever reaches the theme; the editor shows empty photo slots instead', () => {
-  const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.name === '_preview' ? [] : e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]);
-  const files = walk(SHOP);
-  assert.deepEqual(files.filter(f => /sample/i.test(path.basename(f))), [], 'a sample file is in the theme');
-  for (const f of files.filter(f => /\.(liquid|json|js|css)$/.test(f))) {
-    const t = fs.readFileSync(f, 'utf8');
-    assert.ok(!/sample-dr|Sample photo|AI stand-in/i.test(t), `${path.relative(SHOP, f)} carries the doctor sample`);
-    if (!f.endsWith('.css')) assert.ok(!/data-sample|ph__tag--sample/.test(t), `${path.relative(SHOP, f)} carries a sample hook`);
+const SAMPLE_RE = /sample|AI stand-in|data-sample|rev__stamp|doc__stamp|gal__sample/i;
+const readPreview = f => fs.readFileSync(path.join(SHOP, '_preview', f), 'utf8');
+test('preview: on the live theme no SAMPLE part renders, whatever is switched on; only a preview theme with the box ticked shows them', () => {
+  // the live theme (role main), in every mode the tests use: not one SAMPLE word, stamp, stand-in or frame
+  for (const [out, flags] of [['live-default.html', []], ['live-toggles.html', ['--toggles-on']], ['live-doctor.html', ['--doctor']],
+    ['live-editor.html', ['--toggles-on', '--design-mode']], ['live-doctor-editor.html', ['--doctor', '--design-mode']], ['live-media.html', ['--media']]]) {
+    render(out, ...flags);
+    const h = readPreview(out).replace(/\[[^\]]*\]/g, '');   // the editor shows [bracketed] facts to fill in; those are not SAMPLE parts
+    assert.ok(!SAMPLE_RE.test(h), `${out}: a SAMPLE part renders on the live theme (${(h.match(SAMPLE_RE) || [])[0]})`);
+    assert.ok(!/Liquid error/i.test(h), `${out}: Liquid error`);
   }
+  // a preview theme with the box unticked: the same
+  render('preview-off.html', '--role', 'unpublished', '--no-preview');
+  assert.ok(!SAMPLE_RE.test(readPreview('preview-off.html')), 'a SAMPLE part renders with preview_samples unticked');
+  // a preview theme (unpublished or development): the doctor's stand-ins in 8f, frame 2 of the gallery, the stamped paperwork and review cards
+  for (const role of ['unpublished', 'development']) {
+    render(`preview-${role}.html`, '--role', role);
+    const h = readPreview(`preview-${role}.html`);
+    const dr = founderOf(h);
+    assert.ok(/id="doctor"/.test(dr), `${role}: the SAMPLE doctor does not show in 8f`);
+    for (const k of ['master', 'clinic', 'study', 'journey', 'maker', 'apply', 'hold', 'portrait']) assert.ok(dr.includes(`tcm-photo-sample-dr-${k}-`), `${role}: stand-in ${k} missing in 8f`);
+    assert.ok(!/bridge__empty/.test(dr), `${role}: an empty slot shows beside the stand-ins`);
+    assert.match(h, /class="docs"[\s\S]*doc__stamp/, `${role}: the stamped paperwork does not show`);
+    assert.match(h, /id="reviews"[\s\S]*rev__stamp/, `${role}: the SAMPLE review cards do not show`);
+    assert.ok(!/Liquid error/i.test(h), `${role}: Liquid error`);
+  }
+  // in the files: every section that reads tcm_preview carries the switch, and decides it from theme.role
+  for (const f of sectionFiles) {
+    const t = fs.readFileSync(path.join(SHOP, 'sections', f), 'utf8');
+    if (!/tcm_preview/.test(t)) continue;
+    assert.ok(schemaOf(f).settings.some(x => x.id === 'preview_samples' && x.default === true), `${f}: reads tcm_preview without the preview_samples setting`);
+    assert.match(t, /if theme\.role == 'unpublished' or theme\.role == 'development'/, `${f}: tcm_preview not decided from theme.role`);
+  }
+});
+
+test('doctor: the editor on the live theme shows eight empty photo slots, never a stand-in', () => {
   render('doctor-editor.html', '--doctor', '--design-mode');
   const ed = founderOf(fs.readFileSync(path.join(SHOP, '_preview', 'doctor-editor.html'), 'utf8'));
   assert.ok(/id="doctor"/.test(ed), 'the theme editor did not show the doctor version with the switch on');
@@ -556,8 +593,8 @@ test('media: product photos stay out of the gallery until the setting asks for t
   const p = await open('shopify/_preview/images.html', 390, 844);
   assert.match(await p.$eval('#gal-img', i => i.getAttribute('src')), /tcm-photo-nx-use-peel-1200\.webp$/);
   const thumbs = await p.$$eval('.gal__thumb', t => t.map(b => [b.dataset.model === '1', !!b.querySelector('.gal__tag')]));
-  assert.deepEqual(thumbs, [...Array(9).fill([false, false]), [true, true], [true, true]],
-    'in action, six story slides, the still life and the close up, then the two of people tagged Model');
+  assert.deepEqual(thumbs, [...Array(9).fill([false, false]), ...Array(4).fill([true, true])],
+    'in action, six story slides, the still life and the close up, then the four of people tagged Model');
   // peel, press, wear: the two frames are theme assets behind data-src, each tagged Model
   const anim = await p.evaluate(() => ({
     on: document.querySelector('.gal__main').classList.contains('is-anim'),
@@ -571,7 +608,7 @@ test('media: product photos stay out of the gallery until the setting asks for t
   await close(p);
 });
 
-test('gallery: the story slides are theme assets; the offer slide shows only while the store sells its packs at its prices; no SAMPLE frame', async () => {
+test('gallery: the story slides are theme assets; the offer slide shows only while the store sells its packs at its prices; SAMPLE frames on a preview theme only', async () => {
   const SLIDES = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets', 'photo', 'slides.json'), 'utf8')).slides;
   const live = SLIDES.filter(x => !x.sample).map(x => x.id);
   const frames = p => p.$$eval('.gal__thumb', t => t.map(b => ({ src: b.dataset.src, alt: b.dataset.alt, slide: b.dataset.slide === '1' })));
@@ -604,15 +641,28 @@ test('gallery: the story slides are theme assets; the offer slide shows only whi
   const snip = fs.readFileSync(path.join(SHOP, 'snippets', 'tcm-gallery.liquid'), 'utf8');
   assert.match(snip, /\{%- if tcm_offer_slide_ok -%\}<button[^>]*tcm-photo-sl-offer-1200/);
   for (const pk of CFG.offer.packs) assert.ok(snip.includes(`v.metafields.norolax.deal.value == '${pk.deal}'`), `the guard does not check "${pk.deal}"`);
-  for (const file of walk(SHOP).filter(x => !x.includes('_preview') && !x.endsWith('.css') && !x.endsWith('.webp'))) {   // the CSS may style a sample; it never shows one
+  const unguarded = snip.replace(/\{%- if tcm_preview -%\}[\s\S]*?\{%- endif -%\}/g, '');
+  assert.ok(!/sl-reviews|sample-dr-hold|data-sample|gal__sample/.test(unguarded), 'a SAMPLE frame in the gallery outside {%- if tcm_preview -%}');
+  for (const file of walk(SHOP).filter(x => !x.includes('_preview') && !/\.(css|webp|liquid)$/.test(x))) {   // nor in the scripts or the template
     const t = fs.readFileSync(file, 'utf8');
-    assert.ok(!/sl-reviews|sample-dr-hold|data-sample|gal__sample"/.test(t), `${path.relative(SHOP, file)} carries a SAMPLE frame`);
+    assert.ok(!/sl-reviews|sample-dr-hold|gal__sample"/.test(t), `${path.relative(SHOP, file)} carries a SAMPLE frame`);
   }
+  // a preview theme: the doctor holding the plaster is frame 2, the reviews slide sits before the offer, each stamped SAMPLE
+  render('gallery-preview.html', '--role', 'unpublished');
+  const pv = await open('shopify/_preview/gallery-preview.html', 1440, 900);
+  const pf = await pv.$$eval('.gal__thumb', t => t.map(b => (b.dataset.src.match(/tcm-photo-([a-z0-9-]+?)-\d+\.webp/) || [])[1]));
+  assert.equal(pf[1], 'sample-dr-hold', `frame 2 is not the SAMPLE doctor: ${pf.join(', ')}`);
+  assert.ok(pf.indexOf('sl-reviews') > 0 && pf.indexOf('sl-reviews') < pf.indexOf('sl-offer'), `the reviews slide is not before the offer: ${pf.join(', ')}`);
+  await pv.click('.gal__thumb:nth-child(2)');
+  assert.ok(await pv.$eval('.gal__main', m => m.classList.contains('is-sample') && !!m.querySelector('.gal__sample')), 'frame 2 shows without its SAMPLE stamp');
+  assert.deepEqual(pv.errors, []);
+  assert.deepEqual(pv.failed, []);
+  await close(pv);
   // the editor: one alt text per frame, the slides' as a text area (every word on the slide)
   const schema = JSON.parse(fs.readFileSync(path.join(SHOP, 'sections', 'tcm-01-05-first-screen.liquid'), 'utf8').match(/\{% schema %\}([\s\S]*?)\{% endschema %\}/)[1]);
   const alts = schema.settings.filter(x => /^gallery_alt_\d+$/.test(x.id));
-  assert.equal(alts.length, 11);
-  assert.deepEqual(alts.map(x => x.type), ['text', ...Array(6).fill('textarea'), ...Array(4).fill('text')]);
+  assert.equal(alts.length, 13);
+  assert.deepEqual(alts.map(x => x.type), ['text', ...Array(6).fill('textarea'), ...Array(6).fill('text')]);
   assert.match(alts[6].info, /shows only while the product sells/);
 });
 

@@ -604,6 +604,134 @@
         "1200": 84,
         "1600": 82
       }
+    },
+    {
+      "name": "nx-ba-desk-before",
+      "file": "nx-ba-desk-before.jpg",
+      "person": true,
+      "kind": "dramatization",
+      "shows": "Model working at a home desk, wincing, one hand pressed to her lower back",
+      "made": "Kie.ai GPT Image 2.5, 10 Dec 2026 (v7); every person is a model, never a customer"
+    },
+    {
+      "name": "nx-ba-desk-after",
+      "file": "nx-ba-desk-after.jpg",
+      "person": true,
+      "kind": "dramatization",
+      "shows": "The same model later, reaching up to a high bookshelf, a lower back plaster showing under her sweater",
+      "made": "Kie.ai GPT Image 2.5, 10 Dec 2026 (v7); every person is a model, never a customer"
+    },
+    {
+      "name": "nx-ba-lift-before",
+      "file": "nx-ba-lift-before.jpg",
+      "person": true,
+      "kind": "dramatization",
+      "shows": "Model bending to lift a toolbox off a pickup truck, one hand on his lower back",
+      "made": "Kie.ai GPT Image 2.5, 10 Dec 2026 (v7); every person is a model, never a customer"
+    },
+    {
+      "name": "nx-ba-lift-after",
+      "file": "nx-ba-lift-after.jpg",
+      "person": true,
+      "kind": "dramatization",
+      "shows": "The same model at the end of the day, sitting on the tailgate drinking water, a lower back plaster showing under his shirt",
+      "made": "Kie.ai GPT Image 2.5, 10 Dec 2026 (v7); every person is a model, never a customer"
+    },
+    {
+      "name": "nx-ba-grandkid-before",
+      "file": "nx-ba-grandkid-before.jpg",
+      "person": true,
+      "kind": "dramatization",
+      "shows": "Model, a grandmother, bending toward her toddler granddaughter with a hand on her lower back",
+      "made": "Kie.ai GPT Image 2.5, 10 Dec 2026 (v7); every person is a model, never a customer"
+    },
+    {
+      "name": "nx-ba-grandkid-after",
+      "file": "nx-ba-grandkid-after.jpg",
+      "person": true,
+      "kind": "dramatization",
+      "shows": "The same model in the garden, holding her granddaughter on her hip, both laughing",
+      "made": "Kie.ai GPT Image 2.5, 10 Dec 2026 (v7); every person is a model, never a customer"
+    },
+    {
+      "name": "nx-ba-drive-before",
+      "file": "nx-ba-drive-before.jpg",
+      "person": true,
+      "kind": "dramatization",
+      "shows": "Model getting out of his car in a parking lot, a hand on his lower back",
+      "made": "Kie.ai GPT Image 2.5, 10 Dec 2026 (v7); every person is a model, never a customer"
+    },
+    {
+      "name": "nx-ba-drive-after",
+      "file": "nx-ba-drive-after.jpg",
+      "person": true,
+      "kind": "dramatization",
+      "shows": "The same model in the backyard at golden hour, throwing a baseball to his son",
+      "made": "Kie.ai GPT Image 2.5, 10 Dec 2026 (v7); every person is a model, never a customer"
+    },
+    {
+      "name": "nx-ba-night-before",
+      "file": "nx-ba-night-before.jpg",
+      "person": true,
+      "kind": "dramatization",
+      "shows": "Model awake in bed at night, a hand on her lower back",
+      "made": "Kie.ai GPT Image 2.5, 10 Dec 2026 (v7); every person is a model, never a customer"
+    },
+    {
+      "name": "nx-ba-night-after",
+      "file": "nx-ba-night-after.jpg",
+      "person": true,
+      "kind": "dramatization",
+      "shows": "The same model asleep on her side the same night, a lower back plaster showing",
+      "made": "Kie.ai GPT Image 2.5, 10 Dec 2026 (v7); every person is a model, never a customer"
+    },
+    {
+      "name": "nx-model-nurse",
+      "file": "nx-model-nurse.jpg",
+      "person": true,
+      "kind": "model",
+      "shows": "Model in navy scrubs in a staff locker room, pressing a lower back plaster on",
+      "made": "Kie.ai GPT Image 2.5, 10 Dec 2026 (v7); every person is a model, never a customer"
+    },
+    {
+      "name": "nx-model-stretch",
+      "file": "nx-model-stretch.jpg",
+      "person": true,
+      "kind": "model",
+      "shows": "Model in a gentle kneeling stretch on a mat, a lower back plaster showing (ads and social only: the page promises no floor stretches)",
+      "made": "Kie.ai GPT Image 2.5, 10 Dec 2026 (v7); every person is a model, never a customer"
+    },
+    {
+      "name": "nx-model-cafe",
+      "file": "nx-model-cafe.jpg",
+      "person": true,
+      "kind": "model",
+      "shows": "Model at a cafe table with a laptop, the neck plaster worn at the base of her neck",
+      "made": "Kie.ai GPT Image 2.5, 10 Dec 2026 (v7); every person is a model, never a customer"
+    },
+    {
+      "name": "nx-model-couple",
+      "file": "nx-model-couple.jpg",
+      "person": true,
+      "kind": "model",
+      "shows": "Model couple in a kitchen: he smooths a lower back plaster onto her back, both smiling",
+      "made": "Kie.ai GPT Image 2.5, 10 Dec 2026 (v7); every person is a model, never a customer"
+    },
+    {
+      "name": "nx-model-kitchen",
+      "file": "nx-model-kitchen.jpg",
+      "person": true,
+      "kind": "model",
+      "shows": "Model at a kitchen table peeling the liner off a lower back plaster",
+      "made": "Kie.ai GPT Image 2.5, 10 Dec 2026 (v7); every person is a model, never a customer"
+    },
+    {
+      "name": "nx-model-porch",
+      "file": "nx-model-porch.jpg",
+      "person": true,
+      "kind": "model",
+      "shows": "Model resting in a rocking chair on a porch in evening light, eyes closed, at ease",
+      "made": "Kie.ai GPT Image 2.5, 10 Dec 2026 (v7); every person is a model, never a customer"
     }
   ]
 }

@@ -5,6 +5,27 @@ two patch styles × 1, 2 or 3 book boxes of 10). Method: the Seven Sweeps (clari
 specificity, emotion, zero risk), then an expert panel. Rules kept: no new claims, no em or en dashes, compliance per
 docs/08, the voice of docs/04.
 
+## v7, square gallery, the doctor on the preview theme, five more before/afters, people wearing it, video slots (10 Dec 2026)
+
+**What Zed asked.** "Make the carousel sliders and also the thumbling square / Also, I didn't see any doctor." Then:
+"We also need more before and after. We need more people testimonials showing how [this patch] changed their lives. We
+need more social proof." Then: "Use kie AI to create more images with more before and after, more reviews images, more
+people using it, more people satisfied about it."
+
+| Part | Built | Rule kept |
+| --- | --- | --- |
+| Square gallery (step 1) | The main image is square at every width, and so is every thumbnail. Below 1024 px the thumbs are a row under the image. From 1024 px they are a rail of square thumbs beside it (a row would push step 4 below the fold), and the rail scrolls to keep the chosen thumb in view. Two more model frames: `nx-model-nurse`, `nx-model-couple` | Steps 1 to 5 still above the fold at 1280×800 and 1366×768 (step 4 starts at 641 px) |
+| "I didn't see any doctor" | On the store preview the doctor was hidden by design: his guard needs real facts and photos. Now a **preview-only mode**: while the theme is unpublished (`theme.role` unpublished or development) and "Preview theme only: show the SAMPLE parts" is ticked (default), the SAMPLE doctor shows in 8f with his eight stand-ins, as frame 2 of the gallery (`sample-dr-hold`, right after the plaster in action), with the stamped paperwork in 12 and the SAMPLE review cards in 18 | On the live theme (`theme.role` main) not one SAMPLE part renders, whatever is ticked: the theme tests render it in six modes and find none. Publishing switches them off by itself. If Shopify ever stops exposing `theme.role`, the preview shows nothing: it fails safe |
+| More before and after (step 11) | "Five more ordinary days." Five pairs, each the same model before and after: the desk (9:40, 15:10), the work truck (7:15, 18:30), the grandchild (10:00, 17:00), the commute (8:05, 19:20), the night (2:30, 2:30). Each card is one day, its before and after side by side; a strip on a phone or tablet, all five in view on a desktop. Every photo tagged Model; the caption "Illustrative scenes with models, not customer results. Relief is temporary and results vary." covers them | The scenes come from the buyer's own triggers (docs/07: sitting, work, family, driving, nights). The lines say what is in the picture and that the plaster is on, nothing more: no "pain gone", no number |
+| More people using it (step 14) | "One plaster, under whatever you wear.": five model shots through a day: under scrubs before a shift (6:45), the neck shape at a desk (11:00), a fresh one at lunch (13:00), a helping hand at 19:00 (the spouse, docs/07), feet up at 21:00 | Tagged Model. `nx-model-stretch` (a kneeling stretch) is kept for ads and social only: the page promises no floor stretches |
+| "People satisfied", testimonials (step 18) | Three **video slots** for buyers' own videos, SAMPLE: a 4:5 frame, [first name, last initial], [age, city], [Verified buyer, filmed with written consent], [patch]. Review build and preview theme only. Step 18 on Shopify now takes the review app's own block (Add block > Apps) and shows nothing on the live store until "Show step 18: real, verified reviews only" is ticked | **No AI customer, no AI review, no review photo of a model.** The Kie.ai people are models, tagged Model, in scenes; never in a review card. How to collect real reviews, videos and before/after stories, with consent and the incentive disclosed: docs/15 |
+
+**Images (Kie.ai GPT Image 2.5, 10 Dec 2026).** 16 masters (1600 px, square) in `assets/photo/src/`, listed in
+`photos.json` with `kind` model or dramatization. Each "after" was generated from its "before" as the reference, so
+the same person appears in both. The plaster is matched from `nx-use-wear` (cloud shape, indigo flower cloth, white
+Miao pattern, worn across the lower back; the neck shape is the trefoil). Checked one by one for the plaster's shape and
+the same face across each pair.
+
 ## v6, the offer, the carousel, the paperwork and the reviews layout (10 Dec 2026)
 
 **What Zed asked.** "make better offer with buy 1 get 1 free / buy 3 get 2 free / and more / use

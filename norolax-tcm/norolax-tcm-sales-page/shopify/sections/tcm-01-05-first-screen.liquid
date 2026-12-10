@@ -49,6 +49,15 @@
 -%}
 {%- assign tcm_pack_name = 'pack' -%}
 {%- assign tcm_style_name = 'style' -%}
+{%- liquid
+  # SAMPLE parts: preview theme only. theme.role is main on the live theme, so they never show there.
+  assign tcm_preview = false
+  if section.settings.preview_samples
+    if theme.role == 'unpublished' or theme.role == 'development'
+      assign tcm_preview = true
+    endif
+  endif
+-%}
 
 <section aria-label="Norolax Herbal Back Plaster" class="atf">
 <div class="wrap atf__grid">
@@ -212,10 +221,29 @@
    "default": "Model wearing the neck or knee plaster on the knee, in a garden"
   },
   {
+   "type": "text",
+   "id": "gallery_alt_12",
+   "label": "Alt text: model, nurse before a shift",
+   "default": "Model in navy scrubs in a staff locker room, pressing the lower back plaster on before a shift"
+  },
+  {
+   "type": "text",
+   "id": "gallery_alt_13",
+   "label": "Alt text: models, a couple",
+   "default": "Model couple in a kitchen: he smooths the lower back plaster onto her back, both smiling"
+  },
+  {
    "type": "video",
    "id": "hero_video",
    "label": "Hero video (muted loop, under 1.5 MB)",
    "info": "Shown only with \"Show: hero video\" on. Until then the peel, press, wear photos lead."
+  },
+  {
+   "type": "checkbox",
+   "id": "preview_samples",
+   "label": "Preview theme only: show the SAMPLE parts",
+   "default": true,
+   "info": "The SAMPLE doctor, paperwork and frames show while this theme is unpublished, for review. Never on the live theme: they switch off by themselves once it is published."
   },
   {
    "type": "checkbox",

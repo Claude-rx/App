@@ -185,6 +185,17 @@ the boxes exist, and if the shipped box differs from the concept.
 | `nx-problem` | model | A man in his late fifties climbs out of a pickup, one hand on his lower back | yes | off the page since v5 (6 until then; Zed: no Western model in the problem) |
 | `nx-before` | model | Dawn: a woman in her early fifties sits on the edge of the bed, hand on her lower back | yes | 11 |
 | `nx-after` | model | The same woman later, kneeling in her vegetable garden with a basket of tomatoes, smiling | yes | 11 |
+| `nx-ba-desk-before`, `-after` | dramatization | v7: a woman at a home desk, a hand on her lower back; the same woman that afternoon reaching to a high shelf, the plaster showing under her sweater | yes | 11 |
+| `nx-ba-lift-before`, `-after` | dramatization | v7: a man lifting a toolbox off his truck; the same man that evening on the tailgate, the plaster under his work shirt | yes | 11 |
+| `nx-ba-grandkid-before`, `-after` | dramatization | v7: a grandmother bending to her toddler; the same two laughing in the garden, the girl on her hip | yes | 11 |
+| `nx-ba-drive-before`, `-after` | dramatization | v7: a man getting out of his car after the commute; the same man playing catch with his son at golden hour | yes | 11 |
+| `nx-ba-night-before`, `-after` | dramatization | v7: a woman awake in bed at 2:30; the same woman asleep on another night, the plaster showing | yes | 11 |
+| `nx-model-nurse` | model | v7: a nurse in navy scrubs in a locker room, pressing the lower back plaster on | yes | 1 to 5 (gallery), 14 |
+| `nx-model-couple` | model | v7: a couple in a kitchen, he smooths the plaster onto her back | yes | 1 to 5 (gallery), 14 |
+| `nx-model-cafe` | model | v7: the neck shape worn at a cafe table with a laptop | yes | 14 |
+| `nx-model-kitchen` | model | v7: a woman at a kitchen table peeling the liner off a plaster | yes | 14 |
+| `nx-model-porch` | model | v7: a man at ease in a rocking chair on a porch, evening light (no plaster in view) | yes | 14 |
+| `nx-model-stretch` | model | v7: a gentle kneeling stretch on a mat, the plaster showing. **Ads and social only**: the page promises no floor stretches | yes | none |
 | `nx-dream` | model | A couple in their sixties walk hand in hand over misty hills at golden hour | yes | 13 |
 | `nx-use-peel` | product | Hands peel the liner off an indigo flower-cloth patch to show the brown herbal layer | no | 1 to 5, 14 |
 | `nx-use-wear` | model | A woman reaches for a kitchen shelf; the patch shows on her lower back | yes | 1 to 5, 14 |

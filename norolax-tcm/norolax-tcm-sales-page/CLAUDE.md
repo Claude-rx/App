@@ -12,7 +12,7 @@ Owner: Zed (CEO). Kit updated 8 Dec 2026. Store: norolax.com (Shopify).
 
 Tagline: **Ancestral ingredients. Modern medicine.** Seal phrase: **古方新制**, "the old formula, newly made".
 
-The page must feel like an heirloom, not a drugstore: high perceived value through restraint, the seal and real detail. Since v4 (10 Dec 2026) the look is premium-modern, "Indigo and Porcelain": soft serif headlines, white rounded cards, deep indigo bands and still-life photography (Zed rejected the paper-and-print look as cheap and pointed at im8health.com for the polish; we take the polish only, never their content or brand). docs/05 and docs/06 are the current system. Since v5 (10 Dec 2026, Zed: "show it the way the Chinese showed it") the story in steps 6 to 8 is told in classical Chinese paintings (`pt-*`, tagged Illustration, docs/06) and the hero, the founder, is on the page in the third person; only his name, real portrait and own words stay real-only (docs/09). A doctor can take the founder's place as the hero once a real, licensed one signs: the doctor version is built as a SAMPLE for Zed to show him (`toggles.doctor`, off; docs/14). Since v6 (10 Dec 2026) the offer is **Buy 1 Get 1 Free** and **Buy 3 Get 2 Free** with bundle photos; the first-screen gallery is a carousel of square slides made from the page's own words (`npm run slides`); and steps 12 and 18 have SAMPLE layouts for the paperwork (FDA listing, facility, GMP, lab) and the reviews, seen only in the review build `npm run build:preview-samples`, never live until real (docs/13 v6).
+The page must feel like an heirloom, not a drugstore: high perceived value through restraint, the seal and real detail. Since v4 (10 Dec 2026) the look is premium-modern, "Indigo and Porcelain": soft serif headlines, white rounded cards, deep indigo bands and still-life photography (Zed rejected the paper-and-print look as cheap and pointed at im8health.com for the polish; we take the polish only, never their content or brand). docs/05 and docs/06 are the current system. Since v5 (10 Dec 2026, Zed: "show it the way the Chinese showed it") the story in steps 6 to 8 is told in classical Chinese paintings (`pt-*`, tagged Illustration, docs/06) and the hero, the founder, is on the page in the third person; only his name, real portrait and own words stay real-only (docs/09). A doctor can take the founder's place as the hero once a real, licensed one signs: the doctor version is built as a SAMPLE for Zed to show him (`toggles.doctor`, off; docs/14). Since v6 (10 Dec 2026) the offer is **Buy 1 Get 1 Free** and **Buy 3 Get 2 Free** with bundle photos; the first-screen gallery is a carousel of square slides made from the page's own words (`npm run slides`); and steps 12 and 18 have SAMPLE layouts for the paperwork (FDA listing, facility, GMP, lab) and the reviews, seen only in the review build `npm run build:preview-samples`, never live until real (docs/13 v6). Since v7 (10 Dec 2026) the gallery is square with square thumbs (a rail beside the image from 1024 px); the SAMPLE parts (the doctor in 8f and as frame 2 of the gallery, the paperwork, the reviews, three video slots) also show on the **unpublished Shopify preview theme**, never on the live one (`tcm_preview` reads `theme.role`); step 11 has five more before/after days and step 14 five people wearing it, all models, tagged Model; docs/15 is the plan to collect real reviews, videos and before/after stories.
 
 ## 2. Non-negotiables
 
@@ -45,6 +45,7 @@ The page must feel like an heirloom, not a drugstore: high perceived value throu
 | 12 | `docs/12-qa-checklist.md` | What must pass before hand-back |
 | 13 | `docs/13-copy-edit-pass.md` | Every change Zed asked for since copy v2, and why (v3, v4, v5, the founder, the doctor sample, v6: the offer, the carousel, the paperwork, the reviews layout) |
 | 14 | `docs/14-doctor-hero-brief.md` | The doctor as the hero of 8f: a SAMPLE to show the real doctor. The story word for word, his facts, the eight-photo shot list, his public persona (bios, full story, voice, look, where he appears, a 60-second script), what he may say, the paperwork, how it goes live |
+| 15 | `docs/15-testimonial-collection-plan.md` | Real social proof: how to collect reviews with photos, video testimonials and before/after stories (review app, when to ask, written release, incentives disclosed, what never to do) |
 | data | `config/page.config.json`, `config/ingredients.json` | Prices, packs, urgency, scarcity, toggles, ingredients |
 | look | `docs/05` (v4) | The current look. `reference/visual-reference/index.html` is the v1 print look, kept for reference: **not the structure** (its extra buttons break the two-CTA rule) and, since v4, not the look |
 
@@ -69,14 +70,15 @@ The page must feel like an heirloom, not a drugstore: high perceived value throu
 | Scarcity | `off` (origin line only) until inventory is live | config `scarcity` |
 | Hero video | to be shot; packaging composition meanwhile | config `toggles.hero_video` |
 | Reviews, practitioner, narrator, FDA listing, quality report | hidden until real | config `toggles` |
-| Hero of 8f | the founder; the doctor version is a SAMPLE (bracketed facts, AI stand-ins stamped SAMPLE) until a real, licensed doctor signs | `toggles.doctor`, docs/14 |
+| Hero of 8f | the founder; the doctor version is a SAMPLE (bracketed facts, AI stand-ins stamped SAMPLE) until a real, licensed doctor signs. Shown on the unpublished preview theme only | `toggles.doctor`, docs/14 |
+| Real reviews, videos, before/after stories | collected per docs/15 (review app, day 10 and 21 asks, consent, disclosed incentives); step 18 hidden on the live store until real | docs/15 |
 | Active strengths, Drug Facts | placeholders until the label exists | docs/08 |
 
 ## 6. Folder map
 
 ```
 CLAUDE.md · PROMPT.md · README.md · BRIEF_ALL_IN_ONE.md
-docs/01..14              read in order
+docs/01..15              read in order
 design/tokens.css        the only source of colours, fonts, spacing
 design/components.css    ready mf- components
 config/                  page.config.json, ingredients.json

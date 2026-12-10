@@ -18,6 +18,8 @@
 //   --doctor                   switch 8f to the doctor's story (show_doctor; --toggles-on leaves it off, it replaces the founder)
 //   --doctor-real              --doctor, with every doctor fact filled in without brackets and all eight photos chosen
 //   --doctor-blank opt_doctor_quote   leave one doctor setting at its default / empty (with --doctor-real)
+//   --role unpublished         theme.role (default main, the live theme): unpublished or development turns on the SAMPLE preview
+//   --no-preview               preview_samples unticked in every section (the SAMPLE parts stay off even on a preview theme)
 //
 // The mock product mirrors the live one: options Patch style (config offer.styles) x Pack (config offer.packs), the
 // variants in Shopify's order (style 1's packs, then style 2's). Ids: 50000000000 + 100 x (style - 1) + boxes.
@@ -48,6 +50,8 @@ const INVENTORY = parseInt(opt('--inventory', '120'), 10);
 const PRICES = opt('--prices', null)?.split(',');
 const SINGLE = args.includes('--single-style');
 const DESIGN_MODE = args.includes('--design-mode');
+const ROLE = opt('--role', 'main');                       // theme.role: main is the live theme, so no SAMPLE part may render there
+const NO_PREVIEW = args.includes('--no-preview');
 const FOUNDER_REAL = args.includes('--founder-real');
 const FOUNDER_TEST = { opt_founder_name: 'Test Founder', founder_photo: { src: '../assets/tcm-photo-fd-journey-800.webp', width: 800, height: 531, alt: '' } };
 const CERTS_REAL = args.includes('--certs-real');   // step 12's paperwork with every number filled in (test values, no brackets)
@@ -100,7 +104,8 @@ const product = {
 const routes = { root_url: '/', cart_url: '/cart', cart_add_url: '/cart/add', all_products_collection_url: '/collections/all' };
 
 // ---------------------------------------------------------------- engine + Shopify filters
-const engine = new Liquid({ root: [path.join(SHOP, 'snippets')], extname: '.liquid', strictFilters: true, ownPropertyOnly: false });
+// Shopify's global objects reach {% render %} snippets too (theme.role decides the SAMPLE preview in tcm-gallery)
+const engine = new Liquid({ root: [path.join(SHOP, 'snippets')], extname: '.liquid', strictFilters: true, ownPropertyOnly: false, globals: { theme: { role: ROLE } } });
 const money = v => '$' + (Number(v) / 100).toFixed(2);
 const srcOf = v => (v && typeof v === 'object' ? v.src : String(v));
 engine.registerFilter('asset_url', name => `../assets/${name}`);
@@ -144,6 +149,7 @@ async function renderSection(id, type, entry) {
   }
   if (FOUNDER_REAL) for (const [k, v] of Object.entries(FOUNDER_TEST)) if (k in settings) settings[k] = v;
   if (DOCTOR && 'show_doctor' in settings) settings.show_doctor = true;
+  if (NO_PREVIEW && 'preview_samples' in settings) settings.preview_samples = false;
   if (CERTS_REAL) for (const [k, v] of Object.entries(CERTS_TEST)) if (k in settings) settings[k] = v;
   if (DOCTOR_REAL) for (const [k, v] of Object.entries(DOCTOR_TEST)) if (k in settings && !DOCTOR_BLANK.includes(k)) settings[k] = v;
   const blockDefs = Object.fromEntries((schema.blocks || []).map(b => [b.type, b]));
@@ -158,7 +164,7 @@ async function renderSection(id, type, entry) {
 
 const ctx = extra => ({
   product, routes, shop: { name: 'Norolax', enabled_payment_types: ['visa', 'master', 'american_express', 'paypal', 'apple_pay', 'google_pay'] },
-  request: { locale: { iso_code: 'en' }, design_mode: DESIGN_MODE },
+  request: { locale: { iso_code: 'en' }, design_mode: DESIGN_MODE }, theme: { role: ROLE },
   page_title: CFG.seo.title, page_description: CFG.seo.description, canonical_url: `https://norolax.com${product.url}`,
   content_for_header: '', ...extra,
 });
@@ -177,4 +183,4 @@ layout = layout.replace(/\{%-?\s*section\s+'([\w-]+)'\s*-?%\}/g, (_, n) => `{{ _
 const page = await engine.parseAndRender(layout, ctx({ content_for_layout: parts.join('\n'), __static: statics }));
 fs.mkdirSync(path.dirname(OUT), { recursive: true });
 fs.writeFileSync(OUT, page);
-console.log(`rendered ${parts.length} template sections + ${Object.keys(statics).length} static -> ${path.relative(ROOT, OUT)}${TOGGLES_ON ? ' (toggles on)' : ''}${MEDIA ? ' (with media)' : ''}${PRICES ? ' (prices ' + PRICES.join('/') + ')' : ''}${SINGLE ? ' (single style)' : ` (${STYLES.length} styles, ${variants.length} variants)`}`);
+console.log(`rendered ${parts.length} template sections + ${Object.keys(statics).length} static -> ${path.relative(ROOT, OUT)}${TOGGLES_ON ? ' (toggles on)' : ''}${MEDIA ? ' (with media)' : ''}${PRICES ? ' (prices ' + PRICES.join('/') + ')' : ''}${SINGLE ? ' (single style)' : ` (${STYLES.length} styles, ${variants.length} variants)`}${ROLE !== 'main' ? ` (theme ${ROLE})` : ''}`);

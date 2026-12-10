@@ -64,6 +64,20 @@
 <figcaption>{{ section.settings.t_e9f0d0d }}</figcaption>
 </figure>
 </div>
+<div class="ba__more">
+<h3 class="h3 ba__more-h">{{ section.settings.t_9fa992e }}</h3>
+<ul aria-label="Five more before and after scenes, played by models" class="ba__list" role="list" tabindex="0">
+{%- for block in section.blocks -%}{%- if block.type == 'ba-card' %}<li class="ba__card" {{ block.shopify_attributes }}>
+<figure class="ba__half"><div class="ph"><img alt="{{ block.settings.a_alt | escape }}" decoding="async" height="480" loading="lazy" sizes="(min-width: 1024px) 200px, 40vw" src="{% if block.settings.image %}{{ block.settings.image | image_url: width: 640 }}{% else %}{{ block.settings.img_asset | asset_url }}{% endif %}" width="480"/><span class="ph__tag">{{ block.settings.b001 }}</span></div><figcaption>{{ block.settings.b002 }}</figcaption></figure>
+<figure class="ba__half ba__fig--after"><div class="ph"><img alt="The same model that afternoon, reaching up to a high shelf, a lower back plaster showing under her sweater" decoding="async" height="480" loading="lazy" sizes="(min-width: 1024px) 200px, 40vw" src="{{ 'tcm-photo-nx-ba-desk-after-480.webp' | asset_url }}" srcset="{{ 'tcm-photo-nx-ba-desk-after-240.webp' | asset_url }} 240w, {{ 'tcm-photo-nx-ba-desk-after-480.webp' | asset_url }} 480w, {{ 'tcm-photo-nx-ba-desk-after-800.webp' | asset_url }} 800w" width="480"/><span class="ph__tag">{{ block.settings.b003 }}</span></div><figcaption src="{{ block.settings.a_src | escape }}">{{ block.settings.b004 }}</figcaption></figure>
+</li>
+{% endif -%}{%- endfor -%}
+
+
+
+
+</ul>
+</div>
 <p class="caption ba__cap">{{ section.settings.t_d176385 }}</p>
     {% if section.settings.show_real_before_after %}
     <div class="real-stories">{{ section.settings.slot_real_before_after }}</div>
@@ -131,10 +145,72 @@
   },
   {
    "type": "text",
+   "id": "t_9fa992e",
+   "label": "Five more ordinary days.",
+   "default": "Five more ordinary days."
+  },
+  {
+   "type": "text",
    "id": "t_d176385",
    "label": "Illustrative scenes with models, not customer result…",
    "default": "Illustrative scenes with models, not customer results. Relief is temporary and results vary."
   }
- ]
+ ],
+ "blocks": [
+  {
+   "type": "ba-card",
+   "name": "Ba card",
+   "settings": [
+    {
+     "type": "text",
+     "id": "b001",
+     "label": "Model",
+     "default": "Model"
+    },
+    {
+     "type": "html",
+     "id": "b002",
+     "label": "BEFORE · 9:40Two hours into the workday.",
+     "default": "<span class=\"mono ba__t\">BEFORE · 9:40</span><span class=\"ba__sm\">Two hours into the workday.</span>"
+    },
+    {
+     "type": "text",
+     "id": "b003",
+     "label": "Model",
+     "default": "Model"
+    },
+    {
+     "type": "html",
+     "id": "b004",
+     "label": "WITH NOROLAX · 15:10On under the sweater since break…",
+     "default": "<span class=\"mono ba__t\">WITH NOROLAX · 15:10</span><span class=\"ba__sm\">On under the sweater since breakfast. Up to the top shelf.</span>"
+    },
+    {
+     "type": "text",
+     "id": "img_asset",
+     "label": "Engraving file (theme asset)",
+     "default": "tcm-photo-nx-ba-desk-before-480.webp"
+    },
+    {
+     "type": "image_picker",
+     "id": "image",
+     "label": "Replace with a photo"
+    },
+    {
+     "type": "text",
+     "id": "a_alt",
+     "label": "Alt",
+     "default": "Model at a home desk, one hand pressed to her lower back"
+    },
+    {
+     "type": "text",
+     "id": "a_src",
+     "label": "Src",
+     "default": "assets/web/photo/nx-ba-desk-after-480.webp"
+    }
+   ]
+  }
+ ],
+ "max_blocks": 50
 }
 {% endschema %}

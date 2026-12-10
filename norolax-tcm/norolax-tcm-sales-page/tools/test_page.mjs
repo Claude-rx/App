@@ -603,7 +603,7 @@ for (const [w, h] of [[390, 844], [1440, 900]]) {
 // ================================================================= GALLERY
 const SLIDES = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets', 'photo', 'slides.json'), 'utf8')).slides;
 // the live gallery, in order: in action, the six story slides (not the SAMPLE reviews slide), then the photos
-const GAL_LIVE = ['nx-use-peel', 'sl-product', 'sl-benefits', 'sl-history', 'sl-story', 'sl-compare', 'sl-offer', 'nx-still-duo', 'nx-macro-layer', 'nx-model-neck', 'nx-model-knee'];
+const GAL_LIVE = ['nx-use-peel', 'sl-product', 'sl-benefits', 'sl-history', 'sl-story', 'sl-compare', 'sl-offer', 'nx-still-duo', 'nx-macro-layer', 'nx-model-neck', 'nx-model-knee', 'nx-model-nurse', 'nx-model-couple'];
 const galState = p => p.evaluate(() => {
   const m = document.querySelector('.gal__main');
   return { src: document.querySelector('#gal-img').getAttribute('src'), alt: document.querySelector('#gal-img').alt,
@@ -641,6 +641,40 @@ test('gallery: thumbnails swap image, alt, fit, the Model label, the slide state
   await thumbs[0].click();
   assert.match(await p.$eval('#gal-img', i => i.currentSrc), /nx-use-peel-(480|800|1200|1600)\.webp$/);
   assert.ok(await p.$eval('.gal__main', m => m.classList.contains('is-anim')), 'back on the first thumb, the animation returns');
+  assert.deepEqual(p.errors, []);
+  await close(p);
+});
+test('gallery: a square image and square thumbs at every width; from 1024 the thumbs are a rail beside the image that scrolls itself', async () => {
+  for (const [w, h] of [[360, 740], [390, 844], [768, 1024], [1024, 768], [1280, 800], [1366, 768], [1440, 900]]) {
+    const p = await open(w, h);
+    const g = await p.evaluate(() => {
+      const box = e => e.getBoundingClientRect();
+      const m = box(document.querySelector('.gal__main')), s = box(document.querySelector('.gal__thumbs')), f = box(document.querySelector('.gal__thumb'));
+      return { main: [m.width, m.height], thumbs: [...document.querySelectorAll('.gal__thumb')].map(b => [box(b).width, box(b).height]),
+        rail: s.height > s.width, top: f.top - m.top, left: f.left - m.left, gap: m.left - f.right, docW: document.documentElement.scrollWidth };
+    });
+    assert.ok(Math.abs(g.main[0] - g.main[1]) < 1, `${w}x${h}: the image is square ${g.main}`);
+    assert.ok(g.thumbs.every(([a, b]) => Math.abs(a - b) < 1 && a >= 44), `${w}x${h}: every thumb is square and at least 44 px ${JSON.stringify(g.thumbs)}`);
+    if (w >= 1024) {
+      assert.ok(g.rail && Math.abs(g.top) < 1 && g.gap > 0, `${w}x${h}: the thumbs are a rail left of the image, the first one level with its top ${JSON.stringify(g)}`);
+    } else {
+      assert.ok(!g.rail && Math.abs(g.left) < 1, `${w}x${h}: the thumbs are a row under the image, the first one level with its left edge ${JSON.stringify(g)}`);
+    }
+    assert.equal(g.docW, w);
+    await close(p);
+  }
+  const p = await open(1440, 900);
+  const y0 = await p.evaluate(() => scrollY);
+  await p.hover('.gal__main');
+  await p.click('.gal__nav--prev');                     // round to the last frame, far down the rail
+  await p.waitForTimeout(400);
+  const r = await p.evaluate(() => {
+    const s = document.querySelector('.gal__thumbs'), t = document.querySelector('.gal__thumb[aria-pressed="true"]');
+    const a = s.getBoundingClientRect(), b = t.getBoundingClientRect();
+    return { last: t === document.querySelector('.gal__thumb:last-child'), down: s.scrollTop, inView: b.top >= a.top - 1 && b.bottom <= a.bottom + 1, y: scrollY };
+  });
+  assert.ok(r.last && r.down > 0 && r.inView, `the chosen thumb scrolls into view in the rail: ${JSON.stringify(r)}`);
+  assert.equal(r.y, y0, 'the rail scrolls inside itself, never the page');
   assert.deepEqual(p.errors, []);
   await close(p);
 });
@@ -746,8 +780,9 @@ test('slides: square, every word in the alt text, only page words, prices from c
   const p = await open(1440, 900, { file: 'preview-samples.html' });
   const g = await p.$$eval('.gal__thumb', t => t.map(b => ({ id: b.dataset.src.replace(/^assets\/web\/photo\//, '').replace(/-1200\.webp$/, ''), sample: b.dataset.sample === '1',
     tag: b.querySelector('.gal__tag')?.textContent || '' })));
-  assert.deepEqual(g.map(x => x.id), [...GAL_LIVE.slice(0, 6), 'sl-reviews', ...GAL_LIVE.slice(6), 'sample-dr-hold']);
-  assert.deepEqual(g.filter(x => x.sample).map(x => x.id), ['sl-reviews', 'sample-dr-hold']);
+  // the doctor holding the plaster is frame 2, right after the plaster in action; the reviews slide sits before the offer
+  assert.deepEqual(g.map(x => x.id), [GAL_LIVE[0], 'sample-dr-hold', ...GAL_LIVE.slice(1, 6), 'sl-reviews', ...GAL_LIVE.slice(6)]);
+  assert.deepEqual(g.filter(x => x.sample).map(x => x.id), ['sample-dr-hold', 'sl-reviews']);
   assert.equal(g.find(x => x.id === 'sample-dr-hold').tag, 'Sample', 'the doctor stand-in thumb says Sample');
   await p.click('.gal__thumb[data-src*="sample-dr-hold"]');
   const st = await galState(p);

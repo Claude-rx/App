@@ -232,7 +232,76 @@
   },
   "before-after": {
    "type": "tcm-11-before-after",
-   "settings": {}
+   "settings": {},
+   "blocks": {
+    "b01": {
+     "type": "ba-card",
+     "settings": {
+      "b001": "Model",
+      "b002": "<span class=\"mono ba__t\">BEFORE · 9:40</span><span class=\"ba__sm\">Two hours into the workday.</span>",
+      "b003": "Model",
+      "b004": "<span class=\"mono ba__t\">WITH NOROLAX · 15:10</span><span class=\"ba__sm\">On under the sweater since breakfast. Up to the top shelf.</span>",
+      "img_asset": "tcm-photo-nx-ba-desk-before-480.webp",
+      "a_alt": "Model at a home desk, one hand pressed to her lower back",
+      "a_src": "assets/web/photo/nx-ba-desk-after-480.webp"
+     }
+    },
+    "b02": {
+     "type": "ba-card",
+     "settings": {
+      "b001": "Model",
+      "b002": "<span class=\"mono ba__t\">BEFORE · 7:15</span><span class=\"ba__sm\">The toolbox off the truck.</span>",
+      "b003": "Model",
+      "b004": "<span class=\"mono ba__t\">WITH NOROLAX · 18:30</span><span class=\"ba__sm\">Worn under the work shirt all shift. Sitting down at the end of it.</span>",
+      "img_asset": "tcm-photo-nx-ba-lift-before-480.webp",
+      "a_alt": "Model bending to lift a toolbox off a pickup truck, one hand on his lower back",
+      "a_src": "assets/web/photo/nx-ba-lift-after-480.webp"
+     }
+    },
+    "b03": {
+     "type": "ba-card",
+     "settings": {
+      "b001": "Model",
+      "b002": "<span class=\"mono ba__t\">BEFORE · 10:00</span><span class=\"ba__sm\">She wants to be picked up.</span>",
+      "b003": "Model",
+      "b004": "<span class=\"mono ba__t\">WITH NOROLAX · 17:00</span><span class=\"ba__sm\">A plaster on since lunch. Picked up.</span>",
+      "img_asset": "tcm-photo-nx-ba-grandkid-before-480.webp",
+      "a_alt": "Model, a grandmother, bending toward her toddler granddaughter with a hand on her lower back",
+      "a_src": "assets/web/photo/nx-ba-grandkid-after-480.webp"
+     }
+    },
+    "b04": {
+     "type": "ba-card",
+     "settings": {
+      "b001": "Model",
+      "b002": "<span class=\"mono ba__t\">BEFORE · 8:05</span><span class=\"ba__sm\">Out of the car after the commute.</span>",
+      "b003": "Model",
+      "b004": "<span class=\"mono ba__t\">WITH NOROLAX · 19:20</span><span class=\"ba__sm\">On since the drive in. Catch in the yard.</span>",
+      "img_asset": "tcm-photo-nx-ba-drive-before-480.webp",
+      "a_alt": "Model getting out of his car, a hand on his lower back",
+      "a_src": "assets/web/photo/nx-ba-drive-after-480.webp"
+     }
+    },
+    "b05": {
+     "type": "ba-card",
+     "settings": {
+      "b001": "Model",
+      "b002": "<span class=\"mono ba__t\">BEFORE · 2:30</span><span class=\"ba__sm\">Awake again. No position works.</span>",
+      "b003": "Model",
+      "b004": "<span class=\"mono ba__t\">WITH NOROLAX · 2:30</span><span class=\"ba__sm\">Worn to bed. A different 2:30.</span>",
+      "img_asset": "tcm-photo-nx-ba-night-before-480.webp",
+      "a_alt": "Model awake in bed at night, a hand on her lower back",
+      "a_src": "assets/web/photo/nx-ba-night-after-480.webp"
+     }
+    }
+   },
+   "block_order": [
+    "b01",
+    "b02",
+    "b03",
+    "b04",
+    "b05"
+   ]
   },
   "proof": {
    "type": "tcm-12-proof",
@@ -283,55 +352,105 @@
    "settings": {},
    "blocks": {
     "b01": {
+     "type": "day-i",
+     "settings": {
+      "b001": "Model",
+      "b002": "6:45 · BEFORE THE SHIFT",
+      "b003": "On under the scrubs.",
+      "img_asset": "tcm-photo-nx-model-nurse-480.webp",
+      "a_alt": "Model in navy scrubs in a staff locker room, pressing a lower back plaster on"
+     }
+    },
+    "b02": {
+     "type": "day-i",
+     "settings": {
+      "b001": "Model",
+      "b002": "11:00 · AT THE DESK",
+      "b003": "The neck shape, under a loose collar.",
+      "img_asset": "tcm-photo-nx-model-cafe-480.webp",
+      "a_alt": "Model at a cafe table with a laptop, the neck plaster worn at the base of her neck"
+     }
+    },
+    "b03": {
+     "type": "day-i",
+     "settings": {
+      "b001": "Model",
+      "b002": "13:00 · A FRESH ONE",
+      "b003": "Peel, press, back to lunch.",
+      "img_asset": "tcm-photo-nx-model-kitchen-480.webp",
+      "a_alt": "Model at a kitchen table peeling the liner off a lower back plaster"
+     }
+    },
+    "b04": {
+     "type": "day-i",
+     "settings": {
+      "b001": "Model",
+      "b002": "19:00 · A HELPING HAND",
+      "b003": "Someone to press it on.",
+      "img_asset": "tcm-photo-nx-model-couple-480.webp",
+      "a_alt": "Model couple in a kitchen: he smooths a lower back plaster onto her back, both smiling"
+     }
+    },
+    "b05": {
+     "type": "day-i",
+     "settings": {
+      "b001": "Model",
+      "b002": "21:00 · FEET UP",
+      "b003": "Still on, under the cardigan.",
+      "img_asset": "tcm-photo-nx-model-porch-480.webp",
+      "a_alt": "Model resting in a rocking chair on a porch in the evening light, at ease"
+     }
+    },
+    "b06": {
      "type": "specs-div",
      "settings": {
       "b001": "SIZE",
       "b002": "17 × 25 cm, or 13 × 16 cm"
      }
     },
-    "b02": {
+    "b07": {
      "type": "specs-div",
      "settings": {
       "b001": "IN THE BOX",
       "b002": "10 plasters"
      }
     },
-    "b03": {
+    "b08": {
      "type": "specs-div",
      "settings": {
       "b001": "WEAR",
       "b002": "Up to 24 hours"
      }
     },
-    "b04": {
+    "b09": {
      "type": "specs-div",
      "settings": {
       "b001": "ACTIVE",
       "b002": "Camphor [strength from COA], menthol [strength from COA]"
      }
     },
-    "b05": {
+    "b10": {
      "type": "specs-div",
      "settings": {
       "b001": "INACTIVE",
       "b002": "Borneol and eight botanicals"
      }
     },
-    "b06": {
+    "b11": {
      "type": "specs-div",
      "settings": {
       "b001": "BACKING",
       "b002": "Indigo flower cloth"
      }
     },
-    "b07": {
+    "b12": {
      "type": "specs-div",
      "settings": {
       "b001": "MADE IN",
       "b002": "Qiandongnan, Guizhou, China"
      }
     },
-    "b08": {
+    "b13": {
      "type": "specs-div",
      "settings": {
       "b001": "HEAT",
@@ -347,7 +466,12 @@
     "b05",
     "b06",
     "b07",
-    "b08"
+    "b08",
+    "b09",
+    "b10",
+    "b11",
+    "b12",
+    "b13"
    ]
   },
   "guarantee": {
@@ -365,7 +489,83 @@
   "reviews": {
    "type": "tcm-18-reviews",
    "settings": {},
-   "disabled": true
+   "blocks": {
+    "b01": {
+     "type": "revs-li",
+     "settings": {
+      "b001": "5",
+      "b002": "[n]"
+     }
+    },
+    "b02": {
+     "type": "revs-li",
+     "settings": {
+      "b001": "4",
+      "b002": "[n]"
+     }
+    },
+    "b03": {
+     "type": "revs-li",
+     "settings": {
+      "b001": "3",
+      "b002": "[n]"
+     }
+    },
+    "b04": {
+     "type": "revs-li",
+     "settings": {
+      "b001": "2",
+      "b002": "[n]"
+     }
+    },
+    "b05": {
+     "type": "revs-li",
+     "settings": {
+      "b001": "1",
+      "b002": "[n]"
+     }
+    },
+    "b06": {
+     "type": "vids-vid",
+     "settings": {
+      "b001": "Sample",
+      "b002": "[0:45]",
+      "b003": "[Their first night: where it ached, where they put it, how it felt by morning]",
+      "b004": "<span class=\"rev__name\">[First name, last initial]</span> <span class=\"rev__where\">[Age · City, State]</span>",
+      "b005": "<span class=\"rev__ver\">[Verified buyer · filmed with written consent]</span> <span>[Patch: Lower back]</span>"
+     }
+    },
+    "b07": {
+     "type": "vids-vid",
+     "settings": {
+      "b001": "Sample",
+      "b002": "[1:10]",
+      "b003": "[What they had tried before, and how this compared for them]",
+      "b004": "<span class=\"rev__name\">[First name, last initial]</span> <span class=\"rev__where\">[Age · City, State]</span>",
+      "b005": "<span class=\"rev__ver\">[Verified buyer · filmed with written consent]</span> <span>[Patch: Lower back]</span>"
+     }
+    },
+    "b08": {
+     "type": "vids-vid",
+     "settings": {
+      "b001": "Sample",
+      "b002": "[0:50]",
+      "b003": "[A week of wearing it at work, in their own words]",
+      "b004": "<span class=\"rev__name\">[First name, last initial]</span> <span class=\"rev__where\">[Age · City, State]</span>",
+      "b005": "<span class=\"rev__ver\">[Verified buyer · filmed with written consent]</span> <span>[Patch: Neck or knee]</span>"
+     }
+    }
+   },
+   "block_order": [
+    "b01",
+    "b02",
+    "b03",
+    "b04",
+    "b05",
+    "b06",
+    "b07",
+    "b08"
+   ]
   },
   "faq": {
    "type": "tcm-19-faq",

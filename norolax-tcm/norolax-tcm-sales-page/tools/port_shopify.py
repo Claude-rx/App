@@ -13,7 +13,7 @@ What it produces (docs/11 phase 2)
   snippets/tcm-styles.liquid        patch style switch (option 1 of a two-option product), synced in tcm-page.js
   snippets/tcm-per-day.liquid       price per plaster ("a day"), from the variant price and plaster count
   snippets/tcm-gallery.liquid       product media when Zed adds photos, else the packaging composition
-  templates/product.tcm.json        the 20 steps in order (18 present but disabled until real reviews exist)
+  templates/product.tcm.json        the 20 steps in order (18 renders nothing on the live theme until show_reviews_wall is ticked)
   assets/tcm-*                      CSS bundle (fonts + tokens + components + page), page.js, images, fonts
 
 Editing in the theme editor
@@ -133,6 +133,28 @@ DOCTOR_SHOTS = {'doctor_photo_hero': ('the doctor with a Miao master', '16:9', '
                 'doctor_photo_hold': ('holding the plaster', '1:1', 'holding'), 'doctor_photo_portrait': ('portrait', '3:4', 'portrait')}
 for _k, (_what, _ratio, _short) in DOCTOR_SHOTS.items():        # labels stay short: Shopify refused 75-character ones
     PICKER_LABELS[_k] = f'Doctor photo, {_short} {_ratio} (never generated)'
+# Preview theme only (11 Dec 2026, Zed: "I didn't see any doctor"): while THIS theme is unpublished and preview_samples is
+# on, the review build's SAMPLE parts render: the doctor's story with its stamped stand-ins, the paperwork with its stamps,
+# the SAMPLE gallery frames. Liquid reads theme.role, which is 'main' on the live theme, so they can never show there,
+# whatever the switch says; a real fact or photo always wins over its sample.
+PREVIEW = ('doctor', 'certificates', 'sample', 'reviews_wall')
+PREVIEW_SETTING = {'type': 'checkbox', 'id': 'preview_samples', 'label': 'Preview theme only: show the SAMPLE parts', 'default': True,
+                   'info': 'The SAMPLE doctor, paperwork and frames show while this theme is unpublished, for review. Never on the '
+                           'live theme: they switch off by themselves once it is published.'}
+
+
+def preview_head():
+    return ('{%- liquid\n'
+            '  # SAMPLE parts: preview theme only. theme.role is main on the live theme, so they never show there.\n'
+            '  assign tcm_preview = false\n'
+            '  if section.settings.preview_samples\n'
+            "    if theme.role == 'unpublished' or theme.role == 'development'\n"
+            '      assign tcm_preview = true\n'
+            '    endif\n'
+            '  endif\n'
+            '-%}\n')
+
+
 # an image picker's <img>: alt ({placeholders} become the matching settings), sizes, widths, largest width
 IMG_SPECS = {'founder_photo': {'alt': 'The founder of Norolax', 'sizes': '(min-width: 768px) 420px, 100vw', 'widths': '400, 700, 1000', 'width': 1000}}
 
@@ -147,8 +169,8 @@ def prerender(src, toggles, opts=None, slots=None, pickers=None):
         return '⟦ifimg:%s⟧⟦imgtag:%s⟧⟦elseimg⟧%s⟦endimg⟧' % (FOUNDER_PHOTO, FOUNDER_PHOTO, m.group(1))
     src = re.sub(r'\{\{#founder\.founder_photo\}\}.*?\{\{/founder\.founder_photo\}\}\{\{\^founder\.founder_photo\}\}(.*?)\{\{/founder\.founder_photo\}\}',
                  photo, src, flags=re.S)
-    # the doctor's photos: a real photo picked in the theme editor, else a placeholder card. The prototype's SAMPLE stand-in
-    # (the {{^doctor.x}} branch) is dropped here, so no sample image or label ever reaches the theme.
+    # the doctor's photos: a real photo picked in the theme editor; else, on the preview theme only, the prototype's SAMPLE
+    # stand-in (the {{^doctor.x}} branch, stamped and tagged); else a placeholder card.
     def dr_photo(m):
         key, real, sample = m.group(1), m.group(2), m.group(3)
         assert key in DOCTOR_SHOTS, f'no shot label for {key}'
@@ -159,18 +181,20 @@ def prerender(src, toggles, opts=None, slots=None, pickers=None):
         opts.extend(re.findall(r'\{([a-z_0-9]+)\}', ri['alt']))
         card = ('<div class="bridge__empty"><img src="assets/brand/logo/norolax-seal.svg" alt="" width="56" height="56" loading="lazy">'
                 '<span class="mono">Real photo: %s</span></div>' % DOCTOR_SHOTS[key][0])
-        return '⟦ifimg:%s⟧⟦imgtag:%s⟧⟦elseimg⟧%s⟦endimg⟧' % (key, key, card)
+        return '⟦ifimg:%s⟧⟦imgtag:%s⟧⟦elsesample⟧%s⟦elseimg⟧%s⟦endimg⟧' % (key, key, sample, card)
     src = re.sub(r'\{\{#doctor\.(doctor_photo_[a-z]+)\}\}(.*?)\{\{/doctor\.\1\}\}\{\{\^doctor\.\1\}\}(.*?)\{\{/doctor\.\1\}\}', dr_photo, src, flags=re.S)
     # a comment inside a real-only block is a content slot (for example the practitioner card): an empty HTML setting
     def slot(m):
         name, body = m.group(1), m.group(2)
+        if name == 'sample':                                            # a SAMPLE block holds no content slot
+            return m.group(0)
         def one(c):
             slots[name] = re.sub(r'\s+', ' ', c.group(1)).strip()
             return '⟦slot:%s⟧' % name
         return '<template data-toggle="%s">%s</template>' % (name, re.sub(r'<!--\s*(.*?)\s*-->', one, body, flags=re.S))
     src = re.sub(r'<template data-toggle="([a-z_0-9]+)">((?:(?!<template).)*?)</template>', slot, src, flags=re.S)
     src = re.sub(r'<!--(?!\s*NX).*?-->', '', src, flags=re.S)
-    src = re.sub(r'<template data-toggle="sample">(?:(?!<template).)*?</template>', '', src, flags=re.S)   # SAMPLE marks: review builds only
+    # SAMPLE marks (<template data-toggle="sample">) stay: TPL_RE makes them preview-theme-only blocks (liquid_cond)
     src = re.sub(r'\{\{#packs\}\}.*?\{\{/packs\}\}', '⟦packs⟧', src, flags=re.S)
     src = re.sub(r'\{\{#styles\}\}.*?\{\{/styles\}\}', '⟦styles⟧', src, flags=re.S)
     src = src.replace('{{#has_styles}}', '⟦ifstyles⟧').replace('{{/has_styles}}', '⟦endstyles⟧')
@@ -470,6 +494,10 @@ def toggle_setting(name):
         return {'type': 'checkbox', 'id': 'show_certificates', 'label': 'Show 12: the paperwork (real documents only)', 'default': False,
                 'info': 'Fill in every number below from the real document. The store shows the panel only once none is blank or in '
                         '[brackets]. Never write "FDA approved": registration and listing are not approval.'}
+    if name == 'reviews_wall':
+        return {'type': 'checkbox', 'id': 'show_reviews_wall', 'label': 'Show step 18: real, verified reviews only', 'default': bool(B.cfg['toggles'][name]),
+                'info': "Add the review app's block to this section first (Add block > Apps). Only verified buyers' reviews of this product, "
+                        'at every star level. Off: step 18 shows nothing on the live store.'}
     if name in REAL_TOGGLES:
         return {'type': 'checkbox', 'id': f'show_{name}', 'label': f'Show: {name.replace("_", " ")} (real only)', 'default': bool(B.cfg['toggles'][name])}
     if name.startswith('verify'):
@@ -495,11 +523,15 @@ def liquid_cond(name):
     if name == 'narrator':
         return 'tcm_founder_ok'
     if name == 'doctor':
-        return 'tcm_doctor_ok'
+        return 'tcm_doctor_ok or tcm_preview'
+    if name == 'sample':
+        return 'tcm_preview'
     if name == 'free_boxes':
         return 'tcm_free_line != blank'
     if name == 'certificates':
-        return 'tcm_certs_ok'                              # only once a variant carries norolax.free_boxes and norolax.deal
+        return 'tcm_certs_ok or tcm_preview'
+    if name in PREVIEW:
+        return f'section.settings.show_{name} or tcm_preview'
     return f'section.settings.show_{name}'
 
 
@@ -573,6 +605,7 @@ def finish(liquid, blocks_tpl):
         (r'⟦opt:([a-z_0-9]+)⟧', r'{{ section.settings.opt_\1 }}'),
         (r'⟦ifimg:([a-z_0-9]+)⟧', r'{% if section.settings.\1 != blank %}'),
         (r'⟦imgtag:([a-z_0-9]+)⟧', lambda m: imgtag(m.group(1))),
+        (r'⟦elsesample⟧', '{% elsif tcm_preview %}'),
         (r'⟦elseimg⟧', '{% else %}'),
         (r'⟦endimg⟧', '{% endif %}'),
         (r'⟦slot:([a-z_0-9]+)⟧', r'{{ section.settings.slot_\1 }}'),
@@ -700,17 +733,29 @@ def convert(name, src, sid_name, extra_settings=(), pack_name=None, static=False
     for btype in schema_blocks:
         blocks_tpl[btype] = restore_svg_case(convert_block_urls(report['block_html'][btype]))
     liquid = finish(body, blocks_tpl)
+    if name == '18-reviews':                                             # real reviews come from a review app block; the SAMPLE cards
+        toggles.append('reviews_wall')                                   # show on the preview theme only; live shows nothing until ticked
+        liquid = liquid.replace('<ul class="revs" id="reviews-list">', '<div class="revs__app">{%- for block in section.blocks -%}'
+                                "{%- if block.type == '@app' -%}{% render block %}{%- endif -%}{%- endfor -%}</div>\n"
+                                '    <ul class="revs" id="reviews-list">', 1)
+        assert 'revs__app' in liquid, 'step 18: the review list was not found'
+        liquid = '{%- if section.settings.show_reviews_wall or tcm_preview -%}\n' + liquid + '\n{%- endif -%}\n'
     if 'narrator' in toggles:
         liquid = founder_guard() + liquid
     if 'doctor' in toggles:
         liquid = doctor_guard() + liquid
     if 'certificates' in toggles:
         liquid = certs_guard() + liquid
+    if any(x in PREVIEW for x in toggles):
+        liquid = preview_head() + liquid
     if pack_name:
         liquid = ("{%- assign tcm_pack_name = '" + pack_name + "' -%}\n{%- assign tcm_style_name = '"
                   + pack_name.replace('pack', 'style') + "' -%}\n" + liquid)
     settings = list(extra_settings)
     seen = set()
+    if any(x in PREVIEW for x in toggles):                               # every section that reads tcm_preview has the switch
+        settings.append(PREVIEW_SETTING)
+        seen.add('preview_samples')
     for t in toggles:
         if t.startswith('scarcity_'):
             if 'scarcity_mode' not in seen:
@@ -720,7 +765,7 @@ def convert(name, src, sid_name, extra_settings=(), pack_name=None, static=False
                                           {'value': 'batch_restock', 'label': 'Batch restock time (only if true)'}]},
                              {'type': 'number', 'id': 'scarcity_threshold', 'label': 'Show the live count below', 'default': int(B.cfg['scarcity']['threshold'])}]
             continue
-        ts = toggle_setting(t)
+        ts = PREVIEW_SETTING if t == 'sample' else toggle_setting(t)
         if ts and ts['id'] not in seen:
             seen.add(ts['id'])
             settings.append(ts)
@@ -761,6 +806,8 @@ def convert(name, src, sid_name, extra_settings=(), pack_name=None, static=False
         schema['max_blocks'] = 50
         if static:                                                       # static sections take their blocks from here
             schema['default'] = {'blocks': blocks_out}
+    if name == '18-reviews':                                             # the review app's own block (Judge.me, Okendo, Shopify reviews)
+        schema.setdefault('blocks', []).append({'type': '@app'})
     report['sections'][name] = {'settings': len(scope.settings), 'blocks': len(blocks_out), 'types': list(schema_blocks), 'toggles': toggles}
     out = PRELUDE + liquid + '\n{% schema %}\n' + json.dumps(schema, ensure_ascii=False, indent=1) + '\n{% endschema %}\n'
     return out, blocks_out
@@ -962,15 +1009,26 @@ def gallery_snippet(fig_html):
     """The prototype's gallery figure, with its photos as theme assets and its alt text as section settings."""
     f = re.sub(r'\n {6}', '\n', fig_html)                            # dedent from the section file
     f = re.sub(r'\s*<template data-toggle="hero_video">.*?</template>', '', f, flags=re.S)
-    f = re.sub(r'\s*<template data-toggle="sample">.*?</template>', '', f, flags=re.S)   # SAMPLE frames: review builds only
+    samples = []                                                       # SAMPLE frames and marks: preview theme only, fixed alt
+
+    def keep(m):
+        samples.append('{%- if tcm_preview -%}' + _liquid_urls(m.group(1)) + '{%- endif -%}')
+        return '⟦gs:%d⟧' % (len(samples) - 1)
+    f = re.sub(r'<template data-toggle="sample">(.*?)</template>', keep, f, flags=re.S)
     alts = re.findall(r'data-alt="([^"]*)"', f)
     for i, a in enumerate(alts, 1):                                    # every alt for image i -> its setting
         f = f.replace('data-alt="%s"' % a, 'data-alt="{{ section.settings.gallery_alt_%d | escape }}"' % i, 1)
     main = re.search(r'<img class="gal__img"[^>]*>', f).group(0)
     main_l = re.sub(r'alt="[^"]*"', 'alt="{{ section.settings.gallery_alt_1 | escape }}"', main)
-    thumbs = re.findall(r'<button type="button" class="gal__thumb.*?</button>', f, flags=re.S)
+    thumbs = [x for x in re.findall(r'<button type="button" class="gal__thumb.*?</button>|⟦gs:\d+⟧', f, flags=re.S)
+              if not x.startswith('⟦') or 'gal__thumb' in samples[int(x[4:-1])]]
     thumbs_l = []
-    for i, t in enumerate(thumbs, 1):
+    i = 0
+    for t in thumbs:
+        if t.startswith('⟦'):                                          # a SAMPLE frame, in its place in the strip
+            thumbs_l.append(t)
+            continue
+        i += 1
         t = re.sub(r'(<img [^>]*?)alt="[^"]*"', r'\1alt="{{ section.settings.gallery_alt_%d | escape }}"' % i, t)
         if 'data-offer-slide' in t:                                    # its prices are in the picture: only while they match
             t = '{%- if tcm_offer_slide_ok -%}' + t + '{%- endif -%}'
@@ -987,9 +1045,12 @@ def gallery_snippet(fig_html):
     anim = re.search(r'<div class="gal__anim".*?</ol>\s*</div>', f, flags=re.S)
     if anim:                                                           # peel, press, wear: kit photos only
         f = f.replace(anim.group(0), "{%- unless section.settings.gallery_source == 'product' -%}" + _liquid_urls(anim.group(0)) + '{%- endunless -%}', 1)
+    for n, s in enumerate(samples):
+        f = f.replace('⟦gs:%d⟧' % n, s)
     assert 'assets/' not in f.replace('| asset_url', ''), 'prototype path left in the gallery'
-    assert 'sample' not in f.lower(), 'a SAMPLE frame reached the gallery snippet'
-    return GALLERY_HEAD + offer_slide_guard() + f.strip() + '\n'
+    outside = re.sub(r'\{%- if tcm_preview -%\}.*?\{%- endif -%\}', '', f, flags=re.S)
+    assert 'sample' not in outside.lower(), 'a SAMPLE frame reached the gallery outside the preview-only blocks'
+    return GALLERY_HEAD + preview_head() + offer_slide_guard() + f.strip() + '\n'
 
 
 def gallery_settings(fig_html):
@@ -1006,7 +1067,8 @@ def gallery_settings(fig_html):
            {'type': 'text', 'id': 'gallery_chip', 'label': 'Image chip', 'default': chip}]
     names = ('in action: peel, press, wear', 'slide, the plaster', 'slide, the 24-hour herb layer', 'slide, the history',
              'slide, the story behind it', 'slide, the comparison', 'slide, the offer',
-             'still life, both shapes', 'herbal layer close up', 'model, neck', 'model, knee')
+             'still life, both shapes', 'herbal layer close up', 'model, neck', 'model, knee',
+             'model, nurse before a shift', 'models, a couple')
     assert len(alts) == len(names), f'gallery has {len(alts)} images, the settings name {len(names)}'
     for i, (a, what, b) in enumerate(zip(alts, names, frames), 1):
         st = {'type': 'textarea' if b.get('data-slide') else 'text', 'id': f'gallery_alt_{i}', 'label': f'Alt text: {what}', 'default': a}
@@ -1124,8 +1186,8 @@ def main():
         if blocks:
             entry['blocks'] = {f'b{i:02d}': b for i, b in enumerate(blocks, 1)}
             entry['block_order'] = list(entry['blocks'])
-        if name in B.TOGGLED and not B.cfg['toggles'].get(B.TOGGLED[name], False):
-            entry['disabled'] = True
+        if name in B.TOGGLED and name != '18-reviews' and not B.cfg['toggles'].get(B.TOGGLED[name], False):
+            entry['disabled'] = True                                     # (18 guards itself: show_reviews_wall, or the preview theme)
         tsections[key] = entry
         order.append(key)
     template = {'layout': 'tcm', 'sections': tsections, 'order': order}

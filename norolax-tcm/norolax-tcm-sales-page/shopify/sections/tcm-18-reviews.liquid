@@ -47,6 +47,16 @@
     assign tcm_free_line = 'Up to ' | append: tcm_words[tcm_free_max] | append: ' book boxes free: ' | append: tcm_free_line
   endif
 -%}
+{%- liquid
+  # SAMPLE parts: preview theme only. theme.role is main on the live theme, so they never show there.
+  assign tcm_preview = false
+  if section.settings.preview_samples
+    if theme.role == 'unpublished' or theme.role == 'development'
+      assign tcm_preview = true
+    endif
+  endif
+-%}
+{%- if section.settings.show_reviews_wall or tcm_preview -%}
 
 <section class="band reviews" data-section="18-reviews" id="reviews">
 <div class="wrap">
@@ -57,10 +67,100 @@
 <p class="mf-title__lede">{{ section.settings.t_1eca8f5 }}</p>
 </div>
 </div>
-<ul class="revs" id="reviews-list">
+    {% if tcm_preview %}<div aria-label="Sample rating summary" class="revs__sum">
+<span aria-hidden="true" class="rev__stamp rev__stamp--sum">{{ section.settings.t_58fabfa }}</span>
+<p class="revs__avg">{{ section.settings.t_ea086d8 }}</p>
+<div><p class="rev__stars"><span aria-hidden="true">★★★★★</span></p><p class="revs__n">{{ section.settings.t_a9cea18 }}</p></div>
+<ul aria-hidden="true" class="revs__bars">{%- for block in section.blocks -%}{%- if block.type == 'revs-li' %}<li {{ block.shopify_attributes }}><span>{{ block.settings.b001 }}</span><i></i><b>{{ block.settings.b002 }}</b></li>
+{% endif -%}{%- endfor -%}</ul>
+</div>
+<p class="revs__note">{{ section.settings.t_915d49b }}</p>{% endif %}
+    {% if tcm_preview %}<div class="vids">
+<h3 class="h3 vids__h">{{ section.settings.t_1fd08ae }}</h3>
+<ul class="vids__list" role="list">
+{%- for block in section.blocks -%}{%- if block.type == 'vids-vid' %}<li class="vid" {{ block.shopify_attributes }}><span aria-hidden="true" class="rev__stamp">{{ block.settings.b001 }}</span>
+<div aria-label="Sample video slot: a verified buyer's own video goes here" class="vid__frame" role="img"><span aria-hidden="true" class="vid__play"></span><span class="mono vid__len">{{ block.settings.b002 }}</span></div>
+<div class="vid__body">
+<p class="vid__t">{{ block.settings.b003 }}</p>
+<p class="rev__by">{{ block.settings.b004 }}</p>
+<p class="rev__meta">{{ block.settings.b005 }}</p>
+</div>
+</li>
+{% endif -%}{%- endfor -%}
+
+
 </ul>
+</div>{% endif %}
+    <div class="revs__app">{%- for block in section.blocks -%}{%- if block.type == '@app' -%}{% render block %}{%- endif -%}{%- endfor -%}</div>
+    <ul class="revs" id="reviews-list">
+      
+      {% if tcm_preview %}
+      <li class="rev"><span aria-hidden="true" class="rev__stamp">{{ section.settings.t_58fabfa_2 }}</span>
+<figure class="rev__ph"><img alt="Sample photo slot: the buyer's own photo goes here" decoding="async" height="480" loading="lazy" sizes="(min-width: 1024px) 360px, (min-width: 768px) 45vw, 88vw" src="{{ 'tcm-photo-nx-use-peel-480.webp' | asset_url }}" srcset="{{ 'tcm-photo-nx-use-peel-480.webp' | asset_url }} 480w, {{ 'tcm-photo-nx-use-peel-800.webp' | asset_url }} 800w" width="480"/><figcaption class="ph__tag ph__tag--sample">{{ section.settings.t_4ccfaf5 }}</figcaption></figure>
+<div class="rev__body">
+<p aria-label="[rating] out of 5" class="rev__stars">{{ section.settings.t_40a81ec }}</p>
+<p class="rev__t">{{ section.settings.t_a2dc6c0 }}</p>
+<p class="rev__q">{{ section.settings.t_a2a3123 }}</p>
+<p class="rev__by">{{ section.settings.t_a116133 }}</p>
+<p class="rev__meta">{{ section.settings.t_6712ad3 }}</p>
+</div>
+</li>
+<li class="rev"><span aria-hidden="true" class="rev__stamp">{{ section.settings.t_58fabfa_3 }}</span>
+<figure class="rev__ph"><img alt="Sample photo slot: the buyer's own photo goes here" decoding="async" height="480" loading="lazy" sizes="(min-width: 1024px) 360px, (min-width: 768px) 45vw, 88vw" src="{{ 'tcm-photo-nx-bundle-2-480.webp' | asset_url }}" srcset="{{ 'tcm-photo-nx-bundle-2-480.webp' | asset_url }} 480w, {{ 'tcm-photo-nx-bundle-2-800.webp' | asset_url }} 800w" width="480"/><figcaption class="ph__tag ph__tag--sample">{{ section.settings.t_4ccfaf5_2 }}</figcaption></figure>
+<div class="rev__body">
+<p aria-label="[rating] out of 5" class="rev__stars">{{ section.settings.t_40a81ec_2 }}</p>
+<p class="rev__t">{{ section.settings.t_d984948 }}</p>
+<p class="rev__q">{{ section.settings.t_0afc13a }}</p>
+<p class="rev__by">{{ section.settings.t_a116133_2 }}</p>
+<p class="rev__meta">{{ section.settings.t_6712ad3_2 }}</p>
+</div>
+</li>
+<li class="rev"><span aria-hidden="true" class="rev__stamp">{{ section.settings.t_58fabfa_4 }}</span>
+<figure class="rev__ph"><img alt="Sample photo slot: the buyer's own photo goes here" decoding="async" height="480" loading="lazy" sizes="(min-width: 1024px) 360px, (min-width: 768px) 45vw, 88vw" src="{{ 'tcm-photo-nx-macro-layer-480.webp' | asset_url }}" srcset="{{ 'tcm-photo-nx-macro-layer-480.webp' | asset_url }} 480w, {{ 'tcm-photo-nx-macro-layer-800.webp' | asset_url }} 800w" width="480"/><figcaption class="ph__tag ph__tag--sample">{{ section.settings.t_4ccfaf5_3 }}</figcaption></figure>
+<div class="rev__body">
+<p aria-label="[rating] out of 5" class="rev__stars">{{ section.settings.t_40a81ec_3 }}</p>
+<p class="rev__t">{{ section.settings.t_22c3479 }}</p>
+<p class="rev__q">{{ section.settings.t_ede8d22 }}</p>
+<p class="rev__by">{{ section.settings.t_a116133_3 }}</p>
+<p class="rev__meta">{{ section.settings.t_c0163d4 }}</p>
+</div>
+</li>
+<li class="rev"><span aria-hidden="true" class="rev__stamp">{{ section.settings.t_58fabfa_5 }}</span>
+<figure class="rev__ph"><img alt="Sample photo slot: the buyer's own photo goes here" decoding="async" height="480" loading="lazy" sizes="(min-width: 1024px) 360px, (min-width: 768px) 45vw, 88vw" src="{{ 'tcm-photo-nx-box-trio-480.webp' | asset_url }}" srcset="{{ 'tcm-photo-nx-box-trio-480.webp' | asset_url }} 480w, {{ 'tcm-photo-nx-box-trio-800.webp' | asset_url }} 800w" width="480"/><figcaption class="ph__tag ph__tag--sample">{{ section.settings.t_4ccfaf5_4 }}</figcaption></figure>
+<div class="rev__body">
+<p aria-label="[rating] out of 5" class="rev__stars">{{ section.settings.t_40a81ec_4 }}</p>
+<p class="rev__t">{{ section.settings.t_d35cfb6 }}</p>
+<p class="rev__q">{{ section.settings.t_315e6ff }}</p>
+<p class="rev__src">{{ section.settings.t_7d02f92 }}</p><p class="rev__by">{{ section.settings.t_a116133_4 }}</p>
+<p class="rev__meta">{{ section.settings.t_6712ad3_3 }}</p>
+</div>
+</li>
+<li class="rev"><span aria-hidden="true" class="rev__stamp">{{ section.settings.t_58fabfa_6 }}</span>
+<figure class="rev__ph"><img alt="Sample photo slot: the buyer's own photo goes here" decoding="async" height="480" loading="lazy" sizes="(min-width: 1024px) 360px, (min-width: 768px) 45vw, 88vw" src="{{ 'tcm-photo-nx-still-duo-480.webp' | asset_url }}" srcset="{{ 'tcm-photo-nx-still-duo-480.webp' | asset_url }} 480w, {{ 'tcm-photo-nx-still-duo-800.webp' | asset_url }} 800w" width="480"/><figcaption class="ph__tag ph__tag--sample">{{ section.settings.t_4ccfaf5_5 }}</figcaption></figure>
+<div class="rev__body">
+<p aria-label="[rating] out of 5" class="rev__stars">{{ section.settings.t_40a81ec_5 }}</p>
+<p class="rev__t">{{ section.settings.t_0d06ee1 }}</p>
+<p class="rev__q">{{ section.settings.t_e08a79c }}</p>
+<p class="rev__by">{{ section.settings.t_a116133_5 }}</p>
+<p class="rev__meta">{{ section.settings.t_6712ad3_4 }}</p>
+</div>
+</li>
+<li class="rev"><span aria-hidden="true" class="rev__stamp">{{ section.settings.t_58fabfa_7 }}</span>
+<figure class="rev__ph"><img alt="Sample photo slot: the buyer's own photo goes here" decoding="async" height="480" loading="lazy" sizes="(min-width: 1024px) 360px, (min-width: 768px) 45vw, 88vw" src="{{ 'tcm-photo-nx-herbs-flatlay-480.webp' | asset_url }}" srcset="{{ 'tcm-photo-nx-herbs-flatlay-480.webp' | asset_url }} 480w, {{ 'tcm-photo-nx-herbs-flatlay-800.webp' | asset_url }} 800w" width="480"/><figcaption class="ph__tag ph__tag--sample">{{ section.settings.t_4ccfaf5_6 }}</figcaption></figure>
+<div class="rev__body">
+<p aria-label="[rating] out of 5" class="rev__stars">{{ section.settings.t_40a81ec_6 }}</p>
+<p class="rev__t">{{ section.settings.t_83781fc }}</p>
+<p class="rev__q">{{ section.settings.t_89aa3ad }}</p>
+<p class="rev__by">{{ section.settings.t_a116133_6 }}</p>
+<p class="rev__meta">{{ section.settings.t_c0163d4_2 }}</p>
+</div>
+</li>
+      {% endif %}
+    </ul>
 </div>
 </section>
+
+{%- endif -%}
 
 {% schema %}
 {
@@ -68,6 +168,20 @@
  "tag": "div",
  "class": "tcm-section",
  "settings": [
+  {
+   "type": "checkbox",
+   "id": "preview_samples",
+   "label": "Preview theme only: show the SAMPLE parts",
+   "default": true,
+   "info": "The SAMPLE doctor, paperwork and frames show while this theme is unpublished, for review. Never on the live theme: they switch off by themselves once it is published."
+  },
+  {
+   "type": "checkbox",
+   "id": "show_reviews_wall",
+   "label": "Show step 18: real, verified reviews only",
+   "default": false,
+   "info": "Add the review app's block to this section first (Add block > Apps). Only verified buyers' reviews of this product, at every star level. Off: step 18 shows nothing on the live store."
+  },
   {
    "type": "header",
    "content": "Copy (docs/03, word for word)"
@@ -83,7 +197,355 @@
    "id": "t_1eca8f5",
    "label": "Every review here is from a verified buyer, with the…",
    "default": "Every review here is from a verified buyer, with their own photo, unedited, at every star level."
+  },
+  {
+   "type": "text",
+   "id": "t_58fabfa",
+   "label": "Sample",
+   "default": "Sample"
+  },
+  {
+   "type": "text",
+   "id": "t_ea086d8",
+   "label": "[4.x]",
+   "default": "[4.x]"
+  },
+  {
+   "type": "text",
+   "id": "t_a9cea18",
+   "label": "[number] verified reviews, every star level shown",
+   "default": "[number] verified reviews, every star level shown"
+  },
+  {
+   "type": "textarea",
+   "id": "t_915d49b",
+   "label": "Sample layout: every [bracket] becomes a real, verif…",
+   "default": "Sample layout: every [bracket] becomes a real, verified review with the buyer’s own photo, from the review app. Reviews of another listing never appear here as Norolax reviews."
+  },
+  {
+   "type": "text",
+   "id": "t_1fd08ae",
+   "label": "In their own words, on video",
+   "default": "In their own words, on video"
+  },
+  {
+   "type": "text",
+   "id": "t_58fabfa_2",
+   "label": "Sample",
+   "default": "Sample"
+  },
+  {
+   "type": "text",
+   "id": "t_4ccfaf5",
+   "label": "Sample photo",
+   "default": "Sample photo"
+  },
+  {
+   "type": "html",
+   "id": "t_40a81ec",
+   "label": "★★★★★ [rating]",
+   "default": "<span aria-hidden=\"true\">★★★★★</span> <span class=\"rev__rating\">[rating]</span>"
+  },
+  {
+   "type": "text",
+   "id": "t_a2dc6c0",
+   "label": "[Their headline, in their own words]",
+   "default": "[Their headline, in their own words]"
+  },
+  {
+   "type": "text",
+   "id": "t_a2a3123",
+   "label": "[What the first night was like: where it ached, wher…",
+   "default": "[What the first night was like: where it ached, where they put it, how long they wore it.]"
+  },
+  {
+   "type": "html",
+   "id": "t_a116133",
+   "label": "[First name, last initial] [City, State]",
+   "default": "<span class=\"rev__name\">[First name, last initial]</span> <span class=\"rev__where\">[City, State]</span>"
+  },
+  {
+   "type": "html",
+   "id": "t_6712ad3",
+   "label": "[Verified buyer] [Patch: Lower back] [Date]",
+   "default": "<span class=\"rev__ver\">[Verified buyer]</span> <span>[Patch: Lower back]</span> <span>[Date]</span>"
+  },
+  {
+   "type": "text",
+   "id": "t_58fabfa_3",
+   "label": "Sample",
+   "default": "Sample"
+  },
+  {
+   "type": "text",
+   "id": "t_4ccfaf5_2",
+   "label": "Sample photo",
+   "default": "Sample photo"
+  },
+  {
+   "type": "html",
+   "id": "t_40a81ec_2",
+   "label": "★★★★★ [rating]",
+   "default": "<span aria-hidden=\"true\">★★★★★</span> <span class=\"rev__rating\">[rating]</span>"
+  },
+  {
+   "type": "text",
+   "id": "t_d984948",
+   "label": "[Why they came back for the second box]",
+   "default": "[Why they came back for the second box]"
+  },
+  {
+   "type": "text",
+   "id": "t_0afc13a",
+   "label": "[What made them order again, and who the free box we…",
+   "default": "[What made them order again, and who the free box went to.]"
+  },
+  {
+   "type": "html",
+   "id": "t_a116133_2",
+   "label": "[First name, last initial] [City, State]",
+   "default": "<span class=\"rev__name\">[First name, last initial]</span> <span class=\"rev__where\">[City, State]</span>"
+  },
+  {
+   "type": "html",
+   "id": "t_6712ad3_2",
+   "label": "[Verified buyer] [Patch: Lower back] [Date]",
+   "default": "<span class=\"rev__ver\">[Verified buyer]</span> <span>[Patch: Lower back]</span> <span>[Date]</span>"
+  },
+  {
+   "type": "text",
+   "id": "t_58fabfa_4",
+   "label": "Sample",
+   "default": "Sample"
+  },
+  {
+   "type": "text",
+   "id": "t_4ccfaf5_3",
+   "label": "Sample photo",
+   "default": "Sample photo"
+  },
+  {
+   "type": "html",
+   "id": "t_40a81ec_3",
+   "label": "★★★★★ [rating]",
+   "default": "<span aria-hidden=\"true\">★★★★★</span> <span class=\"rev__rating\">[rating]</span>"
+  },
+  {
+   "type": "text",
+   "id": "t_22c3479",
+   "label": "[How the cool, then warm felt]",
+   "default": "[How the cool, then warm felt]"
+  },
+  {
+   "type": "text",
+   "id": "t_ede8d22",
+   "label": "[The feel on the skin over the day, and whether it s…",
+   "default": "[The feel on the skin over the day, and whether it stayed on through work and sleep.]"
+  },
+  {
+   "type": "html",
+   "id": "t_a116133_3",
+   "label": "[First name, last initial] [City, State]",
+   "default": "<span class=\"rev__name\">[First name, last initial]</span> <span class=\"rev__where\">[City, State]</span>"
+  },
+  {
+   "type": "html",
+   "id": "t_c0163d4",
+   "label": "[Verified buyer] [Patch: Neck or knee] [Date]",
+   "default": "<span class=\"rev__ver\">[Verified buyer]</span> <span>[Patch: Neck or knee]</span> <span>[Date]</span>"
+  },
+  {
+   "type": "text",
+   "id": "t_58fabfa_5",
+   "label": "Sample",
+   "default": "Sample"
+  },
+  {
+   "type": "text",
+   "id": "t_4ccfaf5_4",
+   "label": "Sample photo",
+   "default": "Sample photo"
+  },
+  {
+   "type": "html",
+   "id": "t_40a81ec_4",
+   "label": "★★★★★ [rating]",
+   "default": "<span aria-hidden=\"true\">★★★★★</span> <span class=\"rev__rating\">[rating]</span>"
+  },
+  {
+   "type": "text",
+   "id": "t_d35cfb6",
+   "label": "[Their headline, translated word for word]",
+   "default": "[Their headline, translated word for word]"
+  },
+  {
+   "type": "text",
+   "id": "t_315e6ff",
+   "label": "[The buyer’s own words, translated in full, nothing …",
+   "default": "[The buyer’s own words, translated in full, nothing left out.]"
+  },
+  {
+   "type": "text",
+   "id": "t_7d02f92",
+   "label": "Translated from Chinese · [platform, shop and date] …",
+   "default": "Translated from Chinese · [platform, shop and date] · the same formula, sold in China as [Chinese product name]"
+  },
+  {
+   "type": "html",
+   "id": "t_a116133_4",
+   "label": "[First name, last initial] [City, State]",
+   "default": "<span class=\"rev__name\">[First name, last initial]</span> <span class=\"rev__where\">[City, State]</span>"
+  },
+  {
+   "type": "html",
+   "id": "t_6712ad3_3",
+   "label": "[Verified buyer] [Patch: Lower back] [Date]",
+   "default": "<span class=\"rev__ver\">[Verified buyer]</span> <span>[Patch: Lower back]</span> <span>[Date]</span>"
+  },
+  {
+   "type": "text",
+   "id": "t_58fabfa_6",
+   "label": "Sample",
+   "default": "Sample"
+  },
+  {
+   "type": "text",
+   "id": "t_4ccfaf5_5",
+   "label": "Sample photo",
+   "default": "Sample photo"
+  },
+  {
+   "type": "html",
+   "id": "t_40a81ec_5",
+   "label": "★★★★★ [rating]",
+   "default": "<span aria-hidden=\"true\">★★★★★</span> <span class=\"rev__rating\">[rating]</span>"
+  },
+  {
+   "type": "text",
+   "id": "t_0d06ee1",
+   "label": "[What they tried before]",
+   "default": "[What they tried before]"
+  },
+  {
+   "type": "text",
+   "id": "t_e08a79c",
+   "label": "[The pills, pads or creams they had used, in their w…",
+   "default": "[The pills, pads or creams they had used, in their words, and how this compared for them.]"
+  },
+  {
+   "type": "html",
+   "id": "t_a116133_5",
+   "label": "[First name, last initial] [City, State]",
+   "default": "<span class=\"rev__name\">[First name, last initial]</span> <span class=\"rev__where\">[City, State]</span>"
+  },
+  {
+   "type": "html",
+   "id": "t_6712ad3_4",
+   "label": "[Verified buyer] [Patch: Lower back] [Date]",
+   "default": "<span class=\"rev__ver\">[Verified buyer]</span> <span>[Patch: Lower back]</span> <span>[Date]</span>"
+  },
+  {
+   "type": "text",
+   "id": "t_58fabfa_7",
+   "label": "Sample",
+   "default": "Sample"
+  },
+  {
+   "type": "text",
+   "id": "t_4ccfaf5_6",
+   "label": "Sample photo",
+   "default": "Sample photo"
+  },
+  {
+   "type": "html",
+   "id": "t_40a81ec_6",
+   "label": "★★★★★ [rating]",
+   "default": "<span aria-hidden=\"true\">★★★★★</span> <span class=\"rev__rating\">[rating]</span>"
+  },
+  {
+   "type": "text",
+   "id": "t_83781fc",
+   "label": "[What they noticed about the herbs]",
+   "default": "[What they noticed about the herbs]"
+  },
+  {
+   "type": "text",
+   "id": "t_89aa3ad",
+   "label": "[The smell, the box, the leaflet: whatever they chos…",
+   "default": "[The smell, the box, the leaflet: whatever they chose to write about.]"
+  },
+  {
+   "type": "html",
+   "id": "t_a116133_6",
+   "label": "[First name, last initial] [City, State]",
+   "default": "<span class=\"rev__name\">[First name, last initial]</span> <span class=\"rev__where\">[City, State]</span>"
+  },
+  {
+   "type": "html",
+   "id": "t_c0163d4_2",
+   "label": "[Verified buyer] [Patch: Neck or knee] [Date]",
+   "default": "<span class=\"rev__ver\">[Verified buyer]</span> <span>[Patch: Neck or knee]</span> <span>[Date]</span>"
   }
- ]
+ ],
+ "blocks": [
+  {
+   "type": "revs-li",
+   "name": "Revs li",
+   "settings": [
+    {
+     "type": "text",
+     "id": "b001",
+     "label": "5",
+     "default": "5"
+    },
+    {
+     "type": "text",
+     "id": "b002",
+     "label": "[n]",
+     "default": "[n]"
+    }
+   ]
+  },
+  {
+   "type": "vids-vid",
+   "name": "Vids vid",
+   "settings": [
+    {
+     "type": "text",
+     "id": "b001",
+     "label": "Sample",
+     "default": "Sample"
+    },
+    {
+     "type": "text",
+     "id": "b002",
+     "label": "[0:45]",
+     "default": "[0:45]"
+    },
+    {
+     "type": "text",
+     "id": "b003",
+     "label": "[Their first night: where it ached, where they put i…",
+     "default": "[Their first night: where it ached, where they put it, how it felt by morning]"
+    },
+    {
+     "type": "html",
+     "id": "b004",
+     "label": "[First name, last initial] [Age · City, State]",
+     "default": "<span class=\"rev__name\">[First name, last initial]</span> <span class=\"rev__where\">[Age · City, State]</span>"
+    },
+    {
+     "type": "html",
+     "id": "b005",
+     "label": "[Verified buyer · filmed with written consent] [Patc…",
+     "default": "<span class=\"rev__ver\">[Verified buyer · filmed with written consent]</span> <span>[Patch: Lower back]</span>"
+    }
+   ]
+  },
+  {
+   "type": "@app"
+  }
+ ],
+ "max_blocks": 50
 }
 {% endschema %}
