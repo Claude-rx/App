@@ -59,3 +59,27 @@ The research behind the persona is about sciatica: nerve pain down the leg, ofte
 
 - Meta and Google: no before/after bodies, no "you" + health condition phrasing in ads ("Do you have back pain?" in ads can be rejected), no implied knowledge of a condition. The page can use the persona pill; ads should phrase it as a situation.
 - Shopify: native checkout only.
+
+## v8 rules (10 Dec 2026): the name, the offer, the gifts and the samples
+
+- **The name.** The product is a **gāoyào (膏药), the Chinese herbal plaster**; "patch" is only for other products ("a
+  drugstore patch"). The comparison in step 9 compares what can be checked: layers, the eleven botanicals, the size,
+  the wear time on each label ("8 to 12 hours" is what common drugstore patch labels say; no brand is named). It never
+  says the plaster reaches deeper, works faster or works better than another product: that would need tests we do not
+  have.
+- **The doctor explains, as tradition.** "In Miao and Chinese medicine, X is used to…" is fine; "X does Y in this
+  plaster" is not. Camphor and menthol are the US actives; the claim stays the label claim.
+- **Relief, never cure.** Zed asked for "cure" and "fully cured" (10 Dec 2026). A cure claim turns an OTC external
+  analgesic into an unapproved new drug (FD&C Act 201(g), 505) and is a deceptive claim to the FTC; Meta, TikTok and
+  Google reject it. The emotional arc stays: the pain, the first night, the life back, in relief language.
+- **"Free" and "worth".** Buy N Get N Free is true only while a single box sells at the regular $39 (16 CFR 251). A
+  gift's "worth $X" is shown only once Norolax really sells that gift at $X; until then the values are
+  `needs_confirmation` and the kit stays off the live store (16 CFR 233). The mystery gift states its minimum value and
+  always ships; it is never empty, never a sample of the plaster.
+- **No "most popular" or "best value"** without sales data or a lower unit price: the cards say "Recommended" and
+  "Most gifts".
+- **Samples.** The SAMPLE reviews, the SAMPLE rating line, the SAMPLE certificate pictures (AI stand-ins) and the
+  SAMPLE doctor are design mock-ups: they render only in the review builds and on the unpublished preview theme
+  (`tcm_preview`), stamped SAMPLE in the pixels, and never reach the live store. Reviews copied from Amazon, Taobao or
+  any other listing never appear as Norolax reviews (16 CFR 465.2: review hijacking); no Trustpilot name, logo or
+  colours (it would suggest a verification that did not happen).
