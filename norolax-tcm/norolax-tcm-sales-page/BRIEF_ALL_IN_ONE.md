@@ -2,7 +2,7 @@
 
 This single file joins PROMPT.md, CLAUDE.md and docs/01 to docs/12. The kit folder has the same text split into files, plus the assets, config, tools and references.
 
-> **Snapshot of the kit as handed over (8 Dec 2026).** The split files are current and win where they differ: copy v2 (docs/03, generated from the page), the founder chapter 8e, and design v4 "Indigo and Porcelain" (docs/05, docs/06, docs/13), which retires the paper, engraving and Cormorant/Plex look described below.
+> **Snapshot of the kit as handed over (8 Dec 2026).** The split files are current and win where they differ: copy v2 (docs/03, generated from the page), the founder chapter 8e (now 8f), the doctor-as-hero sample (docs/14), and design v4 "Indigo and Porcelain" (docs/05, docs/06, docs/13), which retires the paper, engraving and Cormorant/Plex look described below.
 
 
 ---

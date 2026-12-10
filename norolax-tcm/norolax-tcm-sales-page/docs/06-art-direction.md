@@ -22,6 +22,7 @@ Look line for new paintings (GPT Image 2.5, 2K; 3:2 or 4:3 for scenes, 16:9 for 
 - **Objects, not people,** wherever the page argues (step 9 pills, heating pad, drugstore patch, mat, massage table; step 20 the brush and letter).
 - **Deep bands:** the route map is remade in the same world (the v4 porcelain channel figure `ch-chart` was replaced in v5 by the painted chart `pt-chart`): a midnight-indigo relief map with no text (`fd-route-map`; the place labels are HTML, so they stay translatable and true).
 - **Honesty chips** stay on every image that needs one: Model, Illustrative scene (plus Models), Dramatization (plus Model or Models), Illustration (every painting). Still lifes of objects and ingredients carry none, like the herb flat lay.
+- **Sample photo · replace** (dashed gold on indigo, `.ph__tag--sample`): only on the seven AI stand-ins of the doctor in the 8f review build (`sample-dr-*`, docs/14), which also carry a diagonal SAMPLE watermark and a band "SAMPLE · AI stand-in, not a real doctor · replace with a real photo" in the pixels. Never on the live page, the store or an ad. The real doctor's photos are real photos only (docs/14 A5 has the shot list); his face is never generated.
 - **Never:** glowing skin, blue "pain" overlays, red-hot zones, molecules, lab-coat stock, neon, glossy 3D plastic, a cinnabar background.
 
 Look line for new stills (GPT Image 2.5, 1:1, 1K):

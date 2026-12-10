@@ -5,6 +5,35 @@ two patch styles × 1, 2 or 3 book boxes of 10). Method: the Seven Sweeps (clari
 specificity, emotion, zero risk), then an expert panel. Rules kept: no new claims, no em or en dashes, compliance per
 docs/08, the voice of docs/04.
 
+## 8f, the doctor as the hero, built as a sample (10 Dec 2026)
+
+**What Zed asked.** "For the doctor, it's mandatory to create a whole persona around the doctor, to make it as a
+public, as an authority figure, to be the hero of the story… make it as a sample. At the end, I can give you the real
+doctor with the real name… so I can show to the real doctor, and he can take the same content… I need the exact how
+the image they're gonna be, the whole story, how it's gonna be, and everything."
+
+**What changed from before.** Twice earlier Zed asked for a doctor and Claude kept the founder, because an invented
+doctor on the live page is a fake endorsement. This time the doctor is a **sample for a real doctor to take over**,
+not a doctor on the page, so it is built in full and kept off the live page:
+
+| Part | Built |
+| --- | --- |
+| The chapter | 8f either/or: the founder while `toggles.doctor` is off (the live page, unchanged), the doctor when it is on. Headline "A doctor went looking for the secret.", the opening line, the hero photo with a Miao master, five photo stops (the clinic, the question, Guizhou, Qiandongnan, the new way), the shared "old way, made new" turn, his signature (portrait, own words, name and credential, licence, city) and a note with his disclosure and where the photos come from |
+| Facts | 11 [bracketed] placeholders in `config/page.config.json` → `doctor` (name, short name, credential, licence, city, years, trip date and length, quote, disclosure, photo note) |
+| Photos | 7 AI stand-ins (`sample-dr-*`), SAMPLE burned into the pixels, tagged "Sample photo · replace", alt text starting "Sample photo, an AI stand-in for the real doctor" |
+| Review | `npm run build:preview-doctor` → `site/preview-doctor.html`; local shots `shots/handback/8f-doctor-sample-1440.jpg` and `-390.jpg` (not committed); the brief and the preview as a private review page |
+| Shopify | The facts are settings and the photos seven image pickers ("Doctor photo, … (never generated)") under "8f · The doctor (real doctor only)", with the switch "Show 8f as the doctor's story". The sample photos are never ported. The storefront shows the doctor only when every fact is free of [brackets] and all seven photos are chosen; until then, the founder |
+| The brief | **docs/14**: the story word for word, the facts he sends, the seven-photo shot list, who else may be in frame, what a doctor may and may not say (FTC Endorsement Guides), the paperwork Zed keeps, and how it goes live |
+
+**Rules kept.** The real doctor's face is never generated; every line must be true for him or is rewritten; the
+stand-ins never reach the store or an ad (tested); the note under the chapter discloses his connection to Norolax.
+
+**On the theme** (10 Dec 2026): `sections/tcm-08-solution-mechanism.liquid` (commit 2faca2c) and `assets/tcm-page.css`,
+md5 checked. The first upload was dropped without an error: Shopify refused picker labels of up to 75 characters and a
+289-character help text; labels are now 55 or fewer, help text 230 or fewer, and `test_shopify` guards both. The
+storefront preview still shows the founder: 19 of 19 sections, 0 Liquid errors, 65 of 65 images, no doctor text, no
+horizontal scroll at 390 and 1440.
+
 ## v5, the story told the old Chinese way (10 Dec 2026)
 
 **What Zed asked.** "Avoid a Western guy or woman. Show the root problem the way the Chinese showed it, in that old drawing style. Then the solution, the most important part: the whole history of Chinese medicine, the masters, how they get the ingredients, how hard and how rare they are, from the mountains, generation to generation. And we must have the hero: a doctor who came to China to discover the secret, and turned the old way into the new way, then the product."

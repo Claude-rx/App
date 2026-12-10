@@ -137,7 +137,7 @@ The key visual (reference for step 13, and for ads and the OG image) and the Ele
 | `norolax-eleven-botanicals-plate-1200x1600.jpg` | 215 KB | 1200 × 1600 |
 | `norolax-key-visual-1600x900.jpg` | 241 KB | 1600 × 900 |
 
-## `assets/photo/` (photography and paintings, v3: 22 photos; 8e adds 7; v4 adds 17 stills; v5 adds 11 paintings)
+## `assets/photo/` (photography and paintings, v3: 22 photos; 8e adds 7; v4 adds 17 stills; v5 adds 11 paintings; the 8f doctor sample adds 7 stand-ins)
 
 Masters in `assets/photo/src/` (JPEG); `tools/make_photos.py` writes `assets/web/photo/{name}-{240,480,800,1200,1600}.webp`.
 `assets/photo/photos.json` lists each one. **All AI-made** with Kie.ai (GPT Image 2.5), the product shots from the real
@@ -168,6 +168,13 @@ the boxes exist, and if the shipped box differs from the concept.
 | `fd-young` | dramatization | 1970s photo look: a boy beside his grandmother at a street stall of dried herbs in a small Chinese town | yes (face) | 8f |
 | `fd-california` | dramatization | The same man in a sunny California kitchen, one hand on his lower back, an unlabelled pill bottle on the counter | yes (face) | 8f |
 | `fd-home` | dramatization | The same man on his back porch at golden hour holding the indigo plaster, liner half peeled | yes (face) | 8f |
+| `sample-dr-master` | sample | A doctor (an AI stand-in) learning from an elderly Miao master healer at a table of dried herbs in Guizhou (2048 × 1152). SAMPLE watermark and band in the pixels; review build only, never ported, never published (docs/14) | stand-in (Sample photo · replace) | 8f doctor hero photo, `toggles.doctor` |
+| `sample-dr-clinic` | sample | The stand-in doctor in a white coat explaining the lower spine to a patient on a spine model (1536 × 2048). SAMPLE watermark and band in the pixels; review build only, never ported, never published (docs/14) | stand-in (Sample photo · replace) | 8f doctor stop 01, `toggles.doctor` |
+| `sample-dr-study` | sample | The stand-in doctor at night reading an old illustrated book of Chinese medicine (1536 × 2048). SAMPLE watermark and band in the pixels; review build only, never ported, never published (docs/14) | stand-in (Sample photo · replace) | 8f doctor stop 02, `toggles.doctor` |
+| `sample-dr-journey` | sample | The stand-in doctor with a backpack at the stone steps into a Miao village, a young guide pointing the way (2048 × 1360). SAMPLE watermark and band in the pixels; review build only, never ported, never published (docs/14) | stand-in (Sample photo · replace) | 8f doctor stop 03, `toggles.doctor` |
+| `sample-dr-maker` | sample | The stand-in doctor beside a Miao herbal maker weighing roots and bark on a hand scale (2048 × 1360). SAMPLE watermark and band in the pixels; review build only, never ported, never published (docs/14) | stand-in (Sample photo · replace) | 8f doctor stop 04, `toggles.doctor` |
+| `sample-dr-apply` | sample | The stand-in doctor pressing a plain herbal plaster onto a patient's lower back in the clinic (2048 × 1360). SAMPLE watermark and band in the pixels; review build only, never ported, never published (docs/14) | stand-in (Sample photo · replace) | 8f doctor stop 05, `toggles.doctor` |
+| `sample-dr-portrait` | sample | The stand-in doctor's portrait in a consulting room, white coat, looking at the camera (1536 × 2048). SAMPLE watermark and band in the pixels; review build only, never ported, never published (docs/14) | stand-in (Sample photo · replace) | 8f doctor signature, `toggles.doctor` |
 | `ch-village` | scene | A Miao village of dark wooden stilt houses below karst peaks and rice terraces in morning mist (no people) | no | 17 (8a until v5) |
 | `ch-elder` | scene | An elderly Miao herbalist shows a root to a young apprentice beside trays of drying herbs (models) | yes | off the page since v5 (8c until then) |
 | `ch-grind` | scene | Weathered hands roll an iron boat grinder over bark and roots (hands only) | no | off the page since v5 (8c until then) |

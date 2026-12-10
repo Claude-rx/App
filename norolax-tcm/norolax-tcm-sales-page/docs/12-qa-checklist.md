@@ -19,6 +19,8 @@ Run `python3 tools/qa_check.py site/index.html` first; it covers the items marke
 - [ ] (auto) Red-flag line present in steps 10, 14 and 19
 - [ ] Urgency and scarcity show only true data (no timers, no invented counts); [VERIFY] lines are not on the page
 - [ ] Every photo of a person who is not a verified customer says "Model"
+- [ ] (auto) Step 8f: the live build shows the founder and carries nothing of the doctor sample (no `sample-dr-`, "Sample photo", `data-sample`); the review build `site/preview-doctor.html` tags every stand-in "Sample photo · replace"; the theme carries no sample file and the storefront shows the doctor only with every fact free of [brackets] and all seven real photos (docs/14)
+- [ ] Before `toggles.doctor` goes on: the paperwork in docs/14 B1 is signed, the licence is checked on the state board, and the doctor has signed off the chapter word for word
 
 ## Brand and design
 - [ ] Logo files used as supplied, never retyped; seal alone below 140 px
