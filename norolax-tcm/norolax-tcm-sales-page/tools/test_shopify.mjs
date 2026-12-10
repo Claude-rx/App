@@ -334,7 +334,7 @@ test('toggles: every real-only line renders when switched on', async () => {
 });
 
 const founderOf = html => {
-  const m = html.match(/<div class="band band--walnut bridge"[^>]*\bid="founder"[\s\S]*?<div class="bridge__pics">[\s\S]*?<\/div>\s*<\/div>\s*<\/div>/);
+  const m = html.match(/<div class="band band--walnut bridge"[^>]*\bid="founder"[\s\S]*?<p class="bridge__note">[\s\S]*?<\/p>\s*<\/div>\s*<\/div>/);
   return m ? m[0] : '';
 };
 test('founder: 8e stays off the storefront by default, and while a fact has [brackets] or no photo is chosen', () => {
@@ -373,7 +373,11 @@ test('founder: the theme editor shows 8e to fill in; with real facts and a photo
     const next = s8.nextElementSibling ? s8.nextElementSibling.querySelector('[data-section]') || s8.nextElementSibling : null;
     return { inside: s8.contains(f), last: s8.lastElementChild === f, text: f.innerText,
       photo: f.querySelector('.bridge__me img')?.getAttribute('alt'), pins: f.querySelectorAll('.bridge__pin').length,
-      steps: f.querySelectorAll('.bridge__steps li').length, tags: [...f.querySelectorAll('.ph__tag')].map(t => t.textContent.trim()),
+      steps: f.querySelectorAll('.bridge__steps li').length,
+      figs: [...f.querySelectorAll('figure')].filter(x => x.querySelector('.ph__tag')).map(x => ({ tag: x.querySelector('.ph__tag').textContent.trim(),
+        alt: x.querySelector('img')?.getAttribute('alt') || '', src: x.querySelector('img')?.getAttribute('src') || '', ph: x.classList.contains('ph') })),
+      order: [...f.querySelector('.wrap').children].map(c => c.classList[c.classList.length - 1]),
+      note: f.querySelector('.bridge__note')?.textContent.trim() || '',
       after: document.querySelector('[data-section="09-others-fall-short"]').getBoundingClientRect().top > f.getBoundingClientRect().bottom - 1 };
   });
   assert.deepEqual(p.errors, []);
@@ -382,7 +386,15 @@ test('founder: the theme editor shows 8e to fill in; with real facts and a photo
   assert.equal(info.photo, 'The founder of Norolax');
   assert.equal(info.pins, 2);
   assert.equal(info.steps, 5);
-  assert.deepEqual(info.tags, ['Illustration', 'Dramatization · Model', 'Dramatization · Models']);
+  assert.deepEqual(info.figs.map(x => x.tag), ['Dramatization · Models', 'Illustration', 'Dramatization · Models', 'Dramatization · Model', 'Dramatization · Model', 'Dramatization · Models', 'Dramatization · Model']);
+  for (const x of info.figs.filter(x => x.ph)) {
+    assert.match(x.tag, /^Dramatization · Models?$/, `a story photo without its Dramatization tag: ${x.src}`);
+    assert.match(x.alt, /^Dramatization with (a model|models)/, `a story photo whose alt does not say Dramatization: ${x.src}`);
+  }
+  assert.match(info.figs[0].src, /fd-hero-elder/, 'the chapter must open on the hero with the elder');
+  assert.deepEqual(info.order, ['bridge__intro', 'bridge__hero', 'bridge__map', 'bridge__steps', 'bridge__sign', 'bridge__note']);
+  assert.equal(info.note, 'The journey photos are dramatizations: the founder and the people in the story are played by models.');
+  assert.ok(info.figs.every(x => x.src.includes('tcm-')), 'a founder-chapter image is not a theme asset');
   for (const t of ['Test Founder', 'Born in Testtown, China.', 'A life in Testville, California', 'TESTVILLE'])
     assert.ok(info.text.includes(t), `"${t}" missing from the founder chapter`);
   assert.ok(!/[\u2013\u2014]/.test(info.text), 'a dash in the founder chapter');

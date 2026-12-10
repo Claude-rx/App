@@ -31,6 +31,25 @@ Then: `toggles.narrator: true` (prototype) and "Show 8e" in the theme editor (Sh
 `npm run build:preview` (writes `site/preview-founder.html`) or in the theme editor, which shows it as soon as it is
 switched on. Shots: `shots/handback/8e-founder-1440.jpg` and `-390.jpg`. On theme 169965224155 since commit bcf1586 (13 files, md5 checked); hidden there until the facts are in.
 
+### 8e, second pass: the hero you can see (10 Dec 2026)
+
+Zed: "generate the images of the doctor with AI… we need to see the authority figure and this doctor must be the hero
+of the story. So we need to see him." **Not done as asked:** an AI-made face shown as a doctor is a fake medical
+endorsement (FTC endorsement guides; Meta, TikTok, Google and the payment providers ban it for health products) and
+docs/09 forbids it by name. **Done instead:** the hero is now in front of the reader, as a labelled dramatization.
+
+| Before | Now |
+| --- | --- |
+| Portrait card first, then words, map, five text stops, two small photos (back view, hands) | Headline, then a large photo of the hero with the elder herbalist, the map, five stops each with its own photo, and last the real portrait signing the quote |
+| No face for the hero | One model plays the founder, face visible, the same man across three photos (with the elder, in his California kitchen, on his porch with the plaster), plus a boy with his grandmother for the childhood stop |
+| Tags on two photos | Every journey photo tagged Dramatization · Model(s), alt text starting "Dramatization with…", and the closing line "The journey photos are dramatizations: the founder and the people in the story are played by models." |
+| | No white coat, no stethoscope, no clinic, no "Dr.", no title; the founder's name appears only under the real portrait |
+
+Authority without a fake doctor comes from what is real: the elder and the old way (step 8), the founder who signs
+the chapter with a real photo, and, if one ever agrees, a real licensed practitioner in step 12
+(`toggles.practitioner`). Still hidden on the store until the founder's facts and photo are in (table above). The
+tests now check the order of the chapter, every journey tag and alt text, and the disclosure line.
+
 ## Status after v3 (9 Dec 2026): image-led, half the words in the story
 
 Zed's review of v2: "not following our structure", "not using Chinese images", "not showing the root solution and why

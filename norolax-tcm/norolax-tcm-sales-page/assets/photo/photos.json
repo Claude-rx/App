@@ -1,5 +1,5 @@
 {
-  "_note": "Product photography for the page, made with Kie.ai (GPT Image 2.5) from the real Norolax Contour patch photos as references, on Zed's instruction (8 Dec 2026). The patches match the real product; the people are AI models and carry a visible \"Model\" label wherever they appear. Replace any of these with real photography when it exists (docs/06 shot list): same name, run tools/make_photos.py. v3 (9 Dec 2026) adds the ch-* heritage scenes (Miao village, herbalist and apprentice, grinding, cooking the paste, the compress, a channel chart) and the nx-* story shots (problem, before, after, dream, peel, wear). kind: product, model (label \"Model\"), scene (label \"Illustrative scene\", plus \"models\" when people show), illustration (label \"Illustration\"). None of the ch-* people are real healers: they are never named or quoted. The founder chapter (step 8e, 10 Dec 2026) adds fd-route-map (an engraved map of the Pacific, no text: the place labels are HTML), fd-journey and fd-handover. Those two are dramatizations of the founder's journey with models (back view and hands only, so no invented face stands in for the real founder) and carry \"Dramatization · Model(s)\". kind: dramatization (label \"Dramatization\", plus \"Model\" or \"Models\"). The founder's own portrait is never generated: it is a real photo or nothing.",
+  "_note": "Product photography for the page, made with Kie.ai (GPT Image 2.5) from the real Norolax Contour patch photos as references, on Zed's instruction (8 Dec 2026). The patches match the real product; the people are AI models and carry a visible \"Model\" label wherever they appear. Replace any of these with real photography when it exists (docs/06 shot list): same name, run tools/make_photos.py. v3 (9 Dec 2026) adds the ch-* heritage scenes (Miao village, herbalist and apprentice, grinding, cooking the paste, the compress, a channel chart) and the nx-* story shots (problem, before, after, dream, peel, wear). kind: product, model (label \"Model\"), scene (label \"Illustrative scene\", plus \"models\" when people show), illustration (label \"Illustration\"). None of the ch-* people are real healers: they are never named or quoted. The founder chapter (step 8e, 10 Dec 2026) adds fd-route-map (an engraved map of the Pacific, no text: the place labels are HTML), fd-journey and fd-handover. Those two are dramatizations of the founder's journey with models (back view and hands only). On Zed's request to see the hero (10 Dec 2026) the journey is also played by a model with his face visible: fd-hero-elder, fd-young, fd-california and fd-home, the same man throughout (fd-hero-elder is the face reference). He is never dressed or titled as a doctor, and the chapter says the photos are dramatizations played by models. The founder's portrait in the signature stays a real photo or nothing, never generated and carry \"Dramatization · Model(s)\". kind: dramatization (label \"Dramatization\", plus \"Model\" or \"Models\"). The founder's own portrait is never generated: it is a real photo or nothing.",
   "photos": [
     {
       "name": "nx-still-duo",
@@ -191,6 +191,34 @@
       "person": true,
       "kind": "dramatization",
       "shows": "Dramatization, models, hands only: an elder Miao herbalist hands a Norolax plaster to younger hands, the old black paste on homespun cloth beside them"
+    },
+    {
+      "name": "fd-hero-elder",
+      "file": "fd-hero-elder.jpg",
+      "person": true,
+      "kind": "dramatization",
+      "shows": "Dramatization, models: the founder (played by a model, face visible, no medical dress) sits with the elder Miao herbalist of ch-elder in her workshop as she shows him a dried root; trays of herbs, a notebook"
+    },
+    {
+      "name": "fd-young",
+      "file": "fd-young.jpg",
+      "person": true,
+      "kind": "dramatization",
+      "shows": "Dramatization, models, old family-photo look: a boy with his grandmother at a street stall of dried herbs in a small town in southern China"
+    },
+    {
+      "name": "fd-california",
+      "file": "fd-california.jpg",
+      "person": true,
+      "kind": "dramatization",
+      "shows": "Dramatization, model: the same man in his bright California kitchen, a hand on his lower back, an unlabelled pill bottle and a glass of water on the counter"
+    },
+    {
+      "name": "fd-home",
+      "file": "fd-home.jpg",
+      "person": true,
+      "kind": "dramatization",
+      "shows": "Dramatization, model: the same man on his back porch at golden hour, holding the indigo plaster with its liner half peeled (product from nx-macro-layer)"
     }
   ]
 }

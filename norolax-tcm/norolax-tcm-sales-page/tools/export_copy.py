@@ -241,9 +241,9 @@ class Deck:
                     self.add(f'- *{toggle_note(tog)}:* {t or "an empty slot, filled only with real content."}')
                 elif t:
                     self.add(f'- {t}')
-                alts = [i['alt'] for i in li.find_all('img') if i.get('alt')]
-                for a in alts:
-                    self.add(f'  - Image alt: {a}')
+                for i in li.find_all('img'):
+                    if i.get('alt'):
+                        self.add(f'  - Image alt: {i["alt"]}{model_note(i)}')
             self.add()
             return
         if el.name == 'table':

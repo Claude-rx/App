@@ -25,7 +25,7 @@ Allowed around it: "temporary relief of minor back aches", "cool then warm", "wo
 - that Chinese elders never get back pain, that this is the exact ancient or imperial recipe, that emperors, millionaires or celebrities used it
 - that grandmothers make each plaster by hand, or that the maker is "licensed", "GMP" or "FDA registered" before Zed has the documents
 - that the "secret" is a hidden ingredient (we print all eleven), or that this exact formula is thousands of years old (the tradition is believed to be; say so)
-- an invented doctor or narrator who "discovered" or "rebuilt" the formula. The hero of the story (step 8e) is the real founder, first person, with no medical title; it stays off until the founder confirms every fact (docs/09)
+- an invented doctor or narrator who "discovered" or "rebuilt" the formula. The hero of the story (step 8e) is the real founder, first person, with no medical title; it stays off until the founder confirms every fact (docs/09). The journey may be acted by a labelled model (Dramatization · Model, plus the disclosure line); a model is never dressed or captioned as a doctor, and an AI face never stands in as a physician
 - invented reviews, ratings, review counts, doctors, testimonials, before/after photos; AI people presented as real customers
 - fake scarcity or urgency: countdowns, resetting deadlines, invented "only X left", "selling out", "price goes up tonight". Steps 16 and 17 use only a real shipping cutoff, a real end date, real Shopify inventory or a true restock time (docs/02)
 - telling people to stop or skip their medicine or their doctor

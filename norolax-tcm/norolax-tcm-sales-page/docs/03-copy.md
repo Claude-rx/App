@@ -170,13 +170,13 @@ Eyebrow (mono): THE OLD WAY, BY HAND
 
 H2: **How the healers did it**
 - **Know the herbs.** Taught by an elder, never from a book.
-  - Image alt: Models in an illustrative scene: an elderly Miao herbalist shows a root to a young apprentice beside trays of dried herbs
+  - Image alt: Models in an illustrative scene: an elderly Miao herbalist shows a root to a young apprentice beside trays of dried herbs [labelled Illustrative scene · Models]
 - **Grind by hand.** Roots, bark and vines from the mountain.
-  - Image alt: Illustrative scene: weathered hands roll an iron grinder over dried bark and roots
+  - Image alt: Illustrative scene: weathered hands roll an iron grinder over dried bark and roots [labelled Illustrative scene]
 - **Cook it down.** To a black paste, in an iron wok.
-  - Image alt: Illustrative scene: a dark herbal paste cooks down in an iron wok over a wood fire
+  - Image alt: Illustrative scene: a dark herbal paste cooks down in an iron wok over a wood fire [labelled Illustrative scene]
 - **Press it on the ache.** Spread on cloth, worn on the spot.
-  - Image alt: Models in an illustrative scene: an elderly Miao healer presses a herbal plaster onto a farmer's lower back
+  - Image alt: Models in an illustrative scene: an elderly Miao healer presses a herbal plaster onto a farmer's lower back [labelled Illustrative scene · Models]
 
 ### 8d · 外治, why the outside way works
 
@@ -189,29 +189,34 @@ Eyebrow (mono): 外治 WÀI ZHÌ · WHY THE OUTSIDE WAY WORKS
 ### 8e · THE BRIDGE: the hero of the story is the founder, who carried the secret from Guizhou to America
 
 > *shown only when toggle `narrator` is on (now off):*
-> Real photo of the founder
->
-> Caption: **{founder_name}** · Founder of Norolax
 > Eyebrow (mono): THE BRIDGE · 寻根 BACK TO THE ROOTS
 >
 > H2: **Someone had to carry it across.**
 > Lede: I was born in China and built my life in America. This is how the old secret came home with me.
 >
-> Pull quote: "I did not change the secret. I changed how you wear it."
+> Image alt: Dramatization with models: the founder, played by a model, sits across a table of dried herbs from an elder Miao herbalist as she shows him a root [labelled Dramatization · Models]
+> Caption: Back in Guizhou, learning the old way.
 > Image alt: An engraved map of the Pacific: the mountains of Guizhou, China, on the left, the coast of California on the right, and the route between them [labelled Illustration]
 > **贵州** GUIZHOU
 > {founder_home_short}
 > - 01 · CHINA · Born in {founder_origin}.
+>   - Image alt: Dramatization with models: a boy and his grandmother at a street stall of dried herbs in a small town in China [labelled Dramatization · Models]
 > - 02 · AMERICA · A life in {founder_home}, where a sore back meant another bottle of pills.
+>   - Image alt: Dramatization with a model: the founder in a sunny California kitchen, one hand on his lower back, a pill bottle on the counter [labelled Dramatization · Model]
 > - 03 · GUIZHOU · Back to the Miao mountains, to find the old way.
+>   - Image alt: Dramatization with a model seen from behind: a traveller with a canvas bag walks up stone steps into a Miao village at dawn [labelled Dramatization · Model]
 > - 04 · QIANDONGNAN · A maker who still keeps the eleven botanicals whole.
+>   - Image alt: Dramatization with models, hands only: an elder Miao herbalist hands a Norolax plaster to younger hands, the old black paste beside them [labelled Dramatization · Models]
 > - 05 · HOME · The old secret, in a plaster you peel, press and wear for a day.
+>   - Image alt: Dramatization with a model: the founder on his back porch at golden hour, holding a Norolax plaster with its liner half peeled [labelled Dramatization · Model]
 >
-> Image alt: Dramatization with a model seen from behind: a traveller with a canvas bag walks up stone steps into a Miao village at dawn [labelled Dramatization · Model]
-> Caption: Back to the mountains.
-> Image alt: Dramatization with models, hands only: an elder Miao herbalist hands a Norolax plaster to younger hands, the old black paste beside them [labelled Dramatization · Models]
-> Caption: The old way, handed to the new.
-
+> Real photo of the founder
+>
+> Pull quote: "I did not change the secret. I changed how you wear it."
+> **{founder_name}** · Founder of Norolax
+>
+> The journey photos are dramatizations: the founder and the people in the story are played by models.
+>
 ---
 
 ## 9 · Clarify why other solutions fall short
@@ -365,9 +370,9 @@ H2: **Peel. Press. Wear it through your day.**
 - Peel. · Clean, dry skin. Lift the liner.
   - Image alt: Hands peel the paper liner off a Norolax plaster to show the brown herbal layer
 - Press. · Over the ache, centred. Smooth it from the middle out.
-  - Image alt: Hands press the Norolax plaster onto a lower back and smooth it from the middle out
+  - Image alt: Hands press the Norolax plaster onto a lower back and smooth it from the middle out [labelled Model]
 - Wear up to 24 hours. · Then a fresh one. One plaster at a time on the same area.
-  - Image alt: Model reaching for a kitchen shelf, the Norolax plaster on her lower back
+  - Image alt: Model reaching for a kitchen shelf, the Norolax plaster on her lower back [labelled Model]
 
 **Never here:** on broken, irritated or numb skin, on the face, near the eyes, or under a heating pad.
 

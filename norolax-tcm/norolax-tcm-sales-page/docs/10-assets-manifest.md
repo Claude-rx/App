@@ -137,13 +137,15 @@ The key visual (reference for step 13, and for ads and the OG image) and the Ele
 | `norolax-eleven-botanicals-plate-1200x1600.jpg` | 215 KB | 1200 × 1600 |
 | `norolax-key-visual-1600x900.jpg` | 241 KB | 1600 × 900 |
 
-## `assets/photo/` (photography, v3: 22 photos; 8e adds 3)
+## `assets/photo/` (photography, v3: 22 photos; 8e adds 7)
 
 Masters in `assets/photo/src/` (JPEG); `tools/make_photos.py` writes `assets/web/photo/{name}-{240,480,800,1200,1600}.webp`.
 `assets/photo/photos.json` lists each one. **All AI-made** with Kie.ai (GPT Image 2.5), the product shots from the real
 Contour patch photos as references (Zed's choice, 8 Dec 2026). Every photo of a person carries a visible **Model** tag;
 every scene of Miao healers, villages and the old way carries **Illustrative scene** (and **Models** when people are in
-it): no named healer, no quote, no invented narrator (docs/09). Replace with real photography of the real box and
+it): no named healer, no quote, no invented narrator (docs/09). The 8e journey photos carry **Dramatization · Model(s)**:
+one model plays the founder, the same man in `fd-hero-elder`, `fd-california` and `fd-home` (made from `fd-hero-elder`
+as the reference), never in a white coat or with a title; the founder's own portrait is never generated. Replace with real photography of the real box and
 plaster before launch (docs/06 shot list); the file names and sizes can stay the same.
 
 `nx-box-trio` is a render of the packaging concept (`assets/packaging/`): the Norolax logo on its cream band is the real
@@ -162,6 +164,10 @@ the boxes exist, and if the shipped box differs from the concept.
 | `fd-route-map` | illustration | An engraved map of the Pacific: Guizhou's karst mountains on the left, the coast of California on the right, no text (the place names and route are HTML/SVG on top) | no | 8e |
 | `fd-journey` | dramatization | A traveller seen from behind, canvas bag on the shoulder, walks up stone steps into a Miao village at dawn | yes (back view) | 8e |
 | `fd-handover` | dramatization | Hands only: an elder Miao herbalist hands the indigo plaster to younger hands, the old black paste on cloth beside them | yes (hands) | 8e |
+| `fd-hero-elder` | dramatization | The hero (a man about 50, navy shirt, notebook) sits across a table of dried herbs from the elder Miao herbalist of `ch-elder` as she shows him a root | yes (face) | 8e |
+| `fd-young` | dramatization | 1970s photo look: a boy beside his grandmother at a street stall of dried herbs in a small Chinese town | yes (face) | 8e |
+| `fd-california` | dramatization | The same man in a sunny California kitchen, one hand on his lower back, an unlabelled pill bottle on the counter | yes (face) | 8e |
+| `fd-home` | dramatization | The same man on his back porch at golden hour holding the indigo plaster, liner half peeled | yes (face) | 8e |
 | `ch-village` | scene | A Miao village of dark wooden stilt houses below karst peaks and rice terraces in morning mist (no people) | no | 8, 17 |
 | `ch-elder` | scene | An elderly Miao herbalist shows a root to a young apprentice beside trays of drying herbs (models) | yes | 8 |
 | `ch-grind` | scene | Weathered hands roll an iron boat grinder over bark and roots (hands only) | no | 8 |

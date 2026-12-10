@@ -91,18 +91,16 @@
   {% if tcm_founder_ok %}
   <div class="band band--walnut bridge" data-stepmark="8 · The hero: the founder's journey" id="founder">
 <div class="wrap">
-<div class="bridge__top">
-<figure class="bridge__me">
-          {% if section.settings.founder_photo != blank %}{{ section.settings.founder_photo | image_url: width: 1000 | image_tag: loading: 'lazy', widths: '400, 700, 1000', sizes: '(min-width: 768px) 420px, 100vw', alt: 'The founder of Norolax' }}{% else %}<div class="bridge__empty"><img alt="" height="56" loading="lazy" src="{{ 'tcm-logo-norolax-seal.svg' | asset_url }}" width="56"/><span class="mono">{{ section.settings.t_40b81fc }}</span></div>{% endif %}
-          <figcaption><b>{{ section.settings.opt_founder_name }}</b><span class="mono">{{ section.settings.t_bc2e745 }}</span></figcaption>
-</figure>
 <div class="bridge__intro">
 <p class="eyebrow">{{ section.settings.t_cfef299 }}</p>
 <h3 class="h2">{{ section.settings.t_0c944b4 }}</h3>
 <p class="lede">{{ section.settings.t_4830489 }}</p>
-<blockquote class="bridge__q"><p>{{ section.settings.t_131e772 }}</p></blockquote>
 </div>
-</div>
+<figure class="ph bridge__hero">
+<img alt="Dramatization with models: the founder, played by a model, sits across a table of dried herbs from an elder Miao herbalist as she shows him a root" decoding="async" height="900" loading="lazy" sizes="(min-width: 1280px) 1200px, 100vw" src="{{ 'tcm-photo-fd-hero-elder-1600.webp' | asset_url }}" srcset="{{ 'tcm-photo-fd-hero-elder-800.webp' | asset_url }} 800w, {{ 'tcm-photo-fd-hero-elder-1200.webp' | asset_url }} 1200w, {{ 'tcm-photo-fd-hero-elder-1600.webp' | asset_url }} 1600w" width="1600"/>
+<span class="ph__tag">{{ section.settings.t_ca2baa3 }}</span>
+<figcaption>{{ section.settings.t_8219763 }}</figcaption>
+</figure>
 <figure class="bridge__map">
 <img alt="An engraved map of the Pacific: the mountains of Guizhou, China, on the left, the coast of California on the right, and the route between them" decoding="async" height="686" loading="lazy" sizes="(min-width: 1280px) 1200px, 100vw" src="{{ 'tcm-photo-fd-route-map-1600.webp' | asset_url }}" srcset="{{ 'tcm-photo-fd-route-map-800.webp' | asset_url }} 800w, {{ 'tcm-photo-fd-route-map-1200.webp' | asset_url }} 1200w, {{ 'tcm-photo-fd-route-map-1600.webp' | asset_url }} 1600w" width="1600"/>
 <svg aria-hidden="true" class="bridge__route" preserveAspectRatio="none" viewBox="0 0 1000 429"><path d="M96 211C300 30 660 25 864 191"></path></svg>
@@ -111,16 +109,22 @@
 <span class="ph__tag">{{ section.settings.t_df33417 }}</span>
 </figure>
 <ol class="bridge__steps">
-<li><span class="mono">{{ section.settings.t_22b0db5 }}</span><p>{{ section.settings.t_a214203 }} {{ section.settings.opt_founder_origin }}.</p></li>
-<li><span class="mono">{{ section.settings.t_d1ecd15 }}</span><p>{{ section.settings.t_d51fa3f }} {{ section.settings.opt_founder_home }}{{ section.settings.t_3f9564e }}</p></li>
-<li><span class="mono">{{ section.settings.t_c80497c }}</span><p>{{ section.settings.t_57fbaf3 }}</p></li>
-<li><span class="mono">{{ section.settings.t_84f9b63 }}</span><p>{{ section.settings.t_86221a1 }}</p></li>
-<li><span class="mono">{{ section.settings.t_f5ba536 }}</span><p>{{ section.settings.t_89be0e6 }}</p></li>
+<li><figure class="ph"><img alt="Dramatization with models: a boy and his grandmother at a street stall of dried herbs in a small town in China" decoding="async" height="1067" loading="lazy" sizes="(min-width: 1024px) 230px, 50vw" src="{{ 'tcm-photo-fd-young-800.webp' | asset_url }}" srcset="{{ 'tcm-photo-fd-young-480.webp' | asset_url }} 480w, {{ 'tcm-photo-fd-young-800.webp' | asset_url }} 800w" width="800"/><span class="ph__tag">{{ section.settings.t_ca2baa3_2 }}</span></figure><span class="mono">{{ section.settings.t_22b0db5 }}</span><p>{{ section.settings.t_a214203 }} {{ section.settings.opt_founder_origin }}.</p></li>
+<li><figure class="ph"><img alt="Dramatization with a model: the founder in a sunny California kitchen, one hand on his lower back, a pill bottle on the counter" decoding="async" height="1067" loading="lazy" sizes="(min-width: 1024px) 230px, 50vw" src="{{ 'tcm-photo-fd-california-800.webp' | asset_url }}" srcset="{{ 'tcm-photo-fd-california-480.webp' | asset_url }} 480w, {{ 'tcm-photo-fd-california-800.webp' | asset_url }} 800w" width="800"/><span class="ph__tag">{{ section.settings.t_0d12f40 }}</span></figure><span class="mono">{{ section.settings.t_d1ecd15 }}</span><p>{{ section.settings.t_d51fa3f }} {{ section.settings.opt_founder_home }}{{ section.settings.t_3f9564e }}</p></li>
+<li><figure class="ph bridge__ph--journey"><img alt="Dramatization with a model seen from behind: a traveller with a canvas bag walks up stone steps into a Miao village at dawn" decoding="async" height="531" loading="lazy" sizes="(min-width: 1024px) 230px, 50vw" src="{{ 'tcm-photo-fd-journey-800.webp' | asset_url }}" srcset="{{ 'tcm-photo-fd-journey-480.webp' | asset_url }} 480w, {{ 'tcm-photo-fd-journey-800.webp' | asset_url }} 800w" width="800"/><span class="ph__tag">{{ section.settings.t_0d12f40_2 }}</span></figure><span class="mono">{{ section.settings.t_c80497c }}</span><p>{{ section.settings.t_57fbaf3 }}</p></li>
+<li><figure class="ph"><img alt="Dramatization with models, hands only: an elder Miao herbalist hands a Norolax plaster to younger hands, the old black paste beside them" decoding="async" height="531" loading="lazy" sizes="(min-width: 1024px) 230px, 50vw" src="{{ 'tcm-photo-fd-handover-800.webp' | asset_url }}" srcset="{{ 'tcm-photo-fd-handover-480.webp' | asset_url }} 480w, {{ 'tcm-photo-fd-handover-800.webp' | asset_url }} 800w" width="800"/><span class="ph__tag">{{ section.settings.t_ca2baa3_3 }}</span></figure><span class="mono">{{ section.settings.t_84f9b63 }}</span><p>{{ section.settings.t_86221a1 }}</p></li>
+<li><figure class="ph"><img alt="Dramatization with a model: the founder on his back porch at golden hour, holding a Norolax plaster with its liner half peeled" decoding="async" height="531" loading="lazy" sizes="(min-width: 1024px) 230px, 100vw" src="{{ 'tcm-photo-fd-home-800.webp' | asset_url }}" srcset="{{ 'tcm-photo-fd-home-480.webp' | asset_url }} 480w, {{ 'tcm-photo-fd-home-800.webp' | asset_url }} 800w, {{ 'tcm-photo-fd-home-1200.webp' | asset_url }} 1200w" width="800"/><span class="ph__tag">{{ section.settings.t_0d12f40_3 }}</span></figure><span class="mono">{{ section.settings.t_f5ba536 }}</span><p>{{ section.settings.t_89be0e6 }}</p></li>
 </ol>
-<div class="bridge__pics">
-<figure class="ph"><img alt="Dramatization with a model seen from behind: a traveller with a canvas bag walks up stone steps into a Miao village at dawn" decoding="async" height="531" loading="lazy" sizes="(min-width: 1024px) 590px, 100vw" src="{{ 'tcm-photo-fd-journey-800.webp' | asset_url }}" srcset="{{ 'tcm-photo-fd-journey-480.webp' | asset_url }} 480w, {{ 'tcm-photo-fd-journey-800.webp' | asset_url }} 800w, {{ 'tcm-photo-fd-journey-1200.webp' | asset_url }} 1200w" width="800"/><span class="ph__tag">{{ section.settings.t_0d12f40 }}</span><figcaption>{{ section.settings.t_cb85af3 }}</figcaption></figure>
-<figure class="ph"><img alt="Dramatization with models, hands only: an elder Miao herbalist hands a Norolax plaster to younger hands, the old black paste beside them" decoding="async" height="531" loading="lazy" sizes="(min-width: 1024px) 590px, 100vw" src="{{ 'tcm-photo-fd-handover-800.webp' | asset_url }}" srcset="{{ 'tcm-photo-fd-handover-480.webp' | asset_url }} 480w, {{ 'tcm-photo-fd-handover-800.webp' | asset_url }} 800w, {{ 'tcm-photo-fd-handover-1200.webp' | asset_url }} 1200w" width="800"/><span class="ph__tag">{{ section.settings.t_ca2baa3 }}</span><figcaption>{{ section.settings.t_6a69f5d }}</figcaption></figure>
+<div class="bridge__sign">
+<figure class="bridge__me">
+          {% if section.settings.founder_photo != blank %}{{ section.settings.founder_photo | image_url: width: 1000 | image_tag: loading: 'lazy', widths: '400, 700, 1000', sizes: '(min-width: 768px) 420px, 100vw', alt: 'The founder of Norolax' }}{% else %}<div class="bridge__empty"><img alt="" height="56" loading="lazy" src="{{ 'tcm-logo-norolax-seal.svg' | asset_url }}" width="56"/><span class="mono">{{ section.settings.t_40b81fc }}</span></div>{% endif %}
+        </figure>
+<div class="bridge__words">
+<blockquote class="bridge__q"><p>{{ section.settings.t_131e772 }}</p></blockquote>
+<p class="bridge__by"><b>{{ section.settings.opt_founder_name }}</b><span class="mono">{{ section.settings.t_bc2e745 }}</span></p>
 </div>
+</div>
+<p class="bridge__note">{{ section.settings.t_562fc7d }}</p>
 </div>
 </div>
   {% endif %}
@@ -388,18 +392,6 @@
    "default": "The cool of menthol first, then the warmth of camphor."
   },
   {
-   "type": "text",
-   "id": "t_40b81fc",
-   "label": "Real photo of the founder",
-   "default": "Real photo of the founder"
-  },
-  {
-   "type": "text",
-   "id": "t_bc2e745",
-   "label": "Founder of Norolax",
-   "default": "Founder of Norolax"
-  },
-  {
    "type": "html",
    "id": "t_cfef299",
    "label": "THE BRIDGE · 寻根 BACK TO THE ROOTS",
@@ -419,9 +411,15 @@
   },
   {
    "type": "text",
-   "id": "t_131e772",
-   "label": "\"I did not change the secret. I changed how you wear…",
-   "default": "\"I did not change the secret. I changed how you wear it.\""
+   "id": "t_ca2baa3",
+   "label": "Dramatization · Models",
+   "default": "Dramatization · Models"
+  },
+  {
+   "type": "text",
+   "id": "t_8219763",
+   "label": "Back in Guizhou, learning the old way.",
+   "default": "Back in Guizhou, learning the old way."
   },
   {
    "type": "text",
@@ -437,6 +435,12 @@
   },
   {
    "type": "text",
+   "id": "t_ca2baa3_2",
+   "label": "Dramatization · Models",
+   "default": "Dramatization · Models"
+  },
+  {
+   "type": "text",
    "id": "t_22b0db5",
    "label": "01 · CHINA",
    "default": "01 · CHINA"
@@ -446,6 +450,12 @@
    "id": "t_a214203",
    "label": "Born in",
    "default": "Born in"
+  },
+  {
+   "type": "text",
+   "id": "t_0d12f40",
+   "label": "Dramatization · Model",
+   "default": "Dramatization · Model"
   },
   {
    "type": "text",
@@ -467,6 +477,12 @@
   },
   {
    "type": "text",
+   "id": "t_0d12f40_2",
+   "label": "Dramatization · Model",
+   "default": "Dramatization · Model"
+  },
+  {
+   "type": "text",
    "id": "t_c80497c",
    "label": "03 · GUIZHOU",
    "default": "03 · GUIZHOU"
@@ -476,6 +492,12 @@
    "id": "t_57fbaf3",
    "label": "Back to the Miao mountains, to find the old way.",
    "default": "Back to the Miao mountains, to find the old way."
+  },
+  {
+   "type": "text",
+   "id": "t_ca2baa3_3",
+   "label": "Dramatization · Models",
+   "default": "Dramatization · Models"
   },
   {
    "type": "text",
@@ -491,6 +513,12 @@
   },
   {
    "type": "text",
+   "id": "t_0d12f40_3",
+   "label": "Dramatization · Model",
+   "default": "Dramatization · Model"
+  },
+  {
+   "type": "text",
    "id": "t_f5ba536",
    "label": "05 · HOME",
    "default": "05 · HOME"
@@ -503,27 +531,27 @@
   },
   {
    "type": "text",
-   "id": "t_0d12f40",
-   "label": "Dramatization · Model",
-   "default": "Dramatization · Model"
+   "id": "t_40b81fc",
+   "label": "Real photo of the founder",
+   "default": "Real photo of the founder"
   },
   {
    "type": "text",
-   "id": "t_cb85af3",
-   "label": "Back to the mountains.",
-   "default": "Back to the mountains."
+   "id": "t_131e772",
+   "label": "\"I did not change the secret. I changed how you wear…",
+   "default": "\"I did not change the secret. I changed how you wear it.\""
   },
   {
    "type": "text",
-   "id": "t_ca2baa3",
-   "label": "Dramatization · Models",
-   "default": "Dramatization · Models"
+   "id": "t_bc2e745",
+   "label": "Founder of Norolax",
+   "default": "Founder of Norolax"
   },
   {
    "type": "text",
-   "id": "t_6a69f5d",
-   "label": "The old way, handed to the new.",
-   "default": "The old way, handed to the new."
+   "id": "t_562fc7d",
+   "label": "The journey photos are dramatizations: the founder a…",
+   "default": "The journey photos are dramatizations: the founder and the people in the story are played by models."
   }
  ]
 }
