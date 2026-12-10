@@ -204,11 +204,11 @@ const SLIDES = [
     // their values stay sample-only until they are real.
     id: 'offer', kind: 'slide',
     text: ['THE WELCOME OFFER', 'Why buy one box when the second is free?',
-      ...packs.flatMap(p => [p.deal || `${p.boxes} book boxes`, `${p.boxes} book boxes · ${p.plasters} plasters`, p.price, p.compare_at ? `as single boxes ${p.compare_at}` : '']),
+      ...packs.flatMap(p => [p.deal || `${p.boxes} book boxes`, `${p.boxes} book boxes, ${p.plasters} plasters`, p.price, p.compare_at ? `as single boxes ${p.compare_at}` : '']),
       CFG.offer.shipping_line, `${G.guarantee_name}`,
       ...(CFG.toggles.welcome_kit && KIT.length ? [`Plus a free Welcome Kit: ${KIT_LINE()}`] : [])],
     html(t) {
-      const cards = packs.map((p, i) => { const o = 2 + i * 4; return `<div class="pk${p.id === CFG.offer.default_pack ? ' on' : ''}">${FLAG(p) ? `<span class="fl">${FLAG(p)}</span>` : ''}<p class="d">${t[o]}</p><p class="b">${t[o + 1]}</p>
+      const cards = packs.map((p, i) => { const o = 2 + i * 4; return `<div class="pk${p.id === CFG.offer.default_pack ? ' on' : ''}">${FLAG(p) ? `<span class="fl">${FLAG(p)}</span>` : ''}<p class="d">${t[o]}</p><p class="b">${t[o + 1].replace(', ', ' · ')}</p>
         <p class="pr"><b>${t[o + 2]}</b>${p.free_boxes ? `<span class="free">+${p.free_boxes} free</span>` : ''}</p>${t[o + 3] ? `<p class="was"><s>${t[o + 3]}</s></p>` : ''}</div>`; }).join('');
       const n = 2 + packs.length * 4;
       return `<div class="s"><img class="bg" src="${photo(packs.find(p => p.id === CFG.offer.default_pack)?.image || 'nx-bundle-4')}" alt=""><div class="shade"></div>

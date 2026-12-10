@@ -419,7 +419,7 @@ const kitState = p => p.evaluate(() => {
 });
 test('offer: the Welcome Kit and the rating line stay off the storefront until real; the switch or a preview theme shows them', async () => {
   const first = PK.find(c => c.free_boxes && c.deal);
-  for (const f of ['tcm-01-05-first-screen.liquid', 'tcm-00-header.liquid']) {
+  for (const f of ['tcm-01-05-first-screen.liquid', 'tcm-header.liquid']) {
     const st = schemaOf(f).settings.find(x => x.id === 'show_welcome_kit');
     assert.equal(st?.type, 'checkbox', `${f}: show_welcome_kit missing`);
     assert.equal(st.default, !!CFG.toggles.welcome_kit, `${f}: show_welcome_kit must follow config (off until the gifts and values are real)`);
