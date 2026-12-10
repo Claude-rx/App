@@ -5,7 +5,7 @@
 //
 // What it covers
 //   Schema     every section's {% schema %} is valid for Shopify: unique ids, no blank defaults, known setting types,
-//              header labels <= 50 characters,
+//              header labels <= 50 characters, labels <= 55 and info <= 230 (the longest Shopify has accepted from this port),
 //              inline rich text limited to b/i/em/strong/a, block names <= 25 characters, <= 50 blocks; the JSON
 //              template keeps the docs/02 order, uses the tcm layout, hides step 18 and only sets settings that exist.
 //   Liquid     every file parses; no converter markers, prototype paths or hard-coded prices are left in the theme.
@@ -120,6 +120,9 @@ test('schema: every section schema is valid for Shopify', () => {
       for (const st of list || []) {
         if (!TYPES.has(st.type)) problems.push(`${where}: unknown setting type ${st.type}`);
         if (st.type === 'header' && (st.content || '').length > 50) problems.push(`${where}: header "${st.content}" over 50 characters`);
+        // the longest a theme upload has been accepted with (10 Dec 2026: 75-character labels and 289-character info were refused)
+        if ((st.label || '').length > 55) problems.push(`${where}.${st.id}: label over 55 characters`);
+        if ((st.info || '').length > 230) problems.push(`${where}.${st.id || st.content}: info over 230 characters`);
         if (['header', 'paragraph'].includes(st.type)) continue;
         if (!st.id || ids.has(st.id)) problems.push(`${where}: missing or duplicate id ${st.id}`);
         ids.add(st.id);

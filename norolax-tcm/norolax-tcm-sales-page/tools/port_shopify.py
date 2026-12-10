@@ -118,12 +118,12 @@ OPT_LABELS.update({'doctor_name': "Doctor's full name, as on the licence", 'doct
                    'doctor_photo_note': 'Photo note: real or re-created'})
 OPT_TEXTAREA = {'doctor_quote', 'doctor_disclosure', 'doctor_photo_note'}
 PICKER_LABELS = {'founder_photo': "Founder's photo (a real photo, never generated)"}
-DOCTOR_SHOTS = {'doctor_photo_hero': ('the doctor with a Miao master', '16:9'), 'doctor_photo_clinic': ('01 the clinic', '3:4'),
-                'doctor_photo_study': ('02 the question', '3:4'), 'doctor_photo_journey': ('03 Guizhou', '3:2'),
-                'doctor_photo_maker': ('04 Qiandongnan', '3:2'), 'doctor_photo_apply': ('05 the new way', '3:2'),
-                'doctor_photo_portrait': ('portrait', '3:4')}
-for _k, (_what, _ratio) in DOCTOR_SHOTS.items():
-    PICKER_LABELS[_k] = f"Doctor's photo: {_what} ({_ratio}, real, never generated)"
+DOCTOR_SHOTS = {'doctor_photo_hero': ('the doctor with a Miao master', '16:9', 'hero'), 'doctor_photo_clinic': ('01 the clinic', '3:4', '01 clinic'),
+                'doctor_photo_study': ('02 the question', '3:4', '02 question'), 'doctor_photo_journey': ('03 Guizhou', '3:2', '03 Guizhou'),
+                'doctor_photo_maker': ('04 Qiandongnan', '3:2', '04 maker'), 'doctor_photo_apply': ('05 the new way', '3:2', '05 new way'),
+                'doctor_photo_portrait': ('portrait', '3:4', 'portrait')}
+for _k, (_what, _ratio, _short) in DOCTOR_SHOTS.items():        # labels stay short: Shopify refused 75-character ones
+    PICKER_LABELS[_k] = f'Doctor photo, {_short} {_ratio} (never generated)'
 # an image picker's <img>: alt ({placeholders} become the matching settings), sizes, widths, largest width
 IMG_SPECS = {'founder_photo': {'alt': 'The founder of Norolax', 'sizes': '(min-width: 768px) 420px, 100vw', 'widths': '400, 700, 1000', 'width': 1000}}
 
@@ -454,9 +454,8 @@ def toggle_setting(name):
                         'without [brackets] and a real photo is chosen. The theme editor shows it as soon as this is on, so it can be filled in.'}
     if name == 'doctor':
         return {'type': 'checkbox', 'id': 'show_doctor', 'label': "Show 8f as the doctor's story (real doctor only)", 'default': bool(B.cfg['toggles'][name]),
-                'info': "A real, licensed doctor with a signed release (docs/14). The store shows it only when every 8f doctor field below is "
-                        "filled in without [brackets] and all seven photos are chosen; until then the founder's story shows. The theme editor "
-                        "shows it as soon as this is on, so it can be filled in."}
+                'info': "Real, licensed doctor and signed release only (docs/14). The store shows it once every doctor field below has no "
+                        "[brackets] and all seven photos are chosen. Until then the founder's story shows."}
     if name in REAL_TOGGLES:
         return {'type': 'checkbox', 'id': f'show_{name}', 'label': f'Show: {name.replace("_", " ")} (real only)', 'default': bool(B.cfg['toggles'][name])}
     if name.startswith('verify'):
