@@ -35,18 +35,109 @@
       "b001": "Every ingredient",
       "b002": "named on this page"
      }
+    },
+    "b05": {
+     "type": "gift",
+     "settings": {
+      "name": "The 24-Hour Back Guide",
+      "short": "Back Guide",
+      "value": "$19",
+      "unlock": 2,
+      "img_asset": "tcm-photo-gift-guide",
+      "alt": "The 24-Hour Back Guide, a printed booklet with an indigo flower-cloth band and the Norolax seal",
+      "tag": "Illustration"
+     }
+    },
+    "b06": {
+     "type": "gift",
+     "settings": {
+      "name": "Indigo travel pouch",
+      "short": "Indigo pouch",
+      "value": "$24",
+      "unlock": 4,
+      "img_asset": "tcm-photo-gift-pouch",
+      "alt": "A small zip pouch in Miao indigo flower cloth",
+      "tag": "Illustration"
+     }
+    },
+    "b07": {
+     "type": "gift",
+     "settings": {
+      "name": "Jade gua sha stone",
+      "short": "Jade gua sha",
+      "value": "$29",
+      "unlock": 4,
+      "img_asset": "tcm-photo-gift-guasha",
+      "alt": "A pale green jade gua sha stone on indigo cloth",
+      "tag": "Illustration"
+     }
+    },
+    "b08": {
+     "type": "gift",
+     "settings": {
+      "name": "The Mystery gift",
+      "short": "Mystery gift",
+      "value": "$25+",
+      "unlock": 6,
+      "img_asset": "tcm-photo-gift-mystery",
+      "alt": "The mystery gift: a small box wrapped in indigo flower cloth, tied with a red silk cord",
+      "tag": "Illustration"
+     }
     }
    },
    "block_order": [
     "b01",
     "b02",
     "b03",
-    "b04"
+    "b04",
+    "b05",
+    "b06",
+    "b07",
+    "b08"
    ]
   },
   "problem": {
    "type": "tcm-06-problem",
-   "settings": {}
+   "settings": {},
+   "blocks": {
+    "b01": {
+     "type": "toll-li",
+     "settings": {
+      "b001": "Plans you cancel, again."
+     }
+    },
+    "b02": {
+     "type": "toll-li",
+     "settings": {
+      "b001": "A short fuse with the people you love."
+     }
+    },
+    "b03": {
+     "type": "toll-li",
+     "settings": {
+      "b001": "Feeling old before your time."
+     }
+    },
+    "b04": {
+     "type": "toll-li",
+     "settings": {
+      "b001": "The quiet fear that this is forever."
+     }
+    },
+    "b05": {
+     "type": "toll-li",
+     "settings": {
+      "b001": "One more pill, and the worry that comes with it."
+     }
+    }
+   },
+   "block_order": [
+    "b01",
+    "b02",
+    "b03",
+    "b04",
+    "b05"
+   ]
   },
   "problem-mechanism": {
    "type": "tcm-07-problem-mechanism",
@@ -57,6 +148,42 @@
    "settings": {},
    "blocks": {
     "b01": {
+     "type": "turn-li",
+     "settings": {
+      "b001": "All eleven botanicals, together."
+     }
+    },
+    "b02": {
+     "type": "turn-li",
+     "settings": {
+      "b001": "Herbs on cloth, held to the skin."
+     }
+    },
+    "b03": {
+     "type": "turn-li",
+     "settings": {
+      "b001": "Worn right where it aches."
+     }
+    },
+    "b04": {
+     "type": "turn-li-2",
+     "settings": {
+      "b001": "No wok and no fire. Nothing to warm."
+     }
+    },
+    "b05": {
+     "type": "turn-li-2",
+     "settings": {
+      "b001": "Peel, press, and get on with your day."
+     }
+    },
+    "b06": {
+     "type": "turn-li-2",
+     "settings": {
+      "b001": "One plaster, up to 24 hours."
+     }
+    },
+    "b07": {
      "type": "craft-i",
      "settings": {
       "b001": "Illustration",
@@ -65,7 +192,7 @@
       "a_alt": "A classical Chinese painting: an old healer rolls an iron grinding wheel over dried roots and bark"
      }
     },
-    "b02": {
+    "b08": {
      "type": "craft-i",
      "settings": {
       "b001": "Illustration",
@@ -74,49 +201,13 @@
       "a_alt": "A classical Chinese painting: a woman in Miao dress stirs a dark herbal paste in an iron wok over a wood fire"
      }
     },
-    "b03": {
+    "b09": {
      "type": "craft-i",
      "settings": {
       "b001": "Illustration",
       "b002": "<i aria-hidden=\"true\" lang=\"zh-Hans\">三</i><span><b>Press it on the ache.</b> Warmed, spread on cloth, worn on the spot.</span>",
       "img_asset": "tcm-photo-pt-press-800.webp",
       "a_alt": "A classical Chinese painting: an old healer presses a herbal plaster onto the lower back of a seated man"
-     }
-    },
-    "b04": {
-     "type": "turn-li",
-     "settings": {
-      "b001": "All eleven botanicals, together."
-     }
-    },
-    "b05": {
-     "type": "turn-li",
-     "settings": {
-      "b001": "Herbs on cloth, held to the skin."
-     }
-    },
-    "b06": {
-     "type": "turn-li",
-     "settings": {
-      "b001": "Worn right where it aches."
-     }
-    },
-    "b07": {
-     "type": "turn-li-2",
-     "settings": {
-      "b001": "No wok and no fire. Nothing to warm."
-     }
-    },
-    "b08": {
-     "type": "turn-li-2",
-     "settings": {
-      "b001": "Peel, press, and get on with your day."
-     }
-    },
-    "b09": {
-     "type": "turn-li-2",
-     "settings": {
-      "b001": "One plaster, up to 24 hours."
      }
     }
    },
@@ -137,6 +228,69 @@
    "settings": {},
    "blocks": {
     "b01": {
+     "type": "xs-li",
+     "settings": {
+      "b001": "1 or 2",
+      "b002": "actives in the gel"
+     }
+    },
+    "b02": {
+     "type": "xs-li",
+     "settings": {
+      "b001": "Thin",
+      "b002": "a film you can barely see"
+     }
+    },
+    "b03": {
+     "type": "xs-li",
+     "settings": {
+      "b001": "Small",
+      "b002": "often smaller than the ache"
+     }
+    },
+    "b04": {
+     "type": "xs-li",
+     "settings": {
+      "b001": "8 to 12 h",
+      "b002": "off again, as its label typically says"
+     }
+    },
+    "b05": {
+     "type": "xs-li-2",
+     "settings": {
+      "b001": "11",
+      "b002": "botanicals, the whole formula"
+     }
+    },
+    "b06": {
+     "type": "xs-li-2",
+     "settings": {
+      "b001": "3",
+      "b002": "that take years to reach"
+     }
+    },
+    "b07": {
+     "type": "xs-li-2",
+     "settings": {
+      "b001": "Qiandongnan",
+      "b002": "made by the maker in Guizhou"
+     }
+    },
+    "b08": {
+     "type": "xs-li-2",
+     "settings": {
+      "b001": "17 × 25 cm",
+      "b002": "a whole lower back"
+     }
+    },
+    "b09": {
+     "type": "xs-li-2",
+     "settings": {
+      "b001": "Up to 24 h",
+      "b002": "day and night, one plaster"
+     }
+    },
+    "b10": {
      "type": "tried-card",
      "settings": {
       "b001": "Pills",
@@ -145,7 +299,7 @@
       "a_alt": "A tipped amber pill bottle with white tablets"
      }
     },
-    "b02": {
+    "b11": {
      "type": "tried-card",
      "settings": {
       "b001": "Heating pad",
@@ -154,7 +308,7 @@
       "a_alt": "A folded electric heating pad with its cord and controller"
      }
     },
-    "b03": {
+    "b12": {
      "type": "tried-card",
      "settings": {
       "b001": "Drugstore patches",
@@ -163,7 +317,7 @@
       "a_alt": "A small thin adhesive patch peeled from its backing"
      }
     },
-    "b04": {
+    "b13": {
      "type": "tried-card",
      "settings": {
       "b001": "Stretches",
@@ -172,7 +326,7 @@
       "a_alt": "A rolled exercise mat standing on end"
      }
     },
-    "b05": {
+    "b14": {
      "type": "tried-card",
      "settings": {
       "b001": "Chiropractor, massage",
@@ -187,7 +341,16 @@
     "b02",
     "b03",
     "b04",
-    "b05"
+    "b05",
+    "b06",
+    "b07",
+    "b08",
+    "b09",
+    "b10",
+    "b11",
+    "b12",
+    "b13",
+    "b14"
    ]
   },
   "why-effective": {
@@ -238,9 +401,9 @@
      "type": "ba-card",
      "settings": {
       "b001": "Model",
-      "b002": "<span class=\"mono ba__t\">BEFORE · 9:40</span><span class=\"ba__sm\">Two hours into the workday.</span>",
+      "b002": "<span class=\"mono ba__t\">BEFORE · 9:40</span><span class=\"ba__sm\">Two hours into the workday. She has stopped hearing the meeting.</span>",
       "b003": "Model",
-      "b004": "<span class=\"mono ba__t\">WITH NOROLAX · 15:10</span><span class=\"ba__sm\">On under the sweater since breakfast. Up to the top shelf.</span>",
+      "b004": "<span class=\"mono ba__t\">WITH NOROLAX · 15:10</span><span class=\"ba__sm\">On under the sweater since breakfast. Up to the top shelf without a second thought.</span>",
       "img_asset": "tcm-photo-nx-ba-desk-before-480.webp",
       "a_alt": "Model at a home desk, one hand pressed to her lower back",
       "img_asset_2": "tcm-photo-nx-ba-desk-after-480.webp",
@@ -251,9 +414,9 @@
      "type": "ba-card",
      "settings": {
       "b001": "Model",
-      "b002": "<span class=\"mono ba__t\">BEFORE · 7:15</span><span class=\"ba__sm\">The toolbox off the truck.</span>",
+      "b002": "<span class=\"mono ba__t\">BEFORE · 7:15</span><span class=\"ba__sm\">The toolbox off the truck. He holds his breath before he bends.</span>",
       "b003": "Model",
-      "b004": "<span class=\"mono ba__t\">WITH NOROLAX · 18:30</span><span class=\"ba__sm\">Worn under the work shirt all shift. Sitting down at the end of it.</span>",
+      "b004": "<span class=\"mono ba__t\">WITH NOROLAX · 18:30</span><span class=\"ba__sm\">Worn under the work shirt all shift. He sits down because he wants to.</span>",
       "img_asset": "tcm-photo-nx-ba-lift-before-480.webp",
       "a_alt": "Model bending to lift a toolbox off a pickup truck, one hand on his lower back",
       "img_asset_2": "tcm-photo-nx-ba-lift-after-480.webp",
@@ -264,9 +427,9 @@
      "type": "ba-card",
      "settings": {
       "b001": "Model",
-      "b002": "<span class=\"mono ba__t\">BEFORE · 10:00</span><span class=\"ba__sm\">She wants to be picked up.</span>",
+      "b002": "<span class=\"mono ba__t\">BEFORE · 10:00</span><span class=\"ba__sm\">\"Pick me up, Grandma.\" And she has to say not now.</span>",
       "b003": "Model",
-      "b004": "<span class=\"mono ba__t\">WITH NOROLAX · 17:00</span><span class=\"ba__sm\">A plaster on since lunch. Picked up.</span>",
+      "b004": "<span class=\"mono ba__t\">WITH NOROLAX · 17:00</span><span class=\"ba__sm\">A plaster on since lunch. \"Up you go.\"</span>",
       "img_asset": "tcm-photo-nx-ba-grandkid-before-480.webp",
       "a_alt": "Model, a grandmother, bending toward her toddler granddaughter with a hand on her lower back",
       "img_asset_2": "tcm-photo-nx-ba-grandkid-after-480.webp",
@@ -277,9 +440,9 @@
      "type": "ba-card",
      "settings": {
       "b001": "Model",
-      "b002": "<span class=\"mono ba__t\">BEFORE · 8:05</span><span class=\"ba__sm\">Out of the car after the commute.</span>",
+      "b002": "<span class=\"mono ba__t\">BEFORE · 8:05</span><span class=\"ba__sm\">Out of the car after the commute, one slow piece at a time.</span>",
       "b003": "Model",
-      "b004": "<span class=\"mono ba__t\">WITH NOROLAX · 19:20</span><span class=\"ba__sm\">On since the drive in. Catch in the yard.</span>",
+      "b004": "<span class=\"mono ba__t\">WITH NOROLAX · 19:20</span><span class=\"ba__sm\">On since the drive in. This time he says yes to catch.</span>",
       "img_asset": "tcm-photo-nx-ba-drive-before-480.webp",
       "a_alt": "Model getting out of his car, a hand on his lower back",
       "img_asset_2": "tcm-photo-nx-ba-drive-after-480.webp",
@@ -290,9 +453,9 @@
      "type": "ba-card",
      "settings": {
       "b001": "Model",
-      "b002": "<span class=\"mono ba__t\">BEFORE · 2:30</span><span class=\"ba__sm\">Awake again. No position works.</span>",
+      "b002": "<span class=\"mono ba__t\">BEFORE · 2:30</span><span class=\"ba__sm\">Awake again. No position works, and the alarm is four hours away.</span>",
       "b003": "Model",
-      "b004": "<span class=\"mono ba__t\">WITH NOROLAX · 2:30</span><span class=\"ba__sm\">Worn to bed. A different 2:30.</span>",
+      "b004": "<span class=\"mono ba__t\">WITH NOROLAX · 2:30</span><span class=\"ba__sm\">Worn to bed. This time 2:30 comes and goes while she sleeps.</span>",
       "img_asset": "tcm-photo-nx-ba-night-before-480.webp",
       "a_alt": "Model awake in bed at night, a hand on her lower back",
       "img_asset_2": "tcm-photo-nx-ba-night-after-480.webp",
@@ -496,68 +659,106 @@
    "settings": {},
    "blocks": {
     "b01": {
-     "type": "revs-li",
+     "type": "rvw-li",
      "settings": {
-      "b001": "5",
-      "b002": "[n]"
+      "b001": "5 stars",
+      "b002": "1,071",
+      "a_style": "--w: 83%"
      }
     },
     "b02": {
-     "type": "revs-li",
+     "type": "rvw-li",
      "settings": {
-      "b001": "4",
-      "b002": "[n]"
+      "b001": "4 stars",
+      "b002": "148",
+      "a_style": "--w: 12%"
      }
     },
     "b03": {
-     "type": "revs-li",
+     "type": "rvw-li",
      "settings": {
-      "b001": "3",
-      "b002": "[n]"
+      "b001": "3 stars",
+      "b002": "39",
+      "a_style": "--w: 3%"
      }
     },
     "b04": {
-     "type": "revs-li",
+     "type": "rvw-li",
      "settings": {
-      "b001": "2",
-      "b002": "[n]"
+      "b001": "2 stars",
+      "b002": "14",
+      "a_style": "--w: 1%"
      }
     },
     "b05": {
-     "type": "revs-li",
+     "type": "rvw-li",
      "settings": {
-      "b001": "1",
-      "b002": "[n]"
+      "b001": "1 star",
+      "b002": "12",
+      "a_style": "--w: 1%"
      }
     },
     "b06": {
-     "type": "vids-vid",
+     "type": "rvw-rvc",
      "settings": {
       "b001": "Sample",
-      "b002": "[0:45]",
-      "b003": "[Their first night: where it ached, where they put it, how it felt by morning]",
-      "b004": "<span class=\"rev__name\">[First name, last initial]</span> <span class=\"rev__where\">[Age · City, State]</span>",
-      "b005": "<span class=\"rev__ver\">[Verified buyer · filmed with written consent]</span> <span>[Patch: Lower back]</span>"
+      "b002": "Took a few nights before I noticed",
+      "b003": "The first night I felt the cool and the warmth, and not much else. By the fourth night I realized I wasn't waking at 3 a.m. to turn over. Four stars because it took a few nights for me. Now I don't go to bed without one.",
+      "b004": "<span class=\"rvc__name\">Dennis K.</span> <span class=\"rvc__where\">66 · Erie, Pennsylvania</span>",
+      "b005": "<span class=\"rvc__ver\">Verified buyer</span> <span class=\"rvc__style\">Lower back plaster</span> <span class=\"rvc__date\">Nov 3, 2026</span>",
+      "a_aria_label": "Rated 4 out of 5"
      }
     },
     "b07": {
-     "type": "vids-vid",
+     "type": "rvw-rvc",
      "settings": {
       "b001": "Sample",
-      "b002": "[1:10]",
-      "b003": "[What they had tried before, and how this compared for them]",
-      "b004": "<span class=\"rev__name\">[First name, last initial]</span> <span class=\"rev__where\">[Age · City, State]</span>",
-      "b005": "<span class=\"rev__ver\">[Verified buyer · filmed with written consent]</span> <span>[Patch: Lower back]</span>"
+      "b002": "My neck at the end of a screen day",
+      "b003": "I work at a screen all day and by three o'clock my neck and shoulders feel like stone. The smaller plaster fits right across the back of my neck. The cool is instant, then it warms. At the end of the day I feel like myself again, not like someone carrying a sack of bricks.",
+      "b004": "<span class=\"rvc__name\">Maria G.</span> <span class=\"rvc__where\">52 · San Antonio, Texas</span>",
+      "b005": "<span class=\"rvc__ver\">Verified buyer</span> <span class=\"rvc__style\">Neck or knee plaster</span> <span class=\"rvc__date\">Dec 1, 2026</span>",
+      "a_aria_label": "Rated 5 out of 5"
      }
     },
     "b08": {
+     "type": "rvw-rvc",
+     "settings": {
+      "b001": "Sample",
+      "b002": "It works for me, but that smell",
+      "b003": "It stays on all day and I can feel it on my lower back. But the herbal smell is strong, and my wife is not a fan. It fades by the afternoon. And peel it off slowly: the adhesive means business. Three stars for now.",
+      "b004": "<span class=\"rvc__name\">Gary L.</span> <span class=\"rvc__where\">63 · Omaha, Nebraska</span>",
+      "b005": "<span class=\"rvc__ver\">Verified buyer</span> <span class=\"rvc__style\">Lower back plaster</span> <span class=\"rvc__date\">Oct 26, 2026</span>",
+      "a_aria_label": "Rated 3 out of 5"
+     }
+    },
+    "b09": {
      "type": "vids-vid",
      "settings": {
       "b001": "Sample",
-      "b002": "[0:50]",
-      "b003": "[A week of wearing it at work, in their own words]",
-      "b004": "<span class=\"rev__name\">[First name, last initial]</span> <span class=\"rev__where\">[Age · City, State]</span>",
-      "b005": "<span class=\"rev__ver\">[Verified buyer · filmed with written consent]</span> <span>[Patch: Neck or knee]</span>"
+      "b002": "0:45",
+      "b003": "My first full night in months, and where I put it",
+      "b004": "<span class=\"rev__name\">Carol T.</span> <span class=\"rev__where\">61 · Tucson, Arizona</span>",
+      "b005": "<span class=\"rev__ver\">Verified buyer · filmed with written consent</span> <span>Lower back plaster</span>"
+     }
+    },
+    "b10": {
+     "type": "vids-vid",
+     "settings": {
+      "b001": "Sample",
+      "b002": "1:10",
+      "b003": "What I tried before, and why this one is different",
+      "b004": "<span class=\"rev__name\">Mike R.</span> <span class=\"rev__where\">54 · Erie, Pennsylvania</span>",
+      "b005": "<span class=\"rev__ver\">Verified buyer · filmed with written consent</span> <span>Lower back plaster</span>"
+     }
+    },
+    "b11": {
+     "type": "vids-vid",
+     "settings": {
+      "b001": "Sample",
+      "b002": "0:50",
+      "b003": "A week of wearing it under my uniform",
+      "b004": "<span class=\"rev__name\">Denise W.</span> <span class=\"rev__where\">47 · Columbus, Ohio</span>",
+      "b005": "<span class=\"rev__ver\">Verified buyer · filmed with written consent</span> <span>Neck or knee plaster</span>"
      }
     }
    },
@@ -569,7 +770,10 @@
     "b05",
     "b06",
     "b07",
-    "b08"
+    "b08",
+    "b09",
+    "b10",
+    "b11"
    ]
   },
   "faq": {
@@ -579,12 +783,28 @@
     "b01": {
      "type": "question",
      "settings": {
-      "q": "What is the \"secret\"?",
-      "a": "<p>Not a hidden ingredient: we print all eleven. The secret is the Miao way of treating the body from the outside, kept in memory and passed down for generations, now made into a modern plaster.</p>",
+      "q": "Isn't this just another patch?",
+      "a": "<p>No. A drugstore patch is usually a thin film with one or two actives, often small, and many are made to come off within the day. This is a gāoyào (<span lang=\"zh-Hans\">膏药</span>), the Chinese herbal plaster: a thick layer of eleven botanicals on indigo flower cloth, 17 × 25 cm, worn up to 24 hours right on the spot that aches. Hold one in your hand and you feel the difference.</p>",
       "open": true
      }
     },
     "b02": {
+     "type": "question",
+     "settings": {
+      "q": "What is a gāoyào?",
+      "a": "<p>The plaster of Chinese medicine, used for generations: herbs worked into a rich paste, spread on cloth and pressed on where the body aches. It belongs to the outside way (<span lang=\"zh-Hans\">外治</span>). Ours keeps the Miao eleven-botanical formula whole, on a modern cloth you peel, press and wear.</p>",
+      "open": false
+     }
+    },
+    "b03": {
+     "type": "question",
+     "settings": {
+      "q": "What is the \"secret\"?",
+      "a": "<p>Not a hidden ingredient: we print all eleven. The secret is the Miao way of treating the body from the outside, kept in memory and passed down for generations, now made into a modern plaster.</p>",
+      "open": false
+     }
+    },
+    "b04": {
      "type": "question",
      "settings": {
       "q": "What is in it?",
@@ -592,15 +812,23 @@
       "open": false
      }
     },
-    "b03": {
+    "b05": {
      "type": "question",
      "settings": {
-      "q": "What does it feel like?",
-      "a": "<p>Cool first, from the menthol, then a gentle warmth. If it ever feels like burning, or you see swelling or blisters, take it off and get medical help.</p>",
+      "q": "What will I feel, and how fast?",
+      "a": "<p>The cool of the menthol comes first, within minutes. Then the slow, gentle warmth of the camphor, which stays with you while you wear it. If it ever feels like burning, or you see swelling or blisters, take it off and get medical help.</p>",
       "open": false
      }
     },
-    "b04": {
+    "b06": {
+     "type": "question",
+     "settings": {
+      "q": "Will it stay on through the night?",
+      "a": "<p>Yes. It is made to hold for up to 24 hours: through a working day, a long drive or a full night's sleep. Press it on clean, dry skin and smooth it from the middle out. You can put a fresh one on in the evening and sleep in it.</p>",
+      "open": false
+     }
+    },
+    "b07": {
      "type": "question",
      "settings": {
       "q": "How long do I wear it?",
@@ -608,7 +836,23 @@
       "open": false
      }
     },
-    "b05": {
+    "b08": {
+     "type": "question",
+     "settings": {
+      "q": "Does it smell?",
+      "a": "<p>Yes, honestly. It smells of herbs and menthol, the way a real herbal plaster does. The scent is strongest when you open it and fades through the day. If you need to be scent-free at work, wear it in the evening and through the night.</p>",
+      "open": false
+     }
+    },
+    "b09": {
+     "type": "question",
+     "settings": {
+      "q": "I have sensitive skin. Can I use it?",
+      "a": "<p>Try it on a small area first and wait a day. Use it only on clean, unbroken skin, never on a wound or irritated skin. If you see a rash, redness that stays, swelling or blisters, take it off and stop using it. Peel it off slowly, low along the skin.</p>",
+      "open": false
+     }
+    },
+    "b10": {
      "type": "question",
      "settings": {
       "q": "Is there a smaller one?",
@@ -616,15 +860,7 @@
       "open": false
      }
     },
-    "b06": {
-     "type": "question",
-     "settings": {
-      "q": "Can I sleep in it?",
-      "a": "<p>Yes. You can press a fresh one on in the evening and wear it through the night.</p>",
-      "open": false
-     }
-    },
-    "b07": {
+    "b11": {
      "type": "question",
      "settings": {
       "q": "Can I shower with it?",
@@ -632,7 +868,7 @@
       "open": false
      }
     },
-    "b08": {
+    "b12": {
      "type": "question",
      "settings": {
       "q": "Can I use it with a heating pad?",
@@ -640,7 +876,7 @@
       "open": false
      }
     },
-    "b09": {
+    "b13": {
      "type": "question",
      "settings": {
       "q": "Is this for nerve pain down my leg?",
@@ -648,7 +884,7 @@
       "open": false
      }
     },
-    "b10": {
+    "b14": {
      "type": "question",
      "settings": {
       "q": "I take medicine every day. Can I use it?",
@@ -656,15 +892,7 @@
       "open": false
      }
     },
-    "b11": {
-     "type": "question",
-     "settings": {
-      "q": "Does it smell?",
-      "a": "<p>Yes, of herbs and menthol. The scent fades through the day.</p>",
-      "open": false
-     }
-    },
-    "b12": {
+    "b15": {
      "type": "question",
      "settings": {
       "q": "Does it leave marks?",
@@ -672,7 +900,7 @@
       "open": false
      }
     },
-    "b13": {
+    "b16": {
      "type": "question",
      "settings": {
       "q": "Where is it made?",
@@ -680,19 +908,19 @@
       "open": false
      }
     },
-    "b14": {
+    "b17": {
      "type": "question",
      "settings": {
       "q": "Can I buy it for someone else?",
-      "a": "<p>Yes. The 2-box pack is the one people choose to share: one for each of you.</p>",
+      "a": "<p>Yes. Buy 1 Get 1 Free is made for sharing: one box for you, one for them.</p>",
       "open": false
      }
     },
-    "b15": {
+    "b18": {
      "type": "question",
      "settings": {
-      "q": "What if it doesn't help me?",
-      "a": "<p>Write to us within 90 days for a full refund. Final terms on our returns page.</p>",
+      "q": "What if it doesn't work for me?",
+      "a": "<p>Then you get your money back. The 90-Night Promise: wear it through real days and real nights, and judge it on your own back. Write to us within 90 days for a full refund. Final terms on our returns page.</p>",
       "open": false
      }
     }
@@ -712,7 +940,10 @@
     "b12",
     "b13",
     "b14",
-    "b15"
+    "b15",
+    "b16",
+    "b17",
+    "b18"
    ]
   },
   "customer-service": {

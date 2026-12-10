@@ -87,6 +87,11 @@ def fmt_money(v):
     return f"${v:,.0f}" if abs(v - round(v)) < 0.005 else f"${v:,.2f}"
 
 
+def kit_on():
+    """v8: the free Welcome Kit shows in sample builds, and live only once toggles.welcome_kit is on (real gifts, real values)."""
+    return bool(cfg['toggles'].get('welcome_kit') or cfg['toggles'].get('sample'))
+
+
 def pack_view(i, pk):
     # v6: a pack can say how many boxes it holds and how many of them are free (Buy 1, get 1 free); older configs
     # only had the leading number of the id ("2-box")
@@ -95,8 +100,14 @@ def pack_view(i, pk):
     free = int(pk.get('free_boxes') or 0)
     img = pk.get('image') or f'nx-bundle-{min(max(n, 1), 6)}'
     save = money(pk.get('compare_at')) - money(pk['price']) if pk.get('compare_at') else 0
-    return dict(pk, idx=i, n=n, title=title, checked=pk['id'] == cfg['offer']['default_pack'],
-                has_compare=bool(pk.get('compare_at')), has_flag=bool(pk.get('flag')),
+    pct = round(save * 100 / money(pk['compare_at'])) if save > 0 else 0
+    # v8: with the Welcome Kit on, the largest pack's flag can say what is true then ("Most gifts"), else its own flag
+    flag = pk.get('kit_flag') if pk.get('kit_flag') and kit_on() else pk.get('flag')
+    plasters = int(pk.get('plasters') or n * 10)
+    return dict(pk, idx=i, n=n, title=title, checked=pk['id'] == cfg['offer']['default_pack'], flag=flag or '',
+                meta=f"{title} · {plasters} plasters",
+                pct=f'{pct}%' if pct else '', has_pct=pct > 0,
+                has_compare=bool(pk.get('compare_at')), has_flag=bool(flag),
                 has_deal=bool(pk.get('deal')), has_free=free > 0,
                 free_label=f"+{free} free", img=img,
                 img_alt=f"{n} Norolax book box{'es' if n > 1 else ''} on a walnut table",
@@ -112,6 +123,8 @@ flat['selected_was'] = _selp.get('compare_at') or ''
 flat['selected_save'] = _selp['saving']
 _WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six']
 _free = [p for p in packs if p.get('free_boxes')]
+flat['first_deal'] = _free[0]['deal'] if _free else ''      # the announcement bar: "Buy 1, Get 1 Free"
+flat['selected_pct'] = _selp['pct']
 flat['free_boxes_line'] = (f"Up to {_WORDS[max(int(p['free_boxes']) for p in _free)]} book boxes free: " +
                            ', '.join(f"{_WORDS[int(p['free_boxes'])]} with {p['deal'].split(',')[0]}" for p in _free)) if _free else ''
 
@@ -129,7 +142,17 @@ herbs = [ing_view(i, it, n) for n, (i, it) in enumerate([(i, it) for i, it in en
 cooling = [ing_view(i, it, n) for n, (i, it) in enumerate([(i, it) for i, it in enumerate(ingredients) if it['group'] == 'cooling'])]
 # patch styles (Shopify option 1): a switch above the pack cards when there is more than one
 styles = [dict(st, checked=st['id'] == cfg['offer'].get('default_style')) for st in cfg['offer'].get('styles', [])]
-ctx_root = dict(cfg, packs=packs, herbs=herbs, cooling=cooling, ingredients=ingredients, flat=flat,
+# v8 · the free Welcome Kit (offer.kit): one tile per gift, unlocked by the chosen pack's box count (page.js); the
+# totals ("worth up to $97", "3 free gifts worth $72") are computed here for the first paint and by page.js after
+kit_gifts = [dict(g, unlock=int(g['unlock_boxes'])) for g in (cfg['offer'].get('kit') or {}).get('gifts', [])]
+def kit_sum(boxes=None):
+    gs = [g for g in kit_gifts if boxes is None or boxes >= g['unlock']]
+    v = sum(money(g['value']) for g in gs)
+    return len(gs), (fmt_money(v) + ('+' if any('+' in g['value'] for g in gs) else '')) if gs else ''
+flat['kit_worth'] = kit_sum()[1].rstrip('+')
+_kn, _kv = kit_sum(_selp['n'])
+flat['kit_now'] = f"{_kn} free gift{'s' if _kn != 1 else ''} worth {_kv}" if _kn else ''
+ctx_root = dict(cfg, packs=packs, herbs=herbs, cooling=cooling, ingredients=ingredients, flat=flat, kit_gifts=kit_gifts,
                 styles=styles, has_styles=len(styles) > 1)
 public_cfg = {
     'product_name': cfg['product']['product_name'],
@@ -153,6 +176,8 @@ def toggle_on(name):
         return bool(flat.get('free_boxes_line'))
     if name == 'gifts':
         return bool(cfg['offer'].get('gifts'))
+    if name == 'welcome_kit':                     # v8: the free Welcome Kit shows in sample builds, live once it is real
+        return kit_on()
     if name.startswith('scarcity_'):
         return cfg['scarcity'].get('mode') == name[len('scarcity_'):]
     if name.startswith('verify'):

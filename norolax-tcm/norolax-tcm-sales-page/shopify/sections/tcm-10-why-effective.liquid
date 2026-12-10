@@ -14,6 +14,8 @@
   assign tcm_free_max = 0
   assign tcm_dv_was = ''
   assign tcm_dv_save = ''
+  assign tcm_dv_pct = ''
+  assign tcm_first_deal = ''
   for v in product.variants
     if product.options.size > 1 and v.option1 != tcm_dv.option1
       continue
@@ -28,6 +30,7 @@
       if b > 1 and single > v.price
         assign tcm_dv_was = single | money_without_trailing_zeros
         assign tcm_dv_save = single | minus: v.price | money_without_trailing_zeros
+        assign tcm_dv_pct = single | minus: v.price | times: 100.0 | divided_by: single | round | append: '%'
       endif
     endif
     assign f = v.metafields.norolax.free_boxes.value | default: 0
@@ -41,6 +44,9 @@
       endif
       assign dd = d | split: ',' | first
       assign tcm_free_line = tcm_free_line | append: tcm_words[f] | append: ' with ' | append: dd
+      if tcm_first_deal == ''
+        assign tcm_first_deal = d
+      endif
     endif
   endfor
   if tcm_free_line != ''
@@ -62,7 +68,7 @@
 <figcaption>{{ section.settings.t_f20fb3a }}</figcaption>
 </figure>
 <figure class="tn__fig tn__fig--now">
-<div class="ph"><img alt="Norolax plasters in both shapes on rice paper, with dried herbs and indigo cloth" decoding="async" height="800" loading="lazy" sizes="(min-width: 768px) 50vw, 100vw" src="{{ 'tcm-photo-nx-still-duo-800.webp' | asset_url }}" srcset="{{ 'tcm-photo-nx-still-duo-480.webp' | asset_url }} 480w, {{ 'tcm-photo-nx-still-duo-800.webp' | asset_url }} 800w, {{ 'tcm-photo-nx-still-duo-1200.webp' | asset_url }} 1200w" width="800"/></div>
+<div class="ph"><img alt="Hands peel the liner from a Norolax plaster: indigo flower cloth on top, the thick brown herb layer beneath" decoding="async" height="800" loading="lazy" sizes="(min-width: 768px) 50vw, 100vw" src="{{ 'tcm-photo-nx-use-peel-800.webp' | asset_url }}" srcset="{{ 'tcm-photo-nx-use-peel-480.webp' | asset_url }} 480w, {{ 'tcm-photo-nx-use-peel-800.webp' | asset_url }} 800w, {{ 'tcm-photo-nx-use-peel-1200.webp' | asset_url }} 1200w" width="800"/><span class="ph__tag">{{ section.settings.t_68c2cc7 }}</span></div>
 <figcaption>{{ section.settings.t_de26796 }}</figcaption>
 </figure>
 </div>
@@ -89,86 +95,8 @@
 
 
 </ul>
+<p class="layer__label">{{ section.settings.t_8b01657 }}</p>
 </div>
-</div>
-</div>
-<div class="band band--raised herbs" id="herbs">
-<div class="wrap">
-<div class="herbs__head">
-<div>
-<p class="herbs__cn" lang="zh-Hans">古方本草</p>
-<h2 class="h2">{{ section.settings.t_aa6b7f9 }}</h2>
-<p class="lede">{{ section.settings.t_47ad683 }}</p>
-</div>
-<figure class="ph herbs__ph">
-<img alt="Dried Miao herbs laid out on rice paper: roots, bark, vines, grass and dragon's blood resin" decoding="async" height="797" loading="lazy" sizes="(min-width: 1024px) 640px, 100vw" src="{{ 'tcm-photo-nx-herbs-flatlay-1200.webp' | asset_url }}" srcset="{{ 'tcm-photo-nx-herbs-flatlay-480.webp' | asset_url }} 480w, {{ 'tcm-photo-nx-herbs-flatlay-800.webp' | asset_url }} 800w, {{ 'tcm-photo-nx-herbs-flatlay-1200.webp' | asset_url }} 1200w, {{ 'tcm-photo-nx-herbs-flatlay-1600.webp' | asset_url }} 1600w" width="1200"/>
-</figure>
-</div>
-<ul class="herbgrid">
-<li class="herb">
-<img alt="Dried eucommia bark on a celadon dish" class="herb__art" decoding="async" height="480" loading="lazy" src="{{ 'tcm-photo-ing-duzhong-480.webp' | asset_url }}" width="480"/>
-<span class="herb__cn" lang="zh-Hans">杜仲</span>
-<span class="herb__en">{{ section.settings.t_40342ca }}</span>
-<span class="herb__lit">{{ section.settings.t_6aa2163 }}</span>
-</li>
-<li class="herb">
-<img alt="A bundle of dried stretch-sinew grass on a celadon dish" class="herb__art" decoding="async" height="480" loading="lazy" src="{{ 'tcm-photo-ing-shenjincao-480.webp' | asset_url }}" width="480"/>
-<span class="herb__cn" lang="zh-Hans">伸筋草</span>
-<span class="herb__en">{{ section.settings.t_4f0dfa4 }}</span>
-<span class="herb__lit">{{ section.settings.t_7be30a0 }}</span>
-</li>
-<li class="herb">
-<img alt="Dried teasel roots on a celadon dish" class="herb__art" decoding="async" height="480" loading="lazy" src="{{ 'tcm-photo-ing-xuduan-480.webp' | asset_url }}" width="480"/>
-<span class="herb__cn" lang="zh-Hans">续断</span>
-<span class="herb__en">{{ section.settings.t_418c644 }}</span>
-<span class="herb__lit">{{ section.settings.t_8ccfbce }}</span>
-</li>
-<li class="herb">
-<img alt="Nine-dragon vine and its cut slices on a celadon dish" class="herb__art" decoding="async" height="480" loading="lazy" src="{{ 'tcm-photo-ing-jiulongteng-480.webp' | asset_url }}" width="480"/>
-<span class="herb__cn" lang="zh-Hans">九龙藤</span>
-<span class="herb__en">{{ section.settings.t_1295acc }}</span>
-<span class="herb__lit">{{ section.settings.t_95fbdc2 }}</span>
-</li>
-<li class="herb">
-<img alt="Dried notoginseng roots on a celadon dish" class="herb__art" decoding="async" height="480" loading="lazy" src="{{ 'tcm-photo-ing-sanqi-480.webp' | asset_url }}" width="480"/>
-<span class="herb__cn" lang="zh-Hans">三七</span>
-<span class="herb__en">{{ section.settings.t_c32a2e3 }}</span>
-<span class="herb__lit">{{ section.settings.t_52b9510 }}</span>
-</li>
-<li class="herb">
-<img alt="Dragon's blood resin and powder on a celadon dish" class="herb__art" decoding="async" height="480" loading="lazy" src="{{ 'tcm-photo-ing-xuejie-480.webp' | asset_url }}" width="480"/>
-<span class="herb__cn" lang="zh-Hans">血竭</span>
-<span class="herb__en">{{ section.settings.t_04912a4 }}</span>
-<span class="herb__lit">{{ section.settings.t_2976ac7 }}</span>
-</li>
-<li class="herb">
-<img alt="Xu Changqing roots on a celadon dish" class="herb__art" decoding="async" height="480" loading="lazy" src="{{ 'tcm-photo-ing-xuchangqing-480.webp' | asset_url }}" width="480"/>
-<span class="herb__cn" lang="zh-Hans">徐长卿</span>
-<span class="herb__en">{{ section.settings.t_1f16c56 }}</span>
-<span class="herb__lit">{{ section.settings.t_3912cd2 }}</span>
-</li>
-<li class="herb">
-<img alt="Slices of five-fragrance blood vine on a celadon dish" class="herb__art" decoding="async" height="480" loading="lazy" src="{{ 'tcm-photo-ing-wuxiang-480.webp' | asset_url }}" width="480"/>
-<span class="herb__cn" lang="zh-Hans">五香血藤</span>
-<span class="herb__en">{{ section.settings.t_2ac3702 }}</span>
-<span class="herb__lit">{{ section.settings.t_c833ea8 }}</span>
-</li>
-</ul>
-<ul class="cool">
-<li class="cool__item">
-<img alt="Borneol crystals on a celadon dish" decoding="async" height="240" loading="lazy" sizes="88px" src="{{ 'tcm-photo-ing-bingpian-240.webp' | asset_url }}" srcset="{{ 'tcm-photo-ing-bingpian-240.webp' | asset_url }} 240w, {{ 'tcm-photo-ing-bingpian-480.webp' | asset_url }} 480w" width="240"/>
-<div><span class="cool__cn" lang="zh-Hans">冰片</span> <b>{{ section.settings.t_4fccec8 }}</b><span class="cool__line">{{ section.settings.t_fb2a960 }}</span></div>
-</li>
-<li class="cool__item">
-<img alt="Camphor blocks on a celadon dish" decoding="async" height="240" loading="lazy" sizes="88px" src="{{ 'tcm-photo-ing-zhangnao-240.webp' | asset_url }}" srcset="{{ 'tcm-photo-ing-zhangnao-240.webp' | asset_url }} 240w, {{ 'tcm-photo-ing-zhangnao-480.webp' | asset_url }} 480w" width="240"/>
-<div><span class="cool__cn" lang="zh-Hans">樟脑</span> <b>{{ section.settings.t_8da56f0 }}</b><span class="cool__line">{{ section.settings.t_fc220dc }}</span></div>
-</li>
-<li class="cool__item">
-<img alt="Menthol crystals and a mint sprig on a celadon dish" decoding="async" height="240" loading="lazy" sizes="88px" src="{{ 'tcm-photo-ing-bohenao-240.webp' | asset_url }}" srcset="{{ 'tcm-photo-ing-bohenao-240.webp' | asset_url }} 240w, {{ 'tcm-photo-ing-bohenao-480.webp' | asset_url }} 480w" width="240"/>
-<div><span class="cool__cn" lang="zh-Hans">薄荷脑</span> <b>{{ section.settings.t_61447b4 }}</b><span class="cool__line">{{ section.settings.t_da5e7e6 }}</span></div>
-</li>
-</ul>
-<p class="note">{{ section.settings.t_540078d }}</p>
 </div>
 </div>
 <div class="band band--tight">
@@ -216,6 +144,12 @@
    "default": "<span class=\"tn__tag\"><span lang=\"zh-Hans\">古</span>THEN</span>A black paste from an iron wok, spread by hand, made on the day for one valley."
   },
   {
+   "type": "text",
+   "id": "t_68c2cc7",
+   "label": "Model",
+   "default": "Model"
+  },
+  {
    "type": "html",
    "id": "t_de26796",
    "label": "今NOWThe same eleven botanicals in a clean plaster. P…",
@@ -258,154 +192,10 @@
    "default": "Thick enough to see. Wide enough for a whole back."
   },
   {
-   "type": "inline_richtext",
-   "id": "t_aa6b7f9",
-   "label": "The secret was never a hidden ingredient.",
-   "default": "The secret was never a <em>hidden ingredient.</em>"
-  },
-  {
-   "type": "text",
-   "id": "t_47ad683",
-   "label": "It was the know-how: which herbs, together, and how …",
-   "default": "It was the know-how: which herbs, together, and how to wear them. So we print every one."
-  },
-  {
-   "type": "text",
-   "id": "t_40342ca",
-   "label": "Eucommia bark",
-   "default": "Eucommia bark"
-  },
-  {
-   "type": "text",
-   "id": "t_6aa2163",
-   "label": "Snap it and silver threads stretch between the halves",
-   "default": "Snap it and silver threads stretch between the halves"
-  },
-  {
-   "type": "text",
-   "id": "t_4f0dfa4",
-   "label": "Stretch-sinew grass",
-   "default": "Stretch-sinew grass"
-  },
-  {
-   "type": "text",
-   "id": "t_7be30a0",
-   "label": "\"The grass that stretches the sinews\"",
-   "default": "\"The grass that stretches the sinews\""
-  },
-  {
-   "type": "text",
-   "id": "t_418c644",
-   "label": "Teasel root",
-   "default": "Teasel root"
-  },
-  {
-   "type": "text",
-   "id": "t_8ccfbce",
-   "label": "\"Mend what is broken\"",
-   "default": "\"Mend what is broken\""
-  },
-  {
-   "type": "text",
-   "id": "t_1295acc",
-   "label": "Nine-dragon vine",
-   "default": "Nine-dragon vine"
-  },
-  {
-   "type": "text",
-   "id": "t_95fbdc2",
-   "label": "A liana that twists like a dragon",
-   "default": "A liana that twists like a dragon"
-  },
-  {
-   "type": "text",
-   "id": "t_c32a2e3",
-   "label": "Notoginseng",
-   "default": "Notoginseng"
-  },
-  {
-   "type": "text",
-   "id": "t_52b9510",
-   "label": "\"Three-seven\": three stalks, seven leaflets",
-   "default": "\"Three-seven\": three stalks, seven leaflets"
-  },
-  {
-   "type": "text",
-   "id": "t_04912a4",
-   "label": "Dragon's blood",
-   "default": "Dragon's blood"
-  },
-  {
-   "type": "text",
-   "id": "t_2976ac7",
-   "label": "A dark red resin long used in plasters",
-   "default": "A dark red resin long used in plasters"
-  },
-  {
-   "type": "text",
-   "id": "t_1f16c56",
-   "label": "Xu Changqing herb",
-   "default": "Xu Changqing herb"
-  },
-  {
-   "type": "text",
-   "id": "t_3912cd2",
-   "label": "Named after a healer of the same name",
-   "default": "Named after a healer of the same name"
-  },
-  {
-   "type": "text",
-   "id": "t_2ac3702",
-   "label": "Five-fragrance blood vine",
-   "default": "Five-fragrance blood vine"
-  },
-  {
-   "type": "text",
-   "id": "t_c833ea8",
-   "label": "A mountain vine with red berry globes",
-   "default": "A mountain vine with red berry globes"
-  },
-  {
-   "type": "text",
-   "id": "t_4fccec8",
-   "label": "Borneol",
-   "default": "Borneol"
-  },
-  {
-   "type": "text",
-   "id": "t_fb2a960",
-   "label": "\"Ice flakes\": the cool scent",
-   "default": "\"Ice flakes\": the cool scent"
-  },
-  {
-   "type": "text",
-   "id": "t_8da56f0",
-   "label": "Camphor",
-   "default": "Camphor"
-  },
-  {
-   "type": "text",
-   "id": "t_fc220dc",
-   "label": "Active ingredient, from the camphor tree: the warmth",
-   "default": "Active ingredient, from the camphor tree: the warmth"
-  },
-  {
-   "type": "text",
-   "id": "t_61447b4",
-   "label": "Menthol",
-   "default": "Menthol"
-  },
-  {
-   "type": "text",
-   "id": "t_da5e7e6",
-   "label": "Active ingredient, from mint: the cool you feel first",
-   "default": "Active ingredient, from mint: the cool you feel first"
-  },
-  {
-   "type": "textarea",
-   "id": "t_540078d",
-   "label": "In the US, camphor and menthol are the active ingred…",
-   "default": "In the US, camphor and menthol are the active ingredients. The eight herbs and borneol are part of the traditional formula and appear on the label as inactive ingredients."
+   "type": "html",
+   "id": "t_8b01657",
+   "label": "ON THE US LABELCamphor and menthol are the active in…",
+   "default": "<span class=\"mono\">ON THE US LABEL</span>Camphor and menthol are the active ingredients, for the temporary relief of minor aches and pains of muscles and joints."
   },
   {
    "type": "text",

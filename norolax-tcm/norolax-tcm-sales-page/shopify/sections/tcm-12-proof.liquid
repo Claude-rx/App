@@ -14,6 +14,8 @@
   assign tcm_free_max = 0
   assign tcm_dv_was = ''
   assign tcm_dv_save = ''
+  assign tcm_dv_pct = ''
+  assign tcm_first_deal = ''
   for v in product.variants
     if product.options.size > 1 and v.option1 != tcm_dv.option1
       continue
@@ -28,6 +30,7 @@
       if b > 1 and single > v.price
         assign tcm_dv_was = single | money_without_trailing_zeros
         assign tcm_dv_save = single | minus: v.price | money_without_trailing_zeros
+        assign tcm_dv_pct = single | minus: v.price | times: 100.0 | divided_by: single | round | append: '%'
       endif
     endif
     assign f = v.metafields.norolax.free_boxes.value | default: 0
@@ -41,6 +44,9 @@
       endif
       assign dd = d | split: ',' | first
       assign tcm_free_line = tcm_free_line | append: tcm_words[f] | append: ' with ' | append: dd
+      if tcm_first_deal == ''
+        assign tcm_first_deal = d
+      endif
     endif
   endfor
   if tcm_free_line != ''
@@ -69,6 +75,9 @@
       assign tcm_certs_ok = false
     endif
     if section.settings.opt_cert_gmp == blank or section.settings.opt_cert_gmp contains '['
+      assign tcm_certs_ok = false
+    endif
+    if section.settings.opt_cert_iso == blank or section.settings.opt_cert_iso contains '['
       assign tcm_certs_ok = false
     endif
     if section.settings.opt_cert_lab == blank or section.settings.opt_cert_lab contains '['
@@ -101,14 +110,15 @@
 <div class="docs__head">
 <p class="eyebrow">{{ section.settings.t_c8e2e62 }}</p>
 <h3 class="h3 docs__h" id="docs-h">{{ section.settings.t_b2a5d48 }}</h3>
-<p class="docs__lede">{{ section.settings.t_fb415b2 }}</p>
+<p class="docs__lede">{{ section.settings.t_27c874c }}</p>
 </div>
 <ul class="docs__row">
-<li class="doc">{% if tcm_preview %}<span aria-hidden="true" class="doc__stamp">{{ section.settings.t_58fabfa }}</span>{% endif %}<span aria-hidden="true" class="doc__em"></span><p class="mono doc__k">{{ section.settings.t_0fad0f9 }}</p><p class="doc__t">{{ section.settings.t_b801f07 }}</p><p class="doc__n">{{ section.settings.opt_cert_ndc }}</p></li>
-<li class="doc">{% if tcm_preview %}<span aria-hidden="true" class="doc__stamp">{{ section.settings.t_58fabfa_2 }}</span>{% endif %}<span aria-hidden="true" class="doc__em"></span><p class="mono doc__k">{{ section.settings.t_f6499e4 }}</p><p class="doc__t">{{ section.settings.t_9397da2 }}</p><p class="doc__n">{{ section.settings.opt_cert_fei }}</p><p class="doc__s">{{ section.settings.opt_cert_facility }}</p></li>
-<li class="doc">{% if tcm_preview %}<span aria-hidden="true" class="doc__stamp">{{ section.settings.t_58fabfa_3 }}</span>{% endif %}<span aria-hidden="true" class="doc__em"></span><p class="mono doc__k">{{ section.settings.t_d810f6f }}</p><p class="doc__t">{{ section.settings.t_3585014 }}</p><p class="doc__n">{{ section.settings.opt_cert_gmp }}</p></li>
-<li class="doc">{% if tcm_preview %}<span aria-hidden="true" class="doc__stamp">{{ section.settings.t_58fabfa_4 }}</span>{% endif %}<span aria-hidden="true" class="doc__em"></span><p class="mono doc__k">{{ section.settings.t_119721d }}</p><p class="doc__t">{{ section.settings.t_642e6f8 }}</p><p class="doc__n">{{ section.settings.opt_cert_lab }}</p><p class="doc__s">{{ section.settings.opt_cert_report }}</p></li>
+<li class="doc">{% if tcm_preview %}<span aria-hidden="true" class="doc__stamp">{{ section.settings.t_58fabfa }}</span><button aria-label="Open the sample GMP certificate, larger" class="doc__open" data-src="{{ 'tcm-photo-sample-cert-gmp-1200.webp' | asset_url }}" type="button"><img alt="Sample document, an AI stand-in for the real certificate: a Certificate of GMP Compliance for the factory in Qiandongnan, Guizhou, scope herbal plasters, every number in brackets" decoding="async" height="640" loading="lazy" sizes="(min-width: 1280px) 270px, (min-width: 768px) 44vw, 88vw" src="{{ 'tcm-photo-sample-cert-gmp-480.webp' | asset_url }}" srcset="{{ 'tcm-photo-sample-cert-gmp-240.webp' | asset_url }} 240w, {{ 'tcm-photo-sample-cert-gmp-480.webp' | asset_url }} 480w, {{ 'tcm-photo-sample-cert-gmp-800.webp' | asset_url }} 800w" width="480"/><span class="ph__tag ph__tag--sample">{{ section.settings.t_93ed75f }}</span><span aria-hidden="true" class="doc__zoom"></span></button>{% endif %}{% unless tcm_preview %}<span aria-hidden="true" class="doc__em"></span>{% endunless %}<div class="doc__body"><p class="mono doc__k">{{ section.settings.t_d810f6f }}</p><p class="doc__t">{{ section.settings.t_3585014 }}</p><p class="doc__n">{{ section.settings.opt_cert_gmp }}</p></div></li>
+<li class="doc">{% if tcm_preview %}<span aria-hidden="true" class="doc__stamp">{{ section.settings.t_58fabfa_2 }}</span><button aria-label="Open the sample quality system certificate, larger" class="doc__open" data-src="{{ 'tcm-photo-sample-cert-iso-1200.webp' | asset_url }}" type="button"><img alt="Sample document, an AI stand-in for the real certificate: a Quality Management System Certificate to ISO [number], every number in brackets" decoding="async" height="640" loading="lazy" sizes="(min-width: 1280px) 270px, (min-width: 768px) 44vw, 88vw" src="{{ 'tcm-photo-sample-cert-iso-480.webp' | asset_url }}" srcset="{{ 'tcm-photo-sample-cert-iso-240.webp' | asset_url }} 240w, {{ 'tcm-photo-sample-cert-iso-480.webp' | asset_url }} 480w, {{ 'tcm-photo-sample-cert-iso-800.webp' | asset_url }} 800w" width="480"/><span class="ph__tag ph__tag--sample">{{ section.settings.t_93ed75f_2 }}</span><span aria-hidden="true" class="doc__zoom"></span></button>{% endif %}{% unless tcm_preview %}<span aria-hidden="true" class="doc__em"></span>{% endunless %}<div class="doc__body"><p class="mono doc__k">{{ section.settings.t_44da14b }}</p><p class="doc__t">{{ section.settings.t_6f44c96 }}</p><p class="doc__n">{{ section.settings.opt_cert_iso }}</p></div></li>
+<li class="doc">{% if tcm_preview %}<span aria-hidden="true" class="doc__stamp">{{ section.settings.t_58fabfa_3 }}</span><button aria-label="Open the sample lab test report, larger" class="doc__open" data-src="{{ 'tcm-photo-sample-cert-lab-1200.webp' | asset_url }}" type="button"><img alt="Sample document, an AI stand-in for the real certificate: an independent laboratory test report for the plaster: lead, arsenic, mercury, cadmium, microbial count and 24-hour adhesion, every result in brackets" decoding="async" height="640" loading="lazy" sizes="(min-width: 1280px) 270px, (min-width: 768px) 44vw, 88vw" src="{{ 'tcm-photo-sample-cert-lab-480.webp' | asset_url }}" srcset="{{ 'tcm-photo-sample-cert-lab-240.webp' | asset_url }} 240w, {{ 'tcm-photo-sample-cert-lab-480.webp' | asset_url }} 480w, {{ 'tcm-photo-sample-cert-lab-800.webp' | asset_url }} 800w" width="480"/><span class="ph__tag ph__tag--sample">{{ section.settings.t_93ed75f_3 }}</span><span aria-hidden="true" class="doc__zoom"></span></button>{% endif %}{% unless tcm_preview %}<span aria-hidden="true" class="doc__em"></span>{% endunless %}<div class="doc__body"><p class="mono doc__k">{{ section.settings.t_119721d }}</p><p class="doc__t">{{ section.settings.t_642e6f8 }}</p><p class="doc__n">{{ section.settings.opt_cert_lab }}</p><p class="doc__s">{{ section.settings.opt_cert_report }}</p></div></li>
+<li class="doc">{% if tcm_preview %}<span aria-hidden="true" class="doc__stamp">{{ section.settings.t_58fabfa_4 }}</span><button aria-label="Open the sample drug listing record, larger" class="doc__open" data-src="{{ 'tcm-photo-sample-cert-ndc-1200.webp' | asset_url }}" type="button"><img alt="Sample document, an AI stand-in for the real certificate: an NDC Directory listing record for Norolax Herbal Back Plaster, every number in brackets, with the line Listing is not FDA approval" decoding="async" height="640" loading="lazy" sizes="(min-width: 1280px) 270px, (min-width: 768px) 44vw, 88vw" src="{{ 'tcm-photo-sample-cert-ndc-480.webp' | asset_url }}" srcset="{{ 'tcm-photo-sample-cert-ndc-240.webp' | asset_url }} 240w, {{ 'tcm-photo-sample-cert-ndc-480.webp' | asset_url }} 480w, {{ 'tcm-photo-sample-cert-ndc-800.webp' | asset_url }} 800w" width="480"/><span class="ph__tag ph__tag--sample">{{ section.settings.t_93ed75f_4 }}</span><span aria-hidden="true" class="doc__zoom"></span></button>{% endif %}{% unless tcm_preview %}<span aria-hidden="true" class="doc__em"></span>{% endunless %}<div class="doc__body"><p class="mono doc__k">{{ section.settings.t_0fad0f9 }}</p><p class="doc__t">{{ section.settings.t_b801f07 }}</p><p class="doc__n">{{ section.settings.opt_cert_ndc }}</p></div></li>
 </ul>
+<p class="docs__fac"><span class="mono doc__k">{{ section.settings.t_f6499e4 }}</span><span>{{ section.settings.t_5460487 }} {{ section.settings.opt_cert_facility }} · {{ section.settings.opt_cert_fei }}</span></p>
 <p class="docs__fine">{{ section.settings.t_e2f157c }}</p>
 </div>{% endif %}
   </div>
@@ -180,6 +190,12 @@
    "id": "opt_cert_gmp",
    "label": "GMP standard, issuer and certificate number",
    "default": "[GMP standard, issuer, certificate number]"
+  },
+  {
+   "type": "text",
+   "id": "opt_cert_iso",
+   "label": "ISO standard, issuer and certificate number",
+   "default": "[ISO standard, issuer, certificate number]"
   },
   {
    "type": "text",
@@ -337,9 +353,9 @@
   },
   {
    "type": "text",
-   "id": "t_fb415b2",
-   "label": "Who makes it, where, and who checks it. Ask us for a…",
-   "default": "Who makes it, where, and who checks it. Ask us for any of these documents and we send it."
+   "id": "t_27c874c",
+   "label": "Who makes it, where, under which rules, and who chec…",
+   "default": "Who makes it, where, under which rules, and who checks every batch. Ask us for any of these documents and we send it."
   },
   {
    "type": "text",
@@ -349,39 +365,9 @@
   },
   {
    "type": "text",
-   "id": "t_0fad0f9",
-   "label": "US FDA · DRUG LISTING",
-   "default": "US FDA · DRUG LISTING"
-  },
-  {
-   "type": "text",
-   "id": "t_b801f07",
-   "label": "Listed as an over-the-counter drug",
-   "default": "Listed as an over-the-counter drug"
-  },
-  {
-   "type": "text",
-   "id": "t_58fabfa_2",
-   "label": "Sample",
-   "default": "Sample"
-  },
-  {
-   "type": "text",
-   "id": "t_f6499e4",
-   "label": "US FDA · FACILITY REGISTRATION",
-   "default": "US FDA · FACILITY REGISTRATION"
-  },
-  {
-   "type": "text",
-   "id": "t_9397da2",
-   "label": "Made in a registered drug facility",
-   "default": "Made in a registered drug facility"
-  },
-  {
-   "type": "text",
-   "id": "t_58fabfa_3",
-   "label": "Sample",
-   "default": "Sample"
+   "id": "t_93ed75f",
+   "label": "Sample document · replace",
+   "default": "Sample document · replace"
   },
   {
    "type": "text",
@@ -397,9 +383,39 @@
   },
   {
    "type": "text",
-   "id": "t_58fabfa_4",
+   "id": "t_58fabfa_2",
    "label": "Sample",
    "default": "Sample"
+  },
+  {
+   "type": "text",
+   "id": "t_93ed75f_2",
+   "label": "Sample document · replace",
+   "default": "Sample document · replace"
+  },
+  {
+   "type": "text",
+   "id": "t_44da14b",
+   "label": "QUALITY SYSTEM · ISO",
+   "default": "QUALITY SYSTEM · ISO"
+  },
+  {
+   "type": "text",
+   "id": "t_6f44c96",
+   "label": "Every step under a certified quality system",
+   "default": "Every step under a certified quality system"
+  },
+  {
+   "type": "text",
+   "id": "t_58fabfa_3",
+   "label": "Sample",
+   "default": "Sample"
+  },
+  {
+   "type": "text",
+   "id": "t_93ed75f_3",
+   "label": "Sample document · replace",
+   "default": "Sample document · replace"
   },
   {
    "type": "text",
@@ -412,6 +428,42 @@
    "id": "t_642e6f8",
    "label": "Every batch checked by an outside lab",
    "default": "Every batch checked by an outside lab"
+  },
+  {
+   "type": "text",
+   "id": "t_58fabfa_4",
+   "label": "Sample",
+   "default": "Sample"
+  },
+  {
+   "type": "text",
+   "id": "t_93ed75f_4",
+   "label": "Sample document · replace",
+   "default": "Sample document · replace"
+  },
+  {
+   "type": "text",
+   "id": "t_0fad0f9",
+   "label": "US FDA · DRUG LISTING",
+   "default": "US FDA · DRUG LISTING"
+  },
+  {
+   "type": "text",
+   "id": "t_b801f07",
+   "label": "Listed as an over-the-counter drug",
+   "default": "Listed as an over-the-counter drug"
+  },
+  {
+   "type": "text",
+   "id": "t_f6499e4",
+   "label": "US FDA · FACILITY REGISTRATION",
+   "default": "US FDA · FACILITY REGISTRATION"
+  },
+  {
+   "type": "text",
+   "id": "t_5460487",
+   "label": "Made in a registered drug facility:",
+   "default": "Made in a registered drug facility:"
   },
   {
    "type": "text",

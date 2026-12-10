@@ -14,6 +14,8 @@
   assign tcm_free_max = 0
   assign tcm_dv_was = ''
   assign tcm_dv_save = ''
+  assign tcm_dv_pct = ''
+  assign tcm_first_deal = ''
   for v in product.variants
     if product.options.size > 1 and v.option1 != tcm_dv.option1
       continue
@@ -28,6 +30,7 @@
       if b > 1 and single > v.price
         assign tcm_dv_was = single | money_without_trailing_zeros
         assign tcm_dv_save = single | minus: v.price | money_without_trailing_zeros
+        assign tcm_dv_pct = single | minus: v.price | times: 100.0 | divided_by: single | round | append: '%'
       endif
     endif
     assign f = v.metafields.norolax.free_boxes.value | default: 0
@@ -41,6 +44,9 @@
       endif
       assign dd = d | split: ',' | first
       assign tcm_free_line = tcm_free_line | append: tcm_words[f] | append: ' with ' | append: dd
+      if tcm_first_deal == ''
+        assign tcm_first_deal = d
+      endif
     endif
   endfor
   if tcm_free_line != ''
@@ -50,20 +56,38 @@
 
 <section class="band problem" data-section="06-problem" id="problem">
 <div class="wrap problem__grid">
-<figure class="ph problem__ph">
-<img alt="A classical Chinese painting: a scholar rises stiffly from his writing desk after long hours, one hand pressed to his lower back" decoding="async" height="797" loading="lazy" sizes="(min-width: 1024px) 640px, 100vw" src="{{ 'tcm-photo-pt-problem-1200.webp' | asset_url }}" srcset="{{ 'tcm-photo-pt-problem-480.webp' | asset_url }} 480w, {{ 'tcm-photo-pt-problem-800.webp' | asset_url }} 800w, {{ 'tcm-photo-pt-problem-1200.webp' | asset_url }} 1200w, {{ 'tcm-photo-pt-problem-1600.webp' | asset_url }} 1600w" width="1200"/>
+<figure class="ph problem__ph pbk">
+<div class="pbk__img">
+<img alt="An anatomical drawing of the lower back from behind: the deep back muscles in indigo line, a warm red glow where they are tight and tired, the flow lines fading out at that spot" decoding="async" height="1600" loading="lazy" sizes="(min-width: 1024px) 560px, 100vw" src="{{ 'tcm-photo-pb-back-1200.webp' | asset_url }}" srcset="{{ 'tcm-photo-pb-back-480.webp' | asset_url }} 480w, {{ 'tcm-photo-pb-back-800.webp' | asset_url }} 800w, {{ 'tcm-photo-pb-back-1200.webp' | asset_url }} 1200w" width="1200"/>
+<span aria-hidden="true" class="pbk__spot"></span>
+<span aria-hidden="true" class="pbk__label">{{ section.settings.t_8444da2 }}</span>
 <span class="ph__tag">{{ section.settings.t_df33417 }}</span>
-<figcaption class="saying">{{ section.settings.t_0b0b7f4 }}</figcaption>
+</div>
+<figcaption class="pbk__cap">{{ section.settings.t_348da67 }}</figcaption>
 </figure>
-<div class="problem__text">
+<div class="problem__head">
 <p class="eyebrow">{{ section.settings.t_c32570c }}</p>
-<h2 class="h2">{{ section.settings.t_225a9a6 }}</h2>
+<h2 class="h2">{{ section.settings.t_f1c1f1d }}</h2>
+</div>
+<div class="problem__text">
+<p class="lede">{{ section.settings.t_c83c85e }}</p>
 <ul class="pains">
-<li><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 16.5V12l2.2-5h11.6L20 12v4.5"></path><path d="M3.5 12h17"></path><path d="M4 16.5h16"></path><circle cx="7.5" cy="16.5" r="1.8"></circle><circle cx="16.5" cy="16.5" r="1.8"></circle></svg><span><b>{{ section.settings.t_8363e2b }}</b> {{ section.settings.t_119b72a }}</span></li>
-<li><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M19.5 14.5A8 8 0 019.5 4.5a8 8 0 1010 10z"></path></svg><span><b>{{ section.settings.t_3f08870 }}</b> {{ section.settings.t_4c0338b }}</span></li>
 <li><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M5 9h11v6a4 4 0 01-4 4H9a4 4 0 01-4-4V9z"></path><path d="M16 10.5h1.5a2.5 2.5 0 010 5H16"></path><path d="M8.5 3.5v2.5M12 3.5v2.5"></path></svg><span><b>{{ section.settings.t_60aa9f5 }}</b> {{ section.settings.t_cf8df13 }}</span></li>
-<li><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><rect height="7" rx="3.5" transform="rotate(-35 12 12)" width="17" x="3.5" y="8.5"></rect><path d="M9.8 8.3l4.4 7.4"></path></svg><span><b>{{ section.settings.t_8e8d0f4 }}</b> {{ section.settings.t_5a58db1 }}</span></li>
+<li><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 16.5V12l2.2-5h11.6L20 12v4.5"></path><path d="M3.5 12h17"></path><path d="M4 16.5h16"></path><circle cx="7.5" cy="16.5" r="1.8"></circle><circle cx="16.5" cy="16.5" r="1.8"></circle></svg><span><b>{{ section.settings.t_8363e2b }}</b> {{ section.settings.t_119b72a }}</span></li>
+<li><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><circle cx="9" cy="5" r="2"></circle><path d="M9 7.5v6.5l-2 6M9 14l2 6"></path><path d="M9 9.5l-3 2.5"></path><circle cx="17" cy="11.5" r="1.6"></circle><path d="M17 13.5v3.5l-1.2 3M17 17l1.2 3"></path><path d="M9 9.5l6.8 4.5"></path></svg><span><b>{{ section.settings.t_382b3c2 }}</b> {{ section.settings.t_a6d77cb }}</span></li>
+<li><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M19.5 14.5A8 8 0 019.5 4.5a8 8 0 1010 10z"></path></svg><span><b>{{ section.settings.t_3f08870 }}</b> {{ section.settings.t_1a7cd4b }}</span></li>
 </ul>
+<div class="toll">
+<p class="mono toll__h">{{ section.settings.t_930c2e1 }}</p>
+<ul class="toll__list">
+{%- for block in section.blocks -%}{%- if block.type == 'toll-li' %}<li {{ block.shopify_attributes }}>{{ block.settings.b001 }}</li>
+{% endif -%}{%- endfor -%}
+
+
+
+
+</ul>
+</div>
 </div>
 </div>
 </section>
@@ -80,15 +104,21 @@
   },
   {
    "type": "text",
+   "id": "t_8444da2",
+   "label": "The ache sits here",
+   "default": "The ache sits here"
+  },
+  {
+   "type": "text",
    "id": "t_df33417",
    "label": "Illustration",
    "default": "Illustration"
   },
   {
-   "type": "html",
-   "id": "t_0b0b7f4",
-   "label": "久坐伤肉\"Long sitting harms the flesh.\" Written down in …",
-   "default": "<span class=\"saying__cn\" lang=\"zh-Hans\">久坐伤肉</span><span><b>\"Long sitting harms the flesh.\"</b> Written down in China more than 2,000 years ago, in the Huangdi Neijing.</span>"
+   "type": "inline_richtext",
+   "id": "t_348da67",
+   "label": "Not in your head. Not in your stomach. In the muscle…",
+   "default": "Not in your head. Not in your stomach. <b>In the muscles that hold you up all day.</b>"
   },
   {
    "type": "text",
@@ -98,33 +128,15 @@
   },
   {
    "type": "inline_richtext",
-   "id": "t_225a9a6",
-   "label": "Sitting hurts. Lying down hurts. And the pills only …",
-   "default": "Sitting hurts. Lying down hurts. <em>And the pills only last so long.</em>"
+   "id": "t_f1c1f1d",
+   "label": "How long has your back been running your day?",
+   "default": "How long has your back been <em>running your day?</em>"
   },
   {
-   "type": "text",
-   "id": "t_8363e2b",
-   "label": "The drive.",
-   "default": "The drive."
-  },
-  {
-   "type": "text",
-   "id": "t_119b72a",
-   "label": "Shifting in your seat by the second exit.",
-   "default": "Shifting in your seat by the second exit."
-  },
-  {
-   "type": "text",
-   "id": "t_3f08870",
-   "label": "The night.",
-   "default": "The night."
-  },
-  {
-   "type": "text",
-   "id": "t_4c0338b",
-   "label": "No position that works.",
-   "default": "No position that works."
+   "type": "textarea",
+   "id": "t_c83c85e",
+   "label": "It lives in one place: the deep muscles of your lowe…",
+   "default": "It lives in one place: the deep muscles of your lower back. Hours of sitting, lifting and standing leave them tight and tired, and the ache settles in. Then it starts making your decisions for you."
   },
   {
    "type": "text",
@@ -140,16 +152,61 @@
   },
   {
    "type": "text",
-   "id": "t_8e8d0f4",
-   "label": "The pills.",
-   "default": "The pills."
+   "id": "t_8363e2b",
+   "label": "The drive.",
+   "default": "The drive."
   },
   {
    "type": "text",
-   "id": "t_5a58db1",
-   "label": "Worn off before the day is.",
-   "default": "Worn off before the day is."
+   "id": "t_119b72a",
+   "label": "Shifting in your seat by the second exit.",
+   "default": "Shifting in your seat by the second exit."
+  },
+  {
+   "type": "text",
+   "id": "t_382b3c2",
+   "label": "The grandkids.",
+   "default": "The grandkids."
+  },
+  {
+   "type": "text",
+   "id": "t_a6d77cb",
+   "label": "They reach up. You reach for your back.",
+   "default": "They reach up. You reach for your back."
+  },
+  {
+   "type": "text",
+   "id": "t_3f08870",
+   "label": "The night.",
+   "default": "The night."
+  },
+  {
+   "type": "text",
+   "id": "t_1a7cd4b",
+   "label": "No position that works. Awake at 2:30, again.",
+   "default": "No position that works. Awake at 2:30, again."
+  },
+  {
+   "type": "text",
+   "id": "t_930c2e1",
+   "label": "AND WHAT IT TAKES FROM YOU",
+   "default": "AND WHAT IT TAKES FROM YOU"
   }
- ]
+ ],
+ "blocks": [
+  {
+   "type": "toll-li",
+   "name": "Toll li",
+   "settings": [
+    {
+     "type": "text",
+     "id": "b001",
+     "label": "Plans you cancel, again.",
+     "default": "Plans you cancel, again."
+    }
+   ]
+  }
+ ],
+ "max_blocks": 50
 }
 {% endschema %}

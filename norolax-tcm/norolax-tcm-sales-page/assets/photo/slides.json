@@ -11,7 +11,7 @@
       "id": "sl-benefits",
       "alt": "THE 24-HOUR HERB LAYER Wear it all day. Sleep in it. On the spot, not through your stomach. Up to 24 hours, day and night. 17 × 25 cm, the whole lower back. All eleven botanicals, printed on the box. The 90-Night Promise: judge it on your own back for 90 nights, or your money back.",
       "sample": false,
-      "config": "4ed3d9ea8ee5"
+      "config": "afc57e7457b4"
     },
     {
       "id": "sl-history",
@@ -33,15 +33,15 @@
     },
     {
       "id": "sl-reviews",
-      "alt": "SAMPLE REVIEWS · 口碑 From the people wearing it. [rating] out of 5 · [number] verified reviews [Their headline, in their own words] [What the first night was like, in their words.] [First name, last initial] · [City, State] · [Verified buyer] Sample layout: real, verified reviews only, from the review app.",
+      "alt": "SAMPLE REVIEWS · 口碑 Their mornings, in their own words. 4.8 4.8 out of 5 · Based on 1,284 reviews · Verified buyers only Sample photo · replace I knelt in my garden again The cool came first, then a slow warmth, and I slept straight through. By the third box I was on my knees pulling carrots, laughing about it. Linda M., 58 · Dayton, Ohio · Verified buyer Sample layout: realistic stand-ins, never published. On the store, real verified reviews only, from the review app.",
       "sample": true,
       "config": null
     },
     {
       "id": "sl-offer",
-      "alt": "THE OFFER Stock up for the bad weeks. Buy 1, get 1 free 2 book boxes, 20 plasters $39 as single boxes $78 Buy 3, get 2 free 5 book boxes, 50 plasters $117 as single boxes $195 Free US shipping on every offer The 90-Night Promise",
+      "alt": "THE OFFER Stock up for the bad weeks. Buy 1, Get 1 Free 2 book boxes, 20 plasters $39 as single boxes $78 Buy 2, Get 2 Free 4 book boxes, 40 plasters $78 as single boxes $156 Buy 3, Get 3 Free 6 book boxes, 60 plasters $117 as single boxes $234 Free US shipping on every offer The 90-Night Promise",
       "sample": false,
-      "config": "4ed3d9ea8ee5"
+      "config": "afc57e7457b4"
     }
   ]
 }

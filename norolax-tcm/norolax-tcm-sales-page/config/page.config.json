@@ -29,17 +29,25 @@
   "offer": {
     "needs_confirmation": true,
     "currency": "USD",
-    "default_pack": "2-box",
+    "default_pack": "4-box",
     "styles": [
-      { "id": "lower-back", "name": "Lower back", "size_cm": "17 \u00d7 25" },
-      { "id": "neck-or-knee", "name": "Neck or knee", "size_cm": "13 \u00d7 16" }
+      {
+        "id": "lower-back",
+        "name": "Lower back",
+        "size_cm": "17 × 25"
+      },
+      {
+        "id": "neck-or-knee",
+        "name": "Neck or knee",
+        "size_cm": "13 × 16"
+      }
     ],
     "default_style": "lower-back",
     "_styles_note": "Shopify option 1 (Patch style). Ids are the Shopify handle of each option value. Same price for both styles until Zed says otherwise.",
     "packs": [
       {
         "id": "2-box",
-        "deal": "Buy 1, get 1 free",
+        "deal": "Buy 1, Get 1 Free",
         "paid_boxes": 1,
         "free_boxes": 1,
         "boxes": 2,
@@ -47,36 +55,92 @@
         "price": "$39",
         "compare_at": "$78",
         "per_day": "$1.95 a day",
-        "flag": "Lowest price a plaster",
+        "flag": "",
         "image": "nx-bundle-2",
         "lines": [
-          "20 plasters, one a day",
-          "Free US shipping"
+          "One a day, for 20 days"
         ]
       },
       {
-        "id": "5-box",
-        "deal": "Buy 3, get 2 free",
-        "paid_boxes": 3,
+        "id": "4-box",
+        "deal": "Buy 2, Get 2 Free",
+        "paid_boxes": 2,
         "free_boxes": 2,
-        "boxes": 5,
-        "plasters": 50,
-        "price": "$117",
-        "compare_at": "$195",
-        "per_day": "$2.34 a day",
-        "flag": "Most plasters",
-        "image": "nx-bundle-5",
+        "boxes": 4,
+        "plasters": 40,
+        "price": "$78",
+        "compare_at": "$156",
+        "per_day": "$1.95 a day",
+        "flag": "Recommended",
+        "image": "nx-bundle-4",
         "lines": [
-          "50 plasters, almost two months",
-          "Free US shipping"
+          "One a day, for almost six weeks"
+        ]
+      },
+      {
+        "id": "6-box",
+        "deal": "Buy 3, Get 3 Free",
+        "paid_boxes": 3,
+        "free_boxes": 3,
+        "boxes": 6,
+        "plasters": 60,
+        "price": "$117",
+        "compare_at": "$234",
+        "per_day": "$1.95 a day",
+        "flag": "Most plasters",
+        "kit_flag": "Most gifts",
+        "image": "nx-bundle-6",
+        "lines": [
+          "One a day, for about two months"
         ]
       }
     ],
-    "gifts": [],
+    "kit": {
+      "needs_confirmation": true,
+      "name": "Welcome Kit",
+      "gifts": [
+        {
+          "id": "guide",
+          "name": "The 24-Hour Back Guide",
+          "short": "Back Guide",
+          "image": "gift-guide",
+          "value": "$19",
+          "unlock_boxes": 2,
+          "alt": "The 24-Hour Back Guide, a printed booklet with an indigo flower-cloth band and the Norolax seal"
+        },
+        {
+          "id": "pouch",
+          "name": "Indigo travel pouch",
+          "short": "Indigo pouch",
+          "image": "gift-pouch",
+          "value": "$24",
+          "unlock_boxes": 4,
+          "alt": "A small zip pouch in Miao indigo flower cloth"
+        },
+        {
+          "id": "guasha",
+          "name": "Jade gua sha stone",
+          "short": "Jade gua sha",
+          "image": "gift-guasha",
+          "value": "$29",
+          "unlock_boxes": 4,
+          "alt": "A pale green jade gua sha stone on indigo cloth"
+        },
+        {
+          "id": "mystery",
+          "name": "The Mystery gift",
+          "short": "Mystery gift",
+          "image": "gift-mystery",
+          "value": "$25+",
+          "unlock_boxes": 6,
+          "alt": "The mystery gift: a small box wrapped in indigo flower cloth, tied with a red silk cord"
+        }
+      ],
+      "_note": "v8 (10 Dec 2026, Zed: \"more gifts, a mystery gift\"). The free Welcome Kit comes with the packs by box count (unlock_boxes). value is the struck \"worth\" price on each tile; \"$25+\" means \"worth at least $25\". A \"worth\" value must be the price Norolax really sells that gift at, on its own, so every value stays needs_confirmation until Zed sets them (FTC 16 CFR 233). The kit shows only in sample builds (toggles.sample) or once toggles.welcome_kit is on; on Shopify only on the preview theme or once the section switch \"Show the Welcome Kit\" is on. Pictures are Illustration until real photos exist. The total (worth up to $97) is computed, never typed."
+    },
     "launch_code": null,
     "shipping_line": "Free US shipping on every offer",
-    "gift_lines": "",
-    "_offer_note": "v6 (10 Dec 2026, Zed): Buy 1 Get 1 Free and Buy 3 Get 2 Free. The regular price of one box stays $39 (the Shopify 1-box variant keeps selling at it), so 'free' and the struck 'as single boxes' price are true (FTC 16 CFR 251 and 233). deal = the headline of the card; image = the bundle picture (assets/photo/photos.json nx-bundle-N). Per plaster, Buy 3 Get 2 ($2.34) costs more than Buy 1 Get 1 ($1.95): the card never says 'best value'; see docs/13.",
+    "_offer_note": "v8 (10 Dec 2026, Zed): Buy 1 Get 1 Free, Buy 2 Get 2 Free (recommended, the default) and Buy 3 Get 3 Free, all at $1.95 a plaster, plus the free Welcome Kit by pack (offer.kit). The regular price of one box stays $39 (the single-box variant stays on sale at it, off the cards), so \"free\" and the struck \"as single boxes\" price are true (FTC 16 CFR 251 and 233). \"Save 50%\" is computed from the two prices. The per-plaster price is the same in every pack, so no card says \"best value\" or \"most popular\" (no sales data): the flags are \"Recommended\" (our pick, the middle pack) and, with the kit on, \"Most gifts\" (kit_flag), else \"Most plasters\". deal = the headline of the card; image = the bundle picture (assets/photo/photos.json nx-bundle-N). docs/13 v8.",
     "single_box_price": "$39"
   },
   "guarantee": {
@@ -93,6 +157,7 @@
     "cert_fei": "[FEI 0000000000]",
     "cert_facility": "[factory name], Qiandongnan, Guizhou",
     "cert_gmp": "[GMP standard, issuer, certificate number]",
+    "cert_iso": "[ISO standard, issuer, certificate number]",
     "cert_lab": "[independent lab name]",
     "cert_report": "[report number, batch]"
   },
@@ -113,26 +178,29 @@
     "founder_photo": ""
   },
   "doctor": {
-    "_rule": "Real only (docs/14, docs/08, docs/09). Zed, 10 Dec 2026: the hero of the story is a doctor who went to China to learn the secret and turned the old way into the new one. Until a real, licensed doctor agrees in writing, this is a SAMPLE: every fact below is a [bracketed] placeholder, the photos are AI stand-ins stamped SAMPLE, and toggles.doctor stays false, so the live page shows the founder's version of 8f. Shopify shows the doctor's version only when 'Show 8f as the doctor's story' is on, every fact is filled in without [brackets] and all seven real photos are chosen. Never invent a doctor, a name, a credential or a licence, and never generate the real doctor's face.",
+    "_rule": "Real only (docs/14, docs/08, docs/09). Zed, 10 Dec 2026: the hero of the story is a doctor who went to China to learn the secret and turned the old way into the new one; since v8 a Chinese-American doctor, born and raised in California in a family from China, whose own back began to ache at 40, who saw the elders in China still climbing at eighty and flew to Guizhou for the secret. Until a real, licensed doctor agrees in writing, this is a SAMPLE: every fact below is a [bracketed] placeholder, the photos are AI stand-ins stamped SAMPLE, and toggles.doctor stays false, so the live page shows the founder's version of the hero. Shopify shows the doctor's version only when 'Show 8f as the doctor's story' is on, every fact is filled in without [brackets] and all nine real photos are chosen. Never invent a doctor, a name, a credential, a licence or a life story, and never generate the real doctor's face.",
     "doctor_name": "[Dr. First Last]",
     "doctor_short": "[Dr. Last]",
     "doctor_credential": "[Credential, e.g. DACM, L.Ac. or MD]",
     "doctor_city": "[City, State]",
+    "doctor_roots": "[Where in China the family comes from]",
+    "doctor_age": "[40]",
     "doctor_years": "[number]",
     "doctor_trip_date": "[month and year]",
     "doctor_trip_length": "[How long, e.g. Three weeks]",
-    "doctor_quote": "[Sample wording, to be rewritten by the doctor: In Guizhou I watched the old healers treat an ache right where it sits. I wanted that for my patients, without the wok and the fire.]",
+    "doctor_quote": "[Sample wording, to be rewritten by the doctor: At forty my own back began to ache, and I finally understood my patients. In Guizhou the old healers treat an ache right where it sits. I brought that home, without the wok and the fire.]",
     "doctor_licence": "[Licence type, state and number]",
     "doctor_disclosure": "[Disclosure: how the doctor is connected to Norolax, e.g. Dr. Last is a paid adviser to Norolax.]",
     "doctor_photo_note": "[Photos: say they are from the doctor's own trip and clinic, or say which ones were re-created.]",
     "doctor_photo_hero": "",
     "doctor_photo_clinic": "",
-    "doctor_photo_study": "",
+    "doctor_photo_elders": "",
     "doctor_photo_journey": "",
     "doctor_photo_maker": "",
     "doctor_photo_apply": "",
     "doctor_photo_hold": "",
-    "doctor_photo_portrait": ""
+    "doctor_photo_portrait": "",
+    "doctor_photo_herbs": ""
   },
   "cta": {
     "_rule": "Only two CTAs: the buy-box Add to cart and the sticky bar (scrolls to the buy box, hides while Add to cart is visible).",
@@ -141,6 +209,7 @@
     "checkout": "Shopify native checkout"
   },
   "toggles": {
+    "welcome_kit": false,
     "reviews_wall": false,
     "real_before_after": false,
     "practitioner": false,

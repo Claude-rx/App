@@ -29,6 +29,12 @@ const A = p => 'file://' + path.join(ROOT, 'assets', p);
 const photo = (name, w = 1600) => A(`web/photo/${name}-${w}.webp`);
 
 const packs = CFG.offer.packs;
+const KIT = (CFG.offer.kit && CFG.offer.kit.gifts) || [];
+// The kit line, grouped by the pack that unlocks each gift: "Back Guide with every offer, Indigo pouch and Jade gua sha from 4 boxes, ..."
+const KIT_LINE = () => { const by = new Map(); for (const g of KIT) by.set(g.unlock_boxes, [...(by.get(g.unlock_boxes) || []), g.short || g.name]);
+  const min = Math.min(...packs.map(p => p.boxes)), max = Math.max(...packs.map(p => p.boxes)); const and = a => a.length > 1 ? `${a.slice(0, -1).join(', ')} and ${a.at(-1)}` : a[0];
+  return [...by].sort((a, b) => a[0] - b[0]).map(([n, names]) => `${and(names)} ${n <= min ? 'with every offer' : n >= max ? `with ${n} boxes` : `from ${n} boxes`}`).join(', '); };
+const FLAG = p => (CFG.toggles.welcome_kit && p.kit_flag) || p.flag || '';   // "Most gifts" only once the kit is live
 const G = CFG.guarantee;
 
 // ---------------------------------------------------------------- shared look
@@ -161,46 +167,69 @@ const SLIDES = [
       .g.na { width: auto; height: auto; border-radius: 0; font-size: 18px; color: var(--ink-muted); }`,
   },
   {
+    // v8 (10 Dec 2026, Zed: "reviews even as samples, with the images"): one of the SAMPLE reviews of step 18, with its
+    // stamped AI stand-in photo. Review builds and the preview theme only, never live; the real slide quotes a real buyer.
     id: 'reviews', kind: 'sample', sample: true,
-    text: ['SAMPLE', 'REVIEWS · 口碑', 'From the people wearing it.', '[rating] out of 5 · [number] verified reviews',
-      '[Their headline, in their own words]', '[What the first night was like, in their words.]', '[First name, last initial] · [City, State] · [Verified buyer]',
-      'Sample layout: real, verified reviews only, from the review app.'],
-    html: t => `<div class="s"><span class="stamp">${t[0]}</span><div class="safe">
+    text: ['SAMPLE', 'REVIEWS · 口碑', 'Their mornings, in their own words.', '4.8', '4.8 out of 5 · Based on 1,284 reviews · Verified buyers only',
+      'Sample photo · replace', 'I knelt in my garden again',
+      'The cool came first, then a slow warmth, and I slept straight through. By the third box I was on my knees pulling carrots, laughing about it.',
+      'Linda M., 58 · Dayton, Ohio · Verified buyer',
+      'Sample layout: realistic stand-ins, never published. On the store, real verified reviews only, from the review app.'],
+    html: t => {
+      const tiles = '<span class="tiles"><i></i><i></i><i></i><i></i><i></i></span>';
+      return `<div class="s"><span class="stamp">${t[0]}</span><div class="safe">
         <p class="k">${t[1].replace('口碑', '<span class="cn">口碑</span>')}</p><h1 class="h">${t[2]}</h1>
-        <p class="sum"><span class="st">★★★★★</span> ${t[3]}</p>
-        <div class="card"><img src="${photo('nx-use-peel', 800)}" alt=""><div><p class="st">★★★★★</p><p class="t">${t[4]}</p><p class="q">${t[5]}</p><p class="by">${t[6]}</p></div></div>
-        <p class="note">${t[7]}</p>
-      </div>${logo(false)}</div>`,
-    css: `.sum { margin-top: 14px; font-size: 22px; color: var(--ink-muted); } .st { color: var(--silver); letter-spacing: .12em; }
-      .card { margin-top: auto; display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 22px; padding: 18px; background: var(--paper-raised); border-radius: 18px; box-shadow: var(--shadow-card); }
-      .card img { width: 230px; height: 230px; object-fit: cover; border-radius: 12px; } .card div { display: grid; align-content: start; gap: 8px; } .card .st { font-size: 22px; }
-      .t { font-family: var(--font-display); font-weight: 500; font-size: 27px; line-height: 32px; } .q { font-size: 23px; line-height: 30px; }
-      .by { font-size: 18px; line-height: 24px; font-weight: 700; color: var(--indigo); } .note { margin-top: 14px; font-size: 19px; line-height: 25px; color: var(--ink-muted); }`,
+        <div class="sum"><b class="avg">${t[3]}</b><div>${tiles.replace('class="tiles"', 'class="tiles tiles--48"')}<p>${t[4]}</p></div></div>
+        <div class="card"><div class="ph"><img src="${photo('sample-rv-1', 800)}" alt=""><span class="tag">${t[5]}</span></div>
+          <div class="tx">${tiles}<p class="t">${t[6]}</p><p class="q">${t[7]}</p><p class="by">${t[8]}</p></div></div>
+        <p class="note">${t[9]}</p>
+      </div>${logo(false)}</div>`;
+    },
+    css: `.h { font-size: 46px; line-height: 50px; }
+      .tiles { display: inline-flex; gap: 3px; } .tiles i { position: relative; width: 26px; height: 26px; border-radius: 5px; background: var(--indigo); }
+      .tiles i::before { content: ""; position: absolute; inset: 4px; background: var(--gold); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.8l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.9l-6.4 3.5L7 14.3l-5.3-5 7.2-.9z'/%3E%3C/svg%3E") center / contain no-repeat; }
+      .tiles--48 i:nth-child(5) { background: linear-gradient(90deg, var(--indigo) 80%, var(--silver) 80%); }
+      .sum { margin-top: 16px; display: flex; align-items: center; gap: 16px; } .avg { font-family: var(--font-display); font-weight: 500; font-size: 64px; line-height: 1; letter-spacing: -.03em; }
+      .sum p { margin-top: 6px; font-size: 18px; line-height: 23px; font-weight: 600; }
+      .card { margin-top: auto; display: grid; grid-template-columns: 196px minmax(0, 1fr); gap: 22px; padding: 16px; background: var(--paper-raised); border-radius: 18px; box-shadow: var(--shadow-card); }
+      .ph { position: relative; } .ph img { display: block; width: 196px; height: 245px; object-fit: cover; border-radius: 12px; }
+      .tag { position: absolute; left: 8px; bottom: 16px; padding: 6px 10px; border-radius: 99px; background: var(--indigo-deep); color: var(--gold); border: 1px dashed var(--gold); font-family: var(--font-label); font-weight: 600; font-size: 16px; line-height: 1; white-space: nowrap; }
+      .tx { display: grid; align-content: start; gap: 8px; } .tx .tiles i { width: 22px; height: 22px; border-radius: 4px; } .tx .tiles i::before { inset: 3px; }
+      .t { font-family: var(--font-display); font-weight: 500; font-size: 27px; line-height: 32px; } .q { font-size: 18px; line-height: 25px; }
+      .by { font-size: 16px; line-height: 21px; font-weight: 700; color: var(--indigo); } .note { margin-top: 12px; font-size: 16px; line-height: 21px; color: var(--ink-muted); }`,
   },
   {
+    // v8 (10 Dec 2026): Buy 1 Get 1, Buy 2 Get 2 (recommended) and Buy 3 Get 3 Free. The Welcome Kit line joins the
+    // slide only once the kit is live (toggles.welcome_kit): this slide shows in the live gallery, and the gifts and
+    // their values stay sample-only until they are real.
     id: 'offer', kind: 'slide',
-    text: ['THE OFFER', 'Stock up for the bad weeks.',
-      ...packs.flatMap(p => [p.deal || `${p.boxes} book boxes`, `${p.boxes} book boxes, ${p.plasters} plasters`, p.price, p.compare_at ? `as single boxes ${p.compare_at}` : '']),
-      CFG.offer.shipping_line, `${G.guarantee_name}`],
+    text: ['THE WELCOME OFFER', 'Why buy one box when the second is free?',
+      ...packs.flatMap(p => [p.deal || `${p.boxes} book boxes`, `${p.boxes} book boxes · ${p.plasters} plasters`, p.price, p.compare_at ? `as single boxes ${p.compare_at}` : '']),
+      CFG.offer.shipping_line, `${G.guarantee_name}`,
+      ...(CFG.toggles.welcome_kit && KIT.length ? [`Plus a free Welcome Kit: ${KIT_LINE()}`] : [])],
     html(t) {
-      const cards = packs.map((p, i) => { const o = 2 + i * 4; return `<div class="pk"><p class="d">${t[o]}</p><p class="b">${t[o + 1]}</p>
-        <p class="pr"><b>${t[o + 2]}</b>${t[o + 3] ? `<s>${t[o + 3]}</s>` : ''}</p>${p.free_boxes ? `<span class="free">+${p.free_boxes} free</span>` : ''}</div>`; }).join('');
+      const cards = packs.map((p, i) => { const o = 2 + i * 4; return `<div class="pk${p.id === CFG.offer.default_pack ? ' on' : ''}">${FLAG(p) ? `<span class="fl">${FLAG(p)}</span>` : ''}<p class="d">${t[o]}</p><p class="b">${t[o + 1]}</p>
+        <p class="pr"><b>${t[o + 2]}</b>${p.free_boxes ? `<span class="free">+${p.free_boxes} free</span>` : ''}</p>${t[o + 3] ? `<p class="was"><s>${t[o + 3]}</s></p>` : ''}</div>`; }).join('');
       const n = 2 + packs.length * 4;
-      return `<div class="s"><img class="bg" src="${photo(packs[0].image || 'nx-bundle-2')}" alt=""><div class="shade"></div>
-        <div class="safe"><p class="k">${t[0]}</p><h1 class="h">${t[1]}</h1>
+      return `<div class="s"><img class="bg" src="${photo(packs.find(p => p.id === CFG.offer.default_pack)?.image || 'nx-bundle-4')}" alt=""><div class="shade"></div>
+        <div class="safe"><p class="k">${t[0]}</p><h1 class="h">${t[1].replace('when', '<em>when').replace(/\?$/, '?</em>')}</h1>
           <div class="pks">${cards}</div>
+          ${t[n + 2] ? `<p class="kit">${t[n + 2]}</p>` : ''}
           <p class="foot"><span class="tick"></span>${t[n]}<span class="dot">·</span><img src="${A('brand/logo/norolax-seal.svg')}" alt="">${t[n + 1]}</p>
         </div>${logo(false)}</div>`;
     },
-    css: `.h { font-size: 52px; line-height: 56px; white-space: nowrap; } .bg { object-position: 50% 55%; } .shade { position: absolute; inset: 0; background: linear-gradient(180deg, color-mix(in srgb, var(--paper) 92%, transparent) 0 30%, transparent 52%, color-mix(in srgb, var(--paper) 30%, transparent) 70%, color-mix(in srgb, var(--paper) 94%, transparent) 86%); }
-      .pks { margin-top: auto; display: grid; grid-template-columns: repeat(${packs.length}, minmax(0, 1fr)); gap: 16px; }
-      .pk { position: relative; padding: 20px 20px 18px; background: var(--paper-raised); border-radius: 18px; box-shadow: var(--shadow-lift); }
-      .d { font-family: var(--font-display); font-weight: 500; font-size: 33px; line-height: 37px; letter-spacing: -.01em; }
-      .b { margin-top: 6px; font-family: var(--font-label); font-weight: 700; font-size: 16px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-muted); }
-      .pr { margin-top: 12px; display: flex; align-items: baseline; gap: 10px; } .pr b { font-size: 50px; line-height: 1; color: var(--cinnabar-text); letter-spacing: -.02em; }
-      .pr s { font-size: 19px; color: var(--ink-muted); }
-      .free { position: absolute; right: 16px; top: -13px; background: var(--indigo-deep); color: var(--gold); padding: 8px 14px; border-radius: 99px; font-family: var(--font-label); font-weight: 700; font-size: 17px; letter-spacing: .08em; text-transform: uppercase; }
-      .foot { margin-top: 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; font-size: 21px; line-height: 27px; font-weight: 600; } .foot .tick { width: 28px; height: 28px; background-size: 16px; }
+    css: `.h { font-size: 50px; line-height: 54px; max-width: 620px; } .bg { object-position: 50% 55%; } .shade { position: absolute; inset: 0; background: linear-gradient(180deg, color-mix(in srgb, var(--paper) 94%, transparent) 0 34%, color-mix(in srgb, var(--paper) 10%, transparent) 54%, color-mix(in srgb, var(--paper) 40%, transparent) 68%, color-mix(in srgb, var(--paper) 96%, transparent) 84%); }
+      .pks { margin-top: auto; display: grid; grid-template-columns: repeat(${packs.length}, minmax(0, 1fr)); gap: 14px; }
+      .pk { position: relative; padding: 22px 16px 16px; background: var(--paper-raised); border-radius: 18px; box-shadow: var(--shadow-lift); border: 2px solid transparent; }
+      .pk.on { border-color: var(--indigo); }
+      .fl { position: absolute; left: 14px; top: -13px; background: var(--indigo-deep); color: var(--gold); padding: 7px 11px; border-radius: 99px; font-family: var(--font-label); font-weight: 700; font-size: 16px; line-height: 1; letter-spacing: .06em; text-transform: uppercase; }
+      .d { font-family: var(--font-display); font-weight: 500; font-size: 28px; line-height: 31px; letter-spacing: -.01em; }
+      .b { margin-top: 8px; font-family: var(--font-label); font-weight: 700; font-size: 16px; line-height: 20px; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-muted); }
+      .pr { margin-top: 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; } .pr b { font-size: 46px; line-height: 1; color: var(--cinnabar-text); letter-spacing: -.02em; }
+      .was { margin-top: 4px; font-size: 18px; line-height: 22px; color: var(--ink-muted); }
+      .free { flex: none; white-space: nowrap; background: var(--indigo); color: var(--on-indigo); padding: 7px 9px; border-radius: 99px; font-family: var(--font-label); font-weight: 700; font-size: 16px; line-height: 1; letter-spacing: .03em; text-transform: uppercase; }
+      .kit { margin-top: 12px; font-size: 20px; line-height: 26px; font-weight: 600; color: var(--indigo); }
+      .foot { margin-top: 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; font-size: 21px; line-height: 27px; font-weight: 600; } .foot .tick { width: 28px; height: 28px; background-size: 16px; }
       .foot img { width: 30px; height: 30px; } .dot { color: var(--ink-muted); }`,
   },
 ];

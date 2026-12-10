@@ -14,6 +14,8 @@
   assign tcm_free_max = 0
   assign tcm_dv_was = ''
   assign tcm_dv_save = ''
+  assign tcm_dv_pct = ''
+  assign tcm_first_deal = ''
   for v in product.variants
     if product.options.size > 1 and v.option1 != tcm_dv.option1
       continue
@@ -28,6 +30,7 @@
       if b > 1 and single > v.price
         assign tcm_dv_was = single | money_without_trailing_zeros
         assign tcm_dv_save = single | minus: v.price | money_without_trailing_zeros
+        assign tcm_dv_pct = single | minus: v.price | times: 100.0 | divided_by: single | round | append: '%'
       endif
     endif
     assign f = v.metafields.norolax.free_boxes.value | default: 0
@@ -41,6 +44,9 @@
       endif
       assign dd = d | split: ',' | first
       assign tcm_free_line = tcm_free_line | append: tcm_words[f] | append: ' with ' | append: dd
+      if tcm_first_deal == ''
+        assign tcm_first_deal = d
+      endif
     endif
   endfor
   if tcm_free_line != ''
@@ -63,18 +69,146 @@
 <div class="mf-title">
 <p class="mf-title__cn" lang="zh-Hans">口碑</p>
 <div>
-<h2 class="mf-title__h h2">{{ section.settings.t_ff5f102 }}</h2>
-<p class="mf-title__lede">{{ section.settings.t_1eca8f5 }}</p>
+<h2 class="mf-title__h h2">{{ section.settings.t_545e412 }}</h2>
+<p class="mf-title__lede">{{ section.settings.t_e18dea2 }}</p>
 </div>
 </div>
-    {% if tcm_preview %}<div aria-label="Sample rating summary" class="revs__sum">
-<span aria-hidden="true" class="rev__stamp rev__stamp--sum">{{ section.settings.t_58fabfa }}</span>
-<p class="revs__avg">{{ section.settings.t_ea086d8 }}</p>
-<div><p class="rev__stars"><span aria-hidden="true">★★★★★</span></p><p class="revs__n">{{ section.settings.t_a9cea18 }}</p></div>
-<ul aria-hidden="true" class="revs__bars">{%- for block in section.blocks -%}{%- if block.type == 'revs-li' %}<li {{ block.shopify_attributes }}><span>{{ block.settings.b001 }}</span><i></i><b>{{ block.settings.b002 }}</b></li>
-{% endif -%}{%- endfor -%}</ul>
+    {% if tcm_preview %}<div class="rvw" id="rvw">
+<div class="rvw__sum">
+<span aria-hidden="true" class="rev__stamp">{{ section.settings.t_58fabfa }}</span>
+<div class="rvw__score">
+<p class="rvw__avg">{{ section.settings.t_e2607f6 }}</p>
+<p aria-label="Rated 4.8 out of 5" class="stars stars--lg stars--48" role="img"><i></i><i></i><i></i><i></i><b></b></p>
+<p class="rvw__n">{{ section.settings.t_f341ed0 }}</p>
+<p class="rvw__ver">{{ section.settings.t_77d89a2 }}</p>
 </div>
-<p class="revs__note">{{ section.settings.t_915d49b }}</p>{% endif %}
+<ul class="rvw__bars">
+{%- for block in section.blocks -%}{%- if block.type == 'rvw-li' %}<li {{ block.shopify_attributes }}><span>{{ block.settings.b001 }}</span><i style="{{ block.settings.a_style | escape }}"></i><b>{{ block.settings.b002 }}</b></li>
+{% endif -%}{%- endfor -%}
+
+
+
+
+</ul>
+</div>
+<div class="rvw__tools">
+<div aria-label="Show reviews" class="rvw__filters" role="group">
+<button aria-pressed="true" class="rvw__chip" data-filter="all" type="button">{{ section.settings.t_6a72085 }}</button>
+<button aria-pressed="false" class="rvw__chip" data-filter="photo" type="button">{{ section.settings.t_0d2775b }}</button>
+<button aria-pressed="false" class="rvw__chip" data-filter="5" type="button">{{ section.settings.t_71d1fed }}</button>
+<button aria-pressed="false" class="rvw__chip" data-filter="lower back" type="button">{{ section.settings.t_3bca70e }}</button>
+<button aria-pressed="false" class="rvw__chip" data-filter="neck or knee" type="button">{{ section.settings.t_ab8477a }}</button>
+</div>
+<p aria-live="polite" class="rvw__count">{{ section.settings.t_af8dd06 }}</p>
+</div>
+<ul class="rvw__grid" id="rvw-grid">
+<li class="rvc"><span aria-hidden="true" class="rev__stamp">{{ section.settings.t_58fabfa_2 }}</span>
+<figure class="rvc__ph"><img alt="Sample photo, an AI stand-in for a real customer: a woman kneeling at her vegetable bed with fresh carrots, laughing, an indigo plaster on her lower back" decoding="async" height="1000" loading="lazy" sizes="(min-width: 1280px) 380px, (min-width: 768px) 44vw, 92vw" src="{{ 'tcm-photo-sample-rv-1-800.webp' | asset_url }}" srcset="{{ 'tcm-photo-sample-rv-1-480.webp' | asset_url }} 480w, {{ 'tcm-photo-sample-rv-1-800.webp' | asset_url }} 800w, {{ 'tcm-photo-sample-rv-1-1200.webp' | asset_url }} 1200w" width="800"/><span class="ph__tag ph__tag--sample">{{ section.settings.t_737154c }}</span></figure>
+<div class="rvc__body">
+<p aria-label="Rated 5 out of 5" class="stars" role="img"><i></i><i></i><i></i><i></i><i></i></p>
+<p class="rvc__t">{{ section.settings.t_d57260a }}</p>
+<p class="rvc__q">{{ section.settings.t_6191b7e }}</p>
+<p class="rvc__by">{{ section.settings.t_7fadb2d }}</p>
+<p class="rvc__meta">{{ section.settings.t_ed09246 }}</p>
+</div>
+</li>
+<li class="rvc"><span aria-hidden="true" class="rev__stamp">{{ section.settings.t_58fabfa_3 }}</span>
+<figure class="rvc__ph"><img alt="Sample photo, an AI stand-in for a real customer: a grandfather lifting his laughing toddler grandson high in a sunny backyard" decoding="async" height="1000" loading="lazy" sizes="(min-width: 1280px) 380px, (min-width: 768px) 44vw, 92vw" src="{{ 'tcm-photo-sample-rv-2-800.webp' | asset_url }}" srcset="{{ 'tcm-photo-sample-rv-2-480.webp' | asset_url }} 480w, {{ 'tcm-photo-sample-rv-2-800.webp' | asset_url }} 800w, {{ 'tcm-photo-sample-rv-2-1200.webp' | asset_url }} 1200w" width="800"/><span class="ph__tag ph__tag--sample">{{ section.settings.t_737154c_2 }}</span></figure>
+<div class="rvc__body">
+<p aria-label="Rated 5 out of 5" class="stars" role="img"><i></i><i></i><i></i><i></i><i></i></p>
+<p class="rvc__t">{{ section.settings.t_08a0ba8 }}</p>
+<p class="rvc__q">{{ section.settings.t_a849272 }}</p>
+<p class="rvc__by">{{ section.settings.t_c0eaae9 }}</p>
+<p class="rvc__meta">{{ section.settings.t_fd3c119 }}</p>
+</div>
+</li>
+<li class="rvc"><span aria-hidden="true" class="rev__stamp">{{ section.settings.t_58fabfa_4 }}</span>
+<figure class="rvc__ph"><img alt="Sample photo, an AI stand-in for a real customer: the Norolax book box open on a kitchen counter, four indigo plasters fanned out beside a coffee mug" decoding="async" height="1000" loading="lazy" sizes="(min-width: 1280px) 380px, (min-width: 768px) 44vw, 92vw" src="{{ 'tcm-photo-sample-rv-3-800.webp' | asset_url }}" srcset="{{ 'tcm-photo-sample-rv-3-480.webp' | asset_url }} 480w, {{ 'tcm-photo-sample-rv-3-800.webp' | asset_url }} 800w, {{ 'tcm-photo-sample-rv-3-1200.webp' | asset_url }} 1200w" width="800"/><span class="ph__tag ph__tag--sample">{{ section.settings.t_737154c_3 }}</span></figure>
+<div class="rvc__body">
+<p aria-label="Rated 5 out of 5" class="stars" role="img"><i></i><i></i><i></i><i></i><i></i></p>
+<p class="rvc__t">{{ section.settings.t_fb7beb2 }}</p>
+<p class="rvc__q">{{ section.settings.t_74e8be9 }}</p>
+<p class="rvc__by">{{ section.settings.t_9e21a31 }}</p>
+<p class="rvc__meta">{{ section.settings.t_03c6ce0 }}</p>
+</div>
+</li>
+<li class="rvc"><span aria-hidden="true" class="rev__stamp">{{ section.settings.t_58fabfa_5 }}</span>
+<figure class="rvc__ph"><img alt="Sample photo, an AI stand-in for a real customer: a nurse in navy scrubs in a hospital break room, smiling, holding the Norolax box" decoding="async" height="1000" loading="lazy" sizes="(min-width: 1280px) 380px, (min-width: 768px) 44vw, 92vw" src="{{ 'tcm-photo-sample-rv-4-800.webp' | asset_url }}" srcset="{{ 'tcm-photo-sample-rv-4-480.webp' | asset_url }} 480w, {{ 'tcm-photo-sample-rv-4-800.webp' | asset_url }} 800w, {{ 'tcm-photo-sample-rv-4-1200.webp' | asset_url }} 1200w" width="800"/><span class="ph__tag ph__tag--sample">{{ section.settings.t_737154c_4 }}</span></figure>
+<div class="rvc__body">
+<p aria-label="Rated 5 out of 5" class="stars" role="img"><i></i><i></i><i></i><i></i><i></i></p>
+<p class="rvc__t">{{ section.settings.t_005b962 }}</p>
+<p class="rvc__q">{{ section.settings.t_e19d054 }}</p>
+<p class="rvc__by">{{ section.settings.t_1e3be13 }}</p>
+<p class="rvc__meta">{{ section.settings.t_fd95e5f }}</p>
+</div>
+</li>
+<li class="rvc rvc--text rvc--quote"><span aria-hidden="true" class="rev__stamp">{{ section.settings.t_58fabfa_6 }}</span>
+<div class="rvc__body">
+<p aria-label="Rated 5 out of 5" class="stars" role="img"><i></i><i></i><i></i><i></i><i></i></p>
+<p class="rvc__t">{{ section.settings.t_2a9187b }}</p>
+<p class="rvc__q">{{ section.settings.t_bd360d3 }}</p>
+<p class="rvc__by">{{ section.settings.t_67b8b9b }}</p>
+<p class="rvc__meta">{{ section.settings.t_d1ad450 }}</p>
+</div>
+</li>
+<li class="rvc"><span aria-hidden="true" class="rev__stamp">{{ section.settings.t_58fabfa_7 }}</span>
+<figure class="rvc__ph"><img alt="Sample photo, an AI stand-in for a real customer: a contractor at his pickup tailgate, grinning, holding up one indigo plaster" decoding="async" height="1000" loading="lazy" sizes="(min-width: 1280px) 380px, (min-width: 768px) 44vw, 92vw" src="{{ 'tcm-photo-sample-rv-5-800.webp' | asset_url }}" srcset="{{ 'tcm-photo-sample-rv-5-480.webp' | asset_url }} 480w, {{ 'tcm-photo-sample-rv-5-800.webp' | asset_url }} 800w, {{ 'tcm-photo-sample-rv-5-1200.webp' | asset_url }} 1200w" width="800"/><span class="ph__tag ph__tag--sample">{{ section.settings.t_737154c_5 }}</span></figure>
+<div class="rvc__body">
+<p aria-label="Rated 4 out of 5" class="stars" role="img"><i></i><i></i><i></i><i></i><i></i></p>
+<p class="rvc__t">{{ section.settings.t_635f78a }}</p>
+<p class="rvc__q">{{ section.settings.t_51c291a }}</p>
+<p class="rvc__by">{{ section.settings.t_c25ad90 }}</p>
+<p class="rvc__meta">{{ section.settings.t_8b341ef }}</p>
+</div>
+</li>
+<li class="rvc"><span aria-hidden="true" class="rev__stamp">{{ section.settings.t_58fabfa_8 }}</span>
+<figure class="rvc__ph"><img alt="Sample photo, an AI stand-in for a real customer: a couple in their sixties walking a coastal trail, smiling" decoding="async" height="1000" loading="lazy" sizes="(min-width: 1280px) 380px, (min-width: 768px) 44vw, 92vw" src="{{ 'tcm-photo-sample-rv-6-800.webp' | asset_url }}" srcset="{{ 'tcm-photo-sample-rv-6-480.webp' | asset_url }} 480w, {{ 'tcm-photo-sample-rv-6-800.webp' | asset_url }} 800w, {{ 'tcm-photo-sample-rv-6-1200.webp' | asset_url }} 1200w" width="800"/><span class="ph__tag ph__tag--sample">{{ section.settings.t_737154c_6 }}</span></figure>
+<div class="rvc__body">
+<p aria-label="Rated 5 out of 5" class="stars" role="img"><i></i><i></i><i></i><i></i><i></i></p>
+<p class="rvc__t">{{ section.settings.t_d131765 }}</p>
+<p class="rvc__q">{{ section.settings.t_3ae55c9 }}</p>
+<p class="rvc__by">{{ section.settings.t_94b5d50 }}</p>
+<p class="rvc__meta">{{ section.settings.t_434d611 }}</p>
+</div>
+</li>
+<li class="rvc"><span aria-hidden="true" class="rev__stamp">{{ section.settings.t_58fabfa_9 }}</span>
+<figure class="rvc__ph"><img alt="Sample photo, an AI stand-in for a real customer: a woman in a bathroom with her phone, t-shirt lifted a little to show an indigo plaster on her lower back" decoding="async" height="1000" loading="lazy" sizes="(min-width: 1280px) 380px, (min-width: 768px) 44vw, 92vw" src="{{ 'tcm-photo-sample-rv-7-800.webp' | asset_url }}" srcset="{{ 'tcm-photo-sample-rv-7-480.webp' | asset_url }} 480w, {{ 'tcm-photo-sample-rv-7-800.webp' | asset_url }} 800w, {{ 'tcm-photo-sample-rv-7-1200.webp' | asset_url }} 1200w" width="800"/><span class="ph__tag ph__tag--sample">{{ section.settings.t_737154c_7 }}</span></figure>
+<div class="rvc__body">
+<p aria-label="Rated 5 out of 5" class="stars" role="img"><i></i><i></i><i></i><i></i><i></i></p>
+<p class="rvc__t">{{ section.settings.t_f1a487a }}</p>
+<p class="rvc__q">{{ section.settings.t_1905a33 }}</p>
+<p class="rvc__by">{{ section.settings.t_fe6338c }}</p>
+<p class="rvc__meta">{{ section.settings.t_4a154ec }}</p>
+</div>
+</li>
+<li class="rvc"><span aria-hidden="true" class="rev__stamp">{{ section.settings.t_58fabfa_10 }}</span>
+<figure class="rvc__ph"><img alt="Sample photo, an AI stand-in for a real customer: a man in a cap fishing from a wooden dock at sunrise" decoding="async" height="1000" loading="lazy" sizes="(min-width: 1280px) 380px, (min-width: 768px) 44vw, 92vw" src="{{ 'tcm-photo-sample-rv-8-800.webp' | asset_url }}" srcset="{{ 'tcm-photo-sample-rv-8-480.webp' | asset_url }} 480w, {{ 'tcm-photo-sample-rv-8-800.webp' | asset_url }} 800w, {{ 'tcm-photo-sample-rv-8-1200.webp' | asset_url }} 1200w" width="800"/><span class="ph__tag ph__tag--sample">{{ section.settings.t_737154c_8 }}</span></figure>
+<div class="rvc__body">
+<p aria-label="Rated 5 out of 5" class="stars" role="img"><i></i><i></i><i></i><i></i><i></i></p>
+<p class="rvc__t">{{ section.settings.t_0a7a9d2 }}</p>
+<p class="rvc__q">{{ section.settings.t_e221f88 }}</p>
+<p class="rvc__by">{{ section.settings.t_ec1e579 }}</p>
+<p class="rvc__meta">{{ section.settings.t_32334c1 }}</p>
+</div>
+</li>
+</ul>
+<ul class="rvw__more">
+{%- for block in section.blocks -%}{%- if block.type == 'rvw-rvc' %}<li class="rvc rvc--text" {{ block.shopify_attributes }}><span aria-hidden="true" class="rev__stamp">{{ block.settings.b001 }}</span>
+<div class="rvc__body">
+<p aria-label="{{ block.settings.a_aria_label | escape }}" class="stars" role="img"><i></i><i></i><i></i><i></i><i></i></p>
+<p class="rvc__t">{{ block.settings.b002 }}</p>
+<p class="rvc__q">{{ block.settings.b003 }}</p>
+<p class="rvc__by">{{ block.settings.b004 }}</p>
+<p class="rvc__meta">{{ block.settings.b005 }}</p>
+</div>
+</li>
+{% endif -%}{%- endfor -%}
+
+
+</ul>
+<p class="rvw__empty" hidden="">{{ section.settings.t_e89f99f }}</p>
+<p class="revs__note">{{ section.settings.t_72284a0 }}</p>
+</div>{% endif %}
     {% if tcm_preview %}<div class="vids">
 <h3 class="h3 vids__h">{{ section.settings.t_1fd08ae }}</h3>
 <ul class="vids__list" role="list">
@@ -93,70 +227,7 @@
 </div>{% endif %}
     <div class="revs__app">{%- for block in section.blocks -%}{%- if block.type == '@app' -%}{% render block %}{%- endif -%}{%- endfor -%}</div>
     <ul class="revs" id="reviews-list">
-      
-      {% if tcm_preview %}
-      <li class="rev"><span aria-hidden="true" class="rev__stamp">{{ section.settings.t_58fabfa_2 }}</span>
-<figure class="rev__ph"><img alt="Sample photo slot: the buyer's own photo goes here" decoding="async" height="480" loading="lazy" sizes="(min-width: 1024px) 360px, (min-width: 768px) 45vw, 88vw" src="{{ 'tcm-photo-nx-use-peel-480.webp' | asset_url }}" srcset="{{ 'tcm-photo-nx-use-peel-480.webp' | asset_url }} 480w, {{ 'tcm-photo-nx-use-peel-800.webp' | asset_url }} 800w" width="480"/><figcaption class="ph__tag ph__tag--sample">{{ section.settings.t_4ccfaf5 }}</figcaption></figure>
-<div class="rev__body">
-<p aria-label="[rating] out of 5" class="rev__stars">{{ section.settings.t_40a81ec }}</p>
-<p class="rev__t">{{ section.settings.t_a2dc6c0 }}</p>
-<p class="rev__q">{{ section.settings.t_a2a3123 }}</p>
-<p class="rev__by">{{ section.settings.t_a116133 }}</p>
-<p class="rev__meta">{{ section.settings.t_6712ad3 }}</p>
-</div>
-</li>
-<li class="rev"><span aria-hidden="true" class="rev__stamp">{{ section.settings.t_58fabfa_3 }}</span>
-<figure class="rev__ph"><img alt="Sample photo slot: the buyer's own photo goes here" decoding="async" height="480" loading="lazy" sizes="(min-width: 1024px) 360px, (min-width: 768px) 45vw, 88vw" src="{{ 'tcm-photo-nx-bundle-2-480.webp' | asset_url }}" srcset="{{ 'tcm-photo-nx-bundle-2-480.webp' | asset_url }} 480w, {{ 'tcm-photo-nx-bundle-2-800.webp' | asset_url }} 800w" width="480"/><figcaption class="ph__tag ph__tag--sample">{{ section.settings.t_4ccfaf5_2 }}</figcaption></figure>
-<div class="rev__body">
-<p aria-label="[rating] out of 5" class="rev__stars">{{ section.settings.t_40a81ec_2 }}</p>
-<p class="rev__t">{{ section.settings.t_d984948 }}</p>
-<p class="rev__q">{{ section.settings.t_0afc13a }}</p>
-<p class="rev__by">{{ section.settings.t_a116133_2 }}</p>
-<p class="rev__meta">{{ section.settings.t_6712ad3_2 }}</p>
-</div>
-</li>
-<li class="rev"><span aria-hidden="true" class="rev__stamp">{{ section.settings.t_58fabfa_4 }}</span>
-<figure class="rev__ph"><img alt="Sample photo slot: the buyer's own photo goes here" decoding="async" height="480" loading="lazy" sizes="(min-width: 1024px) 360px, (min-width: 768px) 45vw, 88vw" src="{{ 'tcm-photo-nx-macro-layer-480.webp' | asset_url }}" srcset="{{ 'tcm-photo-nx-macro-layer-480.webp' | asset_url }} 480w, {{ 'tcm-photo-nx-macro-layer-800.webp' | asset_url }} 800w" width="480"/><figcaption class="ph__tag ph__tag--sample">{{ section.settings.t_4ccfaf5_3 }}</figcaption></figure>
-<div class="rev__body">
-<p aria-label="[rating] out of 5" class="rev__stars">{{ section.settings.t_40a81ec_3 }}</p>
-<p class="rev__t">{{ section.settings.t_22c3479 }}</p>
-<p class="rev__q">{{ section.settings.t_ede8d22 }}</p>
-<p class="rev__by">{{ section.settings.t_a116133_3 }}</p>
-<p class="rev__meta">{{ section.settings.t_c0163d4 }}</p>
-</div>
-</li>
-<li class="rev"><span aria-hidden="true" class="rev__stamp">{{ section.settings.t_58fabfa_5 }}</span>
-<figure class="rev__ph"><img alt="Sample photo slot: the buyer's own photo goes here" decoding="async" height="480" loading="lazy" sizes="(min-width: 1024px) 360px, (min-width: 768px) 45vw, 88vw" src="{{ 'tcm-photo-nx-box-trio-480.webp' | asset_url }}" srcset="{{ 'tcm-photo-nx-box-trio-480.webp' | asset_url }} 480w, {{ 'tcm-photo-nx-box-trio-800.webp' | asset_url }} 800w" width="480"/><figcaption class="ph__tag ph__tag--sample">{{ section.settings.t_4ccfaf5_4 }}</figcaption></figure>
-<div class="rev__body">
-<p aria-label="[rating] out of 5" class="rev__stars">{{ section.settings.t_40a81ec_4 }}</p>
-<p class="rev__t">{{ section.settings.t_d35cfb6 }}</p>
-<p class="rev__q">{{ section.settings.t_315e6ff }}</p>
-<p class="rev__src">{{ section.settings.t_7d02f92 }}</p><p class="rev__by">{{ section.settings.t_a116133_4 }}</p>
-<p class="rev__meta">{{ section.settings.t_6712ad3_3 }}</p>
-</div>
-</li>
-<li class="rev"><span aria-hidden="true" class="rev__stamp">{{ section.settings.t_58fabfa_6 }}</span>
-<figure class="rev__ph"><img alt="Sample photo slot: the buyer's own photo goes here" decoding="async" height="480" loading="lazy" sizes="(min-width: 1024px) 360px, (min-width: 768px) 45vw, 88vw" src="{{ 'tcm-photo-nx-still-duo-480.webp' | asset_url }}" srcset="{{ 'tcm-photo-nx-still-duo-480.webp' | asset_url }} 480w, {{ 'tcm-photo-nx-still-duo-800.webp' | asset_url }} 800w" width="480"/><figcaption class="ph__tag ph__tag--sample">{{ section.settings.t_4ccfaf5_5 }}</figcaption></figure>
-<div class="rev__body">
-<p aria-label="[rating] out of 5" class="rev__stars">{{ section.settings.t_40a81ec_5 }}</p>
-<p class="rev__t">{{ section.settings.t_0d06ee1 }}</p>
-<p class="rev__q">{{ section.settings.t_e08a79c }}</p>
-<p class="rev__by">{{ section.settings.t_a116133_5 }}</p>
-<p class="rev__meta">{{ section.settings.t_6712ad3_4 }}</p>
-</div>
-</li>
-<li class="rev"><span aria-hidden="true" class="rev__stamp">{{ section.settings.t_58fabfa_7 }}</span>
-<figure class="rev__ph"><img alt="Sample photo slot: the buyer's own photo goes here" decoding="async" height="480" loading="lazy" sizes="(min-width: 1024px) 360px, (min-width: 768px) 45vw, 88vw" src="{{ 'tcm-photo-nx-herbs-flatlay-480.webp' | asset_url }}" srcset="{{ 'tcm-photo-nx-herbs-flatlay-480.webp' | asset_url }} 480w, {{ 'tcm-photo-nx-herbs-flatlay-800.webp' | asset_url }} 800w" width="480"/><figcaption class="ph__tag ph__tag--sample">{{ section.settings.t_4ccfaf5_6 }}</figcaption></figure>
-<div class="rev__body">
-<p aria-label="[rating] out of 5" class="rev__stars">{{ section.settings.t_40a81ec_6 }}</p>
-<p class="rev__t">{{ section.settings.t_83781fc }}</p>
-<p class="rev__q">{{ section.settings.t_89aa3ad }}</p>
-<p class="rev__by">{{ section.settings.t_a116133_6 }}</p>
-<p class="rev__meta">{{ section.settings.t_c0163d4_2 }}</p>
-</div>
-</li>
-      {% endif %}
-    </ul>
+</ul>
 </div>
 </section>
 
@@ -188,15 +259,15 @@
   },
   {
    "type": "text",
-   "id": "t_ff5f102",
-   "label": "From the people wearing it",
-   "default": "From the people wearing it"
+   "id": "t_545e412",
+   "label": "Their mornings, their nights, in their own words",
+   "default": "Their mornings, their nights, in their own words"
   },
   {
    "type": "text",
-   "id": "t_1eca8f5",
-   "label": "Every review here is from a verified buyer, with the…",
-   "default": "Every review here is from a verified buyer, with their own photo, unedited, at every star level."
+   "id": "t_e18dea2",
+   "label": "Verified buyers only, with their own photos, at ever…",
+   "default": "Verified buyers only, with their own photos, at every star level. Nothing edited, nothing hidden."
   },
   {
    "type": "text",
@@ -206,27 +277,57 @@
   },
   {
    "type": "text",
-   "id": "t_ea086d8",
-   "label": "[4.x]",
-   "default": "[4.x]"
+   "id": "t_e2607f6",
+   "label": "4.8",
+   "default": "4.8"
   },
   {
    "type": "text",
-   "id": "t_a9cea18",
-   "label": "[number] verified reviews, every star level shown",
-   "default": "[number] verified reviews, every star level shown"
-  },
-  {
-   "type": "textarea",
-   "id": "t_915d49b",
-   "label": "Sample layout: every [bracket] becomes a real, verif…",
-   "default": "Sample layout: every [bracket] becomes a real, verified review with the buyer’s own photo, from the review app. Reviews of another listing never appear here as Norolax reviews."
+   "id": "t_f341ed0",
+   "label": "4.8 out of 5 · Based on 1,284 reviews",
+   "default": "4.8 out of 5 · Based on 1,284 reviews"
   },
   {
    "type": "text",
-   "id": "t_1fd08ae",
-   "label": "In their own words, on video",
-   "default": "In their own words, on video"
+   "id": "t_77d89a2",
+   "label": "Verified buyers only",
+   "default": "Verified buyers only"
+  },
+  {
+   "type": "text",
+   "id": "t_6a72085",
+   "label": "All",
+   "default": "All"
+  },
+  {
+   "type": "text",
+   "id": "t_0d2775b",
+   "label": "With photos",
+   "default": "With photos"
+  },
+  {
+   "type": "text",
+   "id": "t_71d1fed",
+   "label": "5 stars",
+   "default": "5 stars"
+  },
+  {
+   "type": "text",
+   "id": "t_3bca70e",
+   "label": "Lower back",
+   "default": "Lower back"
+  },
+  {
+   "type": "text",
+   "id": "t_ab8477a",
+   "label": "Neck or knee",
+   "default": "Neck or knee"
+  },
+  {
+   "type": "text",
+   "id": "t_af8dd06",
+   "label": "Showing 12 reviews",
+   "default": "Showing 12 reviews"
   },
   {
    "type": "text",
@@ -236,39 +337,33 @@
   },
   {
    "type": "text",
-   "id": "t_4ccfaf5",
-   "label": "Sample photo",
-   "default": "Sample photo"
-  },
-  {
-   "type": "html",
-   "id": "t_40a81ec",
-   "label": "★★★★★ [rating]",
-   "default": "<span aria-hidden=\"true\">★★★★★</span> <span class=\"rev__rating\">[rating]</span>"
+   "id": "t_737154c",
+   "label": "Sample photo · replace",
+   "default": "Sample photo · replace"
   },
   {
    "type": "text",
-   "id": "t_a2dc6c0",
-   "label": "[Their headline, in their own words]",
-   "default": "[Their headline, in their own words]"
+   "id": "t_d57260a",
+   "label": "I knelt in my garden again",
+   "default": "I knelt in my garden again"
   },
   {
-   "type": "text",
-   "id": "t_a2a3123",
-   "label": "[What the first night was like: where it ached, wher…",
-   "default": "[What the first night was like: where it ached, where they put it, how long they wore it.]"
-  },
-  {
-   "type": "html",
-   "id": "t_a116133",
-   "label": "[First name, last initial] [City, State]",
-   "default": "<span class=\"rev__name\">[First name, last initial]</span> <span class=\"rev__where\">[City, State]</span>"
+   "type": "textarea",
+   "id": "t_6191b7e",
+   "label": "Two springs I watched my vegetable beds go to weeds,…",
+   "default": "Two springs I watched my vegetable beds go to weeds, because bending down felt like a knife in my lower back. I put the first plaster on at night, half expecting nothing. The cool came first, then a slow warmth, and I slept straight through. By the third box I was on my knees pulling carrots, laughing about it."
   },
   {
    "type": "html",
-   "id": "t_6712ad3",
-   "label": "[Verified buyer] [Patch: Lower back] [Date]",
-   "default": "<span class=\"rev__ver\">[Verified buyer]</span> <span>[Patch: Lower back]</span> <span>[Date]</span>"
+   "id": "t_7fadb2d",
+   "label": "Linda M. 58 · Dayton, Ohio",
+   "default": "<span class=\"rvc__name\">Linda M.</span> <span class=\"rvc__where\">58 · Dayton, Ohio</span>"
+  },
+  {
+   "type": "html",
+   "id": "t_ed09246",
+   "label": "Verified buyer Lower back plaster Nov 28, 2026",
+   "default": "<span class=\"rvc__ver\">Verified buyer</span> <span class=\"rvc__style\">Lower back plaster</span> <span class=\"rvc__date\">Nov 28, 2026</span>"
   },
   {
    "type": "text",
@@ -278,39 +373,33 @@
   },
   {
    "type": "text",
-   "id": "t_4ccfaf5_2",
-   "label": "Sample photo",
-   "default": "Sample photo"
-  },
-  {
-   "type": "html",
-   "id": "t_40a81ec_2",
-   "label": "★★★★★ [rating]",
-   "default": "<span aria-hidden=\"true\">★★★★★</span> <span class=\"rev__rating\">[rating]</span>"
+   "id": "t_737154c_2",
+   "label": "Sample photo · replace",
+   "default": "Sample photo · replace"
   },
   {
    "type": "text",
-   "id": "t_d984948",
-   "label": "[Why they came back for the second box]",
-   "default": "[Why they came back for the second box]"
+   "id": "t_08a0ba8",
+   "label": "I picked up my grandson without bracing for it",
+   "default": "I picked up my grandson without bracing for it"
   },
   {
-   "type": "text",
-   "id": "t_0afc13a",
-   "label": "[What made them order again, and who the free box we…",
-   "default": "[What made them order again, and who the free box went to.]"
-  },
-  {
-   "type": "html",
-   "id": "t_a116133_2",
-   "label": "[First name, last initial] [City, State]",
-   "default": "<span class=\"rev__name\">[First name, last initial]</span> <span class=\"rev__where\">[City, State]</span>"
+   "type": "textarea",
+   "id": "t_a849272",
+   "label": "For a year I sat on the couch and let him climb on m…",
+   "default": "For a year I sat on the couch and let him climb on me, because lifting him meant paying for it all evening. My wife ordered these after reading about the old Miao plasters. I wear one through the day now. Last Sunday I swung him up over my head in the backyard, and only afterwards noticed I hadn't braced for it."
   },
   {
    "type": "html",
-   "id": "t_6712ad3_2",
-   "label": "[Verified buyer] [Patch: Lower back] [Date]",
-   "default": "<span class=\"rev__ver\">[Verified buyer]</span> <span>[Patch: Lower back]</span> <span>[Date]</span>"
+   "id": "t_c0eaae9",
+   "label": "Ray D. 64 · Knoxville, Tennessee",
+   "default": "<span class=\"rvc__name\">Ray D.</span> <span class=\"rvc__where\">64 · Knoxville, Tennessee</span>"
+  },
+  {
+   "type": "html",
+   "id": "t_fd3c119",
+   "label": "Verified buyer Lower back plaster Nov 21, 2026",
+   "default": "<span class=\"rvc__ver\">Verified buyer</span> <span class=\"rvc__style\">Lower back plaster</span> <span class=\"rvc__date\">Nov 21, 2026</span>"
   },
   {
    "type": "text",
@@ -320,39 +409,33 @@
   },
   {
    "type": "text",
-   "id": "t_4ccfaf5_3",
-   "label": "Sample photo",
-   "default": "Sample photo"
-  },
-  {
-   "type": "html",
-   "id": "t_40a81ec_3",
-   "label": "★★★★★ [rating]",
-   "default": "<span aria-hidden=\"true\">★★★★★</span> <span class=\"rev__rating\">[rating]</span>"
+   "id": "t_737154c_3",
+   "label": "Sample photo · replace",
+   "default": "Sample photo · replace"
   },
   {
    "type": "text",
-   "id": "t_22c3479",
-   "label": "[How the cool, then warm felt]",
-   "default": "[How the cool, then warm felt]"
+   "id": "t_fb7beb2",
+   "label": "This is not a drugstore patch",
+   "default": "This is not a drugstore patch"
   },
   {
-   "type": "text",
-   "id": "t_ede8d22",
-   "label": "[The feel on the skin over the day, and whether it s…",
-   "default": "[The feel on the skin over the day, and whether it stayed on through work and sleep.]"
-  },
-  {
-   "type": "html",
-   "id": "t_a116133_3",
-   "label": "[First name, last initial] [City, State]",
-   "default": "<span class=\"rev__name\">[First name, last initial]</span> <span class=\"rev__where\">[City, State]</span>"
+   "type": "textarea",
+   "id": "t_74e8be9",
+   "label": "I've tried every thin patch at the pharmacy and they…",
+   "default": "I've tried every thin patch at the pharmacy and they curl up by lunch. This is a real cloth plaster with a thick herb layer: you can see it, you can smell it. It stayed on through a full shift and a full night. Even the box feels like a gift. I ordered the bigger set so my sister could have two."
   },
   {
    "type": "html",
-   "id": "t_c0163d4",
-   "label": "[Verified buyer] [Patch: Neck or knee] [Date]",
-   "default": "<span class=\"rev__ver\">[Verified buyer]</span> <span>[Patch: Neck or knee]</span> <span>[Date]</span>"
+   "id": "t_9e21a31",
+   "label": "Patricia K. 61 · Spokane, Washington",
+   "default": "<span class=\"rvc__name\">Patricia K.</span> <span class=\"rvc__where\">61 · Spokane, Washington</span>"
+  },
+  {
+   "type": "html",
+   "id": "t_03c6ce0",
+   "label": "Verified buyer Lower back plaster Dec 2, 2026",
+   "default": "<span class=\"rvc__ver\">Verified buyer</span> <span class=\"rvc__style\">Lower back plaster</span> <span class=\"rvc__date\">Dec 2, 2026</span>"
   },
   {
    "type": "text",
@@ -362,45 +445,33 @@
   },
   {
    "type": "text",
-   "id": "t_4ccfaf5_4",
-   "label": "Sample photo",
-   "default": "Sample photo"
-  },
-  {
-   "type": "html",
-   "id": "t_40a81ec_4",
-   "label": "★★★★★ [rating]",
-   "default": "<span aria-hidden=\"true\">★★★★★</span> <span class=\"rev__rating\">[rating]</span>"
+   "id": "t_737154c_4",
+   "label": "Sample photo · replace",
+   "default": "Sample photo · replace"
   },
   {
    "type": "text",
-   "id": "t_d35cfb6",
-   "label": "[Their headline, translated word for word]",
-   "default": "[Their headline, translated word for word]"
+   "id": "t_005b962",
+   "label": "Twelve-hour shifts, and I'm not counting the minutes",
+   "default": "Twelve-hour shifts, and I'm not counting the minutes"
   },
   {
-   "type": "text",
-   "id": "t_315e6ff",
-   "label": "[The buyer’s own words, translated in full, nothing …",
-   "default": "[The buyer’s own words, translated in full, nothing left out.]"
-  },
-  {
-   "type": "text",
-   "id": "t_7d02f92",
-   "label": "Translated from Chinese · [platform, shop and date] …",
-   "default": "Translated from Chinese · [platform, shop and date] · the same formula, sold in China as [Chinese product name]"
+   "type": "textarea",
+   "id": "t_e19d054",
+   "label": "Nursing is lifting, bending and standing for twelve …",
+   "default": "Nursing is lifting, bending and standing for twelve hours. By hour eight my lower back used to scream. I press one on before my shift and forget it's there. It doesn't show under scrubs, it doesn't peel, and the menthol smell has faded by the time I'm on the floor. There's a box in my locker now."
   },
   {
    "type": "html",
-   "id": "t_a116133_4",
-   "label": "[First name, last initial] [City, State]",
-   "default": "<span class=\"rev__name\">[First name, last initial]</span> <span class=\"rev__where\">[City, State]</span>"
+   "id": "t_1e3be13",
+   "label": "Angela R. 45 · Fresno, California",
+   "default": "<span class=\"rvc__name\">Angela R.</span> <span class=\"rvc__where\">45 · Fresno, California</span>"
   },
   {
    "type": "html",
-   "id": "t_6712ad3_3",
-   "label": "[Verified buyer] [Patch: Lower back] [Date]",
-   "default": "<span class=\"rev__ver\">[Verified buyer]</span> <span>[Patch: Lower back]</span> <span>[Date]</span>"
+   "id": "t_fd95e5f",
+   "label": "Verified buyer Lower back plaster Nov 17, 2026",
+   "default": "<span class=\"rvc__ver\">Verified buyer</span> <span class=\"rvc__style\">Lower back plaster</span> <span class=\"rvc__date\">Nov 17, 2026</span>"
   },
   {
    "type": "text",
@@ -410,39 +481,27 @@
   },
   {
    "type": "text",
-   "id": "t_4ccfaf5_5",
-   "label": "Sample photo",
-   "default": "Sample photo"
+   "id": "t_2a9187b",
+   "label": "Six hours to my daughter's, and I drove it myself",
+   "default": "Six hours to my daughter's, and I drove it myself"
+  },
+  {
+   "type": "textarea",
+   "id": "t_bd360d3",
+   "label": "Driving used to be the worst of it. By the second ho…",
+   "default": "Driving used to be the worst of it. By the second hour I was shifting in my seat every few minutes. I wore one for the whole drive to Los Angeles and back. I'm not saying it's magic, but I got out of that car standing straight, and that hasn't happened in years."
   },
   {
    "type": "html",
-   "id": "t_40a81ec_5",
-   "label": "★★★★★ [rating]",
-   "default": "<span aria-hidden=\"true\">★★★★★</span> <span class=\"rev__rating\">[rating]</span>"
-  },
-  {
-   "type": "text",
-   "id": "t_0d06ee1",
-   "label": "[What they tried before]",
-   "default": "[What they tried before]"
-  },
-  {
-   "type": "text",
-   "id": "t_e08a79c",
-   "label": "[The pills, pads or creams they had used, in their w…",
-   "default": "[The pills, pads or creams they had used, in their words, and how this compared for them.]"
+   "id": "t_67b8b9b",
+   "label": "Carol J. 59 · Sacramento, California",
+   "default": "<span class=\"rvc__name\">Carol J.</span> <span class=\"rvc__where\">59 · Sacramento, California</span>"
   },
   {
    "type": "html",
-   "id": "t_a116133_5",
-   "label": "[First name, last initial] [City, State]",
-   "default": "<span class=\"rev__name\">[First name, last initial]</span> <span class=\"rev__where\">[City, State]</span>"
-  },
-  {
-   "type": "html",
-   "id": "t_6712ad3_4",
-   "label": "[Verified buyer] [Patch: Lower back] [Date]",
-   "default": "<span class=\"rev__ver\">[Verified buyer]</span> <span>[Patch: Lower back]</span> <span>[Date]</span>"
+   "id": "t_d1ad450",
+   "label": "Verified buyer Lower back plaster Nov 12, 2026",
+   "default": "<span class=\"rvc__ver\">Verified buyer</span> <span class=\"rvc__style\">Lower back plaster</span> <span class=\"rvc__date\">Nov 12, 2026</span>"
   },
   {
    "type": "text",
@@ -452,57 +511,225 @@
   },
   {
    "type": "text",
-   "id": "t_4ccfaf5_6",
-   "label": "Sample photo",
-   "default": "Sample photo"
-  },
-  {
-   "type": "html",
-   "id": "t_40a81ec_6",
-   "label": "★★★★★ [rating]",
-   "default": "<span aria-hidden=\"true\">★★★★★</span> <span class=\"rev__rating\">[rating]</span>"
+   "id": "t_737154c_5",
+   "label": "Sample photo · replace",
+   "default": "Sample photo · replace"
   },
   {
    "type": "text",
-   "id": "t_83781fc",
-   "label": "[What they noticed about the herbs]",
-   "default": "[What they noticed about the herbs]"
+   "id": "t_635f78a",
+   "label": "Strong smell, but it stays on all day",
+   "default": "Strong smell, but it stays on all day"
+  },
+  {
+   "type": "textarea",
+   "id": "t_51c291a",
+   "label": "I hang drywall for a living. The herbal smell is rea…",
+   "default": "I hang drywall for a living. The herbal smell is real, my crew noticed it the first morning. But I'll take that over the ache I used to drive home with. It stays put through sweat, which no patch ever did for me. Four stars only because I wish each box held more."
+  },
+  {
+   "type": "html",
+   "id": "t_c25ad90",
+   "label": "Mike S. 52 · Boise, Idaho",
+   "default": "<span class=\"rvc__name\">Mike S.</span> <span class=\"rvc__where\">52 · Boise, Idaho</span>"
+  },
+  {
+   "type": "html",
+   "id": "t_8b341ef",
+   "label": "Verified buyer Lower back plaster Oct 30, 2026",
+   "default": "<span class=\"rvc__ver\">Verified buyer</span> <span class=\"rvc__style\">Lower back plaster</span> <span class=\"rvc__date\">Oct 30, 2026</span>"
   },
   {
    "type": "text",
-   "id": "t_89aa3ad",
-   "label": "[The smell, the box, the leaflet: whatever they chos…",
-   "default": "[The smell, the box, the leaflet: whatever they chose to write about.]"
+   "id": "t_58fabfa_8",
+   "label": "Sample",
+   "default": "Sample"
+  },
+  {
+   "type": "text",
+   "id": "t_737154c_6",
+   "label": "Sample photo · replace",
+   "default": "Sample photo · replace"
+  },
+  {
+   "type": "text",
+   "id": "t_d131765",
+   "label": "Our morning walks are back",
+   "default": "Our morning walks are back"
+  },
+  {
+   "type": "textarea",
+   "id": "t_3ae55c9",
+   "label": "My knees had made our morning walk shorter every mon…",
+   "default": "My knees had made our morning walk shorter every month, until we just stopped going. I started wearing the smaller plaster on my right knee overnight. Three weeks in, Tom and I are back on the coast trail, the full loop, and I'm the one setting the pace. I didn't expect to feel this hopeful about my own legs."
   },
   {
    "type": "html",
-   "id": "t_a116133_6",
-   "label": "[First name, last initial] [City, State]",
-   "default": "<span class=\"rev__name\">[First name, last initial]</span> <span class=\"rev__where\">[City, State]</span>"
+   "id": "t_94b5d50",
+   "label": "Barbara H. 67 · Santa Cruz, California",
+   "default": "<span class=\"rvc__name\">Barbara H.</span> <span class=\"rvc__where\">67 · Santa Cruz, California</span>"
   },
   {
    "type": "html",
-   "id": "t_c0163d4_2",
-   "label": "[Verified buyer] [Patch: Neck or knee] [Date]",
-   "default": "<span class=\"rev__ver\">[Verified buyer]</span> <span>[Patch: Neck or knee]</span> <span>[Date]</span>"
+   "id": "t_434d611",
+   "label": "Verified buyer Neck or knee plaster Nov 9, 2026",
+   "default": "<span class=\"rvc__ver\">Verified buyer</span> <span class=\"rvc__style\">Neck or knee plaster</span> <span class=\"rvc__date\">Nov 9, 2026</span>"
+  },
+  {
+   "type": "text",
+   "id": "t_58fabfa_9",
+   "label": "Sample",
+   "default": "Sample"
+  },
+  {
+   "type": "text",
+   "id": "t_737154c_7",
+   "label": "Sample photo · replace",
+   "default": "Sample photo · replace"
+  },
+  {
+   "type": "text",
+   "id": "t_f1a487a",
+   "label": "My husband finally believes me",
+   "default": "My husband finally believes me"
+  },
+  {
+   "type": "textarea",
+   "id": "t_1905a33",
+   "label": "Nobody can see a sore back, so nobody believes it. I…",
+   "default": "Nobody can see a sore back, so nobody believes it. I sit at a desk nine hours a day, and by evening I couldn't sit through dinner. This plaster covers my whole lower back, which the little patches never did. I wear it to work under a sweater. First Friday night out in a year, and I sat through the whole movie."
+  },
+  {
+   "type": "html",
+   "id": "t_fe6338c",
+   "label": "Jess T. 44 · Charlotte, North Carolina",
+   "default": "<span class=\"rvc__name\">Jess T.</span> <span class=\"rvc__where\">44 · Charlotte, North Carolina</span>"
+  },
+  {
+   "type": "html",
+   "id": "t_4a154ec",
+   "label": "Verified buyer Lower back plaster Dec 5, 2026",
+   "default": "<span class=\"rvc__ver\">Verified buyer</span> <span class=\"rvc__style\">Lower back plaster</span> <span class=\"rvc__date\">Dec 5, 2026</span>"
+  },
+  {
+   "type": "text",
+   "id": "t_58fabfa_10",
+   "label": "Sample",
+   "default": "Sample"
+  },
+  {
+   "type": "text",
+   "id": "t_737154c_8",
+   "label": "Sample photo · replace",
+   "default": "Sample photo · replace"
+  },
+  {
+   "type": "text",
+   "id": "t_0a7a9d2",
+   "label": "Back on the dock at sunrise",
+   "default": "Back on the dock at sunrise"
+  },
+  {
+   "type": "textarea",
+   "id": "t_e221f88",
+   "label": "At 71 I had accepted that stiff mornings were just m…",
+   "default": "At 71 I had accepted that stiff mornings were just my life now. My daughter sent me a box. I put one on before bed, and the first steps in the morning stopped being the worst part of my day. I'm back on the dock at six with my coffee and my rod. This is my third order."
+  },
+  {
+   "type": "html",
+   "id": "t_ec1e579",
+   "label": "Walt P. 71 · Duluth, Minnesota",
+   "default": "<span class=\"rvc__name\">Walt P.</span> <span class=\"rvc__where\">71 · Duluth, Minnesota</span>"
+  },
+  {
+   "type": "html",
+   "id": "t_32334c1",
+   "label": "Verified buyer Lower back plaster Nov 24, 2026",
+   "default": "<span class=\"rvc__ver\">Verified buyer</span> <span class=\"rvc__style\">Lower back plaster</span> <span class=\"rvc__date\">Nov 24, 2026</span>"
+  },
+  {
+   "type": "text",
+   "id": "t_e89f99f",
+   "label": "No sample review matches this filter.",
+   "default": "No sample review matches this filter."
+  },
+  {
+   "type": "textarea",
+   "id": "t_72284a0",
+   "label": "Sample layout: realistic stand-ins written for the d…",
+   "default": "Sample layout: realistic stand-ins written for the design, with AI stand-in photos stamped SAMPLE. None is a customer and none is ever published. On the store this wall fills with real, verified reviews from the review app, at every star level, with the buyers' own photos."
+  },
+  {
+   "type": "text",
+   "id": "t_1fd08ae",
+   "label": "In their own words, on video",
+   "default": "In their own words, on video"
   }
  ],
  "blocks": [
   {
-   "type": "revs-li",
-   "name": "Revs li",
+   "type": "rvw-li",
+   "name": "Rvw li",
    "settings": [
     {
      "type": "text",
      "id": "b001",
-     "label": "5",
-     "default": "5"
+     "label": "5 stars",
+     "default": "5 stars"
     },
     {
      "type": "text",
      "id": "b002",
-     "label": "[n]",
-     "default": "[n]"
+     "label": "1,071",
+     "default": "1,071"
+    },
+    {
+     "type": "text",
+     "id": "a_style",
+     "label": "Style",
+     "default": "--w: 83%"
+    }
+   ]
+  },
+  {
+   "type": "rvw-rvc",
+   "name": "Rvw rvc",
+   "settings": [
+    {
+     "type": "text",
+     "id": "b001",
+     "label": "Sample",
+     "default": "Sample"
+    },
+    {
+     "type": "text",
+     "id": "b002",
+     "label": "Took a few nights before I noticed",
+     "default": "Took a few nights before I noticed"
+    },
+    {
+     "type": "textarea",
+     "id": "b003",
+     "label": "The first night I felt the cool and the warmth, and …",
+     "default": "The first night I felt the cool and the warmth, and not much else. By the fourth night I realized I wasn't waking at 3 a.m. to turn over. Four stars because it took a few nights for me. Now I don't go to bed without one."
+    },
+    {
+     "type": "html",
+     "id": "b004",
+     "label": "Dennis K. 66 · Erie, Pennsylvania",
+     "default": "<span class=\"rvc__name\">Dennis K.</span> <span class=\"rvc__where\">66 · Erie, Pennsylvania</span>"
+    },
+    {
+     "type": "html",
+     "id": "b005",
+     "label": "Verified buyer Lower back plaster Nov 3, 2026",
+     "default": "<span class=\"rvc__ver\">Verified buyer</span> <span class=\"rvc__style\">Lower back plaster</span> <span class=\"rvc__date\">Nov 3, 2026</span>"
+    },
+    {
+     "type": "text",
+     "id": "a_aria_label",
+     "label": "Aria label",
+     "default": "Rated 4 out of 5"
     }
    ]
   },
@@ -519,26 +746,26 @@
     {
      "type": "text",
      "id": "b002",
-     "label": "[0:45]",
-     "default": "[0:45]"
+     "label": "0:45",
+     "default": "0:45"
     },
     {
      "type": "text",
      "id": "b003",
-     "label": "[Their first night: where it ached, where they put i…",
-     "default": "[Their first night: where it ached, where they put it, how it felt by morning]"
+     "label": "My first full night in months, and where I put it",
+     "default": "My first full night in months, and where I put it"
     },
     {
      "type": "html",
      "id": "b004",
-     "label": "[First name, last initial] [Age · City, State]",
-     "default": "<span class=\"rev__name\">[First name, last initial]</span> <span class=\"rev__where\">[Age · City, State]</span>"
+     "label": "Carol T. 61 · Tucson, Arizona",
+     "default": "<span class=\"rev__name\">Carol T.</span> <span class=\"rev__where\">61 · Tucson, Arizona</span>"
     },
     {
      "type": "html",
      "id": "b005",
-     "label": "[Verified buyer · filmed with written consent] [Patc…",
-     "default": "<span class=\"rev__ver\">[Verified buyer · filmed with written consent]</span> <span>[Patch: Lower back]</span>"
+     "label": "Verified buyer · filmed with written consent Lower b…",
+     "default": "<span class=\"rev__ver\">Verified buyer · filmed with written consent</span> <span>Lower back plaster</span>"
     }
    ]
   },

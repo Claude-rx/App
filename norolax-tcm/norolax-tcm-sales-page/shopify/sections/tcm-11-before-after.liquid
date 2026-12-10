@@ -14,6 +14,8 @@
   assign tcm_free_max = 0
   assign tcm_dv_was = ''
   assign tcm_dv_save = ''
+  assign tcm_dv_pct = ''
+  assign tcm_first_deal = ''
   for v in product.variants
     if product.options.size > 1 and v.option1 != tcm_dv.option1
       continue
@@ -28,6 +30,7 @@
       if b > 1 and single > v.price
         assign tcm_dv_was = single | money_without_trailing_zeros
         assign tcm_dv_save = single | minus: v.price | money_without_trailing_zeros
+        assign tcm_dv_pct = single | minus: v.price | times: 100.0 | divided_by: single | round | append: '%'
       endif
     endif
     assign f = v.metafields.norolax.free_boxes.value | default: 0
@@ -41,6 +44,9 @@
       endif
       assign dd = d | split: ',' | first
       assign tcm_free_line = tcm_free_line | append: tcm_words[f] | append: ' with ' | append: dd
+      if tcm_first_deal == ''
+        assign tcm_first_deal = d
+      endif
     endif
   endfor
   if tcm_free_line != ''
@@ -57,11 +63,11 @@
 <div class="ba__pair">
 <figure class="ba__fig">
 <div class="ph"><img alt="Model at dawn, sitting on the edge of her bed with one hand on her lower back" decoding="async" height="1067" loading="lazy" sizes="(min-width: 1024px) 560px, 50vw" src="{{ 'tcm-photo-nx-before-800.webp' | asset_url }}" srcset="{{ 'tcm-photo-nx-before-480.webp' | asset_url }} 480w, {{ 'tcm-photo-nx-before-800.webp' | asset_url }} 800w, {{ 'tcm-photo-nx-before-1200.webp' | asset_url }} 1200w" width="800"/><span class="ph__tag">{{ section.settings.t_68c2cc7 }}</span></div>
-<figcaption>{{ section.settings.t_408f9ad }}</figcaption>
+<figcaption>{{ section.settings.t_4d4e7e4 }}</figcaption>
 </figure>
 <figure class="ba__fig ba__fig--after">
 <div class="ph"><img alt="The same model later that day, kneeling in her vegetable garden with a basket of tomatoes, smiling" decoding="async" height="1067" loading="lazy" sizes="(min-width: 1024px) 560px, 50vw" src="{{ 'tcm-photo-nx-after-800.webp' | asset_url }}" srcset="{{ 'tcm-photo-nx-after-480.webp' | asset_url }} 480w, {{ 'tcm-photo-nx-after-800.webp' | asset_url }} 800w, {{ 'tcm-photo-nx-after-1200.webp' | asset_url }} 1200w" width="800"/><span class="ph__tag">{{ section.settings.t_68c2cc7_2 }}</span></div>
-<figcaption>{{ section.settings.t_e9f0d0d }}</figcaption>
+<figcaption>{{ section.settings.t_2312d6d }}</figcaption>
 </figure>
 </div>
 <div class="ba__more">
@@ -127,9 +133,9 @@
   },
   {
    "type": "html",
-   "id": "t_408f9ad",
-   "label": "BEFORE · 6:30First steps of the day, holding your ba…",
-   "default": "<span class=\"mono ba__t\">BEFORE · 6:30</span><span class=\"ba__line\">First steps of the day, holding your back.</span>"
+   "id": "t_4d4e7e4",
+   "label": "BEFORE · 6:30First steps of the day, one hand on the…",
+   "default": "<span class=\"mono ba__t\">BEFORE · 6:30</span><span class=\"ba__line\">First steps of the day, one hand on the wall. She has already cancelled the garden.</span>"
   },
   {
    "type": "text",
@@ -139,9 +145,9 @@
   },
   {
    "type": "html",
-   "id": "t_e9f0d0d",
-   "label": "WITH NOROLAX · 16:00A plaster on since the morning. …",
-   "default": "<span class=\"mono ba__t\">WITH NOROLAX · 16:00</span><span class=\"ba__line\">A plaster on since the morning. Back in the garden.</span>"
+   "id": "t_2312d6d",
+   "label": "WITH NOROLAX · 16:00A plaster on since breakfast. Th…",
+   "default": "<span class=\"mono ba__t\">WITH NOROLAX · 16:00</span><span class=\"ba__line\">A plaster on since breakfast. The garden she almost cancelled, and a full basket.</span>"
   },
   {
    "type": "text",
@@ -170,8 +176,8 @@
     {
      "type": "html",
      "id": "b002",
-     "label": "BEFORE · 9:40Two hours into the workday.",
-     "default": "<span class=\"mono ba__t\">BEFORE · 9:40</span><span class=\"ba__sm\">Two hours into the workday.</span>"
+     "label": "BEFORE · 9:40Two hours into the workday. She has sto…",
+     "default": "<span class=\"mono ba__t\">BEFORE · 9:40</span><span class=\"ba__sm\">Two hours into the workday. She has stopped hearing the meeting.</span>"
     },
     {
      "type": "text",
@@ -183,7 +189,7 @@
      "type": "html",
      "id": "b004",
      "label": "WITH NOROLAX · 15:10On under the sweater since break…",
-     "default": "<span class=\"mono ba__t\">WITH NOROLAX · 15:10</span><span class=\"ba__sm\">On under the sweater since breakfast. Up to the top shelf.</span>"
+     "default": "<span class=\"mono ba__t\">WITH NOROLAX · 15:10</span><span class=\"ba__sm\">On under the sweater since breakfast. Up to the top shelf without a second thought.</span>"
     },
     {
      "type": "text",

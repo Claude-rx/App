@@ -14,6 +14,8 @@
   assign tcm_free_max = 0
   assign tcm_dv_was = ''
   assign tcm_dv_save = ''
+  assign tcm_dv_pct = ''
+  assign tcm_first_deal = ''
   for v in product.variants
     if product.options.size > 1 and v.option1 != tcm_dv.option1
       continue
@@ -28,6 +30,7 @@
       if b > 1 and single > v.price
         assign tcm_dv_was = single | money_without_trailing_zeros
         assign tcm_dv_save = single | minus: v.price | money_without_trailing_zeros
+        assign tcm_dv_pct = single | minus: v.price | times: 100.0 | divided_by: single | round | append: '%'
       endif
     endif
     assign f = v.metafields.norolax.free_boxes.value | default: 0
@@ -41,6 +44,9 @@
       endif
       assign dd = d | split: ',' | first
       assign tcm_free_line = tcm_free_line | append: tcm_words[f] | append: ' with ' | append: dd
+      if tcm_first_deal == ''
+        assign tcm_first_deal = d
+      endif
     endif
   endfor
   if tcm_free_line != ''
@@ -64,7 +70,7 @@
 <div class="wrap closing__in">
 <img alt="Norolax · Traditional Chinese Medicine" class="closing__logo" height="66" loading="lazy" src="{{ 'tcm-logo-norolax-logo-reversed.svg' | asset_url }}" width="260"/>
 <p class="closing__h">{{ section.settings.t_19f8538 }}</p>
-<p class="closing__ps">{{ section.settings.t_a851c0a }}</p>
+<p class="closing__ps">{{ section.settings.t_e4c51be }}</p>
 </div>
 </div>
 </section>
@@ -111,9 +117,9 @@
   },
   {
    "type": "html",
-   "id": "t_a851c0a",
-   "label": "P.S. Tonight is a good night to find out. One plaste…",
-   "default": "<span class=\"mono\">P.S.</span> Tonight is a good night to find out. One plaster stays on the spot that aches, day and night, and The 90-Night Promise means you risk nothing."
+   "id": "t_e4c51be",
+   "label": "P.S. You have tried the pills and the thin patches. …",
+   "default": "<span class=\"mono\">P.S.</span> You have tried the pills and the thin patches. Tonight, try it the way the Miao did: one herbal plaster, right on the spot that aches, day and night. The 90-Night Promise means the only thing you risk is another stiff morning."
   }
  ]
 }

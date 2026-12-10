@@ -10,6 +10,7 @@ What it produces (docs/11 phase 2)
   sections/tcm-NN-id.liquid         one section per step (steps 1 to 5 as one), 16 in the template
   sections/tcm-footer.liquid        footer + the sticky bar (the second and last CTA)
   snippets/tcm-packs.liquid         pack cards from the product's variants (price, title, availability live)
+  snippets/tcm-gifts.liquid         v8: the free Welcome Kit tiles of step 5, one per "Gift" block of the first-screen section
   snippets/tcm-styles.liquid        patch style switch (option 1 of a two-option product), synced in tcm-page.js
   snippets/tcm-per-day.liquid       price per plaster ("a day"), from the variant price and plaster count
   snippets/tcm-gallery.liquid       product media when Zed adds photos, else the packaging composition
@@ -89,13 +90,15 @@ TPL_RE = re.compile(r'<template data-toggle(-off)?="([a-z_0-9]+)">((?:(?!<templa
 SPECIAL = {'{price_1}': '⟦price_min⟧', '{selected_price}': '⟦sel_price⟧', '{selected_title}': '⟦sel_title⟧',
            '{per_day_value_2}': '⟦perday_v2⟧', '{per_day_value_1}': '⟦perday_v2⟧', '{inventory}': '⟦inventory⟧',
            '/products/{shopify_handle}': '⟦product_url⟧', '{selected_was}': '⟦sel_was⟧', '{selected_save}': '⟦sel_save⟧',
-           '{free_boxes_line}': '⟦free_line⟧'}
+           '{free_boxes_line}': '⟦free_line⟧', '{first_deal}': '⟦first_deal⟧', '{selected_pct}': '⟦sel_pct⟧',
+           # v8 · the Welcome Kit's sums ("worth up to $97", "3 free gifts worth $72"): tcm-page.js adds up the Gift blocks
+           '{kit_worth}': '', '{kit_now}': ''}
 
 
 OPT_DEFAULTS = {'urgency_cutoff_line': B.cfg['urgency'].get('urgency_cutoff_line') or ''}   # real line, shown only behind its toggle
 OPT_LABELS = {'urgency_cutoff_line': 'Shipping cutoff line (confirm the time first)', 'gift_lines': 'Gift line (real gift only)',
               'offer_end_line': 'Offer end line (real end date only)'}
-# 8f · the founder's signature (config.founder): since v5 the hero's story is always on the page, in the third person and
+# 8c (8f before v8) · the founder's signature (config.founder): since v5 the hero's story is always on the page, in the third person and
 # without a name; only the signature is real-only. The name is a text setting, its default the config value ([brackets]
 # until the founder confirms it), and the portrait is an image_picker. tcm_founder_ok keeps the signature off the storefront
 # until the name is filled in without brackets and a photo is chosen; the theme editor always shows it (to fill it in).
@@ -103,11 +106,12 @@ FOUNDER = {k: v for k, v in B.cfg.get('founder', {}).items() if not k.startswith
 FOUNDER_PHOTO = 'founder_photo'
 OPT_DEFAULTS.update(FOUNDER)
 OPT_LABELS.update({'founder_name': "Founder's name (as they sign it)"})
-# 8f · the doctor (config.doctor, docs/14): Zed's chosen hero, a SAMPLE until a real, licensed doctor signs off. Every fact is
-# a text setting whose default is its [bracketed] placeholder; the seven photos are image pickers (the prototype's SAMPLE
+# 8c (8f before v8) · the doctor (config.doctor, docs/14): Zed's chosen hero, a SAMPLE until a real, licensed doctor signs off. Every fact is
+# a text setting whose default is its [bracketed] placeholder; the nine photos are image pickers (the prototype's SAMPLE
 # stand-ins never reach the theme: each picker's empty state is a placeholder card). tcm_doctor_ok shows the doctor's version
-# only when the switch is on, every fact is filled in without [brackets] and all seven real photos are chosen; otherwise the
+# only when the switch is on, every fact is filled in without [brackets] and all nine real photos are chosen; otherwise the
 # founder's version shows (data-toggle-off="doctor"). The theme editor shows the doctor's version as soon as the switch is on.
+# v8: the doctor is Chinese-American (doctor_roots, doctor_age) and the ninth photo, the eleven herbs, sits in 8d (#herbs).
 DOCTOR_ALL = B.cfg.get('doctor', {})
 DOCTOR = {k: v for k, v in DOCTOR_ALL.items() if not k.startswith('_') and (not k.startswith('doctor_photo_') or k == 'doctor_photo_note')}
 DOCTOR_PHOTOS = [k for k in DOCTOR_ALL if k.startswith('doctor_photo_') and k != 'doctor_photo_note']
@@ -118,26 +122,29 @@ CERTS = {k: v for k, v in B.cfg.get('certificates', {}).items() if not k.startsw
 OPT_DEFAULTS.update(CERTS)
 OPT_LABELS.update({'cert_ndc': 'NDC from the FDA drug listing, e.g. NDC 12345-678-90', 'cert_fei': 'FEI number of the registered facility',
                    'cert_facility': 'Factory name and place', 'cert_gmp': 'GMP standard, issuer and certificate number',
+                   'cert_iso': 'ISO standard, issuer and certificate number',
                    'cert_lab': 'Independent lab name', 'cert_report': 'Lab report number and batch'})
 OPT_LABELS.update({'doctor_name': "Doctor's full name, as on the licence", 'doctor_short': 'Short name, e.g. Dr. Last',
                    'doctor_credential': 'Credential, e.g. DACM, L.Ac. or MD', 'doctor_city': 'City and state of the practice',
+                   'doctor_roots': 'Where in China the family comes from', 'doctor_age': "Age when the doctor's own back began to ache",
                    'doctor_years': 'Years in practice (a number)', 'doctor_trip_date': 'When the trip to Guizhou was (month and year)',
                    'doctor_trip_length': 'How long the trip was, e.g. Three weeks', 'doctor_quote': "The doctor's own words, agreed in writing",
                    'doctor_licence': 'Licence: type, state and number', 'doctor_disclosure': 'Disclosure: how the doctor is connected to Norolax',
                    'doctor_photo_note': 'Photo note: real or re-created'})
 OPT_TEXTAREA = {'doctor_quote', 'doctor_disclosure', 'doctor_photo_note'}
 PICKER_LABELS = {'founder_photo': "Founder's photo (a real photo, never generated)"}
-DOCTOR_SHOTS = {'doctor_photo_hero': ('the doctor with a Miao master', '16:9', 'hero'), 'doctor_photo_clinic': ('01 the clinic', '3:4', '01 clinic'),
-                'doctor_photo_study': ('02 the question', '3:4', '02 question'), 'doctor_photo_journey': ('03 Guizhou', '3:2', '03 Guizhou'),
+DOCTOR_SHOTS = {'doctor_photo_hero': ('the doctor with a Miao master', '16:9', 'hero'), 'doctor_photo_clinic': ('01 his own ache', '3:4', '01 ache'),
+                'doctor_photo_elders': ('02 the elders', '3:4', '02 elders'), 'doctor_photo_journey': ('03 Guizhou', '3:2', '03 Guizhou'),
                 'doctor_photo_maker': ('04 Qiandongnan', '3:2', '04 maker'), 'doctor_photo_apply': ('05 the new way', '3:2', '05 new way'),
-                'doctor_photo_hold': ('holding the plaster', '1:1', 'holding'), 'doctor_photo_portrait': ('portrait', '3:4', 'portrait')}
+                'doctor_photo_hold': ('holding the plaster', '1:1', 'holding'), 'doctor_photo_portrait': ('portrait', '3:4', 'portrait'),
+                'doctor_photo_herbs': ('the eleven herbs', '3:2', 'herbs')}
 for _k, (_what, _ratio, _short) in DOCTOR_SHOTS.items():        # labels stay short: Shopify refused 75-character ones
     PICKER_LABELS[_k] = f'Doctor photo, {_short} {_ratio} (never generated)'
 # Preview theme only (11 Dec 2026, Zed: "I didn't see any doctor"): while THIS theme is unpublished and preview_samples is
 # on, the review build's SAMPLE parts render: the doctor's story with its stamped stand-ins, the paperwork with its stamps,
 # the SAMPLE gallery frames. Liquid reads theme.role, which is 'main' on the live theme, so they can never show there,
 # whatever the switch says; a real fact or photo always wins over its sample.
-PREVIEW = ('doctor', 'certificates', 'sample', 'reviews_wall')
+PREVIEW = ('doctor', 'certificates', 'sample', 'reviews_wall', 'welcome_kit')
 PREVIEW_SETTING = {'type': 'checkbox', 'id': 'preview_samples', 'label': 'Preview theme only: show the SAMPLE parts', 'default': True,
                    'info': 'The SAMPLE doctor, paperwork and frames show while this theme is unpublished, for review. Never on the '
                            'live theme: they switch off by themselves once it is published.'}
@@ -488,13 +495,13 @@ def blockify(root, section_scope, blocks_out, schema_blocks):
 # ------------------------------------------------------------------ section conversion
 def toggle_setting(name):
     if name == 'narrator':
-        return {'type': 'checkbox', 'id': 'show_narrator', 'label': "Show 8f: the founder's signature (real only)", 'default': bool(B.cfg['toggles'][name]),
+        return {'type': 'checkbox', 'id': 'show_narrator', 'label': "Show 8c: the founder's signature (real only)", 'default': bool(B.cfg['toggles'][name]),
                 'info': 'His real name, his real photo and his own words. The store shows it only once the name below is filled in '
                         'without [brackets] and a real photo is chosen. The theme editor shows it as soon as this is on, so it can be filled in.'}
     if name == 'doctor':
-        return {'type': 'checkbox', 'id': 'show_doctor', 'label': "Show 8f as the doctor's story (real doctor only)", 'default': bool(B.cfg['toggles'][name]),
+        return {'type': 'checkbox', 'id': 'show_doctor', 'label': "Show 8c as the doctor's story (real doctor only)", 'default': bool(B.cfg['toggles'][name]),
                 'info': "Real, licensed doctor and signed release only (docs/14). The store shows it once every doctor field below has no "
-                        "[brackets] and all seven photos are chosen. Until then the founder's story shows."}
+                        "[brackets] and all nine photos are chosen. Until then the founder's story shows."}
     if name == 'certificates':
         return {'type': 'checkbox', 'id': 'show_certificates', 'label': 'Show 12: the paperwork (real documents only)', 'default': False,
                 'info': 'Fill in every number below from the real document. The store shows the panel only once none is blank or in '
@@ -513,6 +520,11 @@ def toggle_setting(name):
         return {'type': 'checkbox', 'id': 'show_offer_end', 'label': 'Show the offer end line (real date only)', 'default': False}
     if name == 'gifts':
         return {'type': 'checkbox', 'id': 'show_gifts', 'label': 'Show the gift line', 'default': False}
+    if name == 'welcome_kit':
+        return {'type': 'checkbox', 'id': 'show_welcome_kit', 'label': 'Show the Welcome Kit (real gifts and values only)',
+                'default': bool(B.cfg['toggles'].get('welcome_kit')),
+                'info': 'Only once every gift is real and each value is the price Norolax really sells it at (FTC 16 CFR 233). '
+                        'Turn it on in the header and in step 5 together. The preview theme shows it anyway.'}
     if name == 'free_boxes':
         return None                                                   # driven by the variants' metafields, not a setting
     return None
@@ -628,6 +640,9 @@ def finish(liquid, blocks_tpl):
         (r'⟦sel_was⟧', '{{ tcm_dv_was }}'),
         (r'⟦sel_save⟧', '{{ tcm_dv_save }}'),
         (r'⟦free_line⟧', '{{ tcm_free_line }}'),
+        (r'⟦first_deal⟧', '{{ tcm_first_deal | escape }}'),
+        (r'⟦sel_pct⟧', '{{ tcm_dv_pct }}'),
+        (r'⟦gifts⟧', "{%- render 'tcm-gifts', section: section -%}"),
         (r'⟦inventory⟧', '{{ tcm_inv }}'),
         (r'⟦sel_id⟧', '{{ tcm_dv.id }}'),
         (r'⟦route:([a-z_]+)⟧', r'{{ routes.\1 }}'),
@@ -660,6 +675,8 @@ PRELUDE = """{%- liquid
   assign tcm_free_max = 0
   assign tcm_dv_was = ''
   assign tcm_dv_save = ''
+  assign tcm_dv_pct = ''
+  assign tcm_first_deal = ''
   for v in product.variants
     if product.options.size > 1 and v.option1 != tcm_dv.option1
       continue
@@ -674,6 +691,7 @@ PRELUDE = """{%- liquid
       if b > 1 and single > v.price
         assign tcm_dv_was = single | money_without_trailing_zeros
         assign tcm_dv_save = single | minus: v.price | money_without_trailing_zeros
+        assign tcm_dv_pct = single | minus: v.price | times: 100.0 | divided_by: single | round | append: '%'
       endif
     endif
     assign f = v.metafields.norolax.free_boxes.value | default: 0
@@ -687,6 +705,9 @@ PRELUDE = """{%- liquid
       endif
       assign dd = d | split: ',' | first
       assign tcm_free_line = tcm_free_line | append: tcm_words[f] | append: ' with ' | append: dd
+      if tcm_first_deal == ''
+        assign tcm_first_deal = d
+      endif
     endif
   endfor
   if tcm_free_line != ''
@@ -707,10 +728,16 @@ def convert(name, src, sid_name, extra_settings=(), pack_name=None, static=False
         # payment icons: the store's own enabled methods (Settings > Payments), not the prototype's fixed six
         marked, n = re.subn(r'(<div class="buy__pay"[^>]*>).*?(</div>)', lambda m: m.group(1) + '⟦payicons⟧' + m.group(2), marked, count=1, flags=re.S)
         assert n == 1, 'payment icons not found in step 5'
+        # v8 · the Welcome Kit tiles: one "Gift" block each (snippets/tcm-gifts.liquid), defaults from config offer.kit
+        marked, n = re.subn(r'(<ul class="kit__row">).*?(</ul>)', lambda m: m.group(1) + '⟦gifts⟧' + m.group(2), marked, count=1, flags=re.S)
+        assert n == 1, 'Welcome Kit tiles not found in step 5'
     soup = BeautifulSoup(marked, 'html.parser')
     blocks_out, schema_blocks = [], {}
     scope = Scope('section', 't')
     blockify(soup, scope, blocks_out, schema_blocks)
+    if name == '01-05-first-screen':
+        schema_blocks['gift'] = GIFT_BLOCK
+        blocks_out += gift_blocks()
     extract(soup, scope)
     link_settings = []
     for a in soup.find_all('a', href=True):                              # store links: root and collections by route, pages editable
@@ -737,7 +764,7 @@ def convert(name, src, sid_name, extra_settings=(), pack_name=None, static=False
     body = str(soup)
     body = restore_svg_case(body)
     blocks_tpl = {}
-    for btype in schema_blocks:
+    for btype in [b for b in schema_blocks if b != 'gift']:           # the gift tiles render in their own snippet
         blocks_tpl[btype] = restore_svg_case(convert_block_urls(report['block_html'][btype]))
     liquid = finish(body, blocks_tpl)
     if name == '18-reviews':                                             # real reviews come from a review app block; the SAMPLE cards
@@ -783,7 +810,7 @@ def convert(name, src, sid_name, extra_settings=(), pack_name=None, static=False
     for k in opts:
         if k in FOUNDER and not founder_head:
             founder_head = True
-            settings.append({'type': 'header', 'content': "8f · The founder's signature (real only)",
+            settings.append({'type': 'header', 'content': "8c · The founder's signature (real only)",
                              'info': 'His own name, confirmed by him. [Brackets] mean not confirmed yet.'})
         if k in CERTS and not certs_head:
             certs_head = True
@@ -791,7 +818,7 @@ def convert(name, src, sid_name, extra_settings=(), pack_name=None, static=False
                              'info': 'Copy each number from the document itself. [Brackets] mean not in hand yet.'})
         if k in DOCTOR and not doctor_head:
             doctor_head = True
-            settings.append({'type': 'header', 'content': '8f · The doctor (real doctor only)',
+            settings.append({'type': 'header', 'content': '8c · The doctor (real doctor only)',
                              'info': "Every fact from the doctor, in writing (docs/14). [Brackets] mean not confirmed yet."})
         st = {'type': 'textarea' if k in OPT_TEXTAREA else 'text', 'id': f'opt_{k}', 'label': OPT_LABELS.get(k, k.replace('_', ' ').capitalize())}
         if OPT_DEFAULTS.get(k):
@@ -859,7 +886,11 @@ SNIP_PACKS = """{%- comment -%}
     hide_card (boolean)   keep this variant on sale but off the cards (the single box whose price makes "free" true)
     plasters (integer), pack_flag (text), pack_lines (list of text)
   The struck price is the same boxes bought one at a time (that style's first variant price x boxes), shown only when higher;
-  the saving is the difference. The photo is the bundle shot for that many boxes (tcm-photo-nx-bundle-1..6).
+  the saving is the difference, shown as a percentage ("Save 50%"). The photo is the bundle shot for that many boxes
+  (tcm-photo-nx-bundle-1..6). v8: the second line says boxes and plasters ("4 book boxes · 40 plasters"); data-boxes lets
+  tcm-page.js put the Welcome Kit chips on each card (the gifts from that many boxes, from the section's Gift blocks).
+  pack_flag is the store's own: "Recommended" on the pack we suggest, "Most gifts" on the largest once the kit is live;
+  never "best value" or "most popular" without the data.
 {%- endcomment -%}
 {%- liquid
   assign multi = false
@@ -903,21 +934,82 @@ SNIP_PACKS = """{%- comment -%}
     assign price = variant.price | money_without_trailing_zeros
     assign was = ''
     assign save = ''
+    assign pct = ''
     if boxes > 1 and single > variant.price
       assign was = single | money_without_trailing_zeros
       assign save = single | minus: variant.price | money_without_trailing_zeros
+      assign pct = single | minus: variant.price | times: 100.0 | divided_by: single | round | append: '%'
+    endif
+    assign plasters = variant.metafields.norolax.plasters.value | default: 0
+    if plasters == 0
+      assign plasters = boxes | times: 10
     endif
     assign img = 'tcm-photo-nx-bundle-' | append: img_n
   -%}
   <label class="pack{% if checked %} is-on{% endif %}" data-pack="{{ pid }}">
-    <input class="pack__radio" type="radio" name="{{ name }}" value="{{ pid }}" data-price="{{ price }}" data-title="{{ vtitle | escape }}" data-img="nx-bundle-{{ img_n }}" data-was="{{ was }}" data-save="{{ save }}" data-variant="{{ variant.id }}"{% if checked %} checked{% endif %}{% unless variant.available %} disabled{% endunless %}>
+    <input class="pack__radio" type="radio" name="{{ name }}" value="{{ pid }}" data-price="{{ price }}" data-title="{{ vtitle | escape }}" data-img="nx-bundle-{{ img_n }}" data-was="{{ was }}" data-save="{{ save }}" data-boxes="{{ boxes }}" data-variant="{{ variant.id }}"{% if checked %} checked{% endif %}{% unless variant.available %} disabled{% endunless %}>
     {%- if flag != blank %}<span class="pack__flag">{{ flag | escape }}</span>{% endif %}
-    <span class="pack__img"><img src="{{ img | append: '-240.webp' | asset_url }}" srcset="{{ img | append: '-240.webp' | asset_url }} 240w, {{ img | append: '-480.webp' | asset_url }} 480w" sizes="96px" alt="" width="240" height="240" {% if name == 'pack' %}fetchpriority="low"{% else %}loading="lazy"{% endif %} decoding="async">{% if free > 0 %}<span class="pack__free">+{{ free }} free</span>{% endif %}</span>
+    <span class="pack__img"><img src="{{ img | append: '-240.webp' | asset_url }}" srcset="{{ img | append: '-240.webp' | asset_url }} 240w, {{ img | append: '-480.webp' | asset_url }} 480w" sizes="104px" alt="" width="240" height="240" {% if name == 'pack' %}fetchpriority="low"{% else %}loading="lazy"{% endif %} decoding="async">{% if free > 0 %}<span class="pack__free">+{{ free }} free</span>{% endif %}</span>
     {%- if deal != blank %}<span class="pack__deal">{{ deal | escape }}</span>{% endif %}
-    <span class="pack__title">{{ vtitle | escape }}</span>
+    <span class="pack__title">{{ vtitle | escape }} · {{ plasters }} plasters</span>
     <span class="pack__lines">{%- for line in lines -%}<span>{{ line | escape }}</span>{%- endfor -%}</span>
-    <span class="pack__foot"><span class="pack__price"><span class="pack__now">{{ price }}</span>{%- if was != blank -%}<s class="pack__was"><span class="pack__as">As single boxes </span>{{ was }}</s>{%- endif -%}</span><span class="pack__meta"><span class="pack__save"{% if save == blank %} hidden{% endif %}>You save {{ save }}</span><span class="pack__per">{% render 'tcm-per-day', variant: variant, boxes: boxes %} a day</span></span></span>
+    <span class="pack__gifts"></span>
+    <span class="pack__foot"><span class="pack__price"><span class="pack__now">{{ price }}</span>{%- if was != blank -%}<s class="pack__was"><span class="pack__as">As single boxes </span>{{ was }}</s>{%- endif -%}</span><span class="pack__meta"><span class="pack__save"{% if pct == blank %} hidden{% endif %}>Save {{ pct }}</span><span class="pack__per">{% render 'tcm-per-day', variant: variant, boxes: boxes %} a day</span></span></span>
   </label>
+{%- endfor -%}
+"""
+
+# v8 · the free Welcome Kit (step 5): "Gift" blocks of the first-screen section, rendered by snippets/tcm-gifts.liquid.
+GIFT_BLOCK = {'type': 'gift', 'name': 'Welcome Kit gift', 'settings': [
+    {'type': 'text', 'id': 'name', 'label': 'Gift name', 'info': 'Empty: the gift is not shown.'},
+    {'type': 'text', 'id': 'short', 'label': 'Short name (the chip on the pack cards)'},
+    {'type': 'text', 'id': 'value', 'label': 'Worth (struck price), for example $19 or $25+',
+     'info': 'The price Norolax really sells this gift at on its own (FTC 16 CFR 233). $25+ means worth at least $25.'},
+    {'type': 'number', 'id': 'unlock', 'label': 'Free from this many book boxes', 'default': 2,
+     'info': 'The gift comes free with every pack of at least this many boxes (2, 4 or 6).'},
+    {'type': 'image_picker', 'id': 'image', 'label': 'Photo of the gift (square)'},
+    {'type': 'text', 'id': 'img_asset', 'label': 'Picture file without a photo (theme asset)', 'default': 'tcm-photo-gift-guide',
+     'info': 'The theme picture used until a photo is chosen: name without -240.webp.'},
+    {'type': 'text', 'id': 'alt', 'label': 'Picture description (alt text)', 'default': ''},
+    {'type': 'text', 'id': 'tag', 'label': 'Picture label', 'default': 'Illustration',
+     'info': 'Illustration until it is a real photo of the real gift; then leave it empty.'},
+]}
+
+
+def gift_blocks():
+    """The default Gift blocks: config offer.kit.gifts (their pictures copied as theme assets)."""
+    out = []
+    for g in (B.cfg['offer'].get('kit') or {}).get('gifts', []):
+        for w in (240, 480):
+            asset_name(f"assets/web/photo/{g['image']}-{w}.webp")
+        out.append({'type': 'gift', 'settings': {'name': g['name'], 'short': g['short'], 'value': g['value'], 'unlock': int(g['unlock_boxes']),
+                                                 'img_asset': 'tcm-photo-' + g['image'], 'alt': g['alt'], 'tag': 'Illustration'}})
+    return out
+
+
+SNIP_GIFTS = """{%- comment -%}
+  The free Welcome Kit (step 5, v8): one tile per "Welcome Kit gift" block of the first-screen section, in block order.
+  Each gift: a photo picked in the theme editor (else the theme picture img_asset), name, short name (the chip on the
+  pack cards), worth (the struck price: the price Norolax really sells it at, FTC 16 CFR 233; "$25+" = at least $25)
+  and the box count from which it is free. tcm-page.js lights the tiles for the chosen pack, puts the chips on the cards,
+  adds up "worth up to" and lists the gifts in step 16. The section shows the kit only on the preview theme or once
+  "Show the Welcome Kit" is on.
+{%- endcomment -%}
+{%- for block in section.blocks -%}
+  {%- if block.type != 'gift' or block.settings.name == blank -%}{%- continue -%}{%- endif -%}
+  <li class="kit__g" data-unlock="{{ block.settings.unlock | default: 2 }}" data-short="{{ block.settings.short | default: block.settings.name | escape }}" {{ block.shopify_attributes }}>
+    <span class="kit__ph">
+      {%- if block.settings.image -%}
+        <img src="{{ block.settings.image | image_url: width: 480 }}" srcset="{{ block.settings.image | image_url: width: 240 }} 240w, {{ block.settings.image | image_url: width: 480 }} 480w" sizes="(min-width: 768px) 120px, 22vw" alt="{{ block.settings.alt | default: block.settings.name | escape }}" width="240" height="240" loading="lazy" decoding="async">
+      {%- else -%}
+        <img src="{{ block.settings.img_asset | append: '-240.webp' | asset_url }}" srcset="{{ block.settings.img_asset | append: '-240.webp' | asset_url }} 240w, {{ block.settings.img_asset | append: '-480.webp' | asset_url }} 480w" sizes="(min-width: 768px) 120px, 22vw" alt="{{ block.settings.alt | default: block.settings.name | escape }}" width="240" height="240" loading="lazy" decoding="async">
+      {%- endif -%}
+      {%- if block.settings.tag != blank %}<span class="kit__tag">{{ block.settings.tag | escape }}</span>{% endif -%}
+    </span>
+    <span class="kit__name">{{ block.settings.name | escape }}</span>
+    <span class="kit__val"><s>{{ block.settings.value | escape }}</s> <b>Free</b></span>
+    <span class="kit__lock"></span>
+  </li>
 {%- endfor -%}
 """
 
@@ -1200,7 +1292,7 @@ def main():
     template = {'layout': 'tcm', 'sections': tsections, 'order': order}
     open(os.path.join(OUT, 'templates', 'product.tcm.json'), 'w').write(
         '/*\n * Norolax Herbal Back Plaster: the 20-step TCM sales page (generated by tools/port_shopify.py).\n */\n' + json.dumps(template, ensure_ascii=False, indent=1))
-    for n, body in (('tcm-packs', SNIP_PACKS), ('tcm-styles', SNIP_STYLES), ('tcm-per-day', SNIP_PERDAY),
+    for n, body in (('tcm-packs', SNIP_PACKS), ('tcm-styles', SNIP_STYLES), ('tcm-per-day', SNIP_PERDAY), ('tcm-gifts', SNIP_GIFTS),
                     ('tcm-gallery', report['gallery'])):
         open(os.path.join(OUT, 'snippets', n + '.liquid'), 'w').write(body)
     # gallery fallback assets referenced from the snippet

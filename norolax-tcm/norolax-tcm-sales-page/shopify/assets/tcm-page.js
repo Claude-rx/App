@@ -24,7 +24,8 @@
     if (!r) return null;
     var st = currentStyle();
     return { id: r.value, price: r.dataset.price, title: r.dataset.title, variant: r.dataset.variant, img: r.dataset.img,
-      was: r.dataset.was, save: r.dataset.save,
+      was: r.dataset.was, save: r.dataset.save, pct: pctOf(r.dataset.was, r.dataset.price),
+      boxes: parseInt(r.dataset.boxes, 10) || parseInt(r.dataset.title, 10) || 0,
       style: st ? st.id : null, style_name: st ? st.name : null };
   }
 
@@ -100,8 +101,8 @@
         if (!card) return;
         text(card, '.pack__now', p.price);
         text(card, '.pack__per', p.per);
-        var save = card.querySelector('.pack__save');
-        if (save) { save.hidden = !p.save; if (p.save) save.textContent = 'You save ' + p.save; }
+        var save = card.querySelector('.pack__save'), pc = pctOf(p.was, p.price);
+        if (save) { save.hidden = !pc; if (pc) save.textContent = 'Save ' + pc; }
         var was = card.querySelector('.pack__was');
         if (p.was && !was && wasTemplate) {
           was = wasTemplate.cloneNode(true);
@@ -126,6 +127,97 @@
   styleRadios.forEach(function (r) {
     r.addEventListener('change', function () { if (r.checked) setStyle(r.value, r); });
   });
+
+  /* ==== v8 OFFER ==== the free Welcome Kit (step 5) follows the pack: a gift lights up once the pack holds its box count
+     (data-unlock on the tile, "With 6 boxes" while locked), every card lists the gifts it brings, and the check under the
+     button and the step 16 value stack add up what this pack gets. The kit is on the page only in sample builds, or once
+     its gifts and their values are real (toggles.welcome_kit; on Shopify the section switch or the preview theme), so
+     without it none of this shows. Values are read from the tiles' struck prices ("$25+" = worth at least $25). */
+  function num(s) { var n = parseFloat(String(s || '').replace(/[^\d.]/g, '')); return isNaN(n) ? 0 : n; }
+  function money(like, v) {          // the symbol of the shop's own prices: "$78" and 72 give "$72"
+    var pre = (String(like || '').match(/^[^\d]*/) || [''])[0] || '$';
+    return pre + (Math.abs(v - Math.round(v)) < 0.005 ? Math.round(v).toLocaleString('en-US') : v.toFixed(2));
+  }
+  function pctOf(was, price) {       // "Save 50%": computed from the struck single-box price, never typed
+    var w = num(was), p = num(price);
+    return w > p && p > 0 ? Math.round((w - p) * 100 / w) + '%' : '';
+  }
+  var kit = $('#kit-5');
+  var gifts = kit ? $$('.kit__g', kit).map(function (g) {
+    var v = $('.kit__val s', g), t = v ? v.textContent.trim() : '', nm = $('.kit__name', g);
+    var name = nm ? nm.textContent.trim() : '';
+    return { el: g, unlock: parseInt(g.getAttribute('data-unlock'), 10) || 0, name: name, short: g.getAttribute('data-short') || name,
+      value: num(t), plus: t.indexOf('+') > -1, text: t };
+  }) : [];
+  function giftsFor(boxes) { return gifts.filter(function (g) { return boxes >= g.unlock; }); }
+  function worth(list, like) {
+    return money(like, list.reduce(function (a, g) { return a + g.value; }, 0)) + (list.some(function (g) { return g.plus; }) ? '+' : '');
+  }
+  if (gifts.length) {
+    kit.classList.add('is-live');                                   // locked tiles grey out only once the script runs
+    radios.forEach(function (r) {                                   // the gift chips on each card
+      var card = r.closest('.pack'), box = card && card.querySelector('.pack__gifts');
+      var mine = giftsFor(parseInt(r.dataset.boxes, 10) || 0);
+      if (!box || !mine.length) return;
+      box.textContent = '';
+      var lead = document.createElement('span');
+      lead.className = 'vh';
+      lead.textContent = 'Free gifts: ';
+      box.appendChild(lead);
+      mine.forEach(function (g) {
+        var c = document.createElement('span');
+        c.className = 'pack__gift';
+        c.textContent = g.short;
+        box.appendChild(c);
+      });
+    });
+    $$('[data-kit-worth]').forEach(function (el) { el.textContent = worth(gifts, radios[0] && radios[0].dataset.price).replace(/\+$/, ''); });
+  }
+  var stack = $('[data-stack]');
+  var minUnlock = gifts.reduce(function (a, g) { return Math.min(a, g.unlock); }, Infinity);
+  function offerFollow(cur) {
+    var mine = giftsFor(cur.boxes);
+    gifts.forEach(function (g) {
+      var on = cur.boxes >= g.unlock, lock = $('.kit__lock', g.el);
+      g.el.classList.toggle('is-on', on);
+      if (lock) lock.textContent = on ? '' : 'With ' + g.unlock + ' boxes';
+    });
+    var now = mine.length ? mine.length + ' free gift' + (mine.length > 1 ? 's' : '') + ' worth ' + worth(mine, cur.price) : '';
+    $$('[data-kit-sum]').forEach(function (el) {
+      el.textContent = now ? 'With this offer: ' + now : 'Choose ' + minUnlock + ' boxes or more for the free gifts';
+    });
+    $$('[data-kit-now]').forEach(function (el) { el.textContent = now; });
+    $$('[data-kit-check]').forEach(function (el) { el.hidden = !now; });
+    $$('[data-bind="pct"]').forEach(function (el) { el.textContent = cur.pct; });
+    $$('[data-pct-row]').forEach(function (el) { el.hidden = !cur.pct; });
+    if (stack) {                                                    // step 16: one row per gift this pack brings
+      $$('.stack-v__gift', stack).forEach(function (li) { li.parentNode.removeChild(li); });
+      var after = stack.firstElementChild;
+      mine.forEach(function (g) {
+        var li = document.createElement('li'), t = document.createElement('span'), b = document.createElement('b'), v = document.createElement('s');
+        li.className = 'stack-v__gift';
+        t.appendChild(document.createTextNode('Free gift: '));
+        b.textContent = g.name;
+        t.appendChild(b);
+        v.className = 'stack-v__v';
+        v.textContent = g.text;
+        li.appendChild(t);
+        li.appendChild(v);
+        if (after) after.parentNode.insertBefore(li, after.nextSibling); else stack.appendChild(li);
+        after = li;
+      });
+    }
+    var boxes = cur.was || cur.price, giftsV = mine.reduce(function (a, g) { return a + g.value; }, 0);
+    $$('[data-bind="boxval"]').forEach(function (el) { el.textContent = boxes; });
+    var plus = mine.some(function (g) { return g.plus; }) ? '+' : '', total = num(boxes) + giftsV;
+    $$('[data-bind="total"]').forEach(function (el) { el.textContent = money(cur.price, total) + plus; });
+    $$('.stack-v__total [data-bind="save"]').forEach(function (el) {   // the stack's saving: its total value less today's price
+      el.textContent = total > num(cur.price) ? money(cur.price, total - num(cur.price)) + plus : '';
+    });
+    $$('.stack-v__total').forEach(function (el) { el.hidden = !(total > num(cur.price)); });
+    $$('.stack-v__save').forEach(function (el) { el.hidden = !(total > num(cur.price)); });
+  }
+  document.addEventListener('nx:pack', function (e) { offerFollow(e.detail); });
 
   var start = current();
   if (start) select(start.id);
@@ -277,6 +369,84 @@
   }
 
   /* ---------- 5 · review aid: add ?steps to the address to see the 20 steps of the structure labelled ---------- */
+  /* ==== v8 PROOF ==== */
+  (function () {   // its own scope: the page script shares one function, and names like "shown" are taken
+    /* 12 · the paperwork viewer: each document opens larger in one <dialog> (Esc, Close or a tap outside closes it;
+       focus goes back to the document). Only the SAMPLE build and the preview theme have .doc__open buttons. */
+    var docBtns = $$('.doc__open');
+    if (docBtns.length) {
+      var dv, dvImg, dvCap, dvTag, dvClose, dvFrom;
+      var buildViewer = function () {
+        dv = document.createElement('dialog');
+        dv.className = 'docview';
+        dv.setAttribute('aria-label', 'Document, larger');
+        dv.innerHTML = '<button class="docview__close" type="button" aria-label="Close"></button>' +
+          '<figure class="docview__fig"><div class="docview__ph"><img class="docview__img" alt="" width="1200" height="1600" decoding="async">' +
+          '<span class="ph__tag ph__tag--sample"></span></div><figcaption class="docview__cap"></figcaption></figure>';
+        document.body.appendChild(dv);
+        dvImg = $('.docview__img', dv); dvCap = $('.docview__cap', dv); dvTag = $('.ph__tag', dv); dvClose = $('.docview__close', dv);
+        dvClose.addEventListener('click', function () { dv.close ? dv.close() : dv.removeAttribute('open'); });
+        dv.addEventListener('click', function (e) {   // a tap on the backdrop, outside the white frame
+          var r = dv.getBoundingClientRect();
+          if (e.target === dv && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) dv.close();
+        });
+        dv.addEventListener('close', function () { if (dvFrom) dvFrom.focus(); });
+      };
+      docBtns.forEach(function (b) {
+        b.addEventListener('click', function () {
+          if (!dv) buildViewer();
+          dvFrom = b;
+          var doc = b.closest('.doc'), im = $('img', b), tag = $('.ph__tag', b);
+          dvImg.src = b.getAttribute('data-src') || (im && (im.currentSrc || im.src)) || '';
+          dvImg.alt = im ? im.alt : '';
+          dvTag.textContent = tag ? tag.textContent : '';
+          dvTag.hidden = !tag;
+          dvCap.textContent = '';
+          ['.doc__k', '.doc__t', '.doc__n', '.doc__s'].forEach(function (sel) {
+            var src = doc && $(sel, doc);
+            if (!src) return;
+            var p = document.createElement('p');
+            p.className = src.className;
+            p.textContent = src.textContent;
+            dvCap.appendChild(p);
+          });
+          if (dv.showModal) dv.showModal(); else dv.setAttribute('open', '');
+          dvClose.focus();
+        });
+      });
+    }
+
+    /* 18 · review filters: All, With photos, 5 stars, and the plaster style. Hides the cards that do not match and says
+       how many are shown (live region). Stars are read from the aria-label, the style from the card's own text. */
+    var wall = $('#rvw');
+    if (wall) {
+      var chips = $$('.rvw__chip', wall), cards = $$('.rvc', wall), lists = $$('.rvw__grid, .rvw__more', wall);
+      var count = $('.rvw__count', wall), none = $('.rvw__empty', wall);
+      var rating = function (c) {
+        var s = $('.stars', c), m = s && /Rated (\d+(?:\.\d+)?)/.exec(s.getAttribute('aria-label') || '');
+        return m ? parseFloat(m[1]) : 0;
+      };
+      var styleOf = function (c) { var s = $('.rvc__style', c); return s ? s.textContent.toLowerCase() : ''; };
+      var match = function (c, f) {
+        if (f === 'all') return true;
+        if (f === 'photo') return !!$('img', c);
+        if (/^\d$/.test(f)) return rating(c) === +f;
+        return styleOf(c).indexOf(f) > -1;
+      };
+      chips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          var f = (chip.getAttribute('data-filter') || 'all').toLowerCase(), n = 0;
+          chips.forEach(function (x) { x.setAttribute('aria-pressed', x === chip ? 'true' : 'false'); });
+          cards.forEach(function (c) { var ok = match(c, f); c.hidden = !ok; if (ok) n++; });
+          lists.forEach(function (l) { l.hidden = !$$('.rvc', l).some(function (c) { return !c.hidden; }); });
+          if (none) none.hidden = n > 0;
+          if (count) count.textContent = 'Showing ' + n + (n === 1 ? ' review' : ' reviews');
+        });
+      });
+    }
+  })();
+  /* ==== /v8 PROOF ==== */
+
   if (/[?&]steps\b/.test(location.search)) {
     var NAMES = ['', 'Hero image or GIF: product in action', 'Headline: problem, promise, dream outcome', 'Summary: unique solution mechanism',
       'Key benefits with guarantee', 'Call to action with offer', 'State the problem', 'Problem mechanism: the root cause',

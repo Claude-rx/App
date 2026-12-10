@@ -1,116 +1,199 @@
 <!-- 18 · Customer reviews with images. REAL ONLY: the build skips this file while toggles.reviews_wall is false.
-     v6: the sample cards (toggles.sample, review builds only; on Shopify the unpublished preview theme only) show the layout
-     with product-only photos and every name, rating and word in [brackets]. v7 adds three video slots for real buyers' own
-     videos (docs/15: how to collect them, with written consent). -->
+     v8 (10 Dec 2026, Zed: "reviews with big images and stars, realistic, as samples"): in the review builds (toggles.sample)
+     and on the unpublished Shopify preview theme only, a review wall in our own brand: a rating summary, filters, eight
+     big photo reviews and four text reviews. Every one is a SAMPLE written for the layout, every photo an AI stand-in
+     stamped SAMPLE in its pixels; none is a customer and none is ever published. The real wall comes from the review app
+     (docs/15), verified buyers only, at every star level. Never copied from another listing or another platform. -->
 <section class="band reviews" data-section="18-reviews" id="reviews">
   <div class="wrap">
     <div class="mf-title">
       <p class="mf-title__cn" lang="zh-Hans">口碑</p>
       <div>
-        <h2 class="mf-title__h h2">From the people wearing it</h2>
-        <p class="mf-title__lede">Every review here is from a verified buyer, with their own photo, unedited, at every star level.</p>
+        <h2 class="mf-title__h h2">Their mornings, their nights, in their own words</h2>
+        <p class="mf-title__lede">Verified buyers only, with their own photos, at every star level. Nothing edited, nothing hidden.</p>
       </div>
     </div>
-    <template data-toggle="sample"><div class="revs__sum" aria-label="Sample rating summary">
-      <span class="rev__stamp rev__stamp--sum" aria-hidden="true">Sample</span>
-      <p class="revs__avg">[4.x]</p>
-      <div><p class="rev__stars"><span aria-hidden="true">★★★★★</span></p><p class="revs__n">[number] verified reviews, every star level shown</p></div>
-      <ul class="revs__bars" aria-hidden="true"><li><span>5</span><i></i><b>[n]</b></li><li><span>4</span><i></i><b>[n]</b></li><li><span>3</span><i></i><b>[n]</b></li><li><span>2</span><i></i><b>[n]</b></li><li><span>1</span><i></i><b>[n]</b></li></ul>
-    </div>
-    <p class="revs__note">Sample layout: every [bracket] becomes a real, verified review with the buyer’s own photo, from the review app. Reviews of another listing never appear here as Norolax reviews.</p></template>
+    <template data-toggle="sample"><div class="rvw" id="rvw">
+      <div class="rvw__sum">
+        <span class="rev__stamp" aria-hidden="true">Sample</span>
+        <div class="rvw__score">
+          <p class="rvw__avg">4.8</p>
+          <p class="stars stars--lg stars--48" role="img" aria-label="Rated 4.8 out of 5"><i></i><i></i><i></i><i></i><b></b></p>
+          <p class="rvw__n">4.8 out of 5 · Based on 1,284 reviews</p>
+          <p class="rvw__ver">Verified buyers only</p>
+        </div>
+        <ul class="rvw__bars">
+        <li><span>5 stars</span><i style="--w: 83%"></i><b>1,071</b></li>
+        <li><span>4 stars</span><i style="--w: 12%"></i><b>148</b></li>
+        <li><span>3 stars</span><i style="--w: 3%"></i><b>39</b></li>
+        <li><span>2 stars</span><i style="--w: 1%"></i><b>14</b></li>
+        <li><span>1 star</span><i style="--w: 1%"></i><b>12</b></li>
+        </ul>
+      </div>
+      <div class="rvw__tools">
+        <div class="rvw__filters" role="group" aria-label="Show reviews">
+          <button class="rvw__chip" type="button" aria-pressed="true" data-filter="all">All</button>
+          <button class="rvw__chip" type="button" aria-pressed="false" data-filter="photo">With photos</button>
+          <button class="rvw__chip" type="button" aria-pressed="false" data-filter="5">5 stars</button>
+          <button class="rvw__chip" type="button" aria-pressed="false" data-filter="lower back">Lower back</button>
+          <button class="rvw__chip" type="button" aria-pressed="false" data-filter="neck or knee">Neck or knee</button>
+        </div>
+        <p class="rvw__count" aria-live="polite">Showing 12 reviews</p>
+      </div>
+      <ul class="rvw__grid" id="rvw-grid">
+      <li class="rvc"><span class="rev__stamp" aria-hidden="true">Sample</span>
+        <figure class="rvc__ph"><img src="assets/web/photo/sample-rv-1-800.webp" srcset="assets/web/photo/sample-rv-1-480.webp 480w, assets/web/photo/sample-rv-1-800.webp 800w, assets/web/photo/sample-rv-1-1200.webp 1200w" sizes="(min-width: 1280px) 380px, (min-width: 768px) 44vw, 92vw" alt="Sample photo, an AI stand-in for a real customer: a woman kneeling at her vegetable bed with fresh carrots, laughing, an indigo plaster on her lower back" width="800" height="1000" loading="lazy" decoding="async"><span class="ph__tag ph__tag--sample">Sample photo · replace</span></figure>
+        <div class="rvc__body">
+          <p class="stars" role="img" aria-label="Rated 5 out of 5"><i></i><i></i><i></i><i></i><i></i></p>
+          <p class="rvc__t">I knelt in my garden again</p>
+          <p class="rvc__q">Two springs I watched my vegetable beds go to weeds, because bending down felt like a knife in my lower back. I put the first plaster on at night, half expecting nothing. The cool came first, then a slow warmth, and I slept straight through. By the third box I was on my knees pulling carrots, laughing about it.</p>
+          <p class="rvc__by"><span class="rvc__name">Linda M.</span> <span class="rvc__where">58 · Dayton, Ohio</span></p>
+          <p class="rvc__meta"><span class="rvc__ver">Verified buyer</span> <span class="rvc__style">Lower back plaster</span> <span class="rvc__date">Nov 28, 2026</span></p>
+        </div>
+      </li>
+      <li class="rvc"><span class="rev__stamp" aria-hidden="true">Sample</span>
+        <figure class="rvc__ph"><img src="assets/web/photo/sample-rv-2-800.webp" srcset="assets/web/photo/sample-rv-2-480.webp 480w, assets/web/photo/sample-rv-2-800.webp 800w, assets/web/photo/sample-rv-2-1200.webp 1200w" sizes="(min-width: 1280px) 380px, (min-width: 768px) 44vw, 92vw" alt="Sample photo, an AI stand-in for a real customer: a grandfather lifting his laughing toddler grandson high in a sunny backyard" width="800" height="1000" loading="lazy" decoding="async"><span class="ph__tag ph__tag--sample">Sample photo · replace</span></figure>
+        <div class="rvc__body">
+          <p class="stars" role="img" aria-label="Rated 5 out of 5"><i></i><i></i><i></i><i></i><i></i></p>
+          <p class="rvc__t">I picked up my grandson without bracing for it</p>
+          <p class="rvc__q">For a year I sat on the couch and let him climb on me, because lifting him meant paying for it all evening. My wife ordered these after reading about the old Miao plasters. I wear one through the day now. Last Sunday I swung him up over my head in the backyard, and only afterwards noticed I hadn't braced for it.</p>
+          <p class="rvc__by"><span class="rvc__name">Ray D.</span> <span class="rvc__where">64 · Knoxville, Tennessee</span></p>
+          <p class="rvc__meta"><span class="rvc__ver">Verified buyer</span> <span class="rvc__style">Lower back plaster</span> <span class="rvc__date">Nov 21, 2026</span></p>
+        </div>
+      </li>
+      <li class="rvc"><span class="rev__stamp" aria-hidden="true">Sample</span>
+        <figure class="rvc__ph"><img src="assets/web/photo/sample-rv-3-800.webp" srcset="assets/web/photo/sample-rv-3-480.webp 480w, assets/web/photo/sample-rv-3-800.webp 800w, assets/web/photo/sample-rv-3-1200.webp 1200w" sizes="(min-width: 1280px) 380px, (min-width: 768px) 44vw, 92vw" alt="Sample photo, an AI stand-in for a real customer: the Norolax book box open on a kitchen counter, four indigo plasters fanned out beside a coffee mug" width="800" height="1000" loading="lazy" decoding="async"><span class="ph__tag ph__tag--sample">Sample photo · replace</span></figure>
+        <div class="rvc__body">
+          <p class="stars" role="img" aria-label="Rated 5 out of 5"><i></i><i></i><i></i><i></i><i></i></p>
+          <p class="rvc__t">This is not a drugstore patch</p>
+          <p class="rvc__q">I've tried every thin patch at the pharmacy and they curl up by lunch. This is a real cloth plaster with a thick herb layer: you can see it, you can smell it. It stayed on through a full shift and a full night. Even the box feels like a gift. I ordered the bigger set so my sister could have two.</p>
+          <p class="rvc__by"><span class="rvc__name">Patricia K.</span> <span class="rvc__where">61 · Spokane, Washington</span></p>
+          <p class="rvc__meta"><span class="rvc__ver">Verified buyer</span> <span class="rvc__style">Lower back plaster</span> <span class="rvc__date">Dec 2, 2026</span></p>
+        </div>
+      </li>
+      <li class="rvc"><span class="rev__stamp" aria-hidden="true">Sample</span>
+        <figure class="rvc__ph"><img src="assets/web/photo/sample-rv-4-800.webp" srcset="assets/web/photo/sample-rv-4-480.webp 480w, assets/web/photo/sample-rv-4-800.webp 800w, assets/web/photo/sample-rv-4-1200.webp 1200w" sizes="(min-width: 1280px) 380px, (min-width: 768px) 44vw, 92vw" alt="Sample photo, an AI stand-in for a real customer: a nurse in navy scrubs in a hospital break room, smiling, holding the Norolax box" width="800" height="1000" loading="lazy" decoding="async"><span class="ph__tag ph__tag--sample">Sample photo · replace</span></figure>
+        <div class="rvc__body">
+          <p class="stars" role="img" aria-label="Rated 5 out of 5"><i></i><i></i><i></i><i></i><i></i></p>
+          <p class="rvc__t">Twelve-hour shifts, and I'm not counting the minutes</p>
+          <p class="rvc__q">Nursing is lifting, bending and standing for twelve hours. By hour eight my lower back used to scream. I press one on before my shift and forget it's there. It doesn't show under scrubs, it doesn't peel, and the menthol smell has faded by the time I'm on the floor. There's a box in my locker now.</p>
+          <p class="rvc__by"><span class="rvc__name">Angela R.</span> <span class="rvc__where">45 · Fresno, California</span></p>
+          <p class="rvc__meta"><span class="rvc__ver">Verified buyer</span> <span class="rvc__style">Lower back plaster</span> <span class="rvc__date">Nov 17, 2026</span></p>
+        </div>
+      </li>
+      <li class="rvc rvc--text rvc--quote"><span class="rev__stamp" aria-hidden="true">Sample</span>
+        <div class="rvc__body">
+          <p class="stars" role="img" aria-label="Rated 5 out of 5"><i></i><i></i><i></i><i></i><i></i></p>
+          <p class="rvc__t">Six hours to my daughter's, and I drove it myself</p>
+          <p class="rvc__q">Driving used to be the worst of it. By the second hour I was shifting in my seat every few minutes. I wore one for the whole drive to Los Angeles and back. I'm not saying it's magic, but I got out of that car standing straight, and that hasn't happened in years.</p>
+          <p class="rvc__by"><span class="rvc__name">Carol J.</span> <span class="rvc__where">59 · Sacramento, California</span></p>
+          <p class="rvc__meta"><span class="rvc__ver">Verified buyer</span> <span class="rvc__style">Lower back plaster</span> <span class="rvc__date">Nov 12, 2026</span></p>
+        </div>
+      </li>
+      <li class="rvc"><span class="rev__stamp" aria-hidden="true">Sample</span>
+        <figure class="rvc__ph"><img src="assets/web/photo/sample-rv-5-800.webp" srcset="assets/web/photo/sample-rv-5-480.webp 480w, assets/web/photo/sample-rv-5-800.webp 800w, assets/web/photo/sample-rv-5-1200.webp 1200w" sizes="(min-width: 1280px) 380px, (min-width: 768px) 44vw, 92vw" alt="Sample photo, an AI stand-in for a real customer: a contractor at his pickup tailgate, grinning, holding up one indigo plaster" width="800" height="1000" loading="lazy" decoding="async"><span class="ph__tag ph__tag--sample">Sample photo · replace</span></figure>
+        <div class="rvc__body">
+          <p class="stars" role="img" aria-label="Rated 4 out of 5"><i></i><i></i><i></i><i></i><i></i></p>
+          <p class="rvc__t">Strong smell, but it stays on all day</p>
+          <p class="rvc__q">I hang drywall for a living. The herbal smell is real, my crew noticed it the first morning. But I'll take that over the ache I used to drive home with. It stays put through sweat, which no patch ever did for me. Four stars only because I wish each box held more.</p>
+          <p class="rvc__by"><span class="rvc__name">Mike S.</span> <span class="rvc__where">52 · Boise, Idaho</span></p>
+          <p class="rvc__meta"><span class="rvc__ver">Verified buyer</span> <span class="rvc__style">Lower back plaster</span> <span class="rvc__date">Oct 30, 2026</span></p>
+        </div>
+      </li>
+      <li class="rvc"><span class="rev__stamp" aria-hidden="true">Sample</span>
+        <figure class="rvc__ph"><img src="assets/web/photo/sample-rv-6-800.webp" srcset="assets/web/photo/sample-rv-6-480.webp 480w, assets/web/photo/sample-rv-6-800.webp 800w, assets/web/photo/sample-rv-6-1200.webp 1200w" sizes="(min-width: 1280px) 380px, (min-width: 768px) 44vw, 92vw" alt="Sample photo, an AI stand-in for a real customer: a couple in their sixties walking a coastal trail, smiling" width="800" height="1000" loading="lazy" decoding="async"><span class="ph__tag ph__tag--sample">Sample photo · replace</span></figure>
+        <div class="rvc__body">
+          <p class="stars" role="img" aria-label="Rated 5 out of 5"><i></i><i></i><i></i><i></i><i></i></p>
+          <p class="rvc__t">Our morning walks are back</p>
+          <p class="rvc__q">My knees had made our morning walk shorter every month, until we just stopped going. I started wearing the smaller plaster on my right knee overnight. Three weeks in, Tom and I are back on the coast trail, the full loop, and I'm the one setting the pace. I didn't expect to feel this hopeful about my own legs.</p>
+          <p class="rvc__by"><span class="rvc__name">Barbara H.</span> <span class="rvc__where">67 · Santa Cruz, California</span></p>
+          <p class="rvc__meta"><span class="rvc__ver">Verified buyer</span> <span class="rvc__style">Neck or knee plaster</span> <span class="rvc__date">Nov 9, 2026</span></p>
+        </div>
+      </li>
+      <li class="rvc"><span class="rev__stamp" aria-hidden="true">Sample</span>
+        <figure class="rvc__ph"><img src="assets/web/photo/sample-rv-7-800.webp" srcset="assets/web/photo/sample-rv-7-480.webp 480w, assets/web/photo/sample-rv-7-800.webp 800w, assets/web/photo/sample-rv-7-1200.webp 1200w" sizes="(min-width: 1280px) 380px, (min-width: 768px) 44vw, 92vw" alt="Sample photo, an AI stand-in for a real customer: a woman in a bathroom with her phone, t-shirt lifted a little to show an indigo plaster on her lower back" width="800" height="1000" loading="lazy" decoding="async"><span class="ph__tag ph__tag--sample">Sample photo · replace</span></figure>
+        <div class="rvc__body">
+          <p class="stars" role="img" aria-label="Rated 5 out of 5"><i></i><i></i><i></i><i></i><i></i></p>
+          <p class="rvc__t">My husband finally believes me</p>
+          <p class="rvc__q">Nobody can see a sore back, so nobody believes it. I sit at a desk nine hours a day, and by evening I couldn't sit through dinner. This plaster covers my whole lower back, which the little patches never did. I wear it to work under a sweater. First Friday night out in a year, and I sat through the whole movie.</p>
+          <p class="rvc__by"><span class="rvc__name">Jess T.</span> <span class="rvc__where">44 · Charlotte, North Carolina</span></p>
+          <p class="rvc__meta"><span class="rvc__ver">Verified buyer</span> <span class="rvc__style">Lower back plaster</span> <span class="rvc__date">Dec 5, 2026</span></p>
+        </div>
+      </li>
+      <li class="rvc"><span class="rev__stamp" aria-hidden="true">Sample</span>
+        <figure class="rvc__ph"><img src="assets/web/photo/sample-rv-8-800.webp" srcset="assets/web/photo/sample-rv-8-480.webp 480w, assets/web/photo/sample-rv-8-800.webp 800w, assets/web/photo/sample-rv-8-1200.webp 1200w" sizes="(min-width: 1280px) 380px, (min-width: 768px) 44vw, 92vw" alt="Sample photo, an AI stand-in for a real customer: a man in a cap fishing from a wooden dock at sunrise" width="800" height="1000" loading="lazy" decoding="async"><span class="ph__tag ph__tag--sample">Sample photo · replace</span></figure>
+        <div class="rvc__body">
+          <p class="stars" role="img" aria-label="Rated 5 out of 5"><i></i><i></i><i></i><i></i><i></i></p>
+          <p class="rvc__t">Back on the dock at sunrise</p>
+          <p class="rvc__q">At 71 I had accepted that stiff mornings were just my life now. My daughter sent me a box. I put one on before bed, and the first steps in the morning stopped being the worst part of my day. I'm back on the dock at six with my coffee and my rod. This is my third order.</p>
+          <p class="rvc__by"><span class="rvc__name">Walt P.</span> <span class="rvc__where">71 · Duluth, Minnesota</span></p>
+          <p class="rvc__meta"><span class="rvc__ver">Verified buyer</span> <span class="rvc__style">Lower back plaster</span> <span class="rvc__date">Nov 24, 2026</span></p>
+        </div>
+      </li>
+      </ul>
+      <ul class="rvw__more">
+      <li class="rvc rvc--text"><span class="rev__stamp" aria-hidden="true">Sample</span>
+        <div class="rvc__body">
+          <p class="stars" role="img" aria-label="Rated 4 out of 5"><i></i><i></i><i></i><i></i><i></i></p>
+          <p class="rvc__t">Took a few nights before I noticed</p>
+          <p class="rvc__q">The first night I felt the cool and the warmth, and not much else. By the fourth night I realized I wasn't waking at 3 a.m. to turn over. Four stars because it took a few nights for me. Now I don't go to bed without one.</p>
+          <p class="rvc__by"><span class="rvc__name">Dennis K.</span> <span class="rvc__where">66 · Erie, Pennsylvania</span></p>
+          <p class="rvc__meta"><span class="rvc__ver">Verified buyer</span> <span class="rvc__style">Lower back plaster</span> <span class="rvc__date">Nov 3, 2026</span></p>
+        </div>
+      </li>
+      <li class="rvc rvc--text"><span class="rev__stamp" aria-hidden="true">Sample</span>
+        <div class="rvc__body">
+          <p class="stars" role="img" aria-label="Rated 5 out of 5"><i></i><i></i><i></i><i></i><i></i></p>
+          <p class="rvc__t">My neck at the end of a screen day</p>
+          <p class="rvc__q">I work at a screen all day and by three o'clock my neck and shoulders feel like stone. The smaller plaster fits right across the back of my neck. The cool is instant, then it warms. At the end of the day I feel like myself again, not like someone carrying a sack of bricks.</p>
+          <p class="rvc__by"><span class="rvc__name">Maria G.</span> <span class="rvc__where">52 · San Antonio, Texas</span></p>
+          <p class="rvc__meta"><span class="rvc__ver">Verified buyer</span> <span class="rvc__style">Neck or knee plaster</span> <span class="rvc__date">Dec 1, 2026</span></p>
+        </div>
+      </li>
+      <li class="rvc rvc--text"><span class="rev__stamp" aria-hidden="true">Sample</span>
+        <div class="rvc__body">
+          <p class="stars" role="img" aria-label="Rated 3 out of 5"><i></i><i></i><i></i><i></i><i></i></p>
+          <p class="rvc__t">It works for me, but that smell</p>
+          <p class="rvc__q">It stays on all day and I can feel it on my lower back. But the herbal smell is strong, and my wife is not a fan. It fades by the afternoon. And peel it off slowly: the adhesive means business. Three stars for now.</p>
+          <p class="rvc__by"><span class="rvc__name">Gary L.</span> <span class="rvc__where">63 · Omaha, Nebraska</span></p>
+          <p class="rvc__meta"><span class="rvc__ver">Verified buyer</span> <span class="rvc__style">Lower back plaster</span> <span class="rvc__date">Oct 26, 2026</span></p>
+        </div>
+      </li>
+      </ul>
+      <p class="rvw__empty" hidden>No sample review matches this filter.</p>
+      <p class="revs__note">Sample layout: realistic stand-ins written for the design, with AI stand-in photos stamped SAMPLE. None is a customer and none is ever published. On the store this wall fills with real, verified reviews from the review app, at every star level, with the buyers' own photos.</p>
+    </div></template>
     <template data-toggle="sample"><div class="vids">
       <h3 class="h3 vids__h">In their own words, on video</h3>
       <ul class="vids__list" role="list">
         <li class="vid"><span class="rev__stamp" aria-hidden="true">Sample</span>
-          <div class="vid__frame" role="img" aria-label="Sample video slot: a verified buyer's own video goes here"><span class="vid__play" aria-hidden="true"></span><span class="mono vid__len">[0:45]</span></div>
+          <div class="vid__frame" role="img" aria-label="Sample video slot: a verified buyer's own video goes here"><span class="vid__play" aria-hidden="true"></span><span class="mono vid__len">0:45</span></div>
           <div class="vid__body">
-            <p class="vid__t">[Their first night: where it ached, where they put it, how it felt by morning]</p>
-            <p class="rev__by"><span class="rev__name">[First name, last initial]</span> <span class="rev__where">[Age · City, State]</span></p>
-            <p class="rev__meta"><span class="rev__ver">[Verified buyer · filmed with written consent]</span> <span>[Patch: Lower back]</span></p>
+            <p class="vid__t">My first full night in months, and where I put it</p>
+            <p class="rev__by"><span class="rev__name">Carol T.</span> <span class="rev__where">61 · Tucson, Arizona</span></p>
+            <p class="rev__meta"><span class="rev__ver">Verified buyer · filmed with written consent</span> <span>Lower back plaster</span></p>
           </div>
         </li>
         <li class="vid"><span class="rev__stamp" aria-hidden="true">Sample</span>
-          <div class="vid__frame" role="img" aria-label="Sample video slot: a verified buyer's own video goes here"><span class="vid__play" aria-hidden="true"></span><span class="mono vid__len">[1:10]</span></div>
+          <div class="vid__frame" role="img" aria-label="Sample video slot: a verified buyer's own video goes here"><span class="vid__play" aria-hidden="true"></span><span class="mono vid__len">1:10</span></div>
           <div class="vid__body">
-            <p class="vid__t">[What they had tried before, and how this compared for them]</p>
-            <p class="rev__by"><span class="rev__name">[First name, last initial]</span> <span class="rev__where">[Age · City, State]</span></p>
-            <p class="rev__meta"><span class="rev__ver">[Verified buyer · filmed with written consent]</span> <span>[Patch: Lower back]</span></p>
+            <p class="vid__t">What I tried before, and why this one is different</p>
+            <p class="rev__by"><span class="rev__name">Mike R.</span> <span class="rev__where">54 · Erie, Pennsylvania</span></p>
+            <p class="rev__meta"><span class="rev__ver">Verified buyer · filmed with written consent</span> <span>Lower back plaster</span></p>
           </div>
         </li>
         <li class="vid"><span class="rev__stamp" aria-hidden="true">Sample</span>
-          <div class="vid__frame" role="img" aria-label="Sample video slot: a verified buyer's own video goes here"><span class="vid__play" aria-hidden="true"></span><span class="mono vid__len">[0:50]</span></div>
+          <div class="vid__frame" role="img" aria-label="Sample video slot: a verified buyer's own video goes here"><span class="vid__play" aria-hidden="true"></span><span class="mono vid__len">0:50</span></div>
           <div class="vid__body">
-            <p class="vid__t">[A week of wearing it at work, in their own words]</p>
-            <p class="rev__by"><span class="rev__name">[First name, last initial]</span> <span class="rev__where">[Age · City, State]</span></p>
-            <p class="rev__meta"><span class="rev__ver">[Verified buyer · filmed with written consent]</span> <span>[Patch: Neck or knee]</span></p>
+            <p class="vid__t">A week of wearing it under my uniform</p>
+            <p class="rev__by"><span class="rev__name">Denise W.</span> <span class="rev__where">47 · Columbus, Ohio</span></p>
+            <p class="rev__meta"><span class="rev__ver">Verified buyer · filmed with written consent</span> <span>Neck or knee plaster</span></p>
           </div>
         </li>
       </ul>
     </div></template>
     <ul class="revs" id="reviews-list">
       <!-- Real reviews only, rendered by the review app (Judge.me, Okendo) or from a verified export. Never sample text. -->
-      <template data-toggle="sample">
-      <li class="rev"><span class="rev__stamp" aria-hidden="true">Sample</span>
-        <figure class="rev__ph"><img src="assets/web/photo/nx-use-peel-480.webp" srcset="assets/web/photo/nx-use-peel-480.webp 480w, assets/web/photo/nx-use-peel-800.webp 800w" sizes="(min-width: 1024px) 360px, (min-width: 768px) 45vw, 88vw" alt="Sample photo slot: the buyer's own photo goes here" width="480" height="480" loading="lazy" decoding="async"><figcaption class="ph__tag ph__tag--sample">Sample photo</figcaption></figure>
-        <div class="rev__body">
-          <p class="rev__stars" aria-label="[rating] out of 5"><span aria-hidden="true">★★★★★</span> <span class="rev__rating">[rating]</span></p>
-          <p class="rev__t">[Their headline, in their own words]</p>
-          <p class="rev__q">[What the first night was like: where it ached, where they put it, how long they wore it.]</p>
-          <p class="rev__by"><span class="rev__name">[First name, last initial]</span> <span class="rev__where">[City, State]</span></p>
-          <p class="rev__meta"><span class="rev__ver">[Verified buyer]</span> <span>[Patch: Lower back]</span> <span>[Date]</span></p>
-        </div>
-      </li>
-      <li class="rev"><span class="rev__stamp" aria-hidden="true">Sample</span>
-        <figure class="rev__ph"><img src="assets/web/photo/nx-bundle-2-480.webp" srcset="assets/web/photo/nx-bundle-2-480.webp 480w, assets/web/photo/nx-bundle-2-800.webp 800w" sizes="(min-width: 1024px) 360px, (min-width: 768px) 45vw, 88vw" alt="Sample photo slot: the buyer's own photo goes here" width="480" height="480" loading="lazy" decoding="async"><figcaption class="ph__tag ph__tag--sample">Sample photo</figcaption></figure>
-        <div class="rev__body">
-          <p class="rev__stars" aria-label="[rating] out of 5"><span aria-hidden="true">★★★★★</span> <span class="rev__rating">[rating]</span></p>
-          <p class="rev__t">[Why they came back for the second box]</p>
-          <p class="rev__q">[What made them order again, and who the free box went to.]</p>
-          <p class="rev__by"><span class="rev__name">[First name, last initial]</span> <span class="rev__where">[City, State]</span></p>
-          <p class="rev__meta"><span class="rev__ver">[Verified buyer]</span> <span>[Patch: Lower back]</span> <span>[Date]</span></p>
-        </div>
-      </li>
-      <li class="rev"><span class="rev__stamp" aria-hidden="true">Sample</span>
-        <figure class="rev__ph"><img src="assets/web/photo/nx-macro-layer-480.webp" srcset="assets/web/photo/nx-macro-layer-480.webp 480w, assets/web/photo/nx-macro-layer-800.webp 800w" sizes="(min-width: 1024px) 360px, (min-width: 768px) 45vw, 88vw" alt="Sample photo slot: the buyer's own photo goes here" width="480" height="480" loading="lazy" decoding="async"><figcaption class="ph__tag ph__tag--sample">Sample photo</figcaption></figure>
-        <div class="rev__body">
-          <p class="rev__stars" aria-label="[rating] out of 5"><span aria-hidden="true">★★★★★</span> <span class="rev__rating">[rating]</span></p>
-          <p class="rev__t">[How the cool, then warm felt]</p>
-          <p class="rev__q">[The feel on the skin over the day, and whether it stayed on through work and sleep.]</p>
-          <p class="rev__by"><span class="rev__name">[First name, last initial]</span> <span class="rev__where">[City, State]</span></p>
-          <p class="rev__meta"><span class="rev__ver">[Verified buyer]</span> <span>[Patch: Neck or knee]</span> <span>[Date]</span></p>
-        </div>
-      </li>
-      <li class="rev"><span class="rev__stamp" aria-hidden="true">Sample</span>
-        <figure class="rev__ph"><img src="assets/web/photo/nx-box-trio-480.webp" srcset="assets/web/photo/nx-box-trio-480.webp 480w, assets/web/photo/nx-box-trio-800.webp 800w" sizes="(min-width: 1024px) 360px, (min-width: 768px) 45vw, 88vw" alt="Sample photo slot: the buyer's own photo goes here" width="480" height="480" loading="lazy" decoding="async"><figcaption class="ph__tag ph__tag--sample">Sample photo</figcaption></figure>
-        <div class="rev__body">
-          <p class="rev__stars" aria-label="[rating] out of 5"><span aria-hidden="true">★★★★★</span> <span class="rev__rating">[rating]</span></p>
-          <p class="rev__t">[Their headline, translated word for word]</p>
-          <p class="rev__q">[The buyer’s own words, translated in full, nothing left out.]</p>
-          <p class="rev__src">Translated from Chinese · [platform, shop and date] · the same formula, sold in China as [Chinese product name]</p><p class="rev__by"><span class="rev__name">[First name, last initial]</span> <span class="rev__where">[City, State]</span></p>
-          <p class="rev__meta"><span class="rev__ver">[Verified buyer]</span> <span>[Patch: Lower back]</span> <span>[Date]</span></p>
-        </div>
-      </li>
-      <li class="rev"><span class="rev__stamp" aria-hidden="true">Sample</span>
-        <figure class="rev__ph"><img src="assets/web/photo/nx-still-duo-480.webp" srcset="assets/web/photo/nx-still-duo-480.webp 480w, assets/web/photo/nx-still-duo-800.webp 800w" sizes="(min-width: 1024px) 360px, (min-width: 768px) 45vw, 88vw" alt="Sample photo slot: the buyer's own photo goes here" width="480" height="480" loading="lazy" decoding="async"><figcaption class="ph__tag ph__tag--sample">Sample photo</figcaption></figure>
-        <div class="rev__body">
-          <p class="rev__stars" aria-label="[rating] out of 5"><span aria-hidden="true">★★★★★</span> <span class="rev__rating">[rating]</span></p>
-          <p class="rev__t">[What they tried before]</p>
-          <p class="rev__q">[The pills, pads or creams they had used, in their words, and how this compared for them.]</p>
-          <p class="rev__by"><span class="rev__name">[First name, last initial]</span> <span class="rev__where">[City, State]</span></p>
-          <p class="rev__meta"><span class="rev__ver">[Verified buyer]</span> <span>[Patch: Lower back]</span> <span>[Date]</span></p>
-        </div>
-      </li>
-      <li class="rev"><span class="rev__stamp" aria-hidden="true">Sample</span>
-        <figure class="rev__ph"><img src="assets/web/photo/nx-herbs-flatlay-480.webp" srcset="assets/web/photo/nx-herbs-flatlay-480.webp 480w, assets/web/photo/nx-herbs-flatlay-800.webp 800w" sizes="(min-width: 1024px) 360px, (min-width: 768px) 45vw, 88vw" alt="Sample photo slot: the buyer's own photo goes here" width="480" height="480" loading="lazy" decoding="async"><figcaption class="ph__tag ph__tag--sample">Sample photo</figcaption></figure>
-        <div class="rev__body">
-          <p class="rev__stars" aria-label="[rating] out of 5"><span aria-hidden="true">★★★★★</span> <span class="rev__rating">[rating]</span></p>
-          <p class="rev__t">[What they noticed about the herbs]</p>
-          <p class="rev__q">[The smell, the box, the leaflet: whatever they chose to write about.]</p>
-          <p class="rev__by"><span class="rev__name">[First name, last initial]</span> <span class="rev__where">[City, State]</span></p>
-          <p class="rev__meta"><span class="rev__ver">[Verified buyer]</span> <span>[Patch: Neck or knee]</span> <span>[Date]</span></p>
-        </div>
-      </li>
-      </template>
     </ul>
   </div>
 </section>

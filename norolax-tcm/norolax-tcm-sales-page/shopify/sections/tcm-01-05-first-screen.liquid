@@ -14,6 +14,8 @@
   assign tcm_free_max = 0
   assign tcm_dv_was = ''
   assign tcm_dv_save = ''
+  assign tcm_dv_pct = ''
+  assign tcm_first_deal = ''
   for v in product.variants
     if product.options.size > 1 and v.option1 != tcm_dv.option1
       continue
@@ -28,6 +30,7 @@
       if b > 1 and single > v.price
         assign tcm_dv_was = single | money_without_trailing_zeros
         assign tcm_dv_save = single | minus: v.price | money_without_trailing_zeros
+        assign tcm_dv_pct = single | minus: v.price | times: 100.0 | divided_by: single | round | append: '%'
       endif
     endif
     assign f = v.metafields.norolax.free_boxes.value | default: 0
@@ -41,6 +44,9 @@
       endif
       assign dd = d | split: ',' | first
       assign tcm_free_line = tcm_free_line | append: tcm_words[f] | append: ' with ' | append: dd
+      if tcm_first_deal == ''
+        assign tcm_first_deal = d
+      endif
     endif
   endfor
   if tcm_free_line != ''
@@ -65,7 +71,8 @@
       {%- render 'tcm-gallery', product: product, section: section -%}
     </div>
 <div class="atf__head" data-section="02-headline" id="headline">
-<p class="persona">{{ section.settings.t_6ae4515 }}</p>
+      {% if tcm_preview %}<p class="rating">{{ section.settings.t_434377d }}</p>{% endif %}
+      <p class="persona">{{ section.settings.t_6ae4515 }}</p>
 <p class="eyebrow">{{ section.settings.t_c9a008c }}</p>
 <h1 class="h1">{{ section.settings.t_cbb2db9 }}</h1>
 </div>
@@ -86,23 +93,34 @@
 <form action="{{ routes.cart_add_url }}" class="buy__form" id="buy-form" method="post" novalidate=""><input name="id" type="hidden" value="{{ tcm_dv.id }}"/>
         {%- if product.options.size > 1 -%}
         <fieldset class="styles" id="styles-5">
-<legend class="mono buy__legend">{{ section.settings.t_57c8517 }}</legend>
+<legend class="mono buy__legend">{{ section.settings.t_9effa90 }}</legend>
 <div class="styles__row">
           {%- render 'tcm-styles', product: product, name: tcm_style_name, default_variant: tcm_dv -%}
           </div>
 </fieldset>
         {%- endif -%}
         <fieldset class="packs" id="packs-5">
-<legend class="mono buy__legend">{{ section.settings.t_206bae9 }}</legend>
+<legend class="mono buy__legend">{{ section.settings.t_73e8652 }}</legend>
 <div class="packs__row">
           {%- render 'tcm-packs', product: product, name: tcm_pack_name, default_variant: tcm_dv -%}
           </div>
 </fieldset>
-<button class="mf-btn buy__atc" data-cta="primary" id="atc" type="submit">{{ section.settings.t_f0b4ba1 }} <span data-bind="price">{{ tcm_dv.price | money_without_trailing_zeros }}</span></button>
+        {% if section.settings.show_welcome_kit or tcm_preview %}<div aria-labelledby="kit-5-h" class="kit" id="kit-5" role="group">
+<p class="kit__h" id="kit-5-h">{{ section.settings.t_2975385 }}</p>
+<ul class="kit__row">{%- render 'tcm-gifts', section: section -%}</ul>
+<p aria-live="polite" class="kit__sum" data-kit-sum="">{{ section.settings.t_059c608 }}</p>
+</div>{% endif %}
+        <button class="mf-btn buy__atc" data-cta="primary" id="atc" type="submit">{{ section.settings.t_0fa3085 }} <span data-bind="price">{{ tcm_dv.price | money_without_trailing_zeros }}</span></button>
 <p aria-live="polite" class="buy__note" id="buy-note" role="status"></p>
+<ul class="buy__checks">
+          {% if section.settings.show_welcome_kit or tcm_preview %}<li data-kit-check="">{{ section.settings.t_5d730b7 }}</li>{% endif %}
+          {% if tcm_free_line != blank %}<li data-pct-row=""><span><b>{{ section.settings.t_efc007a }} <span data-bind="pct">{{ tcm_dv_pct }}</span></b> {{ section.settings.t_2f3799c }}</span></li>{% endif %}
+          <li>{{ section.settings.t_96ecbb8 }}</li>
+<li>{{ section.settings.t_caff5a9 }}</li>
+</ul>
 <div class="buy__foot">
-<p class="buy__under">{% if section.settings.show_cutoff %}<span>{{ section.settings.opt_urgency_cutoff_line }}</span><span aria-hidden="true"> · </span>{% endif %}<span>{{ section.settings.t_75e14dc }}</span></p>
-<div aria-label="Payment methods" class="buy__pay" role="group">{%- for type in shop.enabled_payment_types -%}{{ type | payment_type_svg_tag: class: 'pay__i' }}{%- endfor -%}</div>
+        {% if section.settings.show_cutoff %}<p class="buy__under">{{ section.settings.opt_urgency_cutoff_line }}</p>{% endif %}
+        <div aria-label="Payment methods" class="buy__pay" role="group">{%- for type in shop.enabled_payment_types -%}{{ type | payment_type_svg_tag: class: 'pay__i' }}{%- endfor -%}</div>
 </div>
 <ul aria-label="Why it is safe to order" class="trust">
 <li><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"></path><path d="M8.5 12.2l2.4 2.4 4.6-5"></path></svg><span>{{ section.settings.t_d53c3c7 }}</span></li>
@@ -193,7 +211,7 @@
    "type": "textarea",
    "id": "gallery_alt_7",
    "label": "Alt text: slide, the offer",
-   "default": "THE OFFER Stock up for the bad weeks. Buy 1, get 1 free 2 book boxes, 20 plasters $39 as single boxes $78 Buy 3, get 2 free 5 book boxes, 50 plasters $117 as single boxes $195 Free US shipping on every offer The 90-Night Promise",
+   "default": "THE OFFER Stock up for the bad weeks. Buy 1, Get 1 Free 2 book boxes, 20 plasters $39 as single boxes $78 Buy 2, Get 2 Free 4 book boxes, 40 plasters $78 as single boxes $156 Buy 3, Get 3 Free 6 book boxes, 60 plasters $117 as single boxes $234 Free US shipping on every offer The 90-Night Promise",
    "info": "Every word on the slide. Its prices are in the picture: it shows only while the product sells these packs at these prices (metafields norolax.boxes, norolax.deal). New prices: npm run slides."
   },
   {
@@ -253,6 +271,12 @@
   },
   {
    "type": "checkbox",
+   "id": "show_welcome_kit",
+   "label": "Show: welcome kit (real only)",
+   "default": false
+  },
+  {
+   "type": "checkbox",
    "id": "show_cutoff",
    "label": "Show the shipping cutoff (only if true)",
    "default": false
@@ -266,6 +290,12 @@
   {
    "type": "header",
    "content": "Copy (docs/03, word for word)"
+  },
+  {
+   "type": "html",
+   "id": "t_434377d",
+   "label": "★★★★★Rated 4.8 out of 5 · 1,284 reviewsSample",
+   "default": "<span aria-hidden=\"true\" class=\"rating__stars\">★★★★★</span><span class=\"rating__txt\"><span class=\"vh\">Rated </span><b>4.8</b><span class=\"vh\"> out of 5</span><span aria-hidden=\"true\"> · </span>1,284 reviews</span><span class=\"rating__tag\">Sample</span>"
   },
   {
    "type": "text",
@@ -305,27 +335,63 @@
   },
   {
    "type": "text",
-   "id": "t_57c8517",
-   "label": "CHOOSE YOUR PATCH",
-   "default": "CHOOSE YOUR PATCH"
+   "id": "t_9effa90",
+   "label": "CHOOSE YOUR PLASTER",
+   "default": "CHOOSE YOUR PLASTER"
   },
   {
    "type": "text",
-   "id": "t_206bae9",
-   "label": "CHOOSE YOUR OFFER",
-   "default": "CHOOSE YOUR OFFER"
+   "id": "t_73e8652",
+   "label": "CHOOSE YOUR WELCOME OFFER",
+   "default": "CHOOSE YOUR WELCOME OFFER"
+  },
+  {
+   "type": "html",
+   "id": "t_2975385",
+   "label": "YOUR FREE WELCOME KITWorth up to",
+   "default": "<span class=\"mono kit__k\">YOUR FREE WELCOME KIT</span><span class=\"kit__worth\">Worth up to <b data-kit-worth=\"\"></b></span>"
   },
   {
    "type": "text",
-   "id": "t_f0b4ba1",
-   "label": "Add to cart ·",
-   "default": "Add to cart ·"
+   "id": "t_059c608",
+   "label": "With this offer:",
+   "default": "With this offer:"
   },
   {
    "type": "text",
-   "id": "t_75e14dc",
+   "id": "t_0fa3085",
+   "label": "Claim my offer ·",
+   "default": "Claim my offer ·"
+  },
+  {
+   "type": "html",
+   "id": "t_5d730b7",
+   "label": "Free Welcome Kit:",
+   "default": "<span><b>Free Welcome Kit:</b> <span data-kit-now=\"\"></span></span>"
+  },
+  {
+   "type": "text",
+   "id": "t_efc007a",
+   "label": "Save",
+   "default": "Save"
+  },
+  {
+   "type": "text",
+   "id": "t_2f3799c",
+   "label": "vs single boxes",
+   "default": "vs single boxes"
+  },
+  {
+   "type": "html",
+   "id": "t_96ecbb8",
+   "label": "The 90-Night Promise: 90 nights on your own back, or…",
+   "default": "<span><b>The 90-Night Promise:</b> 90 nights on your own back, or your money back</span>"
+  },
+  {
+   "type": "html",
+   "id": "t_caff5a9",
    "label": "Free US shipping on every offer",
-   "default": "Free US shipping on every offer"
+   "default": "<span>Free US shipping on every offer</span>"
   },
   {
    "type": "text",
@@ -368,6 +434,61 @@
      "id": "b002",
      "label": "not through your stomach",
      "default": "not through your stomach"
+    }
+   ]
+  },
+  {
+   "type": "gift",
+   "name": "Welcome Kit gift",
+   "settings": [
+    {
+     "type": "text",
+     "id": "name",
+     "label": "Gift name",
+     "info": "Empty: the gift is not shown."
+    },
+    {
+     "type": "text",
+     "id": "short",
+     "label": "Short name (the chip on the pack cards)"
+    },
+    {
+     "type": "text",
+     "id": "value",
+     "label": "Worth (struck price), for example $19 or $25+",
+     "info": "The price Norolax really sells this gift at on its own (FTC 16 CFR 233). $25+ means worth at least $25."
+    },
+    {
+     "type": "number",
+     "id": "unlock",
+     "label": "Free from this many book boxes",
+     "default": 2,
+     "info": "The gift comes free with every pack of at least this many boxes (2, 4 or 6)."
+    },
+    {
+     "type": "image_picker",
+     "id": "image",
+     "label": "Photo of the gift (square)"
+    },
+    {
+     "type": "text",
+     "id": "img_asset",
+     "label": "Picture file without a photo (theme asset)",
+     "default": "tcm-photo-gift-guide",
+     "info": "The theme picture used until a photo is chosen: name without -240.webp."
+    },
+    {
+     "type": "text",
+     "id": "alt",
+     "label": "Picture description (alt text)",
+     "default": ""
+    },
+    {
+     "type": "text",
+     "id": "tag",
+     "label": "Picture label",
+     "default": "Illustration",
+     "info": "Illustration until it is a real photo of the real gift; then leave it empty."
     }
    ]
   }

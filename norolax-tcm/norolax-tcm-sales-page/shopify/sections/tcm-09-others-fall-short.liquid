@@ -14,6 +14,8 @@
   assign tcm_free_max = 0
   assign tcm_dv_was = ''
   assign tcm_dv_save = ''
+  assign tcm_dv_pct = ''
+  assign tcm_first_deal = ''
   for v in product.variants
     if product.options.size > 1 and v.option1 != tcm_dv.option1
       continue
@@ -28,6 +30,7 @@
       if b > 1 and single > v.price
         assign tcm_dv_was = single | money_without_trailing_zeros
         assign tcm_dv_save = single | minus: v.price | money_without_trailing_zeros
+        assign tcm_dv_pct = single | minus: v.price | times: 100.0 | divided_by: single | round | append: '%'
       endif
     endif
     assign f = v.metafields.norolax.free_boxes.value | default: 0
@@ -41,6 +44,9 @@
       endif
       assign dd = d | split: ',' | first
       assign tcm_free_line = tcm_free_line | append: tcm_words[f] | append: ' with ' | append: dd
+      if tcm_first_deal == ''
+        assign tcm_first_deal = d
+      endif
     endif
   endfor
   if tcm_free_line != ''
@@ -51,9 +57,53 @@
 <section class="band others" data-section="09-others-fall-short" id="others">
 <div class="wrap">
 <div class="others__head">
-<p class="eyebrow">{{ section.settings.t_bb81235 }}</p>
-<h2 class="h2">{{ section.settings.t_0011fa4 }}</h2>
+<p class="eyebrow">{{ section.settings.t_58ae46e }}</p>
+<h2 class="h2">{{ section.settings.t_09a7341 }}</h2>
+<p class="lede">{{ section.settings.t_714c76b }}</p>
 </div>
+<div class="xs">
+<figure class="xs__card xs__card--thin">
+<p class="mono xs__k">{{ section.settings.t_12e4a9d }}</p>
+<div aria-label="Cross-section of a thin drugstore patch: a backing film, a thin gel with one or two actives, and a liner" class="xs__draw" role="img">
+<div class="xs__stack"><span class="xs__l xs__l--film"></span><span class="xs__l xs__l--gel"></span><span class="xs__l xs__l--liner"></span></div>
+</div>
+<ul aria-hidden="true" class="xs__key">
+<li>{{ section.settings.t_37b0a84 }}</li>
+<li>{{ section.settings.t_30ba7cd }}</li>
+<li>{{ section.settings.t_38cbf5f }}</li>
+</ul>
+<ul class="xs__facts">
+{%- for block in section.blocks -%}{%- if block.type == 'xs-li' %}<li {{ block.shopify_attributes }}><b>{{ block.settings.b001 }}</b><span>{{ block.settings.b002 }}</span></li>
+{% endif -%}{%- endfor -%}
+
+
+
+</ul>
+<figcaption class="xs__cap">{{ section.settings.t_2debb37 }}</figcaption>
+</figure>
+<figure class="xs__card xs__card--gy">
+<p class="mono xs__k"><img alt="" height="22" loading="lazy" src="{{ 'tcm-logo-norolax-seal.svg' | asset_url }}" width="22"/><span>{{ section.settings.t_be9e559 }} <span lang="zh-Hans">膏药</span> {{ section.settings.t_4a1eb73 }}</span></p>
+<div aria-label="Cross-section of a Norolax gāoyào: indigo flower cloth, the thick herb layer of eleven botanicals, and a liner" class="xs__draw" role="img">
+<div class="xs__stack"><span class="xs__l xs__l--cloth"></span><span class="xs__l xs__l--herb"><img alt="" class="xs__tex" decoding="async" height="360" loading="lazy" src="{{ 'tcm-photo-nx-macro-layer-480.webp' | asset_url }}" width="480"/></span><span class="xs__l xs__l--liner"></span></div>
+</div>
+<ul aria-hidden="true" class="xs__key">
+<li>{{ section.settings.t_b22b7d0 }}</li>
+<li><i class="xs__sw xs__l--herb"><img alt="" class="xs__tex" decoding="async" height="360" loading="lazy" src="{{ 'tcm-photo-nx-macro-layer-480.webp' | asset_url }}" width="480"/></i>{{ section.settings.t_d8512de }}</li>
+<li>{{ section.settings.t_d1ebd99 }}</li>
+</ul>
+<p class="mono xs__in">{{ section.settings.t_c1c242e }}</p>
+<ul class="xs__facts">
+{%- for block in section.blocks -%}{%- if block.type == 'xs-li-2' %}<li {{ block.shopify_attributes }}><b>{{ block.settings.b001 }}</b><span>{{ block.settings.b002 }}</span></li>
+{% endif -%}{%- endfor -%}
+
+
+
+
+</ul>
+<figcaption class="xs__cap">{{ section.settings.t_2debb37_2 }}</figcaption>
+</figure>
+</div>
+<h3 class="h3 tried__h">{{ section.settings.t_891bedd }}</h3>
 <ul class="tried">
 {%- for block in section.blocks -%}{%- if block.type == 'tried-card' %}<li class="tried__card" {{ block.shopify_attributes }}><img alt="{{ block.settings.a_alt | escape }}" decoding="async" height="480" loading="lazy" sizes="(min-width: 1024px) 220px, 50vw" src="{% if block.settings.image %}{{ block.settings.image | image_url: width: 640 }}{% else %}{{ block.settings.img_asset | asset_url }}{% endif %}" width="480"/><h3>{{ block.settings.b001 }}</h3><span class="mono tried__tag">{{ block.settings.b002 }}</span></li>
 {% endif -%}{%- endfor -%}
@@ -65,13 +115,14 @@
 <h3 class="h3 cmp__h">{{ section.settings.t_cd02bc5 }}</h3>
 <div aria-label="Comparison table, scrolls sideways on small screens" class="cmpwrap" role="region" tabindex="0">
 <table class="cmp">
-<thead><tr><th scope="col">{{ section.settings.t_83a6b00 }}</th><th class="us" scope="col"><img alt="" height="28" loading="lazy" src="{{ 'tcm-logo-norolax-seal.svg' | asset_url }}" width="28"/>{{ section.settings.t_dc0e3eb }}</th><th scope="col">{{ section.settings.t_40a1e71 }}</th><th scope="col">{{ section.settings.t_97aef45 }}</th><th scope="col">{{ section.settings.t_a767b81 }}</th></tr></thead>
+<thead><tr><th scope="col">{{ section.settings.t_83a6b00 }}</th><th class="us" scope="col"><img alt="" height="28" loading="lazy" src="{{ 'tcm-logo-norolax-seal.svg' | asset_url }}" width="28"/>{{ section.settings.t_48c750f }}</th><th scope="col">{{ section.settings.t_40a1e71 }}</th><th scope="col">{{ section.settings.t_97aef45 }}</th><th scope="col">{{ section.settings.t_a767b81 }}</th></tr></thead>
 <tbody>
+<tr><th scope="row">{{ section.settings.t_fe2cf1a }}</th><td class="us yes">{{ section.settings.t_2cd95f0 }}</td><td class="na">{{ section.settings.t_36223ae }}</td><td class="no">{{ section.settings.t_cf337b6 }}</td><td class="na">{{ section.settings.t_4f6469c }}</td></tr>
+<tr><th scope="row">{{ section.settings.t_f11e5ba }}</th><td class="us yes">{{ section.settings.t_d04529d }}</td><td class="na">{{ section.settings.t_19b42a5 }}</td><td class="no">{{ section.settings.t_f8ddf40 }}</td><td class="na">{{ section.settings.t_03c139d }}</td></tr>
 <tr><th scope="row">{{ section.settings.t_3381466 }}</th><td class="us yes">{{ section.settings.t_5397e05 }}</td><td class="no">{{ section.settings.t_816c52f }}</td><td class="yes">{{ section.settings.t_5397e05_2 }}</td><td class="yes">{{ section.settings.t_5397e05_3 }}</td></tr>
 <tr><th scope="row">{{ section.settings.t_f84f37f }}</th><td class="us yes">{{ section.settings.t_5397e05_4 }}</td><td class="yes">{{ section.settings.t_5397e05_5 }}</td><td class="no">{{ section.settings.t_816c52f_2 }}</td><td class="yes">{{ section.settings.t_5397e05_6 }}</td></tr>
-<tr><th scope="row">{{ section.settings.t_ed113f8 }}</th><td class="us yes">{{ section.settings.t_d04529d }}</td><td class="na">{{ section.settings.t_67c4d05 }}</td><td class="no">{{ section.settings.t_816c52f_3 }}</td><td class="na">{{ section.settings.t_940a179 }}</td></tr>
-<tr><th scope="row">{{ section.settings.t_321381b }}</th><td class="us yes">{{ section.settings.t_d7e9dc2 }}</td><td class="na">{{ section.settings.t_67c4d05_2 }}</td><td class="na">{{ section.settings.t_940a179_2 }}</td><td class="no">{{ section.settings.t_c3dbbe1 }}</td></tr>
-<tr><th scope="row">{{ section.settings.t_187e663 }}</th><td class="us yes">{{ section.settings.t_2cd95f0 }}</td><td class="na">{{ section.settings.t_36223ae }}</td><td class="no">{{ section.settings.t_6eef664 }}</td><td class="na">{{ section.settings.t_940a179_3 }}</td></tr>
+<tr><th scope="row">{{ section.settings.t_ed113f8 }}</th><td class="us yes">{{ section.settings.t_9d0343e }}</td><td class="na">{{ section.settings.t_67c4d05 }}</td><td class="no">{{ section.settings.t_816c52f_3 }}</td><td class="yes">{{ section.settings.t_5397e05_7 }}</td></tr>
+<tr><th scope="row">{{ section.settings.t_321381b }}</th><td class="us yes">{{ section.settings.t_d7e9dc2 }}</td><td class="na">{{ section.settings.t_67c4d05_2 }}</td><td class="na">{{ section.settings.t_940a179 }}</td><td class="no">{{ section.settings.t_c3dbbe1 }}</td></tr>
 <tr><th scope="row">{{ section.settings.t_bf50797 }}</th><td class="us yes">{{ section.settings.t_fbe4dff }}</td><td class="no">{{ section.settings.t_816c52f_4 }}</td><td class="no">{{ section.settings.t_816c52f_5 }}</td><td class="no">{{ section.settings.t_816c52f_6 }}</td></tr>
 </tbody>
 </table>
@@ -90,16 +141,100 @@
    "content": "Copy (docs/03, word for word)"
   },
   {
-   "type": "text",
-   "id": "t_bb81235",
-   "label": "WHY OTHER SOLUTIONS FALL SHORT",
-   "default": "WHY OTHER SOLUTIONS FALL SHORT"
+   "type": "html",
+   "id": "t_58ae46e",
+   "label": "WHY OTHER SOLUTIONS FALL SHORT · 膏药 NOT A PATCH",
+   "default": "WHY OTHER SOLUTIONS FALL SHORT · <span lang=\"zh-Hans\">膏药</span> NOT A PATCH"
   },
   {
    "type": "inline_richtext",
-   "id": "t_0011fa4",
-   "label": "Everything you tried was aimed somewhere else.",
-   "default": "Everything you tried was aimed <em>somewhere else.</em>"
+   "id": "t_09a7341",
+   "label": "Why settle for a thin film when the masters used ele…",
+   "default": "Why settle for a thin film when the masters used <em>eleven herbs?</em>"
+  },
+  {
+   "type": "text",
+   "id": "t_714c76b",
+   "label": "From across the room, a gāoyào and a drugstore patch…",
+   "default": "From across the room, a gāoyào and a drugstore patch look alike. Peel them open and they are not the same thing at all."
+  },
+  {
+   "type": "text",
+   "id": "t_12e4a9d",
+   "label": "A THIN DRUGSTORE PATCH",
+   "default": "A THIN DRUGSTORE PATCH"
+  },
+  {
+   "type": "html",
+   "id": "t_37b0a84",
+   "label": "Backing film",
+   "default": "<i class=\"xs__sw xs__l--film\"></i>Backing film"
+  },
+  {
+   "type": "html",
+   "id": "t_30ba7cd",
+   "label": "A thin gel, one or two actives",
+   "default": "<i class=\"xs__sw xs__l--gel\"></i>A thin gel, one or two actives"
+  },
+  {
+   "type": "html",
+   "id": "t_38cbf5f",
+   "label": "Liner",
+   "default": "<i class=\"xs__sw xs__l--liner\"></i>Liner"
+  },
+  {
+   "type": "text",
+   "id": "t_2debb37",
+   "label": "Illustration, not to scale.",
+   "default": "Illustration, not to scale."
+  },
+  {
+   "type": "text",
+   "id": "t_be9e559",
+   "label": "NOROLAX",
+   "default": "NOROLAX"
+  },
+  {
+   "type": "text",
+   "id": "t_4a1eb73",
+   "label": "· THE 24-HOUR HERB LAYER",
+   "default": "· THE 24-HOUR HERB LAYER"
+  },
+  {
+   "type": "html",
+   "id": "t_b22b7d0",
+   "label": "Indigo flower cloth",
+   "default": "<i class=\"xs__sw xs__l--cloth\"></i>Indigo flower cloth"
+  },
+  {
+   "type": "text",
+   "id": "t_d8512de",
+   "label": "The herb layer: eleven botanicals",
+   "default": "The herb layer: eleven botanicals"
+  },
+  {
+   "type": "html",
+   "id": "t_d1ebd99",
+   "label": "Liner, peel and discard",
+   "default": "<i class=\"xs__sw xs__l--liner\"></i>Liner, peel and discard"
+  },
+  {
+   "type": "text",
+   "id": "t_c1c242e",
+   "label": "INSIDE ONE PLASTER",
+   "default": "INSIDE ONE PLASTER"
+  },
+  {
+   "type": "text",
+   "id": "t_2debb37_2",
+   "label": "Illustration, not to scale.",
+   "default": "Illustration, not to scale."
+  },
+  {
+   "type": "inline_richtext",
+   "id": "t_891bedd",
+   "label": "Everything else you tried was aimed somewhere else.",
+   "default": "Everything else you tried was aimed <em>somewhere else.</em>"
   },
   {
    "type": "text",
@@ -115,9 +250,9 @@
   },
   {
    "type": "text",
-   "id": "t_dc0e3eb",
-   "label": "Norolax",
-   "default": "Norolax"
+   "id": "t_48c750f",
+   "label": "Norolax gāoyào",
+   "default": "Norolax gāoyào"
   },
   {
    "type": "text",
@@ -136,6 +271,66 @@
    "id": "t_a767b81",
    "label": "Drugstore patch",
    "default": "Drugstore patch"
+  },
+  {
+   "type": "text",
+   "id": "t_fe2cf1a",
+   "label": "What is in it",
+   "default": "What is in it"
+  },
+  {
+   "type": "text",
+   "id": "t_2cd95f0",
+   "label": "Eleven botanicals",
+   "default": "Eleven botanicals"
+  },
+  {
+   "type": "text",
+   "id": "t_36223ae",
+   "label": "One drug",
+   "default": "One drug"
+  },
+  {
+   "type": "text",
+   "id": "t_cf337b6",
+   "label": "Nothing, just heat",
+   "default": "Nothing, just heat"
+  },
+  {
+   "type": "text",
+   "id": "t_4f6469c",
+   "label": "One or two actives",
+   "default": "One or two actives"
+  },
+  {
+   "type": "text",
+   "id": "t_f11e5ba",
+   "label": "How long one lasts",
+   "default": "How long one lasts"
+  },
+  {
+   "type": "text",
+   "id": "t_d04529d",
+   "label": "Up to 24 hours",
+   "default": "Up to 24 hours"
+  },
+  {
+   "type": "text",
+   "id": "t_19b42a5",
+   "label": "Until it wears off",
+   "default": "Until it wears off"
+  },
+  {
+   "type": "text",
+   "id": "t_f8ddf40",
+   "label": "Until you unplug it",
+   "default": "Until you unplug it"
+  },
+  {
+   "type": "text",
+   "id": "t_03c139d",
+   "label": "8 to 12 hours, typically",
+   "default": "8 to 12 hours, typically"
   },
   {
    "type": "text",
@@ -205,9 +400,9 @@
   },
   {
    "type": "text",
-   "id": "t_d04529d",
-   "label": "Up to 24 hours",
-   "default": "Up to 24 hours"
+   "id": "t_9d0343e",
+   "label": "Day and night",
+   "default": "Day and night"
   },
   {
    "type": "text",
@@ -223,9 +418,9 @@
   },
   {
    "type": "text",
-   "id": "t_940a179",
-   "label": "Varies",
-   "default": "Varies"
+   "id": "t_5397e05_7",
+   "label": "Yes",
+   "default": "Yes"
   },
   {
    "type": "text",
@@ -247,7 +442,7 @@
   },
   {
    "type": "text",
-   "id": "t_940a179_2",
+   "id": "t_940a179",
    "label": "Varies",
    "default": "Varies"
   },
@@ -256,36 +451,6 @@
    "id": "t_c3dbbe1",
    "label": "Often smaller",
    "default": "Often smaller"
-  },
-  {
-   "type": "text",
-   "id": "t_187e663",
-   "label": "Ingredients you can name",
-   "default": "Ingredients you can name"
-  },
-  {
-   "type": "text",
-   "id": "t_2cd95f0",
-   "label": "Eleven botanicals",
-   "default": "Eleven botanicals"
-  },
-  {
-   "type": "text",
-   "id": "t_36223ae",
-   "label": "One drug",
-   "default": "One drug"
-  },
-  {
-   "type": "text",
-   "id": "t_6eef664",
-   "label": "None",
-   "default": "None"
-  },
-  {
-   "type": "text",
-   "id": "t_940a179_3",
-   "label": "Varies",
-   "default": "Varies"
   },
   {
    "type": "text",
@@ -319,6 +484,42 @@
   }
  ],
  "blocks": [
+  {
+   "type": "xs-li",
+   "name": "Xs li",
+   "settings": [
+    {
+     "type": "text",
+     "id": "b001",
+     "label": "1 or 2",
+     "default": "1 or 2"
+    },
+    {
+     "type": "text",
+     "id": "b002",
+     "label": "actives in the gel",
+     "default": "actives in the gel"
+    }
+   ]
+  },
+  {
+   "type": "xs-li-2",
+   "name": "Xs li 2",
+   "settings": [
+    {
+     "type": "text",
+     "id": "b001",
+     "label": "11",
+     "default": "11"
+    },
+    {
+     "type": "text",
+     "id": "b002",
+     "label": "botanicals, the whole formula",
+     "default": "botanicals, the whole formula"
+    }
+   ]
+  },
   {
    "type": "tried-card",
    "name": "Tried card",

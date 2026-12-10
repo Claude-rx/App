@@ -14,6 +14,8 @@
   assign tcm_free_max = 0
   assign tcm_dv_was = ''
   assign tcm_dv_save = ''
+  assign tcm_dv_pct = ''
+  assign tcm_first_deal = ''
   for v in product.variants
     if product.options.size > 1 and v.option1 != tcm_dv.option1
       continue
@@ -28,6 +30,7 @@
       if b > 1 and single > v.price
         assign tcm_dv_was = single | money_without_trailing_zeros
         assign tcm_dv_save = single | minus: v.price | money_without_trailing_zeros
+        assign tcm_dv_pct = single | minus: v.price | times: 100.0 | divided_by: single | round | append: '%'
       endif
     endif
     assign f = v.metafields.norolax.free_boxes.value | default: 0
@@ -41,6 +44,9 @@
       endif
       assign dd = d | split: ',' | first
       assign tcm_free_line = tcm_free_line | append: tcm_words[f] | append: ' with ' | append: dd
+      if tcm_first_deal == ''
+        assign tcm_first_deal = d
+      endif
     endif
   endfor
   if tcm_free_line != ''
@@ -59,7 +65,7 @@
 <p class="dream__cn" lang="zh-Hans">千年苗医 · 万年苗药</p>
 <p class="mono dream__cap">{{ section.settings.t_78742fd }}</p>
 <p class="capsline">{{ section.settings.t_1667281 }}</p>
-<p class="lede dream__lede">{{ section.settings.t_ecdb3d4 }}</p>
+<p class="lede dream__lede">{{ section.settings.t_856f799 }}</p>
 </div>
 <ol aria-label="What you feel, and when" class="ruler">
 {%- for block in section.blocks -%}{%- if block.type == 'ruler-li' %}<li {{ block.shopify_attributes }}><b class="mono">{{ block.settings.b001 }}</b><span>{{ block.settings.b002 }}</span></li>
@@ -101,10 +107,10 @@
    "default": "Ancestral ingredients. <em>Modern medicine.</em>"
   },
   {
-   "type": "text",
-   "id": "t_ecdb3d4",
-   "label": "The drive without counting exits. Dinner to the last…",
-   "default": "The drive without counting exits. Dinner to the last bite. A night without counting the hours to the next pill."
+   "type": "textarea",
+   "id": "t_856f799",
+   "label": "Picture next Tuesday. The drive without counting exi…",
+   "default": "Picture next Tuesday. The drive without counting exits. A grandchild on your hip. Dinner to the last bite, and a night that runs all the way to morning, not to 2:30. You, back to being you."
   }
  ],
  "blocks": [

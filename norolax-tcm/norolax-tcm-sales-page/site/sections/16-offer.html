@@ -1,4 +1,4 @@
-<!-- 16 · Irresistible offer with honest urgency. Pack cards mirror step 5 (no buttons here: the sticky bar is on screen). Urgency only from a real cutoff or end date. -->
+<!-- 16 · Irresistible offer with honest urgency (v8: the value stack, "if you bought it all separately"). Pack cards mirror step 5 (no buttons here: the sticky bar is on screen). The gift rows and the total come from the Welcome Kit tiles of step 5 (page.js), so they show only when the kit does. Urgency only from a real cutoff or end date, never a countdown. -->
 <section class="band offer" data-section="16-offer" id="offer">
   <div class="wrap offer__grid">
     <figure class="ph offer__art">
@@ -6,26 +6,23 @@
       <figcaption>Each box opens like an old thread-bound Chinese book. The kind of box you keep.</figcaption>
     </figure>
     <div>
-      <p class="eyebrow">THE OFFER</p>
-      <h2 class="h2">Stock up for <em>the bad weeks.</em></h2>
-      <p class="lede">Buy one book box and the second is free. Or buy three and two more are free. One box at home, one at work: the next bad morning starts with a plaster already in the drawer.</p>
+      <p class="eyebrow">THE WELCOME OFFER</p>
+      <h2 class="h2">Why buy one box <em>when the second is free?</em></h2>
+      <p class="lede">Every pack is the same deal: buy some, get the same again free. Two boxes, four or six, and the bigger the pack, the more of the Welcome Kit comes with it. One box by the bed, one at work, one in the car: the next bad morning starts with a plaster already in reach.</p>
       <div class="stack-v">
-        <h3 class="h3">What you get with every offer</h3>
-        <ul class="stack-v__list">
-          <li>{plasters_per_box} Norolax herbal plasters in every book box, in the shape you choose</li>
-          <template data-toggle="free_boxes"><li>{free_boxes_line}</li></template>
-          <li>{shipping_line}</li>
-          <li>{guarantee_name}. {guarantee_short}</li>
-          <template data-toggle="verify_unwritten_book"><li>The Unwritten Book: the story, the eleven herbs and how to wear them, on a folded rice-paper leaflet</li></template>
-          <template data-toggle="verify_placement_card"><li>The placement card</li></template>
-          <template data-toggle="gifts"><li>{gift_lines}</li></template>
+        <h3 class="h3">Everything in your Welcome Offer</h3>
+        <p class="stack-v__sub">What it would cost if you bought it all separately</p>
+        <ul class="stack-v__list stack-v__list--vals" data-stack>
+          <li><span><span data-bind="title">{selected_title}</span> of Norolax herbal plasters, {plasters_per_box} in every box, in the shape you choose</span><s class="stack-v__v" data-bind="boxval">{selected_was}</s></li>
+          <li><span>{shipping_line}</span><b class="stack-v__v">Free</b></li>
+          <li><span>{guarantee_name}: {guarantee_days} nights to judge it on your own back</span><b class="stack-v__v">Included</b></li>
         </ul>
-        <p class="stack-v__total"><span class="stack-v__was">As single boxes <s data-bind="was">{selected_was}</s></span><span class="stack-v__now">Today <b data-bind="price">{selected_price}</b></span><span class="stack-v__save">You save <span data-bind="save">{selected_save}</span></span></p>
+        <p class="stack-v__total"><span class="stack-v__was">Total value <s data-bind="total">{selected_was}</s></span><span class="stack-v__now">Today <b data-bind="price">{selected_price}</b></span><span class="stack-v__save">You save <span data-bind="save">{selected_save}</span></span></p>
       </div>
       <p class="anchor">One massage, one chiropractor visit, a heating pad that ties you to a chair, a month of pills. Or a plaster that stays on the spot that aches, for about {per_day_value_1} a day.</p>
       {{#has_styles}}
       <fieldset class="styles" id="styles-16">
-        <legend class="mono buy__legend">CHOOSE YOUR PATCH</legend>
+        <legend class="mono buy__legend">CHOOSE YOUR PLASTER</legend>
         <div class="styles__row">
         {{#styles}}
         <label class="style{{#checked}} is-on{{/checked}}" data-style="{{id}}"><input class="style__radio" type="radio" name="style-16" value="{{id}}"{{#checked}} checked{{/checked}}><span class="style__name">{{name}}</span></label>
@@ -34,18 +31,19 @@
       </fieldset>
       {{/has_styles}}
       <fieldset class="packs packs--mirror" id="packs-16">
-        <legend class="mono buy__legend">CHOOSE YOUR OFFER</legend>
+        <legend class="mono buy__legend">CHOOSE YOUR WELCOME OFFER</legend>
         <div class="packs__row">
         {{#packs}}
-        <label class="pack{{#checked}} is-on{{/checked}}" data-pack="{{id}}">
-            <input class="pack__radio" type="radio" name="pack-16" value="{{id}}" data-price="{{price}}" data-title="{{title}}" data-img="{{img}}" data-was="{{compare_at}}" data-save="{{saving}}"{{#checked}} checked{{/checked}}>
-            {{#has_flag}}<span class="pack__flag">{{flag}}</span>{{/has_flag}}
-            <span class="pack__img"><img src="assets/web/photo/{{img}}-240.webp" srcset="assets/web/photo/{{img}}-240.webp 240w, assets/web/photo/{{img}}-480.webp 480w" sizes="96px" alt="" width="240" height="240" loading="lazy" decoding="async">{{#has_free}}<span class="pack__free">{{free_label}}</span>{{/has_free}}</span>
-            {{#has_deal}}<span class="pack__deal">{{deal}}</span>{{/has_deal}}
-            <span class="pack__title">{{title}}</span>
-            <span class="pack__lines">{{#lines}}<span>{{.}}</span>{{/lines}}</span>
-            <span class="pack__foot"><span class="pack__price"><span class="pack__now">{{price}}</span>{{#has_compare}}<s class="pack__was"><span class="pack__as">As single boxes </span>{{compare_at}}</s>{{/has_compare}}</span><span class="pack__meta"><span class="pack__save"{{^has_save}} hidden{{/has_save}}>You save {{saving}}</span><span class="pack__per">{{per_day}}</span></span></span>
-          </label>
+            <label class="pack{{#checked}} is-on{{/checked}}" data-pack="{{id}}">
+              <input class="pack__radio" type="radio" name="pack-16" value="{{id}}" data-price="{{price}}" data-title="{{title}}" data-img="{{img}}" data-was="{{compare_at}}" data-save="{{saving}}" data-boxes="{{n}}"{{#checked}} checked{{/checked}}>
+              {{#has_flag}}<span class="pack__flag">{{flag}}</span>{{/has_flag}}
+              <span class="pack__img"><img src="assets/web/photo/{{img}}-240.webp" srcset="assets/web/photo/{{img}}-240.webp 240w, assets/web/photo/{{img}}-480.webp 480w" sizes="104px" alt="" width="240" height="240" loading="lazy" decoding="async">{{#has_free}}<span class="pack__free">{{free_label}}</span>{{/has_free}}</span>
+              {{#has_deal}}<span class="pack__deal">{{deal}}</span>{{/has_deal}}
+              <span class="pack__title">{{meta}}</span>
+              <span class="pack__lines">{{#lines}}<span>{{.}}</span>{{/lines}}</span>
+              <span class="pack__gifts"></span>
+              <span class="pack__foot"><span class="pack__price"><span class="pack__now">{{price}}</span>{{#has_compare}}<s class="pack__was"><span class="pack__as">As single boxes </span>{{compare_at}}</s>{{/has_compare}}</span><span class="pack__meta"><span class="pack__save"{{^has_pct}} hidden{{/has_pct}}>Save {{pct}}</span><span class="pack__per">{{per_day}}</span></span></span>
+            </label>
         {{/packs}}
         </div>
       </fieldset>

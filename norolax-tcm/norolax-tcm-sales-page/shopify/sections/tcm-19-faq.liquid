@@ -14,6 +14,8 @@
   assign tcm_free_max = 0
   assign tcm_dv_was = ''
   assign tcm_dv_save = ''
+  assign tcm_dv_pct = ''
+  assign tcm_first_deal = ''
   for v in product.variants
     if product.options.size > 1 and v.option1 != tcm_dv.option1
       continue
@@ -28,6 +30,7 @@
       if b > 1 and single > v.price
         assign tcm_dv_was = single | money_without_trailing_zeros
         assign tcm_dv_save = single | minus: v.price | money_without_trailing_zeros
+        assign tcm_dv_pct = single | minus: v.price | times: 100.0 | divided_by: single | round | append: '%'
       endif
     endif
     assign f = v.metafields.norolax.free_boxes.value | default: 0
@@ -41,6 +44,9 @@
       endif
       assign dd = d | split: ',' | first
       assign tcm_free_line = tcm_free_line | append: tcm_words[f] | append: ' with ' | append: dd
+      if tcm_first_deal == ''
+        assign tcm_first_deal = d
+      endif
     endif
   endfor
   if tcm_free_line != ''
@@ -61,6 +67,9 @@
 <div class="faq__list">
 {%- for block in section.blocks -%}{%- if block.type == 'question' %}<details {{ block.shopify_attributes }}{% if block.settings.open %} open{% endif %}><summary>{{ block.settings.q }}</summary>{{ block.settings.a }}</details>
 {% endif -%}{%- endfor -%}
+
+
+
 
 
 
@@ -124,14 +133,14 @@
      "type": "text",
      "id": "q",
      "label": "Question",
-     "default": "What is the \"secret\"?"
+     "default": "Isn't this just another patch?"
     },
     {
      "type": "html",
      "id": "a",
      "label": "Answer",
      "info": "Keep the p tags. The red-flag line uses p class=\"redflag\".",
-     "default": "<p>Not a hidden ingredient: we print all eleven. The secret is the Miao way of treating the body from the outside, kept in memory and passed down for generations, now made into a modern plaster.</p>"
+     "default": "<p>No. A drugstore patch is usually a thin film with one or two actives, often small, and many are made to come off within the day. This is a gāoyào (<span lang=\"zh-Hans\">膏药</span>), the Chinese herbal plaster: a thick layer of eleven botanicals on indigo flower cloth, 17 × 25 cm, worn up to 24 hours right on the spot that aches. Hold one in your hand and you feel the difference.</p>"
     },
     {
      "type": "checkbox",

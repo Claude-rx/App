@@ -1,5 +1,6 @@
-<!-- 10 · Explain why your solution is effective: the switch to the PRODUCT. Then and now in two photos, the 24-Hour
-     Herb Layer on the macro photo, the eleven botanicals, the honest limit (red-flag line). -->
+<!-- 10 · Explain why your solution is effective: the PRODUCT. Then and now in two photos, the 24-Hour Herb Layer on the
+     macro photo with the US label line, the honest limit (red-flag line). v8: the eleven botanicals moved up to step 8,
+     where the doctor (or the brand, on the live page) explains them as tradition. -->
 <section class="effective" data-section="10-why-effective" id="plaster">
 
   <!-- 10a · 古方新制: then and now -->
@@ -16,7 +17,7 @@
           <figcaption><span class="tn__tag"><span lang="zh-Hans">古</span>THEN</span>A black paste from an iron wok, spread by hand, made on the day for one valley.</figcaption>
         </figure>
         <figure class="tn__fig tn__fig--now">
-          <div class="ph"><img src="assets/web/photo/nx-still-duo-800.webp" srcset="assets/web/photo/nx-still-duo-480.webp 480w, assets/web/photo/nx-still-duo-800.webp 800w, assets/web/photo/nx-still-duo-1200.webp 1200w" sizes="(min-width: 768px) 50vw, 100vw" alt="Norolax plasters in both shapes on rice paper, with dried herbs and indigo cloth" width="800" height="800" loading="lazy" decoding="async"></div>
+          <div class="ph"><img src="assets/web/photo/nx-use-peel-800.webp" srcset="assets/web/photo/nx-use-peel-480.webp 480w, assets/web/photo/nx-use-peel-800.webp 800w, assets/web/photo/nx-use-peel-1200.webp 1200w" sizes="(min-width: 768px) 50vw, 100vw" alt="Hands peel the liner from a Norolax plaster: indigo flower cloth on top, the thick brown herb layer beneath" width="800" height="800" loading="lazy" decoding="async"><span class="ph__tag">Model</span></div>
           <figcaption><span class="tn__tag"><span lang="zh-Hans">今</span>NOW</span>The same eleven botanicals in a clean plaster. Peel, press, wear up to 24 hours.</figcaption>
         </figure>
       </div>
@@ -44,46 +45,12 @@
           <li><b class="usp__n">17 × 25</b><span>cm, edge to edge</span></li>
           <li><b class="usp__n">24 h</b><span>on soft indigo flower cloth</span></li>
         </ul>
+        <p class="layer__label"><span class="mono">ON THE US LABEL</span>Camphor and menthol are the active ingredients, for the temporary relief of minor aches and pains of muscles and joints.</p>
       </div>
     </div>
   </div>
 
-  <!-- 10c · The secret, revealed: the eleven botanicals (data: config/ingredients.json) -->
-  <div class="band band--raised herbs" id="herbs">
-    <div class="wrap">
-      <div class="herbs__head">
-        <div>
-          <p class="herbs__cn" lang="zh-Hans">古方本草</p>
-          <h2 class="h2">The secret was never a <em>hidden ingredient.</em></h2>
-          <p class="lede">It was the know-how: which herbs, together, and how to wear them. So we print every one.</p>
-        </div>
-        <figure class="ph herbs__ph">
-          <img src="assets/web/photo/nx-herbs-flatlay-1200.webp" srcset="assets/web/photo/nx-herbs-flatlay-480.webp 480w, assets/web/photo/nx-herbs-flatlay-800.webp 800w, assets/web/photo/nx-herbs-flatlay-1200.webp 1200w, assets/web/photo/nx-herbs-flatlay-1600.webp 1600w" sizes="(min-width: 1024px) 640px, 100vw" alt="Dried Miao herbs laid out on rice paper: roots, bark, vines, grass and dragon's blood resin" width="1200" height="797" loading="lazy" decoding="async">
-        </figure>
-      </div>
-      <ul class="herbgrid">
-        {{#herbs}}
-        <li class="herb">
-          <img class="herb__art" src="{{img480}}" alt="{{alt}}" width="480" height="480" loading="lazy" decoding="async">
-          <span class="herb__cn" lang="zh-Hans">{{cn}}</span>
-          <span class="herb__en">{{en}}</span>
-          <span class="herb__lit">{{meaning}}</span>
-        </li>
-        {{/herbs}}
-      </ul>
-      <ul class="cool">
-        {{#cooling}}
-        <li class="cool__item">
-          <img src="{{img240}}" srcset="{{img240}} 240w, {{img480}} 480w" sizes="88px" alt="{{alt}}" width="240" height="240" loading="lazy" decoding="async">
-          <div><span class="cool__cn" lang="zh-Hans">{{cn}}</span> <b>{{en}}</b><span class="cool__line">{{meaning_line}}</span></div>
-        </li>
-        {{/cooling}}
-      </ul>
-      <p class="note">In the US, camphor and menthol are the active ingredients. The eight herbs and borneol are part of the traditional formula and appear on the label as inactive ingredients.</p>
-    </div>
-  </div>
-
-  <!-- 10d · The honest limit (red-flag line) -->
+  <!-- 10c · The honest limit (red-flag line, word for word in meaning: docs/08) -->
   <div class="band band--tight">
     <div class="wrap">
       <aside class="limit">

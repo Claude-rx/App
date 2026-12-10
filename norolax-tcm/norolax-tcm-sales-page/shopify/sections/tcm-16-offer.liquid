@@ -14,6 +14,8 @@
   assign tcm_free_max = 0
   assign tcm_dv_was = ''
   assign tcm_dv_save = ''
+  assign tcm_dv_pct = ''
+  assign tcm_first_deal = ''
   for v in product.variants
     if product.options.size > 1 and v.option1 != tcm_dv.option1
       continue
@@ -28,6 +30,7 @@
       if b > 1 and single > v.price
         assign tcm_dv_was = single | money_without_trailing_zeros
         assign tcm_dv_save = single | minus: v.price | money_without_trailing_zeros
+        assign tcm_dv_pct = single | minus: v.price | times: 100.0 | divided_by: single | round | append: '%'
       endif
     endif
     assign f = v.metafields.norolax.free_boxes.value | default: 0
@@ -41,6 +44,9 @@
       endif
       assign dd = d | split: ',' | first
       assign tcm_free_line = tcm_free_line | append: tcm_words[f] | append: ' with ' | append: dd
+      if tcm_first_deal == ''
+        assign tcm_first_deal = d
+      endif
     endif
   endfor
   if tcm_free_line != ''
@@ -53,37 +59,34 @@
 <section class="band offer" data-section="16-offer" id="offer">
 <div class="wrap offer__grid">
 <figure class="ph offer__art">
-<img alt="2 Norolax book boxes on a walnut table" data-bind-img="nx-bundle-2" decoding="async" height="1200" loading="lazy" sizes="(min-width: 1024px) 560px, 100vw" src="{{ 'tcm-photo-nx-bundle-2-1200.webp' | asset_url }}" srcset="{{ 'tcm-photo-nx-bundle-2-480.webp' | asset_url }} 480w, {{ 'tcm-photo-nx-bundle-2-800.webp' | asset_url }} 800w, {{ 'tcm-photo-nx-bundle-2-1200.webp' | asset_url }} 1200w" width="1200"/>
+<img alt="4 Norolax book boxes on a walnut table" data-bind-img="nx-bundle-4" decoding="async" height="1200" loading="lazy" sizes="(min-width: 1024px) 560px, 100vw" src="{{ 'tcm-photo-nx-bundle-4-1200.webp' | asset_url }}" srcset="{{ 'tcm-photo-nx-bundle-4-480.webp' | asset_url }} 480w, {{ 'tcm-photo-nx-bundle-4-800.webp' | asset_url }} 800w, {{ 'tcm-photo-nx-bundle-4-1200.webp' | asset_url }} 1200w" width="1200"/>
 <figcaption>{{ section.settings.t_d8b0d2f }}</figcaption>
 </figure>
 <div>
-<p class="eyebrow">{{ section.settings.t_8e7be82 }}</p>
-<h2 class="h2">{{ section.settings.t_1c1fd61 }}</h2>
-<p class="lede">{{ section.settings.t_ca134e2 }}</p>
+<p class="eyebrow">{{ section.settings.t_c9f1712 }}</p>
+<h2 class="h2">{{ section.settings.t_c9e0c6a }}</h2>
+<p class="lede">{{ section.settings.t_9054034 }}</p>
 <div class="stack-v">
-<h3 class="h3">{{ section.settings.t_52e16a2 }}</h3>
-<ul class="stack-v__list">
-<li>{{ section.settings.t_944d730 }}</li>
-          {% if tcm_free_line != blank %}<li>{{ tcm_free_line }}</li>{% endif %}
-          <li>{{ section.settings.t_75e14dc }}</li>
-<li>{{ section.settings.t_af4004e }}</li>
-          {% if section.settings.show_verify_unwritten_book %}<li>{{ section.settings.t_98737e7 }}</li>{% endif %}
-          {% if section.settings.show_verify_placement_card %}<li>{{ section.settings.t_48decd8 }}</li>{% endif %}
-          {% if section.settings.show_gifts %}<li>{{ section.settings.opt_gift_lines }}</li>{% endif %}
-        </ul>
-<p class="stack-v__total"><span class="stack-v__was">{{ section.settings.t_4965f5e }} <s data-bind="was">{{ tcm_dv_was }}</s></span><span class="stack-v__now">{{ section.settings.t_24345a1 }} <b data-bind="price">{{ tcm_dv.price | money_without_trailing_zeros }}</b></span><span class="stack-v__save">{{ section.settings.t_f0f1743 }} <span data-bind="save">{{ tcm_dv_save }}</span></span></p>
+<h3 class="h3">{{ section.settings.t_2b0d2e9 }}</h3>
+<p class="stack-v__sub">{{ section.settings.t_61a5fb7 }}</p>
+<ul class="stack-v__list stack-v__list--vals" data-stack="">
+<li><span><span data-bind="title">{% if product.options.size > 1 %}{{ tcm_dv.option2 | escape }}{% else %}{{ tcm_dv.title | escape }}{% endif %}</span> {{ section.settings.t_11ad52c }}</span><s class="stack-v__v" data-bind="boxval">{{ tcm_dv_was }}</s></li>
+<li>{{ section.settings.t_a6a49bc }}</li>
+<li>{{ section.settings.t_d2252cf }}</li>
+</ul>
+<p class="stack-v__total"><span class="stack-v__was">{{ section.settings.t_7a9b1c0 }} <s data-bind="total">{{ tcm_dv_was }}</s></span><span class="stack-v__now">{{ section.settings.t_24345a1 }} <b data-bind="price">{{ tcm_dv.price | money_without_trailing_zeros }}</b></span><span class="stack-v__save">{{ section.settings.t_f0f1743 }} <span data-bind="save">{{ tcm_dv_save }}</span></span></p>
 </div>
 <p class="anchor">{{ section.settings.t_2036002 }} {% render 'tcm-per-day', variant: tcm_v2 %} {{ section.settings.t_830a1e0 }}</p>
       {%- if product.options.size > 1 -%}
       <fieldset class="styles" id="styles-16">
-<legend class="mono buy__legend">{{ section.settings.t_57c8517 }}</legend>
+<legend class="mono buy__legend">{{ section.settings.t_9effa90 }}</legend>
 <div class="styles__row">
         {%- render 'tcm-styles', product: product, name: tcm_style_name, default_variant: tcm_dv -%}
         </div>
 </fieldset>
       {%- endif -%}
       <fieldset class="packs packs--mirror" id="packs-16">
-<legend class="mono buy__legend">{{ section.settings.t_206bae9 }}</legend>
+<legend class="mono buy__legend">{{ section.settings.t_73e8652 }}</legend>
 <div class="packs__row">
         {%- render 'tcm-packs', product: product, name: tcm_pack_name, default_variant: tcm_dv -%}
         </div>
@@ -103,24 +106,6 @@
  "settings": [
   {
    "type": "checkbox",
-   "id": "show_verify_unwritten_book",
-   "label": "[VERIFY] unwritten book: only after Zed confirms",
-   "default": false
-  },
-  {
-   "type": "checkbox",
-   "id": "show_verify_placement_card",
-   "label": "[VERIFY] placement card: only after Zed confirms",
-   "default": false
-  },
-  {
-   "type": "checkbox",
-   "id": "show_gifts",
-   "label": "Show the gift line",
-   "default": false
-  },
-  {
-   "type": "checkbox",
    "id": "show_cutoff",
    "label": "Show the shipping cutoff (only if true)",
    "default": false
@@ -130,11 +115,6 @@
    "id": "show_offer_end",
    "label": "Show the offer end line (real date only)",
    "default": false
-  },
-  {
-   "type": "text",
-   "id": "opt_gift_lines",
-   "label": "Gift line (real gift only)"
   },
   {
    "type": "text",
@@ -159,63 +139,57 @@
   },
   {
    "type": "text",
-   "id": "t_8e7be82",
-   "label": "THE OFFER",
-   "default": "THE OFFER"
+   "id": "t_c9f1712",
+   "label": "THE WELCOME OFFER",
+   "default": "THE WELCOME OFFER"
   },
   {
    "type": "inline_richtext",
-   "id": "t_1c1fd61",
-   "label": "Stock up for the bad weeks.",
-   "default": "Stock up for <em>the bad weeks.</em>"
+   "id": "t_c9e0c6a",
+   "label": "Why buy one box when the second is free?",
+   "default": "Why buy one box <em>when the second is free?</em>"
   },
   {
    "type": "textarea",
-   "id": "t_ca134e2",
-   "label": "Buy one book box and the second is free. Or buy thre…",
-   "default": "Buy one book box and the second is free. Or buy three and two more are free. One box at home, one at work: the next bad morning starts with a plaster already in the drawer."
+   "id": "t_9054034",
+   "label": "Every pack is the same deal: buy some, get the same …",
+   "default": "Every pack is the same deal: buy some, get the same again free. Two boxes, four or six, and the bigger the pack, the more of the Welcome Kit comes with it. One box by the bed, one at work, one in the car: the next bad morning starts with a plaster already in reach."
   },
   {
    "type": "text",
-   "id": "t_52e16a2",
-   "label": "What you get with every offer",
-   "default": "What you get with every offer"
+   "id": "t_2b0d2e9",
+   "label": "Everything in your Welcome Offer",
+   "default": "Everything in your Welcome Offer"
   },
   {
    "type": "text",
-   "id": "t_944d730",
-   "label": "10 Norolax herbal plasters in every book box, in the…",
-   "default": "10 Norolax herbal plasters in every book box, in the shape you choose"
+   "id": "t_61a5fb7",
+   "label": "What it would cost if you bought it all separately",
+   "default": "What it would cost if you bought it all separately"
   },
   {
    "type": "text",
-   "id": "t_75e14dc",
-   "label": "Free US shipping on every offer",
-   "default": "Free US shipping on every offer"
+   "id": "t_11ad52c",
+   "label": "of Norolax herbal plasters, 10 in every box, in the …",
+   "default": "of Norolax herbal plasters, 10 in every box, in the shape you choose"
+  },
+  {
+   "type": "html",
+   "id": "t_a6a49bc",
+   "label": "Free US shipping on every offerFree",
+   "default": "<span>Free US shipping on every offer</span><b class=\"stack-v__v\">Free</b>"
+  },
+  {
+   "type": "html",
+   "id": "t_d2252cf",
+   "label": "The 90-Night Promise: 90 nights to judge it on your …",
+   "default": "<span>The 90-Night Promise: 90 nights to judge it on your own back</span><b class=\"stack-v__v\">Included</b>"
   },
   {
    "type": "text",
-   "id": "t_af4004e",
-   "label": "The 90-Night Promise. Write to us within 90 days for…",
-   "default": "The 90-Night Promise. Write to us within 90 days for a full refund. Final terms on our returns page."
-  },
-  {
-   "type": "text",
-   "id": "t_98737e7",
-   "label": "The Unwritten Book: the story, the eleven herbs and …",
-   "default": "The Unwritten Book: the story, the eleven herbs and how to wear them, on a folded rice-paper leaflet"
-  },
-  {
-   "type": "text",
-   "id": "t_48decd8",
-   "label": "The placement card",
-   "default": "The placement card"
-  },
-  {
-   "type": "text",
-   "id": "t_4965f5e",
-   "label": "As single boxes",
-   "default": "As single boxes"
+   "id": "t_7a9b1c0",
+   "label": "Total value",
+   "default": "Total value"
   },
   {
    "type": "text",
@@ -243,15 +217,15 @@
   },
   {
    "type": "text",
-   "id": "t_57c8517",
-   "label": "CHOOSE YOUR PATCH",
-   "default": "CHOOSE YOUR PATCH"
+   "id": "t_9effa90",
+   "label": "CHOOSE YOUR PLASTER",
+   "default": "CHOOSE YOUR PLASTER"
   },
   {
    "type": "text",
-   "id": "t_206bae9",
-   "label": "CHOOSE YOUR OFFER",
-   "default": "CHOOSE YOUR OFFER"
+   "id": "t_73e8652",
+   "label": "CHOOSE YOUR WELCOME OFFER",
+   "default": "CHOOSE YOUR WELCOME OFFER"
   }
  ]
 }

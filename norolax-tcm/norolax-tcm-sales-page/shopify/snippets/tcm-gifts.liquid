@@ -1,0 +1,24 @@
+{%- comment -%}
+  The free Welcome Kit (step 5, v8): one tile per "Welcome Kit gift" block of the first-screen section, in block order.
+  Each gift: a photo picked in the theme editor (else the theme picture img_asset), name, short name (the chip on the
+  pack cards), worth (the struck price: the price Norolax really sells it at, FTC 16 CFR 233; "$25+" = at least $25)
+  and the box count from which it is free. tcm-page.js lights the tiles for the chosen pack, puts the chips on the cards,
+  adds up "worth up to" and lists the gifts in step 16. The section shows the kit only on the preview theme or once
+  "Show the Welcome Kit" is on.
+{%- endcomment -%}
+{%- for block in section.blocks -%}
+  {%- if block.type != 'gift' or block.settings.name == blank -%}{%- continue -%}{%- endif -%}
+  <li class="kit__g" data-unlock="{{ block.settings.unlock | default: 2 }}" data-short="{{ block.settings.short | default: block.settings.name | escape }}" {{ block.shopify_attributes }}>
+    <span class="kit__ph">
+      {%- if block.settings.image -%}
+        <img src="{{ block.settings.image | image_url: width: 480 }}" srcset="{{ block.settings.image | image_url: width: 240 }} 240w, {{ block.settings.image | image_url: width: 480 }} 480w" sizes="(min-width: 768px) 120px, 22vw" alt="{{ block.settings.alt | default: block.settings.name | escape }}" width="240" height="240" loading="lazy" decoding="async">
+      {%- else -%}
+        <img src="{{ block.settings.img_asset | append: '-240.webp' | asset_url }}" srcset="{{ block.settings.img_asset | append: '-240.webp' | asset_url }} 240w, {{ block.settings.img_asset | append: '-480.webp' | asset_url }} 480w" sizes="(min-width: 768px) 120px, 22vw" alt="{{ block.settings.alt | default: block.settings.name | escape }}" width="240" height="240" loading="lazy" decoding="async">
+      {%- endif -%}
+      {%- if block.settings.tag != blank %}<span class="kit__tag">{{ block.settings.tag | escape }}</span>{% endif -%}
+    </span>
+    <span class="kit__name">{{ block.settings.name | escape }}</span>
+    <span class="kit__val"><s>{{ block.settings.value | escape }}</s> <b>Free</b></span>
+    <span class="kit__lock"></span>
+  </li>
+{%- endfor -%}

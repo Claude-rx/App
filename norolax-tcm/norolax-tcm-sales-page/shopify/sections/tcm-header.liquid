@@ -14,6 +14,8 @@
   assign tcm_free_max = 0
   assign tcm_dv_was = ''
   assign tcm_dv_save = ''
+  assign tcm_dv_pct = ''
+  assign tcm_first_deal = ''
   for v in product.variants
     if product.options.size > 1 and v.option1 != tcm_dv.option1
       continue
@@ -28,6 +30,7 @@
       if b > 1 and single > v.price
         assign tcm_dv_was = single | money_without_trailing_zeros
         assign tcm_dv_save = single | minus: v.price | money_without_trailing_zeros
+        assign tcm_dv_pct = single | minus: v.price | times: 100.0 | divided_by: single | round | append: '%'
       endif
     endif
     assign f = v.metafields.norolax.free_boxes.value | default: 0
@@ -41,15 +44,27 @@
       endif
       assign dd = d | split: ',' | first
       assign tcm_free_line = tcm_free_line | append: tcm_words[f] | append: ' with ' | append: dd
+      if tcm_first_deal == ''
+        assign tcm_first_deal = d
+      endif
     endif
   endfor
   if tcm_free_line != ''
     assign tcm_free_line = 'Up to ' | append: tcm_words[tcm_free_max] | append: ' book boxes free: ' | append: tcm_free_line
   endif
 -%}
+{%- liquid
+  # SAMPLE parts: preview theme only. theme.role is main on the live theme, so they never show there.
+  assign tcm_preview = false
+  if section.settings.preview_samples
+    if theme.role == 'unpublished' or theme.role == 'development'
+      assign tcm_preview = true
+    endif
+  endif
+-%}
 
 <a class="skip" href="#main">{{ section.settings.t_0a4470d }}</a>
-<div class="ann" role="note"><span>{{ section.settings.t_75e14dc }}</span><span aria-hidden="true" class="ann__dot">·</span><span>{{ section.settings.t_d53c3c7 }}</span><span aria-hidden="true" class="ann__dot ann__wide">·</span><span class="ann__wide">{{ section.settings.t_3381466 }}</span></div>
+<div class="ann" role="note">{% if tcm_free_line != blank %}<span class="ann__offer"><b>{{ section.settings.t_16e6055 }}</b><span aria-hidden="true" class="ann__dot">·</span>{{ tcm_first_deal | escape }}{% if section.settings.show_welcome_kit or tcm_preview %} {{ section.settings.t_6e97c4c }}{% endif %}</span><span aria-hidden="true" class="ann__dot ann__wide">·</span><span class="ann__wide">{{ section.settings.t_75e14dc }}</span>{% endif %}{% unless tcm_free_line != blank %}<span>{{ section.settings.t_75e14dc_2 }}</span><span aria-hidden="true" class="ann__dot">·</span><span>{{ section.settings.t_d53c3c7 }}</span><span aria-hidden="true" class="ann__dot ann__wide">·</span><span class="ann__wide">{{ section.settings.t_3381466 }}</span>{% endunless %}</div>
 <header class="hdr">
 <div class="wrap hdr__in">
 <a aria-label="Norolax home" class="hdr__logo" href="{{ routes.root_url }}"><img alt="Norolax · Traditional Chinese Medicine" height="56" src="{{ 'tcm-logo-norolax-logo.svg' | asset_url }}" width="220"/></a>
@@ -70,6 +85,19 @@
  "class": "tcm-section",
  "settings": [
   {
+   "type": "checkbox",
+   "id": "preview_samples",
+   "label": "Preview theme only: show the SAMPLE parts",
+   "default": true,
+   "info": "The SAMPLE doctor, paperwork and frames show while this theme is unpublished, for review. Never on the live theme: they switch off by themselves once it is published."
+  },
+  {
+   "type": "checkbox",
+   "id": "show_welcome_kit",
+   "label": "Show: welcome kit (real only)",
+   "default": false
+  },
+  {
    "type": "header",
    "content": "Copy (docs/03, word for word)"
   },
@@ -81,7 +109,25 @@
   },
   {
    "type": "text",
+   "id": "t_16e6055",
+   "label": "The Welcome Offer",
+   "default": "The Welcome Offer"
+  },
+  {
+   "type": "text",
+   "id": "t_6e97c4c",
+   "label": "+ a free Welcome Kit",
+   "default": "+ a free Welcome Kit"
+  },
+  {
+   "type": "text",
    "id": "t_75e14dc",
+   "label": "Free US shipping on every offer",
+   "default": "Free US shipping on every offer"
+  },
+  {
+   "type": "text",
+   "id": "t_75e14dc_2",
    "label": "Free US shipping on every offer",
    "default": "Free US shipping on every offer"
   },

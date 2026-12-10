@@ -5,13 +5,14 @@
 //        axe-core (npm install), Python 3 for the build checks.
 //
 // What it covers
-//   Founder    step 8f (the hero, the founder's journey) is on the live page as the last part of step 8: third person,
+//   Founder    the hero (the founder's journey) is on the live page right after the answer in step 8 (v8): third person,
 //              no name, every photo labelled; only his signature (name, real portrait, own words) is real-only and
 //              shows in the review build (npm run build:preview).
-//   Doctor     the 8f doctor version (docs/14) is a SAMPLE behind toggles.doctor: bracketed facts, seven SAMPLE-stamped
+//   Doctor     the 8c doctor version (docs/14) is a SAMPLE behind toggles.doctor: bracketed facts, nine SAMPLE-stamped
 //              stand-in photos, only in site/preview-doctor.html; the live page keeps the founder; real facts fill in cleanly.
 //   Story      steps 6 to 8 tell the past in classical paintings (all tagged Illustration, no "Model"), with the
-//              three sayings, the three causes, the eight-stop history, three mountain herbs and their sources.
+//              two sayings, the three causes, the five-stop history, three mountain herbs and their sources; v8: the root
+//              problem plate, four routes, the plaster as the answer, the herbs as tradition, "not a patch".
 //   Build      default build resolves every placeholder; a toggles-on build renders every real-only block,
 //              [VERIFY] blocks never render, no <template> survives, and qa_check passes on both.
 //   Structure  19 steps in docs/02 order (18 hidden), one h1, exactly two CTAs, no other buy links.
@@ -22,7 +23,7 @@
 //   Sticky     hidden, inert and aria-hidden on load; shown only once Add to cart is above the screen;
 //              hidden again while it is visible; its button returns to step 5 and focuses the pack.
 //   Gallery    thumbnails swap the image, alt, fit and aria-pressed.
-//   FAQ        14 questions, the first open, Enter toggles.
+//   FAQ        18 questions, the big objections first, the first open, Enter toggles.
 //   Keyboard   skip link first, visible focus on every control, anchors resolve.
 //   Layout     no horizontal scroll at 360 to 1440; steps 1 to 5 above the fold at 1440x900.
 //   Content    banned words, dashes, retired name, red-flag line in steps 10, 14, 19, Chinese text tagged zh.
@@ -112,6 +113,7 @@ const stickyState = p => p.evaluate(() => {
     vis: getComputedStyle(s).visibility, body: document.body.classList.contains('has-sticky') };
 });
 const atcLabel = p => p.$eval('#atc', b => b.textContent.replace(/\s+/g, ' ').trim());
+const ATC = price => `Claim my offer · ${price}`;           // v8: the step 5 button names the offer, then the price
 const checked = (p, group) => p.$eval(`#${group} .pack__radio:checked`, r => r.value);
 async function scrollAtc(p, mode) {
   // mode: 'above' = Add to cart fully above the screen, 'partly' = its top edge still visible, 'top' = page top
@@ -149,8 +151,6 @@ test('build: every real-only block renders when its toggle is on; [VERIFY] block
   cfg.urgency.cutoff_enabled = true;
   cfg.urgency.offer_end_date = '2026-12-31';
   cfg.urgency.offer_end_line = 'Launch price until 31 December';
-  cfg.offer.gifts = ['test gift'];
-  cfg.offer.gift_lines = 'A test gift line';
   cfg.scarcity.mode = 'live_inventory';
   const cfgPath = path.join(tmp, 'toggles-on.json');
   fs.writeFileSync(cfgPath, JSON.stringify(cfg));
@@ -163,7 +163,7 @@ test('build: every real-only block renders when its toggle is on; [VERIFY] block
     assert.ok(html.includes('data-section="18-reviews"'), 'reviews step missing with reviews_wall on');
     assert.ok(html.includes(cfg.urgency.urgency_cutoff_line), 'cutoff line missing with cutoff on');
     assert.ok(html.includes('Launch price until 31 December'), 'offer end line missing');
-    assert.ok(html.includes('A test gift line'), 'gift line missing');
+    assert.ok(html.includes('YOUR FREE WELCOME KIT') && cfg.offer.kit.gifts.every(g => html.includes(g.name)), 'the Welcome Kit is missing with welcome_kit on');
     assert.ok(html.includes('boxes left in our US warehouse'), 'live inventory line missing');
     assert.ok(!html.includes('Every box comes from Qiandongnan'), 'origin-only line still shown in live_inventory mode');
     // [VERIFY] blocks: take a text run from each verify template in the sources and make sure it never ships
@@ -204,7 +204,7 @@ test('founder: the hero is on the live page, labelled and nameless; only his sig
     const info = await p.evaluate(() => {
       const f = document.querySelector('#founder');
       const s8 = document.querySelector('[data-section="08-solution-mechanism"]');
-      return { last: s8.lastElementChild === f, next: s8.nextElementSibling?.dataset.section, text: f.innerText,
+      return { after: f.previousElementSibling?.classList.contains('reveal'), next: f.nextElementSibling?.id, text: f.innerText,
         empty: !!f.querySelector('.bridge__empty'), pins: [...f.querySelectorAll('.bridge__lab')].map(x => x.textContent.trim()),
         steps: [...f.querySelectorAll('.bridge__steps li')].map(li => li.innerText.replace(/\s+/g, ' ').trim()),
         kept: f.querySelectorAll('.turn__col:not(.turn__col--new) li').length, made: f.querySelectorAll('.turn__col--new li').length,
@@ -215,8 +215,8 @@ test('founder: the hero is on the live page, labelled and nameless; only his sig
         imgs: [...f.querySelectorAll('img')].map(i => [i.getAttribute('alt'), i.loading]) };
     });
     assert.deepEqual(p.errors, []);
-    assert.ok(info.last, `${file}: the hero chapter is not the last part of step 8`);
-    assert.equal(info.next, '09-others-fall-short');
+    assert.ok(info.after, `${file}: the hero chapter must follow the answer (8b, the plaster) in step 8`);
+    assert.equal(info.next, 'herbs', `${file}: the eleven botanicals must follow the hero`);
     assert.deepEqual(info.pins, ['贵州 GUIZHOU', 'CALIFORNIA']);
     assert.equal(info.steps.length, 5);
     assert.ok(info.steps[0].endsWith('Born in China.') && info.steps[1].includes('A life in California'), `${file}: the journey lost its facts`);
@@ -247,8 +247,8 @@ test('founder: the hero is on the live page, labelled and nameless; only his sig
   }
 });
 
-const DR_STEPS = ['01 · THE CLINIC', '02 · THE QUESTION', '03 · GUIZHOU', '04 · QIANDONGNAN', '05 · THE NEW WAY'];
-const DR_PHOTOS = ['hero', 'clinic', 'study', 'journey', 'maker', 'apply', 'hold', 'portrait'];
+const DR_STEPS = ['01 · THE ACHE', '02 · THE ELDERS', '03 · GUIZHOU', '04 · QIANDONGNAN', '05 · THE NEW WAY'];
+const DR_PHOTOS = ['hero', 'clinic', 'elders', 'journey', 'maker', 'apply', 'hold', 'portrait', 'herbs'];
 const drInfo = p => p.evaluate(() => {
   const f = document.querySelector('#founder');
   return { text: f.textContent.replace(/\s+/g, ' '), hasDoctor: !!f.querySelector('#doctor'), h: f.querySelector('#doctor h3')?.textContent.trim() || '',
@@ -257,39 +257,45 @@ const drInfo = p => p.evaluate(() => {
     kept: f.querySelectorAll('.turn__col:not(.turn__col--new) li').length, made: f.querySelectorAll('.turn__col--new li').length,
     imgs: [...f.querySelectorAll('figure img')].map(i => ({ src: i.getAttribute('src'), alt: i.getAttribute('alt') || '', sample: i.hasAttribute('data-sample'),
       loading: i.loading, ok: i.complete, tag: i.parentElement.querySelector('.ph__tag')?.textContent.trim() || '' })),
-    note: f.querySelector('.bridge__note')?.textContent.trim() || '', map: !!f.querySelector('.bridge__map'), sign: !!f.querySelector('.bridge__sign--dr') };
+    note: f.querySelector('.bridge__note')?.textContent.trim() || '', map: !!f.querySelector('.bridge__map'), sign: !!f.querySelector('.bridge__sign--dr'),
+    herbsH: document.querySelector('#herbs .herbs__head h3')?.textContent.trim() || '',
+    herbsImg: [...document.querySelectorAll('#herbs .herbs__ph img')].map(i => ({ src: i.getAttribute('src'), alt: i.getAttribute('alt') || '', sample: i.hasAttribute('data-sample'),
+      ok: i.complete, tag: i.parentElement.querySelector('.ph__tag')?.textContent.trim() || '' })) };
 });
-test('doctor: the 8f doctor version is a sample behind toggles.doctor; the live page keeps the founder', async () => {
+test('doctor: the 8c doctor version is a sample behind toggles.doctor; the live page keeps the founder', async () => {
   assert.equal(CFG.toggles.doctor, false, 'toggles.doctor must stay off until a real, licensed doctor has signed off (docs/14)');
   for (const [k, v] of Object.entries(CFG.doctor).filter(([k]) => k.startsWith('doctor_') && !k.startsWith('doctor_photo_') || k === 'doctor_photo_note'))
     assert.match(v, /^\[.+\]$/, `config doctor.${k} must stay a [bracketed] placeholder until the real doctor sends it`);
   for (const k of DR_PHOTOS) assert.equal(CFG.doctor[`doctor_photo_${k}`], '', `doctor_photo_${k} must stay empty until a real photo exists`);
   const live = fs.readFileSync(path.join(SITE, 'index.html'), 'utf8');
-  for (const bad of ['id="doctor"', 'sample-dr-', 'data-sample', 'Sample photo', 'ph__tag--sample', 'A doctor went looking'])
+  for (const bad of ['id="doctor"', 'sample-dr-', 'data-sample', 'Sample photo', 'ph__tag--sample', 'A California doctor', 'What the masters showed'])
     assert.ok(!live.includes(bad), `the live build carries the doctor sample: ${bad}`);
   const r = py(['tools/build_sections.py', '--on', 'doctor', '--out', 'site/preview-doctor.html']);
   assert.equal(r.code, 0, r.out);
   const q = py(['tools/qa_check.py', 'site/preview-doctor.html']);
   assert.match(q.out, /^0 error\(s\)/m, q.out);
   const p = await open(1440, 900, { file: 'preview-doctor.html' });
-  await p.evaluate(async () => { for (const i of document.querySelectorAll('#founder img')) i.loading = 'eager';
-    await Promise.all([...document.querySelectorAll('#founder img')].map(i => i.decode().catch(() => 0))); });
+  await p.evaluate(async () => { for (const i of document.querySelectorAll('#founder img, #herbs img')) i.loading = 'eager';
+    await Promise.all([...document.querySelectorAll('#founder img, #herbs img')].map(i => i.decode().catch(() => 0))); });
   const info = await drInfo(p);
   assert.deepEqual(p.errors, []);
   assert.ok(info.hasDoctor, 'the doctor intro is missing from the preview');
-  assert.equal(info.h, 'A doctor went looking for the secret.');
+  assert.equal(info.h, 'A California doctor went back for the secret.');
   assert.deepEqual(info.order, ['bridge__intro', 'bridge__hero', 'bridge__steps', 'turn', 'bridge__sign--dr', 'bridge__note']);
   assert.deepEqual(info.steps, DR_STEPS);
   assert.deepEqual([info.kept, info.made], [3, 3], 'the doctor version shares the old way made new');
-  assert.ok(!info.map && !/Born in China|California|Founder of Norolax/.test(info.text), 'a founder part shows in the doctor version');
-  assert.equal(info.imgs.length, 8, 'eight doctor photos: hero, five steps, holding the plaster, portrait');
-  for (const x of info.imgs) {
+  assert.ok(!info.map && !/Born in China|Founder of Norolax|Someone had to/.test(info.text), 'a founder part shows in the doctor version');
+  assert.ok(/born and raised in California/.test(info.text) && info.text.includes(`at ${CFG.doctor.doctor_age}`), 'the Chinese-American story lost its facts');
+  assert.equal(info.imgs.length, 8, 'eight doctor photos in the hero: hero, five steps, holding the plaster, portrait');
+  assert.equal(info.herbsH, `What the masters showed ${CFG.doctor.doctor_short}: eleven botanicals, kept together.`, 'the herbs heading speaks of the doctor');
+  assert.equal(info.herbsImg.length, 1, 'the ninth doctor photo, with the eleven herbs');
+  for (const x of [...info.imgs, ...info.herbsImg]) {
     assert.ok(x.sample && /^assets\/web\/photo\/sample-dr-[a-z]+-\d+\.webp$/.test(x.src), `not a stamped sample: ${x.src}`);
     assert.equal(x.tag, 'Sample photo · replace', `a sample without its tag: ${x.src}`);
     assert.match(x.alt, /^Sample photo, an AI stand-in for the real doctor: /, `a sample whose alt does not say so: ${x.src}`);
     assert.ok(x.ok, `a sample did not load: ${x.src}`);
   }
-  for (const k of ['doctor_name', 'doctor_short', 'doctor_credential', 'doctor_city', 'doctor_years', 'doctor_trip_date', 'doctor_trip_length', 'doctor_quote', 'doctor_licence', 'doctor_disclosure', 'doctor_photo_note'])
+  for (const k of ['doctor_name', 'doctor_short', 'doctor_credential', 'doctor_city', 'doctor_roots', 'doctor_age', 'doctor_years', 'doctor_trip_date', 'doctor_trip_length', 'doctor_quote', 'doctor_licence', 'doctor_disclosure', 'doctor_photo_note'])
     assert.ok(info.text.includes(CFG.doctor[k]), `placeholder ${k} does not show in the preview`);
   assert.ok(info.note.startsWith(CFG.doctor.doctor_disclosure) && info.note.endsWith('The paintings in this step are illustrations.'), info.note);
   assert.ok(!/[–—]/.test(info.text), 'a dash in the doctor chapter');
@@ -305,6 +311,7 @@ test('doctor: with real facts and photos the doctor version shows them, with no 
   const cfg = structuredClone(CFG);
   cfg.toggles.doctor = true;
   Object.assign(cfg.doctor, { doctor_name: 'Dr. Test Person', doctor_short: 'Dr. Person', doctor_credential: 'DACM, L.Ac.', doctor_city: 'Austin, Texas',
+    doctor_roots: 'Guangdong', doctor_age: '40',
     doctor_years: '22', doctor_trip_date: 'May 2026', doctor_trip_length: 'Three weeks', doctor_quote: 'A test quote in the doctor\'s own words.',
     doctor_licence: 'L.Ac., Texas, AC-0000', doctor_disclosure: 'Dr. Person is a paid adviser to Norolax.', doctor_photo_note: 'Photos from the trip.' });
   for (const k of DR_PHOTOS) cfg.doctor[`doctor_photo_${k}`] = 'assets/web/photo/fd-hero-elder-800.webp';
@@ -324,9 +331,12 @@ test('doctor: with real facts and photos the doctor version shows them, with no 
     assert.ok(info.hasDoctor && info.sign);
     assert.equal(info.imgs.length, 8);
     assert.ok(info.imgs.some(x => x.alt === 'Dr. Person holding up one Norolax plaster'), 'the holding-the-plaster alt names the doctor');
-    assert.ok(info.imgs.every(x => !x.sample && !x.tag && x.src === 'assets/web/photo/fd-hero-elder-800.webp'), JSON.stringify(info.imgs));
+    assert.ok([...info.imgs, ...info.herbsImg].every(x => !x.sample && !x.tag && x.src === 'assets/web/photo/fd-hero-elder-800.webp'), JSON.stringify(info.imgs));
+    assert.deepEqual(info.herbsImg.map(x => x.alt), ['Dr. Person with the eleven botanicals and a Norolax plaster']);
+    assert.equal(info.herbsH, 'What the masters showed Dr. Person: eleven botanicals, kept together.');
     assert.ok(info.imgs.some(x => x.alt === 'Dr. Test Person, DACM, L.Ac.'), 'the portrait alt names the doctor');
-    assert.ok(info.text.includes('Dr. Test Person, DACM, L.Ac., has treated aching backs in Austin, Texas for 22 years.'), 'the intro did not fill in');
+    assert.ok(info.text.includes('Dr. Test Person, DACM, L.Ac., was born and raised in California, in a family from Guangdong. For 22 years he has treated aching backs in Austin, Texas. Then, at 40, his own lower back began to ache'), 'the intro did not fill in');
+    assert.ok(info.text.includes('22 years treating aching backs. Then, at 40, his own began to ache.'), 'step 01 did not fill in');
     assert.ok(info.text.includes('Licence: L.Ac., Texas, AC-0000'), 'the licence line did not fill in');
     assert.ok(info.note.startsWith('Dr. Person is a paid adviser to Norolax.'), info.note);
     await close(p);
@@ -336,45 +346,87 @@ test('doctor: with real facts and photos the doctor version shows them, with no 
   }
 });
 
-test('story: steps 6 to 8 tell the past in classical paintings, with sources, and no Western model', async () => {
+test('story: steps 6 to 8 show the root problem, the root cause and the root solution; the past in classical paintings, with sources', async () => {
   const p = await open(1440, 900);
   const info = await p.evaluate(() => {
-    const figs = sel => [...document.querySelectorAll(`${sel} figure`)].map(f => ({ img: f.querySelector('img')?.getAttribute('src') || '',
-      alt: f.querySelector('img')?.getAttribute('alt') || '', tag: f.querySelector('.ph__tag')?.textContent.trim() || '' }));
+    const fig = f => ({ img: f.querySelector('img')?.getAttribute('src') || '', alt: f.querySelector('img')?.getAttribute('alt') || '', tag: f.querySelector('.ph__tag')?.textContent.trim() || '' });
     const s8 = document.querySelector('#secret');
+    const txt = sel => [...document.querySelectorAll(sel)].map(x => x.textContent.replace(/\s+/g, ' ').trim());
     return {
-      s6: figs('#problem'), s7: figs('#root'),
-      s8: [...s8.children].filter(c => c.id !== 'founder').flatMap(c => [...c.querySelectorAll('figure')]).map(f => ({ img: f.querySelector('img')?.getAttribute('src') || '',
-        alt: f.querySelector('img')?.getAttribute('alt') || '', tag: f.querySelector('.ph__tag')?.textContent.trim() || '' })),
+      s6: [...document.querySelectorAll('#problem figure')].map(fig), s7: [...document.querySelectorAll('#root figure')].map(fig),
+      // the past (8a place, 8e mountain, 8f master): paintings only; 8b (the plaster), the hero and 8d (the herbs) are the present
+      s8: [...s8.children].filter(c => ['place', 'mount', 'master'].some(k => c.classList.contains(k))).flatMap(c => [...c.querySelectorAll('figure')]).map(fig),
       parts: [...s8.children].map(c => c.classList[c.classList.length - 1]),
       sayings: [...document.querySelectorAll('.saying')].map(x => [x.querySelector('[lang="zh-Hans"]')?.textContent.trim(), x.querySelector('b')?.textContent.trim()]),
-      causes: [...document.querySelectorAll('#root .cause__k')].map(x => x.textContent.trim()),
+      causes: txt('#root .cause__k'), routes: txt('#root .route__h'), why: txt('#root .route__why'),
+      pains: txt('#problem .pains b'), toll: txt('#problem .toll__list li'), h6: txt('#problem h2')[0],
+      reveal: { h: txt('#secret .reveal h3')[0], img: s8.querySelector('.reveal img')?.getAttribute('src') || '', name: txt('#secret .reveal__name')[0] },
+      herbs: txt('#herbs .herb__use'), herbEn: txt('#herbs .herb__en'), cool: document.querySelectorAll('#herbs .cool__item').length,
+      herbNote: txt('#herbs .note'), inStep10: !!document.querySelector('#plaster #herbs, #plaster .herbgrid'),
       history: [...document.querySelectorAll('.age__line li')].map(li => (li.querySelector('.age__n')?.textContent || li.querySelector('.age__k').textContent).trim()),
-      rares: [...document.querySelectorAll('.rare__en')].map(x => x.textContent.trim()),
-      craft: document.querySelectorAll('.master .craft__i').length,
-      srcs: [...document.querySelectorAll('#root .src, #secret .age .src, #secret .mount .src')].map(x => x.textContent.trim()),
-      zh: [...document.querySelectorAll('.saying__cn, .cause__cn, .rare__cn')].every(x => x.closest('[lang="zh-Hans"]')),
+      rares: txt('.rare__en'), craft: document.querySelectorAll('.master .craft__i').length,
+      srcs: txt('#root .src, #secret .age .src, #secret .mount .src'),
+      zh: [...document.querySelectorAll('.saying__cn, .cause__cn, .rare__cn, .reveal__cn, .herb__cn')].every(x => x.closest('[lang="zh-Hans"]')),
+      xs: [...document.querySelectorAll('#others .xs__card')].map(c => ({ k: c.querySelector('.xs__k').textContent.replace(/\s+/g, ' ').trim(),
+        facts: [...c.querySelectorAll('.xs__facts b')].map(b => b.textContent.trim()), cap: c.querySelector('.xs__cap')?.textContent.trim() })),
+      h9: txt('#others h2')[0], cmp: txt('#others .cmp tbody th'), label: txt('#plaster .layer__label')[0] || '',
+      patch: [6, 7, 8, 9, 10, 11, 13, 14].map(n => document.querySelector(`[data-section^="${String(n).padStart(2, '0')}-"]`)?.textContent || '').join(' ').replace(/\s+/g, ' '),
     };
   });
   assert.deepEqual(p.errors, []);
-  // the past is painted: every picture in steps 6, 7 and 8a to 8d is a pt-* painting tagged Illustration; no "Model" tag
-  const painted = [...info.s6, ...info.s7, ...info.s8];
-  assert.equal(painted.length, 1 + 1 + 1 + 1 + 3 + 1 + 3, 'the number of paintings in steps 6 to 8 changed');
+  // step 6: the root problem itself, no figure in pain (v8): the anatomical plate, tagged Illustration; the body, then the life
+  assert.equal(info.s6.length, 1);
+  assert.match(info.s6[0].img, /\/pb-back-\d+\.webp$/, 'step 6 must show the root problem plate, not a person in pain');
+  assert.equal(info.s6[0].tag, 'Illustration');
+  assert.match(info.s6[0].alt, /^An anatomical drawing of the lower back/);
+  assert.match(info.h6, /\?$/, 'step 6 asks its question');
+  assert.deepEqual(info.pains, ['The morning.', 'The drive.', 'The grandkids.', 'The night.']);
+  assert.equal(info.toll.length, 5, 'what it takes from you: five lines');
+  // the past is painted: every picture in steps 7 and 8a, 8e, 8f is a pt-* painting tagged Illustration; no "Model" tag
+  const painted = [...info.s7, ...info.s8];
+  assert.equal(painted.length, 1 + 1 + 1 + 3 + 1 + 3, 'the number of paintings in steps 7 and 8 changed');
   for (const f of painted) {
     assert.match(f.img, /\/pt-[a-z]+-\d+\.webp$/, `not a painting: ${f.img}`);
     assert.equal(f.tag, 'Illustration', `a painting without its Illustration tag: ${f.img}`);
     assert.match(f.alt, /^A classical (Chinese|channel)/, `a painting whose alt does not say what it is: ${f.img}`);
   }
-  assert.deepEqual(info.parts, ['place', 'age', 'mount', 'master', 'why', 'bridge']);
-  assert.deepEqual(info.sayings.map(x => x[0].replace(/\s/g, '')), ['久坐伤肉', '通则不痛痛则不通', '千年苗医万年苗药']);
-  assert.ok(info.sayings.every(x => /^".+"$/.test(x[1])), 'a saying without its English in quotes');
+  // step 7: why what you tried cannot reach it, then the outside way
   assert.deepEqual(info.causes, ['LONG SITTING', 'COLD AND DAMP', 'STRAIN']);
-  assert.deepEqual(info.history, ['3,000+', '2,000+', '168 BCE', '祖传', '1864', '2008', '2016', 'TODAY']);
+  assert.deepEqual(info.routes, ['A PILL · THE LONG WAY ROUND', 'A HEATING PAD · TIED TO A CHAIR', 'A THIN DRUGSTORE PATCH · HALF A DAY', 'THE OUTSIDE WAY · ON THE SPOT']);
+  assert.equal(info.why.length, 4);
+  assert.ok(/8 to 12 hours/.test(info.why[2]) && /typically/.test(info.why[2]), 'the drugstore patch wear time is what its label typically says, nothing more');
+  // step 8: the answer first (the plaster), the hero, the eleven botanicals as tradition, then the past
+  assert.deepEqual(info.parts, ['place', 'reveal', 'bridge', 'herbs', 'mount', 'master', 'age', 'why']);
+  assert.match(info.reveal.img, /\/nx-still-duo-\d+\.webp$/, '8b opens on the plaster itself');
+  assert.equal(info.reveal.h, 'The old outside way, in a gāoyào you wear.');
+  assert.match(info.reveal.name, /gāoyào · the Chinese herbal plaster\. Not a patch\./);
+  assert.ok(!info.inStep10, 'the eleven botanicals moved to step 8');
+  assert.equal(info.herbs.length, 8, 'eight herbs, each with its tradition');
+  for (const h of info.herbs) assert.match(h, /^In (Chinese|Miao folk|the folk) medicine|^In the folk medicine of southern China/, `a herb line is not told as tradition: ${h}`);
+  assert.equal(info.cool, 3);
+  assert.ok(info.herbNote.some(n => n.startsWith('In the US, camphor and menthol are the active ingredients.')), 'the US actives line');
+  assert.ok(info.herbNote.some(n => /told as tradition/.test(n) && /not a claim/.test(n)), 'the tradition note');
+  assert.deepEqual(info.sayings.map(x => x[0].replace(/\s/g, '')), ['通则不痛痛则不通', '千年苗医万年苗药']);
+  assert.ok(info.sayings.every(x => /^".+"$/.test(x[1])), 'a saying without its English in quotes');
+  assert.deepEqual(info.history, ['3,000+', '2,000+', '1864', '2008', 'TODAY']);
   assert.deepEqual(info.rares, ['Notoginseng', 'Eucommia bark', "Dragon's blood"]);
   assert.equal(info.craft, 3);
-  assert.equal(info.srcs.length, 3, 'steps 7, 8b and 8c each end with their sources');
+  assert.equal(info.srcs.length, 3, 'steps 7, 8g and 8e each end with their sources');
   assert.ok(info.srcs.every(t => /^(Sources:|The lines in quotes are from)/.test(t)), 'a sources line lost its lead');
   assert.ok(info.zh, 'Chinese text not tagged zh-Hans');
+  // step 9: not a patch, a gāoyào: the cross-section, what is inside one plaster, the table
+  assert.match(info.h9, /\?$/, 'step 9 asks its question');
+  assert.equal(info.xs.length, 2);
+  assert.match(info.xs[0].k, /^A THIN DRUGSTORE PATCH$/);
+  assert.match(info.xs[1].k, /THE 24-HOUR HERB LAYER/);
+  assert.deepEqual(info.xs[1].facts, ['11', '3', 'Qiandongnan', '17 × 25 cm', 'Up to 24 h']);
+  assert.ok(info.xs.every(x => x.cap === 'Illustration, not to scale.'), 'the cross-section is a drawing: say so');
+  assert.deepEqual(info.cmp, ['What is in it', 'How long one lasts', 'Nothing to swallow', 'No power or reheating', 'Wear it while you move', 'Covers the whole lower back', 'A tradition behind it']);
+  assert.match(info.label, /Camphor and menthol are the active ingredients, for the temporary relief of minor aches and pains of muscles and joints\./, 'step 10 carries the label line');
+  // never "patch" for ours (docs/08 v8): in steps 6 to 14 the word only names other products, or says ours is not one
+  for (const m of info.patch.matchAll(/[^.]{0,40}\bpatch(es)?\b/gi))
+    assert.match(m[0], /drugstore patch|not a patch/i, `"patch" used for our plaster: ...${m[0]}`);
+  assert.ok(!/\b(deeper|faster|stronger) than\b/i.test(info.patch), 'a comparison claim we cannot test');
   await close(p);
 });
 
@@ -386,7 +438,7 @@ test('structure: steps in order, one h1, two CTAs, no other buy buttons or cart 
   assert.equal(await p.$$eval('h1', e => e.length), 1);
   assert.deepEqual(await p.$$eval('[data-cta]', e => e.map(x => x.dataset.cta)), ['primary', 'sticky']);
   const buyish = await p.$$eval('a, button, input[type=submit]', els => els
-    .filter(e => /add to cart|buy now|order now|checkout|get yours|shop now/i.test(e.textContent || e.value || ''))
+    .filter(e => /add to cart|claim my offer|buy now|order now|checkout|get yours|shop now/i.test(e.textContent || e.value || ''))
     .map(e => e.id || e.className));
   assert.deepEqual(buyish, ['atc'], 'only the step-5 Add to cart may say buy');
   const cartLinks = await p.$$eval('a[href]', els => els.map(e => e.getAttribute('href')).filter(h => /\/cart|checkout/i.test(h)));
@@ -400,7 +452,7 @@ test('packs: default pack checked in both selectors and shown on the button and 
   const p = await open();
   assert.equal(await checked(p, 'packs-5'), DEFAULT.id);
   assert.equal(await checked(p, 'packs-16'), DEFAULT.id);
-  assert.equal(await atcLabel(p), `Add to cart · ${DEFAULT.price}`);
+  assert.equal(await atcLabel(p), ATC(DEFAULT.price));
   assert.equal(await p.$eval('#sticky [data-bind="title"]', e => e.textContent), DEFAULT.title);
   assert.equal(await p.$eval('#sticky [data-bind="price"]', e => e.textContent), DEFAULT.price);
   assert.equal(await p.$$eval('.pack.is-on', e => e.length), 2);
@@ -413,7 +465,7 @@ test('packs: choosing in step 5 updates step 16, the button, the sticky bar and 
   const events = await p.evaluateHandle(() => { const a = []; document.addEventListener('nx:pack', e => a.push(e.detail.id)); return a; });
   await p.click(`#packs-5 .pack__radio[value="${target.id}"]`);
   assert.equal(await checked(p, 'packs-16'), target.id);
-  assert.equal(await atcLabel(p), `Add to cart · ${target.price}`);
+  assert.equal(await atcLabel(p), ATC(target.price));
   assert.equal(await p.$eval('#sticky [data-bind="title"]', e => e.textContent), target.title);
   assert.equal(await p.$eval('[data-bind-sr]', e => e.textContent), `${target.title}, ${target.price}`);
   assert.deepEqual(await p.$$eval('.pack.is-on .pack__radio', e => e.map(x => x.value)), [target.id, target.id]);
@@ -427,7 +479,7 @@ test('packs: choosing in step 16 updates step 5', async () => {
   await p.locator(`#packs-16 .pack__radio[value="${target.id}"]`).scrollIntoViewIfNeeded();
   await p.click(`#packs-16 .pack__radio[value="${target.id}"]`);
   assert.equal(await checked(p, 'packs-5'), target.id);
-  assert.equal(await atcLabel(p), `Add to cart · ${target.price}`);
+  assert.equal(await atcLabel(p), ATC(target.price));
   await close(p);
 });
 
@@ -438,7 +490,7 @@ test('packs: arrow keys move the choice and stay in sync', async () => {
   const next = PACKS[PACKS.findIndex(x => x.id === DEFAULT.id) + 1];
   assert.equal(await checked(p, 'packs-5'), next.id);
   assert.equal(await checked(p, 'packs-16'), next.id);
-  assert.equal(await atcLabel(p), `Add to cart · ${next.price}`);
+  assert.equal(await atcLabel(p), ATC(next.price));
   await close(p);
 });
 
@@ -489,11 +541,11 @@ test('styles (Shopify): a style re-points every card (variant, price, struck pri
     was: e.querySelector('.pack__was:not([hidden])')?.lastChild.textContent || null,
     save: e.querySelector('.pack__save:not([hidden])')?.textContent || null })));
   const want = Object.values(table[1].packs).map(x => ({ variant: String(x.variant), disabled: !x.available, now: x.price, per: x.per,
-    was: x.was, save: x.save ? `You save ${x.save}` : null }));
+    was: x.was, save: x.was ? `Save ${Math.round((money(x.was) - money(x.price)) * 100 / money(x.was))}%` : null }));
   assert.deepEqual(await cards('5'), want);
   assert.deepEqual(await cards('16'), want);
   assert.equal(await checked(p, 'packs-5'), ids[0], 'a sold-out pack must hand the choice to the first one in stock');
-  assert.equal(await atcLabel(p), `Add to cart · ${table[1].packs[ids[0]].price}`);
+  assert.equal(await atcLabel(p), ATC(table[1].packs[ids[0]].price));
   assert.equal(await p.$eval('.stack-v__total [data-bind="save"]', e => e.textContent), table[1].packs[ids[0]].save || '');
   await Promise.all([p.waitForURL('**/cart'), p.click('#atc')]);
   assert.deepEqual(body, { items: [{ id: table[1].packs[ids[0]].variant, quantity: 1 }] });
@@ -508,7 +560,7 @@ test('offer: each card shows its bundle photo, the deal, the free boxes and the 
       deal: e.querySelector('.pack__deal')?.textContent || null, free: e.querySelector('.pack__free')?.textContent || null,
       save: e.querySelector('.pack__save')?.textContent || null })));
     assert.deepEqual(got, PACKS.map(x => ({ id: x.id, img: `assets/web/photo/${x.img}-240.webp`, deal: x.deal || null,
-      free: x.free ? `+${x.free} free` : null, save: x.was ? `You save $${money(x.was) - money(x.price)}` : null })));
+      free: x.free ? `+${x.free} free` : null, save: x.was ? `Save ${Math.round((money(x.was) - money(x.price)) * 100 / money(x.was))}%` : null })));
   }
   const art = () => p.$eval('[data-section="16-offer"] [data-bind-img]', i => ({ src: i.getAttribute('src'), alt: i.alt, srcset: i.srcset }));
   assert.equal((await art()).src, `assets/web/photo/${DEFAULT.img}-1200.webp`);
@@ -518,7 +570,11 @@ test('offer: each card shows its bundle photo, the deal, the free boxes and the 
   assert.equal(after.src, `assets/web/photo/${other.img}-1200.webp`);
   assert.ok(after.srcset.split(',').every(x => x.includes(other.img)), after.srcset);
   assert.match(after.alt, new RegExp(`^${other.n} Norolax book box`));
-  assert.equal(await p.$eval('.stack-v__total [data-bind="was"]', e => e.textContent), other.was || '');
+  // the value stack: without the kit its total is the boxes at the single-box price, and the saving is the free boxes
+  assert.equal(await p.$eval('[data-stack] [data-bind="boxval"]', e => e.textContent), other.was || other.price);
+  assert.equal(await p.$eval('.stack-v__total [data-bind="total"]', e => e.textContent), other.was || '');
+  assert.equal(await p.$eval('.stack-v__total [data-bind="save"]', e => e.textContent), other.was ? `$${money(other.was) - money(other.price)}` : '');
+  assert.equal(await p.$$eval('.stack-v__gift', e => e.length), 0, 'gift rows in the stack while the kit is off');
   assert.equal(await p.$eval('.stack-v__total [data-bind="price"]', e => e.textContent), other.price);
   // every deal that says free is backed by a struck single-box price (FTC 16 CFR 251: the free box needs a real regular price)
   for (const x of PACKS.filter(y => y.free)) {
@@ -755,7 +811,7 @@ test('slides: square, every word in the alt text, only page words, prices from c
     assert.ok(!/FDA|approved|clinically/i.test(sl.alt), `a regulatory claim on ${sl.id}`);
     const enc = sl.alt.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
     if (sl.sample) {
-      assert.ok(sl.alt.startsWith('SAMPLE') && /\[[^\]]+\]/.test(sl.alt), `${sl.id} is a sample: stamped, with [bracketed] fields`);
+      assert.ok(sl.alt.startsWith('SAMPLE') && /Sample layout/.test(sl.alt) && /Sample photo/.test(sl.alt), `${sl.id} is a sample: stamped, its photo tagged, and it says so`);
       assert.ok(!live.includes(sl.id), `the SAMPLE slide ${sl.id} is on the live page`);
     } else {
       assert.ok(live.includes(`data-alt="${enc}"`), `the live gallery's alt for ${sl.id} is not every word on the slide (slides.json)`);
@@ -770,7 +826,7 @@ test('slides: square, every word in the alt text, only page words, prices from c
   const text = live.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&#x27;|&#39;/g, "'").replace(/\s+/g, ' ');
   for (const line of ['One thick herbal layer, worn right on the ache.', 'Cool first, then a gentle warmth.', 'Wear it all day. Sleep in it.', 'On the spot, not through your stomach.',
     'Older than any pill in your cabinet.', 'Miao medicine is believed to reach back at least 3,000 years.', 'from the outside, right on the spot', 'Never written down. Handed down.', 'master to apprentice',
-    'The old way, made new.', 'The formula, kept whole, in a modern plaster made in Qiandongnan.', 'Relief you wear, not swallow.', 'Stock up for the bad weeks.'])
+    'The old way, made new.', 'The formula, kept whole, in a modern plaster made in Qiandongnan.', 'Relief you wear, not swallow.', 'Why buy one box when the second is free?'])
     assert.ok(text.toLowerCase().includes(line.replace(/\.$/, '').toLowerCase()), `a slide line is not on the page: ${line}`);
   // the review build: the SAMPLE reviews slide and the doctor stand-in join the strip, tagged and stamped
   const r = py(['tools/build_sections.py', '--on', 'certificates', '--on', 'sample', '--on', 'reviews_wall', '--out', 'site/preview-samples.html']);
@@ -791,47 +847,117 @@ test('slides: square, every word in the alt text, only page words, prices from c
   assert.deepEqual(p.errors, []);
   await close(p);
 });
-test('samples: the paperwork panel and the review cards are SAMPLE layouts in the review build, absent from the live page', async () => {
+test('samples: the paperwork gallery and the review wall are SAMPLE layouts in the review build, absent from the live page', async () => {
   const live = fs.readFileSync(path.join(SITE, 'index.html'), 'utf8');
-  for (const bad of ['class="docs"', 'doc__stamp', 'rev__stamp', 'revs__sum', 'Sample layout', 'data-sample'])
+  for (const bad of ['class="docs"', 'doc__stamp', 'doc__open', 'sample-cert-', 'rev__stamp', 'revs__sum', 'class="rvw', 'sample-rv-', 'Sample layout', 'Sample document', 'data-sample'])
     assert.ok(!live.includes(bad), `the live page carries a sample: ${bad}`);
   assert.ok(!/FDA approved|approved by the FDA/i.test(live));
   const p = await open(1440, 900, { file: 'preview-samples.html' });
   const info = await p.evaluate(() => {
-    const d = document.querySelector('.docs'), revs = [...document.querySelectorAll('#reviews-list .rev')];
-    return { docs: d ? [...d.querySelectorAll('.doc')].map(x => ({ k: x.querySelector('.doc__k')?.textContent.trim(), stamp: !!x.querySelector('.doc__stamp'),
-      text: x.textContent.replace(/\s+/g, ' ') })) : [], fine: d?.querySelector('.docs__fine')?.textContent.replace(/\s+/g, ' ').trim() || '',
-      revs: revs.map(r => ({ stamp: !!r.querySelector('.rev__stamp'), img: r.querySelector('img')?.getAttribute('src') || '', tag: r.querySelector('.ph__tag')?.textContent.trim() || '',
-        text: r.textContent.replace(/\s+/g, ' ') })), sum: document.querySelector('.revs__sum')?.textContent.replace(/\s+/g, ' ') || '',
-      all: document.body.textContent.replace(/\s+/g, ' ') };
+    const T = e => (e?.textContent || '').replace(/\s+/g, ' ').trim(), d = document.querySelector('.docs');
+    return {
+      docs: d ? [...d.querySelectorAll('.doc')].map(x => ({ k: T(x.querySelector('.doc__k')), stamp: !!x.querySelector('.doc__stamp'),
+        img: x.querySelector('.doc__open img')?.getAttribute('src') || '', alt: x.querySelector('.doc__open img')?.alt || '',
+        big: x.querySelector('.doc__open')?.dataset.src || '', tag: T(x.querySelector('.doc__open .ph__tag')), text: T(x) })) : [],
+      fac: T(d?.querySelector('.docs__fac')), fine: T(d?.querySelector('.docs__fine')),
+      sum: T(document.querySelector('.rvw__sum')), avg: T(document.querySelector('.rvw__avg')),
+      bars: [...document.querySelectorAll('.rvw__bars li b')].map(b => +b.textContent.replace(/,/g, '')),
+      cards: [...document.querySelectorAll('#rvw .rvc')].map(c => ({ stamp: !!c.querySelector('.rev__stamp'), img: c.querySelector('img')?.getAttribute('src') || '',
+        alt: c.querySelector('img')?.alt || '', tag: T(c.querySelector('.ph__tag')), stars: c.querySelector('.stars')?.getAttribute('aria-label') || '',
+        t: T(c.querySelector('.rvc__t')), by: T(c.querySelector('.rvc__by')), meta: T(c.querySelector('.rvc__meta')), style: T(c.querySelector('.rvc__style')), text: T(c) })),
+      vids: [...document.querySelectorAll('.vid')].map(v => ({ stamp: !!v.querySelector('.rev__stamp'), t: T(v.querySelector('.vid__t')) })),
+      real: document.querySelector('#reviews-list').children.length,
+      all: T(document.body) };
   });
-  assert.equal(info.docs.length, 4, 'four documents: drug listing, facility registration, GMP, batch lab test');
+  // 12 · four stamped document pictures, each with its caption and [bracketed] number, opening larger
+  assert.deepEqual(info.docs.map(x => (x.img.match(/sample-cert-[a-z]+/) || [''])[0]), ['sample-cert-gmp', 'sample-cert-iso', 'sample-cert-lab', 'sample-cert-ndc']);
   for (const x of info.docs) {
     assert.ok(x.stamp, `${x.k}: no SAMPLE stamp`);
+    assert.equal(x.tag, 'Sample document · replace', `${x.k}: the picture is not tagged`);
+    assert.match(x.big, /^assets\/web\/photo\/sample-cert-[a-z]+-1200\.webp$/, `${x.k}: no larger picture to open`);
+    assert.match(x.alt, /^Sample document, an AI stand-in for the real/, `${x.k}: the alt does not say it is a stand-in`);
     assert.match(x.text, /\[[^\]]+\]/, `${x.k}: its number is not a [bracketed] placeholder`);
   }
+  assert.match(info.fac, /registered drug facility.*\[FEI/);
   assert.match(info.fine, /FDA registration and listing are not FDA approval \(21 CFR 207\.77\)/);
-  assert.ok(!/\bapproved\b/i.test(info.all.replace(/not FDA approval/g, '')), 'the word "approved" in the samples build');
-  assert.ok(info.revs.length >= 6, `${info.revs.length} sample review cards`);
-  for (const r of info.revs) {
-    assert.ok(r.stamp, 'a sample review without its SAMPLE stamp');
-    assert.match(r.text, /\[First name, last initial\]/, 'a sample review with a made-up name');
-    assert.ok(/^assets\/web\/photo\/(nx|ing|obj)-/.test(r.img), `a sample review photo that is not a product photo: ${r.img}`);
-    assert.equal(r.tag, 'Sample photo');
+  assert.ok(!/\bapproved\b|FDA[- ]approved|FDA logo/i.test(info.all.replace(/not FDA approval/g, '')), 'the word "approved" in the samples build');
+  // the viewer: a modal <dialog> with the large picture and the caption; Esc closes it and focus goes back to the document
+  await p.locator('.doc__open').nth(2).click();
+  const dv = await p.evaluate(() => { const d = document.querySelector('dialog.docview');
+    return d && { open: d.open, modal: d.matches(':modal'), src: d.querySelector('img').getAttribute('src'), cap: d.querySelector('figcaption').textContent,
+      tag: d.querySelector('.ph__tag').textContent, focus: document.activeElement === d.querySelector('.docview__close') }; });
+  assert.ok(dv && dv.open && dv.modal && dv.focus, `the document viewer did not open as a modal: ${JSON.stringify(dv)}`);
+  assert.equal(dv.src, 'assets/web/photo/sample-cert-lab-1200.webp');
+  assert.match(dv.cap, /outside lab/); assert.equal(dv.tag, 'Sample document · replace');
+  await p.keyboard.press('Escape');
+  assert.equal(await p.evaluate(() => document.querySelector('dialog.docview').open), false, 'Esc did not close the viewer');
+  assert.ok(await p.evaluate(() => document.activeElement === document.querySelectorAll('.doc__open')[2]), 'focus did not go back to the document');
+  await p.locator('.doc__open').first().click();
+  await p.locator('.docview__close').click();
+  assert.equal(await p.evaluate(() => document.querySelector('dialog.docview').open), false, 'Close did not close the viewer');
+  // 18 · the summary: 4.8 from bars that add up
+  assert.equal(info.avg, '4.8');
+  for (const re of [/4\.8 out of 5/, /Based on 1,284 reviews/, /Verified buyers only/]) assert.match(info.sum, re);
+  assert.equal(info.bars.length, 5);
+  assert.equal(info.bars.reduce((a, b) => a + b, 0), 1284, 'the star bars do not add up to 1,284');
+  assert.equal(Math.round(info.bars.reduce((a, n, i) => a + n * (5 - i), 0) / 1284 * 10) / 10, 4.8, 'the bars do not average 4.8');
+  // the cards: twelve, eight with a stamped stand-in photo, mostly five stars, one honest three
+  assert.equal(info.cards.length, 12, 'twelve sample reviews');
+  const ph = info.cards.filter(c => c.img);
+  assert.deepEqual(ph.map(c => (c.img.match(/sample-rv-\d/) || [''])[0]), [1, 2, 3, 4, 5, 6, 7, 8].map(n => `sample-rv-${n}`));
+  for (const c of ph) {
+    assert.equal(c.tag, 'Sample photo · replace', `${c.t}: the photo is not tagged`);
+    assert.match(c.alt, /^Sample photo, an AI stand-in for a real customer: /, `${c.t}: the alt does not say it is a stand-in`);
   }
-  assert.ok(info.revs.some(r => /Translated from Chinese/.test(r.text)), 'the translated-review layout is missing');
-  assert.match(info.sum, /\[4\.x\]/, 'the rating stays a [bracketed] placeholder');
+  for (const c of info.cards) {
+    assert.ok(c.stamp, `${c.t}: no SAMPLE stamp`);
+    assert.match(c.stars, /^Rated [1-5] out of 5$/, `${c.t}: no star rating`);
+    assert.ok(c.t.length > 10, 'a review without a headline');
+    assert.match(c.by, /^[A-Z][a-z]+ [A-Z]\. \d{2} · [A-Z][A-Za-z .]+, [A-Z][A-Za-z ]+$/, `name, age, city and state: ${c.by}`);
+    assert.match(c.meta, /^Verified buyer (Lower back|Neck or knee) plaster [A-Z][a-z]{2} \d{1,2}, 2026$/, `verified, plaster style and date: ${c.meta}`);
+    assert.ok(!/\b(cure[sd]?|fix(es|ed)?|heal(s|ed|ing)?|gone forever|doctor said|permanent)\b/i.test(c.text), `not relief language: ${c.t}`);
+    assert.ok(!/\bpatch\b/i.test(c.t) || /not a drugstore patch/i.test(c.t), `a headline calls ours a patch: ${c.t}`);
+  }
+  const stars = info.cards.map(c => +c.stars.match(/\d/)[0]);
+  assert.ok(stars.filter(s => s === 5).length >= 8 && stars.includes(4) && stars.includes(3), `the star mix: ${stars}`);
+  assert.ok(info.cards.some(c => /^Rated 3/.test(c.stars) && /smell/i.test(c.text) && /adhesive/i.test(c.text)), 'the honest three star review (the smell, the adhesive)');
+  assert.equal(info.vids.length, 3, 'three video slots');
+  for (const v of info.vids) assert.ok(v.stamp && v.t.length > 10 && !v.t.includes('['), `a video slot: ${JSON.stringify(v)}`);
+  assert.equal(info.real, 0, 'sample text in the real review list');
+  assert.ok(!/trustpilot/i.test(info.all), 'another platform named');
   assert.ok(!/[–—]/.test(info.all), 'a dash in the samples build');
+  for (const re of BANNED) assert.ok(!re.test(info.cards.map(c => c.text).join(' ')), `banned word in a sample review: ${re}`);
+  // the filters: each chip shows only its reviews, says how many, and All brings every one back
+  const shown = () => p.$$eval('#rvw .rvc', a => a.filter(c => !c.hidden).length);
+  const expect = { 'With photos': 8, '5 stars': stars.filter(s => s === 5).length,
+    'Lower back': info.cards.filter(c => c.style === 'Lower back plaster').length, 'Neck or knee': info.cards.filter(c => c.style === 'Neck or knee plaster').length, All: 12 };
+  assert.equal(expect['Lower back'] + expect['Neck or knee'], 12);
+  for (const [name, n] of Object.entries(expect)) {
+    const chip = p.locator('.rvw__chip', { hasText: name });
+    await chip.click();
+    assert.equal(await shown(), n, `${name}: ${n} reviews expected`);
+    assert.equal(await chip.getAttribute('aria-pressed'), 'true');
+    assert.equal(await p.locator('.rvw__chip[aria-pressed="true"]').count(), 1);
+    assert.equal((await p.locator('.rvw__count').textContent()).trim(), `Showing ${n} reviews`);
+  }
+  assert.equal(await p.locator('.rvw__more').isVisible(), true, 'All did not bring the text reviews back');
   assert.deepEqual(p.errors, []);
   await close(p);
 });
 
 // ================================================================= FAQ
-test('faq: 15 questions, the first open, Enter toggles', async () => {
+test('faq: 18 questions, the big objections first, the first open, Enter toggles', async () => {
   const p = await open();
   const open0 = await p.$$eval('[data-section="19-faq"] details', d => d.map(x => x.open));
-  assert.equal(open0.length, 15);
-  assert.deepEqual(open0, [true, ...Array(14).fill(false)]);
+  assert.equal(open0.length, 18);
+  assert.deepEqual(open0, [true, ...Array(17).fill(false)]);
+  const qs = await p.$$eval('[data-section="19-faq"] summary', s => s.map(x => x.textContent.trim()));
+  assert.equal(qs[0], "Isn't this just another patch?");
+  for (const q of ['What is a gāoyào?', 'What will I feel, and how fast?', 'Will it stay on through the night?', 'Does it smell?', 'I have sensitive skin. Can I use it?', "What if it doesn't work for me?"])
+    assert.ok(qs.includes(q), `FAQ: ${q} missing`);
+  const faq = await p.$eval('[data-section="19-faq"]', e => e.textContent.replace(/\s+/g, ' '));
+  assert.ok(!/\b(our|this|the norolax) patch\b/i.test(faq), 'the FAQ calls ours a patch');
+  assert.match(faq, /cool of the menthol comes first.*warmth of the camphor/);
   const sum = p.locator('[data-section="19-faq"] details:nth-of-type(2) summary').first();
   await sum.focus();
   await p.keyboard.press('Enter');
@@ -920,7 +1046,7 @@ test('layout: steps 1 to 5 sit above the fold at 1440x900 and 1280x800; headline
 test('layout: body text is at least 17px on phones and 19px on desktop', async () => {
   for (const [w, min] of [[390, 17], [1440, 19]]) {
     const p = await open(w, 900);
-    // body copy: ledes, prose and the FAQ answers (all 15 count, open or closed). Captions beside photos are not body copy.
+    // body copy: ledes, prose and the FAQ answers (all 18 count, open or closed). Captions beside photos are not body copy.
     const sizes = await p.$$eval('.prose p, .lede, [data-section="19-faq"] details > p', els => els.filter(e => (e.offsetParent || e.closest('details')) && !e.closest('.atf')).map(e => parseFloat(getComputedStyle(e).fontSize)));
     assert.ok(sizes.length > 10, 'found body paragraphs');
     const small = sizes.filter(s => s < min);

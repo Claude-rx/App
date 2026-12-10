@@ -1,6 +1,8 @@
 <!-- Global: announcement bar + header (not one of the 20 steps). No buy link here: the page has two CTAs only. -->
 <a class="skip" href="#main">Skip to content</a>
-<div class="ann" role="note"><span>{shipping_line}</span><span class="ann__dot" aria-hidden="true">·</span><span>{guarantee_name}</span><span class="ann__dot ann__wide" aria-hidden="true">·</span><span class="ann__wide">Nothing to swallow</span></div>
+<!-- v8: the announcement bar names the Welcome Offer (text only, no link) once a pack really gives boxes free (free_boxes:
+     on Shopify, a variant's norolax.free_boxes and norolax.deal metafields); otherwise shipping and the promise, as before. -->
+<div class="ann" role="note"><template data-toggle="free_boxes"><span class="ann__offer"><b>The Welcome Offer</b><span class="ann__dot" aria-hidden="true">·</span>{first_deal}<template data-toggle="welcome_kit"> + a free Welcome Kit</template></span><span class="ann__dot ann__wide" aria-hidden="true">·</span><span class="ann__wide">{shipping_line}</span></template><template data-toggle-off="free_boxes"><span>{shipping_line}</span><span class="ann__dot" aria-hidden="true">·</span><span>{guarantee_name}</span><span class="ann__dot ann__wide" aria-hidden="true">·</span><span class="ann__wide">Nothing to swallow</span></template></div>
 <header class="hdr">
   <div class="wrap hdr__in">
     <a class="hdr__logo" href="/" aria-label="Norolax home"><img src="assets/brand/logo/norolax-logo.svg" alt="Norolax · Traditional Chinese Medicine" width="220" height="56"></a>

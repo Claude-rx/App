@@ -1,10 +1,56 @@
-<!-- 9 · Clarify why other solutions fall short: five still-life photos, one verdict each, then the comparison table -->
+<!-- 9 · Clarify why other solutions fall short. v8 (Zed, 10 Dec 2026: "the patch can seem cheap… show why our mechanism is
+     different… it is not a patch"): a question heading, then a cross-section of a thin drugstore patch beside the 24-Hour
+     Herb Layer of a gāoyào (CSS drawing, not to scale), what is inside one plaster, the five things you tried, and the
+     comparison table. Only what can be checked (docs/08 v8): layers, the eleven botanicals, the size, the wear time each
+     label gives ("8 to 12 hours" on common drugstore patch labels; no brand named). Never "deeper", "faster" or "better". -->
 <section class="band others" data-section="09-others-fall-short" id="others">
   <div class="wrap">
     <div class="others__head">
-      <p class="eyebrow">WHY OTHER SOLUTIONS FALL SHORT</p>
-      <h2 class="h2">Everything you tried was aimed <em>somewhere else.</em></h2>
+      <p class="eyebrow">WHY OTHER SOLUTIONS FALL SHORT · <span lang="zh-Hans">膏药</span> NOT A PATCH</p>
+      <h2 class="h2">Why settle for a thin film when the masters used <em>eleven herbs?</em></h2>
+      <p class="lede">From across the room, a gāoyào and a drugstore patch look alike. Peel them open and they are not the same thing at all.</p>
     </div>
+    <div class="xs">
+      <figure class="xs__card xs__card--thin">
+        <p class="mono xs__k">A THIN DRUGSTORE PATCH</p>
+        <div class="xs__draw" role="img" aria-label="Cross-section of a thin drugstore patch: a backing film, a thin gel with one or two actives, and a liner">
+          <div class="xs__stack"><span class="xs__l xs__l--film"></span><span class="xs__l xs__l--gel"></span><span class="xs__l xs__l--liner"></span></div>
+        </div>
+        <ul class="xs__key" aria-hidden="true">
+          <li><i class="xs__sw xs__l--film"></i>Backing film</li>
+          <li><i class="xs__sw xs__l--gel"></i>A thin gel, one or two actives</li>
+          <li><i class="xs__sw xs__l--liner"></i>Liner</li>
+        </ul>
+        <ul class="xs__facts">
+          <li><b>1 or 2</b><span>actives in the gel</span></li>
+          <li><b>Thin</b><span>a film you can barely see</span></li>
+          <li><b>Small</b><span>often smaller than the ache</span></li>
+          <li><b>8 to 12 h</b><span>off again, as its label typically says</span></li>
+        </ul>
+        <figcaption class="xs__cap">Illustration, not to scale.</figcaption>
+      </figure>
+      <figure class="xs__card xs__card--gy">
+        <p class="mono xs__k"><img src="assets/brand/logo/norolax-seal.svg" alt="" width="22" height="22" loading="lazy"><span>NOROLAX <span lang="zh-Hans">膏药</span> · THE 24-HOUR HERB LAYER</span></p>
+        <div class="xs__draw" role="img" aria-label="Cross-section of a Norolax gāoyào: indigo flower cloth, the thick herb layer of eleven botanicals, and a liner">
+          <div class="xs__stack"><span class="xs__l xs__l--cloth"></span><span class="xs__l xs__l--herb"><img class="xs__tex" src="assets/web/photo/nx-macro-layer-480.webp" alt="" width="480" height="360" loading="lazy" decoding="async"></span><span class="xs__l xs__l--liner"></span></div>
+        </div>
+        <ul class="xs__key" aria-hidden="true">
+          <li><i class="xs__sw xs__l--cloth"></i>Indigo flower cloth</li>
+          <li><i class="xs__sw xs__l--herb"><img class="xs__tex" src="assets/web/photo/nx-macro-layer-480.webp" alt="" width="480" height="360" loading="lazy" decoding="async"></i>The herb layer: eleven botanicals</li>
+          <li><i class="xs__sw xs__l--liner"></i>Liner, peel and discard</li>
+        </ul>
+        <p class="mono xs__in">INSIDE ONE PLASTER</p>
+        <ul class="xs__facts">
+          <li><b>11</b><span>botanicals, the whole formula</span></li>
+          <li><b>3</b><span>that take years to reach</span></li>
+          <li><b>Qiandongnan</b><span>made by the maker in Guizhou</span></li>
+          <li><b>17 × 25 cm</b><span>a whole lower back</span></li>
+          <li><b>Up to 24 h</b><span>day and night, one plaster</span></li>
+        </ul>
+        <figcaption class="xs__cap">Illustration, not to scale.</figcaption>
+      </figure>
+    </div>
+    <h3 class="h3 tried__h">Everything else you tried was aimed <em>somewhere else.</em></h3>
     <ul class="tried">
       <li class="tried__card"><img src="assets/web/photo/obj-pills-480.webp" srcset="assets/web/photo/obj-pills-240.webp 240w, assets/web/photo/obj-pills-480.webp 480w" sizes="(min-width: 1024px) 220px, 50vw" alt="A tipped amber pill bottle with white tablets" width="480" height="480" loading="lazy" decoding="async"><h3>Pills</h3><span class="mono tried__tag">WEAR OFF</span></li>
       <li class="tried__card"><img src="assets/web/photo/obj-heating-pad-480.webp" srcset="assets/web/photo/obj-heating-pad-240.webp 240w, assets/web/photo/obj-heating-pad-480.webp 480w" sizes="(min-width: 1024px) 220px, 50vw" alt="A folded electric heating pad with its cord and controller" width="480" height="480" loading="lazy" decoding="async"><h3>Heating pad</h3><span class="mono tried__tag">TIED TO A CHAIR</span></li>
@@ -15,13 +61,14 @@
     <h3 class="h3 cmp__h">Relief you wear, not swallow</h3>
     <div class="cmpwrap" role="region" aria-label="Comparison table, scrolls sideways on small screens" tabindex="0">
       <table class="cmp">
-        <thead><tr><th scope="col"><span class="vh">What matters</span></th><th scope="col" class="us"><img src="assets/brand/logo/norolax-seal.svg" alt="" width="28" height="28" loading="lazy">Norolax</th><th scope="col">Daily pain pills</th><th scope="col">Heating pad</th><th scope="col">Drugstore patch</th></tr></thead>
+        <thead><tr><th scope="col"><span class="vh">What matters</span></th><th scope="col" class="us"><img src="assets/brand/logo/norolax-seal.svg" alt="" width="28" height="28" loading="lazy">Norolax gāoyào</th><th scope="col">Daily pain pills</th><th scope="col">Heating pad</th><th scope="col">Drugstore patch</th></tr></thead>
         <tbody>
+          <tr><th scope="row">What is in it</th><td class="us yes">Eleven botanicals</td><td class="na">One drug</td><td class="no">Nothing, just heat</td><td class="na">One or two actives</td></tr>
+          <tr><th scope="row">How long one lasts</th><td class="us yes">Up to 24 hours</td><td class="na">Until it wears off</td><td class="no">Until you unplug it</td><td class="na">8 to 12 hours, typically</td></tr>
           <tr><th scope="row">Nothing to swallow</th><td class="us yes">Yes</td><td class="no">No</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
           <tr><th scope="row">No power or reheating</th><td class="us yes">Yes</td><td class="yes">Yes</td><td class="no">No</td><td class="yes">Yes</td></tr>
-          <tr><th scope="row">Wear it while you move</th><td class="us yes">Up to 24 hours</td><td class="na">Not applicable</td><td class="no">No</td><td class="na">Varies</td></tr>
+          <tr><th scope="row">Wear it while you move</th><td class="us yes">Day and night</td><td class="na">Not applicable</td><td class="no">No</td><td class="yes">Yes</td></tr>
           <tr><th scope="row">Covers the whole lower back</th><td class="us yes">17 × 25 cm</td><td class="na">Not applicable</td><td class="na">Varies</td><td class="no">Often smaller</td></tr>
-          <tr><th scope="row">Ingredients you can name</th><td class="us yes">Eleven botanicals</td><td class="na">One drug</td><td class="no">None</td><td class="na">Varies</td></tr>
           <tr><th scope="row">A tradition behind it</th><td class="us yes">Miao medicine</td><td class="no">No</td><td class="no">No</td><td class="no">No</td></tr>
         </tbody>
       </table>

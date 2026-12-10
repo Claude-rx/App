@@ -27,7 +27,8 @@
   assign tcm_offer_slide_ok = true
   assign hit_1 = false
   assign hit_2 = false
-  assign hit_5 = false
+  assign hit_4 = false
+  assign hit_6 = false
   for v in product.variants
     assign b = v.metafields.norolax.boxes.value | default: 0
     if b == 1
@@ -38,15 +39,22 @@
       endif
     endif
     if b == 2
-      if v.price == 3900 and v.metafields.norolax.deal.value == 'Buy 1, get 1 free'
+      if v.price == 3900 and v.metafields.norolax.deal.value == 'Buy 1, Get 1 Free'
         assign hit_2 = true
       else
         assign tcm_offer_slide_ok = false
       endif
     endif
-    if b == 5
-      if v.price == 11700 and v.metafields.norolax.deal.value == 'Buy 3, get 2 free'
-        assign hit_5 = true
+    if b == 4
+      if v.price == 7800 and v.metafields.norolax.deal.value == 'Buy 2, Get 2 Free'
+        assign hit_4 = true
+      else
+        assign tcm_offer_slide_ok = false
+      endif
+    endif
+    if b == 6
+      if v.price == 11700 and v.metafields.norolax.deal.value == 'Buy 3, Get 3 Free'
+        assign hit_6 = true
       else
         assign tcm_offer_slide_ok = false
       endif
@@ -58,7 +66,10 @@
   if hit_2 == false
     assign tcm_offer_slide_ok = false
   endif
-  if hit_5 == false
+  if hit_4 == false
+    assign tcm_offer_slide_ok = false
+  endif
+  if hit_6 == false
     assign tcm_offer_slide_ok = false
   endif
 -%}
@@ -100,7 +111,7 @@
       <button type="button" class="gal__thumb" aria-pressed="false" data-src="{{ 'tcm-photo-sl-history-1200.webp' | asset_url }}" data-srcset="{{ 'tcm-photo-sl-history-480.webp' | asset_url }} 480w, {{ 'tcm-photo-sl-history-800.webp' | asset_url }} 800w, {{ 'tcm-photo-sl-history-1200.webp' | asset_url }} 1200w, {{ 'tcm-photo-sl-history-1600.webp' | asset_url }} 1600w" data-alt="{{ section.settings.gallery_alt_4 | escape }}" data-fit="cover" data-slide="1"><img src="{{ 'tcm-photo-sl-history-240.webp' | asset_url }}" alt="{{ section.settings.gallery_alt_4 | escape }}" width="240" height="240" loading="lazy"></button>
       <button type="button" class="gal__thumb" aria-pressed="false" data-src="{{ 'tcm-photo-sl-story-1200.webp' | asset_url }}" data-srcset="{{ 'tcm-photo-sl-story-480.webp' | asset_url }} 480w, {{ 'tcm-photo-sl-story-800.webp' | asset_url }} 800w, {{ 'tcm-photo-sl-story-1200.webp' | asset_url }} 1200w, {{ 'tcm-photo-sl-story-1600.webp' | asset_url }} 1600w" data-alt="{{ section.settings.gallery_alt_5 | escape }}" data-fit="cover" data-slide="1"><img src="{{ 'tcm-photo-sl-story-240.webp' | asset_url }}" alt="{{ section.settings.gallery_alt_5 | escape }}" width="240" height="240" loading="lazy"></button>
       <button type="button" class="gal__thumb" aria-pressed="false" data-src="{{ 'tcm-photo-sl-compare-1200.webp' | asset_url }}" data-srcset="{{ 'tcm-photo-sl-compare-480.webp' | asset_url }} 480w, {{ 'tcm-photo-sl-compare-800.webp' | asset_url }} 800w, {{ 'tcm-photo-sl-compare-1200.webp' | asset_url }} 1200w, {{ 'tcm-photo-sl-compare-1600.webp' | asset_url }} 1600w" data-alt="{{ section.settings.gallery_alt_6 | escape }}" data-fit="cover" data-slide="1"><img src="{{ 'tcm-photo-sl-compare-240.webp' | asset_url }}" alt="{{ section.settings.gallery_alt_6 | escape }}" width="240" height="240" loading="lazy"></button>
-      {%- if tcm_preview -%}<button type="button" class="gal__thumb" aria-pressed="false" data-src="{{ 'tcm-photo-sl-reviews-1200.webp' | asset_url }}" data-srcset="{{ 'tcm-photo-sl-reviews-480.webp' | asset_url }} 480w, {{ 'tcm-photo-sl-reviews-800.webp' | asset_url }} 800w, {{ 'tcm-photo-sl-reviews-1200.webp' | asset_url }} 1200w, {{ 'tcm-photo-sl-reviews-1600.webp' | asset_url }} 1600w" data-alt="SAMPLE REVIEWS · 口碑 From the people wearing it. [rating] out of 5 · [number] verified reviews [Their headline, in their own words] [What the first night was like, in their words.] [First name, last initial] · [City, State] · [Verified buyer] Sample layout: real, verified reviews only, from the review app." data-fit="cover" data-slide="1" data-sample="1"><img src="{{ 'tcm-photo-sl-reviews-240.webp' | asset_url }}" alt="Sample slide: the reviews layout" width="240" height="240" loading="lazy"></button>{%- endif -%}
+      {%- if tcm_preview -%}<button type="button" class="gal__thumb" aria-pressed="false" data-src="{{ 'tcm-photo-sl-reviews-1200.webp' | asset_url }}" data-srcset="{{ 'tcm-photo-sl-reviews-480.webp' | asset_url }} 480w, {{ 'tcm-photo-sl-reviews-800.webp' | asset_url }} 800w, {{ 'tcm-photo-sl-reviews-1200.webp' | asset_url }} 1200w, {{ 'tcm-photo-sl-reviews-1600.webp' | asset_url }} 1600w" data-alt="SAMPLE REVIEWS · 口碑 Their mornings, in their own words. 4.8 4.8 out of 5 · Based on 1,284 reviews · Verified buyers only Sample photo · replace I knelt in my garden again The cool came first, then a slow warmth, and I slept straight through. By the third box I was on my knees pulling carrots, laughing about it. Linda M., 58 · Dayton, Ohio · Verified buyer Sample layout: realistic stand-ins, never published. On the store, real verified reviews only, from the review app." data-fit="cover" data-slide="1" data-sample="1"><img src="{{ 'tcm-photo-sl-reviews-240.webp' | asset_url }}" alt="Sample slide: the reviews layout" width="240" height="240" loading="lazy"></button>{%- endif -%}
       {%- if tcm_offer_slide_ok -%}<button type="button" class="gal__thumb" aria-pressed="false" data-src="{{ 'tcm-photo-sl-offer-1200.webp' | asset_url }}" data-srcset="{{ 'tcm-photo-sl-offer-480.webp' | asset_url }} 480w, {{ 'tcm-photo-sl-offer-800.webp' | asset_url }} 800w, {{ 'tcm-photo-sl-offer-1200.webp' | asset_url }} 1200w, {{ 'tcm-photo-sl-offer-1600.webp' | asset_url }} 1600w" data-alt="{{ section.settings.gallery_alt_7 | escape }}" data-fit="cover" data-slide="1" data-offer-slide="1"><img src="{{ 'tcm-photo-sl-offer-240.webp' | asset_url }}" alt="{{ section.settings.gallery_alt_7 | escape }}" width="240" height="240" loading="lazy"></button>{%- endif -%}
       <button type="button" class="gal__thumb" aria-pressed="false" data-src="{{ 'tcm-photo-nx-still-duo-1200.webp' | asset_url }}" data-srcset="{{ 'tcm-photo-nx-still-duo-480.webp' | asset_url }} 480w, {{ 'tcm-photo-nx-still-duo-800.webp' | asset_url }} 800w, {{ 'tcm-photo-nx-still-duo-1200.webp' | asset_url }} 1200w, {{ 'tcm-photo-nx-still-duo-1600.webp' | asset_url }} 1600w" data-alt="{{ section.settings.gallery_alt_8 | escape }}" data-fit="cover"><img src="{{ 'tcm-photo-nx-still-duo-240.webp' | asset_url }}" alt="{{ section.settings.gallery_alt_8 | escape }}" width="240" height="240" loading="lazy"></button>
       <button type="button" class="gal__thumb" aria-pressed="false" data-src="{{ 'tcm-photo-nx-macro-layer-1200.webp' | asset_url }}" data-srcset="{{ 'tcm-photo-nx-macro-layer-480.webp' | asset_url }} 480w, {{ 'tcm-photo-nx-macro-layer-800.webp' | asset_url }} 800w, {{ 'tcm-photo-nx-macro-layer-1200.webp' | asset_url }} 1200w, {{ 'tcm-photo-nx-macro-layer-1600.webp' | asset_url }} 1600w" data-alt="{{ section.settings.gallery_alt_9 | escape }}" data-fit="cover"><img src="{{ 'tcm-photo-nx-macro-layer-240.webp' | asset_url }}" alt="{{ section.settings.gallery_alt_9 | escape }}" width="240" height="180" loading="lazy"></button>
