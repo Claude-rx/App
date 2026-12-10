@@ -1087,7 +1087,7 @@ PRODUCT_MAIN = """{%- if section.settings.show_hero_video and section.settings.h
 PRODUCT_THUMBS = """{%- if imgs.size > 0 -%}
       {%- for m in imgs limit: 5 -%}
         {%- assign is_model = false -%}{%- if m.alt contains 'Model' -%}{%- assign is_model = true -%}{%- endif -%}
-        <button type="button" class="gal__thumb{% if forloop.first %} is-on{% endif %}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}" data-src="{{ m.preview_image | image_url: width: 1200 }}" data-srcset="{{ m.preview_image | image_url: width: 480 }} 480w, {{ m.preview_image | image_url: width: 800 }} 800w, {{ m.preview_image | image_url: width: 1200 }} 1200w" data-alt="{{ m.alt | escape }}" data-fit="cover"{% if is_model %} data-model="1"{% endif %}>{{ m.preview_image | image_url: width: 240 | image_tag: loading: 'lazy', alt: m.alt }}{% if is_model %}<span class="gal__tag" aria-hidden="true">Model</span>{% endif %}</button>
+        <button type="button" class="gal__thumb{% if forloop.first %} is-on{% endif %}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}" data-src="{{ m.preview_image | image_url: width: 1200 }}" data-srcset="{{ m.preview_image | image_url: width: 480 }} 480w, {{ m.preview_image | image_url: width: 800 }} 800w, {{ m.preview_image | image_url: width: 1200 }} 1200w" data-alt="{{ m.alt | escape }}" data-fit="cover"{% if is_model %} data-model="1"{% endif %}>{{ m.preview_image | image_url: width: 240 | image_tag: loading: 'lazy', alt: m.alt, widths: '160, 240', sizes: '(min-width: 1024px) 76px, (min-width: 768px) 12vw, 15vw' }}{% if is_model %}<span class="gal__tag" aria-hidden="true">Model</span>{% endif %}</button>
       {%- endfor -%}
     {%- else -%}
       %(thumbs)s

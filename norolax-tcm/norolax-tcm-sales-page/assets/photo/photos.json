@@ -6,14 +6,16 @@
       "file": "nx-still-duo.jpg",
       "person": false,
       "shows": "Both patch shapes on rice paper over walnut, one liner peeled back, with notoginseng, dragon's blood resin and indigo cloth",
-      "kind": "product"
+      "kind": "product",
+      "thumb": true
     },
     {
       "name": "nx-macro-layer",
       "file": "nx-macro-layer.jpg",
       "person": false,
       "shows": "Macro: the liner peeled back from the indigo cloth to show the thick brown herbal layer",
-      "kind": "product"
+      "kind": "product",
+      "thumb": true
     },
     {
       "name": "nx-model-back",
@@ -31,14 +33,16 @@
       "file": "nx-model-neck.jpg",
       "person": true,
       "shows": "The neck patch worn at the base of a woman's neck",
-      "kind": "model"
+      "kind": "model",
+      "thumb": true
     },
     {
       "name": "nx-model-knee",
       "file": "nx-model-knee.jpg",
       "person": true,
       "shows": "The smaller patch worn on the front of a gardener's knee",
-      "kind": "model"
+      "kind": "model",
+      "thumb": true
     },
     {
       "name": "nx-model-bedside",
@@ -133,7 +137,8 @@
       "quality": {
         "800": 70,
         "1200": 72
-      }
+      },
+      "thumb": true
     },
     {
       "name": "nx-use-wear",
@@ -512,7 +517,8 @@
       "file": "sample-dr-hold.jpg",
       "person": true,
       "kind": "sample",
-      "shows": "SAMPLE stand-in (v8, Chinese-American persona: born and raised in California, about 43): in a white coat in his consulting room, holding up one indigo flower-cloth lower-back plaster toward the camera. Kie.ai (GPT Image 2.5) from the stand-in portrait and the real patch photo; SAMPLE stamped. Also frame 2 of the gallery on the preview theme. Never live"
+      "shows": "SAMPLE stand-in (v8, Chinese-American persona: born and raised in California, about 43): in a white coat in his consulting room, holding up one indigo flower-cloth lower-back plaster toward the camera. Kie.ai (GPT Image 2.5) from the stand-in portrait and the real patch photo; SAMPLE stamped. Also frame 2 of the gallery on the preview theme. Never live",
+      "thumb": true
     },
     {
       "name": "sl-product",
@@ -525,7 +531,8 @@
         "800": 84,
         "1200": 84,
         "1600": 82
-      }
+      },
+      "thumb": true
     },
     {
       "name": "sl-benefits",
@@ -538,7 +545,8 @@
         "800": 84,
         "1200": 84,
         "1600": 82
-      }
+      },
+      "thumb": true
     },
     {
       "name": "sl-history",
@@ -551,7 +559,8 @@
         "800": 84,
         "1200": 84,
         "1600": 82
-      }
+      },
+      "thumb": true
     },
     {
       "name": "sl-story",
@@ -564,7 +573,8 @@
         "800": 84,
         "1200": 84,
         "1600": 82
-      }
+      },
+      "thumb": true
     },
     {
       "name": "sl-compare",
@@ -577,7 +587,8 @@
         "800": 84,
         "1200": 84,
         "1600": 82
-      }
+      },
+      "thumb": true
     },
     {
       "name": "sl-reviews",
@@ -590,7 +601,8 @@
         "800": 84,
         "1200": 84,
         "1600": 82
-      }
+      },
+      "thumb": true
     },
     {
       "name": "sl-offer",
@@ -603,7 +615,8 @@
         "800": 84,
         "1200": 84,
         "1600": 82
-      }
+      },
+      "thumb": true
     },
     {
       "name": "nx-ba-desk-before",
@@ -691,7 +704,8 @@
       "person": true,
       "kind": "model",
       "shows": "Model in navy scrubs in a staff locker room, pressing a lower back plaster on",
-      "made": "Kie.ai GPT Image 2.5, 10 Dec 2026 (v7); every person is a model, never a customer"
+      "made": "Kie.ai GPT Image 2.5, 10 Dec 2026 (v7); every person is a model, never a customer",
+      "thumb": true
     },
     {
       "name": "nx-model-stretch",
@@ -715,7 +729,8 @@
       "person": true,
       "kind": "model",
       "shows": "Model couple in a kitchen: he smooths a lower back plaster onto her back, both smiling",
-      "made": "Kie.ai GPT Image 2.5, 10 Dec 2026 (v7); every person is a model, never a customer"
+      "made": "Kie.ai GPT Image 2.5, 10 Dec 2026 (v7); every person is a model, never a customer",
+      "thumb": true
     },
     {
       "name": "nx-model-kitchen",

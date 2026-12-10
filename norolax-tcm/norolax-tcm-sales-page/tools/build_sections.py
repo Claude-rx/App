@@ -267,6 +267,30 @@ def main():
 
     # ---------- CSS: one bundle (self-hosted fonts + tokens + components + page), no Google Fonts @import chain ----------
     IMPORT_RE = re.compile(r'@import\s+url\((["\']?).*?\1\)\s*;', re.S)
+    def minify_css(css):
+        """Drop the spaces CSS does not need around { } ; , : and > outside quoted strings and url(), and the last ;
+        of a block. Spaces between words (descendant selectors, shorthand values) are kept."""
+        out, i, n = [], 0, len(css)
+        seg = []
+        def flush():
+            t = ''.join(seg)
+            t = re.sub(r'\s+', ' ', t)
+            t = re.sub(r'\s*([{};,>])\s*', r'\1', t)
+            t = re.sub(r':\s+', ':', t)          # "color: red" and "(min-width: 768px)"; never touches "a :hover" (no space after)
+            t = t.replace(';}', '}')
+            out.append(t); seg.clear()
+        while i < n:
+            c = css[i]
+            if c in '"\'':
+                flush(); j = i + 1
+                while j < n and css[j] != c:
+                    j += 2 if css[j] == '\\' else 1
+                out.append(css[i:j + 1]); i = j + 1; continue
+            if css.startswith('url(', i):
+                flush(); j = css.index(')', i); out.append(css[i:j + 1]); i = j + 1; continue
+            seg.append(c); i += 1
+        flush()
+        return ''.join(out)
     def css_bundle():
         """site/page.bundle.css = assets/fonts/fonts.css + design/tokens.css + design/components.css + site/page.css.
         The design files stay the source of truth; only their Google Fonts @import lines are dropped, because
@@ -289,7 +313,13 @@ def main():
             google = IMPORT_RE.search(read('design', 'tokens.css')).group(0)
             parts.append(google)
         parts += [IMPORT_RE.sub('', read('design', 'tokens.css')), IMPORT_RE.sub('', read('design', 'components.css')), read('site', 'page.css')]
-        open(os.path.join(SITE, 'page.bundle.css'), 'w', encoding='utf-8').write('\n'.join(parts))
+        # v8: the bundle ships without comments, indentation or blank lines (about 22 KB of the first-screen budget);
+        # the sources keep them. Only /* */ comments and whitespace at line edges are touched, never a value.
+        head, body = parts[0], '\n'.join(parts[1:])
+        body = re.sub(r'/\*.*?\*/', '', body, flags=re.S)
+        body = '\n'.join(ln.strip() for ln in body.splitlines() if ln.strip())
+        body = minify_css(body)
+        open(os.path.join(SITE, 'page.bundle.css'), 'w', encoding='utf-8').write(head + '\n' + body + '\n')
         return ''.join(f'<link rel="preload" as="font" type="font/woff2" href="assets/fonts/{f}" crossorigin>\n' for f in preload)
 
     font_preloads = css_bundle()

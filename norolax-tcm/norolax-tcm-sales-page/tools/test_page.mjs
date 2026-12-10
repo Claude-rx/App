@@ -398,7 +398,7 @@ test('story: steps 6 to 8 show the root problem, the root cause and the root sol
   // step 8: the answer first (the plaster), the hero, the eleven botanicals as tradition, then the past
   assert.deepEqual(info.parts, ['place', 'reveal', 'bridge', 'herbs', 'mount', 'master', 'age', 'why']);
   assert.match(info.reveal.img, /\/nx-still-duo-\d+\.webp$/, '8b opens on the plaster itself');
-  assert.equal(info.reveal.h, 'The old outside way, in a gāoyào you wear.');
+  assert.equal(info.reveal.h, 'A gāoyào: the old outside way, made to wear.');
   assert.match(info.reveal.name, /gāoyào · the Chinese herbal plaster\. Not a patch\./);
   assert.ok(!info.inStep10, 'the eleven botanicals moved to step 8');
   assert.equal(info.herbs.length, 8, 'eight herbs, each with its tradition');
@@ -440,7 +440,8 @@ test('structure: steps in order, one h1, two CTAs, no other buy buttons or cart 
   const buyish = await p.$$eval('a, button, input[type=submit]', els => els
     .filter(e => /add to cart|claim my offer|buy now|order now|checkout|get yours|shop now/i.test(e.textContent || e.value || ''))
     .map(e => e.id || e.className));
-  assert.deepEqual(buyish, ['atc'], 'only the step-5 Add to cart may say buy');
+  // v8: the sticky bar says "Claim my offer" too; it is the second of the two calls to action, and it only scrolls to step 5
+  assert.deepEqual(buyish, ['atc', 'mf-btn sticky__btn'], 'only the step-5 button and the sticky bar may say buy');
   const cartLinks = await p.$$eval('a[href]', els => els.map(e => e.getAttribute('href')).filter(h => /\/cart|checkout/i.test(h)));
   assert.deepEqual(cartLinks, [], 'no links to the cart or checkout');
   assert.deepEqual(p.errors, []);
@@ -598,7 +599,8 @@ test('offer (live): no Welcome Kit and no rating; the bar names the first free d
   const bar = await p.$eval('.ann', e => e.textContent.replace(/\s+/g, ' ').trim());
   assert.ok(bar.startsWith('The Welcome Offer') && bar.includes(first.deal), `announcement bar: ${bar}`);
   assert.ok(!/button|href/.test(await p.$eval('.ann', e => e.innerHTML)), 'the announcement bar is text only');
-  assert.deepEqual(await p.$$eval('.buy__legend', e => e.map(x => x.textContent)), ['CHOOSE YOUR PLASTER', 'CHOOSE YOUR WELCOME OFFER']);
+  for (const sid of ['05-cta-offer', '16-offer'])
+    assert.deepEqual(await p.$$eval(`[data-section="${sid}"] .buy__legend`, e => e.map(x => x.textContent)), ['CHOOSE YOUR PLASTER', 'CHOOSE YOUR WELCOME OFFER'], sid);
   assert.deepEqual(await p.$$eval('#packs-5 .pack', els => els.map(e => e.querySelector('.pack__flag')?.textContent || '')),
     CFG.offer.packs.map(x => x.flag || ''), 'the live flags come from config ("Most gifts" waits for the kit)');
   for (const f of CFG.offer.packs.map(x => x.flag).filter(Boolean)) assert.ok(!/most popular|best value|best seller/i.test(f), `a flag we cannot back: ${f}`);
@@ -1233,6 +1235,7 @@ test('assets: first-screen weight on a phone stays under budget', async () => {
   assert.ok(lcp, 'hero image requested on load');
   assert.ok(sizes[lcp] < 130 * 1024, `hero image ${sizes[lcp]} bytes`);
   assert.ok(!Object.keys(sizes).some(u => /nx-use-press|nx-use-wear/.test(u)), 'the two animation frames load after the page, not with the first screen');
+  // v8 (10 Dec 2026): the gallery thumbs carry a 160 px file (srcset), so a phone at 2x no longer pulls 240 px thumbs
   assert.ok(total < 800 * 1024, `first screen ${Math.round(total / 1024)} KB (budget 800 KB, self-hosted fonts included)`);
   warn.push(`first screen on a phone at 2x: ${Math.round(total / 1024)} KB over ${Object.keys(sizes).length} same-origin files, fonts included; plus ${Math.round(prefetched / 1024)} KB of below-the-fold images Chrome fetched early`);
   await ctx.close();

@@ -5,6 +5,67 @@ two patch styles × 1, 2 or 3 book boxes of 10). Method: the Seven Sweeps (clari
 specificity, emotion, zero risk), then an expert panel. Rules kept: no new claims, no em or en dashes, compliance per
 docs/08, the voice of docs/04.
 
+## v8, the root problem, the plaster as the root solution, the Chinese-American doctor, the Welcome Offer, realistic samples (10 Dec 2026)
+
+**What Zed asked** (one afternoon, in order): the doctor must be Chinese ("originally from China, but born and grew in
+California… at 40… low back pain and joint issues… noticing how old people in China… stay in a good shape… flew to
+China to discover the whole secret"); "this offer is not that good… more gifts, mystery gifts, buy one get one free";
+"we don't have any certification… even as a sample… and we also don't have any reviews… with the images"; "the problem
+doesn't need to show a Chinese suffering… show the root problem directly, why the other products cannot manage… the
+root solution… with our product and explain with the doctor, with these ingredients"; "we can call it a plaster… a
+different name… raise the perceived value"; reviews "like Trustpilot… with realistic images… from Amazon or Taobao";
+"certification… with Kie AI… put a sample on them"; "more human, more social proof… feel the emotion… more persuasive…
+more aggressive… higher perceived value… better offer"; and the IM8 Christmas page as the model for the offer.
+
+**What changed.**
+- **Steps 6 to 10, the story.** Step 6 shows the root problem itself: an anatomical plate of the lower back with the
+  ache glowing where it sits (`pb-back`, Illustration), the four moments in the buyer's words, and what the ache takes
+  from you (the plans you cancel, the grandkids you cannot lift, feeling old before your time). Step 7: the old
+  Chinese view (通则不痛 痛则不通) and why a pill, a heating pad and a thin drugstore patch cannot stay on the spot (a pill
+  takes the long way round and wears off; a heating pad stops when you unplug it; a drugstore patch is one or two
+  actives in a thin film, typically worn 8 to 12 hours per its label, no brand named). Step 8 opens with the plaster
+  itself as the answer, then the hero (the founder on the live page; the SAMPLE doctor in the review builds and on the
+  preview theme), then the eleven botanicals with a tradition line each (moved here from step 10), the three rare
+  ones, master to apprentice, the history, and why the outside way works. Step 9 is "Not a patch. A gāoyào.": a
+  cross-section of a drugstore patch beside the 24-Hour Herb Layer, what is inside one plaster and the refreshed
+  table. Step 10: then and now, the layer, the label line, the honest limit and the red-flag line. Step 11's five
+  pairs became short micro-stories; step 13 is future pacing.
+- **The doctor, Chinese-American** (docs/14 rewritten): family from China, born and raised in California, his own back
+  then his knees at 40, the elders of eighty on the hill steps, the flight to Guizhou, the master, the maker. Two new
+  facts (`doctor_roots`, `doctor_age`), nine photos (new: `elders`, his own ache in the clinic, `herbs`), the Shopify
+  guard needs all nine. All new stand-ins are AI, stamped SAMPLE in the pixels, preview only.
+- **The name.** Our product is a gāoyào (膏药), the Chinese herbal plaster; "patch" is only for other products.
+- **The Welcome Offer** (IM8's buy box, rebuilt in our brand): Buy 1 Get 1 Free (2 boxes, $39), Buy 2 Get 2 Free (4
+  boxes, $78, Recommended, default), Buy 3 Get 3 Free (6 boxes, $117); every card shows the deal, +N free, boxes and
+  plasters, Save 50%, the struck single-box price, $1.95 a day and its gifts. The free **Welcome Kit**: The 24-Hour
+  Back Guide, an indigo travel pouch, a jade gua sha stone, and a mystery gift with six boxes; the tiles light up for
+  the chosen pack, "worth up to $97". The button says "Claim my offer"; four checks sit under it; a text-only offer bar
+  tops the page; step 16 is the value stack ("if you bought it separately"). The rating line in the buy box is a
+  SAMPLE (review builds and preview theme only).
+- **The paperwork and the reviews, SAMPLE.** Step 12: four certificate pictures (GMP, ISO, lab report, NDC listing),
+  AI stand-ins stamped SAMPLE, no real logos, every number in [brackets], opening full size; the 21 CFR 207.77 line
+  stays. Step 18: a review wall in our colours (4.8 summary, star bars, filters, eight big photo reviews, three text
+  reviews and a pull quote, an honest 3-star, three video slots). Step 19: 18 answers, "Isn't this just another
+  patch?" first.
+
+**What was not done, and why.**
+- **"Cure", "fully cured".** Never: a cure claim makes an OTC external analgesic an unapproved new drug and a
+  deceptive claim; ad platforms reject it (docs/08 v8). The emotional arc is written in relief language.
+- **Reviews from Amazon or Taobao.** Reviews of other listings shown as ours are review hijacking (16 CFR 465.2), and
+  Taobao needs a login this kit may not use. The sample reviews are written as mock-ups and stay off the live store;
+  real ones come from the review app (docs/15).
+- **Trustpilot's look.** The layout borrows the pattern (big stars, summary bars, photo cards), not the name, logo or
+  green: it would suggest a verification that never happened.
+- **"Most popular", "best value".** No sales data, and every pack is $1.95 a plaster: the flags say Recommended and
+  Most gifts.
+- **Gift values.** Each "worth" price must be a price Norolax really sells that gift at (16 CFR 233); until then the
+  kit stays off the live store (`show_welcome_kit`, off).
+
+**For Zed to decide.** The store's variants (2, 4 and 6 boxes at $39, $78, $117, the single box hidden at $39, the
+metafields in BUILD.md); publishing the plaster product to the Online Store so the preview can show its own offer
+(today the preview has to borrow the Crosswave product, which is why its cards said "1 kit $89"); real gift prices;
+the mystery gift; which herb 五香血藤 is, confirmed with the maker (docs/14).
+
 ## v7, square gallery, the doctor on the preview theme, five more before/afters, people wearing it, video slots (10 Dec 2026)
 
 **What Zed asked.** "Make the carousel sliders and also the thumbling square / Also, I didn't see any doctor." Then:

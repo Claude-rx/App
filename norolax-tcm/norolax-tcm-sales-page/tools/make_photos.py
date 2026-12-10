@@ -6,7 +6,8 @@ references (Zed chose "full AI product shots", 8 Dec 2026). Every photo with a p
 assets/photo/photos.json lists each photo: file, what it shows, whether it shows a person (needs the Model label).
 
 Output: assets/web/photo/{name}-{w}.webp at 480, 800, 1200 and 1600 px wide (never wider than the master),
-plus {name}-240.webp for gallery thumbnails (quality 68: they show at 64 to 110 px). A photo can lower the quality of
+plus {name}-240.webp for thumbnails (quality 68), and {name}-160.webp for the photos marked "thumb": true
+(the gallery strip, where a thumb shows 57 to 88 px wide: a phone at 2x and a desktop pick 160, a phone at 3x 240). A photo can lower the quality of
 some widths with "quality": {"800": 70} in photos.json: the three hero frames do, so the first screen stays light.
 Run: python3 tools/make_photos.py [name ...]   (names: only those photos; none: all)
 """
@@ -17,7 +18,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, 'assets', 'photo', 'src')
 OUT = os.path.join(ROOT, 'assets', 'web', 'photo')
 WIDTHS = (240, 480, 800, 1200, 1600)
-QUALITY = {240: 68, 480: 80, 800: 78, 1200: 78, 1600: 78}   # thumbnails show at 64 to 110 px: lighter, still sharp
+THUMB = 160                                                   # the gallery strip only ("thumb": true)
+QUALITY = {160: 66, 240: 68, 480: 80, 800: 78, 1200: 78, 1600: 78}   # thumbnails show at 64 to 110 px: lighter, still sharp
 
 
 def main():
@@ -30,7 +32,7 @@ def main():
             continue
         im = Image.open(os.path.join(SRC, p['file'])).convert('RGB')
         q = {**QUALITY, **{int(k): v for k, v in p.get('quality', {}).items()}}
-        for w in WIDTHS:
+        for w in ((THUMB,) if p.get('thumb') else ()) + WIDTHS:
             if w > im.width:
                 continue
             h = round(im.height * w / im.width)
