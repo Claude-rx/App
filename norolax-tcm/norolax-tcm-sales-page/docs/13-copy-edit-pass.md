@@ -26,6 +26,44 @@ Only text changes: the alt text of the 19 replaced images (they now say what the
 indigo focus ring was invisible on the deep bands (now gold there). The engravings stay in `assets/` for print and
 social use. Design system: docs/05; art direction: docs/06; the new photos: docs/10 and `assets/photo/photos.json`.
 
+### v4 on the theme (10 Dec 2026)
+
+v4 is on theme 169965224155 (unpublished): the 52 files that v4 added or changed (commit 420a55f: 31 new, that is 20 files for the 17 still-life photos, the 1200 px channel figure, 8 Fraunces and Figtree fonts and 2 new CJK subsets; 21 changed, that is 13 sections, the layout, `tcm-page.css`, `product.tcm.json` and the 5 sizes of the new channel figure and route map) were uploaded and match the repo by md5, 52 of 52. The template on the theme was checked first and still matched our last upload, so no editor change was overwritten. All 153 files of the manifest are now on the theme. The storefront preview at 1440 and 390: HTTP 200, 19 of 19 sections, 0 Liquid errors, 54 of 54 images loaded, no horizontal scroll, headings in Fraunces, the herb cards on the new photos, 0 engravings requested, the founder chapter still hidden. The only console errors are Shopify's own (shop.app). Hand-back shots: `shots/handback/v4-*`.
+
+v4 leaves 31 more files on the theme that nothing references (the five engraved objects and the brush-and-letter engraving, the 11 engraved herbs, the Cormorant, Source Serif and Plex fonts, and the two CJK subsets ending `bf6bec`). With the 42 listed under v3 that makes 73. Delete them once Zed agrees:
+
+- `assets/tcm-eng-05-pill-bottle-charcoal-320.webp`
+- `assets/tcm-eng-06-heating-pad-charcoal-320.webp`
+- `assets/tcm-eng-07-store-patch-charcoal-320.webp`
+- `assets/tcm-eng-08-exercise-mat-charcoal-320.webp`
+- `assets/tcm-eng-09-massage-table-charcoal-320.webp`
+- `assets/tcm-eng-15-service-brush-letter-charcoal-320.webp`
+- `assets/tcm-font-nx-cormorant-garamond-500-italic-latin-ext.woff2`
+- `assets/tcm-font-nx-cormorant-garamond-500-italic-latin.woff2`
+- `assets/tcm-font-nx-cormorant-garamond-500-normal-latin-ext.woff2`
+- `assets/tcm-font-nx-cormorant-garamond-500-normal-latin.woff2`
+- `assets/tcm-font-nx-ibm-plex-mono-500-normal-latin-ext.woff2`
+- `assets/tcm-font-nx-ibm-plex-mono-500-normal-latin.woff2`
+- `assets/tcm-font-nx-ibm-plex-mono-600-normal-latin-ext.woff2`
+- `assets/tcm-font-nx-ibm-plex-mono-600-normal-latin.woff2`
+- `assets/tcm-font-nx-ma-shan-zheng-400-normal-text-bf6bec.woff2`
+- `assets/tcm-font-nx-noto-serif-sc-400-normal-text-bf6bec.woff2`
+- `assets/tcm-font-nx-source-serif-4-400-italic-latin-ext.woff2`
+- `assets/tcm-font-nx-source-serif-4-400-italic-latin.woff2`
+- `assets/tcm-font-nx-source-serif-4-400-normal-latin-ext.woff2`
+- `assets/tcm-font-nx-source-serif-4-400-normal-latin.woff2`
+- `assets/tcm-herb-bingpian-charcoal-320.webp`
+- `assets/tcm-herb-bohenao-charcoal-320.webp`
+- `assets/tcm-herb-duzhong-charcoal-480.webp`
+- `assets/tcm-herb-jiulongteng-charcoal-480.webp`
+- `assets/tcm-herb-sanqi-charcoal-480.webp`
+- `assets/tcm-herb-shenjincao-charcoal-480.webp`
+- `assets/tcm-herb-wuxiang-charcoal-480.webp`
+- `assets/tcm-herb-xuchangqing-charcoal-480.webp`
+- `assets/tcm-herb-xuduan-charcoal-480.webp`
+- `assets/tcm-herb-xuejie-charcoal-480.webp`
+- `assets/tcm-herb-zhangnao-charcoal-320.webp`
+
 ## Step 8e, the founder as the hero (10 Dec 2026)
 
 Zed: "After the root solution, we need to introduce the hero… originally from China but living in California… back to
