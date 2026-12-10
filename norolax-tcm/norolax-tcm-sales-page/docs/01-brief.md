@@ -39,20 +39,24 @@ Someone whose back aches all day and worst when they sit, drive, lie down at nig
 
 ## The offer (placeholders until Zed confirms; all values in config)
 
-v6 (10 Dec 2026, Zed: "buy 1 get 1 free / buy 3 get 2 free"). Two cards, each with its bundle photo:
+v8 (10 Dec 2026, Zed: "a better offer, more gifts, a mystery gift, buy one get one free"). Three cards, each with its
+bundle photo, every pack at the same $1.95 a plaster, so the bigger pack is never the worse deal:
 
-| Card | Boxes | Plasters | Price | A plaster | Struck price | Flag |
-| --- | --- | --- | --- | --- | --- | --- |
-| Buy 1, get 1 free (default) | 2 (1 paid, 1 free) | 20 | $39 | $1.95 | $78, the 2 boxes as single boxes | Lowest price a plaster · free US shipping |
-| Buy 3, get 2 free | 5 (3 paid, 2 free) | 50 | $117 | $2.34 | $195, the 5 boxes as single boxes | Most plasters · free US shipping |
-| Single box (no card) | 1 | 10 | $39 | $3.90 | | The regular price that keeps "free" and the struck price true (FTC 16 CFR 251 and 233) |
+| Card | Boxes | Plasters | Price | A plaster | Struck price | Flag | Free Welcome Kit |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Buy 1, Get 1 Free | 2 (1 paid, 1 free) | 20 | $39 | $1.95 | $78, the 2 boxes as single boxes | | The 24-Hour Back Guide |
+| Buy 2, Get 2 Free (default) | 4 (2 paid, 2 free) | 40 | $78 | $1.95 | $156 | Recommended | + indigo pouch, jade gua sha |
+| Buy 3, Get 3 Free | 6 (3 paid, 3 free) | 60 | $117 | $1.95 | $234 | Most plasters (Most gifts with the kit) | + the Mystery gift |
+| Single box (no card) | 1 | 10 | $39 | $3.90 | | | The regular price that keeps "free" and the struck price true (FTC 16 CFR 251 and 233) |
 
-- **Per plaster, the bigger pack costs more** ($2.34 against $1.95), so its card never says "best value". To make the
-  bigger pack the better deal: Buy 3 Get 3 Free (6 boxes, 60 plasters, $117, $1.95 a plaster) or Buy 2 Get 3 Free
-  (5 boxes, $78, $1.56). Zed decides; docs/13 v6.
+- **Gift values** ($19, $24, $29, $25+) are placeholders: a "worth" price must be the price Norolax really sells that
+  gift at, on its own (16 CFR 233). The Mystery gift always ships and states its minimum value. The kit shows only in
+  sample builds and on the preview theme until `toggles.welcome_kit` is on (docs/08 v8).
 - **The store still sells 1 / 2 / 3 book boxes at $39 / $69 / $89** until Zed approves the variant change in BUILD.md.
   Until then the Shopify cards show the store's real variants and the offer slide stays hidden (`tcm_offer_slide_ok`).
 
+The v6 packs, for the record: Buy 1 Get 1 Free (2 boxes, $39) and Buy 3 Get 2 Free (5 boxes, $117, $2.34 a plaster,
+dearer per plaster than the smaller pack, which is why v8 moved to Buy 3 Get 3).
 The v2 to v5 packs, for the record: 1 box $39, 2 boxes $69, 3 boxes $89.
 
 - Guarantee: **The 90-Night Promise** (store-wide name at Norolax). Wording in the copy is a placeholder until the terms are final.

@@ -25,6 +25,6 @@ Claude Code reads `CLAUDE.md` automatically. It points to the twelve docs, the d
 
 ## Defaults to confirm (Zed)
 
-Logo = Proposal 01 The Seal House · Chinese name 诺络舒 (native-speaker check) · the offer Buy 1 Get 1 Free ($39, 2 boxes) and Buy 3 Get 2 Free ($117, 5 boxes), a single box $39, and the Shopify variants to match (docs/13 v6) · guarantee name The 90-Night Promise · camphor and menthol strengths from the supplier COA · the formula itself (docs/13 §0) · real product photos to replace the AI-made ones · Drug Facts label.
+Logo = Proposal 01 The Seal House · Chinese name 诺络舒 (native-speaker check) · the offer Buy 1 Get 1 Free ($39, 2 boxes), Buy 2 Get 2 Free ($78, 4 boxes) and Buy 3 Get 3 Free ($117, 6 boxes), a single box $39, the Welcome Kit gifts and their real prices, and the Shopify variants to match (docs/13 v8) · guarantee name The 90-Night Promise · camphor and menthol strengths from the supplier COA · the formula itself (docs/13 §0) · real product photos to replace the AI-made ones · Drug Facts label.
 
 Change any of them in `config/page.config.json` and the page follows. Run everything with `npm run check` (see `BUILD.md`).
