@@ -31,6 +31,10 @@ docs/08, the voice of docs/04.
 
 **Checks.** QA 0 errors on both builds; 30 prototype tests (a new story test guards the paintings, the sayings, the causes, the eight-stop history, the three herbs and the sources) and 26 theme tests pass; no horizontal scroll from 360 to 1920.
 
+**Shopify (10 Dec 2026, commit 21c71eb).** Uploaded to the unpublished theme 169965224155 the 37 files v5 added or changed (32 new: the painting sizes and two CJK subsets ending `a6f9ea`; 5 changed: sections `tcm-06`, `tcm-07` and `tcm-08`, `tcm-page.css`, `product.tcm.json`), after checking that the template on the theme still matched our last upload. md5 checked file by file: 37 of 37 match. Live preview at 1440 and 390: HTTP 200, 19 of 19 sections, 0 Liquid errors, 65 of 65 images (11 of 11 paintings), no failed `tcm-` request, the hero visible with no name, no brackets and no medical title, the signature hidden, no horizontal scroll. Nothing was written to the live theme.
+
+**21 more unused files on the theme** (v5 replaced them; delete only once Zed agrees, together with the 73 listed below): the CJK subsets ending `6c76f7` (2), and every size of `tcm-photo-ch-chart`, `ch-compress`, `ch-elder`, `ch-grind`, `ch-paste` (3 each) and `nx-problem` (4): `tcm-font-nx-ma-shan-zheng-400-normal-text-6c76f7.woff2`, `tcm-font-nx-noto-serif-sc-400-normal-text-6c76f7.woff2`, `tcm-photo-ch-chart-1200.webp`, `tcm-photo-ch-chart-480.webp`, `tcm-photo-ch-chart-800.webp`, `tcm-photo-ch-compress-1200.webp`, `tcm-photo-ch-compress-480.webp`, `tcm-photo-ch-compress-800.webp`, `tcm-photo-ch-elder-1200.webp`, `tcm-photo-ch-elder-480.webp`, `tcm-photo-ch-elder-800.webp`, `tcm-photo-ch-grind-1200.webp`, `tcm-photo-ch-grind-480.webp`, `tcm-photo-ch-grind-800.webp`, `tcm-photo-ch-paste-1200.webp`, `tcm-photo-ch-paste-480.webp`, `tcm-photo-ch-paste-800.webp`, `tcm-photo-nx-problem-1200.webp`, `tcm-photo-nx-problem-1600.webp`, `tcm-photo-nx-problem-480.webp`, `tcm-photo-nx-problem-800.webp`.
+
 ## v4, the premium redesign (10 Dec 2026)
 
 Zed, on v3: "Not good enough. The printing seems very weak and very cheap. Try to get inspired from IM8
