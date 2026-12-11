@@ -755,8 +755,8 @@ test('media: product photos stay out of the gallery until the setting asks for t
   const p = await open('shopify/_preview/images.html', 390, 844);
   assert.match(await p.$eval('#gal-img', i => i.getAttribute('src')), /tcm-photo-nx-use-peel-1200\.webp$/);
   const thumbs = await p.$$eval('.gal__thumb', t => t.map(b => [b.dataset.model === '1', !!b.querySelector('.gal__tag')]));
-  assert.deepEqual(thumbs, [...Array(9).fill([false, false]), ...Array(4).fill([true, true])],
-    'in action, six story slides, the still life and the close up, then the four of people tagged Model');
+  assert.deepEqual(thumbs, [...Array(9).fill([false, false]), ...Array(3).fill([true, true])],
+    'in action, six story slides, the still life and the close up, then the three of people tagged Model (v10: the knee photo is out)');
   // peel, press, wear: the two frames are theme assets behind data-src, each tagged Model
   const anim = await p.evaluate(() => ({
     on: document.querySelector('.gal__main').classList.contains('is-anim'),
@@ -823,8 +823,8 @@ test('gallery: the story slides are theme assets; the offer slide shows only whi
   // the editor: one alt text per frame, the slides' as a text area (every word on the slide)
   const schema = JSON.parse(fs.readFileSync(path.join(SHOP, 'sections', 'tcm-01-05-first-screen.liquid'), 'utf8').match(/\{% schema %\}([\s\S]*?)\{% endschema %\}/)[1]);
   const alts = schema.settings.filter(x => /^gallery_alt_\d+$/.test(x.id));
-  assert.equal(alts.length, 13);
-  assert.deepEqual(alts.map(x => x.type), ['text', ...Array(6).fill('textarea'), ...Array(6).fill('text')]);
+  assert.equal(alts.length, 12);   // v10: the knee photo is out
+  assert.deepEqual(alts.map(x => x.type), ['text', ...Array(6).fill('textarea'), ...Array(5).fill('text')]);
   assert.match(alts[6].info, /shows only while the product sells/);
 });
 
