@@ -1305,6 +1305,31 @@ test('layout: no horizontal scroll from 360 to 1920', async () => {
   }
 });
 
+test('layout: no words squeezed into an icon column (a grid or flex row never splits a line of text)', async () => {
+  // v10: the step 16 deals were a two-column grid (tick | text); the bold deal and the words after it became two grid
+  // items and the words fell into the 22 px tick column, one word a line. Any text run longer than 12 characters
+  // that renders narrower than 80 px inside a grid or flex row is that bug.
+  for (const w of [390, 1440]) {
+    const p = await open(w, 900);
+    const bad = await p.evaluate(() => {
+      const out = [];
+      for (const el of document.querySelectorAll('body *')) {
+        const d = getComputedStyle(el).display;
+        if (!/grid|flex/.test(d) || el.getClientRects().length === 0) continue;
+        for (const n of el.childNodes) {
+          if (n.nodeType !== 3 || n.textContent.trim().length <= 12) continue;
+          const r = document.createRange(); r.selectNodeContents(n);
+          const bw = r.getBoundingClientRect().width;
+          if (bw > 0 && bw < 80) out.push(`${el.className || el.tagName}: "${n.textContent.trim().slice(0, 40)}" ${Math.round(bw)}px`);
+        }
+      }
+      return out;
+    });
+    assert.deepEqual(bad, [], `squeezed text at ${w}px: ${bad.join('; ')}`);
+    await close(p);
+  }
+});
+
 test('layout: steps 1 to 5 sit above the fold at 1440x900 and 1280x800; headline above the fold on phones', async () => {
   for (const [w, h] of [[1440, 900], [1280, 800], [1366, 768]]) {
     const p = await open(w, h);

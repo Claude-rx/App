@@ -342,8 +342,8 @@ button { font: inherit; }
 .offer__grid { display: grid; gap: var(--space-7); align-items: start; }
 .offer__art img { aspect-ratio: 1; object-fit: cover; border-radius: var(--radius-l); }
 .offer__deals { display: grid; gap: 8px; margin: var(--space-4) 0; padding: 0; list-style: none; }   /* v10: the three deals, one line each */
-.offer__deals li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; font-size: 18px; line-height: 26px; }
-.offer__deals li::before { content: ""; width: 22px; height: 22px; margin-top: 2px; border-radius: 50%; background: var(--indigo) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6.5 12.5l3.6 3.6 7.4-8.2' fill='none' stroke='%23F5EFE6' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 14px no-repeat; }
+.offer__deals li { position: relative; padding-left: 32px; font-size: 18px; line-height: 26px; }   /* v10 fix: not a grid, so the bold deal and the words after it stay one line of text (a grid split them, the words fell into the tick column) */
+.offer__deals li::before { content: ""; position: absolute; left: 0; top: 2px; width: 22px; height: 22px; border-radius: 50%; background: var(--indigo) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6.5 12.5l3.6 3.6 7.4-8.2' fill='none' stroke='%23F5EFE6' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 14px no-repeat; }
 .offer__deals b { font-weight: 700; color: var(--indigo); }
 .stack-v { margin-top: var(--space-6); padding: var(--space-5) var(--space-5) var(--space-6); background: var(--paper-raised); border-radius: var(--radius-l); box-shadow: var(--shadow-card); }
 .stack-v .h3 { font-size: 22px; line-height: 27px; margin-bottom: var(--space-3); }
