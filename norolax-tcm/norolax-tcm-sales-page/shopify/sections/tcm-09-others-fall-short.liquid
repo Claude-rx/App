@@ -72,7 +72,7 @@
 <div class="others__head">
 <p class="eyebrow">{{ section.settings.t_58ae46e }}</p>
 <h2 class="h2">{{ section.settings.t_09a7341 }}</h2>
-<p class="lede">{{ section.settings.t_714c76b }}</p>
+<p class="fault-line">{{ section.settings.t_80c9873 }}</p>
 </div>
 <div class="xs">
 <figure class="xs__card xs__card--thin">
@@ -80,11 +80,6 @@
 <div aria-label="Cross-section of a thin drugstore patch: a backing film, a thin gel with one or two actives, and a liner" class="xs__draw" role="img">
 <div class="xs__stack"><span class="xs__l xs__l--film"></span><span class="xs__l xs__l--gel"></span><span class="xs__l xs__l--liner"></span></div>
 </div>
-<ul aria-hidden="true" class="xs__key">
-<li>{{ section.settings.t_37b0a84 }}</li>
-<li>{{ section.settings.t_30ba7cd }}</li>
-<li>{{ section.settings.t_38cbf5f }}</li>
-</ul>
 <ul class="xs__facts">
 {%- for block in section.blocks -%}{%- if block.type == 'xs-li' %}<li {{ block.shopify_attributes }}><b>{{ block.settings.b001 }}</b><span>{{ block.settings.b002 }}</span></li>
 {% endif -%}{%- endfor -%}
@@ -99,16 +94,9 @@
 <div aria-label="Cross-section of a Norolax gāoyào: indigo flower cloth, the thick herb layer of eleven botanicals, and a liner" class="xs__draw" role="img">
 <div class="xs__stack"><span class="xs__l xs__l--cloth"></span><span class="xs__l xs__l--herb"><img alt="" class="xs__tex" decoding="async" height="360" loading="lazy" src="{{ 'tcm-photo-nx-macro-layer-480.webp' | asset_url }}" width="480"/></span><span class="xs__l xs__l--liner"></span></div>
 </div>
-<ul aria-hidden="true" class="xs__key">
-<li>{{ section.settings.t_b22b7d0 }}</li>
-<li><i class="xs__sw xs__l--herb"><img alt="" class="xs__tex" decoding="async" height="360" loading="lazy" src="{{ 'tcm-photo-nx-macro-layer-480.webp' | asset_url }}" width="480"/></i>{{ section.settings.t_d8512de }}</li>
-<li>{{ section.settings.t_d1ebd99 }}</li>
-</ul>
-<p class="mono xs__in">{{ section.settings.t_c1c242e }}</p>
 <ul class="xs__facts">
 {%- for block in section.blocks -%}{%- if block.type == 'xs-li-2' %}<li {{ block.shopify_attributes }}><b>{{ block.settings.b001 }}</b><span>{{ block.settings.b002 }}</span></li>
 {% endif -%}{%- endfor -%}
-
 
 
 
@@ -116,16 +104,7 @@
 <figcaption class="xs__cap">{{ section.settings.t_2debb37_2 }}</figcaption>
 </figure>
 </div>
-<h3 class="h3 tried__h">{{ section.settings.t_891bedd }}</h3>
-<ul class="tried">
-{%- for block in section.blocks -%}{%- if block.type == 'tried-card' %}<li class="tried__card" {{ block.shopify_attributes }}><img alt="{{ block.settings.a_alt | escape }}" decoding="async" height="480" loading="lazy" sizes="(min-width: 1024px) 220px, 50vw" src="{% if block.settings.image %}{{ block.settings.image | image_url: width: 640 }}{% else %}{{ block.settings.img_asset | asset_url }}{% endif %}" width="480"/><h3>{{ block.settings.b001 }}</h3><span class="mono tried__tag">{{ block.settings.b002 }}</span></li>
-{% endif -%}{%- endfor -%}
-
-
-
-
-</ul>
-<h3 class="h3 cmp__h">{{ section.settings.t_cd02bc5 }}</h3>
+<h3 class="h3 cmp__h">{{ section.settings.t_96d1ebe }}</h3>
 <div aria-label="Comparison table, scrolls sideways on small screens" class="cmpwrap" role="region" tabindex="0">
 <table class="cmp">
 <thead><tr><th scope="col">{{ section.settings.t_83a6b00 }}</th><th class="us" scope="col"><img alt="" height="28" loading="lazy" src="{{ 'tcm-logo-norolax-seal.svg' | asset_url }}" width="28"/>{{ section.settings.t_48c750f }}</th><th scope="col">{{ section.settings.t_40a1e71 }}</th><th scope="col">{{ section.settings.t_97aef45 }}</th><th scope="col">{{ section.settings.t_a767b81 }}</th></tr></thead>
@@ -166,34 +145,16 @@
    "default": "Why settle for a thin film when the masters used <em>eleven herbs?</em>"
   },
   {
-   "type": "text",
-   "id": "t_714c76b",
-   "label": "From across the room, a gāoyào and a drugstore patch…",
-   "default": "From across the room, a gāoyào and a drugstore patch look alike. Peel them open and they are not the same thing at all."
+   "type": "inline_richtext",
+   "id": "t_80c9873",
+   "label": "Not your fault. You reached for the bottle in the ca…",
+   "default": "<b>Not your fault.</b> You reached for the bottle in the cabinet, like everyone. Nobody told you about the other way."
   },
   {
    "type": "text",
    "id": "t_12e4a9d",
    "label": "A THIN DRUGSTORE PATCH",
    "default": "A THIN DRUGSTORE PATCH"
-  },
-  {
-   "type": "html",
-   "id": "t_37b0a84",
-   "label": "Backing film",
-   "default": "<i class=\"xs__sw xs__l--film\"></i>Backing film"
-  },
-  {
-   "type": "html",
-   "id": "t_30ba7cd",
-   "label": "A thin gel, one or two actives",
-   "default": "<i class=\"xs__sw xs__l--gel\"></i>A thin gel, one or two actives"
-  },
-  {
-   "type": "html",
-   "id": "t_38cbf5f",
-   "label": "Liner",
-   "default": "<i class=\"xs__sw xs__l--liner\"></i>Liner"
   },
   {
    "type": "text",
@@ -214,30 +175,6 @@
    "default": "· THE 24-HOUR HERB LAYER"
   },
   {
-   "type": "html",
-   "id": "t_b22b7d0",
-   "label": "Indigo flower cloth",
-   "default": "<i class=\"xs__sw xs__l--cloth\"></i>Indigo flower cloth"
-  },
-  {
-   "type": "text",
-   "id": "t_d8512de",
-   "label": "The herb layer: eleven botanicals",
-   "default": "The herb layer: eleven botanicals"
-  },
-  {
-   "type": "html",
-   "id": "t_d1ebd99",
-   "label": "Liner, peel and discard",
-   "default": "<i class=\"xs__sw xs__l--liner\"></i>Liner, peel and discard"
-  },
-  {
-   "type": "text",
-   "id": "t_c1c242e",
-   "label": "INSIDE ONE PLASTER",
-   "default": "INSIDE ONE PLASTER"
-  },
-  {
    "type": "text",
    "id": "t_2debb37_2",
    "label": "Illustration, not to scale.",
@@ -245,15 +182,9 @@
   },
   {
    "type": "inline_richtext",
-   "id": "t_891bedd",
-   "label": "Everything else you tried was aimed somewhere else.",
-   "default": "Everything else you tried was aimed <em>somewhere else.</em>"
-  },
-  {
-   "type": "text",
-   "id": "t_cd02bc5",
-   "label": "Relief you wear, not swallow",
-   "default": "Relief you wear, not swallow"
+   "id": "t_96d1ebe",
+   "label": "Relief you wear, not swallow.",
+   "default": "Relief you wear, <em>not swallow.</em>"
   },
   {
    "type": "html",
@@ -530,41 +461,6 @@
      "id": "b002",
      "label": "botanicals, the whole formula",
      "default": "botanicals, the whole formula"
-    }
-   ]
-  },
-  {
-   "type": "tried-card",
-   "name": "Tried card",
-   "settings": [
-    {
-     "type": "text",
-     "id": "b001",
-     "label": "Pills",
-     "default": "Pills"
-    },
-    {
-     "type": "text",
-     "id": "b002",
-     "label": "WEAR OFF",
-     "default": "WEAR OFF"
-    },
-    {
-     "type": "text",
-     "id": "img_asset",
-     "label": "Image file (theme asset)",
-     "default": "tcm-photo-obj-pills-480.webp"
-    },
-    {
-     "type": "image_picker",
-     "id": "image",
-     "label": "Replace with a photo"
-    },
-    {
-     "type": "text",
-     "id": "a_alt",
-     "label": "Alt",
-     "default": "A tipped amber pill bottle with white tablets"
     }
    ]
   }

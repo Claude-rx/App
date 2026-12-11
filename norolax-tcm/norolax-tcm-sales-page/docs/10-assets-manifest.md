@@ -321,6 +321,21 @@ no audio, badge burnt in) use `sample-vid-1..3` as posters; on the theme they ar
 | `sample-vid-2` | sample | SAMPLE video review (v10): a woman about 46 talking to her phone's front camera in her parked car; selfie-video poster, 9:16. Poster (photo master) of assets/video/sample-vid-2.mp4, a 5 s muted loop made from this frame with Kie.ai Hailuo (image to video), the same SAMPLE badge burned in. AI stand-in, not a real customer; SAMPLE badge burned in (tools/stamp_sample.py, bottom right). A layout stand-in for the buyer's own video testimonial with a signed release (docs/15): review builds and the unpublished preview theme only (v10), never live | SAMPLE stand-in (AI person) | 8 |
 | `sample-vid-3` | sample | SAMPLE video review (v10): a woman about 66 filming herself in her bedroom mirror, holding up her T-shirt to show the plaster centred across her lower back; the plaster in its real shape (wide and rounded, with a round lobe at each end and a shallow arch top and bottom, white diamond lattice of Miao flowers), made from the real product photos nr-pack-back-1 and -2; selfie-video poster, 9:16. Poster (photo master) of assets/video/sample-vid-3.mp4, a 5 s muted loop made from this frame with Kie.ai Hailuo (image to video), using only the first 2.6 s played forward then back so the plaster stays fixed on the spine, the same SAMPLE badge burned in. AI stand-in, not a real customer; SAMPLE badge burned in (tools/stamp_sample.py, bottom right). A layout stand-in for the buyer's own video testimonial with a signed release (docs/15): review builds and the unpublished preview theme only (v10), never live | SAMPLE stand-in (AI person) | 8 |
 
+### v11: where the pictures moved (11 Dec 2026)
+
+The sales page became a recap of the story page (docs/13 v11). No picture was made or changed; these moved.
+
+| Picture | v10 | v11 |
+| --- | --- | --- |
+| `nx-use-wear`, `nx-model-porch`, `nx-model-nurse`, `nx-model-cafe`, `nx-model-kitchen`, `nx-model-couple` | step 14, the day strip (four of them also in the gallery, step 1) | **step 10, "What one plaster gives you back"**: one per benefit, square, tagged Model (the day strip is gone). New theme sizes: 240 and 800 px of cafe, kitchen and porch, 240 px of use-wear |
+| `st-gather`, `pt-transmit`, `tcm-gaoyao-old`, `nx-macro-layer` | step 8d (how a gāoyào was made) and the story page | **step 8b, the story in four pictures** (山 传 膏 今), 4:3; `pt-transmit` is new on the sales page |
+| `ing-*` (the eleven dots) | step 8b at 240 and 480 px | step 8c at 240 px only (the compact list); the 480 px sizes of `ing-bingpian`, `ing-bohenao`, `ing-zhangnao` left the theme |
+| `tcm-river-flow`, `tcm-river-blocked`, `tcm-meridian` | step 7 and the story page | **story page only** |
+| `pt-duzhong`, `pt-jiulongteng`, `pt-sanqi`, `pt-shenjincao`, `pt-wuxiang`, `pt-xuchangqing`, `pt-xuduan`, `pt-xuejie`, `tcm-herbs-drying` | step 8 (how the eleven are gathered) and the story page | **story page only** |
+| `tcm-apothecary`, `ch-old-plaster` | step 8 (the making) and step 10 ("then and now") and the story page | **story page only** |
+| `obj-pills`, `obj-heating-pad`, `obj-store-patch` | step 9 ("Everything else you tried") and the story page | **story page only** |
+| `nx-herbs-flatlay`, `obj-mat`, `obj-massage-table` | step 8 (the eleven) and step 9 (the tried cards) | **not used anywhere** (kept in `assets/`; their theme files are listed for deletion with Zed's yes, BUILD.md question c) |
+
 ## Not for publishing
 
 `reference/moodboard-do-not-publish/` holds mood images that belong to others. Look, never ship.

@@ -11,6 +11,19 @@ saying as pictures, and why the usual fixes cannot reach it; **8** the root solu
 testimonials, the eleven, how they are gathered, how a gāoyào was always made, the history, why the outside way
 works, the hero, the SAMPLE doctors wall and video reviews); **9** not a patch; **10** the product. The list below is
 the v9 order, kept for the story page.
+**v11 (11 Dec 2026, Zed: "the sales page need to be shorter it's too long with a lot of repeat elements in the story
+page. The funnel will be story page > sales page > checkout page. But we need to keep the structure of the sales page,
+just make less story, just a short recap, and more benefit and emotion and social proof like now"):** the funnel is
+**story page (docs/16) → sales page → checkout**. The 20 steps stay, in order; what the story page already tells is
+cut to a recap here, and the room goes to benefits, emotion and proof. The sales page now runs: **6** the ache (one
+plate, four moments, what it takes from you); **7** the root problem (the loop of four drawings, the old saying, the
+root in one line); **8** the plaster, the story in four pictures (mountain, handed down, cooked, now), the eleven in
+one list, why it works, who brought it home, and the SAMPLE proof (testimonials, doctors, videos); **9** not your
+fault, then a thin film against a gāoyào and the table; **10** what one plaster gives you back (six photographs),
+the 24-Hour Herb Layer, the honest limit; **11** before and after as one row you swipe on a phone; **14** how to use
+it without the day strip; **18** the review wall opens at four reviews. Measured at 390 px: the live page went from
+46,011 px (51 screens) to about 28,000 (31); the review build with every SAMPLE on from 63,515 to about 39,000.
+Budgets in `tools/test_page.mjs` (30,000 and 42,000 px) keep it short.
 1. **Step 6: the whole story, in nine acts, each with a picture** (v9, Zed: "the whole story from Act 0 to the final act… shown in the 6th page with images, and the whole travel"): the ache, the root problem, the question, the root solution (the Miao outside way, 外治), the journey, the mountain (how hard the herbs are to reach), three thousand years of master and apprentice, the shift to a modern plaster, and home. The hero walks through it.
 2. Step 7: the root cause in the old Chinese view, and why the usual fixes cannot reach it.
 3. **Step 8: the root solution in your hands**: the plaster itself, a gāoyào, the eleven botanicals as tradition, and why the outside way works.
@@ -62,6 +75,9 @@ circle is a **loop of four drawings** (`rp-tight`, `rp-stiff`, `rp-guarded`, `rp
 while on screen, the step in the list lighting with its picture; a tap on a step shows its picture; no autoplay with
 reduced motion. The story index and acts 2 to the final act are gone from this page (they are the story page). The
 header's "The secret" opens step 8 (`#secret`).
+**v11:** step 6 is **the ache only**: the anatomical plate (a wide crop on the spot on phones), "Your back has run
+your day long enough.", the four moments and what it takes from you. The loop moved to step 7. Section `#problem`,
+class `band problem`; no acts, no ids `act-*`.
 - **Act 0 · 痛 The ache** (v8, unchanged): an anatomical plate of the lower back with the ache where it sits ("The ache sits here", Illustration, no figure in pain), the headline "How long has your back been running your day?", the four moments in the buyer's words (the morning, the drive, the grandkids, the night) and what it takes from you (five lines).
 - **Act 1 · 根 The root problem**: "Why it keeps coming back." The circle in four cards: TIGHT, STIFF ("in the old Chinese view, the flow through that spot slows down"), GUARDED, STUCK; then "That is the root problem: one spot, tight and tired, all day long. Whatever helps has to stay on that spot all day too." Then the hero's own ache (the founder in California with a pill bottle; or, SAMPLE, the doctor's back at 40).
 - **Act 2 · 问 The question**: where the hero comes from (born in China, a life in California; or the doctor's family kitchen and the elders of eighty on the hill steps), then "What did they know that we had forgotten?"
@@ -79,6 +95,10 @@ header's "The secret" opens step 8 (`#secret`).
 **v10:** the lede is one line ("Chinese medicine sees the body as one whole (整体).") and three bold-led points; **7a**
 shows the old saying as pictures: the same mountain stream blocked (不通) and flowing (通), and the channel chart with
 通则不痛, 痛则不通 (all Illustration).
+**v11:** step 7 (`#root`) is **the root problem**: "Why it keeps coming back.", "It is a circle. Every morning it
+starts again.", the loop of four drawings (TIGHT, STIFF, GUARDED, STUCK; it plays while on screen, never with reduced
+motion), then the saying 通则不痛 痛则不通 beside "That is the root problem: …". The rivers, the meridian chart, the
+causes and the two routes are on the story page.
 
 ### 8 · Detail the solution mechanism: the root solution in your hands `08-solution-mechanism`
 **Slide:** how the solution works, the special features or technology.
@@ -89,6 +109,14 @@ gathered, weighed, cooked, now ready to wear) · `#miao` (the history) · `#why`
 `#who` (8e, who brought it home: the founder, or the SAMPLE doctor) · `#doctors` (8e+, SAMPLE: "Used by [N] doctors in
 the USA", eight cards) · `#videos` (8e++, three SAMPLE video reviews). The SAMPLE blocks show on review builds and the
 unpublished preview theme only (docs/14 B5, docs/15).
+**v11 order inside `#secret`:** `reveal` (8a, the plaster, its three keys) · `#voices` (SAMPLE testimonials, a row
+you swipe on a phone) · `#miao` (**the story, in four pictures**: 山 the mountain, 传 handed down, 膏 cooked, 今 now,
+ready to wear; each with one line; the footer's "The Miao" lands here) · `#herbs` (**the eleven in one list**: the dried
+herb, its name in English and Chinese, what it is used for in the tradition; one note for the US actives and the
+tradition) · `why` (8c, three points) · `#who` (8e: the founder, "The man who carried it across.", three lines; or the
+SAMPLE doctor, "The doctor who brought it home.", two lines, his words, his licence) · `#doctors` and `#videos` (SAMPLE,
+rows you swipe on a phone). Gone from here (on the story page): how the eleven are gathered, the four craft steps,
+the history timeline, the herb plates, the Wu Shiji saying, the closing seal.
 - **8a · The answer**: the plaster itself (`nx-still-duo`), "A gāoyào: the old outside way, made to wear.", its name (gāoyào · the Chinese herbal plaster. Not a patch.) and what it is.
 - **8b · The eleven botanicals** (`#herbs`), in the brand's own voice in both versions: "The secret was never a hidden ingredient.", the herbs photo, eight herbs each with one line told as tradition, the cooling three (borneol, camphor, menthol), the US actives line and the tradition note.
 - **8c · 外治, why the outside way works** (deep band): three lines with icons (it goes where the ache is, it stays while you live your day, you feel it working).
@@ -96,6 +124,8 @@ unpublished preview theme only (docs/14 B5, docs/15).
 ### 9 · Clarify why other solutions fall short `09-others-fall-short`
 **Slide:** limitations of other available solutions.
 **Build:** five cards (pills, heating pad, drugstore patches, stretches and videos, chiropractor and massage), each with a mono tag; the self-test box; then the comparison table (Norolax · daily pain pills · heating pad · drugstore patch), Norolax column highlighted in celadon with an indigo top rule. The table scrolls inside its own container on mobile.
+**v11:** the head ends on "Not your fault. …" (moved from step 7); the two cross-sections sit side by side on a phone;
+the gāoyào card keeps four facts (11 botanicals, Thick, 17 × 25 cm, Up to 24 h); the "what you tried" cards are gone.
 
 ### 10 · Explain why your solution is effective: the product `10-why-effective`
 **Slide:** the unique aspects of the product that make it superior.
@@ -109,6 +139,10 @@ unpublished preview theme only (docs/14 B5, docs/15).
 - The hero (the founder, or the SAMPLE doctor) lives in **step 6** since v9 (8c in v8, 8f in v5, 8e before): he carries the old way to the new plaster. A real licensed practitioner, if one ever agrees, goes in step 12 (`toggles.practitioner`).
 - **v10:** the hero lives in **step 8e** (`#who`), right after why the outside way works, followed by the doctors wall
   and the video reviews; on the story page he walks through every act.
+**v11:** step 10 opens on **what one plaster gives you back**: six photographs of a life with it (models, tagged),
+two to a row on a phone and three from 768: Right on the ache · All day. All night. · Under whatever you wear. ·
+Nothing to swallow. · You feel it working. · Easy to put on. Then the 24-Hour Herb Layer (photo, the label line) and
+the honest limit with the red-flag line. The then-and-now table and the five-point list are gone.
 
 ### 11 · Include before and after scenarios `11-before-after`
 **Slide:** visuals or anecdotes that illustrate the transformation.
@@ -117,6 +151,8 @@ unpublished preview theme only (docs/14 B5, docs/15).
 no words on the pictures, three bullets under each (what hurt, the plaster, the change); on phones one big frame
 flips Before / After (tap, or on its own while on screen, never with reduced motion), from 768 px both halves side by
 side. Models, labelled; the line under the pairs says they are not customer results.
+**v11:** on a phone and a tablet the six pairs are **one row you swipe** (each pair still flips), with Previous, "1 / 6"
+and Next under it (page.js, `[data-rail]`); three to a row from 1024 px.
 
 ### 12 · Proof elements `12-proof`
 **Slide:** studies, testimonials, certifications, endorsements from authority figures.
@@ -130,6 +166,8 @@ side. Models, labelled; the line under the pairs says they are not customer resu
 - Practitioner endorsement (**real-only**, `toggles.practitioner`).
 - Customer testimonials (**real-only**, shown in step 18).
 - v6, "The paperwork behind every box" (**real-only**, `toggles.certificates`): four document cards (FDA drug listing with the NDC, FDA facility registration with the FEI, GMP, a third-party lab report per batch) and the line "FDA registration and listing are not FDA approval". Every number stays [bracketed] until Zed has the document; SAMPLE stamps in the review build only.
+**v11:** on a phone the six proof cards are six quiet rows (icon, label, line), and the paperwork (review build and
+preview theme only) is a row you swipe.
 
 ### 13 · Big promise and dream outcome `13-big-promise`
 **Slide:** the significant benefits and the ultimate positive outcome.
@@ -139,6 +177,8 @@ side. Models, labelled; the line under the pairs says they are not customer resu
 ### 14 · Usage instructions `14-usage`
 **Slide:** clear, simple instructions.
 **Build:** three steps (Peel, Press, Wear) beside the placement map; "never here" list; then the specs table and the Drug Facts panel (placeholder until the real label), safety lines and the red-flag line.
+**v11:** on a phone each step is a row (the photo beside the words) and the two shapes sit side by side; the strip of
+five people wearing it is gone (step 10's six photographs do that job).
 
 ### 15 · Feature an ironclad guarantee `15-guarantee`
 **Slide:** reiterate the guarantee.
@@ -168,6 +208,8 @@ Never invented numbers, never "selling fast" claims without data.
 **v10:** reviews come three times on the page, each in its own format: testimonials (8a+), video reviews (8e++), and
 this wall, now with a strip of four customer photos between the summary and the filters. All SAMPLE until real
 (docs/15); the layout borrows the feel of a marketplace review wall, never another brand's name, logo or colours.
+**v11:** the wall opens on the first four reviews and "Show all 12 reviews"; a click or any filter shows every match;
+the customer photos are a row you swipe on a phone.
 
 ### 19 · Address FAQs `19-faq`
 **Slide:** common questions and objections.

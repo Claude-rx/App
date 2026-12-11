@@ -11,6 +11,13 @@ the story page (its doctor version is a prototype only: `site/story-preview-doct
 A3 and B4 still describe the v9 layout in step 6; the words, facts and photos he is asked for are unchanged. After
 him come the **doctors wall** and the video reviews (B5).
 
+**Since v11 (11 Dec 2026).** The funnel is story page → sales page → checkout, so the sales page recaps the story
+instead of retelling it (docs/13 v11). In step 8e the doctor now has **two lines**: "Has treated aching backs in
+{doctor_city} for {doctor_years} years." and "Learned the old outside way from the Miao masters of Guizhou.", then his
+quote, byline and licence, under **"The doctor who *brought it home.*"** His age, his own back at forty and the trip to
+Guizhou are told on the story page only (`doctor_age` is no longer used on the sales page; the Shopify setting is gone
+from step 8). Still on the sales page: frame 2 of the gallery, the doctors wall and the video reviews right after him.
+
 Zed, 10 Dec 2026: "For the doctor, it's mandatory to create a whole persona around the doctor, to make it as a public,
 as an authority figure, to be the hero of the story… make it as a sample. At the end, I can give you the real doctor
 with the real name… so I can show to the real doctor, and he can take the same content."
@@ -159,8 +166,8 @@ hand, cook it down, press it on the ache); then the history: 3,000+, 2,000+, 186
 | 23 | Note under the story | {doctor_disclosure} The words above are the doctor's own, agreed in writing. {doctor_photo_note} The paintings in this step are illustrations. |
 | 24 | The last line *(shared)* | 古方新制 · The old formula, newly made. Ancestral ingredients. Modern medicine. |
 
-**Step 8, the eleven botanicals** is in the brand's own voice in both versions ("The secret was never a hidden
-ingredient."), with the eight herb lines below. They are the lines we ask you to check, because in act 5 you are the
+**Step 8, the eleven botanicals** is in the brand's own voice in both versions ("Eleven botanicals. Nothing hidden."
+since v11; until v10 "The secret was never a hidden ingredient."), with the eight herb lines below. They are the lines we ask you to check, because in act 5 you are the
 one the masters showed them to:
 
 | Herb | Line on the page |

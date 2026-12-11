@@ -88,18 +88,6 @@
 </li>
 </ol>
 <p class="never">{{ section.settings.t_1b3c7b6 }}</p>
-<div class="day">
-<h3 class="h3 day__h">{{ section.settings.t_66d4c3b }}</h3>
-<ul aria-label="A day with the plaster on, played by models" class="day__list" role="list" tabindex="0">
-{%- for block in section.blocks -%}{%- if block.type == 'day-i' %}<li class="day__i" {{ block.shopify_attributes }}><figure class="ph"><img alt="{{ block.settings.a_alt | escape }}" decoding="async" height="480" loading="lazy" sizes="(min-width: 1024px) 220px, (min-width: 768px) 30vw, 62vw" src="{% if block.settings.image %}{{ block.settings.image | image_url: width: 640 }}{% else %}{{ block.settings.img_asset | asset_url }}{% endif %}" width="480"/><span class="ph__tag">{{ block.settings.b001 }}</span></figure>
-<p class="mono day__t">{{ block.settings.b002 }}</p><p class="day__d">{{ block.settings.b003 }}</p></li>
-{% endif -%}{%- endfor -%}
-
-
-
-
-</ul>
-</div>
 <div class="shapes">
 <h3 class="h3 shapes__h">{{ section.settings.t_5b81e54 }}</h3>
 <div class="shapes__row">
@@ -215,12 +203,6 @@
   },
   {
    "type": "text",
-   "id": "t_66d4c3b",
-   "label": "One plaster, under whatever you wear.",
-   "default": "One plaster, under whatever you wear."
-  },
-  {
-   "type": "text",
    "id": "t_5b81e54",
    "label": "Two shapes, the same herbal layer",
    "default": "Two shapes, the same herbal layer"
@@ -287,47 +269,6 @@
   }
  ],
  "blocks": [
-  {
-   "type": "day-i",
-   "name": "Day i",
-   "settings": [
-    {
-     "type": "text",
-     "id": "b001",
-     "label": "Model",
-     "default": "Model"
-    },
-    {
-     "type": "text",
-     "id": "b002",
-     "label": "6:45 · BEFORE THE SHIFT",
-     "default": "6:45 · BEFORE THE SHIFT"
-    },
-    {
-     "type": "text",
-     "id": "b003",
-     "label": "On under the scrubs.",
-     "default": "On under the scrubs."
-    },
-    {
-     "type": "text",
-     "id": "img_asset",
-     "label": "Image file (theme asset)",
-     "default": "tcm-photo-nx-model-nurse-480.webp"
-    },
-    {
-     "type": "image_picker",
-     "id": "image",
-     "label": "Replace with a photo"
-    },
-    {
-     "type": "text",
-     "id": "a_alt",
-     "label": "Alt",
-     "default": "Model in navy scrubs in a staff locker room, pressing a lower back plaster on"
-    }
-   ]
-  },
   {
    "type": "specs-div",
    "name": "Specs div",

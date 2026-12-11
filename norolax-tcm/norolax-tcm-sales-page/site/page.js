@@ -563,7 +563,19 @@
     var wall = $('#rvw');
     if (wall) {
       var chips = $$('.rvw__chip', wall), cards = $$('.rvc', wall), lists = $$('.rvw__grid, .rvw__more', wall);
-      var count = $('.rvw__count', wall), none = $('.rvw__empty', wall);
+      var count = $('.rvw__count', wall), none = $('.rvw__empty', wall), all = $('.rvw__all', wall);
+      /* v11: the wall opens short, the first four reviews, then "Show all 12 reviews"; any filter shows them all */
+      var full = function () { wall.classList.remove('is-short'); if (all) all.hidden = true; };
+      if (all && cards.length > 4) {
+        wall.classList.add('is-short'); all.hidden = false;
+        if (count) count.textContent = 'Showing 4 of ' + cards.length + ' reviews';
+        all.addEventListener('click', function () {
+          full();
+          if (count) count.textContent = 'Showing ' + cards.length + ' reviews';
+          var next = cards[4] && $('.rvc__t', cards[4]);
+          if (next) { next.setAttribute('tabindex', '-1'); next.focus({ preventScroll: true }); }
+        });
+      }
       var rating = function (c) {
         var s = $('.stars', c), m = s && /Rated (\d+(?:\.\d+)?)/.exec(s.getAttribute('aria-label') || '');
         return m ? parseFloat(m[1]) : 0;
@@ -578,6 +590,7 @@
       chips.forEach(function (chip) {
         chip.addEventListener('click', function () {
           var f = (chip.getAttribute('data-filter') || 'all').toLowerCase(), n = 0;
+          full();
           chips.forEach(function (x) { x.setAttribute('aria-pressed', x === chip ? 'true' : 'false'); });
           cards.forEach(function (c) { var ok = match(c, f); c.hidden = !ok; if (ok) n++; });
           lists.forEach(function (l) { l.hidden = !$$('.rvc', l).some(function (c) { return !c.hidden; }); });
@@ -588,6 +601,39 @@
     }
   })();
   /* ==== /v8 PROOF ==== */
+
+  /* ==== v11 SWIPE ROWS ==== on a phone the proof and the before and after scroll sideways ([data-rail], page.css .rail).
+     Under each row: Previous, "2 / 8", Next. Shown only while the row really overflows; smooth unless reduced motion. */
+  $$('[data-rail]').forEach(function (rail) {
+    var items = rail.children, n = items.length;
+    if (n < 2) return;
+    var name = rail.getAttribute('aria-label') || 'cards';
+    var nav = document.createElement('div');
+    nav.className = 'rail__nav'; nav.hidden = true;
+    nav.innerHTML = '<button class="rail__btn rail__btn--prev" type="button"></button><span class="rail__count" aria-hidden="true"></span><button class="rail__btn rail__btn--next" type="button"></button>';
+    rail.parentNode.insertBefore(nav, rail.nextSibling);
+    var prev = nav.children[0], cnt = nav.children[1], next = nav.children[2];
+    prev.setAttribute('aria-label', 'Previous: ' + name);
+    next.setAttribute('aria-label', 'Next: ' + name);
+    var step = function () { return Math.max(1, items[1].offsetLeft - items[0].offsetLeft); };
+    var raf = 0;
+    var update = function () {
+      raf = 0;
+      var max = rail.scrollWidth - rail.clientWidth, over = max > 4;
+      nav.hidden = !over;
+      if (!over) return;
+      var x = rail.scrollLeft, i = x >= max - 4 ? n - 1 : Math.min(n - 1, Math.round(x / step()));
+      cnt.textContent = (i + 1) + ' / ' + n;
+      prev.disabled = x <= 4;
+      next.disabled = x >= max - 4;
+    };
+    var go = function (d) { rail.scrollBy({ left: d * step(), behavior: reduce ? 'auto' : 'smooth' }); };
+    prev.addEventListener('click', function () { go(-1); });
+    next.addEventListener('click', function () { go(1); });
+    rail.addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
+    window.addEventListener('resize', function () { if (!raf) raf = requestAnimationFrame(update); });
+    update();
+  });
 
   if (/[?&]steps\b/.test(location.search)) {
     var NAMES = ['', 'Hero image or GIF: product in action', 'Headline: problem, promise, dream outcome', 'Summary: unique solution mechanism',

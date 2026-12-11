@@ -5,6 +5,94 @@ two patch styles × 1, 2 or 3 book boxes of 10). Method: the Seven Sweeps (clari
 specificity, emotion, zero risk), then an expert panel. Rules kept: no new claims, no em or en dashes, compliance per
 docs/08, the voice of docs/04.
 
+## v11, a shorter sales page: the story becomes a recap, more benefits, emotion and proof (11 Dec 2026)
+
+**What Zed asked:** "the sales page need to be shorter it's too long with alot of repeat elements in the story page.
+The funnel will be story page > sales page > checkout page. But we need to keep the structure of the sales page just
+make less story just a short recap and more benefit and emotion and social proof like now."
+
+**The funnel.** Ad → **story page** (docs/16, the whole journey, unchanged) → **sales page** (this page) → checkout.
+A visitor reaches the sales page having just read the story, so the sales page no longer retells it: it recaps it in
+four pictures and spends the space on what the plaster gives back, how it feels, and proof. The 20 steps, their order,
+the two calls to action, the offer and every SAMPLE rule are unchanged.
+
+**Measured** (live page, built prototype, same machine; `scratchpad` measure script, every section):
+
+| Build | Width | v10 | v11 | Change |
+| --- | --- | --- | --- | --- |
+| Live page | 390 | 46,011 px · 51.1 screens · 3,676 words | **27,980 px · 31.1 screens · 2,720 words** | **−39%** height, −26% words |
+| Live page | 1440 | 31,198 px | **22,599 px** | **−28%** |
+| Review build (all SAMPLEs on) | 390 | 63,515 px | **38,520 px · 42.8 screens** | **−39%** |
+| Review build (all SAMPLEs on) | 1440 | 41,932 px | **31,970 px** | **−24%** |
+
+The story page is unchanged (28,583 px at 390). Tests now hold the length: the live page at 390 must stay at or under
+30,000 px and the review build at or under 42,000 px (`tools/test_page.mjs`, "short page (v11)").
+
+**What changed, step by step.**
+- **Step 6, the problem, in one screen:** "痛 THE ACHE", **"Your back has run your day *long enough.*"** (was "How long
+  has your back been running your day?"), the back plate, the four moments (morning, drive, grandkids, night) and
+  "AND WHAT IT TAKES FROM YOU" with five short lines. The lede about the deep muscles moved to the story page.
+- **Step 7, the root problem, short:** "根 THE ROOT PROBLEM", **"Why it keeps *coming back.*"**, "It is a circle.
+  Every morning it starts again." The loop of four drawings stays (tight, stiff, guarded, stuck). Then the old saying
+  once, 通则不痛 / 痛则不通, and one line: "**That is the root problem:** one spot, tight and tired, all day long.
+  Whatever helps has to stay on that spot all day too." **Out of the sales page** (all still on the story page): the
+  channel lede and points (整体, 经络), the stream blocked and flowing, the channel chart ("What the old doctors saw"),
+  and "Why does the ache keep winning?" (the story's "Why the usual answers cannot reach it").
+- **Step 8, the root solution as a recap, then proof:**
+  - 8a, the plaster in three points (unchanged words).
+  - **8b, the story in four pictures (new, replaces the gathering, the making and the history):** "From the mountain
+    *to your back.*" 山 THE MOUNTAIN · "Eleven botanicals from the Miao mountains. Some take years to reach." 传 HANDED
+    DOWN · "Master to apprentice, never written down." 膏 COOKED · "A black paste from an iron wok, warmed by the fire
+    before every use." 今 NOW, READY TO WEAR · "The same eleven in one thick layer. Peel, press, up to 24 hours." Same
+    pictures as before (Dramatization · Model; Illustration; Illustration; product). Two by two on phones. It replaces
+    three blocks that are now on the story page only: how the eleven are gathered ("Some of the eleven take years to
+    reach", the three that cannot be hurried), how a gāoyào was always made, and the history ("Older than any pill in
+    your cabinet": 3,000+, 2,000+, 1864, 2008; the gallery's history slide keeps it in the first screen).
+  - **8c, the eleven:** **"Eleven botanicals. *Nothing hidden.*"** with the lede "The secret was never one rare herb.
+    It is all eleven, kept together, and every one is on the box." One compact list (dot, name, Chinese, use as
+    tradition), three columns on desktop; the US label note kept word for word.
+  - 8d, 外治, why the outside way works: three points, unchanged.
+  - **8e, who brought it home, in short.** The founder: **"The man who *carried it across.*"** and three lines: "Born
+    in China. A life in California." · "Went back to learn from the Miao masters of Guizhou." · "Found the maker who
+    still keeps all eleven whole." The doctor (SAMPLE): **"The doctor who *brought it home.*"** and two lines (his years
+    in his city; "Learned the old outside way from the Miao masters of Guizhou."), his quote, byline and licence. His
+    age and his trip are on the story page only.
+  - Proof stays in the same three places: testimonials after 8a's plaster, the doctors wall and video reviews after
+    the hero, customer photos in step 18. **On phones each proof row is a swipe row** (next card peeking, Previous and
+    Next buttons, "2 / 6" counter), so six cards take the height of one.
+- **Step 9, not a patch, without the history:** "**Not your fault.** You reached for the bottle in the cabinet, like
+  everyone. Nobody told you about the other way." now opens the step (it closed the old "what you tried" block). The
+  gāoyào facts: 11 · **Thick** (a herbal layer you can see) · 17 × 25 cm · Up to 24 h. The table title is **"Relief
+  you wear, *not swallow.*"** Out: the lede "From across the room, a gāoyào and a drugstore patch look alike…" and the
+  five "Everything else you tried was aimed somewhere else" cards (pills, heating pad, drugstore patches, stretches,
+  chiropractor and massage): the table right below already compares pills, the heating pad and drugstore patches, and
+  the story page tells why the usual answers cannot reach the ache.
+- **Step 10, benefits and emotion first (new block):** **"What one plaster *gives you back.*"**, six benefits, each with
+  a photo (Model): "Right on the ache." · "All day. All night." · "Under whatever you wear." · "Nothing to swallow." ·
+  "You feel it working." · "Easy to put on.", each with one short line (in docs/03). It replaces "The whole secret, in
+  one plaster" (11 · 1 · 17 × 25 · 24 h, said in step 9) and the "One plaster, under whatever you wear" strip. The layer
+  diagram, the label line and the honest limit stay. The red-flag line stays.
+- **Step 11:** the six before/after pairs are a swipe row on phones and tablets, three across from 1024 px.
+- **Step 12:** on phones the paperwork list is compact rows (icon, title, line); the SAMPLE documents are a swipe row.
+- **Step 14:** the day strip is out (said in step 10); on phones each how-to step is a row (photo beside the words);
+  on desktop the two shapes are side-by-side cards. The red-flag line stays.
+- **Step 18 (SAMPLE):** the wall shows four reviews and **"Show all 12 reviews"**; the count reads "Showing 4 of 12
+  reviews"; the button opens the rest and moves focus to the fifth; any filter shows all.
+- **The gallery's story slide** now uses the recap's line: "A black paste from an iron wok, warmed by the fire before
+  every use." (`npm run slides`).
+
+**Out of the code:** 15.9 KB of CSS for blocks that no longer exist (the acts, the river, the chart, the tried cards,
+the day strip, the timeline); the page CSS is now 112.8 KB raw (was 128.7 KB). Three images and three sizes left the sales page and
+the theme: `nx-herbs-flatlay`, `obj-massage-table`, `obj-mat`, and the 480 px sizes of the three cooling herbs (the
+compact list uses the 240 px dots); the story page still uses every other picture that left the sales page (docs/10).
+
+**What was not done, and why.**
+- **No step removed or merged.** The 20 steps are Zed's structure; v11 shortens inside each step.
+- **The story itself** is not cut: it lives whole on the story page, which the funnel now sends every visitor through
+  first. A visitor who lands on the sales page directly still gets the recap in step 8.
+- **No new claims.** Every new line restates something already on the page or the story page (the eleven, the 24
+  hours, nothing to swallow, cool then warm, the two shapes, the helping hand).
+
 ## v10, problem to root solution, the story page, offer v4, proof in three places, one small SAMPLE badge (11 Dec 2026)
 
 **What Zed asked** (in order): "Why we have this? … I think no need to have it" (the story index under step 6); "for

@@ -6,6 +6,10 @@ You are a senior direct-response designer and front-end developer. Build the lon
 
 Tagline: **Ancestral ingredients. Modern medicine.** Seal phrase: **古方新制** ("the old formula, newly made"). The secret is honest: it was never a hidden ingredient (we print all eleven); it is the way of treating the body from the outside, kept and passed down.
 
+## The funnel (since v11, 11 Dec 2026)
+
+Ad → **the story page** (`site/story.html`, docs/16: the whole journey, act by act) → **this sales page** → checkout. The visitor has just read the story, so the sales page recaps it (four pictures in step 8) and spends its space on benefits, emotion and proof. Keep it short: the tests hold the live page at 390 px to 30,000 px or less (docs/13 v11).
+
 ## The structure: follow it exactly
 
 Use Zed's **Long Landing Page Structure** (slides in `reference/structure/`): 20 steps, this order, nothing added between, nothing skipped. Every step's root element carries `data-section="NN-id"` (ids below). Full spec per step in `docs/02`, final words in `docs/03`.

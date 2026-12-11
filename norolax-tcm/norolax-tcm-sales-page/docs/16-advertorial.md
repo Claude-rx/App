@@ -1,6 +1,7 @@
 # 16 · The story advertorial (the prelander)
 
-**Status: prototype and theme files built, nothing uploaded.** Written 11 Dec 2026 (v10).
+**Status: built, and uploaded to the unpublished preview theme only (page `the-open-gate`, template
+`page.tcm-story`); the live theme is untouched.** Written 11 Dec 2026 (v10); the funnel note below is v11.
 
 Zed, 11 Dec 2026: "Add a prelander as an advertorial, focusing on the whole story, like a story page. The story page
 takes people to the sales page." And: more TCM-style images, big titles, bullet points, little text, persuasive copy.
@@ -14,6 +15,15 @@ along, so the sale is credited to the ad.
 Acts 2 to 8 (the question, 外治, the journey to Guizhou, the mountain, master to apprentice, the shift, home) are told
 in full only on this page, from the nine acts of step 6 in v9 (commit b37ad2c), with the same facts, sources and
 pictures, and more of them.
+
+**The funnel (v11, Zed, 11 Dec 2026): story page → sales page → checkout.** Every visitor from an ad reads this page
+first, so the sales page no longer repeats it: it recaps the story in four pictures (step 8b: the mountain, handed
+down, cooked, now ready to wear) and spends the space on benefits, emotion and proof (docs/13 v11). What left the
+sales page in v11 lives here, untouched: the deep muscles of the lower back, the old doctors' view (整体, 经络, the
+stream and the channel chart), why the usual answers cannot reach the ache, how the eleven are gathered, master to
+apprentice, the history (3,000+ years, the Huangdi Neijing, 1864, 2008), the doctor's age and trip, and a day with it.
+This page was not changed in v11 (28,583 px at 390, the same as v10). If a later edit adds to it, keep the two pages
+from repeating each other: the story tells, the sales page recaps and proves.
 
 ---
 

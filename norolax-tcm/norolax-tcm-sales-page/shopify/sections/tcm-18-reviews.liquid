@@ -106,7 +106,7 @@
 </div>
 <div class="rvw__pics">
 <p class="rvw__pics-h">{{ section.settings.t_26c4775 }}</p>
-<ul class="rvw__pics-list" role="list">
+<ul aria-label="Customer photos" class="rvw__pics-list rail" data-rail="" role="list">
 {%- for block in section.blocks -%}{%- if block.type == 'rvw-li-2' %}<li {{ block.shopify_attributes }}><figure class="rvw__pic"><img alt="{{ block.settings.a_alt | escape }}" decoding="async" height="480" loading="lazy" sizes="(min-width: 1024px) 200px, (min-width: 768px) 20vw, 42vw" src="{% if block.settings.image %}{{ block.settings.image | image_url: width: 640 }}{% else %}{{ block.settings.img_asset | asset_url }}{% endif %}" width="480"/><span class="ph__tag ph__tag--sample">{{ block.settings.b001 }}</span></figure></li>
 {% endif -%}{%- endfor -%}
 
@@ -229,6 +229,7 @@
 
 
 </ul>
+<button class="rvw__all" hidden="" type="button">{{ section.settings.t_a60ab13 }}</button>
 <p class="rvw__empty" hidden="">{{ section.settings.t_e89f99f }}</p>
 <p class="revs__note">{{ section.settings.t_72284a0 }}</p>
 </div>{% endif %}
@@ -659,6 +660,12 @@
    "id": "t_32334c1",
    "label": "Verified buyer Lower back plaster Nov 24, 2026",
    "default": "<span class=\"rvc__ver\">Verified buyer</span> <span class=\"rvc__style\">Lower back plaster</span> <span class=\"rvc__date\">Nov 24, 2026</span>"
+  },
+  {
+   "type": "text",
+   "id": "t_a60ab13",
+   "label": "Show all 12 reviews",
+   "default": "Show all 12 reviews"
   },
   {
    "type": "text",

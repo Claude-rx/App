@@ -189,19 +189,19 @@
     "b07": {
      "type": "hero8-li",
      "settings": {
-      "b001": "Born in China. A life in California, where a sore back meant another bottle of pills."
+      "b001": "Born in China. A life in California."
      }
     },
     "b08": {
      "type": "hero8-li",
      "settings": {
-      "b001": "Went back to the Miao mountains of Guizhou to learn the old way from the masters."
+      "b001": "Went back to learn from the Miao masters of Guizhou."
      }
     },
     "b09": {
      "type": "hero8-li",
      "settings": {
-      "b001": "Found the maker who still keeps the eleven botanicals whole."
+      "b001": "Found the maker who still keeps all eleven whole."
      }
     },
     "b10": {
@@ -376,74 +376,22 @@
     "b06": {
      "type": "xs-li-2",
      "settings": {
-      "b001": "3",
-      "b002": "that take years to reach"
+      "b001": "Thick",
+      "b002": "a herbal layer you can see"
      }
     },
     "b07": {
-     "type": "xs-li-2",
-     "settings": {
-      "b001": "Qiandongnan",
-      "b002": "made by the maker in Guizhou"
-     }
-    },
-    "b08": {
      "type": "xs-li-2",
      "settings": {
       "b001": "17 × 25 cm",
       "b002": "a whole lower back"
      }
     },
-    "b09": {
+    "b08": {
      "type": "xs-li-2",
      "settings": {
       "b001": "Up to 24 h",
       "b002": "day and night, one plaster"
-     }
-    },
-    "b10": {
-     "type": "tried-card",
-     "settings": {
-      "b001": "Pills",
-      "b002": "WEAR OFF",
-      "img_asset": "tcm-photo-obj-pills-480.webp",
-      "a_alt": "A tipped amber pill bottle with white tablets"
-     }
-    },
-    "b11": {
-     "type": "tried-card",
-     "settings": {
-      "b001": "Heating pad",
-      "b002": "TIED TO A CHAIR",
-      "img_asset": "tcm-photo-obj-heating-pad-480.webp",
-      "a_alt": "A folded electric heating pad with its cord and controller"
-     }
-    },
-    "b12": {
-     "type": "tried-card",
-     "settings": {
-      "b001": "Drugstore patches",
-      "b002": "TOO SMALL, TOO THIN",
-      "img_asset": "tcm-photo-obj-store-patch-480.webp",
-      "a_alt": "A small thin adhesive patch peeled from its backing"
-     }
-    },
-    "b13": {
-     "type": "tried-card",
-     "settings": {
-      "b001": "Stretches",
-      "b002": "HARD TO START",
-      "img_asset": "tcm-photo-obj-mat-480.webp",
-      "a_alt": "A rolled exercise mat standing on end"
-     }
-    },
-    "b14": {
-     "type": "tried-card",
-     "settings": {
-      "b001": "Chiropractor, massage",
-      "b002": "A DAY OR TWO",
-      "img_asset": "tcm-photo-obj-massage-table-480.webp",
-      "a_alt": "An empty folding massage table"
      }
     }
    },
@@ -455,54 +403,12 @@
     "b05",
     "b06",
     "b07",
-    "b08",
-    "b09",
-    "b10",
-    "b11",
-    "b12",
-    "b13",
-    "b14"
+    "b08"
    ]
   },
   "why-effective": {
    "type": "tcm-10-why-effective",
-   "settings": {},
-   "blocks": {
-    "b01": {
-     "type": "usp-li",
-     "settings": {
-      "b001": "11",
-      "b002": "botanicals, the whole formula"
-     }
-    },
-    "b02": {
-     "type": "usp-li",
-     "settings": {
-      "b001": "1",
-      "b002": "thick herbal layer, not a thin film"
-     }
-    },
-    "b03": {
-     "type": "usp-li",
-     "settings": {
-      "b001": "17 × 25",
-      "b002": "cm, edge to edge"
-     }
-    },
-    "b04": {
-     "type": "usp-li",
-     "settings": {
-      "b001": "24 h",
-      "b002": "on soft indigo flower cloth"
-     }
-    }
-   },
-   "block_order": [
-    "b01",
-    "b02",
-    "b03",
-    "b04"
-   ]
+   "settings": {}
   },
   "before-after": {
    "type": "tcm-11-before-after",
@@ -719,105 +625,55 @@
    "settings": {},
    "blocks": {
     "b01": {
-     "type": "day-i",
-     "settings": {
-      "b001": "Model",
-      "b002": "6:45 · BEFORE THE SHIFT",
-      "b003": "On under the scrubs.",
-      "img_asset": "tcm-photo-nx-model-nurse-480.webp",
-      "a_alt": "Model in navy scrubs in a staff locker room, pressing a lower back plaster on"
-     }
-    },
-    "b02": {
-     "type": "day-i",
-     "settings": {
-      "b001": "Model",
-      "b002": "11:00 · AT THE DESK",
-      "b003": "The neck shape, under a loose collar.",
-      "img_asset": "tcm-photo-nx-model-cafe-480.webp",
-      "a_alt": "Model at a cafe table with a laptop, the neck plaster worn at the base of her neck"
-     }
-    },
-    "b03": {
-     "type": "day-i",
-     "settings": {
-      "b001": "Model",
-      "b002": "13:00 · A FRESH ONE",
-      "b003": "Peel, press, back to lunch.",
-      "img_asset": "tcm-photo-nx-model-kitchen-480.webp",
-      "a_alt": "Model at a kitchen table peeling the liner off a lower back plaster"
-     }
-    },
-    "b04": {
-     "type": "day-i",
-     "settings": {
-      "b001": "Model",
-      "b002": "19:00 · A HELPING HAND",
-      "b003": "Someone to press it on.",
-      "img_asset": "tcm-photo-nx-model-couple-480.webp",
-      "a_alt": "Model couple in a kitchen: she smooths a lower back plaster onto his back, both smiling"
-     }
-    },
-    "b05": {
-     "type": "day-i",
-     "settings": {
-      "b001": "Model",
-      "b002": "21:00 · FEET UP",
-      "b003": "Still on, under the cardigan.",
-      "img_asset": "tcm-photo-nx-model-porch-480.webp",
-      "a_alt": "Model resting in a rocking chair on a porch in the evening light, at ease"
-     }
-    },
-    "b06": {
      "type": "specs-div",
      "settings": {
       "b001": "SIZE",
       "b002": "17 × 25 cm, or 13 × 16 cm"
      }
     },
-    "b07": {
+    "b02": {
      "type": "specs-div",
      "settings": {
       "b001": "IN THE BOX",
       "b002": "10 plasters"
      }
     },
-    "b08": {
+    "b03": {
      "type": "specs-div",
      "settings": {
       "b001": "WEAR",
       "b002": "Up to 24 hours"
      }
     },
-    "b09": {
+    "b04": {
      "type": "specs-div",
      "settings": {
       "b001": "ACTIVE",
       "b002": "Camphor [strength from COA], menthol [strength from COA]"
      }
     },
-    "b10": {
+    "b05": {
      "type": "specs-div",
      "settings": {
       "b001": "INACTIVE",
       "b002": "Borneol and eight botanicals"
      }
     },
-    "b11": {
+    "b06": {
      "type": "specs-div",
      "settings": {
       "b001": "BACKING",
       "b002": "Indigo flower cloth"
      }
     },
-    "b12": {
+    "b07": {
      "type": "specs-div",
      "settings": {
       "b001": "MADE IN",
       "b002": "Qiandongnan, Guizhou, China"
      }
     },
-    "b13": {
+    "b08": {
      "type": "specs-div",
      "settings": {
       "b001": "HEAT",
@@ -833,12 +689,7 @@
     "b05",
     "b06",
     "b07",
-    "b08",
-    "b09",
-    "b10",
-    "b11",
-    "b12",
-    "b13"
+    "b08"
    ]
   },
   "guarantee": {

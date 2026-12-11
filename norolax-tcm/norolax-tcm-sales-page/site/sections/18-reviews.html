@@ -3,7 +3,9 @@
      and on the unpublished Shopify preview theme only, a review wall in our own brand: a rating summary, filters, eight
      big photo reviews and four text reviews, with a strip of customer photos (v10; the video reviews moved to step 8). Every one is a SAMPLE written for the layout, every photo an AI stand-in
      stamped SAMPLE in its pixels; none is a customer and none is ever published. The real wall comes from the review app
-     (docs/15), verified buyers only, at every star level. Never copied from another listing or another platform. -->
+     (docs/15), verified buyers only, at every star level. Never copied from another listing or another platform.
+     v11 (Zed: "the sales page needs to be shorter"): the first four reviews show, the rest open with "Show all 12
+     reviews" or any filter (page.js; without script every review shows); the customer photos swipe on a phone. -->
 <section class="band reviews" data-section="18-reviews" id="reviews">
   <div class="wrap">
     <div class="mf-title">
@@ -32,7 +34,7 @@
       </div>
       <div class="rvw__pics">
         <p class="rvw__pics-h"><b>Customer photos</b> <span>From verified buyers</span></p>
-        <ul class="rvw__pics-list" role="list">
+        <ul class="rvw__pics-list rail" role="list" data-rail aria-label="Customer photos">
           <li><figure class="rvw__pic"><img src="assets/web/photo/sample-rvp-1-480.webp" srcset="assets/web/photo/sample-rvp-1-240.webp 240w, assets/web/photo/sample-rvp-1-480.webp 480w, assets/web/photo/sample-rvp-1-800.webp 800w" sizes="(min-width: 1024px) 200px, (min-width: 768px) 20vw, 42vw" alt="Sample photo, an AI stand-in for a real customer's photo: an open Norolax box on a kitchen counter, two plasters laid out beside it" width="480" height="480" loading="lazy" decoding="async"><span class="ph__tag ph__tag--sample">Sample</span></figure></li>
           <li><figure class="rvw__pic"><img src="assets/web/photo/sample-rvp-2-480.webp" srcset="assets/web/photo/sample-rvp-2-240.webp 240w, assets/web/photo/sample-rvp-2-480.webp 480w, assets/web/photo/sample-rvp-2-800.webp 800w" sizes="(min-width: 1024px) 200px, (min-width: 768px) 20vw, 42vw" alt="Sample photo, an AI stand-in for a real customer's photo: a mirror selfie of a man from behind, the plaster across his lower back" width="480" height="480" loading="lazy" decoding="async"><span class="ph__tag ph__tag--sample">Sample</span></figure></li>
           <li><figure class="rvw__pic"><img src="assets/web/photo/sample-rvp-3-480.webp" srcset="assets/web/photo/sample-rvp-3-240.webp 240w, assets/web/photo/sample-rvp-3-480.webp 480w, assets/web/photo/sample-rvp-3-800.webp 800w" sizes="(min-width: 1024px) 200px, (min-width: 768px) 20vw, 42vw" alt="Sample photo, an AI stand-in for a real customer's photo: a woman tying her running shoe in her hallway, the plaster on her lower back" width="480" height="480" loading="lazy" decoding="async"><span class="ph__tag ph__tag--sample">Sample</span></figure></li>
@@ -169,6 +171,7 @@
         </div>
       </li>
       </ul>
+      <button class="rvw__all" type="button" hidden>Show all 12 reviews</button>
       <p class="rvw__empty" hidden>No sample review matches this filter.</p>
       <p class="revs__note">Sample layout: realistic stand-ins written for the design, with AI stand-in photos stamped SAMPLE. None is a customer and none is ever published. On the store this wall fills with real, verified reviews from the review app, at every star level, with the buyers' own photos.</p>
     </div></template>

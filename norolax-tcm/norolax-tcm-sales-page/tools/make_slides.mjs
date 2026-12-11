@@ -124,7 +124,7 @@ const SLIDES = [
   {
     id: 'story', kind: 'slide',
     text: ['THE STORY BEHIND IT · 古方新制', 'The old way, made new.',
-      'Simmered into a black paste and spread on cloth. Warmed over a fire before every use.',
+      'A black paste from an iron wok, warmed by the fire before every use.',
       'The formula, kept whole, in a modern plaster made in Qiandongnan.',
       'Ancestral ingredients. Modern medicine.'],
     html: t => `<div class="s"><div class="art"><img src="${photo('pt-transmit', 1200)}" alt=""><span class="tag">Illustration</span></div>

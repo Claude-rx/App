@@ -73,7 +73,7 @@
 <p class="eyebrow">{{ section.settings.t_026be34 }}</p>
 <h2 class="h2">{{ section.settings.t_6ce2f60 }}</h2>
 </div>
-<ul class="bax" role="list">
+<ul aria-label="Before and after" class="bax rail" data-rail="" role="list">
 {%- for block in section.blocks -%}{%- if block.type == 'bax-case' %}<li class="bax__case" data-bax="" {{ block.shopify_attributes }}>
 <div class="bax__pair">
 <figure class="bax__f bax__f--b"><img alt="{{ block.settings.a_alt | escape }}" decoding="async" height="1000" loading="lazy" sizes="(min-width: 1280px) 270px, (min-width: 768px) 23vw, 88vw" src="{% if block.settings.image %}{{ block.settings.image | image_url: width: 640 }}{% else %}{{ block.settings.img_asset | asset_url }}{% endif %}" width="800"/><span class="bax__lab">{{ block.settings.b001 }}</span></figure>
