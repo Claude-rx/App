@@ -66,6 +66,64 @@
     assign tcm_free_line = 'Up to ' | append: tcm_words[tcm_free_max] | append: ' book boxes free: ' | append: tcm_free_line
   endif
 -%}
+{%- liquid
+  # SAMPLE parts: preview theme only. theme.role is main on the live theme, so they never show there.
+  assign tcm_preview = false
+  if section.settings.preview_samples
+    if theme.role == 'unpublished' or theme.role == 'development'
+      assign tcm_preview = true
+    endif
+  endif
+-%}
+{%- liquid
+  assign tcm_doctor_ok = section.settings.show_doctor
+  unless request.design_mode
+    if section.settings.opt_doctor_name == blank or section.settings.opt_doctor_name contains '['
+      assign tcm_doctor_ok = false
+    endif
+    if section.settings.opt_doctor_short == blank or section.settings.opt_doctor_short contains '['
+      assign tcm_doctor_ok = false
+    endif
+    if section.settings.opt_doctor_credential == blank or section.settings.opt_doctor_credential contains '['
+      assign tcm_doctor_ok = false
+    endif
+    if section.settings.opt_doctor_city == blank or section.settings.opt_doctor_city contains '['
+      assign tcm_doctor_ok = false
+    endif
+    if section.settings.opt_doctor_age == blank or section.settings.opt_doctor_age contains '['
+      assign tcm_doctor_ok = false
+    endif
+    if section.settings.opt_doctor_years == blank or section.settings.opt_doctor_years contains '['
+      assign tcm_doctor_ok = false
+    endif
+    if section.settings.opt_doctor_quote == blank or section.settings.opt_doctor_quote contains '['
+      assign tcm_doctor_ok = false
+    endif
+    if section.settings.opt_doctor_licence == blank or section.settings.opt_doctor_licence contains '['
+      assign tcm_doctor_ok = false
+    endif
+    if section.settings.opt_doctor_disclosure == blank or section.settings.opt_doctor_disclosure contains '['
+      assign tcm_doctor_ok = false
+    endif
+    if section.settings.opt_doctor_photo_note == blank or section.settings.opt_doctor_photo_note contains '['
+      assign tcm_doctor_ok = false
+    endif
+    if section.settings.doctor_photo_hold == blank
+      assign tcm_doctor_ok = false
+    endif
+  endunless
+-%}
+{%- liquid
+  assign tcm_founder_ok = section.settings.show_narrator
+  unless request.design_mode
+    if section.settings.opt_founder_name == blank or section.settings.opt_founder_name contains '['
+      assign tcm_founder_ok = false
+    endif
+    if section.settings.founder_photo == blank
+      assign tcm_founder_ok = false
+    endif
+  endunless
+-%}
 
 <section class="solution" data-section="08-solution-mechanism" id="secret">
 <div class="band reveal">
@@ -81,7 +139,39 @@
 </div>
 </div>
 </div>
-<div class="band band--raised herbs" id="herbs">
+
+  
+  {% if tcm_preview %}<div class="band band--deep tst" id="voices">
+<div class="wrap">
+<div class="tst__head">
+<p class="eyebrow">{{ section.settings.t_8ea9fbf }}</p>
+<h3 class="h2">{{ section.settings.t_52551ca }}</h3>
+</div>
+<ul class="tst__list" role="list">
+{%- for block in section.blocks -%}{%- if block.type == 'tst-c' %}<li class="tst__c" {{ block.shopify_attributes }}><span aria-hidden="true" class="rev__stamp">{{ block.settings.b001 }}</span>
+<figure class="tst__ph"><img alt="{{ block.settings.a_alt | escape }}" decoding="async" height="1000" loading="lazy" sizes="(min-width: 1024px) 368px, (min-width: 768px) 30vw, 84vw" src="{% if block.settings.image %}{{ block.settings.image | image_url: width: 640 }}{% else %}{{ block.settings.img_asset | asset_url }}{% endif %}" width="800"/></figure>
+<div class="tst__body">
+<p aria-label="Rated 5 out of 5" class="stars" role="img"><i></i><i></i><i></i><i></i><i></i></p>
+<blockquote class="tst__q"><p>{{ block.settings.b002 }}</p></blockquote>
+<ul class="tst__pts">
+<li>{{ block.settings.b003 }}</li>
+<li>{{ block.settings.b004 }}</li>
+<li>{{ block.settings.b005 }}</li>
+</ul>
+<p class="tst__by">{{ block.settings.b006 }}</p>
+<p class="tst__ver">{{ block.settings.b007 }}</p>
+</div>
+</li>
+{% endif -%}{%- endfor -%}
+
+
+</ul>
+<p class="revs__note">{{ section.settings.t_521e13f }}</p>
+</div>
+</div>{% endif %}
+
+  
+  <div class="band band--raised herbs" id="herbs">
 <div class="wrap">
 <div class="herbs__head">
 <div>
@@ -95,56 +185,56 @@
 </div>
 <ul class="herbgrid">
 <li class="herb">
-<img alt="Dried eucommia bark on a celadon dish" class="herb__art" decoding="async" height="480" loading="lazy" src="{{ 'tcm-photo-ing-duzhong-480.webp' | asset_url }}" width="480"/>
+<span class="herb__ph"><img alt="A classical Chinese herbal plate of eucommia: leaves, winged seeds and a snapped piece of bark with silver threads" class="herb__art herb__art--plate" decoding="async" height="1000" loading="lazy" sizes="(min-width: 1280px) 290px, (min-width: 1024px) 23vw, (min-width: 768px) 31vw, 47vw" src="{{ 'tcm-photo-pt-duzhong-800.webp' | asset_url }}" srcset="{{ 'tcm-photo-pt-duzhong-480.webp' | asset_url }} 480w, {{ 'tcm-photo-pt-duzhong-800.webp' | asset_url }} 800w" width="800"/><img alt="Dried eucommia bark on a celadon dish" class="herb__dry" decoding="async" height="240" loading="lazy" src="{{ 'tcm-photo-ing-duzhong-240.webp' | asset_url }}" width="240"/></span>
 <span class="herb__cn" lang="zh-Hans">杜仲</span>
 <span class="herb__en">{{ section.settings.t_40342ca }}</span>
 <span class="herb__lit">{{ section.settings.t_6aa2163 }}</span>
 <span class="herb__use">{{ section.settings.t_a2242ff }}</span>
 </li>
 <li class="herb">
-<img alt="A bundle of dried stretch-sinew grass on a celadon dish" class="herb__art" decoding="async" height="480" loading="lazy" src="{{ 'tcm-photo-ing-shenjincao-480.webp' | asset_url }}" width="480"/>
+<span class="herb__ph"><img alt="A classical Chinese herbal plate of stretch-sinew grass: a creeping clubmoss with upright shoots and small cones, a coil of the dried herb below" class="herb__art herb__art--plate" decoding="async" height="1000" loading="lazy" sizes="(min-width: 1280px) 290px, (min-width: 1024px) 23vw, (min-width: 768px) 31vw, 47vw" src="{{ 'tcm-photo-pt-shenjincao-800.webp' | asset_url }}" srcset="{{ 'tcm-photo-pt-shenjincao-480.webp' | asset_url }} 480w, {{ 'tcm-photo-pt-shenjincao-800.webp' | asset_url }} 800w" width="800"/><img alt="A bundle of dried stretch-sinew grass on a celadon dish" class="herb__dry" decoding="async" height="240" loading="lazy" src="{{ 'tcm-photo-ing-shenjincao-240.webp' | asset_url }}" width="240"/></span>
 <span class="herb__cn" lang="zh-Hans">伸筋草</span>
 <span class="herb__en">{{ section.settings.t_4f0dfa4 }}</span>
 <span class="herb__lit">{{ section.settings.t_7be30a0 }}</span>
 <span class="herb__use">{{ section.settings.t_45c4149 }}</span>
 </li>
 <li class="herb">
-<img alt="Dried teasel roots on a celadon dish" class="herb__art" decoding="async" height="480" loading="lazy" src="{{ 'tcm-photo-ing-xuduan-480.webp' | asset_url }}" width="480"/>
+<span class="herb__ph"><img alt="A classical Chinese herbal plate of teasel: a prickly stem, spiny globe flower heads and thick roots" class="herb__art herb__art--plate" decoding="async" height="1000" loading="lazy" sizes="(min-width: 1280px) 290px, (min-width: 1024px) 23vw, (min-width: 768px) 31vw, 47vw" src="{{ 'tcm-photo-pt-xuduan-800.webp' | asset_url }}" srcset="{{ 'tcm-photo-pt-xuduan-480.webp' | asset_url }} 480w, {{ 'tcm-photo-pt-xuduan-800.webp' | asset_url }} 800w" width="800"/><img alt="Dried teasel roots on a celadon dish" class="herb__dry" decoding="async" height="240" loading="lazy" src="{{ 'tcm-photo-ing-xuduan-240.webp' | asset_url }}" width="240"/></span>
 <span class="herb__cn" lang="zh-Hans">续断</span>
 <span class="herb__en">{{ section.settings.t_418c644 }}</span>
 <span class="herb__lit">{{ section.settings.t_8ccfbce }}</span>
 <span class="herb__use">{{ section.settings.t_d8bfaaa }}</span>
 </li>
 <li class="herb">
-<img alt="Nine-dragon vine and its cut slices on a celadon dish" class="herb__art" decoding="async" height="480" loading="lazy" src="{{ 'tcm-photo-ing-jiulongteng-480.webp' | asset_url }}" width="480"/>
+<span class="herb__ph"><img alt="A classical Chinese herbal plate of nine-dragon vine: a twisting woody vine, two-lobed leaves, white flowers and stem slices" class="herb__art herb__art--plate" decoding="async" height="1000" loading="lazy" sizes="(min-width: 1280px) 290px, (min-width: 1024px) 23vw, (min-width: 768px) 31vw, 47vw" src="{{ 'tcm-photo-pt-jiulongteng-800.webp' | asset_url }}" srcset="{{ 'tcm-photo-pt-jiulongteng-480.webp' | asset_url }} 480w, {{ 'tcm-photo-pt-jiulongteng-800.webp' | asset_url }} 800w" width="800"/><img alt="Nine-dragon vine and its cut slices on a celadon dish" class="herb__dry" decoding="async" height="240" loading="lazy" src="{{ 'tcm-photo-ing-jiulongteng-240.webp' | asset_url }}" width="240"/></span>
 <span class="herb__cn" lang="zh-Hans">九龙藤</span>
 <span class="herb__en">{{ section.settings.t_1295acc }}</span>
 <span class="herb__lit">{{ section.settings.t_95fbdc2 }}</span>
 <span class="herb__use">{{ section.settings.t_3d0e66d }}</span>
 </li>
 <li class="herb">
-<img alt="Dried notoginseng roots on a celadon dish" class="herb__art" decoding="async" height="480" loading="lazy" src="{{ 'tcm-photo-ing-sanqi-480.webp' | asset_url }}" width="480"/>
+<span class="herb__ph"><img alt="A classical Chinese herbal plate of notoginseng, with its red berries, leaves and knobbly root" class="herb__art herb__art--plate" decoding="async" height="1000" loading="lazy" sizes="(min-width: 1280px) 290px, (min-width: 1024px) 23vw, (min-width: 768px) 31vw, 47vw" src="{{ 'tcm-photo-pt-sanqi-800.webp' | asset_url }}" srcset="{{ 'tcm-photo-pt-sanqi-480.webp' | asset_url }} 480w, {{ 'tcm-photo-pt-sanqi-800.webp' | asset_url }} 800w" width="800"/><img alt="Dried notoginseng roots on a celadon dish" class="herb__dry" decoding="async" height="240" loading="lazy" src="{{ 'tcm-photo-ing-sanqi-240.webp' | asset_url }}" width="240"/></span>
 <span class="herb__cn" lang="zh-Hans">三七</span>
 <span class="herb__en">{{ section.settings.t_c32a2e3 }}</span>
 <span class="herb__lit">{{ section.settings.t_52b9510 }}</span>
 <span class="herb__use">{{ section.settings.t_f7fd81e }}</span>
 </li>
 <li class="herb">
-<img alt="Dragon's blood resin and powder on a celadon dish" class="herb__art" decoding="async" height="480" loading="lazy" src="{{ 'tcm-photo-ing-xuejie-480.webp' | asset_url }}" width="480"/>
+<span class="herb__ph"><img alt="A classical Chinese herbal plate: a dragon's blood tree on a limestone rock, red resin weeping from its trunk" class="herb__art herb__art--plate" decoding="async" height="1000" loading="lazy" sizes="(min-width: 1280px) 290px, (min-width: 1024px) 23vw, (min-width: 768px) 31vw, 47vw" src="{{ 'tcm-photo-pt-xuejie-800.webp' | asset_url }}" srcset="{{ 'tcm-photo-pt-xuejie-480.webp' | asset_url }} 480w, {{ 'tcm-photo-pt-xuejie-800.webp' | asset_url }} 800w" width="800"/><img alt="Dragon's blood resin and powder on a celadon dish" class="herb__dry" decoding="async" height="240" loading="lazy" src="{{ 'tcm-photo-ing-xuejie-240.webp' | asset_url }}" width="240"/></span>
 <span class="herb__cn" lang="zh-Hans">血竭</span>
 <span class="herb__en">{{ section.settings.t_04912a4 }}</span>
 <span class="herb__lit">{{ section.settings.t_2976ac7 }}</span>
 <span class="herb__use">{{ section.settings.t_72f1365 }}</span>
 </li>
 <li class="herb">
-<img alt="Xu Changqing roots on a celadon dish" class="herb__art" decoding="async" height="480" loading="lazy" src="{{ 'tcm-photo-ing-xuchangqing-480.webp' | asset_url }}" width="480"/>
+<span class="herb__ph"><img alt="A classical Chinese herbal plate of xu changqing: slender stems, narrow leaves, small star flowers and a beard of fine roots" class="herb__art herb__art--plate" decoding="async" height="1000" loading="lazy" sizes="(min-width: 1280px) 290px, (min-width: 1024px) 23vw, (min-width: 768px) 31vw, 47vw" src="{{ 'tcm-photo-pt-xuchangqing-800.webp' | asset_url }}" srcset="{{ 'tcm-photo-pt-xuchangqing-480.webp' | asset_url }} 480w, {{ 'tcm-photo-pt-xuchangqing-800.webp' | asset_url }} 800w" width="800"/><img alt="Xu Changqing roots on a celadon dish" class="herb__dry" decoding="async" height="240" loading="lazy" src="{{ 'tcm-photo-ing-xuchangqing-240.webp' | asset_url }}" width="240"/></span>
 <span class="herb__cn" lang="zh-Hans">徐长卿</span>
 <span class="herb__en">{{ section.settings.t_1f16c56 }}</span>
 <span class="herb__lit">{{ section.settings.t_3912cd2 }}</span>
 <span class="herb__use">{{ section.settings.t_a2a5406 }}</span>
 </li>
 <li class="herb">
-<img alt="Slices of five-fragrance blood vine on a celadon dish" class="herb__art" decoding="async" height="480" loading="lazy" src="{{ 'tcm-photo-ing-wuxiang-480.webp' | asset_url }}" width="480"/>
+<span class="herb__ph"><img alt="A classical Chinese herbal plate of five-fragrance blood vine: a twining stem, glossy leaves and red berry clusters, with stem slices" class="herb__art herb__art--plate" decoding="async" height="1000" loading="lazy" sizes="(min-width: 1280px) 290px, (min-width: 1024px) 23vw, (min-width: 768px) 31vw, 47vw" src="{{ 'tcm-photo-pt-wuxiang-800.webp' | asset_url }}" srcset="{{ 'tcm-photo-pt-wuxiang-480.webp' | asset_url }} 480w, {{ 'tcm-photo-pt-wuxiang-800.webp' | asset_url }} 800w" width="800"/><img alt="Slices of five-fragrance blood vine on a celadon dish" class="herb__dry" decoding="async" height="240" loading="lazy" src="{{ 'tcm-photo-ing-wuxiang-240.webp' | asset_url }}" width="240"/></span>
 <span class="herb__cn" lang="zh-Hans">五香血藤</span>
 <span class="herb__en">{{ section.settings.t_2ac3702 }}</span>
 <span class="herb__lit">{{ section.settings.t_c833ea8 }}</span>
@@ -166,19 +256,220 @@
 </li>
 </ul>
 <p class="note">{{ section.settings.t_540078d }}</p>
-<p class="note herbs__trad">{{ section.settings.t_8ddc4f3 }}</p>
+<p class="note herbs__trad">{{ section.settings.t_598fd8d }}</p>
+</div>
+</div>
+<div class="band mount gather">
+<div class="wrap">
+<div class="mount__top">
+<figure class="ph mount__ph">
+<img alt="Dramatization with a model: an elderly Miao herb gatherer in an indigo jacket climbs a steep stone path at dawn with a basket of roots and bark on her back, mist and karst peaks far below" decoding="async" height="800" loading="lazy" sizes="(min-width: 1024px) 600px, 100vw" src="{{ 'tcm-photo-st-gather-1200.webp' | asset_url }}" srcset="{{ 'tcm-photo-st-gather-480.webp' | asset_url }} 480w, {{ 'tcm-photo-st-gather-800.webp' | asset_url }} 800w, {{ 'tcm-photo-st-gather-1200.webp' | asset_url }} 1200w, {{ 'tcm-photo-st-gather-1600.webp' | asset_url }} 1600w" width="1200"/>
+<span class="ph__tag">{{ section.settings.t_0d12f40 }}</span>
+<figcaption>{{ section.settings.t_421eda6 }}</figcaption>
+</figure>
+<div class="mount__txt">
+<p class="eyebrow">{{ section.settings.t_bc6e423 }}</p>
+<h3 class="h2">{{ section.settings.t_272ef5f }}</h3>
+<p class="lede">{{ section.settings.t_9edf98a }}</p>
+</div>
+</div>
+<ul class="reach">
+<li><span class="reach__cn" lang="zh-Hans">三七</span><p class="mono reach__k">{{ section.settings.t_d4e3e30 }}</p><p class="reach__p">{{ section.settings.t_97d9319 }}</p></li>
+<li><span class="reach__cn" lang="zh-Hans">杜仲</span><p class="mono reach__k">{{ section.settings.t_3fe5a8d }}</p><p class="reach__p">{{ section.settings.t_21cefb0 }}</p></li>
+<li><span class="reach__cn" lang="zh-Hans">血竭</span><p class="mono reach__k">{{ section.settings.t_054f271 }}</p><p class="reach__p">{{ section.settings.t_f95566a }}</p></li>
+</ul>
+<p class="src">{{ section.settings.t_bff9752 }}</p>
+</div>
+</div>
+<div class="band craft">
+<div class="wrap">
+<div class="craft__head">
+<p class="eyebrow">{{ section.settings.t_2e3e903 }}</p>
+<h3 class="h2">{{ section.settings.t_32d40c9 }}</h3>
+<p class="lede">{{ section.settings.t_d52e700 }}</p>
+</div>
+<ol class="craft__row">
+<li class="craft__step">
+<figure class="ph craft__ph"><img alt="Bamboo trays of sliced roots, bark and coiled vines drying on a wooden balcony above misty green mountains" decoding="async" height="600" loading="lazy" sizes="(min-width: 1024px) 300px, (min-width: 640px) 46vw, 88vw" src="{{ 'tcm-photo-tcm-herbs-drying-800.webp' | asset_url }}" srcset="{{ 'tcm-photo-tcm-herbs-drying-480.webp' | asset_url }} 480w, {{ 'tcm-photo-tcm-herbs-drying-800.webp' | asset_url }} 800w, {{ 'tcm-photo-tcm-herbs-drying-1200.webp' | asset_url }} 1200w, {{ 'tcm-photo-tcm-herbs-drying-1600.webp' | asset_url }} 1600w" width="800"/><span class="ph__tag">{{ section.settings.t_df33417 }}</span></figure>
+<p class="mono craft__k">{{ section.settings.t_1f2b1e0 }}</p>
+<p class="craft__t">{{ section.settings.t_efc11eb }}</p>
+</li>
+<li class="craft__step">
+<figure class="ph craft__ph"><img alt="An old Chinese herbal pharmacy: a wall of small wooden drawers, a brass hand scale and herbs on paper squares on a worn counter" decoding="async" height="600" loading="lazy" sizes="(min-width: 1024px) 300px, (min-width: 640px) 46vw, 88vw" src="{{ 'tcm-photo-tcm-apothecary-800.webp' | asset_url }}" srcset="{{ 'tcm-photo-tcm-apothecary-480.webp' | asset_url }} 480w, {{ 'tcm-photo-tcm-apothecary-800.webp' | asset_url }} 800w, {{ 'tcm-photo-tcm-apothecary-1200.webp' | asset_url }} 1200w, {{ 'tcm-photo-tcm-apothecary-1600.webp' | asset_url }} 1600w" width="800"/><span class="ph__tag">{{ section.settings.t_df33417_2 }}</span></figure>
+<p class="mono craft__k">{{ section.settings.t_6a0a842 }}</p>
+<p class="craft__t">{{ section.settings.t_63231d4 }}</p>
+</li>
+<li class="craft__step">
+<figure class="ph craft__ph"><img alt="An iron wok of thick black herbal paste on a clay brazier, with squares of hemp cloth spread with the paste beside it" decoding="async" height="600" loading="lazy" sizes="(min-width: 1024px) 300px, (min-width: 640px) 46vw, 88vw" src="{{ 'tcm-photo-tcm-gaoyao-old-800.webp' | asset_url }}" srcset="{{ 'tcm-photo-tcm-gaoyao-old-480.webp' | asset_url }} 480w, {{ 'tcm-photo-tcm-gaoyao-old-800.webp' | asset_url }} 800w, {{ 'tcm-photo-tcm-gaoyao-old-1200.webp' | asset_url }} 1200w, {{ 'tcm-photo-tcm-gaoyao-old-1600.webp' | asset_url }} 1600w" width="800"/><span class="ph__tag">{{ section.settings.t_df33417_3 }}</span></figure>
+<p class="mono craft__k">{{ section.settings.t_bbfaf6f }}</p>
+<p class="craft__t">{{ section.settings.t_86abe69 }}</p>
+</li>
+<li class="craft__step craft__step--now">
+<figure class="ph craft__ph"><img alt="Close-up of the Norolax plaster's thick brown herbal layer on indigo cloth" decoding="async" height="600" loading="lazy" sizes="(min-width: 1024px) 300px, (min-width: 640px) 46vw, 88vw" src="{{ 'tcm-photo-nx-macro-layer-800.webp' | asset_url }}" srcset="{{ 'tcm-photo-nx-macro-layer-480.webp' | asset_url }} 480w, {{ 'tcm-photo-nx-macro-layer-800.webp' | asset_url }} 800w, {{ 'tcm-photo-nx-macro-layer-1200.webp' | asset_url }} 1200w, {{ 'tcm-photo-nx-macro-layer-1600.webp' | asset_url }} 1600w" width="800"/></figure>
+<p class="mono craft__k">{{ section.settings.t_0c355eb }}</p>
+<p class="craft__t">{{ section.settings.t_705156e }}</p>
+</li>
+</ol>
+</div>
+</div>
+<div class="band band--indigo age" id="miao">
+<div class="wrap">
+<div class="age__head">
+<p class="eyebrow">{{ section.settings.t_7db573d }}</p>
+<h3 class="h2">{{ section.settings.t_5e1691c }}</h3>
+<p class="saying">{{ section.settings.t_052cac5 }}</p>
+</div>
+<ol class="age__line">
+<li><b class="age__n">{{ section.settings.t_f4e798d }}</b><span class="mono age__k">{{ section.settings.t_dafa2b9 }}</span><p>{{ section.settings.t_42c321c }}</p></li>
+<li><b class="age__n">{{ section.settings.t_ccfe1ef }}</b><span class="mono age__k">{{ section.settings.t_ef69029 }}</span><p>{{ section.settings.t_649569f }}</p></li>
+<li><b class="age__n">{{ section.settings.t_83bd152 }}</b><span class="mono age__k">{{ section.settings.t_f4b6265 }}</span><p>{{ section.settings.t_d309611 }}</p></li>
+<li><b class="age__n">{{ section.settings.t_527dc68 }}</b><span class="mono age__k">{{ section.settings.t_8b475aa }}</span><p>{{ section.settings.t_1c6d45d }}</p></li>
+<li class="age__now"><img alt="" height="44" loading="lazy" src="{{ 'tcm-logo-norolax-seal.svg' | asset_url }}" width="44"/><span class="mono age__k">{{ section.settings.t_7a46866 }}</span><p>{{ section.settings.t_a703a3a }}</p></li>
+</ol>
+<p class="src">{{ section.settings.t_7b9cc96 }}</p>
 </div>
 </div>
 <div class="band band--deep why">
 <div class="wrap">
 <p class="eyebrow">{{ section.settings.t_96e631e }}</p>
+<h3 class="h2">{{ section.settings.t_5669278 }}</h3>
 <ul class="why__row">
 <li><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"></circle><circle cx="12" cy="12" r="4.5"></circle><circle cx="12" cy="12" r=".9"></circle></svg><h3>{{ section.settings.t_b911cda }}</h3><p>{{ section.settings.t_5cdfe51 }}</p></li>
 <li><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7v5l3.5 2"></path></svg><h3>{{ section.settings.t_beb1405 }}</h3><p>{{ section.settings.t_a581aa2 }}</p></li>
 <li><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M12 3c2 3 5 5.2 5 9a5 5 0 01-10 0c0-2.2 1.2-3.6 2.4-4.8"></path><path d="M12 20.5v-6"></path><path d="M9.5 16.5L12 14l2.5 2.5"></path></svg><h3>{{ section.settings.t_4e7d097 }}</h3><p>{{ section.settings.t_c75a0dd }}</p></li>
 </ul>
+<p class="saying why__saying">{{ section.settings.t_16bf0d7 }}</p>
 </div>
 </div>
+<div class="band band--indigo bridge home hero8" id="who">
+<div class="wrap">
+      {% unless tcm_doctor_ok or tcm_preview %}
+      <div class="who who--dark hero8__who">
+<figure class="ph who__ph"><img alt="Dramatization with a model: the founder on his back porch at golden hour, holding a Norolax plaster, a wide indigo cloud with scalloped edges, its liner half peeled" decoding="async" height="800" loading="lazy" sizes="(min-width: 1024px) 520px, 100vw" src="{{ 'tcm-photo-fd-home-800.webp' | asset_url }}" srcset="{{ 'tcm-photo-fd-home-480.webp' | asset_url }} 480w, {{ 'tcm-photo-fd-home-800.webp' | asset_url }} 800w, {{ 'tcm-photo-fd-home-1200.webp' | asset_url }} 1200w, {{ 'tcm-photo-fd-home-1600.webp' | asset_url }} 1600w" width="1200"/><span class="ph__tag">{{ section.settings.t_0d12f40_2 }}</span></figure>
+<div class="who__txt">
+<p class="eyebrow">{{ section.settings.t_34b51a1 }}</p>
+<h3 class="h2">{{ section.settings.t_e7d6e98 }}</h3>
+<ul class="hero8__pts">
+{%- for block in section.blocks -%}{%- if block.type == 'hero8-li' %}<li {{ block.shopify_attributes }}>{{ block.settings.b001 }}</li>
+{% endif -%}{%- endfor -%}
+
+
+</ul>
+</div>
+</div>
+      {% if tcm_founder_ok %}
+      <div class="bridge__sign">
+<figure class="bridge__me">
+          {% if section.settings.founder_photo != blank %}{{ section.settings.founder_photo | image_url: width: 1000 | image_tag: loading: 'lazy', widths: '400, 700, 1000', sizes: '(min-width: 768px) 420px, 100vw', alt: 'The founder of Norolax' }}{% else %}<div class="bridge__empty"><img alt="" height="56" loading="lazy" src="{{ 'tcm-logo-norolax-seal.svg' | asset_url }}" width="56"/><span class="mono">{{ section.settings.t_40b81fc }}</span></div>{% endif %}
+        </figure>
+<div class="bridge__words">
+<blockquote class="bridge__q"><p>{{ section.settings.t_131e772 }}</p></blockquote>
+<p class="bridge__by"><b>{{ section.settings.opt_founder_name }}</b><span class="mono">{{ section.settings.t_bc2e745 }}</span></p>
+</div>
+</div>
+      {% endif %}
+      <p class="bridge__note">{{ section.settings.t_584f4e7 }}</p>
+      {% endunless %}
+      {% if tcm_doctor_ok or tcm_preview %}
+      <div class="bridge__sign bridge__sign--dr hero8__dr" id="doctor">
+<figure class="ph bridge__me">{% if section.settings.doctor_photo_hold != blank %}{%- assign tcm_alt = '' | append: section.settings.opt_doctor_short | append: ' holding up one Norolax plaster' -%}{{ section.settings.doctor_photo_hold | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '480, 800, 1200', sizes: '(min-width: 1024px) 300px, (min-width: 768px) 260px, 100vw', alt: tcm_alt }}{% elsif tcm_preview %}<img alt="Sample photo, an AI stand-in for the real doctor: the doctor in a white coat holding up one Norolax plaster, a wide indigo cloud with scalloped edges, in his consulting room" data-sample="" decoding="async" height="800" loading="lazy" sizes="(min-width: 1024px) 300px, (min-width: 768px) 260px, 100vw" src="{{ 'tcm-photo-sample-dr-hold-800.webp' | asset_url }}" srcset="{{ 'tcm-photo-sample-dr-hold-480.webp' | asset_url }} 480w, {{ 'tcm-photo-sample-dr-hold-800.webp' | asset_url }} 800w, {{ 'tcm-photo-sample-dr-hold-1200.webp' | asset_url }} 1200w" width="800"/><span class="ph__tag ph__tag--sample">{{ section.settings.t_737154c }}</span>{% else %}<div class="bridge__empty"><img alt="" height="56" loading="lazy" src="{{ 'tcm-logo-norolax-seal.svg' | asset_url }}" width="56"/><span class="mono">{{ section.settings.t_d912989 }}</span></div>{% endif %}</figure>
+<div class="bridge__words">
+<p class="eyebrow">{{ section.settings.t_01422ce }}</p>
+<h3 class="h2">{{ section.settings.t_10a51e8 }}</h3>
+<ul class="hero8__pts">
+<li>{{ section.settings.t_09b51a8 }} {{ section.settings.opt_doctor_city }} {{ section.settings.t_43eef9a }} {{ section.settings.opt_doctor_years }} {{ section.settings.t_7c361f6 }}</li>
+<li>{{ section.settings.t_0855009 }} {{ section.settings.opt_doctor_age }}{{ section.settings.t_d267933 }}</li>
+<li>{{ section.settings.t_b23a6b7 }}</li>
+</ul>
+<blockquote class="bridge__q"><p>"{{ section.settings.opt_doctor_quote }}"</p></blockquote>
+<p class="bridge__by"><b>{{ section.settings.opt_doctor_name }}, {{ section.settings.opt_doctor_credential }}</b><span class="mono">{{ section.settings.t_38aec7f }} {{ section.settings.opt_doctor_licence }}</span><span class="mono">{{ section.settings.opt_doctor_city }}</span></p>
+</div>
+</div>
+<p class="bridge__note">{{ section.settings.opt_doctor_disclosure }} {{ section.settings.t_94784ae }} {{ section.settings.opt_doctor_photo_note }}</p>
+      {% endif %}
+      <p class="story__end"><img alt="" height="52" loading="lazy" src="{{ 'tcm-logo-norolax-seal.svg' | asset_url }}" width="52"/><span class="story__cn" lang="zh-Hans">古方新制</span><span><b>{{ section.settings.t_5096a6a }}</b> {{ section.settings.t_b5b56b5 }}</span></p>
+</div>
+</div>
+
+  
+  {% if tcm_preview %}<div class="band drw" id="doctors">
+<div class="wrap">
+<div class="drw__head">
+<p class="eyebrow">{{ section.settings.t_3374585 }}</p>
+<h3 class="h2">{{ section.settings.t_56b36f2 }}</h3>
+<ul class="drw__pts">
+{%- for block in section.blocks -%}{%- if block.type == 'drw-li' %}<li {{ block.shopify_attributes }}>{{ block.settings.b001 }}</li>
+{% endif -%}{%- endfor -%}
+
+
+</ul>
+</div>
+<ul class="drw__grid" role="list">
+{%- for block in section.blocks -%}{%- if block.type == 'drw-c' %}<li class="drw__c" {{ block.shopify_attributes }}>
+<figure class="drw__ph"><img alt="{{ block.settings.a_alt | escape }}" decoding="async" height="600" loading="lazy" sizes="(min-width: 1024px) 272px, (min-width: 768px) 22vw, 44vw" src="{% if block.settings.image %}{{ block.settings.image | image_url: width: 640 }}{% else %}{{ block.settings.img_asset | asset_url }}{% endif %}" width="480"/><span class="ph__tag ph__tag--sample">{{ block.settings.b001 }}</span></figure>
+<p class="drw__n">{{ block.settings.b002 }}</p>
+<p class="drw__s">{{ block.settings.b003 }}</p>
+<p class="drw__w">{{ block.settings.b004 }}</p>
+</li>
+{% endif -%}{%- endfor -%}
+
+
+
+
+
+
+
+</ul>
+<p class="revs__note">{{ section.settings.t_25c06c8 }}</p>
+</div>
+</div>{% endif %}
+
+  
+  {% if tcm_preview %}<div class="band band--raised vrv" id="videos">
+<div class="wrap vids">
+<div class="vrv__head">
+<p class="eyebrow">{{ section.settings.t_2861efd }}</p>
+<h3 class="h2 vids__h">{{ section.settings.t_115aff8 }}</h3>
+</div>
+<ul class="vids__list" role="list">
+<li class="vid"><span aria-hidden="true" class="rev__stamp">{{ section.settings.t_58fabfa }}</span>
+<div class="vid__frame">
+<video aria-label="Sample video, an AI stand-in for a real customer: a man talking to his phone's camera in his kitchen in the morning" class="vid__v" height="853" loop="" muted="" playsinline="" poster="{{ 'tcm-photo-sample-vid-1-480.webp' | asset_url }}" preload="none" width="480"><source src="{{ 'tcm-video-sample-vid-1.mp4' | asset_url }}" type="video/mp4"/></video>
+<button aria-label="Play the sample video" class="vid__play" type="button"></button>
+</div>
+<div class="vid__body">
+<p class="vid__t">{{ section.settings.t_68d20e0 }}</p>
+<p class="rev__by">{{ section.settings.t_9570fa5 }}</p>
+<p class="rev__meta">{{ section.settings.t_a00a483 }}</p>
+</div>
+</li>
+<li class="vid"><span aria-hidden="true" class="rev__stamp">{{ section.settings.t_58fabfa_2 }}</span>
+<div class="vid__frame">
+<video aria-label="Sample video, an AI stand-in for a real customer: a woman talking to her phone's camera in her parked car" class="vid__v" height="853" loop="" muted="" playsinline="" poster="{{ 'tcm-photo-sample-vid-2-480.webp' | asset_url }}" preload="none" width="480"><source src="{{ 'tcm-video-sample-vid-2.mp4' | asset_url }}" type="video/mp4"/></video>
+<button aria-label="Play the sample video" class="vid__play" type="button"></button>
+</div>
+<div class="vid__body">
+<p class="vid__t">{{ section.settings.t_7cb6adf }}</p>
+<p class="rev__by">{{ section.settings.t_fde7722 }}</p>
+<p class="rev__meta">{{ section.settings.t_5260eda }}</p>
+</div>
+</li>
+<li class="vid"><span aria-hidden="true" class="rev__stamp">{{ section.settings.t_58fabfa_3 }}</span>
+<div class="vid__frame">
+<video aria-label="Sample video, an AI stand-in for a real customer: a woman filming herself in her bedroom mirror, lifting her T-shirt to show the plaster on her lower back" class="vid__v" height="853" loop="" muted="" playsinline="" poster="{{ 'tcm-photo-sample-vid-3-480.webp' | asset_url }}" preload="none" width="480"><source src="{{ 'tcm-video-sample-vid-3.mp4' | asset_url }}" type="video/mp4"/></video>
+<button aria-label="Play the sample video" class="vid__play" type="button"></button>
+</div>
+<div class="vid__body">
+<p class="vid__t">{{ section.settings.t_3d14e77 }}</p>
+<p class="rev__by">{{ section.settings.t_b5408fc }}</p>
+<p class="rev__meta">{{ section.settings.t_a00a483_2 }}</p>
+</div>
+</li>
+</ul>
+<p class="revs__note">{{ section.settings.t_a11a552 }}</p>
+</div>
+</div>{% endif %}
+
 </section>
 
 {% schema %}
@@ -187,6 +478,113 @@
  "tag": "div",
  "class": "tcm-section",
  "settings": [
+  {
+   "type": "checkbox",
+   "id": "preview_samples",
+   "label": "Preview theme only: show the SAMPLE parts",
+   "default": true,
+   "info": "The SAMPLE doctor, paperwork and frames show while this theme is unpublished, for review. Never on the live theme: they switch off by themselves once it is published."
+  },
+  {
+   "type": "checkbox",
+   "id": "show_narrator",
+   "label": "Show 8: the founder's signature (real only)",
+   "default": false,
+   "info": "His real name, his real photo and his own words. The store shows it only once the name below is filled in without [brackets] and a real photo is chosen. The theme editor shows it as soon as this is on, so it can be filled in."
+  },
+  {
+   "type": "checkbox",
+   "id": "show_doctor",
+   "label": "Show 8: the doctor (real doctor only)",
+   "default": false,
+   "info": "Real, licensed doctor and signed release only (docs/14). The store shows him once every doctor field below has no [brackets] and his photo is chosen. Until then the founder's card shows."
+  },
+  {
+   "type": "header",
+   "content": "8 · The founder's signature (real only)",
+   "info": "His own name, confirmed by him. [Brackets] mean not confirmed yet."
+  },
+  {
+   "type": "text",
+   "id": "opt_founder_name",
+   "label": "Founder's name (as they sign it)",
+   "default": "[Founder's name]"
+  },
+  {
+   "type": "header",
+   "content": "8 · The doctor (real doctor only)",
+   "info": "Every fact from the doctor, in writing (docs/14). [Brackets] mean not confirmed yet."
+  },
+  {
+   "type": "text",
+   "id": "opt_doctor_name",
+   "label": "Doctor's full name, as on the licence",
+   "default": "[Dr. First Last]"
+  },
+  {
+   "type": "text",
+   "id": "opt_doctor_short",
+   "label": "Short name, e.g. Dr. Last",
+   "default": "[Dr. Last]"
+  },
+  {
+   "type": "text",
+   "id": "opt_doctor_credential",
+   "label": "Credential, e.g. DACM, L.Ac. or MD",
+   "default": "[Credential, e.g. DACM, L.Ac. or MD]"
+  },
+  {
+   "type": "text",
+   "id": "opt_doctor_city",
+   "label": "City and state of the practice",
+   "default": "[City, State]"
+  },
+  {
+   "type": "text",
+   "id": "opt_doctor_age",
+   "label": "Age when the doctor's own back began to ache",
+   "default": "[40]"
+  },
+  {
+   "type": "text",
+   "id": "opt_doctor_years",
+   "label": "Years in practice (a number)",
+   "default": "[number]"
+  },
+  {
+   "type": "textarea",
+   "id": "opt_doctor_quote",
+   "label": "The doctor's own words, agreed in writing",
+   "default": "[Sample wording, to be rewritten by the doctor: At forty my own back began to ache, and I finally understood my patients. In Guizhou the old healers treat an ache right where it sits. I brought that home, without the wok and the fire.]"
+  },
+  {
+   "type": "text",
+   "id": "opt_doctor_licence",
+   "label": "Licence: type, state and number",
+   "default": "[Licence type, state and number]"
+  },
+  {
+   "type": "textarea",
+   "id": "opt_doctor_disclosure",
+   "label": "Disclosure: how the doctor is connected to Norolax",
+   "default": "[Disclosure: how the doctor is connected to Norolax, e.g. Dr. Last is a paid adviser to Norolax.]"
+  },
+  {
+   "type": "textarea",
+   "id": "opt_doctor_photo_note",
+   "label": "Photo note: real or re-created",
+   "default": "[Photos: say they are from the doctor's own trip and clinic, or say which ones were re-created.]"
+  },
+  {
+   "type": "image_picker",
+   "id": "founder_photo",
+   "label": "Founder's photo (a real photo, never generated)"
+  },
+  {
+   "type": "image_picker",
+   "id": "doctor_photo_hold",
+   "label": "Doctor photo, holding 3:4 (never generated)"
+  },
   {
    "type": "header",
    "content": "Copy (docs/03, word for word)"
@@ -214,6 +612,24 @@
    "id": "t_37c8907",
    "label": "膏药gāoyào · the Chinese herbal plaster. Not a patch.",
    "default": "<span class=\"reveal__cn\" lang=\"zh-Hans\">膏药</span><span><b>gāoyào</b> · the Chinese herbal plaster. <em>Not a patch.</em></span>"
+  },
+  {
+   "type": "html",
+   "id": "t_8ea9fbf",
+   "label": "心声 · IN THEIR WORDS",
+   "default": "<span lang=\"zh-Hans\">心声</span> · IN THEIR WORDS"
+  },
+  {
+   "type": "inline_richtext",
+   "id": "t_52551ca",
+   "label": "One plaster. Their mornings back.",
+   "default": "One plaster. <em>Their mornings back.</em>"
+  },
+  {
+   "type": "textarea",
+   "id": "t_521e13f",
+   "label": "Sample layout: three testimonials written for the de…",
+   "default": "Sample layout: three testimonials written for the design, with AI stand-in photos stamped SAMPLE. None is a customer and none is ever published. Real ones come from buyers, with their own photos and a signed release."
   },
   {
    "type": "inline_richtext",
@@ -414,16 +830,286 @@
    "default": "In the US, camphor and menthol are the active ingredients. The eight herbs and borneol are part of the traditional formula and appear on the label as inactive ingredients."
   },
   {
-   "type": "text",
-   "id": "t_8ddc4f3",
+   "type": "textarea",
+   "id": "t_598fd8d",
    "label": "What each herb is used for is told as tradition, fro…",
-   "default": "What each herb is used for is told as tradition, from Chinese and Miao medicine. It is not a claim about what it does in this plaster."
+   "default": "What each herb is used for is told as tradition, from Chinese and Miao medicine. It is not a claim about what it does in this plaster. The herb plates are illustrations in the classical style."
+  },
+  {
+   "type": "text",
+   "id": "t_0d12f40",
+   "label": "Dramatization · Model",
+   "default": "Dramatization · Model"
+  },
+  {
+   "type": "text",
+   "id": "t_421eda6",
+   "label": "The old way of gathering: on foot, up the mountain.",
+   "default": "The old way of gathering: on foot, up the mountain."
+  },
+  {
+   "type": "html",
+   "id": "t_bc6e423",
+   "label": "山中采药 · HOW THE ELEVEN ARE GATHERED",
+   "default": "<span lang=\"zh-Hans\">山中采药</span> · HOW THE ELEVEN ARE GATHERED"
+  },
+  {
+   "type": "inline_richtext",
+   "id": "t_272ef5f",
+   "label": "Some of the eleven take years to reach.",
+   "default": "Some of the eleven <em>take years to reach.</em>"
+  },
+  {
+   "type": "textarea",
+   "id": "t_9edf98a",
+   "label": "The old healers climbed for their herbs: roots on sh…",
+   "default": "The old healers climbed for their herbs: roots on shaded slopes, bark from old trees, resin from the cliffs. Three of the eleven still cannot be hurried."
+  },
+  {
+   "type": "text",
+   "id": "t_d4e3e30",
+   "label": "NOTOGINSENG · THREE YEARS IN THE GROUND",
+   "default": "NOTOGINSENG · THREE YEARS IN THE GROUND"
+  },
+  {
+   "type": "text",
+   "id": "t_97d9319",
+   "label": "Grown in shade on the high slopes of Wenshan, Yunnan…",
+   "default": "Grown in shade on the high slopes of Wenshan, Yunnan, 1,500 to 1,800 metres up. Dug after about three years; the field then rests for years."
+  },
+  {
+   "type": "text",
+   "id": "t_3fe5a8d",
+   "label": "EUCOMMIA · BARK FROM OLD TREES",
+   "default": "EUCOMMIA · BARK FROM OLD TREES"
+  },
+  {
+   "type": "text",
+   "id": "t_21cefb0",
+   "label": "Peeled from trees ten to twenty years old. Snap it, …",
+   "default": "Peeled from trees ten to twenty years old. Snap it, and silver threads stretch between the halves."
+  },
+  {
+   "type": "text",
+   "id": "t_054f271",
+   "label": "DRAGON'S BLOOD · RESIN FROM THE CLIFFS",
+   "default": "DRAGON'S BLOOD · RESIN FROM THE CLIFFS"
+  },
+  {
+   "type": "text",
+   "id": "t_f95566a",
+   "label": "From a slow-growing tree on limestone cliffs, 1,300 …",
+   "default": "From a slow-growing tree on limestone cliffs, 1,300 to 1,700 metres up. The red resin forms only where the tree is wounded."
+  },
+  {
+   "type": "textarea",
+   "id": "t_bff9752",
+   "label": "Sources: field studies of notoginseng in Wenshan (Pu…",
+   "default": "Sources: field studies of notoginseng in Wenshan (PubMed Central PMC9476719, PMC7584786); the Arnold Arboretum of Harvard University on eucommia; botanical studies of Dracaena cochinchinensis (PubMed Central PMC6270834; Forests, 2020)."
+  },
+  {
+   "type": "html",
+   "id": "t_2e3e903",
+   "label": "古法 · HOW A GĀOYÀO WAS ALWAYS MADE",
+   "default": "<span lang=\"zh-Hans\">古法</span> · HOW A GĀOYÀO WAS ALWAYS MADE"
+  },
+  {
+   "type": "inline_richtext",
+   "id": "t_32d40c9",
+   "label": "From the mountain to your back.",
+   "default": "From the mountain <em>to your back.</em>"
+  },
+  {
+   "type": "inline_richtext",
+   "id": "t_d52e700",
+   "label": "Never written down. Handed down, master to apprentic…",
+   "default": "<b>Never written down. Handed down,</b> master to apprentice, for generations. Then the old way, made new."
+  },
+  {
+   "type": "text",
+   "id": "t_df33417",
+   "label": "Illustration",
+   "default": "Illustration"
+  },
+  {
+   "type": "html",
+   "id": "t_1f2b1e0",
+   "label": "1 GATHERED",
+   "default": "<span class=\"craft__n\">1</span> GATHERED"
+  },
+  {
+   "type": "text",
+   "id": "t_efc11eb",
+   "label": "Roots, bark and vines from the mountains, dried in t…",
+   "default": "Roots, bark and vines from the mountains, dried in the sun."
+  },
+  {
+   "type": "text",
+   "id": "t_df33417_2",
+   "label": "Illustration",
+   "default": "Illustration"
+  },
+  {
+   "type": "html",
+   "id": "t_6a0a842",
+   "label": "2 WEIGHED",
+   "default": "<span class=\"craft__n\">2</span> WEIGHED"
+  },
+  {
+   "type": "text",
+   "id": "t_63231d4",
+   "label": "Each herb measured out by hand, the same way every t…",
+   "default": "Each herb measured out by hand, the same way every time."
+  },
+  {
+   "type": "text",
+   "id": "t_df33417_3",
+   "label": "Illustration",
+   "default": "Illustration"
+  },
+  {
+   "type": "html",
+   "id": "t_bbfaf6f",
+   "label": "3 COOKED",
+   "default": "<span class=\"craft__n\">3</span> COOKED"
+  },
+  {
+   "type": "text",
+   "id": "t_86abe69",
+   "label": "Simmered into a black paste and spread on cloth. War…",
+   "default": "Simmered into a black paste and spread on cloth. Warmed over a fire before every use."
+  },
+  {
+   "type": "html",
+   "id": "t_0c355eb",
+   "label": "4 NOW · READY TO WEAR",
+   "default": "<span class=\"craft__n\">4</span> NOW · READY TO WEAR"
+  },
+  {
+   "type": "text",
+   "id": "t_705156e",
+   "label": "The same eleven in one thick layer. No wok, no fire.…",
+   "default": "The same eleven in one thick layer. No wok, no fire. Peel, press, wear up to 24 hours."
+  },
+  {
+   "type": "html",
+   "id": "t_7db573d",
+   "label": "THE HISTORY · 源远流长",
+   "default": "THE HISTORY · <span lang=\"zh-Hans\">源远流长</span>"
+  },
+  {
+   "type": "inline_richtext",
+   "id": "t_5e1691c",
+   "label": "Older than any pill in your cabinet.",
+   "default": "Older than any pill <em>in your cabinet.</em>"
+  },
+  {
+   "type": "html",
+   "id": "t_052cac5",
+   "label": "千年苗医万年苗药\"A thousand years of Miao healers, ten thous…",
+   "default": "<span class=\"saying__cn saying__cn--pair\" lang=\"zh-Hans\">千年苗医<br/>万年苗药</span><span><b>\"A thousand years of Miao healers, ten thousand years of Miao medicine.\"</b> A Miao saying.</span>"
+  },
+  {
+   "type": "text",
+   "id": "t_f4e798d",
+   "label": "3,000+",
+   "default": "3,000+"
+  },
+  {
+   "type": "text",
+   "id": "t_dafa2b9",
+   "label": "YEARS · MIAO MEDICINE",
+   "default": "YEARS · MIAO MEDICINE"
+  },
+  {
+   "type": "text",
+   "id": "t_42c321c",
+   "label": "Miao medicine is believed to reach back at least 3,0…",
+   "default": "Miao medicine is believed to reach back at least 3,000 years."
+  },
+  {
+   "type": "text",
+   "id": "t_ccfe1ef",
+   "label": "2,000+",
+   "default": "2,000+"
+  },
+  {
+   "type": "text",
+   "id": "t_ef69029",
+   "label": "YEARS · THE CLASSIC",
+   "default": "YEARS · THE CLASSIC"
+  },
+  {
+   "type": "text",
+   "id": "t_649569f",
+   "label": "The Huangdi Neijing, the root text of Chinese medici…",
+   "default": "The Huangdi Neijing, the root text of Chinese medicine, sees the body as one whole. UNESCO keeps it on its Memory of the World register."
+  },
+  {
+   "type": "text",
+   "id": "t_83bd152",
+   "label": "1864",
+   "default": "1864"
+  },
+  {
+   "type": "text",
+   "id": "t_f4b6265",
+   "label": "THE OUTSIDE WAY",
+   "default": "THE OUTSIDE WAY"
+  },
+  {
+   "type": "text",
+   "id": "t_d309611",
+   "label": "Wu Shiji prints his book on outside treatment: it re…",
+   "default": "Wu Shiji prints his book on outside treatment: it rests on the same principles as medicine you swallow. Only the method differs."
+  },
+  {
+   "type": "text",
+   "id": "t_527dc68",
+   "label": "2008",
+   "default": "2008"
+  },
+  {
+   "type": "text",
+   "id": "t_8b475aa",
+   "label": "NATIONAL HERITAGE",
+   "default": "NATIONAL HERITAGE"
+  },
+  {
+   "type": "text",
+   "id": "t_1c6d45d",
+   "label": "Miao bone-injury medicine from Leishan County joins …",
+   "default": "Miao bone-injury medicine from Leishan County joins China's national heritage list."
+  },
+  {
+   "type": "text",
+   "id": "t_7a46866",
+   "label": "TODAY",
+   "default": "TODAY"
+  },
+  {
+   "type": "text",
+   "id": "t_a703a3a",
+   "label": "The formula, kept whole, in a modern plaster made in…",
+   "default": "The formula, kept whole, in a modern plaster made in Qiandongnan."
+  },
+  {
+   "type": "html",
+   "id": "t_7b9cc96",
+   "label": "Sources: China Daily (11 Apr 2025); UNESCO Memory of…",
+   "default": "Sources: China Daily (11 Apr 2025); UNESCO Memory of the World register (Huang Di Nei Jing); Wu Shiji, <span lang=\"zh-Hans\">理瀹骈文</span> (1864); China's national intangible cultural heritage register, item Ⅸ-15."
   },
   {
    "type": "html",
    "id": "t_96e631e",
    "label": "外治 WÀI ZHÌ · WHY THE OUTSIDE WAY WORKS",
    "default": "<span lang=\"zh-Hans\">外治</span> WÀI ZHÌ · WHY THE OUTSIDE WAY WORKS"
+  },
+  {
+   "type": "inline_richtext",
+   "id": "t_5669278",
+   "label": "Aches treated from the outside, right on the spot.",
+   "default": "Aches treated from the outside, <em>right on the spot.</em>"
   },
   {
    "type": "text",
@@ -460,7 +1146,386 @@
    "id": "t_c75a0dd",
    "label": "The cool of menthol first, then the warmth of campho…",
    "default": "The cool of menthol first, then the warmth of camphor."
+  },
+  {
+   "type": "html",
+   "id": "t_16bf0d7",
+   "label": "外治之理即内治之理\"The outside way rests on the same principl…",
+   "default": "<span class=\"saying__cn saying__cn--pair\" lang=\"zh-Hans\">外治之理<br/>即内治之理</span><span><b>\"The outside way rests on the same principles as the medicine you swallow.\"</b> Wu Shiji, 1864.</span>"
+  },
+  {
+   "type": "text",
+   "id": "t_0d12f40_2",
+   "label": "Dramatization · Model",
+   "default": "Dramatization · Model"
+  },
+  {
+   "type": "html",
+   "id": "t_34b51a1",
+   "label": "WHO BROUGHT IT HOME · 寻根",
+   "default": "WHO BROUGHT IT HOME · <span lang=\"zh-Hans\">寻根</span>"
+  },
+  {
+   "type": "inline_richtext",
+   "id": "t_e7d6e98",
+   "label": "Someone had to carry it across.",
+   "default": "Someone had to <em>carry it across.</em>"
+  },
+  {
+   "type": "text",
+   "id": "t_40b81fc",
+   "label": "Real photo of the founder",
+   "default": "Real photo of the founder"
+  },
+  {
+   "type": "text",
+   "id": "t_131e772",
+   "label": "\"I did not change the secret. I changed how you wear…",
+   "default": "\"I did not change the secret. I changed how you wear it.\""
+  },
+  {
+   "type": "text",
+   "id": "t_bc2e745",
+   "label": "Founder of Norolax",
+   "default": "Founder of Norolax"
+  },
+  {
+   "type": "text",
+   "id": "t_584f4e7",
+   "label": "The photo is a dramatization: the founder is played …",
+   "default": "The photo is a dramatization: the founder is played by a model."
+  },
+  {
+   "type": "text",
+   "id": "t_737154c",
+   "label": "Sample photo · replace",
+   "default": "Sample photo · replace"
+  },
+  {
+   "type": "text",
+   "id": "t_d912989",
+   "label": "Real photo: step 8, holding the plaster",
+   "default": "Real photo: step 8, holding the plaster"
+  },
+  {
+   "type": "html",
+   "id": "t_01422ce",
+   "label": "THE DOCTOR · 医",
+   "default": "THE DOCTOR · <span lang=\"zh-Hans\">医</span>"
+  },
+  {
+   "type": "inline_richtext",
+   "id": "t_10a51e8",
+   "label": "A California doctor went back for the secret.",
+   "default": "A California doctor went back <em>for the secret.</em>"
+  },
+  {
+   "type": "text",
+   "id": "t_09b51a8",
+   "label": "Has treated aching backs in",
+   "default": "Has treated aching backs in"
+  },
+  {
+   "type": "text",
+   "id": "t_43eef9a",
+   "label": "for",
+   "default": "for"
+  },
+  {
+   "type": "text",
+   "id": "t_7c361f6",
+   "label": "years.",
+   "default": "years."
+  },
+  {
+   "type": "text",
+   "id": "t_0855009",
+   "label": "At",
+   "default": "At"
+  },
+  {
+   "type": "text",
+   "id": "t_d267933",
+   "label": ", his own lower back began to ache.",
+   "default": ", his own lower back began to ache."
+  },
+  {
+   "type": "text",
+   "id": "t_b23a6b7",
+   "label": "Flew to the Miao mountains of Guizhou to learn the o…",
+   "default": "Flew to the Miao mountains of Guizhou to learn the old outside way from the masters."
+  },
+  {
+   "type": "text",
+   "id": "t_38aec7f",
+   "label": "Licence:",
+   "default": "Licence:"
+  },
+  {
+   "type": "text",
+   "id": "t_94784ae",
+   "label": "The words above are the doctor's own, agreed in writ…",
+   "default": "The words above are the doctor's own, agreed in writing."
+  },
+  {
+   "type": "text",
+   "id": "t_5096a6a",
+   "label": "The old formula, newly made.",
+   "default": "The old formula, newly made."
+  },
+  {
+   "type": "text",
+   "id": "t_b5b56b5",
+   "label": "Ancestral ingredients. Modern medicine.",
+   "default": "Ancestral ingredients. Modern medicine."
+  },
+  {
+   "type": "html",
+   "id": "t_3374585",
+   "label": "医 · DOCTORS IN THE USA",
+   "default": "<span lang=\"zh-Hans\">医</span> · DOCTORS IN THE USA"
+  },
+  {
+   "type": "inline_richtext",
+   "id": "t_56b36f2",
+   "label": "Used by [N] doctors in the USA.",
+   "default": "Used by <em>[N] doctors</em> in the USA."
+  },
+  {
+   "type": "textarea",
+   "id": "t_25c06c8",
+   "label": "Sample layout: AI stand-ins, not real doctors, each …",
+   "default": "Sample layout: AI stand-ins, not real doctors, each stamped SAMPLE; the names and the count are [placeholders]. It goes live only with real, licensed doctors who use or recommend Norolax, each with written consent, and the true count."
+  },
+  {
+   "type": "html",
+   "id": "t_2861efd",
+   "label": "见证 · ON VIDEO",
+   "default": "<span lang=\"zh-Hans\">见证</span> · ON VIDEO"
+  },
+  {
+   "type": "inline_richtext",
+   "id": "t_115aff8",
+   "label": "Don't take our word. Hear theirs.",
+   "default": "Don't take our word. <em>Hear theirs.</em>"
+  },
+  {
+   "type": "text",
+   "id": "t_58fabfa",
+   "label": "Sample",
+   "default": "Sample"
+  },
+  {
+   "type": "text",
+   "id": "t_68d20e0",
+   "label": "What I tried before, and why this one is different",
+   "default": "What I tried before, and why this one is different"
+  },
+  {
+   "type": "html",
+   "id": "t_9570fa5",
+   "label": "Mike R. 56 · Erie, Pennsylvania",
+   "default": "<span class=\"rev__name\">Mike R.</span> <span class=\"rev__where\">56 · Erie, Pennsylvania</span>"
+  },
+  {
+   "type": "html",
+   "id": "t_a00a483",
+   "label": "Verified buyer · filmed with written consent Lower b…",
+   "default": "<span class=\"rev__ver\">Verified buyer · filmed with written consent</span> <span>Lower back plaster</span>"
+  },
+  {
+   "type": "text",
+   "id": "t_58fabfa_2",
+   "label": "Sample",
+   "default": "Sample"
+  },
+  {
+   "type": "text",
+   "id": "t_7cb6adf",
+   "label": "A week of wearing it under my uniform",
+   "default": "A week of wearing it under my uniform"
+  },
+  {
+   "type": "html",
+   "id": "t_fde7722",
+   "label": "Denise W. 46 · Columbus, Ohio",
+   "default": "<span class=\"rev__name\">Denise W.</span> <span class=\"rev__where\">46 · Columbus, Ohio</span>"
+  },
+  {
+   "type": "html",
+   "id": "t_5260eda",
+   "label": "Verified buyer · filmed with written consent Neck or…",
+   "default": "<span class=\"rev__ver\">Verified buyer · filmed with written consent</span> <span>Neck or knee plaster</span>"
+  },
+  {
+   "type": "text",
+   "id": "t_58fabfa_3",
+   "label": "Sample",
+   "default": "Sample"
+  },
+  {
+   "type": "text",
+   "id": "t_3d14e77",
+   "label": "My first full night in months, and where I put it",
+   "default": "My first full night in months, and where I put it"
+  },
+  {
+   "type": "html",
+   "id": "t_b5408fc",
+   "label": "Carol T. 66 · Tucson, Arizona",
+   "default": "<span class=\"rev__name\">Carol T.</span> <span class=\"rev__where\">66 · Tucson, Arizona</span>"
+  },
+  {
+   "type": "html",
+   "id": "t_a00a483_2",
+   "label": "Verified buyer · filmed with written consent Lower b…",
+   "default": "<span class=\"rev__ver\">Verified buyer · filmed with written consent</span> <span>Lower back plaster</span>"
+  },
+  {
+   "type": "textarea",
+   "id": "t_a11a552",
+   "label": "Sample layout: muted clips of AI stand-ins stamped S…",
+   "default": "Sample layout: muted clips of AI stand-ins stamped SAMPLE, made for the design. None is a customer and none is ever published. Real videos come from buyers, filmed by them, with a signed release."
   }
- ]
+ ],
+ "blocks": [
+  {
+   "type": "tst-c",
+   "name": "Tst c",
+   "settings": [
+    {
+     "type": "text",
+     "id": "b001",
+     "label": "Sample",
+     "default": "Sample"
+    },
+    {
+     "type": "text",
+     "id": "b002",
+     "label": "\"I'm back on my knees in the garden.\"",
+     "default": "\"I'm back on my knees in the garden.\""
+    },
+    {
+     "type": "text",
+     "id": "b003",
+     "label": "Two summers of weeds, because kneeling hurt",
+     "default": "Two summers of weeds, because kneeling hurt"
+    },
+    {
+     "type": "text",
+     "id": "b004",
+     "label": "Wears one through the day, under her T-shirt",
+     "default": "Wears one through the day, under her T-shirt"
+    },
+    {
+     "type": "text",
+     "id": "b005",
+     "label": "Pulling carrots again by spring",
+     "default": "Pulling carrots again by spring"
+    },
+    {
+     "type": "html",
+     "id": "b006",
+     "label": "Joan R. 64 · Boise, Idaho",
+     "default": "<b>Joan R.</b> <span>64 · Boise, Idaho</span>"
+    },
+    {
+     "type": "text",
+     "id": "b007",
+     "label": "Verified buyer",
+     "default": "Verified buyer"
+    },
+    {
+     "type": "text",
+     "id": "img_asset",
+     "label": "Image file (theme asset)",
+     "default": "tcm-photo-sample-tm-1-800.webp"
+    },
+    {
+     "type": "image_picker",
+     "id": "image",
+     "label": "Replace with a photo"
+    },
+    {
+     "type": "text",
+     "id": "a_alt",
+     "label": "Alt",
+     "default": "Sample photo, an AI stand-in for a real customer: a woman kneeling at her raised vegetable bed, a Norolax plaster across her lower back"
+    }
+   ]
+  },
+  {
+   "type": "hero8-li",
+   "name": "Hero8 li",
+   "settings": [
+    {
+     "type": "text",
+     "id": "b001",
+     "label": "Born in China. A life in California, where a sore ba…",
+     "default": "Born in China. A life in California, where a sore back meant another bottle of pills."
+    }
+   ]
+  },
+  {
+   "type": "drw-li",
+   "name": "Drw li",
+   "settings": [
+    {
+     "type": "text",
+     "id": "b001",
+     "label": "Physicians, chiropractors and physical therapists",
+     "default": "Physicians, chiropractors and physical therapists"
+    }
+   ]
+  },
+  {
+   "type": "drw-c",
+   "name": "Drw c",
+   "settings": [
+    {
+     "type": "text",
+     "id": "b001",
+     "label": "Sample",
+     "default": "Sample"
+    },
+    {
+     "type": "text",
+     "id": "b002",
+     "label": "Dr. [Last name], MD",
+     "default": "Dr. [Last name], MD"
+    },
+    {
+     "type": "text",
+     "id": "b003",
+     "label": "Family medicine",
+     "default": "Family medicine"
+    },
+    {
+     "type": "text",
+     "id": "b004",
+     "label": "[City, State]",
+     "default": "[City, State]"
+    },
+    {
+     "type": "text",
+     "id": "img_asset",
+     "label": "Image file (theme asset)",
+     "default": "tcm-photo-sample-docus-1-480.webp"
+    },
+    {
+     "type": "image_picker",
+     "id": "image",
+     "label": "Replace with a photo"
+    },
+    {
+     "type": "text",
+     "id": "a_alt",
+     "label": "Alt",
+     "default": "Sample photo, an AI stand-in for a real doctor: a family physician in her white coat, on a rolling stool in her exam room"
+    }
+   ]
+  }
+ ],
+ "max_blocks": 50
 }
 {% endschema %}

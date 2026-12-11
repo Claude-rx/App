@@ -1,0 +1,68 @@
+<!-- The bridge to the sales page: what it is (relief only, docs/08), the Welcome Offer from config offer (only true
+     numbers: no "worth" values, no per-day price, no "best value"), the guarantee, the main button. The pack cards and
+     the offer line are computed by the build (tools/build_story.py) and, on Shopify, from the product's variants. -->
+<section class="offer" id="offer" data-chapter="offer" aria-labelledby="offer-t">
+  <div class="wrap">
+    <p class="offer__eye">If your back is ready for the old way</p>
+    <h2 class="offer__t" id="offer-t">Try it on <em>your own back.</em></h2>
+    <p class="lede">The Norolax Herbal Back Plaster is a gāoyào (<span lang="zh-Hans">膏药</span>), the Chinese herbal plaster: eleven botanicals in one thick herbal layer on soft indigo cloth.</p>
+    <ul class="how">
+      <li><span class="how__n">1</span><b>Peel</b> the liner off.</li>
+      <li><span class="how__n">2</span><b>Press</b> it right where it aches.</li>
+      <li><span class="how__n">3</span><b>Wear</b> it for up to 24 hours.</li>
+    </ul>
+    <ul class="facts">
+      <li><b>11</b> botanicals</li>
+      <li><b>1</b> thick herbal layer</li>
+      <li><b>17 × 25</b> cm</li>
+      <li><b>24 h</b> on the spot</li>
+    </ul>
+    <p class="claim" data-fixed>For the temporary relief of minor aches and pains of muscles and joints.</p>
+  </div>
+  <div class="wrap wrap--fig">
+    <template data-photo="{story_default_img}">
+    <figure class="ph fig offer__ph">
+      <img data-photo-src="{story_default_img}" sizes="(min-width: 768px) 680px, calc(100vw - 40px)" alt="Norolax book boxes on a walnut table, the free boxes marked FREE">
+    </figure>
+    </template>
+    <template data-photo-off="{story_default_img}">
+    <figure class="ph fig offer__ph">
+      <img data-photo-src="nx-bundle-2" sizes="(min-width: 768px) 680px, calc(100vw - 40px)" alt="Two Norolax book boxes on a walnut table">
+    </figure>
+    </template>
+  </div>
+  <div class="wrap">
+    <div class="welcome">
+      <p class="welcome__eye">The Welcome Offer</p>
+      <!-- NX port:offer -->
+      {{#sv.has_offer}}<p class="welcome__line">{story_offer_line}</p>
+      <ul class="packs">
+        {{#sv.packs}}<li class="pk{{#checked}} pk--on{{/checked}}">
+          <template data-photo="{{img}}"><img class="pk__img" data-photo-src="{{img}}" sizes="88px" alt=""></template>
+          <div class="pk__tx">
+            {{#has_flag}}<p class="pk__flag">{{flag}}</p>{{/has_flag}}
+            <p class="pk__deal">{{deal}}</p>
+            <p class="pk__meta">{{boxes_line}}</p>
+            {{#has_gifts}}<p class="pk__gift">{{gift_line}}</p>{{/has_gifts}}
+          </div>
+          <p class="pk__price"><span class="pk__now">{{price}}</span>{{#has_compare}}<span class="pk__was">As single boxes <s>{{compare_at}}</s></span>{{/has_compare}}{{#has_save}}<span class="pk__save">You save {{saving}}</span>{{/has_save}}</p>
+        </li>{{/sv.packs}}
+      </ul>{{/sv.has_offer}}
+      <!-- NX /port:offer -->
+      <p class="welcome__ship">{shipping_line}. You choose your pack on the next page.</p>
+    </div>
+    <div class="promise">
+      <img src="assets/brand/logo/norolax-seal.svg" alt="" width="44" height="44" loading="lazy">
+      <div>
+        <p class="promise__t">{guarantee_name}</p>
+        <p>{guarantee_text}</p>
+      </div>
+    </div>
+    <div class="go go--main">
+      <a class="mf-btn go__btn" href="{sales_url}" data-cta="story-offer">See the Welcome Offer</a>
+      <p class="go__note">The plaster, the eleven botanicals and every pack, on the next page.</p>
+    </div>
+  </div>
+</section>
+</article>
+</main>

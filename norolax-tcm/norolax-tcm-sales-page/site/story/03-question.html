@@ -1,0 +1,77 @@
+<!-- Chapter 3 · 问 the question: the hero. Live: the founder, third person, no name, every photo a dramatization with
+     models (docs/09). Doctor build: the SAMPLE doctor (docs/14), bracketed facts, AI stand-ins tagged Sample photo. -->
+<section class="chap" id="ch-3" data-chapter="3" aria-labelledby="ch-3-t">
+  <div class="wrap">
+    <header class="chap__head">
+      <span class="chap__glyph" lang="zh-Hans" aria-hidden="true">问</span>
+      <p class="chap__no">Chapter 3 <span aria-hidden="true">·</span> The question</p>
+      <template data-toggle-off="doctor">
+      <h2 class="chap__t" id="ch-3-t">Born in China. <em>A life in California.</em></h2>
+      </template>
+      <template data-toggle="doctor">
+      <h2 class="chap__t" id="ch-3-t">A California doctor <em>with roots in China.</em></h2>
+      </template>
+    </header>
+  </div>
+  <template data-toggle-off="doctor">
+  <div class="wrap">
+    <p class="lede">Our founder knew this circle. He built his life in California, where a sore back meant another bottle of pills.</p>
+  </div>
+  <div class="wide">
+    <div class="duo">
+      <figure class="ph fig">
+        <img data-photo-src="fd-california" sizes="(min-width: 1080px) 510px, calc(100vw - 40px)" alt="Dramatization with a model: the founder in a sunny California kitchen, one hand on his lower back, a pill bottle on the counter">
+        <span class="ph__tag">Dramatization · Model</span>
+        <figcaption>California: a sore back, and another bottle of pills.</figcaption>
+      </figure>
+      <figure class="ph fig">
+        <img data-photo-src="fd-young" sizes="(min-width: 1080px) 510px, calc(100vw - 40px)" alt="Dramatization with models: a boy and his grandmother at a street stall of dried herbs in a small town in China">
+        <span class="ph__tag">Dramatization · Models</span>
+        <figcaption>China, years before: dried herbs at the market stall.</figcaption>
+      </figure>
+    </div>
+  </div>
+  <div class="wrap">
+    <p>He was born in China. Back home, long before pills, the old healers had treated an ache another way.</p>
+  </div>
+  </template>
+  <template data-toggle="doctor">
+  <div class="wrap">
+    <p class="lede">{doctor_name}, {doctor_credential}, has treated aching backs in {doctor_city} for {doctor_years} years. Then, at {doctor_age}, his own lower back began to ache, and his knees after it.</p>
+    <p>He knew every usual answer by heart. Now he needed one for himself.</p>
+  </div>
+  <div class="wrap wrap--fig">
+    <figure class="ph fig fig--portrait">
+      {{#doctor.doctor_photo_clinic}}<img src="{{doctor.doctor_photo_clinic}}" alt="{doctor_short} in the clinic, one hand on his own lower back" width="800" height="1000" loading="lazy" decoding="async">{{/doctor.doctor_photo_clinic}}{{^doctor.doctor_photo_clinic}}<img data-sample data-photo-src="sample-dr-clinic" sizes="(min-width: 768px) 520px, calc(100vw - 40px)" alt="Sample photo, an AI stand-in for the real doctor: the doctor in his California clinic, half up from his desk chair, a hand pressed to his own lower back, wincing"><span class="ph__tag ph__tag--sample">Sample photo · replace</span>{{/doctor.doctor_photo_clinic}}
+      <figcaption>Even a doctor's back.</figcaption>
+    </figure>
+  </div>
+  <div class="wrap">
+    <p>{doctor_short} was born and raised in California, in a family from {doctor_roots}. On visits to family in China he saw grandparents of eighty still climbing the hill steps every day, baskets on their backs.</p>
+  </div>
+  <div class="wide">
+    <div class="duo">
+      <figure class="ph fig">
+        {{#doctor.doctor_photo_roots}}<img src="{{doctor.doctor_photo_roots}}" alt="{doctor_short} as a child, with family, in California" width="1200" height="800" loading="lazy" decoding="async">{{/doctor.doctor_photo_roots}}{{^doctor.doctor_photo_roots}}<img data-sample data-photo-src="sample-dr-roots" sizes="(min-width: 1080px) 510px, calc(100vw - 40px)" alt="Sample photo, an AI stand-in for the real doctor: a family-album photo of a Chinese-American boy and his grandmother in a sunny California kitchen, glass jars of dried herbs on the counter"><span class="ph__tag ph__tag--sample">Sample photo · replace</span>{{/doctor.doctor_photo_roots}}
+        <figcaption>Two worlds, one kitchen.</figcaption>
+      </figure>
+      <figure class="ph fig">
+        {{#doctor.doctor_photo_elders}}<img src="{{doctor.doctor_photo_elders}}" alt="{doctor_short} on a family visit to China, climbing the hill steps beside an elder" width="800" height="1000" loading="lazy" decoding="async">{{/doctor.doctor_photo_elders}}{{^doctor.doctor_photo_elders}}<img data-sample data-photo-src="sample-dr-elders" sizes="(min-width: 1080px) 510px, calc(100vw - 40px)" alt="Sample photo, an AI stand-in for the real doctor: an elderly grandmother with a bamboo basket on her back climbing steep stone steps in a hillside village in China, the doctor climbing beside her"><span class="ph__tag ph__tag--sample">Sample photo · replace</span>{{/doctor.doctor_photo_elders}}
+        <figcaption>Eighty, and still climbing.</figcaption>
+      </figure>
+    </div>
+  </div>
+  </template>
+  <div class="wrap wrap--fig">
+    <template data-photo="tcm-pulse">
+    <figure class="ph fig fig--portrait">
+      <img data-photo-src="tcm-pulse" sizes="(min-width: 768px) 520px, calc(100vw - 40px)" alt="A classical Chinese painting: an old doctor in a dark turban reads the pulse at a younger man's wrist across a low table, misty mountains beyond the window">
+      <span class="ph__tag">Illustration</span>
+      <figcaption>Long before pills: the old doctors began with the whole body, never only the spot that hurts.</figcaption>
+    </figure>
+    </template>
+  </div>
+  <div class="wrap">
+    <blockquote class="pull"><p>What did they know <em>that we had forgotten?</em></p></blockquote>
+  </div>
+</section>

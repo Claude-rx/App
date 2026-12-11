@@ -18,6 +18,11 @@
 <link rel="preload" as="font" type="font/woff2" href="{{ 'tcm-font-nx-fraunces-300-600-normal-latin.woff2' | asset_url }}" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="{{ 'tcm-font-nx-figtree-400-700-normal-latin.woff2' | asset_url }}" crossorigin>
 <link rel="stylesheet" href="{{ 'tcm-page.css' | asset_url }}">
+{%- comment %} v10: the SAMPLE-only styles (site/samples.css), on an unpublished or development theme only: the live theme
+never downloads them, as it never renders the SAMPLE parts (tcm_preview). {% endcomment %}
+{%- if theme.role == 'unpublished' or theme.role == 'development' %}
+<link rel="stylesheet" href="{{ 'tcm-preview.css' | asset_url }}">
+{%- endif %}
 <script>
   document.documentElement.classList.add('js');
   window.NX_SHOPIFY = {

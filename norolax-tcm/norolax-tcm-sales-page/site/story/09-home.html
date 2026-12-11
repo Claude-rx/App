@@ -1,0 +1,92 @@
+<!-- Chapter 9 · 家 home: the hero brings it home (step 6 final act), what a day with it looks like (step 13), the
+     honesty note, the seal phrase, the second button. The founder's signature (his name, his words, his real photo) shows
+     only with toggles.narrator (real-only, docs/09). The doctor build adds his portrait, his words and the disclosure. -->
+<section class="chap" id="ch-9" data-chapter="9" aria-labelledby="ch-9-t">
+  <div class="wrap">
+    <header class="chap__head">
+      <span class="chap__glyph" lang="zh-Hans" aria-hidden="true">家</span>
+      <p class="chap__no">Chapter 9 <span aria-hidden="true">·</span> Home</p>
+      <h2 class="chap__t" id="ch-9-t">Home again, <em>with the old way in his hands.</em></h2>
+    </header>
+    <template data-toggle-off="doctor">
+    <p class="lede">The old secret, in a plaster you peel, press and wear for a day.</p>
+    </template>
+    <template data-toggle="doctor">
+    <p class="lede">Home in {doctor_city}, with the old outside way in a plaster you peel, press and wear for a day.</p>
+    </template>
+  </div>
+  <template data-toggle-off="doctor">
+  <div class="wide">
+    <figure class="ph fig">
+      <img data-photo-src="fd-home" sizes="(min-width: 1080px) 1040px, calc(100vw - 40px)" alt="Dramatization with a model: the founder on his back porch at golden hour, holding a Norolax plaster, a wide indigo cloud with scalloped edges, its liner half peeled">
+      <span class="ph__tag">Dramatization · Model</span>
+      <figcaption>Home, with the old way in his hands.</figcaption>
+    </figure>
+  </div>
+  </template>
+  <template data-toggle="doctor">
+  <div class="wide">
+    <div class="duo">
+      <figure class="ph fig">
+        {{#doctor.doctor_photo_home}}<img src="{{doctor.doctor_photo_home}}" alt="{doctor_short} at home, holding one Norolax plaster" width="1200" height="800" loading="lazy" decoding="async">{{/doctor.doctor_photo_home}}{{^doctor.doctor_photo_home}}<img data-sample data-photo-src="sample-dr-home" sizes="(min-width: 1080px) 510px, calc(100vw - 40px)" alt="Sample photo, an AI stand-in for the real doctor: the doctor at his kitchen table at golden hour beside an open indigo book box, holding one plaster, a wide indigo cloud with scalloped edges"><span class="ph__tag ph__tag--sample">Sample photo · replace</span>{{/doctor.doctor_photo_home}}
+        <figcaption>Home, with the secret in his hands.</figcaption>
+      </figure>
+      <figure class="ph fig">
+        {{#doctor.doctor_photo_apply}}<img src="{{doctor.doctor_photo_apply}}" alt="{doctor_short} pressing a Norolax plaster onto a patient's lower back" width="1200" height="800" loading="lazy" decoding="async">{{/doctor.doctor_photo_apply}}{{^doctor.doctor_photo_apply}}<img data-sample data-photo-src="sample-dr-apply" sizes="(min-width: 1080px) 510px, calc(100vw - 40px)" alt="Sample photo, an AI stand-in for the real doctor: the doctor in a white coat pressing one Norolax plaster, a wide indigo cloud with scalloped edges, across a patient's lower back"><span class="ph__tag ph__tag--sample">Sample photo · replace</span>{{/doctor.doctor_photo_apply}}
+        <figcaption>The old plaster, made into one you peel, press and wear for a day.</figcaption>
+      </figure>
+    </div>
+  </div>
+  <div class="wrap">
+    <figure class="doc">
+      <div class="ph doc__ph">
+        {{#doctor.doctor_photo_portrait}}<img src="{{doctor.doctor_photo_portrait}}" alt="{doctor_name}, {doctor_credential}" width="800" height="1000" loading="lazy" decoding="async">{{/doctor.doctor_photo_portrait}}{{^doctor.doctor_photo_portrait}}<img data-sample data-photo-src="sample-dr-portrait" sizes="160px" alt="Sample photo, an AI stand-in for the real doctor: a Chinese-American doctor in his forties, in a white coat over an indigo shirt and thin metal glasses, in his consulting room"><span class="ph__tag ph__tag--sample">Sample photo</span>{{/doctor.doctor_photo_portrait}}
+      </div>
+      <blockquote class="doc__q"><p>"{doctor_quote}"</p></blockquote>
+      <figcaption class="doc__sig"><b>{doctor_name}, {doctor_credential}</b> <span>Licence: {doctor_licence}</span> <span>{doctor_city}</span></figcaption>
+    </figure>
+    <p class="note">{doctor_disclosure} The words above are the doctor's own, agreed in writing. {doctor_photo_note} The paintings in this story are illustrations.</p>
+  </div>
+  </template>
+  <div class="wrap">
+    <h3 class="sub">A day with it</h3>
+    <ol class="day">
+      <li><p class="day__k">Morning</p><p><b>Peel and press.</b> Right where it aches, on clean, dry skin.</p></li>
+      <li><p class="day__k">First</p><p><b>The cool of menthol.</b></p></li>
+      <li><p class="day__k">Then</p><p><b>A gentle warmth.</b> The camphor.</p></li>
+      <li><p class="day__k">All day</p><p><b>Under your clothes.</b> At the desk, in the car, with the grandkids.</p></li>
+      <li><p class="day__k">Hour 24</p><p><b>Peel it off.</b> Press a fresh one on.</p></li>
+    </ol>
+  </div>
+  <div class="wrap wrap--fig">
+    <figure class="ph fig fig--portrait">
+      <img data-photo-src="nx-use-press" sizes="(min-width: 768px) 520px, calc(100vw - 40px)" alt="Hands press the Norolax plaster onto a lower back and smooth it from the middle out">
+      <span class="ph__tag">Model</span>
+      <figcaption>Pressed right where it aches, smoothed from the middle out.</figcaption>
+    </figure>
+  </div>
+  <template data-toggle-off="doctor">
+  <template data-toggle="narrator">
+  <div class="wrap">
+    <figure class="doc{{^founder.founder_photo}} doc--solo{{/founder.founder_photo}}">
+      {{#founder.founder_photo}}<div class="ph doc__ph"><img src="{{founder.founder_photo}}" alt="The founder of Norolax" width="800" height="1000" loading="lazy" decoding="async"></div>{{/founder.founder_photo}}
+      <blockquote class="doc__q"><p>"I did not change the secret. I changed how you wear it."</p></blockquote>
+      <figcaption class="doc__sig"><b>{founder_name}</b> <span>Founder of Norolax</span></figcaption>
+    </figure>
+  </div>
+  </template>
+  <div class="wrap">
+    <p class="note">The journey photos are dramatizations: the founder and the people in the story are played by models. The paintings in this story are illustrations.</p>
+  </div>
+  </template>
+  <div class="wrap">
+    <div class="seal">
+      <img src="assets/brand/logo/norolax-seal.svg" alt="" width="56" height="56" loading="lazy">
+      <p><span class="seal__cn" lang="zh-Hans">古方新制</span> <em>The old formula, newly made.</em> Ancestral ingredients. Modern medicine.</p>
+    </div>
+    <div class="go">
+      <a class="mf-btn mf-btn--indigo go__btn" href="{sales_url}" data-cta="story-home">See the Welcome Offer</a>
+      <p class="go__note">The Welcome Offer and every pack, on the next page.</p>
+    </div>
+  </div>
+</section>

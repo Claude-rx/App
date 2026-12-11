@@ -9,8 +9,10 @@
     hide_card (boolean)   keep this variant on sale but off the cards (the single box whose price makes "free" true)
     plasters (integer), pack_flag (text), pack_lines (list of text)
   The struck price is the same boxes bought one at a time (that style's first variant price x boxes), shown only when higher;
-  the saving is the difference, shown as a percentage ("Save 50%"). The photo is the bundle shot for that many boxes
-  (tcm-photo-nx-bundle-1..6). v8: the second line says boxes and plasters ("4 book boxes · 40 plasters"); data-boxes lets
+  the saving is the difference, shown in money ("Save $78", v10: the per-plaster price differs by pack, so the cards show
+  no price a day). The photo is the pack shot for that many boxes: tcm-photo-nx-pack-2, -5, -8 (v10: the paid boxes behind,
+  the free ones in front, marked FREE), else the bundle shot tcm-photo-nx-bundle-1..6. data-free feeds the gift meter.
+  v8: the second line says boxes and plasters ("4 book boxes · 40 plasters"); data-boxes lets
   tcm-page.js put the Welcome Kit chips on each card (the gifts from that many boxes, from the section's Gift blocks).
   pack_flag is the store's own: "Recommended" on the pack we suggest, "Most gifts" on the largest once the kit is live;
   never "best value" or "most popular" without the data.
@@ -40,6 +42,10 @@
     if img_n > 6
       assign img_n = 6
     endif
+    assign img_name = 'nx-bundle-' | append: img_n
+    if boxes == 2 or boxes == 5 or boxes == 8
+      assign img_name = 'nx-pack-' | append: boxes
+    endif
     assign pid = boxes | append: '-box'
     assign vtitle = variant.title
     if multi
@@ -67,16 +73,16 @@
     if plasters == 0
       assign plasters = boxes | times: 10
     endif
-    assign img = 'tcm-photo-nx-bundle-' | append: img_n
+    assign img = 'tcm-photo-' | append: img_name
   -%}
   <label class="pack{% if checked %} is-on{% endif %}" data-pack="{{ pid }}">
-    <input class="pack__radio" type="radio" name="{{ name }}" value="{{ pid }}" data-price="{{ price }}" data-title="{{ vtitle | escape }}" data-img="nx-bundle-{{ img_n }}" data-was="{{ was }}" data-save="{{ save }}" data-boxes="{{ boxes }}" data-variant="{{ variant.id }}"{% if checked %} checked{% endif %}{% unless variant.available %} disabled{% endunless %}>
+    <input class="pack__radio" type="radio" name="{{ name }}" value="{{ pid }}" data-price="{{ price }}" data-title="{{ vtitle | escape }}" data-img="{{ img_name }}" data-was="{{ was }}" data-save="{{ save }}" data-boxes="{{ boxes }}" data-free="{{ free }}" data-variant="{{ variant.id }}"{% if checked %} checked{% endif %}{% unless variant.available %} disabled{% endunless %}>
     {%- if flag != blank %}<span class="pack__flag">{{ flag | escape }}</span>{% endif %}
     <span class="pack__img"><img src="{{ img | append: '-240.webp' | asset_url }}" srcset="{{ img | append: '-240.webp' | asset_url }} 240w, {{ img | append: '-480.webp' | asset_url }} 480w" sizes="104px" alt="" width="240" height="240" {% if name == 'pack' %}fetchpriority="low"{% else %}loading="lazy"{% endif %} decoding="async">{% if free > 0 %}<span class="pack__free">+{{ free }} free</span>{% endif %}</span>
     {%- if deal != blank %}<span class="pack__deal">{{ deal | escape }}</span>{% endif %}
     <span class="pack__title">{{ vtitle | escape }} · {{ plasters }} plasters</span>
     <span class="pack__lines">{%- for line in lines -%}<span>{{ line | escape }}</span>{%- endfor -%}</span>
     <span class="pack__gifts"></span>
-    <span class="pack__foot"><span class="pack__price"><span class="pack__now">{{ price }}</span>{%- if was != blank -%}<s class="pack__was"><span class="pack__as">As single boxes </span>{{ was }}</s>{%- endif -%}</span><span class="pack__meta"><span class="pack__save"{% if pct == blank %} hidden{% endif %}>Save {{ pct }}</span><span class="pack__per">{% render 'tcm-per-day', variant: variant, boxes: boxes %} a day</span></span></span>
+    <span class="pack__foot"><span class="pack__price"><span class="pack__now">{{ price }}</span>{%- if was != blank -%}<s class="pack__was"><span class="pack__as">As single boxes </span>{{ was }}</s>{%- endif -%}</span><span class="pack__meta"><span class="pack__save"{% if save == blank %} hidden{% endif %}>Save {{ save }}</span></span></span>
   </label>
 {%- endfor -%}

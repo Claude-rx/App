@@ -77,7 +77,7 @@
 -%}
 
 <a class="skip" href="#main">{{ section.settings.t_0a4470d }}</a>
-<div class="ann" role="note">{% if tcm_free_line != blank %}<span class="ann__offer"><b>{{ section.settings.t_16e6055 }}</b><span aria-hidden="true" class="ann__dot">·</span>{{ tcm_first_deal | escape }}{% if section.settings.show_welcome_kit or tcm_preview %} {{ section.settings.t_6e97c4c }}{% endif %}</span><span aria-hidden="true" class="ann__dot ann__wide">·</span><span class="ann__wide">{{ section.settings.t_75e14dc }}</span>{% endif %}{% unless tcm_free_line != blank %}<span>{{ section.settings.t_75e14dc_2 }}</span><span aria-hidden="true" class="ann__dot">·</span><span>{{ section.settings.t_d53c3c7 }}</span><span aria-hidden="true" class="ann__dot ann__wide">·</span><span class="ann__wide">{{ section.settings.t_3381466 }}</span>{% endunless %}</div>
+<div class="ann" role="note">{% if tcm_free_line != blank %}<span class="ann__offer"><b>{{ section.settings.t_16e6055 }}</b><span aria-hidden="true" class="ann__dot">·</span>{{ tcm_first_deal | escape }}{% if section.settings.show_welcome_kit or tcm_preview %} {{ section.settings.t_3e4889a }}{% endif %}</span><span aria-hidden="true" class="ann__dot ann__wide">·</span><span class="ann__wide">{{ section.settings.t_75e14dc }}</span>{% endif %}{% unless tcm_free_line != blank %}<span>{{ section.settings.t_75e14dc_2 }}</span><span aria-hidden="true" class="ann__dot">·</span><span>{{ section.settings.t_d53c3c7 }}</span><span aria-hidden="true" class="ann__dot ann__wide">·</span><span class="ann__wide">{{ section.settings.t_3381466 }}</span>{% endunless %}</div>
 <header class="hdr">
 <div class="wrap hdr__in">
 <a aria-label="Norolax home" class="hdr__logo" href="{{ routes.root_url }}"><img alt="Norolax · Traditional Chinese Medicine" height="56" src="{{ 'tcm-logo-norolax-logo.svg' | asset_url }}" width="220"/></a>
@@ -128,9 +128,9 @@
   },
   {
    "type": "text",
-   "id": "t_6e97c4c",
-   "label": "+ a free Welcome Kit",
-   "default": "+ a free Welcome Kit"
+   "id": "t_3e4889a",
+   "label": "+ free gifts",
+   "default": "+ free gifts"
   },
   {
    "type": "text",
@@ -172,7 +172,7 @@
      "type": "text",
      "id": "a_href",
      "label": "Href",
-     "default": "#story"
+     "default": "#secret"
     }
    ]
   }
@@ -184,7 +184,7 @@
     "type": "hdr-a",
     "settings": {
      "b001": "The secret",
-     "a_href": "#story"
+     "a_href": "#secret"
     }
    },
    {

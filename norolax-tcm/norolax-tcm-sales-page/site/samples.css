@@ -1,0 +1,159 @@
+/* site/samples.css · v10 (11 Dec 2026): the styles of the SAMPLE-only blocks, never on the live page. The sample review
+   wall (step 18: summary, filters, cards, customer photos), the video reviews and the testimonials (step 8), the US doctors
+   wall (step 8), the stars and the small SAMPLE badge on cards. Every rule here styles markup that exists only inside a
+   <template data-toggle="sample"> block. tools/build_sections.py writes it minified to site/samples.bundle.css and links it
+   only in builds with toggles.sample on; tools/port_shopify.py ships it as assets/tcm-preview.css, which the layout links
+   only on an unpublished or development theme (never on the live one). The live page saves these bytes on its first screen.
+   A real review wall comes from the review app with its own styles (docs/15); real certificates and the real doctor keep
+   their styles in page.css. */
+
+/* v6 sample layout (review builds only): stars are grey slots until real ratings come from the review app */
+.revs__note { margin-top: var(--space-4); font-size: 14px; line-height: 21px; color: var(--ink-muted); max-width: 70ch; }
+/* 8 · video reviews (v10, moved from 18; SAMPLE until real): 9:16 clips that play muted while on screen (page.js), a swipe row
+   on phones, three across from 768. Real ones: a buyer's own video, filmed with a signed release (docs/15); never a model */
+.vrv__head { margin-bottom: var(--space-6); max-width: 760px; }
+.vid { position: relative; overflow: hidden; display: flex; flex-direction: column; scroll-snap-align: start; background: var(--paper-raised); border-radius: var(--radius-m); box-shadow: var(--shadow-card); }
+.vid__frame { position: relative; aspect-ratio: 9 / 16; background: var(--indigo-deep); }
+.vid__v { display: block; width: 100%; height: 100%; object-fit: cover; }
+.vid__play { position: absolute; left: 50%; top: 50%; width: 64px; height: 64px; margin: -32px 0 0 -32px; padding: 0; border: 0; border-radius: 50%;
+  background: color-mix(in srgb, var(--paper-raised) 92%, transparent); box-shadow: var(--shadow-lift); cursor: pointer; transition: opacity .25s; }
+.vid__play::after { content: ""; position: absolute; left: 25px; top: 20px; border-style: solid; border-width: 12px 0 12px 19px; border-color: transparent transparent transparent var(--indigo-deep); }
+.vid.is-playing .vid__play { opacity: 0; }
+.vid.is-playing .vid__play:focus-visible { opacity: 1; }
+.vid.is-playing .vid__play::after { left: 23px; top: 22px; width: 6px; height: 20px; border: 0; border-left: 6px solid var(--indigo-deep); border-right: 6px solid var(--indigo-deep); box-sizing: content-box; }
+.vid__body { padding: 16px 18px 18px; }
+.vid__t { font-family: var(--font-display); font-size: 20px; line-height: 26px; margin-bottom: var(--space-2); text-wrap: pretty; }
+.rev__by { margin-top: 4px; font-weight: 700; font-size: 15px; }
+.rev__where { font-weight: 400; color: var(--ink-muted); }
+.rev__meta { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 13px; line-height: 19px; color: var(--ink-muted); }
+.rev__ver { color: var(--indigo); font-weight: 700; }
+.rev__stamp { position: absolute; z-index: 2; top: 12px; right: 12px; padding: 5px 9px; border: 1px dashed var(--gold); border-radius: var(--radius-pill); background: var(--indigo-deep); color: var(--gold); font-family: var(--font-label); font-size: 10.5px; font-weight: 700; line-height: 1; letter-spacing: .14em; text-transform: uppercase; }
+/* 18 · the review wall, in our own brand (indigo tiles, gold stars). SAMPLE in the review builds and on the preview
+   theme only; the real wall comes from the review app. */
+.rvw { margin-top: var(--space-6); }
+.stars { display: inline-flex; gap: 3px; margin: 0; line-height: 0; }
+.stars > * { position: relative; width: 22px; height: 22px; border-radius: 4px; background: var(--indigo); }
+.stars > *::before { content: ""; position: absolute; inset: 3px; background: var(--gold);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.8l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.9l-6.4 3.5L7 14.3l-5.3-5 7.2-.9z'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.8l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.9l-6.4 3.5L7 14.3l-5.3-5 7.2-.9z'/%3E%3C/svg%3E") center / contain no-repeat; }
+.stars--lg { gap: 4px; }
+.stars--lg > * { width: 34px; height: 34px; border-radius: 6px; }
+.stars--lg > *::before { inset: 5px; }
+/* the empty tiles of a 4, 3, 2 or 1 star review are silver; 4.8 fills the last tile to 80 %. Tiles are <i> (the summary's last
+   one a <b>, so the Shopify port never makes five empty star blocks of it) */
+.stars[aria-label^="Rated 4 "] > :nth-child(5), .stars[aria-label^="Rated 3 "] > :nth-child(n+4),
+.stars[aria-label^="Rated 2 "] > :nth-child(n+3), .stars[aria-label^="Rated 1 "] > :nth-child(n+2) { background: var(--silver); }
+.stars[aria-label^="Rated 4 "] > :nth-child(5)::before, .stars[aria-label^="Rated 3 "] > :nth-child(n+4)::before,
+.stars[aria-label^="Rated 2 "] > :nth-child(n+3)::before, .stars[aria-label^="Rated 1 "] > :nth-child(n+2)::before { background: var(--paper-raised); }
+.stars[aria-label^="Rated 4.8"] > :nth-child(5) { background: linear-gradient(90deg, var(--indigo) 80%, var(--silver) 80%); }
+.rvw__sum { position: relative; overflow: hidden; display: grid; gap: var(--space-5); padding: 28px 22px 24px; background: var(--paper-raised); border-radius: var(--radius-l); box-shadow: var(--shadow-card); }
+.rvw__score { display: grid; justify-items: start; gap: 10px; }
+.rvw__avg { font-family: var(--font-display); font-weight: 500; font-size: 72px; line-height: .9; letter-spacing: -.03em; font-variant-numeric: lining-nums; }
+.rvw__n { font-size: 17px; line-height: 25px; font-weight: 600; }
+.rvw__ver { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-label); font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--indigo); }
+.rvw__ver::before, .rvc__ver::before, .tst__ver::before { content: ""; flex: none; width: 16px; height: 16px; background: var(--indigo);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill-rule='evenodd' d='M10 0a10 10 0 1 1 0 20 10 10 0 0 1 0-20zm4.3 6.3L8.6 12 5.7 9.1 4.3 10.5l4.3 4.3 7.1-7.1z'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill-rule='evenodd' d='M10 0a10 10 0 1 1 0 20 10 10 0 0 1 0-20zm4.3 6.3L8.6 12 5.7 9.1 4.3 10.5l4.3 4.3 7.1-7.1z'/%3E%3C/svg%3E") center / contain no-repeat; }
+.rvw__bars { display: grid; gap: 10px; align-content: center; list-style: none; padding: 0; margin: 0; }
+.rvw__bars li { display: grid; grid-template-columns: 58px minmax(0, 1fr) 48px; align-items: center; gap: 12px; font-size: 15px; line-height: 21px; color: var(--ink-muted); }
+.rvw__bars i { position: relative; height: 10px; border-radius: var(--radius-pill); background: var(--celadon); overflow: hidden; }
+.rvw__bars i::before { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--w, 0%); border-radius: inherit; background: var(--indigo); }
+.rvw__bars b { text-align: right; color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums lining-nums; }
+.rvw__tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; margin-top: var(--space-6); }
+.rvw__filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.rvw__chip { min-height: 44px; padding: 10px 18px; border: 1px solid var(--line-strong); border-radius: var(--radius-pill); background: var(--paper-raised); color: var(--ink); font-family: var(--font-text); font-size: 15px; font-weight: 600; line-height: 22px; cursor: pointer; transition: background-color .2s, color .2s, border-color .2s; }
+.rvw__chip:hover { border-color: var(--indigo); }
+.rvw__chip[aria-pressed="true"] { background: var(--indigo); border-color: var(--indigo); color: var(--on-indigo); }
+.rvw__chip:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+.rvw__count { font-size: 15px; line-height: 22px; color: var(--ink-muted); }
+.rvw__grid, .rvw__more { list-style: none; padding: 0; margin: var(--space-5) 0 0; }
+.rvw__grid { display: grid; gap: var(--space-5); }
+.rvw__grid[hidden], .rvw__more[hidden], .rvc[hidden] { display: none; }
+.rvw__more { display: grid; gap: var(--space-5); }
+.rvc { position: relative; overflow: hidden; display: flex; flex-direction: column; background: var(--paper-raised); border-radius: var(--radius-m); box-shadow: var(--shadow-card); }
+.rvc__ph { position: relative; margin: 0; }
+.rvc__ph img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
+.rvc__ph .ph__tag { top: auto; left: 12px; bottom: calc(3% + 8px); }
+.rvc__body { flex: 1; display: flex; flex-direction: column; gap: 10px; padding: 20px 22px 22px; }
+.rvc__by { margin-top: auto; }
+.rvc__t { font-family: var(--font-display); font-weight: 500; font-size: 22px; line-height: 28px; letter-spacing: -.01em; text-wrap: pretty; }
+.rvc__q { font-size: 17px; line-height: 27px; }
+.rvc__by { padding-top: 4px; font-size: 16px; line-height: 23px; }
+.rvc__name { font-weight: 700; }
+.rvc__where { color: var(--ink-muted); }
+.rvc__meta { display: flex; flex-wrap: wrap; gap: 4px 14px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 13px; line-height: 19px; color: var(--ink-muted); }
+.rvc__ver { display: inline-flex; align-items: center; gap: 6px; color: var(--indigo); font-weight: 700; }
+.rvc__ver::before { width: 14px; height: 14px; }
+.rvc--text .rvc__body { padding: 26px 24px 24px; }
+/* the pull-quote tile: a text review set large on indigo, one slot of the photo grid */
+.rvc--quote { background: var(--indigo-deep); color: var(--on-indigo); background-image: radial-gradient(120% 80% at 50% 0%, var(--indigo-glow), transparent 70%); }
+.rvc--quote .rvc__body { justify-content: center; gap: 16px; padding: 40px 30px 30px; }
+.rvc--quote .rvc__body::before { content: "\201C"; font-family: var(--font-display); font-size: 96px; line-height: .6; color: var(--gold); }
+.rvc--quote .stars > * { background: var(--paper-raised); }
+.rvc--quote .stars > *::before { background: var(--indigo); }
+.rvc--quote .rvc__t { font-size: 28px; line-height: 35px; color: var(--on-indigo); }
+.rvc--quote .rvc__q { color: var(--on-indigo); }
+.rvc--quote .rvc__by { margin-top: 8px; }
+.rvc--quote .rvc__where, .rvc--quote .rvc__meta { color: color-mix(in srgb, var(--on-indigo) 78%, transparent); }
+.rvc--quote .rvc__meta { border-top-color: color-mix(in srgb, var(--on-indigo) 22%, transparent); }
+.rvc--quote .rvc__ver { color: var(--gold); }
+.rvc--quote .rvc__ver::before { background: var(--gold); }
+.rvw__empty { margin-top: var(--space-5); color: var(--ink-muted); }
+@media (min-width: 768px) {
+.rvw__sum { grid-template-columns: minmax(0, 280px) minmax(0, 1fr); align-items: center; gap: var(--space-7); padding: 36px 40px; }
+.rvw__grid, .rvw__more { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.rvw__grid > .rvc--quote, .rvw__more > .rvc:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+@media (min-width: 1024px) {
+.rvw__sum { grid-template-columns: minmax(0, 340px) minmax(0, 1fr); padding: 40px 56px; }
+.rvw__avg { font-size: 88px; }
+.rvw__grid, .rvw__more { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.rvw__grid > .rvc--quote, .rvw__more > .rvc:last-child:nth-child(odd) { grid-column: auto; }
+.rvc__t { font-size: 24px; line-height: 31px; }
+.rvc__q { font-size: 19px; line-height: 30px; }
+}
+/* 8 · testimonials right after the plaster: a big photo, the line in their words, three quick points */
+.tst__head, .drw__head { margin-bottom: var(--space-6); max-width: 760px; }
+.tst__list { display: grid; grid-auto-flow: column; grid-auto-columns: 84%; gap: var(--space-4); list-style: none; padding: 0 0 var(--space-2); margin: 0;
+  overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: thin; }
+.tst__c { position: relative; overflow: hidden; display: flex; flex-direction: column; scroll-snap-align: start; background: var(--paper-raised); border-radius: var(--radius-l); box-shadow: var(--shadow-card); }
+.tst__ph { margin: 0; }
+.tst__ph img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
+.tst__body { flex: 1; display: flex; flex-direction: column; gap: 12px; padding: 20px 22px 22px; }
+.tst__q { margin: 0; }
+.tst__q p { font-family: var(--font-display); font-weight: 500; font-size: 25px; line-height: 31px; letter-spacing: -.01em; text-wrap: balance; }
+.tst__pts, .drw__pts { display: grid; gap: 6px; list-style: none; padding: 0; margin: 0; }
+.tst__pts { font-size: 16px; line-height: 23px; color: var(--ink-muted); }
+.tst__pts li, .drw__pts li { position: relative; padding-left: 20px; }
+.tst__pts li::before, .drw__pts li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 7px; height: 7px; border-radius: 50%; background: var(--indigo); }
+.tst__by { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--line); font-size: 16px; line-height: 23px; }
+.tst__by span { color: var(--ink-muted); }
+.tst__ver { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-label); font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--indigo); }
+/* 8 · used by doctors in the USA: eight portraits, a name, a field, a city; never "approved" */
+.drw__pts { margin-top: var(--space-5); font-size: 18px; line-height: 26px; }
+.drw__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5) var(--space-4); list-style: none; padding: 0; margin: 0; }
+.drw__c { display: flex; flex-direction: column; gap: 2px; }
+.drw__ph { position: relative; margin: 0 0 var(--space-3); overflow: hidden; border-radius: var(--radius-m); box-shadow: var(--shadow-card); background: var(--paper-deep); }
+.drw__ph img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
+.drw__ph .ph__tag { left: 8px; top: 8px; }
+.drw__n { font-family: var(--font-display); font-weight: 500; font-size: 18px; line-height: 23px; }
+.drw__s { font-size: 15px; line-height: 21px; }
+.drw__w { font-size: 14px; line-height: 20px; color: var(--ink-muted); }
+.vrv .vids { margin: 0 auto; }
+/* 18 · the customer-photo strip above the filters */
+.rvw__pics { margin-top: var(--space-6); }
+.rvw__pics-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-bottom: var(--space-3); font-size: 17px; line-height: 24px; }
+.rvw__pics-h span { font-size: 14px; color: var(--ink-muted); }
+.rvw__pics-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); list-style: none; padding: 0; margin: 0; }
+.rvw__pic { position: relative; margin: 0; overflow: hidden; border-radius: var(--radius-m); box-shadow: var(--shadow-card); }
+.rvw__pic img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+.rvw__pic .ph__tag { left: 8px; top: 8px; }
+@media (min-width: 768px) {
+.tst__list { grid-auto-flow: row; grid-auto-columns: auto; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); padding: 0; overflow: visible; }
+.tst__q p { font-size: 23px; line-height: 29px; }
+.drw__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-6) var(--space-5); }
+.rvw__pics-list { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-4); }
+}
+@media (min-width: 1024px) {
+.tst__q p { font-size: 27px; line-height: 33px; }
+}

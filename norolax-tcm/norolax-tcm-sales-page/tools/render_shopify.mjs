@@ -13,10 +13,10 @@
 //   --inventory 42             inventory of the first available variant
 //   --prices 1299.95,1299.95,3899.95   override the variant prices, in variant order (long prices, to test the cards never overlap)
 //   --design-mode              render as the theme editor does (request.design_mode is true)
-//   --founder-real             step 6's signature (the final act) holds a test name without brackets, and a photo is chosen
+//   --founder-real             step 8's signature (8e, who brought it home) holds a test name without brackets, and a photo is chosen
 //   --certs-real               step 12's paperwork: every number filled in without brackets
-//   --doctor                   switch step 6 to the doctor's story (show_doctor; --toggles-on leaves it off, it replaces the founder)
-//   --doctor-real              --doctor, with every doctor fact filled in without brackets and all eleven photos chosen
+//   --doctor                   switch step 8's hero to the doctor (show_doctor; --toggles-on leaves it off, it replaces the founder)
+//   --doctor-real              --doctor, with every doctor fact filled in without brackets and his photo chosen
 //   --doctor-blank opt_doctor_quote   leave one doctor setting at its default / empty (with --doctor-real)
 //   --role unpublished         theme.role (default main, the live theme): unpublished or development turns on the SAMPLE preview
 //   --no-preview               preview_samples unticked in every section (the SAMPLE parts stay off even on a preview theme)

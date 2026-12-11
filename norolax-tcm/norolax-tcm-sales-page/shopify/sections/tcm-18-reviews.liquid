@@ -104,6 +104,16 @@
 
 </ul>
 </div>
+<div class="rvw__pics">
+<p class="rvw__pics-h">{{ section.settings.t_26c4775 }}</p>
+<ul class="rvw__pics-list" role="list">
+{%- for block in section.blocks -%}{%- if block.type == 'rvw-li-2' %}<li {{ block.shopify_attributes }}><figure class="rvw__pic"><img alt="{{ block.settings.a_alt | escape }}" decoding="async" height="480" loading="lazy" sizes="(min-width: 1024px) 200px, (min-width: 768px) 20vw, 42vw" src="{% if block.settings.image %}{{ block.settings.image | image_url: width: 640 }}{% else %}{{ block.settings.img_asset | asset_url }}{% endif %}" width="480"/><span class="ph__tag ph__tag--sample">{{ block.settings.b001 }}</span></figure></li>
+{% endif -%}{%- endfor -%}
+
+
+
+</ul>
+</div>
 <div class="rvw__tools">
 <div aria-label="Show reviews" class="rvw__filters" role="group">
 <button aria-pressed="true" class="rvw__chip" data-filter="all" type="button">{{ section.settings.t_6a72085 }}</button>
@@ -222,22 +232,6 @@
 <p class="rvw__empty" hidden="">{{ section.settings.t_e89f99f }}</p>
 <p class="revs__note">{{ section.settings.t_72284a0 }}</p>
 </div>{% endif %}
-    {% if tcm_preview %}<div class="vids">
-<h3 class="h3 vids__h">{{ section.settings.t_1fd08ae }}</h3>
-<ul class="vids__list" role="list">
-{%- for block in section.blocks -%}{%- if block.type == 'vids-vid' %}<li class="vid" {{ block.shopify_attributes }}><span aria-hidden="true" class="rev__stamp">{{ block.settings.b001 }}</span>
-<div aria-label="Sample video slot: a verified buyer's own video goes here" class="vid__frame" role="img"><span aria-hidden="true" class="vid__play"></span><span class="mono vid__len">{{ block.settings.b002 }}</span></div>
-<div class="vid__body">
-<p class="vid__t">{{ block.settings.b003 }}</p>
-<p class="rev__by">{{ block.settings.b004 }}</p>
-<p class="rev__meta">{{ block.settings.b005 }}</p>
-</div>
-</li>
-{% endif -%}{%- endfor -%}
-
-
-</ul>
-</div>{% endif %}
     <div class="revs__app">{%- for block in section.blocks -%}{%- if block.type == '@app' -%}{% render block %}{%- endif -%}{%- endfor -%}</div>
     <ul class="revs" id="reviews-list">
 </ul>
@@ -305,6 +299,12 @@
    "id": "t_77d89a2",
    "label": "Verified buyers only",
    "default": "Verified buyers only"
+  },
+  {
+   "type": "html",
+   "id": "t_26c4775",
+   "label": "Customer photos From verified buyers",
+   "default": "<b>Customer photos</b> <span>From verified buyers</span>"
   },
   {
    "type": "text",
@@ -671,12 +671,6 @@
    "id": "t_72284a0",
    "label": "Sample layout: realistic stand-ins written for the d…",
    "default": "Sample layout: realistic stand-ins written for the design, with AI stand-in photos stamped SAMPLE. None is a customer and none is ever published. On the store this wall fills with real, verified reviews from the review app, at every star level, with the buyers' own photos."
-  },
-  {
-   "type": "text",
-   "id": "t_1fd08ae",
-   "label": "In their own words, on video",
-   "default": "In their own words, on video"
   }
  ],
  "blocks": [
@@ -701,6 +695,35 @@
      "id": "a_style",
      "label": "Style",
      "default": "--w: 83%"
+    }
+   ]
+  },
+  {
+   "type": "rvw-li-2",
+   "name": "Rvw li 2",
+   "settings": [
+    {
+     "type": "text",
+     "id": "b001",
+     "label": "Sample",
+     "default": "Sample"
+    },
+    {
+     "type": "text",
+     "id": "img_asset",
+     "label": "Image file (theme asset)",
+     "default": "tcm-photo-sample-rvp-1-480.webp"
+    },
+    {
+     "type": "image_picker",
+     "id": "image",
+     "label": "Replace with a photo"
+    },
+    {
+     "type": "text",
+     "id": "a_alt",
+     "label": "Alt",
+     "default": "Sample photo, an AI stand-in for a real customer's photo: an open Norolax box on a kitchen counter, two plasters laid out beside it"
     }
    ]
   },
@@ -743,42 +766,6 @@
      "id": "a_aria_label",
      "label": "Aria label",
      "default": "Rated 4 out of 5"
-    }
-   ]
-  },
-  {
-   "type": "vids-vid",
-   "name": "Vids vid",
-   "settings": [
-    {
-     "type": "text",
-     "id": "b001",
-     "label": "Sample",
-     "default": "Sample"
-    },
-    {
-     "type": "text",
-     "id": "b002",
-     "label": "0:45",
-     "default": "0:45"
-    },
-    {
-     "type": "text",
-     "id": "b003",
-     "label": "My first full night in months, and where I put it",
-     "default": "My first full night in months, and where I put it"
-    },
-    {
-     "type": "html",
-     "id": "b004",
-     "label": "Carol T. 61 · Tucson, Arizona",
-     "default": "<span class=\"rev__name\">Carol T.</span> <span class=\"rev__where\">61 · Tucson, Arizona</span>"
-    },
-    {
-     "type": "html",
-     "id": "b005",
-     "label": "Verified buyer · filmed with written consent Lower b…",
-     "default": "<span class=\"rev__ver\">Verified buyer · filmed with written consent</span> <span>Lower back plaster</span>"
     }
    ]
   },

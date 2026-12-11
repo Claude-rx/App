@@ -81,13 +81,18 @@
 <section class="band offer" data-section="16-offer" id="offer">
 <div class="wrap offer__grid">
 <figure class="ph offer__art">
-<img alt="4 Norolax book boxes on a walnut table" data-bind-img="nx-bundle-4" decoding="async" height="1200" loading="lazy" sizes="(min-width: 1024px) 560px, 100vw" src="{{ 'tcm-photo-nx-bundle-4-1200.webp' | asset_url }}" srcset="{{ 'tcm-photo-nx-bundle-4-480.webp' | asset_url }} 480w, {{ 'tcm-photo-nx-bundle-4-800.webp' | asset_url }} 800w, {{ 'tcm-photo-nx-bundle-4-1200.webp' | asset_url }} 1200w" width="1200"/>
+<img alt="5 Norolax book boxes on a walnut table" data-bind-img="nx-pack-5" decoding="async" height="1200" loading="lazy" sizes="(min-width: 1024px) 560px, 100vw" src="{{ 'tcm-photo-nx-pack-5-1200.webp' | asset_url }}" srcset="{{ 'tcm-photo-nx-pack-5-480.webp' | asset_url }} 480w, {{ 'tcm-photo-nx-pack-5-800.webp' | asset_url }} 800w, {{ 'tcm-photo-nx-pack-5-1200.webp' | asset_url }} 1200w" width="1200"/>
 <figcaption>{{ section.settings.t_d8b0d2f }}</figcaption>
 </figure>
 <div>
 <p class="eyebrow">{{ section.settings.t_c9f1712 }}</p>
 <h2 class="h2">{{ section.settings.t_c9e0c6a }}</h2>
-<p class="lede">{{ section.settings.t_bdd9d58 }}{% if section.settings.show_welcome_kit or tcm_preview %} {{ section.settings.t_0d19fe7 }}{% endif %} {{ section.settings.t_a20251b }}</p>
+<ul class="offer__deals">
+<li>{{ section.settings.t_97bae33 }}</li>
+<li><b>{{ section.settings.t_ea2c900 }}</b> {{ section.settings.t_5537e5a }}{% if section.settings.show_welcome_kit or tcm_preview %}{{ section.settings.t_c15bbfb }}{% endif %}.</li>
+<li><b>{{ section.settings.t_fcede54 }}</b> {{ section.settings.t_9c4817f }}{% if section.settings.show_welcome_kit or tcm_preview %}{{ section.settings.t_8620cdf }}{% endif %}.</li>
+</ul>
+<p class="lede">{{ section.settings.t_a20251b }}</p>
 <div class="stack-v">
 <h3 class="h3">{{ section.settings.t_2b0d2e9 }}</h3>
 <p class="stack-v__sub">{{ section.settings.t_61a5fb7 }}</p>
@@ -100,7 +105,7 @@
         </ul>
 <p class="stack-v__total"><span class="stack-v__was">{{ section.settings.t_7a9b1c0 }} <s data-bind="total">{{ tcm_dv_was }}</s></span> <span class="stack-v__now">{{ section.settings.t_24345a1 }} <b data-bind="price">{{ tcm_dv.price | money_without_trailing_zeros }}</b></span> <span class="stack-v__save">{{ section.settings.t_f0f1743 }} <span data-bind="save">{{ tcm_dv_save }}</span></span></p>
 </div>
-<p class="anchor">{{ section.settings.t_2036002 }} {% render 'tcm-per-day', variant: tcm_v2 %} {{ section.settings.t_830a1e0 }}</p>
+<p class="anchor">{{ section.settings.t_7e9b81f }} {% render 'tcm-per-day', variant: tcm_v2 %} {{ section.settings.t_830a1e0 }}</p>
       {%- if product.options.size > 1 -%}
       <fieldset class="styles" id="styles-16">
 <legend class="mono buy__legend">{{ section.settings.t_9effa90 }}</legend>
@@ -199,16 +204,46 @@
    "default": "Why buy one box <em>when the second is free?</em>"
   },
   {
-   "type": "text",
-   "id": "t_bdd9d58",
-   "label": "Every pack is the same deal: pay for one, two or thr…",
-   "default": "Every pack is the same deal: pay for one, two or three boxes and get the same number again, free."
+   "type": "inline_richtext",
+   "id": "t_97bae33",
+   "label": "Buy 1, get 1 free. Two boxes, twenty plasters.",
+   "default": "<b>Buy 1, get 1 free.</b> Two boxes, twenty plasters."
   },
   {
    "type": "text",
-   "id": "t_0d19fe7",
-   "label": "The bigger the pack, the more of the free Welcome Ki…",
-   "default": "The bigger the pack, the more of the free Welcome Kit comes with it."
+   "id": "t_ea2c900",
+   "label": "Buy 3, get 2 free.",
+   "default": "Buy 3, get 2 free."
+  },
+  {
+   "type": "text",
+   "id": "t_5537e5a",
+   "label": "Five boxes",
+   "default": "Five boxes"
+  },
+  {
+   "type": "text",
+   "id": "t_c15bbfb",
+   "label": ", plus the free ebook",
+   "default": ", plus the free ebook"
+  },
+  {
+   "type": "text",
+   "id": "t_fcede54",
+   "label": "Buy 5, get 3 free.",
+   "default": "Buy 5, get 3 free."
+  },
+  {
+   "type": "text",
+   "id": "t_9c4817f",
+   "label": "Eight boxes",
+   "default": "Eight boxes"
+  },
+  {
+   "type": "text",
+   "id": "t_8620cdf",
+   "label": ", the free ebook and the Mystery gift",
+   "default": ", the free ebook and the Mystery gift"
   },
   {
    "type": "text",
@@ -278,9 +313,9 @@
   },
   {
    "type": "text",
-   "id": "t_2036002",
+   "id": "t_7e9b81f",
    "label": "One massage, one chiropractor visit, a heating pad t…",
-   "default": "One massage, one chiropractor visit, a heating pad that ties you to a chair, a month of pills. Or a plaster that stays on the spot that aches, for about"
+   "default": "One massage, one chiropractor visit, a heating pad that ties you to a chair, a month of pills. Or a plaster that stays on the spot that aches, from"
   },
   {
    "type": "text",

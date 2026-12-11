@@ -93,7 +93,9 @@ SPECIAL = {'{price_1}': '⟦price_min⟧', '{selected_price}': '⟦sel_price⟧'
            '/products/{shopify_handle}': '⟦product_url⟧', '{selected_was}': '⟦sel_was⟧', '{selected_save}': '⟦sel_save⟧',
            '{free_boxes_line}': '⟦free_line⟧', '{first_deal}': '⟦first_deal⟧', '{selected_pct}': '⟦sel_pct⟧',
            # v8 · the Welcome Kit's sums ("worth up to $97", "3 free gifts worth $72"): tcm-page.js adds up the Gift blocks
-           '{kit_worth}': '', '{kit_now}': ''}
+           '{kit_worth}': '', '{kit_now}': '',
+           # v10 · the gift meter and its line ("You unlocked the free ebook..."): tcm-page.js, from the cards and the Gift blocks
+           '{kit_sum}': '', '{kit_fill}': '0', '{kit_stops}': '3', '{kit_count}': '2'}
 
 
 OPT_DEFAULTS = {'urgency_cutoff_line': B.cfg['urgency'].get('urgency_cutoff_line') or ''}   # real line, shown only behind its toggle
@@ -114,6 +116,8 @@ OPT_LABELS.update({'founder_name': "Founder's name (as they sign it)"})
 # founder's version shows (data-toggle-off="doctor"). The theme editor shows the doctor's version as soon as the switch is on.
 # v8: the doctor is Chinese-American (doctor_roots, doctor_age). v9: the whole story is told in step 6, in acts (Act 0 to the
 # final act), so the doctor's settings live on tcm-06-problem; two photos joined (roots, home): eleven in all.
+# v10: the journey moved to the story page (site/story/); on the sales page the founder or the doctor is one block in
+# step 8 (8e, who brought it home), so these settings live on tcm-08-solution-mechanism: the facts it shows and one photo.
 DOCTOR_ALL = B.cfg.get('doctor', {})
 DOCTOR = {k: v for k, v in DOCTOR_ALL.items() if not k.startswith('_') and (not k.startswith('doctor_photo_') or k == 'doctor_photo_note')}
 DOCTOR_PHOTOS = [k for k in DOCTOR_ALL if k.startswith('doctor_photo_') and k != 'doctor_photo_note']
@@ -139,7 +143,7 @@ DOCTOR_SHOTS = {   # v9: story order, act by act; the ratio is how the page crop
     'doctor_photo_clinic': ('act 1, his own ache', '4:5', '1 ache'), 'doctor_photo_roots': ('act 2, the family kitchen', '4:3', '2 roots'),
     'doctor_photo_elders': ('act 2, the elders', '4:3', '3 elders'), 'doctor_photo_journey': ('act 4, Guizhou', '4:3', '4 Guizhou'),
     'doctor_photo_hero': ('act 4, with a Miao master', '4:3', '5 master'), 'doctor_photo_herbs': ('act 5, the eleven herbs', '3:2', '6 herbs'),
-    'doctor_photo_maker': ('act 7, Qiandongnan', '3:2', '7 maker'), 'doctor_photo_hold': ('act 7, holding the plaster', '1:1', '8 holding'),
+    'doctor_photo_maker': ('act 7, Qiandongnan', '3:2', '7 maker'), 'doctor_photo_hold': ('step 8, holding the plaster', '3:4', 'holding'),
     'doctor_photo_home': ('final act, home', '4:3', '9 home'), 'doctor_photo_apply': ('final act, the new way', '4:3', '10 new way'),
     'doctor_photo_portrait': ('final act, portrait', '3:4', '11 portrait')}
 for _k, (_what, _ratio, _short) in DOCTOR_SHOTS.items():        # labels stay short: Shopify refused 75-character ones
@@ -206,6 +210,8 @@ def prerender(src, toggles, opts=None, slots=None, pickers=None):
     src = re.sub(r'<template data-toggle="([a-z_0-9]+)">((?:(?!<template).)*?)</template>', slot, src, flags=re.S)
     src = re.sub(r'<!--(?!\s*NX).*?-->', '', src, flags=re.S)
     # SAMPLE marks (<template data-toggle="sample">) stay: TPL_RE makes them preview-theme-only blocks (liquid_cond)
+    # v10 · the gift meter: tcm-page.js builds its stops from the pack cards (the store's own variants), so it starts empty
+    src = re.sub(r'(<ol class="kit__meter"[^>]*>).*?(</ol>)', r'\1\2', src, flags=re.S)
     src = re.sub(r'\{\{#packs\}\}.*?\{\{/packs\}\}', '⟦packs⟧', src, flags=re.S)
     src = re.sub(r'\{\{#styles\}\}.*?\{\{/styles\}\}', '⟦styles⟧', src, flags=re.S)
     src = src.replace('{{#has_styles}}', '⟦ifstyles⟧').replace('{{/has_styles}}', '⟦endstyles⟧')
@@ -499,13 +505,13 @@ def blockify(root, section_scope, blocks_out, schema_blocks):
 # ------------------------------------------------------------------ section conversion
 def toggle_setting(name):
     if name == 'narrator':
-        return {'type': 'checkbox', 'id': 'show_narrator', 'label': "Show 6: the founder's signature (real only)", 'default': bool(B.cfg['toggles'][name]),
+        return {'type': 'checkbox', 'id': 'show_narrator', 'label': "Show 8: the founder's signature (real only)", 'default': bool(B.cfg['toggles'][name]),
                 'info': 'His real name, his real photo and his own words. The store shows it only once the name below is filled in '
                         'without [brackets] and a real photo is chosen. The theme editor shows it as soon as this is on, so it can be filled in.'}
     if name == 'doctor':
-        return {'type': 'checkbox', 'id': 'show_doctor', 'label': "Show 6 as the doctor's story (real doctor only)", 'default': bool(B.cfg['toggles'][name]),
-                'info': "Real, licensed doctor and signed release only (docs/14). The store shows it once every doctor field below has no "
-                        "[brackets] and all eleven photos are chosen. Until then the founder's story shows."}
+        return {'type': 'checkbox', 'id': 'show_doctor', 'label': "Show 8: the doctor (real doctor only)", 'default': bool(B.cfg['toggles'][name]),
+                'info': "Real, licensed doctor and signed release only (docs/14). The store shows him once every doctor field below has no "
+                        "[brackets] and his photo is chosen. Until then the founder's card shows."}
     if name == 'certificates':
         return {'type': 'checkbox', 'id': 'show_certificates', 'label': 'Show 12: the paperwork (real documents only)', 'default': False,
                 'info': 'Fill in every number below from the real document. The store shows the panel only once none is blank or in '
@@ -574,13 +580,17 @@ def certs_guard():
     return '\n'.join(out)
 
 
-def doctor_guard():
-    """tcm_doctor_ok: the switch is on, and (outside the theme editor) every doctor fact is filled in without brackets and all
-    eleven real photos are chosen (every doctor_photo_ key in config.doctor)."""
+def doctor_guard(opts, pickers):
+    """tcm_doctor_ok: the switch is on, and (outside the theme editor) every doctor fact this section shows is filled in
+    without brackets and every doctor photo it shows is chosen. v10: the doctor moved from the nine acts of step 6 (eleven
+    photos) to one block in step 8 (one photo); the licence and the disclosure are always required."""
+    facts = [k for k in DOCTOR if k in opts or k in ('doctor_licence', 'doctor_disclosure')]
+    photos = [k for k in DOCTOR_PHOTOS if k in pickers]
+    assert photos, 'the doctor block shows no photo'
     out = ['{%- liquid', '  assign tcm_doctor_ok = section.settings.show_doctor', '  unless request.design_mode']
-    for k in DOCTOR:
+    for k in facts:
         out += [f"    if section.settings.opt_{k} == blank or section.settings.opt_{k} contains '['", '      assign tcm_doctor_ok = false', '    endif']
-    for k in DOCTOR_PHOTOS:
+    for k in photos:
         out += [f'    if section.settings.{k} == blank', '      assign tcm_doctor_ok = false', '    endif']
     out += ['  endunless', '-%}', '']
     return '\n'.join(out)
@@ -794,7 +804,7 @@ def convert(name, src, sid_name, extra_settings=(), pack_name=None, static=False
     if 'narrator' in toggles:
         liquid = founder_guard() + liquid
     if 'doctor' in toggles:
-        liquid = doctor_guard() + liquid
+        liquid = doctor_guard(opts, pickers) + liquid
     if 'certificates' in toggles:
         liquid = certs_guard() + liquid
     if any(x in PREVIEW for x in toggles):
@@ -827,7 +837,7 @@ def convert(name, src, sid_name, extra_settings=(), pack_name=None, static=False
     for k in opts:
         if k in FOUNDER and not founder_head:
             founder_head = True
-            settings.append({'type': 'header', 'content': "6 · The founder's signature (real only)",
+            settings.append({'type': 'header', 'content': "8 · The founder's signature (real only)",
                              'info': 'His own name, confirmed by him. [Brackets] mean not confirmed yet.'})
         if k in CERTS and not certs_head:
             certs_head = True
@@ -835,7 +845,7 @@ def convert(name, src, sid_name, extra_settings=(), pack_name=None, static=False
                              'info': 'Copy each number from the document itself. [Brackets] mean not in hand yet.'})
         if k in DOCTOR and not doctor_head:
             doctor_head = True
-            settings.append({'type': 'header', 'content': '6 · The doctor (real doctor only)',
+            settings.append({'type': 'header', 'content': '8 · The doctor (real doctor only)',
                              'info': "Every fact from the doctor, in writing (docs/14). [Brackets] mean not confirmed yet."})
         st = {'type': 'textarea' if k in OPT_TEXTAREA else 'text', 'id': f'opt_{k}', 'label': OPT_LABELS.get(k, k.replace('_', ' ').capitalize())}
         if OPT_DEFAULTS.get(k):
@@ -903,8 +913,10 @@ SNIP_PACKS = """{%- comment -%}
     hide_card (boolean)   keep this variant on sale but off the cards (the single box whose price makes "free" true)
     plasters (integer), pack_flag (text), pack_lines (list of text)
   The struck price is the same boxes bought one at a time (that style's first variant price x boxes), shown only when higher;
-  the saving is the difference, shown as a percentage ("Save 50%"). The photo is the bundle shot for that many boxes
-  (tcm-photo-nx-bundle-1..6). v8: the second line says boxes and plasters ("4 book boxes · 40 plasters"); data-boxes lets
+  the saving is the difference, shown in money ("Save $78", v10: the per-plaster price differs by pack, so the cards show
+  no price a day). The photo is the pack shot for that many boxes: tcm-photo-nx-pack-2, -5, -8 (v10: the paid boxes behind,
+  the free ones in front, marked FREE), else the bundle shot tcm-photo-nx-bundle-1..6. data-free feeds the gift meter.
+  v8: the second line says boxes and plasters ("4 book boxes · 40 plasters"); data-boxes lets
   tcm-page.js put the Welcome Kit chips on each card (the gifts from that many boxes, from the section's Gift blocks).
   pack_flag is the store's own: "Recommended" on the pack we suggest, "Most gifts" on the largest once the kit is live;
   never "best value" or "most popular" without the data.
@@ -934,6 +946,10 @@ SNIP_PACKS = """{%- comment -%}
     if img_n > 6
       assign img_n = 6
     endif
+    assign img_name = 'nx-bundle-' | append: img_n
+    if boxes == 2 or boxes == 5 or boxes == 8
+      assign img_name = 'nx-pack-' | append: boxes
+    endif
     assign pid = boxes | append: '-box'
     assign vtitle = variant.title
     if multi
@@ -961,17 +977,17 @@ SNIP_PACKS = """{%- comment -%}
     if plasters == 0
       assign plasters = boxes | times: 10
     endif
-    assign img = 'tcm-photo-nx-bundle-' | append: img_n
+    assign img = 'tcm-photo-' | append: img_name
   -%}
   <label class="pack{% if checked %} is-on{% endif %}" data-pack="{{ pid }}">
-    <input class="pack__radio" type="radio" name="{{ name }}" value="{{ pid }}" data-price="{{ price }}" data-title="{{ vtitle | escape }}" data-img="nx-bundle-{{ img_n }}" data-was="{{ was }}" data-save="{{ save }}" data-boxes="{{ boxes }}" data-variant="{{ variant.id }}"{% if checked %} checked{% endif %}{% unless variant.available %} disabled{% endunless %}>
+    <input class="pack__radio" type="radio" name="{{ name }}" value="{{ pid }}" data-price="{{ price }}" data-title="{{ vtitle | escape }}" data-img="{{ img_name }}" data-was="{{ was }}" data-save="{{ save }}" data-boxes="{{ boxes }}" data-free="{{ free }}" data-variant="{{ variant.id }}"{% if checked %} checked{% endif %}{% unless variant.available %} disabled{% endunless %}>
     {%- if flag != blank %}<span class="pack__flag">{{ flag | escape }}</span>{% endif %}
     <span class="pack__img"><img src="{{ img | append: '-240.webp' | asset_url }}" srcset="{{ img | append: '-240.webp' | asset_url }} 240w, {{ img | append: '-480.webp' | asset_url }} 480w" sizes="104px" alt="" width="240" height="240" {% if name == 'pack' %}fetchpriority="low"{% else %}loading="lazy"{% endif %} decoding="async">{% if free > 0 %}<span class="pack__free">+{{ free }} free</span>{% endif %}</span>
     {%- if deal != blank %}<span class="pack__deal">{{ deal | escape }}</span>{% endif %}
     <span class="pack__title">{{ vtitle | escape }} · {{ plasters }} plasters</span>
     <span class="pack__lines">{%- for line in lines -%}<span>{{ line | escape }}</span>{%- endfor -%}</span>
     <span class="pack__gifts"></span>
-    <span class="pack__foot"><span class="pack__price"><span class="pack__now">{{ price }}</span>{%- if was != blank -%}<s class="pack__was"><span class="pack__as">As single boxes </span>{{ was }}</s>{%- endif -%}</span><span class="pack__meta"><span class="pack__save"{% if pct == blank %} hidden{% endif %}>Save {{ pct }}</span><span class="pack__per">{% render 'tcm-per-day', variant: variant, boxes: boxes %} a day</span></span></span>
+    <span class="pack__foot"><span class="pack__price"><span class="pack__now">{{ price }}</span>{%- if was != blank -%}<s class="pack__was"><span class="pack__as">As single boxes </span>{{ was }}</s>{%- endif -%}</span><span class="pack__meta"><span class="pack__save"{% if save == blank %} hidden{% endif %}>Save {{ save }}</span></span></span>
   </label>
 {%- endfor -%}
 """
@@ -980,10 +996,11 @@ SNIP_PACKS = """{%- comment -%}
 GIFT_BLOCK = {'type': 'gift', 'name': 'Welcome Kit gift', 'settings': [
     {'type': 'text', 'id': 'name', 'label': 'Gift name', 'info': 'Empty: the gift is not shown.'},
     {'type': 'text', 'id': 'short', 'label': 'Short name (the chip on the pack cards)'},
-    {'type': 'text', 'id': 'value', 'label': 'Worth (struck price), for example $19 or $25+',
+    {'type': 'text', 'id': 'call', 'label': 'Name in a sentence', 'info': 'For example "the free ebook": "You unlocked the free ebook."'},
+    {'type': 'text', 'id': 'value', 'label': 'Worth (struck price), e.g. $19; empty: just Free',
      'info': 'The price Norolax really sells this gift at on its own (FTC 16 CFR 233). $25+ means worth at least $25.'},
     {'type': 'number', 'id': 'unlock', 'label': 'Free from this many book boxes', 'default': 2,
-     'info': 'The gift comes free with every pack of at least this many boxes (2, 4 or 6).'},
+     'info': 'The gift comes free with every pack of at least this many boxes (2, 5 or 8).'},
     {'type': 'image_picker', 'id': 'image', 'label': 'Photo of the gift (square)'},
     {'type': 'text', 'id': 'img_asset', 'label': 'Picture file without a photo (theme asset)', 'default': 'tcm-photo-gift-guide',
      'info': 'The theme picture used until a photo is chosen: name without -240.webp.'},
@@ -999,13 +1016,14 @@ def gift_blocks():
     for g in (B.cfg['offer'].get('kit') or {}).get('gifts', []):
         for w in (240, 480):
             asset_name(f"assets/web/photo/{g['image']}-{w}.webp")
-        out.append({'type': 'gift', 'settings': {'name': g['name'], 'short': g['short'], 'value': g['value'], 'unlock': int(g['unlock_boxes']),
+        out.append({'type': 'gift', 'settings': {'name': g['name'], 'short': g['short'], 'call': g.get('call') or g['name'], 'value': g.get('value') or '', 'unlock': int(g['unlock_boxes']),
                                                  'img_asset': 'tcm-photo-' + g['image'], 'alt': g['alt'], 'tag': 'Illustration'}})
     return out
 
 
 SNIP_GIFTS = """{%- comment -%}
-  The free Welcome Kit (step 5, v8): one tile per "Welcome Kit gift" block of the first-screen section, in block order.
+  The free gifts (step 5; v8 the Welcome Kit, v10 the ebook at 5 boxes and the Mystery gift at 8): one tile per gift block
+  of the first-screen section, in block order. tcm-page.js also builds the gift meter (one stop per pack card).
   Each gift: a photo picked in the theme editor (else the theme picture img_asset), name, short name (the chip on the
   pack cards), worth (the struck price: the price Norolax really sells it at, FTC 16 CFR 233; "$25+" = at least $25)
   and the box count from which it is free. tcm-page.js lights the tiles for the chosen pack, puts the chips on the cards,
@@ -1014,18 +1032,16 @@ SNIP_GIFTS = """{%- comment -%}
 {%- endcomment -%}
 {%- for block in section.blocks -%}
   {%- if block.type != 'gift' or block.settings.name == blank -%}{%- continue -%}{%- endif -%}
-  <li class="kit__g" data-unlock="{{ block.settings.unlock | default: 2 }}" data-short="{{ block.settings.short | default: block.settings.name | escape }}" {{ block.shopify_attributes }}>
+  <li class="kit__g" data-unlock="{{ block.settings.unlock | default: 2 }}" data-short="{{ block.settings.short | default: block.settings.name | escape }}" data-call="{{ block.settings.call | default: block.settings.name | escape }}" {{ block.shopify_attributes }}>
     <span class="kit__ph">
       {%- if block.settings.image -%}
-        <img src="{{ block.settings.image | image_url: width: 480 }}" srcset="{{ block.settings.image | image_url: width: 240 }} 240w, {{ block.settings.image | image_url: width: 480 }} 480w" sizes="(min-width: 768px) 120px, 22vw" alt="{{ block.settings.alt | default: block.settings.name | escape }}" width="240" height="240" loading="lazy" decoding="async">
+        <img src="{{ block.settings.image | image_url: width: 480 }}" srcset="{{ block.settings.image | image_url: width: 240 }} 240w, {{ block.settings.image | image_url: width: 480 }} 480w" sizes="(min-width: 768px) 120px, 30vw" alt="{{ block.settings.alt | default: block.settings.name | escape }}" width="240" height="240" loading="lazy" decoding="async">
       {%- else -%}
-        <img src="{{ block.settings.img_asset | append: '-240.webp' | asset_url }}" srcset="{{ block.settings.img_asset | append: '-240.webp' | asset_url }} 240w, {{ block.settings.img_asset | append: '-480.webp' | asset_url }} 480w" sizes="(min-width: 768px) 120px, 22vw" alt="{{ block.settings.alt | default: block.settings.name | escape }}" width="240" height="240" loading="lazy" decoding="async">
+        <img src="{{ block.settings.img_asset | append: '-240.webp' | asset_url }}" srcset="{{ block.settings.img_asset | append: '-240.webp' | asset_url }} 240w, {{ block.settings.img_asset | append: '-480.webp' | asset_url }} 480w" sizes="(min-width: 768px) 120px, 30vw" alt="{{ block.settings.alt | default: block.settings.name | escape }}" width="240" height="240" loading="lazy" decoding="async">
       {%- endif -%}
       {%- if block.settings.tag != blank %}<span class="kit__tag">{{ block.settings.tag | escape }}</span>{% endif -%}
     </span>
-    <span class="kit__name">{{ block.settings.name | escape }}</span>
-    <span class="kit__val"><s>{{ block.settings.value | escape }}</s> <b>Free</b></span>
-    <span class="kit__lock"></span>
+    <span class="kit__txt"><span class="kit__name">{{ block.settings.name | escape }}</span> <span class="kit__val">{% if block.settings.value != blank %}<s>{{ block.settings.value | escape }}</s> {% endif %}<b>Free</b></span> <span class="kit__lock"></span></span>
   </li>
 {%- endfor -%}
 """
@@ -1218,6 +1234,11 @@ def layout(fonts, hero_preload):
 <link rel="icon" href="{{ 'tcm-logo-favicon.ico' | asset_url }}">
 <link rel="apple-touch-icon" href="{{ 'tcm-logo-norolax-seal-180.png' | asset_url }}">
 """ + hero_preload + fonts + """<link rel="stylesheet" href="{{ 'tcm-page.css' | asset_url }}">
+{%- comment %} v10: the SAMPLE-only styles (site/samples.css), on an unpublished or development theme only: the live theme
+never downloads them, as it never renders the SAMPLE parts (tcm_preview). {% endcomment %}
+{%- if theme.role == 'unpublished' or theme.role == 'development' %}
+<link rel="stylesheet" href="{{ 'tcm-preview.css' | asset_url }}">
+{%- endif %}
 <script>
   document.documentElement.classList.add('js');
   window.NX_SHOPIFY = {
@@ -1324,6 +1345,8 @@ def main():
                      imp.sub('', open(os.path.join(ROOT, 'design', 'components.css')).read()), open(os.path.join(ROOT, 'site', 'page.css')).read(),
                      '/* Shopify: sections are wrapped in div.tcm-section; keep the page flow identical to the prototype */\n.tcm-section { display: contents; }\n'])
     open(os.path.join(OUT, 'assets', 'tcm-page.css'), 'w').write(css)
+    # v10: SAMPLE-only styles apart (the layout links them on a preview theme only)
+    shutil.copy(os.path.join(ROOT, 'site', 'samples.css'), os.path.join(OUT, 'assets', 'tcm-preview.css'))
     shutil.copy(os.path.join(ROOT, 'site', 'page.js'), os.path.join(OUT, 'assets', 'tcm-page.js'))
     faces = json.load(open(os.path.join(ROOT, 'assets', 'fonts', 'fonts.json')))['faces']
     pre = []
@@ -1340,6 +1363,9 @@ def main():
     for nb in range(1, 7):
         for w in (240, 480, 800, 1200):
             asset_name(f'assets/web/photo/nx-bundle-{nb}-{w}.webp')
+    for nb in (2, 5, 8):                                               # v10: the pack shots (paid behind, free in front)
+        for w in (240, 480, 800, 1200):
+            asset_name(f'assets/web/photo/nx-pack-{nb}-{w}.webp')
     # copy every referenced asset
     for path, name in sorted(report['assets']):
         src = os.path.join(ROOT, path)

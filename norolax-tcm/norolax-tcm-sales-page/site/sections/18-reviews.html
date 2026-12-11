@@ -1,7 +1,7 @@
 <!-- 18 · Customer reviews with images. REAL ONLY: the build skips this file while toggles.reviews_wall is false.
      v8 (10 Dec 2026, Zed: "reviews with big images and stars, realistic, as samples"): in the review builds (toggles.sample)
      and on the unpublished Shopify preview theme only, a review wall in our own brand: a rating summary, filters, eight
-     big photo reviews and four text reviews. Every one is a SAMPLE written for the layout, every photo an AI stand-in
+     big photo reviews and four text reviews, with a strip of customer photos (v10; the video reviews moved to step 8). Every one is a SAMPLE written for the layout, every photo an AI stand-in
      stamped SAMPLE in its pixels; none is a customer and none is ever published. The real wall comes from the review app
      (docs/15), verified buyers only, at every star level. Never copied from another listing or another platform. -->
 <section class="band reviews" data-section="18-reviews" id="reviews">
@@ -28,6 +28,15 @@
         <li><span>3 stars</span><i style="--w: 3%"></i><b>39</b></li>
         <li><span>2 stars</span><i style="--w: 1%"></i><b>14</b></li>
         <li><span>1 star</span><i style="--w: 1%"></i><b>12</b></li>
+        </ul>
+      </div>
+      <div class="rvw__pics">
+        <p class="rvw__pics-h"><b>Customer photos</b> <span>From verified buyers</span></p>
+        <ul class="rvw__pics-list" role="list">
+          <li><figure class="rvw__pic"><img src="assets/web/photo/sample-rvp-1-480.webp" srcset="assets/web/photo/sample-rvp-1-240.webp 240w, assets/web/photo/sample-rvp-1-480.webp 480w, assets/web/photo/sample-rvp-1-800.webp 800w" sizes="(min-width: 1024px) 200px, (min-width: 768px) 20vw, 42vw" alt="Sample photo, an AI stand-in for a real customer's photo: an open Norolax box on a kitchen counter, two plasters laid out beside it" width="480" height="480" loading="lazy" decoding="async"><span class="ph__tag ph__tag--sample">Sample</span></figure></li>
+          <li><figure class="rvw__pic"><img src="assets/web/photo/sample-rvp-2-480.webp" srcset="assets/web/photo/sample-rvp-2-240.webp 240w, assets/web/photo/sample-rvp-2-480.webp 480w, assets/web/photo/sample-rvp-2-800.webp 800w" sizes="(min-width: 1024px) 200px, (min-width: 768px) 20vw, 42vw" alt="Sample photo, an AI stand-in for a real customer's photo: a mirror selfie of a man from behind, the plaster across his lower back" width="480" height="480" loading="lazy" decoding="async"><span class="ph__tag ph__tag--sample">Sample</span></figure></li>
+          <li><figure class="rvw__pic"><img src="assets/web/photo/sample-rvp-3-480.webp" srcset="assets/web/photo/sample-rvp-3-240.webp 240w, assets/web/photo/sample-rvp-3-480.webp 480w, assets/web/photo/sample-rvp-3-800.webp 800w" sizes="(min-width: 1024px) 200px, (min-width: 768px) 20vw, 42vw" alt="Sample photo, an AI stand-in for a real customer's photo: a woman tying her running shoe in her hallway, the plaster on her lower back" width="480" height="480" loading="lazy" decoding="async"><span class="ph__tag ph__tag--sample">Sample</span></figure></li>
+          <li><figure class="rvw__pic"><img src="assets/web/photo/sample-rvp-4-480.webp" srcset="assets/web/photo/sample-rvp-4-240.webp 240w, assets/web/photo/sample-rvp-4-480.webp 480w, assets/web/photo/sample-rvp-4-800.webp 800w" sizes="(min-width: 1024px) 200px, (min-width: 768px) 20vw, 42vw" alt="Sample photo, an AI stand-in for a real customer's photo: a woman's hands peeling the liner off one plaster over a kitchen table" width="480" height="480" loading="lazy" decoding="async"><span class="ph__tag ph__tag--sample">Sample</span></figure></li>
         </ul>
       </div>
       <div class="rvw__tools">
@@ -162,35 +171,6 @@
       </ul>
       <p class="rvw__empty" hidden>No sample review matches this filter.</p>
       <p class="revs__note">Sample layout: realistic stand-ins written for the design, with AI stand-in photos stamped SAMPLE. None is a customer and none is ever published. On the store this wall fills with real, verified reviews from the review app, at every star level, with the buyers' own photos.</p>
-    </div></template>
-    <template data-toggle="sample"><div class="vids">
-      <h3 class="h3 vids__h">In their own words, on video</h3>
-      <ul class="vids__list" role="list">
-        <li class="vid"><span class="rev__stamp" aria-hidden="true">Sample</span>
-          <div class="vid__frame" role="img" aria-label="Sample video slot: a verified buyer's own video goes here"><span class="vid__play" aria-hidden="true"></span><span class="mono vid__len">0:45</span></div>
-          <div class="vid__body">
-            <p class="vid__t">My first full night in months, and where I put it</p>
-            <p class="rev__by"><span class="rev__name">Carol T.</span> <span class="rev__where">61 · Tucson, Arizona</span></p>
-            <p class="rev__meta"><span class="rev__ver">Verified buyer · filmed with written consent</span> <span>Lower back plaster</span></p>
-          </div>
-        </li>
-        <li class="vid"><span class="rev__stamp" aria-hidden="true">Sample</span>
-          <div class="vid__frame" role="img" aria-label="Sample video slot: a verified buyer's own video goes here"><span class="vid__play" aria-hidden="true"></span><span class="mono vid__len">1:10</span></div>
-          <div class="vid__body">
-            <p class="vid__t">What I tried before, and why this one is different</p>
-            <p class="rev__by"><span class="rev__name">Mike R.</span> <span class="rev__where">54 · Erie, Pennsylvania</span></p>
-            <p class="rev__meta"><span class="rev__ver">Verified buyer · filmed with written consent</span> <span>Lower back plaster</span></p>
-          </div>
-        </li>
-        <li class="vid"><span class="rev__stamp" aria-hidden="true">Sample</span>
-          <div class="vid__frame" role="img" aria-label="Sample video slot: a verified buyer's own video goes here"><span class="vid__play" aria-hidden="true"></span><span class="mono vid__len">0:50</span></div>
-          <div class="vid__body">
-            <p class="vid__t">A week of wearing it under my uniform</p>
-            <p class="rev__by"><span class="rev__name">Denise W.</span> <span class="rev__where">47 · Columbus, Ohio</span></p>
-            <p class="rev__meta"><span class="rev__ver">Verified buyer · filmed with written consent</span> <span>Neck or knee plaster</span></p>
-          </div>
-        </li>
-      </ul>
     </div></template>
     <ul class="revs" id="reviews-list">
       <!-- Real reviews only, rendered by the review app (Judge.me, Okendo) or from a verified export. Never sample text. -->

@@ -1,0 +1,12 @@
+{
+  "layout": "tcm-story",
+  "sections": {
+    "story": {
+      "type": "tcm-story",
+      "settings": {}
+    }
+  },
+  "order": [
+    "story"
+  ]
+}

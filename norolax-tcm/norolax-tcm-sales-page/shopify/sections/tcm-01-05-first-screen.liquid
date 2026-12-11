@@ -118,16 +118,17 @@
           {%- render 'tcm-packs', product: product, name: tcm_pack_name, default_variant: tcm_dv -%}
           </div>
 </fieldset>
-        {% if section.settings.show_welcome_kit or tcm_preview %}<div aria-labelledby="kit-5-h" class="kit" id="kit-5" role="group">
-<p class="kit__h" id="kit-5-h">{{ section.settings.t_ea0735a }}</p>
+        {% if section.settings.show_welcome_kit or tcm_preview %}<div aria-labelledby="kit-5-h" class="kit" id="kit-5" role="group" style="--gifts:2">
+<p class="kit__h" id="kit-5-h">{{ section.settings.t_ec782f0 }}</p>
+<ol aria-hidden="true" class="kit__meter" style="--fill:0;--stops:3"></ol>
 <ul class="kit__row">{%- render 'tcm-gifts', section: section -%}</ul>
-<p aria-live="polite" class="kit__sum" data-kit-sum="">{{ section.settings.t_059c608 }}</p>
+<p aria-live="polite" class="kit__sum" data-kit-sum=""></p>
 </div>{% endif %}
         <button class="mf-btn buy__atc" data-cta="primary" id="atc" type="submit">{{ section.settings.t_0fa3085 }} <span data-bind="price">{{ tcm_dv.price | money_without_trailing_zeros }}</span></button>
 <p aria-live="polite" class="buy__note" id="buy-note" role="status"></p>
 <ul class="buy__checks">
-          {% if section.settings.show_welcome_kit or tcm_preview %}<li data-kit-check="">{{ section.settings.t_5d730b7 }}</li>{% endif %}
-          {% if tcm_free_line != blank %}<li data-pct-row=""><span><b>{{ section.settings.t_efc007a }} <span data-bind="pct">{{ tcm_dv_pct }}</span></b> {{ section.settings.t_2f3799c }}</span></li>{% endif %}
+          {% if section.settings.show_welcome_kit or tcm_preview %}<li data-kit-check="">{{ section.settings.t_9195a6b }}</li>{% endif %}
+          {% if tcm_free_line != blank %}<li data-pct-row=""><span><b>{{ section.settings.t_f0f1743 }} <span data-bind="save">{{ tcm_dv_save }}</span></b> {{ section.settings.t_2f3799c }}</span></li>{% endif %}
           <li>{{ section.settings.t_96ecbb8 }}</li>
 <li>{{ section.settings.t_caff5a9 }}</li>
 </ul>
@@ -210,7 +211,7 @@
    "type": "textarea",
    "id": "gallery_alt_5",
    "label": "Alt text: slide, the story behind it",
-   "default": "THE STORY BEHIND IT · 古方新制 The old way, made new. An apprentice learned at the master's side: which root, which bark, how much, how long on the fire. The formula, kept whole, in a modern plaster made in Qiandongnan. Ancestral ingredients. Modern medicine.",
+   "default": "THE STORY BEHIND IT · 古方新制 The old way, made new. Simmered into a black paste and spread on cloth. Warmed over a fire before every use. The formula, kept whole, in a modern plaster made in Qiandongnan. Ancestral ingredients. Modern medicine.",
    "info": "Every word on the slide, so nothing is in the picture only. The slide itself is made by npm run slides."
   },
   {
@@ -224,7 +225,7 @@
    "type": "textarea",
    "id": "gallery_alt_7",
    "label": "Alt text: slide, the offer",
-   "default": "THE WELCOME OFFER Why buy one box when the second is free? Buy 1, Get 1 Free 2 book boxes, 20 plasters $39 as single boxes $78 Buy 2, Get 2 Free 4 book boxes, 40 plasters $78 as single boxes $156 Buy 3, Get 3 Free 6 book boxes, 60 plasters $117 as single boxes $234 Free US shipping on every offer The 90-Night Promise",
+   "default": "THE WELCOME OFFER Why buy one box when the second is free? Buy 1, Get 1 Free 2 book boxes, 20 plasters $39 as single boxes $78 Buy 3, Get 2 Free 5 book boxes, 50 plasters $117 as single boxes $195 Buy 5, Get 3 Free 8 book boxes, 80 plasters $195 as single boxes $312 Free US shipping on every offer The 90-Night Promise",
    "info": "Every word on the slide. Its prices are in the picture: it shows only while the product sells these packs at these prices (metafields norolax.boxes, norolax.deal). New prices: npm run slides."
   },
   {
@@ -360,15 +361,9 @@
   },
   {
    "type": "html",
-   "id": "t_ea0735a",
-   "label": "YOUR FREE WELCOME KIT Worth up to",
-   "default": "<span class=\"mono kit__k\">YOUR FREE WELCOME KIT</span> <span class=\"kit__worth\">Worth up to <b data-kit-worth=\"\"></b></span>"
-  },
-  {
-   "type": "text",
-   "id": "t_059c608",
-   "label": "With this offer:",
-   "default": "With this offer:"
+   "id": "t_ec782f0",
+   "label": "UNLOCK YOUR FREE GIFTS",
+   "default": "<span class=\"mono kit__k\">UNLOCK YOUR FREE GIFTS</span>"
   },
   {
    "type": "text",
@@ -378,15 +373,15 @@
   },
   {
    "type": "html",
-   "id": "t_5d730b7",
-   "label": "Free Welcome Kit:",
-   "default": "<span><b>Free Welcome Kit:</b> <span data-kit-now=\"\"></span></span>"
+   "id": "t_9195a6b",
+   "label": "Free gifts:",
+   "default": "<span><b>Free gifts:</b> <span data-kit-now=\"\"></span></span>"
   },
   {
    "type": "text",
-   "id": "t_efc007a",
-   "label": "Save",
-   "default": "Save"
+   "id": "t_f0f1743",
+   "label": "You save",
+   "default": "You save"
   },
   {
    "type": "text",
@@ -467,8 +462,14 @@
     },
     {
      "type": "text",
+     "id": "call",
+     "label": "Name in a sentence",
+     "info": "For example \"the free ebook\": \"You unlocked the free ebook.\""
+    },
+    {
+     "type": "text",
      "id": "value",
-     "label": "Worth (struck price), for example $19 or $25+",
+     "label": "Worth (struck price), e.g. $19; empty: just Free",
      "info": "The price Norolax really sells this gift at on its own (FTC 16 CFR 233). $25+ means worth at least $25."
     },
     {
@@ -476,7 +477,7 @@
      "id": "unlock",
      "label": "Free from this many book boxes",
      "default": 2,
-     "info": "The gift comes free with every pack of at least this many boxes (2, 4 or 6)."
+     "info": "The gift comes free with every pack of at least this many boxes (2, 5 or 8)."
     },
     {
      "type": "image_picker",

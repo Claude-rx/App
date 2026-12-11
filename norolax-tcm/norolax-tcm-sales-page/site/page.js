@@ -101,8 +101,8 @@
         if (!card) return;
         text(card, '.pack__now', p.price);
         text(card, '.pack__per', p.per);
-        var save = card.querySelector('.pack__save'), pc = pctOf(p.was, p.price);
-        if (save) { save.hidden = !pc; if (pc) save.textContent = 'Save ' + pc; }
+        var save = card.querySelector('.pack__save');               // v10: the saving in dollars ("Save $78")
+        if (save) { save.hidden = !p.save; if (p.save) save.textContent = 'Save ' + p.save; }
         var was = card.querySelector('.pack__was');
         if (p.was && !was && wasTemplate) {
           was = wasTemplate.cloneNode(true);
@@ -128,11 +128,13 @@
     r.addEventListener('change', function () { if (r.checked) setStyle(r.value, r); });
   });
 
-  /* ==== v8 OFFER ==== the free Welcome Kit (step 5) follows the pack: a gift lights up once the pack holds its box count
-     (data-unlock on the tile, "With 6 boxes" while locked), every card lists the gifts it brings, and the check under the
-     button and the step 16 value stack add up what this pack gets. The kit is on the page only in sample builds, or once
-     its gifts and their values are real (toggles.welcome_kit; on Shopify the section switch or the preview theme), so
-     without it none of this shows. Values are read from the tiles' struck prices ("$25+" = worth at least $25). */
+  /* ==== v10 OFFER ==== the free gifts (step 5) follow the pack: a gift unlocks once the pack holds its box count
+     (data-unlock on the tile; "Unlocks at 8 boxes" while locked), a meter fills stop by stop as the pack grows (2, 5,
+     8 boxes: what each stop brings), the line under it says what this pack unlocked and what the next one adds, every
+     card lists the gifts it brings, and the check under the button and the step 16 value stack name them. The gifts
+     are on the page only in sample builds, or once they are real (toggles.welcome_kit; on Shopify the section switch or
+     the preview theme). A gift with a "worth" value (struck price on its tile, "$25+" = at least $25) adds to the
+     stack's total; without one it just says Free. Same words as tools/build_sections.py (kit_line). */
   function num(s) { var n = parseFloat(String(s || '').replace(/[^\d.]/g, '')); return isNaN(n) ? 0 : n; }
   function money(like, v) {          // the symbol of the shop's own prices: "$78" and 72 give "$72"
     var pre = (String(like || '').match(/^[^\d]*/) || [''])[0] || '$';
@@ -142,24 +144,52 @@
     var w = num(was), p = num(price);
     return w > p && p > 0 ? Math.round((w - p) * 100 / w) + '%' : '';
   }
+  function andList(xs) { return xs.length < 2 ? (xs[0] || '') : xs.slice(0, -1).join(', ') + ' and ' + xs[xs.length - 1]; }
   var kit = $('#kit-5');
   var gifts = kit ? $$('.kit__g', kit).map(function (g) {
     var v = $('.kit__val s', g), t = v ? v.textContent.trim() : '', nm = $('.kit__name', g);
     var name = nm ? nm.textContent.trim() : '';
     return { el: g, unlock: parseInt(g.getAttribute('data-unlock'), 10) || 0, name: name, short: g.getAttribute('data-short') || name,
-      value: num(t), plus: t.indexOf('+') > -1, text: t };
-  }) : [];
+      call: g.getAttribute('data-call') || name, value: num(t), plus: t.indexOf('+') > -1, text: t };
+  }).sort(function (a, b) { return a.unlock - b.unlock; }) : [];
   function giftsFor(boxes) { return gifts.filter(function (g) { return boxes >= g.unlock; }); }
-  function worth(list, like) {
-    return money(like, list.reduce(function (a, g) { return a + g.value; }, 0)) + (list.some(function (g) { return g.plus; }) ? '+' : '');
+  function kitLine(boxes) {
+    var mine = giftsFor(boxes).map(function (g) { return g.call; });
+    var next = gifts.filter(function (g) { return boxes < g.unlock; })[0];
+    if (!gifts.length) return '';
+    if (!mine.length) return 'Choose ' + next.unlock + ' boxes to unlock ' + next.call + '.';
+    if (next) return 'You unlocked ' + andList(mine) + '. Choose ' + next.unlock + ' boxes to add ' + next.call + '.';
+    return 'You unlocked ' + andList(mine) + '.';
   }
+  var packStops = radios.filter(function (r) { return r.name === 'pack'; }).map(function (r) {
+    return { boxes: parseInt(r.dataset.boxes, 10) || 0, free: parseInt(r.dataset.free, 10) || 0 };
+  });
+  var meter = kit && $('.kit__meter', kit);
   if (gifts.length) {
     kit.classList.add('is-live');                                   // locked tiles grey out only once the script runs
+    kit.style.setProperty('--gifts', gifts.length);
+    if (meter && packStops.length) {                                // one stop per pack (Shopify: from the variants)
+      meter.textContent = '';
+      packStops.forEach(function (p) {
+        var k = giftsFor(p.boxes).length, li = document.createElement('li'), dot = document.createElement('span'),
+          at = document.createElement('b'), get = document.createElement('span');
+        li.className = 'kit__stop';
+        li.setAttribute('data-at', p.boxes);
+        dot.className = 'kit__dot';
+        at.className = 'kit__at';
+        at.textContent = p.boxes + ' boxes';
+        get.className = 'kit__get';
+        get.textContent = (p.free ? p.free + ' free' : 'no box free') + (k ? ' + ' + k + ' gift' + (k > 1 ? 's' : '') : '');
+        li.appendChild(dot); li.appendChild(at); li.appendChild(get);
+        meter.appendChild(li);
+      });
+    }
     radios.forEach(function (r) {                                   // the gift chips on each card
       var card = r.closest('.pack'), box = card && card.querySelector('.pack__gifts');
       var mine = giftsFor(parseInt(r.dataset.boxes, 10) || 0);
-      if (!box || !mine.length) return;
+      if (!box) return;
       box.textContent = '';
+      if (!mine.length) return;
       var lead = document.createElement('span');
       lead.className = 'vh';
       lead.textContent = 'Free gifts: ';
@@ -171,21 +201,31 @@
         box.appendChild(c);
       });
     });
-    $$('[data-kit-worth]').forEach(function (el) { el.textContent = worth(gifts, radios[0] && radios[0].dataset.price).replace(/\+$/, ''); });
+    var all = gifts.filter(function (g) { return g.value; });
+    $$('[data-kit-worth]').forEach(function (el) {
+      el.textContent = money(radios[0] && radios[0].dataset.price, all.reduce(function (a, g) { return a + g.value; }, 0));
+    });
   }
   var stack = $('[data-stack]');
-  var minUnlock = gifts.reduce(function (a, g) { return Math.min(a, g.unlock); }, Infinity);
   function offerFollow(cur) {
     var mine = giftsFor(cur.boxes);
     gifts.forEach(function (g) {
       var on = cur.boxes >= g.unlock, lock = $('.kit__lock', g.el);
       g.el.classList.toggle('is-on', on);
-      if (lock) lock.textContent = on ? '' : 'With ' + g.unlock + ' boxes';
+      if (lock) lock.textContent = on ? '' : 'Unlocks at ' + g.unlock + ' boxes';
     });
-    var now = mine.length ? mine.length + ' free gift' + (mine.length > 1 ? 's' : '') + ' worth ' + worth(mine, cur.price) : '';
-    $$('[data-kit-sum]').forEach(function (el) {
-      el.textContent = now ? 'With this offer: ' + now : 'Choose ' + minUnlock + ' boxes or more for the free gifts';
-    });
+    if (meter) {
+      var stops = $$('.kit__stop', meter), at = 0;
+      stops.forEach(function (li, i) {
+        var on = (parseInt(li.getAttribute('data-at'), 10) || 0) <= cur.boxes;
+        li.classList.toggle('is-on', on);
+        if (on) at = i;
+      });
+      meter.style.setProperty('--stops', stops.length || 1);
+      meter.style.setProperty('--fill', stops.length > 1 ? +(at / (stops.length - 1)).toFixed(3) : 1);
+    }
+    var now = andList(mine.map(function (g) { return g.call; }));
+    $$('[data-kit-sum]').forEach(function (el) { el.textContent = kitLine(cur.boxes); });
     $$('[data-kit-now]').forEach(function (el) { el.textContent = now; });
     $$('[data-kit-check]').forEach(function (el) { el.hidden = !now; });
     $$('[data-bind="pct"]').forEach(function (el) { el.textContent = cur.pct; });
@@ -194,13 +234,14 @@
       $$('.stack-v__gift', stack).forEach(function (li) { li.parentNode.removeChild(li); });
       var after = stack.firstElementChild;
       mine.forEach(function (g) {
-        var li = document.createElement('li'), t = document.createElement('span'), b = document.createElement('b'), v = document.createElement('s');
+        var li = document.createElement('li'), t = document.createElement('span'), b = document.createElement('b'),
+          v = document.createElement(g.text ? 's' : 'b');
         li.className = 'stack-v__gift';
         t.appendChild(document.createTextNode('Free gift: '));
         b.textContent = g.name;
         t.appendChild(b);
         v.className = 'stack-v__v';
-        v.textContent = g.text;
+        v.textContent = g.text || 'Free';
         li.appendChild(t);
         li.appendChild(document.createTextNode(' '));   // read as "... Guide $19", not "Guide$19"
         li.appendChild(v);
@@ -224,6 +265,80 @@
   if (start) select(start.id);
   var startStyle = currentStyle();          // also corrects a style the browser restored on reload
   if (startStyle && shopStyles.length) setStyle(startStyle.id);
+
+  /* ==== v10 BEFORE / AFTER ==== step 11: on phones each pair is one big frame. A tap on Before / After shows that half;
+     while a frame is on screen it flips on its own every 2.8 s (never with reduced motion, and not after a tap). From
+     768 px both halves are side by side and nothing flips. */
+  $$('[data-bax]').forEach(function (c) {
+    var btns = $$('.bax__btn', c), timer = null, held = false, wide = window.matchMedia('(min-width: 768px)');
+    function show(v) {
+      c.classList.toggle('is-after', v === 'a');
+      btns.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-v') === v ? 'true' : 'false'); });
+    }
+    function stop() { clearInterval(timer); timer = null; }
+    function play() {
+      if (reduce || held || timer || wide.matches) return;
+      timer = setInterval(function () { show(c.classList.contains('is-after') ? 'b' : 'a'); }, 2800);
+    }
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () { held = true; stop(); show(b.getAttribute('data-v')); });
+    });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) play(); else stop(); });
+      }, { threshold: 0.6 }).observe(c);
+    }
+  });
+
+  /* ==== v10 ROOT PROBLEM LOOP ==== act 1: the four drawings play in turn while the loop is on screen (a step every
+     3.4 s), the matching step lights, a bar runs under the picture. A tap on a step shows its picture and holds it for
+     8 s. Reduced motion: no autoplay; the steps still switch the picture. */
+  $$('[data-cycle]').forEach(function (c) {
+    var frames = $$('.cycle__f', c), btns = $$('.cycle__btn', c), bar = $('.cycle__bar', c);
+    var i = 0, timer = null, hold = null, seen = false, DUR = 3400;
+    if (frames.length < 2) return;
+    c.style.setProperty('--cycle-dur', DUR / 1000 + 's');
+    function runBar() {
+      if (!bar) return;
+      bar.classList.toggle('is-run', false);
+      void bar.offsetWidth;                                         // restart the bar's animation
+      if (timer) bar.classList.toggle('is-run', true);
+    }
+    function show(n) {
+      i = n;
+      frames.forEach(function (f, k) { f.classList.toggle('is-on', k === n); });
+      btns.forEach(function (b, k) {
+        b.setAttribute('aria-pressed', k === n ? 'true' : 'false');
+        b.parentNode.classList.toggle('is-on', k === n);
+      });
+      runBar();
+    }
+    function play() {
+      if (reduce || timer || !seen) return;
+      timer = setInterval(function () { show((i + 1) % frames.length); }, DUR);
+      c.classList.toggle('is-playing', true);
+      runBar();
+    }
+    function stop() {
+      clearInterval(timer);
+      timer = null;
+      c.classList.toggle('is-playing', false);
+      runBar();
+    }
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        stop();
+        show(parseInt(b.getAttribute('data-i'), 10) || 0);
+        clearTimeout(hold);
+        hold = setTimeout(play, 8000);
+      });
+    });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) {
+        es.forEach(function (e) { seen = e.isIntersecting; if (seen) play(); else stop(); });
+      }, { threshold: 0.35 }).observe(c);
+    }
+  });
 
   /* ---------- 2 · add to cart ---------- */
   if (form) {
@@ -397,7 +512,7 @@
         b.addEventListener('click', function () {
           if (!dv) buildViewer();
           dvFrom = b;
-          var doc = b.closest('.doc'), im = $('img', b), tag = $('.ph__tag', b);
+          var doc = b.closest('.doc'), im = $('img', b), tag = $('.ph__tag', b) || (doc && $('.doc__stamp', doc));
           dvImg.src = b.getAttribute('data-src') || (im && (im.currentSrc || im.src)) || '';
           dvImg.alt = im ? im.alt : '';
           dvTag.textContent = tag ? tag.textContent : '';
@@ -416,6 +531,32 @@
         });
       });
     }
+
+    /* 8 · video reviews (v10): a muted clip plays while half of it is on screen and pauses when it leaves; the button plays
+       or pauses it (a pause by hand sticks). Never plays by itself for reduced motion. preload="none": nothing loads before. */
+    $$('.vid').forEach(function (card) {
+      var v = $('.vid__v', card), btn = $('.vid__play', card);
+      if (!v || !btn) return;
+      var set = function () {
+        var on = !v.paused;
+        card.classList.toggle('is-playing', on);
+        btn.setAttribute('aria-label', (on ? 'Pause' : 'Play') + ' the sample video');
+      };
+      var play = function () { var r = v.play(); if (r && r.catch) r.catch(function () {}); };
+      v.addEventListener('play', set);
+      v.addEventListener('pause', set);
+      btn.addEventListener('click', function () {
+        if (v.paused) { card.removeAttribute('data-held'); play(); } else { card.setAttribute('data-held', ''); v.pause(); }
+      });
+      if (!reduce && 'IntersectionObserver' in window) {
+        new IntersectionObserver(function (es) {
+          es.forEach(function (en) {
+            if (en.isIntersecting && !card.hasAttribute('data-held')) play();
+            else if (!en.isIntersecting && !v.paused) v.pause();
+          });
+        }, { threshold: 0.5 }).observe(card);
+      }
+    });
 
     /* 18 · review filters: All, With photos, 5 stars, and the plaster style. Hides the cards that do not match and says
        how many are shown (live region). Stars are read from the aria-label, the style from the card's own text. */

@@ -25,7 +25,7 @@ a visible "As single boxes" before the struck price; a stock-up reason in step 1
 ## Global (announcement bar, header, footer, sticky bar)
 
 Skip to content
-Announcement bar: [shown only when toggle `free_boxes` is on (now off): **The Welcome Offer**{first_deal} [shown only when toggle `welcome_kit` is on (now off): + a free Welcome Kit] · {shipping_line}] [shown while toggle `free_boxes` is off (now off, so this is the live version): {shipping_line} · {guarantee_name} · Nothing to swallow]
+Announcement bar: [shown only when toggle `free_boxes` is on (now off): **The Welcome Offer**{first_deal} [shown only when toggle `welcome_kit` is on (now off): + free gifts] · {shipping_line}] [shown while toggle `free_boxes` is off (now off, so this is the live version): {shipping_line} · {guarantee_name} · Nothing to swallow]
 Image alt: Norolax · Traditional Chinese Medicine
 Nav: The secret · Ingredients · How to wear it · Questions
 
@@ -57,13 +57,13 @@ Image chip (mono): PEEL · PRESS · WEAR UP TO 24 HOURS
 - Thumbnail: Slide: the plaster, explained · main image alt: THE PLASTER One thick herbal layer, worn right on the ache. Eleven Miao botanicals, kept whole. Cool first, then a gentle warmth. 17 × 25 cm, the whole lower back. Worn up to 24 hours, day and night.
 - Thumbnail: Slide: the 24-hour herb layer · main image alt: THE 24-HOUR HERB LAYER Wear it all day. Sleep in it. On the spot, not through your stomach. Up to 24 hours, day and night. 17 × 25 cm, the whole lower back. All eleven botanicals, printed on the box. The 90-Night Promise: judge it on your own back for 90 nights, or your money back.
 - Thumbnail: Slide: the history of Miao medicine · main image alt: THE HISTORY · 苗医 Older than any pill in your cabinet. Miao medicine is believed to reach back at least 3,000 years. 外治 Aches treated from the outside, right on the spot. 祖传 Never written down. Handed down, master to apprentice. 2008 Miao bone-injury medicine from Leishan County joins China's national heritage list.
-- Thumbnail: Slide: the story behind it · main image alt: THE STORY BEHIND IT · 古方新制 The old way, made new. An apprentice learned at the master's side: which root, which bark, how much, how long on the fire. The formula, kept whole, in a modern plaster made in Qiandongnan. Ancestral ingredients. Modern medicine.
+- Thumbnail: Slide: the story behind it · main image alt: THE STORY BEHIND IT · 古方新制 The old way, made new. Simmered into a black paste and spread on cloth. Warmed over a fire before every use. The formula, kept whole, in a modern plaster made in Qiandongnan. Ancestral ingredients. Modern medicine.
 - Thumbnail: Slide: compared with pills, heating pads and drugstore patches · main image alt: WHY OTHER SOLUTIONS FALL SHORT Relief you wear, not swallow. Nothing to swallow: Norolax yes; pills no; heating pad yes; drugstore patch yes. No power or reheating: Norolax yes; pills yes; heating pad no; drugstore patch yes. Wear it while you move: Norolax yes, up to 24 hours; pills not applicable; heating pad no; drugstore patch varies. Covers the whole lower back: Norolax yes, 17 × 25 cm; pills not applicable; heating pad varies; drugstore patch often smaller. A tradition behind it: Norolax yes, Miao medicine; pills no; heating pad no; drugstore patch no.
 
 > *shown only when toggle `sample` is on (now off):*
 > - Thumbnail: Sample slide: the reviews layout · main image alt: SAMPLE REVIEWS · 口碑 Their mornings, in their own words. 4.8 4.8 out of 5 · Based on 1,284 reviews · Verified buyers only Sample photo · replace I knelt in my garden again The cool came first, then a slow warmth, and I slept straight through. By the third box I was on my knees pulling carrots, laughing about it. Linda M., 58 · Dayton, Ohio · Verified buyer Sample layout: realistic stand-ins, never published. On the store, real verified reviews only, from the review app.
 
-- Thumbnail: Slide: the offer · main image alt: THE WELCOME OFFER Why buy one box when the second is free? Buy 1, Get 1 Free 2 book boxes, 20 plasters $39 as single boxes $78 Buy 2, Get 2 Free 4 book boxes, 40 plasters $78 as single boxes $156 Buy 3, Get 3 Free 6 book boxes, 60 plasters $117 as single boxes $234 Free US shipping on every offer The 90-Night Promise
+- Thumbnail: Slide: the offer · main image alt: THE WELCOME OFFER Why buy one box when the second is free? Buy 1, Get 1 Free 2 book boxes, 20 plasters $39 as single boxes $78 Buy 3, Get 2 Free 5 book boxes, 50 plasters $117 as single boxes $195 Buy 5, Get 3 Free 8 book boxes, 80 plasters $195 as single boxes $312 Free US shipping on every offer The 90-Night Promise
 - Thumbnail: Both plaster shapes on rice paper · main image alt: Norolax plasters in both shapes on rice paper, one liner peeled back to show the herbal layer
 - Thumbnail: The herbal layer, close up · main image alt: Close up: the liner peeled back from the indigo cloth to show the thick herbal layer
 - Thumbnail: Model wearing the neck or knee plaster [labelled Model] · main image alt: Model wearing the neck or knee plaster at the base of her neck
@@ -109,28 +109,24 @@ Label (mono): CHOOSE YOUR PLASTER
 - Option: Lower back
 - Option: Neck or knee
 Label (mono): CHOOSE YOUR WELCOME OFFER
-- Card: +1 free · Buy 1, Get 1 Free · 2 book boxes · 20 plasters · One a day, for 20 days · $39 · ~~As single boxes $78~~ · Save 50% · $1.95 a day
-- Card: Recommended · +2 free · Buy 2, Get 2 Free · 4 book boxes · 40 plasters · One a day, for almost six weeks · $78 · ~~As single boxes $156~~ · Save 50% · $1.95 a day
-- Card: Most plasters · +3 free · Buy 3, Get 3 Free · 6 book boxes · 60 plasters · One a day, for about two months · $117 · ~~As single boxes $234~~ · Save 50% · $1.95 a day
+- Card: +1 free · Buy 1, Get 1 Free · 2 book boxes · 20 plasters · One a day, for 20 days · $39 · ~~As single boxes $78~~ · Save $39
+- Card: Recommended · +2 free · Buy 3, Get 2 Free · 5 book boxes · 50 plasters · One a day, for about seven weeks · $117 · ~~As single boxes $195~~ · Save $78
+- Card: Most plasters · +3 free · Buy 5, Get 3 Free · 8 book boxes · 80 plasters · One a day, for about eleven weeks · $195 · ~~As single boxes $312~~ · Save $117
 
 > *shown only when toggle `welcome_kit` is on (now off):*
-> YOUR FREE WELCOME KIT · Worth up to **{kit_worth}**
+> UNLOCK YOUR FREE GIFTS
 >
-> - Illustration · The 24-Hour Back Guide · ~~$19~~ **Free**
->   - Image alt: The 24-Hour Back Guide, a printed booklet with an indigo flower-cloth band and the Norolax seal
-> - Illustration · Indigo travel pouch · ~~$24~~ **Free**
->   - Image alt: A small zip pouch in Miao indigo flower cloth
-> - Illustration · Jade gua sha stone · ~~$29~~ **Free**
->   - Image alt: A pale green jade gua sha stone on indigo cloth
-> - Illustration · The Mystery gift · ~~$25+~~ **Free**
->   - Image alt: The mystery gift: a small box wrapped in indigo flower cloth, tied with a red silk cord
+> - Illustration · The 24-Hour Back Guide, the ebook · **Free**
+>   - Image alt: The 24-Hour Back Guide ebook open on a tablet on a walnut table
+> - Illustration · The Mystery gift · **Free** · Unlocks at 8 boxes
+>   - Image alt: The Mystery gift: a small box wrapped in indigo flower cloth, tied with a red silk cord
 >
-> With this offer: {kit_now}
+> {kit_sum}
 >
 Button: **Claim my offer · {selected_price}**
 
-- *shown only when toggle `welcome_kit` is on (now off):* **Free Welcome Kit:** · {kit_now}
-- *shown only when toggle `free_boxes` is on (now off):* **Save {selected_pct}** vs single boxes
+- *shown only when toggle `welcome_kit` is on (now off):* **Free gifts:** · {kit_now}
+- *shown only when toggle `free_boxes` is on (now off):* **You save {selected_save}** vs single boxes
 - **{guarantee_name}:** {guarantee_days} nights on your own back, or your money back
 - {shipping_line}
 
@@ -148,10 +144,9 @@ Use line: For the temporary relief of minor aches and pains of muscles and joint
 
 ## 6 · State the problem clearly
 
-Nav: **0** · 痛 The ache · **1** · 根 The root · **2** · 问 The question · **3** · 通 The other way · **4** · 路 The journey · **5** · 山 The mountain · **6** · 传 3,000 years · **7** · 新 The shift · **8** · 家 Home
 Image alt: An anatomical drawing of the lower back from behind: the deep back muscles in indigo line, a warm red glow where they are tight and tired, the flow lines fading out at that spot [labelled Illustration]
 Caption: Not in your head. Not in your stomach. **In the muscles that hold you up all day.**
-Eyebrow (mono): ACT 0 · 痛 THE ACHE
+Eyebrow (mono): 痛 THE ACHE
 
 H2: **How long has your back been *running your day?***
 Lede: It lives in one place: the deep muscles of your lower back. Hours of sitting, lifting and standing leave them tight and tired, and the ache settles in. Then it starts making your decisions for you.
@@ -169,216 +164,21 @@ Mono: AND WHAT IT TAKES FROM YOU
 - The quiet fear that this is forever.
 - One more pill, and the worry that comes with it.
 
-Eyebrow (mono): ACT 1 · 根 THE ROOT PROBLEM
+Eyebrow (mono): 根 THE ROOT PROBLEM
 
 H2: **Why it keeps *coming back.***
-Lede: The ache is not random. It feeds itself in a circle, and every morning the circle starts again.
+Lede: It is a circle. Every morning it starts again.
 
-- **1** · TIGHT · Hours of sitting, lifting and standing leave the deep muscles of your lower back tight and tired.
-- **2** · STIFF · Tight muscles hold you stiff. In the old Chinese view, the flow through that spot slows down.
+Image alt: Illustration, 1 of 4, tight: a man hunched over a laptop for hours, a red glow starting at his lower back [labelled Illustration]
+Image alt: Illustration, 2 of 4, stiff: the muscles of the lower back knotted, the flow lines thinning where the red glow sits [labelled Illustration]
+Image alt: Illustration, 3 of 4, guarded: a man bending stiffly to lift a bag, one hand pressed to his lower back [labelled Illustration]
+Image alt: Illustration, 4 of 4, stuck: a man sitting stiffly on a sofa, hand on his back, inside a drawn circle that closes [labelled Illustration]
+- **1** · TIGHT · Hours at a desk, behind the wheel, on your feet.
+- **2** · STIFF · The muscles lock. The flow through that spot slows.
 - **3** · GUARDED · You move less, to spare it.
-- **4** · STUCK · Moving less leaves it tighter still. And the circle closes.
+- **4** · STUCK · Less moving, more tightness. Tomorrow it starts again.
 
 **That is the root problem:** one spot, tight and tired, all day long. Whatever helps has to stay on that spot all day too.
-
-> *shown while toggle `doctor` is off (now off, so this is the live version):*
-> Image alt: Dramatization with a model: the founder in a sunny California kitchen, one hand on his lower back, a pill bottle on the counter [labelled Dramatization · Model]
-> Mono: OUR FOUNDER KNEW THIS CIRCLE
->
-> He built his life in California, where a sore back meant another bottle of pills.
->
-> *shown only when toggle `doctor` is on (now off):*
-> Image alt: Sample photo, an AI stand-in for the real doctor: the doctor in his California clinic, half up from his desk chair, a hand pressed to his own lower back, wincing [labelled Sample photo · replace]
-> Mono: EVEN A DOCTOR'S BACK
->
-> {doctor_name}, {doctor_credential}, has treated aching backs in {doctor_city} for {doctor_years} years. Then, at {doctor_age}, his own lower back began to ache, and his knees after it. He knew every usual answer by heart. Now he needed one for himself.
->
-> *shown while toggle `doctor` is off (now off, so this is the live version):*
-> Image alt: Dramatization with models: a boy and his grandmother at a street stall of dried herbs in a small town in China [labelled Dramatization · Models]
-> Eyebrow (mono): ACT 2 · 问 THE QUESTION
->
-> H2: **Born in China. *A life in California.***
-> Lede: Our founder was born in China and built his life in California. Back home, long before pills, the old healers had treated an ache another way.
->
-> *shown only when toggle `doctor` is on (now off):*
-> Eyebrow (mono): ACT 2 · 问 THE QUESTION
->
-> H2: **A California doctor *with roots in China.***
-> Lede: {doctor_short} was born and raised in California, in a family from {doctor_roots}. On visits to family in China he saw grandparents of eighty still climbing the hill steps every day, baskets on their backs.
->
-> Image alt: Sample photo, an AI stand-in for the real doctor: a family-album photo of a Chinese-American boy and his grandmother in a sunny California kitchen, glass jars of dried herbs on the counter [labelled Sample photo · replace]
-> Caption: Two worlds, one kitchen.
-> Image alt: Sample photo, an AI stand-in for the real doctor: an elderly grandmother with a bamboo basket on her back climbing steep stone steps in a hillside village in China, the doctor climbing beside her [labelled Sample photo · replace]
-> Caption: Eighty, and still climbing.
-
-What did they know *that we had forgotten?*
-
-Image alt: A classical Chinese landscape painting: misty karst peaks, pines and a small village above a calm river [labelled Illustration]
-Eyebrow (mono): ACT 3 · 通 THE ROOT SOLUTION · 苗医外治
-
-H2: **The other way. *The one they never wrote down.***
-Lede: High in the mountains of Guizhou, Miao healers treated aches from the outside, right on the spot. They never wrote it down. They handed it on, by memory, for generations.
-
-Mono: HOW THE OUTSIDE WAY MEETS THE ROOT
-
-- **Many herbs, together.** · Roots, bark, vines and resin, cooked down into one thick paste: a gāoyào (膏药 ).
-- **Right on the spot.** · Spread on cloth and pressed onto the ache itself. Nothing swallowed, nothing taking the long way round.
-- **Left on for hours.** · The herbs stay where the ache is, while you get on with your day.
-
-外治之理 / 即内治之理 · **"The outside way rests on the same principles as the medicine you swallow."** Wu Shiji, 1864.
-
-**One spot, all day.** The root solution for the root problem. But the know-how stayed in the mountains.
-
-Eyebrow (mono): ACT 4 · 路 THE JOURNEY · 寻根 BACK TO THE ROOTS
-
-> *shown while toggle `doctor` is off (now off, so this is the live version):*
-> H2: **Someone had to *carry it across.***
-> Lede: Our founder went back to the Miao mountains of Guizhou to learn the old way from the masters, and to bring it back.
->
-> *shown only when toggle `doctor` is on (now off):*
-> H2: **A California doctor went back *for the secret.***
-> Lede: So {doctor_short} flew to the Miao mountains of Guizhou. {doctor_trip_length} in the mountains, learning the old outside way from the masters.
->
-Image alt: Through an airplane window at sunrise: green karst peaks of Guizhou rising out of white mist, the edge of the wing in view [labelled Dramatization]
-Caption: Over the karst mountains of Guizhou.
-Image alt: A relief map of the Pacific: the mountains of Guizhou, China, on the left, the coast of California on the right, and the route between them [labelled Illustration]
-**贵州** GUIZHOU
-CALIFORNIA
-
-> *shown while toggle `doctor` is off (now off, so this is the live version):*
-> Image alt: Dramatization with a model seen from behind: a traveller with a canvas bag walks up stone steps into a Miao village at dawn [labelled Dramatization · Model]
-> Caption: Up the stone steps, into the Miao mountains.
-> Image alt: Dramatization with models: the founder, played by a model, sits across a table of dried herbs from an elder Miao herbalist as she shows him a root [labelled Dramatization · Models]
-> Caption: Back in Guizhou, learning the old way.
-
-> *shown only when toggle `doctor` is on (now off):*
-> Image alt: Sample photo, an AI stand-in for the real doctor: the doctor with a backpack climbing stone steps into a Miao village in the Guizhou mountains, a young Miao guide pointing the way [labelled Sample photo · replace]
-> Caption: Up the stone steps, into the Miao mountains.
-> Image alt: Sample photo, an AI stand-in for the real doctor: the doctor taking notes at a table of roots and bark while an elderly Miao master healer in an indigo turban holds up a root, in a wooden house in Guizhou [labelled Sample photo · replace]
-> Caption: {doctor_short} with a Miao master healer in Guizhou, {doctor_trip_date}.
-
-Image alt: Dramatization with a model: an elderly Miao herb gatherer in an indigo jacket climbs a steep stone path at dawn with a basket of roots and bark on her back, mist and karst peaks far below [labelled Dramatization · Model]
-Caption: The old way of gathering: on foot, up the mountain.
-Eyebrow (mono): ACT 5 · 山 THE MOUNTAIN · 山中采药
-
-H2: **Some of the eleven *take years to reach.***
-Lede: The old healers climbed for their herbs: roots on shaded slopes, bark from old trees, resin from the cliffs. Three of the eleven still cannot be hurried.
-
-- 三七 · **Notoginseng** · THREE YEARS IN THE GROUND · Grown in shade on the high slopes of Wenshan, Yunnan, 1,500 to 1,800 metres up. The root is dug after about three years, and the field then rests for years before it is planted again.
-  - Image alt: A classical Chinese herbal plate: notoginseng, with its red berries, leaves and knobbly root [labelled Illustration]
-- 杜仲 · **Eucommia bark** · BARK FROM OLD TREES · The only living species of its family. The bark is peeled from trees ten to twenty years old. Snap it, and silver threads stretch between the halves.
-  - Image alt: A classical Chinese herbal plate: eucommia, with its leaves, winged seeds and a snapped piece of bark showing silver threads [labelled Illustration]
-- 血竭 · **Dragon's blood** · RESIN FROM THE CLIFFS · From a slow-growing tree on sunny limestone cliffs, 1,300 to 1,700 metres up, in Yunnan and Guangxi. The red resin forms only where the tree is wounded. In the wild, the tree is protected in China.
-  - Image alt: A classical Chinese herbal plate: a dragon's blood tree on a limestone rock, red resin weeping from its trunk [labelled Illustration]
-
-**The secret was never one rare herb.** It is all eleven, kept together. Every one is printed on the box.
-
-> *shown only when toggle `doctor` is on (now off):*
-> Image alt: Sample photo, an AI stand-in for the real doctor: the doctor at a table of eleven small heaps of dried botanicals, holding up one indigo cloud-shaped plaster and pointing to the red dragon's blood resin [labelled Sample photo · replace]
-> Mono: WHAT THE MASTERS SHOWED HIM
->
-> Eleven botanicals, kept together. The secret was never one hidden ingredient. It was the know-how: which herbs, together, and how to wear them.
->
-Sources: field studies of notoginseng in Wenshan (PubMed Central PMC9476719, PMC7584786); the Arnold Arboretum of Harvard University on eucommia; botanical studies of Dracaena cochinchinensis (PubMed Central PMC6270834; Forests, 2020).
-
-Image alt: A classical Chinese painting: an old master holds up a root and guides the hand of a young apprentice beside baskets of herbs [labelled Illustration]
-Eyebrow (mono): ACT 6 · 传 THREE THOUSAND YEARS · 师徒相传
-
-H2: **Never written down. *Handed down.***
-Lede: Miao medicine is believed to reach back three thousand years, passed from master to apprentice. The apprentice learned at the master's side: which root, which bark, how much, how long on the fire. In Leishan, one Miao family of healers has kept its practice for nine generations.
-
-千年苗医 / 万年苗药 · **"A thousand years of Miao healers, ten thousand years of Miao medicine."** A Miao saying.
-
-Mono: WHAT THE MASTER TEACHES
-
-- **Grind by hand.** Roots, bark and vines from the mountain.
-  - Image alt: A classical Chinese painting: an old healer rolls an iron grinding wheel over dried roots and bark [labelled Illustration]
-- **Cook it down.** To a black paste, in an iron wok.
-  - Image alt: A classical Chinese painting: a woman in Miao dress stirs a dark herbal paste in an iron wok over a wood fire [labelled Illustration]
-- **Press it on the ache.** Warmed, spread on cloth, worn on the spot.
-  - Image alt: A classical Chinese painting: an old healer presses a herbal plaster onto the lower back of a seated man [labelled Illustration]
-
-Eyebrow (mono): THE HISTORY · 源远流长
-
-H2: **Older than any pill *in your cabinet.***
-- **3,000+** · YEARS · MIAO MEDICINE · Miao medicine is believed to reach back at least 3,000 years.
-- **2,000+** · YEARS · THE CLASSIC · The Huangdi Neijing, the root text of Chinese medicine, sees the body as one whole. UNESCO keeps it on its Memory of the World register.
-- **1864** · THE OUTSIDE WAY · Wu Shiji prints his book on outside treatment: it rests on the same principles as medicine you swallow. Only the method differs.
-- **2008** · NATIONAL HERITAGE · Miao bone-injury medicine from Leishan County joins China's national heritage list.
-- TODAY · The formula, kept whole, in a modern plaster made in Qiandongnan.
-
-Sources: China Daily (11 Apr 2025); UNESCO Memory of the World register (Huang Di Nei Jing); Wu Shiji, 理瀹骈文 (1864); China's national intangible cultural heritage register, item Ⅸ-15.
-
-Eyebrow (mono): ACT 7 · 新 THE SHIFT · 古方新制
-
-H2: **The same eleven botanicals. *A new way to wear them.***
-Lede: The old gāoyào had to be cooked in an iron wok, warmed over a fire and spread on cloth by hand, every time. The maker in Qiandongnan keeps the eleven botanicals whole and sets them in one thick herbal layer on soft indigo cloth, ready to peel and press.
-
-Image alt: Then and now on a walnut table: on the left, black herbal paste on frayed hemp cloth beside an iron wok; on the right, a Norolax plaster, a wide indigo cloud with scalloped edges, its liner peeled back to show the herb layer; eucommia bark, notoginseng roots and dragon's blood resin between them [labelled Dramatization]
-Caption: **Then:** black paste on hemp cloth, cooked in an iron wok. **Now:** the same botanicals in one thick herbal layer on indigo cloth.
-
-> *shown while toggle `doctor` is off (now off, so this is the live version):*
-> Image alt: Dramatization with models, hands only: an elder Miao herbalist hands a Norolax plaster, a wide indigo cloud with scalloped edges, to younger hands, the old black paste beside them [labelled Dramatization · Models]
-> Mono: THE MAKER · QIANDONGNAN
->
-> A maker who still keeps the eleven botanicals whole.
->
-> *shown only when toggle `doctor` is on (now off):*
-> Image alt: Sample photo, an AI stand-in for the real doctor: the doctor beside a Miao herbal maker weighing roots and bark on a brass hand scale [labelled Sample photo · replace]
-> Mono: THE MAKER · QIANDONGNAN
->
-> {doctor_short} found the maker who still keeps the eleven botanicals whole.
->
-H3: **The old way, *made new.***
-
-> *shown only when toggle `doctor` is on (now off):*
-> Image alt: Sample photo, an AI stand-in for the real doctor: the doctor in a white coat holding up one Norolax plaster, a wide indigo cloud with scalloped edges, in his consulting room [labelled Sample photo · replace]
-
-Mono: KEPT FROM THE MASTERS
-
-- All eleven botanicals, together.
-- Herbs on cloth, held to the skin.
-- Worn right where it aches.
-
-Mono: MADE NEW
-
-- No wok and no fire. Nothing to warm.
-- Peel, press, and get on with your day.
-- One plaster, up to 24 hours.
-
-Eyebrow (mono): FINAL ACT · 家 HOME
-
-H2: **Home again, *with the old way in his hands.***
-
-> *shown while toggle `doctor` is off (now off, so this is the live version):*
-> Lede: The old secret, in a plaster you peel, press and wear for a day.
->
-> *shown only when toggle `doctor` is on (now off):*
-> Lede: Home in {doctor_city}, with the old outside way in a plaster you peel, press and wear for a day.
->
-> *shown while toggle `doctor` is off (now off, so this is the live version):*
-> Image alt: Dramatization with a model: the founder on his back porch at golden hour, holding a Norolax plaster, a wide indigo cloud with scalloped edges, its liner half peeled [labelled Dramatization · Model]
->
-> > *shown only when toggle `narrator` is on (now off):*
-> > Real photo of the founder
-> >
-> > Pull quote: "I did not change the secret. I changed how you wear it."
-> > **{founder_name}** · Founder of Norolax
-> >
-> The journey photos are dramatizations: the founder and the people in the story are played by models. The paintings in this step are illustrations.
->
-> *shown only when toggle `doctor` is on (now off):*
-> Image alt: Sample photo, an AI stand-in for the real doctor: the doctor at his kitchen table at golden hour beside an open indigo book box, holding one plaster, a wide indigo cloud with scalloped edges [labelled Sample photo · replace]
-> Caption: Home, with the secret in his hands.
-> Image alt: Sample photo, an AI stand-in for the real doctor: the doctor in a white coat pressing one Norolax plaster, a wide indigo cloud with scalloped edges, across a patient's lower back [labelled Sample photo · replace]
-> Caption: The old plaster, made into one you peel, press and wear for a day.
-> Image alt: Sample photo, an AI stand-in for the real doctor: a Chinese-American doctor in his forties, in a white coat over an indigo shirt and thin metal glasses, in his consulting room [labelled Sample photo · replace]
-> Pull quote: "{doctor_quote}"
-> **{doctor_name}, {doctor_credential}** · Licence: {doctor_licence} · {doctor_city}
->
-> {doctor_disclosure} The words above are the doctor's own, agreed in writing. {doctor_photo_note} The paintings in this step are illustrations.
->
-古方新制 · **The old formula, newly made.** Ancestral ingredients. Modern medicine.
 
 ---
 
@@ -389,7 +189,13 @@ Eyebrow (mono): THE ROOT CAUSE · THE OLD CHINESE VIEW
 H2: **Where it aches, *the flow has stopped.***
 Lede: Chinese medicine sees the body as one whole (整体 ). Qi and blood move through it along channels (经络 ), and several run down your back. When they move freely, nothing hurts. When something stops them, the ache settles in one spot.
 
-Image alt: A classical channel chart painted on aged paper: a man seen from the back, the channel lines in red either side of the spine and in blue down its centre, meeting at the lower back [labelled Illustration]
+### 7a · v10: the old saying as a picture, the same stream blocked and flowing
+
+Image alt: A classical Chinese landscape painting: a mountain stream choked by a fallen trunk and branches, the water pooled and still [labelled Illustration]
+Caption: 不通 **Blocked.** The water stops. The ache sets in.
+Image alt: The same mountain stream, clear, running fast between mossy boulders under a leaning pine [labelled Illustration]
+Caption: 通 **Flowing.** Clear the way, and it runs again.
+Image alt: A classical channel chart on aged paper: a man seen from the back, dotted channel lines running down both sides of the spine and the legs, knotting at the lower back over a soft red wash [labelled Illustration]
 Caption: 通则不痛 / 痛则不通 · **"Where it flows, it does not hurt. Where it hurts, it does not flow."** An old saying of Chinese medicine.
 Mono: WHAT STOPS THE FLOW
 
@@ -453,6 +259,19 @@ Lede: Norolax keeps the Miao way whole: eleven botanicals in one thick herbal la
 
 膏药 · **gāoyào** · the Chinese herbal plaster. *Not a patch.*
 
+> *shown only when toggle `sample` is on (now off):*
+> Eyebrow (mono): 心声 · IN THEIR WORDS
+>
+> H2: **One plaster. *Their mornings back.***
+> - "I'm back on my knees in the garden." · Two summers of weeds, because kneeling hurt · Wears one through the day, under her T-shirt · Pulling carrots again by spring · **Joan R.** · 64 · Boise, Idaho · Verified buyer
+>   - Image alt: Sample photo, an AI stand-in for a real customer: a woman kneeling at her raised vegetable bed, a Norolax plaster across her lower back
+> - "Ninety stops a day, and I still finish standing tall." · Loads and unloads his van all day · Puts one on before his route · Gets home with something left for his kids · **Marcus D.** · 44 · Mesa, Arizona · Verified buyer
+>   - Image alt: Sample photo, an AI stand-in for a real customer: a delivery driver taking a stretch break beside his van
+> - "Twelve hours on my feet, and it stays put the whole shift." · Long shifts on a hospital floor · Wears it under her scrubs · Home, feet up, the ache finally eased · **Renee P.** · 55 · Raleigh, North Carolina · Verified buyer
+>   - Image alt: Sample photo, an AI stand-in for a real customer: a nurse in scrubs at home after her shift, feet up with a mug of tea
+>
+> Sample layout: three testimonials written for the design, with AI stand-in photos stamped SAMPLE. None is a customer and none is ever published. Real ones come from buyers, with their own photos and a signed release.
+>
 ### 8b · the eleven botanicals
 
 Chinese: 古方本草
@@ -462,20 +281,28 @@ Lede: It was the know-how: which herbs, together, and how to wear them. In Miao 
 
 Image alt: Dried Miao herbs laid out on rice paper: roots, bark, vines, grass and dragon's blood resin
 - 杜仲 · Eucommia bark · Snap it and silver threads stretch between the halves · In Chinese medicine, a classic herb for the lower back and the knees.
+  - Image alt: A classical Chinese herbal plate of eucommia: leaves, winged seeds and a snapped piece of bark with silver threads
   - Image alt: Dried eucommia bark on a celadon dish
 - 伸筋草 · Stretch-sinew grass · "The grass that stretches the sinews" · In Chinese medicine, used to ease stiff sinews and free the channels.
+  - Image alt: A classical Chinese herbal plate of stretch-sinew grass: a creeping clubmoss with upright shoots and small cones, a coil of the dried herb below
   - Image alt: A bundle of dried stretch-sinew grass on a celadon dish
 - 续断 · Teasel root · "Mend what is broken" · In Chinese medicine, used for the sinews and the bones.
+  - Image alt: A classical Chinese herbal plate of teasel: a prickly stem, spiny globe flower heads and thick roots
   - Image alt: Dried teasel roots on a celadon dish
 - 九龙藤 · Nine-dragon vine · A liana that twists like a dragon · In the folk medicine of southern China, used against wind and damp.
+  - Image alt: A classical Chinese herbal plate of nine-dragon vine: a twisting woody vine, two-lobed leaves, white flowers and stem slices
   - Image alt: Nine-dragon vine and its cut slices on a celadon dish
 - 三七 · Notoginseng · "Three-seven": three stalks, seven leaflets · In Chinese medicine, prized for moving blood that has stopped.
+  - Image alt: A classical Chinese herbal plate of notoginseng, with its red berries, leaves and knobbly root
   - Image alt: Dried notoginseng roots on a celadon dish
 - 血竭 · Dragon's blood · A dark red resin long used in plasters · In Chinese medicine, used to keep the blood moving after a strain.
+  - Image alt: A classical Chinese herbal plate: a dragon's blood tree on a limestone rock, red resin weeping from its trunk
   - Image alt: Dragon's blood resin and powder on a celadon dish
 - 徐长卿 · Xu Changqing herb · Named after a healer of the same name · In Chinese medicine, used to drive out wind and damp.
+  - Image alt: A classical Chinese herbal plate of xu changqing: slender stems, narrow leaves, small star flowers and a beard of fine roots
   - Image alt: Xu Changqing roots on a celadon dish
 - 五香血藤 · Five-fragrance blood vine · A mountain vine with red berry globes · In the folk medicine of southern China, used to move qi and blood.
+  - Image alt: A classical Chinese herbal plate of five-fragrance blood vine: a twining stem, glossy leaves and red berry clusters, with stem slices
   - Image alt: Slices of five-fragrance blood vine on a celadon dish
 
 - 冰片 **Borneol** · "Ice flakes": the cool scent
@@ -487,16 +314,133 @@ Image alt: Dried Miao herbs laid out on rice paper: roots, bark, vines, grass an
 
 Note: In the US, camphor and menthol are the active ingredients. The eight herbs and borneol are part of the traditional formula and appear on the label as inactive ingredients.
 
-Note: What each herb is used for is told as tradition, from Chinese and Miao medicine. It is not a claim about what it does in this plaster.
+Note: What each herb is used for is told as tradition, from Chinese and Miao medicine. It is not a claim about what it does in this plaster. The herb plates are illustrations in the classical style.
+
+Image alt: Dramatization with a model: an elderly Miao herb gatherer in an indigo jacket climbs a steep stone path at dawn with a basket of roots and bark on her back, mist and karst peaks far below [labelled Dramatization · Model]
+Caption: The old way of gathering: on foot, up the mountain.
+Eyebrow (mono): 山中采药 · HOW THE ELEVEN ARE GATHERED
+
+H2: **Some of the eleven *take years to reach.***
+Lede: The old healers climbed for their herbs: roots on shaded slopes, bark from old trees, resin from the cliffs. Three of the eleven still cannot be hurried.
+
+- 三七 · NOTOGINSENG · THREE YEARS IN THE GROUND · Grown in shade on the high slopes of Wenshan, Yunnan, 1,500 to 1,800 metres up. Dug after about three years; the field then rests for years.
+- 杜仲 · EUCOMMIA · BARK FROM OLD TREES · Peeled from trees ten to twenty years old. Snap it, and silver threads stretch between the halves.
+- 血竭 · DRAGON'S BLOOD · RESIN FROM THE CLIFFS · From a slow-growing tree on limestone cliffs, 1,300 to 1,700 metres up. The red resin forms only where the tree is wounded.
+
+Sources: field studies of notoginseng in Wenshan (PubMed Central PMC9476719, PMC7584786); the Arnold Arboretum of Harvard University on eucommia; botanical studies of Dracaena cochinchinensis (PubMed Central PMC6270834; Forests, 2020).
+
+### 8d · from the mountain to your back
+
+Eyebrow (mono): 古法 · HOW A GĀOYÀO WAS ALWAYS MADE
+
+H2: **From the mountain *to your back.***
+Lede: **Never written down. Handed down,** master to apprentice, for generations. Then the old way, made new.
+
+- 1 GATHERED · Roots, bark and vines from the mountains, dried in the sun.
+  - Image alt: Bamboo trays of sliced roots, bark and coiled vines drying on a wooden balcony above misty green mountains [labelled Illustration]
+- 2 WEIGHED · Each herb measured out by hand, the same way every time.
+  - Image alt: An old Chinese herbal pharmacy: a wall of small wooden drawers, a brass hand scale and herbs on paper squares on a worn counter [labelled Illustration]
+- 3 COOKED · Simmered into a black paste and spread on cloth. Warmed over a fire before every use.
+  - Image alt: An iron wok of thick black herbal paste on a clay brazier, with squares of hemp cloth spread with the paste beside it [labelled Illustration]
+- 4 NOW · READY TO WEAR · The same eleven in one thick layer. No wok, no fire. Peel, press, wear up to 24 hours.
+  - Image alt: Close-up of the Norolax plaster's thick brown herbal layer on indigo cloth
+
+Eyebrow (mono): THE HISTORY · 源远流长
+
+H2: **Older than any pill *in your cabinet.***
+千年苗医 / 万年苗药 · **"A thousand years of Miao healers, ten thousand years of Miao medicine."** A Miao saying.
+
+- **3,000+** · YEARS · MIAO MEDICINE · Miao medicine is believed to reach back at least 3,000 years.
+- **2,000+** · YEARS · THE CLASSIC · The Huangdi Neijing, the root text of Chinese medicine, sees the body as one whole. UNESCO keeps it on its Memory of the World register.
+- **1864** · THE OUTSIDE WAY · Wu Shiji prints his book on outside treatment: it rests on the same principles as medicine you swallow. Only the method differs.
+- **2008** · NATIONAL HERITAGE · Miao bone-injury medicine from Leishan County joins China's national heritage list.
+- TODAY · The formula, kept whole, in a modern plaster made in Qiandongnan.
+
+Sources: China Daily (11 Apr 2025); UNESCO Memory of the World register (Huang Di Nei Jing); Wu Shiji, 理瀹骈文 (1864); China's national intangible cultural heritage register, item Ⅸ-15.
 
 ### 8c · 外治, why the outside way works
 
 Eyebrow (mono): 外治 WÀI ZHÌ · WHY THE OUTSIDE WAY WORKS
 
+H2: **Aches treated from the outside, *right on the spot.***
 - **It goes where the ache is.** · Nothing takes the long way round.
 - **It stays while you live your day.** · One plaster, up to 24 hours.
 - **You feel it working.** · The cool of menthol first, then the warmth of camphor.
 
+外治之理 / 即内治之理 · **"The outside way rests on the same principles as the medicine you swallow."** Wu Shiji, 1864.
+
+### 8e · who brought it home
+
+> *shown while toggle `doctor` is off (now off, so this is the live version):*
+> Image alt: Dramatization with a model: the founder on his back porch at golden hour, holding a Norolax plaster, a wide indigo cloud with scalloped edges, its liner half peeled [labelled Dramatization · Model]
+> Eyebrow (mono): WHO BROUGHT IT HOME · 寻根
+>
+> H2: **Someone had to *carry it across.***
+> - Born in China. A life in California, where a sore back meant another bottle of pills.
+> - Went back to the Miao mountains of Guizhou to learn the old way from the masters.
+> - Found the maker who still keeps the eleven botanicals whole.
+>
+> > *shown only when toggle `narrator` is on (now off):*
+> > Real photo of the founder
+> >
+> > Pull quote: "I did not change the secret. I changed how you wear it."
+> > **{founder_name}** · Founder of Norolax
+> >
+> The photo is a dramatization: the founder is played by a model.
+>
+> *shown only when toggle `doctor` is on (now off):*
+> Image alt: Sample photo, an AI stand-in for the real doctor: the doctor in a white coat holding up one Norolax plaster, a wide indigo cloud with scalloped edges, in his consulting room [labelled Sample photo · replace]
+> Eyebrow (mono): THE DOCTOR · 医
+>
+> H2: **A California doctor went back *for the secret.***
+> - Has treated aching backs in {doctor_city} for {doctor_years} years.
+> - At {doctor_age}, his own lower back began to ache.
+> - Flew to the Miao mountains of Guizhou to learn the old outside way from the masters.
+>
+> Pull quote: "{doctor_quote}"
+> **{doctor_name}, {doctor_credential}** · Licence: {doctor_licence} · {doctor_city}
+>
+> {doctor_disclosure} The words above are the doctor's own, agreed in writing. {doctor_photo_note}
+>
+古方新制 · **The old formula, newly made.** Ancestral ingredients. Modern medicine.
+
+> *shown only when toggle `sample` is on (now off):*
+> Eyebrow (mono): 医 · DOCTORS IN THE USA
+>
+> H2: **Used by *[N] doctors* in the USA.**
+> - Physicians, chiropractors and physical therapists
+> - In [N] states, coast to coast
+> - Each one named, licensed and on the record
+>
+> - Dr. [Last name], MD · Family medicine · [City, State]
+>   - Image alt: Sample photo, an AI stand-in for a real doctor: a family physician in her white coat, on a rolling stool in her exam room [labelled Sample]
+> - Dr. [Last name], MD · Physical medicine and rehabilitation · [City, State]
+>   - Image alt: Sample photo, an AI stand-in for a real doctor: a rehabilitation physician in his white coat, arms crossed in the rehab gym of his clinic [labelled Sample]
+> - Dr. [Last name], MD · Sports medicine · [City, State]
+>   - Image alt: Sample photo, an AI stand-in for a real doctor: a sports medicine physician in navy scrubs and a white coat, holding up one Norolax box [labelled Sample]
+> - Dr. [Last name], DO · Osteopathic medicine · [City, State]
+>   - Image alt: Sample photo, an AI stand-in for a real doctor: an osteopathic physician with a grey beard, one hand on a spine model [labelled Sample]
+> - Dr. [Last name], MD · Orthopedic surgery · [City, State]
+>   - Image alt: Sample photo, an AI stand-in for a real doctor: an orthopedic surgeon at her desk beside a spine X-ray on screen [labelled Sample]
+> - Dr. [Last name], DC · Chiropractic · [City, State]
+>   - Image alt: Sample photo, an AI stand-in for a real doctor: a chiropractor in navy scrubs holding up one Norolax plaster [labelled Sample]
+> - Dr. [Last name], DPT · Physical therapy · [City, State]
+>   - Image alt: Sample photo, an AI stand-in for a real doctor: a physical therapist with a resistance band over her shoulder, in her clinic [labelled Sample]
+> - Dr. [Last name], MD · Integrative medicine · [City, State]
+>   - Image alt: Sample photo, an AI stand-in for a real doctor: an integrative medicine physician with a grey moustache, at his desk [labelled Sample]
+>
+> Sample layout: AI stand-ins, not real doctors, each stamped SAMPLE; the names and the count are [placeholders]. It goes live only with real, licensed doctors who use or recommend Norolax, each with written consent, and the true count.
+>
+> *shown only when toggle `sample` is on (now off):*
+> Eyebrow (mono): 见证 · ON VIDEO
+>
+> H2: **Don't take our word. *Hear theirs.***
+> - What I tried before, and why this one is different · Mike R. · 56 · Erie, Pennsylvania · Verified buyer · filmed with written consent · Lower back plaster
+> - A week of wearing it under my uniform · Denise W. · 46 · Columbus, Ohio · Verified buyer · filmed with written consent · Neck or knee plaster
+> - My first full night in months, and where I put it · Carol T. · 66 · Tucson, Arizona · Verified buyer · filmed with written consent · Lower back plaster
+>
+> Sample layout: muted clips of AI stand-ins stamped SAMPLE, made for the design. None is a customer and none is ever published. Real videos come from buyers, filmed by them, with a signed release.
+>
 ---
 
 ## 9 · Clarify why other solutions fall short
@@ -587,27 +531,25 @@ Relief is temporary. This plaster will not change your spine, your discs or your
 
 Eyebrow (mono): BEFORE AND AFTER
 
-H2: **Same Tuesday. *Different back.***
-Image alt: Model at dawn, sitting on the edge of her bed with one hand on her lower back [labelled Model]
-Caption: BEFORE · 6:30 · First steps of the day, one hand on the wall. She has already cancelled the garden.
-Image alt: The same model later that day, kneeling in her vegetable garden with a basket of tomatoes, smiling [labelled Model]
-Caption: WITH NOROLAX · 16:00 · A plaster on since breakfast. The garden she almost cancelled, and a full basket.
-H3: **Five more ordinary days.**
-- BEFORE · 9:40 · Two hours into the workday. She has stopped hearing the meeting. · WITH NOROLAX · 15:10 · On under the sweater since breakfast. Up to the top shelf without a second thought.
-  - Image alt: Model at a home desk, one hand pressed to her lower back [labelled Model]
-  - Image alt: The same model that afternoon, reaching up to a high shelf, a lower back plaster showing under her sweater [labelled Model]
-- BEFORE · 7:15 · The toolbox off the truck. He holds his breath before he bends. · WITH NOROLAX · 18:30 · Worn under the work shirt all shift. He sits down because he wants to.
-  - Image alt: Model bending to lift a toolbox off a pickup truck, one hand on his lower back [labelled Model]
-  - Image alt: The same model that evening, sitting on the tailgate with a bottle of water, a lower back plaster showing under his shirt [labelled Model]
-- BEFORE · 10:00 · "Pick me up, Grandma." And she has to say not now. · WITH NOROLAX · 17:00 · A plaster on since lunch. "Up you go."
-  - Image alt: Model, a grandmother, bending toward her toddler granddaughter with a hand on her lower back [labelled Model]
-  - Image alt: The same model that afternoon in the garden, holding her granddaughter on her hip, both laughing [labelled Model]
-- BEFORE · 8:05 · Out of the car after the commute, one slow piece at a time. · WITH NOROLAX · 19:20 · On since the drive in. This time he says yes to catch.
-  - Image alt: Model getting out of his car, a hand on his lower back [labelled Model]
-  - Image alt: The same model that evening, throwing a ball to his son in the backyard [labelled Model]
-- BEFORE · 2:30 · Awake again. No position works, and the alarm is four hours away. · WITH NOROLAX · 2:30 · Worn to bed. This time 2:30 comes and goes while she sleeps.
-  - Image alt: Model awake in bed at night, a hand on her lower back [labelled Model]
-  - Image alt: The same model on another night, asleep on her side, a lower back plaster showing [labelled Model]
+H2: **Same day. *Different back.***
+- Before · After · Before · After · Before: Stiff from the first step of the day · The plaster: One plaster at breakfast, worn all day · After: In the garden by four, basket full
+  - Image alt: Model at dawn, sitting on the edge of her bed with one hand on her lower back
+  - Image alt: The same model later that day, kneeling in her vegetable garden with a basket of tomatoes, smiling
+- Before · After · Before · After · Before: Her back locks up by mid-afternoon at the desk · The plaster: One plaster under her sweater · After: Reaching the top shelf again
+  - Image alt: Model at a home desk, one hand pressed to her lower back
+  - Image alt: The same model that afternoon, reaching up to a high shelf, a lower back plaster showing under her sweater
+- Before · After · Before · After · Before: Lifting all day, paying for it all night · The plaster: One plaster before the first job · After: Ends the day on the tailgate, not the couch
+  - Image alt: Model bending to lift a toolbox off a pickup truck, one hand on his lower back
+  - Image alt: The same model that evening, sitting on the tailgate with a bottle of water, a lower back plaster showing under his shirt
+- Before · After · Before · After · Before: Bending down to her granddaughter hurt · The plaster: One plaster through the afternoon · After: Carrying her on her hip again
+  - Image alt: Model, a grandmother, bending toward her toddler granddaughter with a hand on her lower back
+  - Image alt: The same model that afternoon in the garden, holding her granddaughter on her hip, both laughing
+- Before · After · Before · After · Before: Two hours at the wheel, stiff getting out · The plaster: One plaster under his shirt for the drive · After: Playing catch with his son at sundown
+  - Image alt: Model getting out of his car, a hand on his lower back
+  - Image alt: The same model that evening, throwing a ball to his son in the backyard
+- Before · After · Before · After · Before: Awake at 2 a.m., turning over and over · The plaster: One plaster before bed · After: Asleep on her side, through the night
+  - Image alt: Model awake in bed at night, a hand on her lower back
+  - Image alt: The same model on another night, asleep on her side, a lower back plaster showing
 
 Illustrative scenes with models, not customer results. Relief is temporary and results vary.
 
@@ -637,13 +579,13 @@ H2: **Not a story we made up**
 > Who makes it, where, under which rules, and who checks every batch. Ask us for any of these documents and we send it.
 >
 > - GMP · MANUFACTURING · Made under Good Manufacturing Practice · {cert_gmp}
->   - Image alt: Sample document, an AI stand-in for the real certificate: a Certificate of GMP Compliance for the factory in Qiandongnan, Guizhou, scope herbal plasters, every number in brackets [labelled Sample document · replace]
+>   - Image alt: Sample document, an AI stand-in for the real certificate: a Certificate of GMP Compliance for the factory in Qiandongnan, Guizhou, scope herbal plasters, every number in brackets
 > - QUALITY SYSTEM · ISO · Every step under a certified quality system · {cert_iso}
->   - Image alt: Sample document, an AI stand-in for the real certificate: a Quality Management System Certificate to ISO [number], every number in brackets [labelled Sample document · replace]
+>   - Image alt: Sample document, an AI stand-in for the real certificate: a Quality Management System Certificate to ISO [number], every number in brackets
 > - THIRD-PARTY LAB · BATCH TESTED · Every batch checked by an outside lab · {cert_lab} · {cert_report}
->   - Image alt: Sample document, an AI stand-in for the real certificate: an independent laboratory test report for the plaster: lead, arsenic, mercury, cadmium, microbial count and 24-hour adhesion, every result in brackets [labelled Sample document · replace]
+>   - Image alt: Sample document, an AI stand-in for the real certificate: an independent laboratory test report for the plaster: lead, arsenic, mercury, cadmium, microbial count and 24-hour adhesion, every result in brackets
 > - US FDA · DRUG LISTING · Listed as an over-the-counter drug · {cert_ndc}
->   - Image alt: Sample document, an AI stand-in for the real certificate: an NDC Directory listing record for Norolax Herbal Back Plaster, every number in brackets, with the line Listing is not FDA approval [labelled Sample document · replace]
+>   - Image alt: Sample document, an AI stand-in for the real certificate: an NDC Directory listing record for Norolax Herbal Back Plaster, every number in brackets, with the line Listing is not FDA approval
 >
 > US FDA · FACILITY REGISTRATION · Made in a registered drug facility: {cert_facility} · {cert_fei}
 >
@@ -751,7 +693,11 @@ Caption: Each box opens like an old thread-bound Chinese book. The kind of box y
 Eyebrow (mono): THE WELCOME OFFER
 
 H2: **Why buy one box *when the second is free?***
-Lede: Every pack is the same deal: pay for one, two or three boxes and get the same number again, free. [shown only when toggle `welcome_kit` is on (now off): The bigger the pack, the more of the free Welcome Kit comes with it.] One box by the bed, one at work, one in the car: the next bad morning starts with a plaster already in reach.
+- **Buy 1, get 1 free.** Two boxes, twenty plasters.
+- **Buy 3, get 2 free.** Five boxes [shown only when toggle `welcome_kit` is on (now off):, plus the free ebook].
+- **Buy 5, get 3 free.** Eight boxes [shown only when toggle `welcome_kit` is on (now off):, the free ebook and the Mystery gift].
+
+Lede: One box by the bed, one at work, one in the car: the next bad morning starts with a plaster already in reach.
 
 H3: **Everything in your Welcome Offer**
 What it would cost if you bought it all separately
@@ -764,15 +710,15 @@ What it would cost if you bought it all separately
 
 Total value ~~{selected_was}~~ · Today **{selected_price}** · You save {selected_save}
 
-One massage, one chiropractor visit, a heating pad that ties you to a chair, a month of pills. Or a plaster that stays on the spot that aches, for about {per_day_value_1} a day.
+One massage, one chiropractor visit, a heating pad that ties you to a chair, a month of pills. Or a plaster that stays on the spot that aches, from {per_day_value_1} a day.
 
 Label (mono): CHOOSE YOUR PLASTER
 - Option: Lower back
 - Option: Neck or knee
 Label (mono): CHOOSE YOUR WELCOME OFFER
-- Card: +1 free · Buy 1, Get 1 Free · 2 book boxes · 20 plasters · One a day, for 20 days · $39 · ~~As single boxes $78~~ · Save 50% · $1.95 a day
-- Card: Recommended · +2 free · Buy 2, Get 2 Free · 4 book boxes · 40 plasters · One a day, for almost six weeks · $78 · ~~As single boxes $156~~ · Save 50% · $1.95 a day
-- Card: Most plasters · +3 free · Buy 3, Get 3 Free · 6 book boxes · 60 plasters · One a day, for about two months · $117 · ~~As single boxes $234~~ · Save 50% · $1.95 a day
+- Card: +1 free · Buy 1, Get 1 Free · 2 book boxes · 20 plasters · One a day, for 20 days · $39 · ~~As single boxes $78~~ · Save $39
+- Card: Recommended · +2 free · Buy 3, Get 2 Free · 5 book boxes · 50 plasters · One a day, for about seven weeks · $117 · ~~As single boxes $195~~ · Save $78
+- Card: Most plasters · +3 free · Buy 5, Get 3 Free · 8 book boxes · 80 plasters · One a day, for about eleven weeks · $195 · ~~As single boxes $312~~ · Save $117
 {selected_title}, {selected_price}
 
 > *shown only when `urgency.cutoff_enabled` is set (real only):*
@@ -820,6 +766,13 @@ Mono: SMALL BATCHES FROM GUIZHOU · 黔东南
 > > - 2 stars**14**
 > > - 1 star**12**
 > >
+> > **Customer photos** · From verified buyers
+> >
+> >   - Image alt: Sample photo, an AI stand-in for a real customer's photo: an open Norolax box on a kitchen counter, two plasters laid out beside it [labelled Sample]
+> >   - Image alt: Sample photo, an AI stand-in for a real customer's photo: a mirror selfie of a man from behind, the plaster across his lower back [labelled Sample]
+> >   - Image alt: Sample photo, an AI stand-in for a real customer's photo: a woman tying her running shoe in her hallway, the plaster on her lower back [labelled Sample]
+> >   - Image alt: Sample photo, an AI stand-in for a real customer's photo: a woman's hands peeling the liner off one plaster over a kitchen table [labelled Sample]
+> >
 > > Button: **All**
 > > Button: **With photos**
 > > Button: **5 stars**
@@ -850,12 +803,6 @@ Mono: SMALL BATCHES FROM GUIZHOU · 黔东南
 > > - It works for me, but that smell · It stays on all day and I can feel it on my lower back. But the herbal smell is strong, and my wife is not a fan. It fades by the afternoon. And peel it off slowly: the adhesive means business. Three stars for now. · Gary L. · 63 · Omaha, Nebraska · Verified buyer · Lower back plaster · Oct 26, 2026
 > >
 > > Sample layout: realistic stand-ins written for the design, with AI stand-in photos stamped SAMPLE. None is a customer and none is ever published. On the store this wall fills with real, verified reviews from the review app, at every star level, with the buyers' own photos.
-> >
-> > *shown only when toggle `sample` is on (now off):*
-> > H3: **In their own words, on video**
-> > - 0:45 · My first full night in months, and where I put it · Carol T. · 61 · Tucson, Arizona · Verified buyer · filmed with written consent · Lower back plaster
-> > - 1:10 · What I tried before, and why this one is different · Mike R. · 54 · Erie, Pennsylvania · Verified buyer · filmed with written consent · Lower back plaster
-> > - 0:50 · A week of wearing it under my uniform · Denise W. · 47 · Columbus, Ohio · Verified buyer · filmed with written consent · Neck or knee plaster
 > >
 ---
 

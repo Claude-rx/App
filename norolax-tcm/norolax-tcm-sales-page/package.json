@@ -15,7 +15,10 @@
     "port": "python3 tools/port_shopify.py",
     "render:shopify": "node tools/render_shopify.mjs",
     "test:shopify": "node tools/test_shopify.mjs",
-    "check": "npm run build && npm run build:preview && npm run build:preview-doctor && npm run build:preview-samples && npm run qa && npm run copy:check && npm test && npm run port && npm run test:shopify && npm run shoot",
+    "build:story": "python3 tools/build_sections.py --page story && python3 tools/build_sections.py --page story --on doctor --out site/story-preview-doctor.html",
+    "port:story": "python3 tools/port_story.py",
+    "test:story": "node tools/test_story.mjs",
+    "check": "npm run build && npm run build:preview && npm run build:preview-doctor && npm run build:preview-samples && npm run qa && npm run copy:check && npm test && npm run port && npm run test:shopify && npm run shoot && npm run build:story && npm run port:story && npm run test:story",
     "slides": "node tools/make_slides.mjs && python3 tools/make_photos.py sl-product sl-benefits sl-history sl-story sl-compare sl-reviews sl-offer"
   },
   "devDependencies": {

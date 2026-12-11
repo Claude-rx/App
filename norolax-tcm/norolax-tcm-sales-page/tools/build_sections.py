@@ -22,7 +22,10 @@ Run: python3 tools/build_sections.py            (writes site/index.html)
      python3 tools/build_sections.py --on doctor --out site/preview-doctor.html
                                                   (a review build with a real-only block switched on: never shipped,
                                                    never ported; npm run build:preview)
-     python3 tools/build_sections.py --config other.json --out site/other.html"""
+     python3 tools/build_sections.py --config other.json --out site/other.html
+     python3 tools/build_sections.py --page story   (the story advertorial: site/story/*.html -> site/story.html,
+                                                  built by tools/build_story.py with this config, the toggles and the
+                                                  Mustache subset; the sales page build is untouched. docs/16)"""
 import glob, html, json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -104,7 +107,10 @@ def pack_view(i, pk):
     # v8: with the Welcome Kit on, the largest pack's flag can say what is true then ("Most gifts"), else its own flag
     flag = pk.get('kit_flag') if pk.get('kit_flag') and kit_on() else pk.get('flag')
     plasters = int(pk.get('plasters') or n * 10)
-    return dict(pk, idx=i, n=n, title=title, checked=pk['id'] == cfg['offer']['default_pack'], flag=flag or '',
+    # v10 · the gift meter's stop for this pack: "2 free + 1 gift" (the gifts this many boxes unlock)
+    k = len([g for g in (cfg['offer'].get('kit') or {}).get('gifts', []) if n >= int(g['unlock_boxes'])])
+    kit_get = (f"{free} free" if free else 'no box free') + (f" + {k} gift{'s' if k > 1 else ''}" if k else '')
+    return dict(pk, idx=i, n=n, title=title, checked=pk['id'] == cfg['offer']['default_pack'], flag=flag or '', kit_get=kit_get,
                 meta=f"{title} · {plasters} plasters",
                 pct=f'{pct}%' if pct else '', has_pct=pct > 0,
                 has_compare=bool(pk.get('compare_at')), has_flag=bool(flag),
@@ -136,7 +142,11 @@ def ing_view(i, it, group_index):
                 no=f'{group_index + 1:02d}', active=active,
                 meaning_line=('Active ingredient, ' + meaning[0].lower() + meaning[1:]) if active else meaning,
                 img480=f"assets/web/photo/{it['photo']}-480.webp",   # v4: still-life photos (assets/photo/photos.json)
-                img240=f"assets/web/photo/{it['photo']}-240.webp")
+                img240=f"assets/web/photo/{it['photo']}-240.webp",
+                # v10 (Zed: "more images in the Chinese traditional medicine style"): each herb's painted plate (pt-*),
+                # the dried herb as a small round photo on it. The cooling three keep their photo.
+                plate480=f"assets/web/photo/{it['plate']}-480.webp" if it.get('plate') else '',
+                plate800=f"assets/web/photo/{it['plate']}-800.webp" if it.get('plate') else '')
 
 herbs = [ing_view(i, it, n) for n, (i, it) in enumerate([(i, it) for i, it in enumerate(ingredients) if it['group'] == 'herb'])]
 cooling = [ing_view(i, it, n) for n, (i, it) in enumerate([(i, it) for i, it in enumerate(ingredients) if it['group'] == 'cooling'])]
@@ -144,16 +154,37 @@ cooling = [ing_view(i, it, n) for n, (i, it) in enumerate([(i, it) for i, it in 
 styles = [dict(st, checked=st['id'] == cfg['offer'].get('default_style')) for st in cfg['offer'].get('styles', [])]
 # v8 · the free Welcome Kit (offer.kit): one tile per gift, unlocked by the chosen pack's box count (page.js); the
 # totals ("worth up to $97", "3 free gifts worth $72") are computed here for the first paint and by page.js after
-kit_gifts = [dict(g, unlock=int(g['unlock_boxes'])) for g in (cfg['offer'].get('kit') or {}).get('gifts', [])]
-def kit_sum(boxes=None):
-    gs = [g for g in kit_gifts if boxes is None or boxes >= g['unlock']]
-    v = sum(money(g['value']) for g in gs)
-    return len(gs), (fmt_money(v) + ('+' if any('+' in g['value'] for g in gs) else '')) if gs else ''
-flat['kit_worth'] = kit_sum()[1].rstrip('+')
-_kn, _kv = kit_sum(_selp['n'])
-flat['kit_now'] = f"{_kn} free gift{'s' if _kn != 1 else ''} worth {_kv}" if _kn else ''
+# v10 (Zed: "if he buys the second offer, a gift like an ebook; the last offer, the ebook plus the mystery gift"): the
+# gifts unlock by box count, shown as a meter that fills as the pack grows; the line under it says what this pack
+# unlocks and what the next one adds. A gift has a "worth" value only once it is real (value null: the tile says Free).
+# page.js says the same after every change of pack, with the same words (kit_line).
+kit_gifts = [dict(g, unlock=int(g['unlock_boxes']), value=g.get('value') or '', call=g.get('call') or g['name'],
+                  lock='' if _selp['n'] >= int(g['unlock_boxes']) else f"Unlocks at {int(g['unlock_boxes'])} boxes")
+             for g in (cfg['offer'].get('kit') or {}).get('gifts', [])]
+def and_list(xs):
+    return xs[0] if len(xs) == 1 else ', '.join(xs[:-1]) + ' and ' + xs[-1] if xs else ''
+def kit_line(boxes):
+    mine = [g['call'] for g in kit_gifts if boxes >= g['unlock']]
+    nxt = sorted((g for g in kit_gifts if boxes < g['unlock']), key=lambda g: g['unlock'])
+    if not kit_gifts:
+        return ''
+    if not mine:
+        return f"Choose {nxt[0]['unlock']} boxes to unlock {nxt[0]['call']}."
+    if nxt:
+        return f"You unlocked {and_list(mine)}. Choose {nxt[0]['unlock']} boxes to add {nxt[0]['call']}."
+    return f"You unlocked {and_list(mine)}."
+_vals = [g for g in kit_gifts if g['value']]
+flat['kit_worth'] = (fmt_money(sum(money(g['value']) for g in _vals)) if _vals else '')
+flat['kit_now'] = and_list([g['call'] for g in kit_gifts if _selp['n'] >= g['unlock']])
+flat['kit_sum'] = kit_line(_selp['n'])
+flat['kit_count'] = str(len(kit_gifts) or 1)
+_stops = [p['n'] for p in packs]
+flat['kit_fill'] = f"{_stops.index(_selp['n']) / (len(_stops) - 1):.3g}" if len(_stops) > 1 else '1'
+flat['kit_stops'] = str(len(_stops))
+for p in packs:
+    p['kit_on'] = p['n'] <= _selp['n']
 ctx_root = dict(cfg, packs=packs, herbs=herbs, cooling=cooling, ingredients=ingredients, flat=flat, kit_gifts=kit_gifts,
-                styles=styles, has_styles=len(styles) > 1)
+                styles=styles, has_styles=len(styles) > 1, kit_values=bool(_vals), kit_now_on=bool(flat['kit_now']))
 public_cfg = {
     'product_name': cfg['product']['product_name'],
     'shopify_handle': cfg['product']['shopify_handle'],
@@ -264,6 +295,10 @@ def main():
     body = render(body, [ctx_root])
     body = re.sub(r'\{([a-z_0-9]+)\}', lambda m: flat.get(m.group(1)) if flat.get(m.group(1)) is not None else m.group(0), body)
     body = re.sub(r'<!--(?!\s*NX).*?-->\n?', '', body, flags=re.S)           # strip authoring comments
+    # v10: no indentation or blank lines in the shipped page (about 8 KB of the first-screen budget). The sections keep
+    # theirs. The page has no <pre> or pre-wrap text, so only source whitespace goes, never a rendered space.
+    body = re.sub(r'\n[ \t]+', '\n', body)
+    body = re.sub(r'\n{2,}', '\n', body)
 
     # ---------- CSS: one bundle (self-hosted fonts + tokens + components + page), no Google Fonts @import chain ----------
     IMPORT_RE = re.compile(r'@import\s+url\((["\']?).*?\1\)\s*;', re.S)
@@ -320,6 +355,12 @@ def main():
         body = '\n'.join(ln.strip() for ln in body.splitlines() if ln.strip())
         body = minify_css(body)
         open(os.path.join(SITE, 'page.bundle.css'), 'w', encoding='utf-8').write(head + '\n' + body + '\n')
+        # v10: the SAMPLE-only styles (site/samples.css) ship apart, linked only by builds with toggles.sample on, so the
+        # live page never downloads them (about 15 KB of its first screen). Same minifying as the bundle.
+        smp = re.sub(r'/\*.*?\*/', '', read('site', 'samples.css'), flags=re.S)
+        smp = minify_css('\n'.join(ln.strip() for ln in smp.splitlines() if ln.strip()))
+        open(os.path.join(SITE, 'samples.bundle.css'), 'w', encoding='utf-8').write(
+            '/* Generated by tools/build_sections.py from site/samples.css: SAMPLE-only styles, never on the live page. */\n' + smp + '\n')
         return ''.join(f'<link rel="preload" as="font" type="font/woff2" href="assets/fonts/{f}" crossorigin>\n' for f in preload)
 
     font_preloads = css_bundle()
@@ -335,6 +376,7 @@ def main():
                 f'imagesizes="{attr("sizes")}" fetchpriority="high">\n')
     hero_preload = hero_preload_tag()
     seo = cfg['seo']
+    samples_css = '\n<link rel="stylesheet" href="samples.bundle.css">' if cfg['toggles'].get('sample') else ''
     head = f'''<!doctype html>
     <html lang="en">
     <head>
@@ -350,7 +392,7 @@ def main():
     <meta property="og:image" content="assets/web/photo/nx-still-duo-1200.webp">
     <link rel="icon" href="assets/brand/logo/png/favicon.ico">
     <link rel="apple-touch-icon" href="assets/brand/logo/png/norolax-seal-180.png">
-    {hero_preload}{font_preloads}<link rel="stylesheet" href="page.bundle.css">
+    {hero_preload}{font_preloads}<link rel="stylesheet" href="page.bundle.css">{samples_css}
     <script>document.documentElement.classList.add('js');window.NX_CONFIG={json.dumps(public_cfg, ensure_ascii=False)};window.NX_INGREDIENTS={json.dumps(ingredients, ensure_ascii=False)};</script>
     </head>
     <body>
@@ -361,5 +403,12 @@ def main():
     print('wrote', os.path.relpath(OUT_PATH, ROOT), len(out), 'bytes', '| unresolved:', left or 'none')
 
 
+PAGE = arg('--page', 'sales')    # 'story': the advertorial prelander (docs/16), assembled by tools/build_story.py
+
+
 if __name__ == '__main__':
-    main()
+    if PAGE == 'story':
+        import build_story
+        build_story.main(sys.modules[__name__])
+    else:
+        main()

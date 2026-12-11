@@ -27,8 +27,8 @@
   assign tcm_offer_slide_ok = true
   assign hit_1 = false
   assign hit_2 = false
-  assign hit_4 = false
-  assign hit_6 = false
+  assign hit_5 = false
+  assign hit_8 = false
   for v in product.variants
     assign b = v.metafields.norolax.boxes.value | default: 0
     if b == 1
@@ -45,16 +45,16 @@
         assign tcm_offer_slide_ok = false
       endif
     endif
-    if b == 4
-      if v.price == 7800 and v.metafields.norolax.deal.value == 'Buy 2, Get 2 Free'
-        assign hit_4 = true
+    if b == 5
+      if v.price == 11700 and v.metafields.norolax.deal.value == 'Buy 3, Get 2 Free'
+        assign hit_5 = true
       else
         assign tcm_offer_slide_ok = false
       endif
     endif
-    if b == 6
-      if v.price == 11700 and v.metafields.norolax.deal.value == 'Buy 3, Get 3 Free'
-        assign hit_6 = true
+    if b == 8
+      if v.price == 19500 and v.metafields.norolax.deal.value == 'Buy 5, Get 3 Free'
+        assign hit_8 = true
       else
         assign tcm_offer_slide_ok = false
       endif
@@ -66,10 +66,10 @@
   if hit_2 == false
     assign tcm_offer_slide_ok = false
   endif
-  if hit_4 == false
+  if hit_5 == false
     assign tcm_offer_slide_ok = false
   endif
-  if hit_6 == false
+  if hit_8 == false
     assign tcm_offer_slide_ok = false
   endif
 -%}

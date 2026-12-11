@@ -71,32 +71,25 @@
 <div class="wrap">
 <div class="ba__head">
 <p class="eyebrow">{{ section.settings.t_026be34 }}</p>
-<h2 class="h2">{{ section.settings.t_8f052d0 }}</h2>
+<h2 class="h2">{{ section.settings.t_6ce2f60 }}</h2>
 </div>
-<div class="ba__pair">
-<figure class="ba__fig">
-<div class="ph"><img alt="Model at dawn, sitting on the edge of her bed with one hand on her lower back" decoding="async" height="1067" loading="lazy" sizes="(min-width: 1024px) 560px, 50vw" src="{{ 'tcm-photo-nx-before-800.webp' | asset_url }}" srcset="{{ 'tcm-photo-nx-before-480.webp' | asset_url }} 480w, {{ 'tcm-photo-nx-before-800.webp' | asset_url }} 800w, {{ 'tcm-photo-nx-before-1200.webp' | asset_url }} 1200w" width="800"/><span class="ph__tag">{{ section.settings.t_68c2cc7 }}</span></div>
-<figcaption>{{ section.settings.t_4d4e7e4 }}</figcaption>
-</figure>
-<figure class="ba__fig ba__fig--after">
-<div class="ph"><img alt="The same model later that day, kneeling in her vegetable garden with a basket of tomatoes, smiling" decoding="async" height="1067" loading="lazy" sizes="(min-width: 1024px) 560px, 50vw" src="{{ 'tcm-photo-nx-after-800.webp' | asset_url }}" srcset="{{ 'tcm-photo-nx-after-480.webp' | asset_url }} 480w, {{ 'tcm-photo-nx-after-800.webp' | asset_url }} 800w, {{ 'tcm-photo-nx-after-1200.webp' | asset_url }} 1200w" width="800"/><span class="ph__tag">{{ section.settings.t_68c2cc7_2 }}</span></div>
-<figcaption>{{ section.settings.t_2312d6d }}</figcaption>
-</figure>
+<ul class="bax" role="list">
+{%- for block in section.blocks -%}{%- if block.type == 'bax-case' %}<li class="bax__case" data-bax="" {{ block.shopify_attributes }}>
+<div class="bax__pair">
+<figure class="bax__f bax__f--b"><img alt="{{ block.settings.a_alt | escape }}" decoding="async" height="1000" loading="lazy" sizes="(min-width: 1280px) 270px, (min-width: 768px) 23vw, 88vw" src="{% if block.settings.image %}{{ block.settings.image | image_url: width: 640 }}{% else %}{{ block.settings.img_asset | asset_url }}{% endif %}" width="800"/><span class="bax__lab">{{ block.settings.b001 }}</span></figure>
+<figure class="bax__f bax__f--a"><img alt="{{ block.settings.a_alt_2 | escape }}" decoding="async" height="1000" loading="lazy" sizes="(min-width: 1280px) 270px, (min-width: 768px) 23vw, 88vw" src="{% if block.settings.image_2 %}{{ block.settings.image_2 | image_url: width: 640 }}{% else %}{{ block.settings.img_asset_2 | asset_url }}{% endif %}" width="800"/><span class="bax__lab bax__lab--a">{{ block.settings.b002 }}</span></figure>
+<span class="ph__tag bax__model">{{ block.settings.b003 }}</span>
+<div aria-label="Show before or after" class="bax__flip" role="group"><button aria-pressed="true" class="bax__btn" data-v="b" type="button">{{ block.settings.b004 }}</button><button aria-pressed="false" class="bax__btn" data-v="a" type="button">{{ block.settings.b005 }}</button></div>
 </div>
-<div class="ba__more">
-<h3 class="h3 ba__more-h">{{ section.settings.t_9fa992e }}</h3>
-<ul aria-label="Five more before and after scenes, played by models" class="ba__list" role="list" tabindex="0">
-{%- for block in section.blocks -%}{%- if block.type == 'ba-card' %}<li class="ba__card" {{ block.shopify_attributes }}>
-<figure class="ba__half"><div class="ph"><img alt="{{ block.settings.a_alt | escape }}" decoding="async" height="480" loading="lazy" sizes="(min-width: 1024px) 200px, 40vw" src="{% if block.settings.image %}{{ block.settings.image | image_url: width: 640 }}{% else %}{{ block.settings.img_asset | asset_url }}{% endif %}" width="480"/><span class="ph__tag">{{ block.settings.b001 }}</span></div><figcaption>{{ block.settings.b002 }}</figcaption></figure>
-<figure class="ba__half ba__fig--after"><div class="ph"><img alt="{{ block.settings.a_alt_2 | escape }}" decoding="async" height="480" loading="lazy" sizes="(min-width: 1024px) 200px, 40vw" src="{% if block.settings.image_2 %}{{ block.settings.image_2 | image_url: width: 640 }}{% else %}{{ block.settings.img_asset_2 | asset_url }}{% endif %}" width="480"/><span class="ph__tag">{{ block.settings.b003 }}</span></div><figcaption>{{ block.settings.b004 }}</figcaption></figure>
+<ul class="bax__pts"><li class="bax__pt bax__pt--b"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"></circle><path d="M9 9l6 6M15 9l-6 6"></path></svg><span><span class="sr-only">{{ block.settings.b006 }} </span>{{ block.settings.b007 }}</span></li><li class="bax__pt bax__pt--p"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4.5 9.5c0-2 1.6-3 3.4-3 1.3 0 2.2.6 4.1.6s2.8-.6 4.1-.6c1.8 0 3.4 1 3.4 3v5c0 2-1.6 3-3.4 3-1.3 0-2.2-.6-4.1-.6s-2.8.6-4.1.6c-1.8 0-3.4-1-3.4-3z"></path></svg><span><span class="sr-only">{{ block.settings.b008 }} </span>{{ block.settings.b009 }}</span></li><li class="bax__pt bax__pt--a"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"></circle><path d="M8 12.5l2.7 2.7L16 9.8"></path></svg><span><span class="sr-only">{{ block.settings.b010 }} </span>{{ block.settings.b011 }}</span></li></ul>
 </li>
 {% endif -%}{%- endfor -%}
 
 
 
 
+
 </ul>
-</div>
 <p class="caption ba__cap">{{ section.settings.t_d176385 }}</p>
     {% if section.settings.show_real_before_after %}
     <div class="real-stories">{{ section.settings.slot_real_before_after }}</div>
@@ -134,39 +127,9 @@
   },
   {
    "type": "inline_richtext",
-   "id": "t_8f052d0",
-   "label": "Same Tuesday. Different back.",
-   "default": "Same Tuesday. <em>Different back.</em>"
-  },
-  {
-   "type": "text",
-   "id": "t_68c2cc7",
-   "label": "Model",
-   "default": "Model"
-  },
-  {
-   "type": "html",
-   "id": "t_4d4e7e4",
-   "label": "BEFORE · 6:30First steps of the day, one hand on the…",
-   "default": "<span class=\"mono ba__t\">BEFORE · 6:30</span><span class=\"ba__line\">First steps of the day, one hand on the wall. She has already cancelled the garden.</span>"
-  },
-  {
-   "type": "text",
-   "id": "t_68c2cc7_2",
-   "label": "Model",
-   "default": "Model"
-  },
-  {
-   "type": "html",
-   "id": "t_2312d6d",
-   "label": "WITH NOROLAX · 16:00A plaster on since breakfast. Th…",
-   "default": "<span class=\"mono ba__t\">WITH NOROLAX · 16:00</span><span class=\"ba__line\">A plaster on since breakfast. The garden she almost cancelled, and a full basket.</span>"
-  },
-  {
-   "type": "text",
-   "id": "t_9fa992e",
-   "label": "Five more ordinary days.",
-   "default": "Five more ordinary days."
+   "id": "t_6ce2f60",
+   "label": "Same day. Different back.",
+   "default": "Same day. <em>Different back.</em>"
   },
   {
    "type": "text",
@@ -177,20 +140,20 @@
  ],
  "blocks": [
   {
-   "type": "ba-card",
-   "name": "Ba card",
+   "type": "bax-case",
+   "name": "Bax case",
    "settings": [
     {
      "type": "text",
      "id": "b001",
-     "label": "Model",
-     "default": "Model"
+     "label": "Before",
+     "default": "Before"
     },
     {
-     "type": "html",
+     "type": "text",
      "id": "b002",
-     "label": "BEFORE · 9:40Two hours into the workday. She has sto…",
-     "default": "<span class=\"mono ba__t\">BEFORE · 9:40</span><span class=\"ba__sm\">Two hours into the workday. She has stopped hearing the meeting.</span>"
+     "label": "After",
+     "default": "After"
     },
     {
      "type": "text",
@@ -199,16 +162,58 @@
      "default": "Model"
     },
     {
-     "type": "html",
+     "type": "text",
      "id": "b004",
-     "label": "WITH NOROLAX · 15:10On under the sweater since break…",
-     "default": "<span class=\"mono ba__t\">WITH NOROLAX · 15:10</span><span class=\"ba__sm\">On under the sweater since breakfast. Up to the top shelf without a second thought.</span>"
+     "label": "Before",
+     "default": "Before"
+    },
+    {
+     "type": "text",
+     "id": "b005",
+     "label": "After",
+     "default": "After"
+    },
+    {
+     "type": "text",
+     "id": "b006",
+     "label": "Before:",
+     "default": "Before:"
+    },
+    {
+     "type": "text",
+     "id": "b007",
+     "label": "Stiff from the first step of the day",
+     "default": "Stiff from the first step of the day"
+    },
+    {
+     "type": "text",
+     "id": "b008",
+     "label": "The plaster:",
+     "default": "The plaster:"
+    },
+    {
+     "type": "text",
+     "id": "b009",
+     "label": "One plaster at breakfast, worn all day",
+     "default": "One plaster at breakfast, worn all day"
+    },
+    {
+     "type": "text",
+     "id": "b010",
+     "label": "After:",
+     "default": "After:"
+    },
+    {
+     "type": "text",
+     "id": "b011",
+     "label": "In the garden by four, basket full",
+     "default": "In the garden by four, basket full"
     },
     {
      "type": "text",
      "id": "img_asset",
      "label": "Image file (theme asset)",
-     "default": "tcm-photo-nx-ba-desk-before-480.webp"
+     "default": "tcm-photo-nx-before-800.webp"
     },
     {
      "type": "image_picker",
@@ -219,13 +224,13 @@
      "type": "text",
      "id": "a_alt",
      "label": "Alt",
-     "default": "Model at a home desk, one hand pressed to her lower back"
+     "default": "Model at dawn, sitting on the edge of her bed with one hand on her lower back"
     },
     {
      "type": "text",
      "id": "img_asset_2",
      "label": "Image 2 file (theme asset)",
-     "default": "tcm-photo-nx-ba-desk-after-480.webp"
+     "default": "tcm-photo-nx-after-800.webp"
     },
     {
      "type": "image_picker",
@@ -236,7 +241,7 @@
      "type": "text",
      "id": "a_alt_2",
      "label": "Alt 2",
-     "default": "The same model that afternoon, reaching up to a high shelf, a lower back plaster showing under her sweater"
+     "default": "The same model later that day, kneeling in her vegetable garden with a basket of tomatoes, smiling"
     }
    ]
   }

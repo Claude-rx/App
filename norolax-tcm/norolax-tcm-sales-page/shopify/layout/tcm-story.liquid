@@ -1,0 +1,33 @@
+{%- comment -%}
+  The story advertorial's layout (docs/16): written by tools/port_story.py. No store header, cart or sales-page script:
+  the story leads to the sales page through its buttons (the section setting "Where every button goes").
+{%- endcomment -%}
+<!doctype html>
+<html lang="{{ request.locale.iso_code | default: 'en' }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{ page_title }}{% unless page_title contains shop.name %} · {{ shop.name }}{% endunless %}</title>
+{%- if page_description %}<meta name="description" content="{{ page_description | escape }}">{% endif %}
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="{{ canonical_url }}">
+<meta name="theme-color" content="#1F3552">
+<meta property="og:type" content="article">
+<meta property="og:title" content="{{ page_title | escape }}">
+<meta property="og:description" content="{{ page_description | escape }}">
+<meta property="og:url" content="{{ canonical_url }}">
+<meta property="og:image" content="https:{{ 'tcm-photo-pt-press-1200.webp' | asset_url }}">
+<link rel="icon" href="{{ 'tcm-logo-favicon.ico' | asset_url }}">
+<link rel="apple-touch-icon" href="{{ 'tcm-logo-norolax-seal-180.png' | asset_url }}">
+<link rel="preload" as="image" href="{{ 'tcm-photo-pt-press-800.webp' | asset_url }}" imagesrcset="{{ 'tcm-photo-pt-press-240.webp' | asset_url }} 240w, {{ 'tcm-photo-pt-press-480.webp' | asset_url }} 480w, {{ 'tcm-photo-pt-press-800.webp' | asset_url }} 800w, {{ 'tcm-photo-pt-press-1200.webp' | asset_url }} 1200w, {{ 'tcm-photo-pt-press-1600.webp' | asset_url }} 1600w" imagesizes="(min-width: 1080px) 1040px, calc(100vw - 40px)" fetchpriority="high">
+<link rel="preload" as="font" type="font/woff2" href="{{ 'tcm-font-nx-fraunces-300-600-normal-latin.woff2' | asset_url }}" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="{{ 'tcm-font-nx-figtree-400-700-normal-latin.woff2' | asset_url }}" crossorigin>
+<link rel="stylesheet" href="{{ 'tcm-story.css' | asset_url }}">
+<script>document.documentElement.classList.add('js')</script>
+{{ content_for_header }}
+</head>
+<body class="story-page">
+{{ content_for_layout }}
+<script src="{{ 'tcm-story.js' | asset_url }}" defer></script>
+</body>
+</html>

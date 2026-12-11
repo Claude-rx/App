@@ -270,7 +270,7 @@ test('parity: every step shows the same pictures, in the same order, with the sa
   // file name without folder, theme prefix or width: assets/web/photo/nx-ba-lift-after-480.webp and
   // ../assets/tcm-photo-nx-ba-lift-after-480.webp are both nx-ba-lift-after
   const pics = page => page.$$eval('[data-section] img', els => els.map(e => {
-    let n = (e.getAttribute('src') || '').split('?')[0].split('/').pop().replace(/^tcm-/, '');
+    let n = (e.getAttribute('src') || '').split('?')[0].split('/').pop().replace(/^tcm-(?=(eng|herb|hero|photo|logo|print|pattern|scene|pack|kv|font)-)/, '');   // the theme prefix, not a photo named tcm-*
     n = n.replace(/^(eng|herb|hero|photo|logo|print|pattern|scene|pack|kv|font)-/, '').replace(/(-\d+)?\.(webp|png|jpe?g|svg|gif)$/, '');
     const step = e.closest('[data-section]').dataset.section;
     // a gallery thumb in the theme carries its frame's editable alt (one setting per frame), the prototype a short label
@@ -302,7 +302,7 @@ test('liquid: a src, srcset or alt only ever sits on an image (or a media elemen
 test('commerce: prices, per-day figures and struck prices come from the variants', async () => {
   const p = await open('shopify/_preview/index.html', 1440, 900);
   const packs = await p.$$eval('#packs-5 .pack', els => els.map(e => ({
-    title: e.querySelector('.pack__title').textContent.trim(), per: e.querySelector('.pack__per').textContent.trim(),
+    title: e.querySelector('.pack__title').textContent.trim(), per: e.querySelector('.pack__per')?.textContent.trim() || null,
     now: e.querySelector('.pack__now').textContent.trim(), was: e.querySelector('.pack__was')?.textContent.replace('As single boxes ', '').trim() || null,
     flag: e.querySelector('.pack__flag')?.textContent.trim() || null, lines: [...e.querySelectorAll('.pack__lines span')].map(s => s.textContent),
     deal: e.querySelector('.pack__deal')?.textContent || null, free: e.querySelector('.pack__free')?.textContent || null,
@@ -310,10 +310,11 @@ test('commerce: prices, per-day figures and struck prices come from the variants
     variant: e.querySelector('input').dataset.variant })));
   assert.deepEqual(packs, PK.map(c => {
     const n = BOXES(c);
-    return { title: `${n} book box${n > 1 ? 'es' : ''} · ${PLASTERS(c)} plasters`, per: c.per_day, now: c.price, was: c.compare_at || null, flag: c.flag || null, lines: c.lines,
+    // v10: no price a day on the cards; the saving in money; the pack shot for 2, 5 and 8 boxes, else the bundle shot
+    return { title: `${n} book box${n > 1 ? 'es' : ''} · ${PLASTERS(c)} plasters`, per: null, now: c.price, was: c.compare_at || null, flag: c.flag || null, lines: c.lines,
       deal: c.deal || null, free: c.free_boxes ? `+${c.free_boxes} free` : null,
-      save: c.compare_at ? PCT(cents(c.compare_at), cents(c.price)) : null,
-      img: `../assets/tcm-photo-nx-bundle-${Math.min(n, 6)}-240.webp`, variant: String(VID(n)) };
+      save: c.compare_at ? `Save ${usd(cents(c.compare_at) - cents(c.price))}` : null,
+      img: `../assets/tcm-photo-${[2, 5, 8].includes(n) ? `nx-pack-${n}` : `nx-bundle-${Math.min(n, 6)}`}-240.webp`, variant: String(VID(n)) };
   }));
   // the hidden single box keeps its regular price on sale (it is what makes "free" true) but never shows as a card
   if (HIDDEN_SINGLE) assert.equal(await p.$$eval('.pack[data-pack="1-box"]', e => e.length), 0, 'the single box showed as a card');
@@ -360,12 +361,11 @@ test('styles: the switch lists the product styles; a style re-points the cards a
   await p.click('#styles-5 .style__radio[value="neck-or-knee"]');
   const cards = await p.$$eval('#packs-16 .pack', els => els.map(e => [e.querySelector('input').dataset.variant, e.querySelector('input').disabled,
     e.querySelector('.pack__now').textContent, e.querySelector('.pack__was:not([hidden])')?.lastChild.textContent || null,
-    e.querySelector('.pack__save:not([hidden])')?.textContent || null, e.querySelector('.pack__per').textContent.trim()]));
+    e.querySelector('.pack__save:not([hidden])')?.textContent || null]));
   const single = p2[0];
   assert.deepEqual(cards, PK.map(c => {
     const n = BOXES(c), price = p2[ALL.indexOf(c)], was = n > 1 && single * n > price ? single * n : null;
-    return [String(VID(100 + n)), c === LAST, usd(price), was ? usd(was) : null, was ? PCT(was, price) : null,
-      `$${(price / 100 / (c.plasters || n * 10)).toFixed(2)} a day`];
+    return [String(VID(100 + n)), c === LAST, usd(price), was ? usd(was) : null, was ? `Save ${usd(was - price)}` : null];   // v10: the saving in dollars
   }));
   assert.equal(await p.$eval('#packs-5 .pack__radio:checked', r => r.value), FIRST.id, 'sold-out pack kept selected');
   assert.equal(await p.$eval('#atc', b => b.textContent.replace(/\s+/g, ' ').trim()), ATC(usd(p2[ALL.indexOf(FIRST)])));
@@ -414,6 +414,7 @@ const kitState = p => p.evaluate(() => {
   return { tiles: [...document.querySelectorAll('#kit-5 .kit__g')].map(g => ({ name: T(g.querySelector('.kit__name')), val: T(g.querySelector('.kit__val s')),
       on: g.classList.contains('is-on'), lock: T(g.querySelector('.kit__lock')), tag: T(g.querySelector('.kit__tag')), img: g.querySelector('img')?.getAttribute('src') || '' })),
     worth: T(document.querySelector('[data-kit-worth]')), sum: T(document.querySelector('[data-kit-sum]')),
+    meter: [...document.querySelectorAll('#kit-5 .kit__stop .kit__at')].map(T),
     chips: [...document.querySelectorAll('#packs-5 .pack')].map(c => [...c.querySelectorAll('.pack__gift')].map(T)),
     stack: [...document.querySelectorAll('[data-stack] .stack-v__gift')].map(T), rating: T(document.querySelector('.rating')), ann: T(document.querySelector('.ann')) };
 });
@@ -426,7 +427,7 @@ test('offer: the Welcome Kit and the rating line stay off the storefront until r
   }
   const gb = schemaOf('tcm-01-05-first-screen.liquid').blocks.find(b => b.type === 'gift');
   assert.ok(gb, 'no "gift" block type in the first-screen section');
-  for (const k of ['name', 'short', 'value', 'unlock', 'image', 'img_asset', 'alt', 'tag']) assert.ok(gb.settings.some(x => x.id === k), `gift block setting ${k} missing`);
+  for (const k of ['name', 'short', 'call', 'value', 'unlock', 'image', 'img_asset', 'alt', 'tag']) assert.ok(gb.settings.some(x => x.id === k), `gift block setting ${k} missing`);
   const fs5 = Object.values(template.sections).find(x => x.type === 'tcm-01-05-first-screen');
   assert.deepEqual((fs5.block_order || Object.keys(fs5.blocks)).map(k => fs5.blocks[k]).filter(b => b.type === 'gift').map(b => b.settings.name),
     KIT.map(g => g.name), 'the template carries one gift block per config gift, in order');
@@ -442,15 +443,17 @@ test('offer: the Welcome Kit and the rating line stay off the storefront until r
   render('kit-live.html', '--toggles-on');
   const p1 = await open('shopify/_preview/kit-live.html', 1440, 900);
   const s1 = await kitState(p1);
-  assert.deepEqual(s1.tiles.map(t => [t.name, t.val, t.tag]), KIT.map(g => [g.name, g.value, 'Illustration']));
+  assert.deepEqual(s1.tiles.map(t => [t.name, t.val, t.tag]), KIT.map(g => [g.name, g.value || '', 'Illustration']));
   assert.deepEqual(s1.tiles.map(t => t.img), KIT.map(g => `../assets/tcm-photo-${g.image}-240.webp`), 'a gift tile without its theme picture');
   const n = BOXES(DEF), mine = KIT.filter(g => n >= g.unlock_boxes);
   assert.deepEqual(s1.tiles.map(t => t.on), KIT.map(g => n >= g.unlock_boxes), 'tiles lit for the default pack');
-  assert.deepEqual(s1.tiles.map(t => t.lock), KIT.map(g => n >= g.unlock_boxes ? '' : `With ${g.unlock_boxes} boxes`));
-  assert.equal(s1.worth, usd(KIT.reduce((a, g) => a + cents(g.value), 0)), 'the kit total adds up the gift values');
+  assert.deepEqual(s1.tiles.map(t => t.lock), KIT.map(g => n >= g.unlock_boxes ? '' : `Unlocks at ${g.unlock_boxes} boxes`));
+  const allV = KIT.reduce((a, g) => a + (g.value ? cents(g.value) : 0), 0);
+  assert.equal(s1.worth, allV ? usd(allV) : '', 'the gifts total adds up the gift values (none: no "worth up to")');
+  assert.deepEqual(s1.meter, PK.map(c => `${BOXES(c)} boxes`), 'the gift meter has one stop per pack card');
   assert.deepEqual(s1.chips, PK.map(c => KIT.filter(g => BOXES(c) >= g.unlock_boxes).map(g => g.short)));
-  assert.deepEqual(s1.stack, mine.map(g => `Free gift: ${g.name} ${g.value}`), 'step 16 lists the gifts of the default pack');
-  assert.ok(s1.ann.includes('+ a free Welcome Kit'), 'the header bar names the kit once it is on');
+  assert.deepEqual(s1.stack, mine.map(g => `Free gift: ${g.name} ${g.value || 'Free'}`), 'step 16 lists the gifts of the default pack');
+  assert.ok(s1.ann.includes('+ free gifts'), 'the header bar names the gifts once they are on');
   assert.equal(s1.rating, '', 'the sample rating line on the live theme');
   assert.deepEqual(p1.errors, []); assert.deepEqual(p1.failed, []);
   await p1.click(`#packs-5 .pack__radio[value="${LAST.id}"]`);
@@ -466,54 +469,90 @@ test('offer: the Welcome Kit and the rating line stay off the storefront until r
   assert.ok(!/class="rating"/.test(readPreview('kit-preview-off.html')) && !/id="kit-5"/.test(readPreview('kit-preview-off.html')), 'kit or rating with preview_samples unticked');
 });
 
-// v9: the whole story is step 6, in nine acts (Act 0 to the final act); the hero, his signature and the doctor live there
+// v10: step 6 is the problem and the root problem (Act 0, Act 1); the journey is on the story page (site/story/). The hero,
+// his signature and the doctor live in step 8, in its last block (8e, #who: who brought it home).
 const storyOf = html => {
   const m = html.match(/<section class="story" data-section="06-problem"[\s\S]*?<\/section>/);
   return m ? m[0] : '';
 };
-const ACTS = ['act-0', 'act-1', 'act-2', 'act-3', 'act-4', 'act-5', 'act-6', 'act-7', 'act-8'];
-const heads = (two, four) => ['How long has your back been running your day?', 'Why it keeps coming back.', two,
-  'The other way. The one they never wrote down.', four, 'Some of the eleven take years to reach.', 'Never written down. Handed down.',
-  'The same eleven botanicals. A new way to wear them.', 'Home again, with the old way in his hands.'];
-const FOUNDER_HEADS = heads('Born in China. A life in California.', 'Someone had to carry it across.');
-const DOCTOR_HEADS = heads('A California doctor with roots in China.', 'A California doctor went back for the secret.');
-const HERO_FIGS = [['pb-back', 'Illustration'], ['fd-california', 'Dramatization · Model'], ['fd-young', 'Dramatization · Models'],
-  ['pt-mountain', 'Illustration'], ['st-flight', 'Dramatization'], ['fd-route-map', 'Illustration'], ['fd-journey', 'Dramatization · Model'],
-  ['fd-hero-elder', 'Dramatization · Models'], ['st-gather', 'Dramatization · Model'], ['pt-sanqi', 'Illustration'], ['pt-duzhong', 'Illustration'],
-  ['pt-xuejie', 'Illustration'], ['pt-transmit', 'Illustration'], ['pt-grind', 'Illustration'], ['pt-cook', 'Illustration'], ['pt-press', 'Illustration'],
-  ['st-then-now', 'Dramatization'], ['fd-handover', 'Dramatization · Models'], ['fd-home', 'Dramatization · Model']];
-const HERO_NOTE = 'The journey photos are dramatizations: the founder and the people in the story are played by models. The paintings in this step are illustrations.';
-const storyInfo = p => p.evaluate(() => {
+const heroOf = html => {
+  const m = html.match(/<div class="band band--indigo bridge home hero8" id="who">[\s\S]*?<\/section>/);
+  return m ? m[0] : '';
+};
+const ACTS = ['act-0', 'act-1'];
+const S8_PARTS = ['reveal', 'herbs', 'gather', 'craft', 'age', 'why', 'hero8'];
+const FOUNDER_NOTE = 'The photo is a dramatization: the founder is played by a model.';
+const heroInfo = p => p.evaluate(() => {
   const P = document.querySelector('#problem');
+  const H = document.querySelector('#who');
   const t = x => (x?.textContent || '').replace(/\s+/g, ' ').trim();
-  return { acts: [...P.querySelectorAll('.act')].map(a => a.id), nav: [...P.querySelectorAll('.acts a')].map(a => a.getAttribute('href')),
-    heads: [...P.querySelectorAll('.act')].map(a => t(a.querySelector('h2, h3'))), pictured: [...P.querySelectorAll('.act')].map(a => a.querySelectorAll('img').length),
-    text: t(P), photo: P.querySelector('.bridge__me img')?.getAttribute('alt'), pins: P.querySelectorAll('.bridge__pin').length, turn: P.querySelectorAll('.turn li').length,
-    figs: [...P.querySelectorAll('figure')].filter(f => f.querySelector('img') && f.querySelector('.ph__tag')).map(f => ({ tag: t(f.querySelector('.ph__tag')),
+  const last = c => c.classList[c.classList.length - 1];
+  return { acts: [...P.querySelectorAll('.act')].map(a => a.id), nav: P.querySelectorAll('.acts').length,
+    parts: [...document.querySelector('#secret').children].map(last), end: [...H.querySelector('.wrap').children].map(last),
+    h: t(H.querySelector('h3')), pts: [...H.querySelectorAll('.hero8__pts li')].map(t), text: t(H), note: t(H.querySelector('.bridge__note')),
+    photo: H.querySelector('.bridge__sign:not(.bridge__sign--dr) .bridge__me img')?.getAttribute('alt'),
+    figs: [...H.querySelectorAll('figure')].filter(f => f.querySelector('img') && f.querySelector('.ph__tag')).map(f => ({ tag: t(f.querySelector('.ph__tag')),
       alt: f.querySelector('img').getAttribute('alt') || '', src: f.querySelector('img').getAttribute('src') || '' })),
-    imgs: [...P.querySelectorAll('figure img')].map(i => ({ src: i.getAttribute('src'), alt: i.getAttribute('alt'), loading: i.getAttribute('loading'), sizes: i.getAttribute('sizes') })),
-    end: [...P.querySelector('#act-8 .wrap').children].map(c => c.classList[c.classList.length - 1]), note: t(P.querySelector('#act-8 .bridge__note')),
+    imgs: [...H.querySelectorAll('figure img')].map(i => ({ src: i.getAttribute('src'), alt: i.getAttribute('alt'), loading: i.getAttribute('loading'), sizes: i.getAttribute('sizes') })),
     herbsH: t(document.querySelector('#herbs h3')) };
 });
-const nameOf = src => (src.match(/tcm-photo-([a-z-]+?)-\d+\.webp/) || [, src])[1];
-test("founder: the whole story renders on the storefront with its hero; his signature stays off by default, and while the name has [brackets] or no photo", () => {
+const nameOf = src => (src.match(/tcm-photo-([a-z0-9-]+?)-\d+\.webp/) || [, src])[1];
+test("founder: the founder's card ends step 8 on the storefront; his signature stays off by default, and while the name has [brackets] or no photo", () => {
   render('founder-off.html');
-  const plain = storyOf(fs.readFileSync(path.join(SHOP, '_preview', 'founder-off.html'), 'utf8'));
-  assert.ok(plain && /Someone had to/.test(plain) && /tcm-photo-fd-hero-elder-/.test(plain), 'the story and its hero did not render on the storefront (Zed: "we must have the hero")');
-  for (const a of ACTS) assert.ok(plain.includes(`id="${a}"`), `${a} did not render on the storefront`);
+  const html = fs.readFileSync(path.join(SHOP, '_preview', 'founder-off.html'), 'utf8');
+  const plain = heroOf(html);
+  assert.ok(plain && /Someone had to/.test(plain) && /tcm-photo-fd-home-/.test(plain), 'the hero did not render on the storefront (Zed: "we must have the hero")');
+  const story = storyOf(html);
+  for (const a of ACTS) assert.ok(story.includes(`id="${a}"`), `${a} did not render on the storefront`);
+  assert.ok(!/id="act-2"|class="who|bridge__sign/.test(story), 'step 6 still carries the journey or a hero part (v10: the story page)');
   assert.ok(!/bridge__sign/.test(plain), 'the signature rendered with the switch off');
-  assert.ok(!/[[\]]|\{\{|⟦/.test(plain.replace(/<[^>]+>/g, '')), 'a bracket or an unrendered tag in the story');
+  assert.ok(!/[[\]]|\{\{|⟦/.test(plain.replace(/<[^>]+>/g, '')), 'a bracket or an unrendered tag in the hero block');
   render('founder-brackets.html', '--toggles-on');
-  const br = storyOf(fs.readFileSync(path.join(SHOP, '_preview', 'founder-brackets.html'), 'utf8'));
+  const br = heroOf(fs.readFileSync(path.join(SHOP, '_preview', 'founder-brackets.html'), 'utf8'));
   assert.ok(br && !/bridge__sign/.test(br), 'the signature rendered on the storefront with a [bracketed] name and no photo');
-  const s = schemaOf('tcm-06-problem.liquid');
+  const s = schemaOf('tcm-08-solution-mechanism.liquid');
   const ids = s.settings.map(x => x.id);
   for (const k of ['show_narrator', 'opt_founder_name', 'founder_photo']) assert.ok(ids.includes(k), `setting ${k} missing`);
   for (const k of ['opt_founder_origin', 'opt_founder_home', 'opt_founder_home_short']) assert.ok(!ids.includes(k), `retired setting ${k} is back`);
   assert.equal(s.settings.find(x => x.id === 'founder_photo').type, 'image_picker');
   assert.equal(s.settings.find(x => x.id === 'show_narrator').default, false);
+  assert.match(s.settings.find(x => x.id === 'show_narrator').label, /^Show 8/);
   assert.match(s.settings.find(x => x.id === 'opt_founder_name').default, /\[/, 'the name default should be a [bracketed] placeholder');
-  assert.ok(!schemaOf('tcm-08-solution-mechanism.liquid').settings.some(x => /founder|doctor|narrator/.test(x.id || '')), 'step 8 still carries founder or doctor settings (v9: the story is step 6)');
+  assert.ok(!schemaOf('tcm-06-problem.liquid').settings.some(x => /founder|doctor|narrator/.test(x.id || '')), 'step 6 still carries founder or doctor settings (v10: the hero is step 8)');
+});
+
+test('founder: the theme editor shows the signature to fill in; with a real name and photo it signs the end of step 8', async () => {
+  render('founder-editor.html', '--toggles-on', '--design-mode');
+  const ed = heroOf(fs.readFileSync(path.join(SHOP, '_preview', 'founder-editor.html'), 'utf8'));
+  assert.ok(ed && /bridge__sign/.test(ed), 'the theme editor did not show the signature');
+  assert.match(ed, /bridge__empty/, 'no photo placeholder in the editor view');
+  render('founder-real.html', '--toggles-on', '--founder-real');
+  const html = fs.readFileSync(path.join(SHOP, '_preview', 'founder-real.html'), 'utf8');
+  assert.ok(!/Liquid error/i.test(html), 'Liquid error in the founder render');
+  const ch = heroOf(html);
+  assert.ok(ch && /bridge__sign/.test(ch), 'the signature did not render with a real name and a photo');
+  assert.ok(!ch.includes('['), 'a bracket shows in the hero block');
+  assert.ok(!/bridge__empty/.test(ch), 'the placeholder shows although a photo is chosen');
+  const p = await open('shopify/_preview/founder-real.html', 1440, 900);
+  const info = await heroInfo(p);
+  assert.deepEqual(p.errors, []);
+  assert.deepEqual(info.acts, ACTS, 'step 6: the problem and the root problem');
+  assert.equal(info.nav, 0, 'no story index (v10)');
+  assert.deepEqual(info.parts, S8_PARTS, 'step 8 runs answer, herbs, gathering, old way made new, history, why, who brought it home');
+  assert.equal(info.h, 'Someone had to carry it across.');
+  assert.equal(info.pts.length, 3, 'three bullets about the founder');
+  assert.equal(info.photo, 'The founder of Norolax');
+  assert.deepEqual(info.end, ['hero8__who', 'bridge__sign', 'bridge__note', 'story__end']);
+  assert.equal(info.note, FOUNDER_NOTE);
+  assert.deepEqual(info.figs.map(x => [nameOf(x.src), x.tag]), [['fd-home', 'Dramatization · Model']], 'the founder card photo or its tag changed');
+  assert.match(info.figs[0].alt, /^Dramatization with a model: /);
+  assert.ok(info.figs.every(x => x.src.includes('tcm-')), 'a hero image is not a theme asset');
+  for (const t of ['Test Founder', 'Born in China.', 'Guizhou', 'eleven botanicals whole'])
+    assert.ok(info.text.includes(t), `"${t}" missing from the hero block`);
+  assert.ok(!/[–—]/.test(info.text), 'a dash in the hero block');
+  assert.ok(!/\b(Dr\.?|doctor|physician|M\.D\.|licensed)\b/i.test(info.text), 'a medical title in the founder card');
+  assert.equal(info.herbsH, 'The secret was never a hidden ingredient.', 'step 8 tells the eleven botanicals in the brand voice');
+  await close(p);
 });
 
 test('certificates: the paperwork stays off the storefront until every number is real; never a SAMPLE mark or "FDA approved"', async () => {
@@ -539,64 +578,27 @@ test('certificates: the paperwork stays off the storefront until every number is
   await close(p);
 });
 
-test('founder: the theme editor shows the signature to fill in; with a real name and photo it signs the final act of step 6', async () => {
-  render('founder-editor.html', '--toggles-on', '--design-mode');
-  const ed = storyOf(fs.readFileSync(path.join(SHOP, '_preview', 'founder-editor.html'), 'utf8'));
-  assert.ok(ed && /bridge__sign/.test(ed), 'the theme editor did not show the signature');
-  assert.match(ed, /bridge__empty/, 'no photo placeholder in the editor view');
-  render('founder-real.html', '--toggles-on', '--founder-real');
-  const html = fs.readFileSync(path.join(SHOP, '_preview', 'founder-real.html'), 'utf8');
-  assert.ok(!/Liquid error/i.test(html), 'Liquid error in the founder render');
-  const ch = storyOf(html);
-  assert.ok(ch && /bridge__sign/.test(ch), 'the signature did not render with a real name and a photo');
-  assert.ok(!ch.includes('['), 'a bracket shows in the story');
-  assert.ok(!/bridge__empty/.test(ch), 'the placeholder shows although a photo is chosen');
-  const p = await open('shopify/_preview/founder-real.html', 1440, 900);
-  const info = await storyInfo(p);
-  assert.deepEqual(p.errors, []);
-  assert.deepEqual(info.acts, ACTS, 'the nine acts are not all there, in order');
-  assert.deepEqual(info.nav, ACTS.map(a => '#' + a), 'the story index must link every act');
-  assert.deepEqual(info.heads, FOUNDER_HEADS);
-  assert.ok(info.pictured.every(n => n >= 1), `every act is shown with a picture (${info.pictured})`);
-  assert.equal(info.photo, 'The founder of Norolax');
-  assert.equal(info.pins, 2);
-  assert.equal(info.turn, 6, 'the old way made new: three kept, three new');
-  assert.deepEqual(info.figs.map(x => [nameOf(x.src), x.tag]), HERO_FIGS, 'the pictures of the story or their tags changed');
-  for (const x of info.figs) {
-    if (/^Dramatization with/.test(x.alt)) assert.match(x.tag, /^Dramatization · Models?$/, `a person played by a model without the Model tag: ${x.src}`);
-    if (/Model/.test(x.tag)) assert.match(x.alt, /^Dramatization with (a model|models)/, `a Model photo whose alt does not say so: ${x.src}`);
-  }
-  assert.ok(info.figs.every(x => x.src.includes('tcm-')), 'a story image is not a theme asset');
-  assert.deepEqual(info.end, ['bridge__intro', 'wide', 'bridge__sign', 'bridge__note', 'story__end']);
-  assert.equal(info.note, HERO_NOTE);
-  for (const t of ['Test Founder', 'Born in China.', 'A life in California', 'CALIFORNIA', 'Our founder went back to the Miao mountains of Guizhou'])
-    assert.ok(info.text.includes(t), `"${t}" missing from the story`);
-  assert.ok(!/[–—]/.test(info.text), 'a dash in the story');
-  assert.ok(!/\b(Dr\.?|doctor|physician|M\.D\.|licensed)\b/i.test(info.text), 'a medical title in the founder story');
-  assert.equal(info.herbsH, 'The secret was never a hidden ingredient.', 'step 8 tells the eleven botanicals in the brand voice');
-  await close(p);
-});
-
-const DR_KEYS = ['doctor_name', 'doctor_short', 'doctor_credential', 'doctor_city', 'doctor_roots', 'doctor_age', 'doctor_years', 'doctor_trip_date', 'doctor_trip_length',
-  'doctor_quote', 'doctor_licence', 'doctor_disclosure', 'doctor_photo_note'];
-const DR_SHOTS = ['clinic', 'roots', 'elders', 'journey', 'hero', 'herbs', 'maker', 'hold', 'home', 'apply', 'portrait'];
-const DR_PICKERS = DR_SHOTS.map(k => `doctor_photo_${k}`);
-const hasDoctor = file => /id="doctor"/.test(storyOf(fs.readFileSync(path.join(SHOP, '_preview', file), 'utf8')));
-test("doctor: the founder's story stays on the storefront until the doctor is real (switch on, no [brackets], eleven photos)", () => {
+// the doctor facts and the one photo step 8 shows; the licence and the disclosure are always required
+const DR_KEYS = ['doctor_name', 'doctor_short', 'doctor_credential', 'doctor_city', 'doctor_age', 'doctor_years', 'doctor_quote', 'doctor_licence',
+  'doctor_disclosure', 'doctor_photo_note'];
+const DR_PICKERS = ['doctor_photo_hold'];
+const hasDoctor = file => /id="doctor"/.test(heroOf(fs.readFileSync(path.join(SHOP, '_preview', file), 'utf8')));
+test("doctor: the founder's card stays on the storefront until the doctor is real (switch on, no [brackets], his photo chosen)", () => {
   render('doctor-off.html');
   assert.ok(!hasDoctor('doctor-off.html'), 'the doctor version rendered with the switch off');
   render('doctor-brackets.html', '--doctor');
-  const br = storyOf(fs.readFileSync(path.join(SHOP, '_preview', 'doctor-brackets.html'), 'utf8'));
-  assert.ok(br && !/id="doctor"/.test(br) && /fd-hero-elder/.test(br), 'with [bracketed] facts the storefront must keep the founder');
+  const br = heroOf(fs.readFileSync(path.join(SHOP, '_preview', 'doctor-brackets.html'), 'utf8'));
+  assert.ok(br && !/id="doctor"/.test(br) && /fd-home/.test(br), 'with [bracketed] facts the storefront must keep the founder');
   for (const k of [...DR_KEYS.map(k => `opt_${k}`), ...DR_PICKERS]) {
     render('doctor-missing.html', '--doctor-real', '--doctor-blank', k);
     assert.ok(!hasDoctor('doctor-missing.html'), `the doctor version rendered with ${k} not filled in`);
   }
-  const s = schemaOf('tcm-06-problem.liquid');
+  const s = schemaOf('tcm-08-solution-mechanism.liquid');
   const by = Object.fromEntries(s.settings.filter(x => x.id).map(x => [x.id, x]));
   assert.equal(by.show_doctor?.type, 'checkbox');
   assert.equal(by.show_doctor.default, false, 'show_doctor must default to off');
-  assert.ok(s.settings.some(x => x.type === 'header' && x.content === '6 · The doctor (real doctor only)'), 'no doctor header in the theme editor');
+  assert.match(by.show_doctor.label, /^Show 8/);
+  assert.ok(s.settings.some(x => x.type === 'header' && x.content === '8 · The doctor (real doctor only)'), 'no doctor header in the theme editor');
   for (const k of DR_KEYS) {
     assert.ok(by[`opt_${k}`], `setting opt_${k} missing`);
     assert.match(by[`opt_${k}`].default, /^\[.+\]$/, `opt_${k} default should be a [bracketed] placeholder`);
@@ -605,6 +607,7 @@ test("doctor: the founder's story stays on the storefront until the doctor is re
     assert.equal(by[k]?.type, 'image_picker', `picker ${k} missing`);
     assert.match(by[k].label, /never generated/, `picker ${k} must say the photo is never generated`);
   }
+  assert.deepEqual(s.settings.filter(x => /^doctor_photo_/.test(x.id || '')).map(x => x.id), DR_PICKERS, 'step 8 asks only for the photo it shows');
 });
 
 const SAMPLE_RE = /sample|AI stand-in|data-sample|rev__stamp|doc__stamp|gal__sample/i;
@@ -623,17 +626,15 @@ test('preview: on the live theme no SAMPLE part renders, whatever is switched on
   // a preview theme with the box unticked: the same
   render('preview-off.html', '--role', 'unpublished', '--no-preview');
   assert.ok(!SAMPLE_RE.test(readPreview('preview-off.html')), 'a SAMPLE part renders with preview_samples unticked');
-  // a preview theme (unpublished or development): the doctor's eleven stand-ins in step 6, frame 2 of the gallery, the stamped paperwork and review cards
+  // a preview theme (unpublished or development): the doctor's stand-in in step 8, frame 2 of the gallery, the stamped paperwork and review cards
   for (const role of ['unpublished', 'development']) {
     render(`preview-${role}.html`, '--role', role);
     const h = readPreview(`preview-${role}.html`);
-    const dr = storyOf(h);
-    assert.ok(/id="doctor"/.test(dr), `${role}: the SAMPLE doctor does not show in step 6`);
-    for (const k of ['clinic', 'roots', 'elders', 'journey', 'master', 'herbs', 'maker', 'hold', 'home', 'apply', 'portrait'])
-      assert.ok(dr.includes(`tcm-photo-sample-dr-${k}-`), `${role}: stand-in ${k} missing in step 6`);
-    assert.ok(/WHAT THE MASTERS SHOWED HIM/.test(dr), `${role}: what the masters showed the doctor is missing in act 5`);
-    assert.ok(!/bridge__empty/.test(dr), `${role}: an empty slot shows beside the stand-ins`);
-    assert.ok(!/Someone had to|fd-hero-elder/.test(dr), `${role}: the founder's story shows beside the doctor's`);
+    const dr = heroOf(h);
+    assert.ok(/id="doctor"/.test(dr), `${role}: the SAMPLE doctor does not show in step 8`);
+    assert.ok(dr.includes('tcm-photo-sample-dr-hold-'), `${role}: the doctor's stand-in is missing in step 8`);
+    assert.ok(!/bridge__empty/.test(dr), `${role}: an empty slot shows beside the stand-in`);
+    assert.ok(!/Someone had to|fd-home/.test(dr), `${role}: the founder's card shows beside the doctor`);
     assert.match(h, /class="docs"[\s\S]*doc__stamp/, `${role}: the stamped paperwork does not show`);
     assert.match(h, /id="reviews"[\s\S]*rev__stamp/, `${role}: the SAMPLE review cards do not show`);
     // v8: the four stamped document pictures (opening larger) and the review wall: summary, filters, 8 photo + 4 text reviews
@@ -653,47 +654,84 @@ test('preview: on the live theme no SAMPLE part renders, whatever is switched on
   }
 });
 
-test('doctor: the editor on the live theme shows eleven empty photo slots, never a stand-in', () => {
+test('proof (v10): a preview theme shows the SAMPLE testimonials, doctors wall and video reviews in step 8 and the customer photos in step 18, as the prototype does; the live theme shows none, nor loads their styles', async () => {
+  for (const [out, flags] of [['proof-live.html', ['--toggles-on']], ['proof-live-doctor.html', ['--doctor', '--design-mode']]]) {
+    render(out, ...flags);
+    const live = readPreview(out);
+    for (const bad of ['id="voices"', 'id="doctors"', 'id="videos"', '<video', '.mp4', 'tcm-preview.css', 'rvw__pics', 'tst__', 'drw__', 'sample-docus-', 'sample-tm-'])
+      assert.ok(!live.includes(bad), `${out}: the live theme renders ${bad}`);
+  }
+  render('proof-preview.html', '--role', 'unpublished');
+  const h = readPreview('proof-preview.html');
+  assert.ok(!/Liquid error/i.test(h), 'Liquid error');
+  assert.match(h, /<link rel="stylesheet" href="[^"]*tcm-preview\.css[^"]*">/, 'the preview theme does not link the SAMPLE styles');
+  assert.ok(fs.existsSync(path.join(SHOP, 'assets', 'tcm-preview.css')), 'assets/tcm-preview.css missing');
+  for (let n = 1; n <= 3; n++) {
+    assert.ok(h.includes(`tcm-photo-sample-tm-${n}-`), `testimonial photo ${n}`);
+    assert.match(h, new RegExp(`poster="[^"]*tcm-photo-sample-vid-${n}-480\\.webp[^"]*"`), `video poster ${n}`);
+    assert.match(h, new RegExp(`<source src="[^"]*tcm-video-sample-vid-${n}\\.mp4[^"]*" type="video/mp4"`), `video ${n}`);
+    const mp4 = path.join(SHOP, 'assets', `tcm-video-sample-vid-${n}.mp4`);
+    assert.ok(fs.existsSync(mp4) && fs.statSync(mp4).size < 600 * 1024, `assets/tcm-video-sample-vid-${n}.mp4 missing or over 600 KB`);
+  }
+  for (let n = 1; n <= 8; n++) assert.ok(h.includes(`tcm-photo-sample-docus-${n}-`), `doctor photo ${n}`);
+  for (let n = 1; n <= 4; n++) assert.ok(h.includes(`tcm-photo-sample-rvp-${n}-`), `customer photo ${n}`);
+  // in the browser: the same order, words and styles as the prototype's review build
+  const grab = p => p.evaluate(() => {
+    const T = e => (e?.textContent || '').replace(/\s+/g, ' ').trim();
+    const c = document.querySelector('#voices .tst__c'), d = document.querySelector('#doctors .drw__ph img');
+    return { order: [...document.querySelector('#secret').children].map(x => x.id || x.classList[x.classList.length - 1]),
+      voices: T(document.querySelector('#voices')), doctors: T(document.querySelector('#doctors')), videos: T(document.querySelector('#videos')),
+      pics: [...document.querySelectorAll('#rvw .rvw__pics img')].map(i => i.alt), tst: document.querySelectorAll('#voices .tst__c').length,
+      dr: document.querySelectorAll('#doctors .drw__c').length, vids: document.querySelectorAll('#videos video[preload="none"][muted], #videos video[preload="none"]').length,
+      radius: c && getComputedStyle(c).borderRadius, ratio: d && getComputedStyle(d).aspectRatio, stamp: getComputedStyle(document.querySelector('#voices .rev__stamp')).textTransform };
+  });
+  const p = await open('shopify/_preview/proof-preview.html', 1440, 900);
+  const shop = await grab(p);
+  assert.deepEqual(p.errors, []);
+  await close(p);
+  const q = await open('site/preview-samples.html', 1440, 900);
+  const proto = await grab(q);
+  await close(q);
+  assert.deepEqual(shop.order, ['reveal', 'voices', 'herbs', 'gather', 'craft', 'miao', 'why', 'who', 'doctors', 'videos']);
+  assert.deepEqual([shop.tst, shop.dr, shop.vids, shop.pics.length], [3, 8, 3, 4]);
+  for (const k of ['voices', 'doctors', 'videos', 'pics', 'radius', 'ratio', 'stamp']) assert.deepEqual(shop[k], proto[k], `${k} differs from the prototype`);
+  assert.equal(shop.radius, '24px', 'the SAMPLE styles did not load on the preview theme');
+});
+
+test('doctor: the editor on the live theme shows the empty photo slot, never a stand-in', () => {
   render('doctor-editor.html', '--doctor', '--design-mode');
-  const ed = storyOf(fs.readFileSync(path.join(SHOP, '_preview', 'doctor-editor.html'), 'utf8'));
+  const ed = heroOf(fs.readFileSync(path.join(SHOP, '_preview', 'doctor-editor.html'), 'utf8'));
   assert.ok(/id="doctor"/.test(ed), 'the theme editor did not show the doctor version with the switch on');
-  assert.equal((ed.match(/class="bridge__empty"/g) || []).length, DR_SHOTS.length, 'the editor should show eleven empty photo slots in step 6');
+  assert.equal((ed.match(/class="bridge__empty"/g) || []).length, DR_PICKERS.length, 'the editor should show the one empty photo slot in step 8');
   assert.ok(!/sample-dr-/.test(ed), 'a stand-in shows in the live editor');
-  assert.ok(!/fd-hero-elder|Someone had to/.test(ed), "the founder's story shows beside the doctor's in the editor");
+  assert.ok(!/fd-home|Someone had to/.test(ed), "the founder's card shows beside the doctor in the editor");
   assert.ok(!/Liquid error/i.test(ed), 'Liquid error in the doctor editor render');
 });
 
-test("doctor: with real facts and photos the storefront tells the doctor's story, act by act", async () => {
+test("doctor: with real facts and a real photo the storefront shows the doctor at the end of step 8", async () => {
   render('doctor-real.html', '--doctor-real');
   const html = fs.readFileSync(path.join(SHOP, '_preview', 'doctor-real.html'), 'utf8');
   assert.ok(!/Liquid error/i.test(html), 'Liquid error in the doctor render');
-  const ch = storyOf(html);
+  const ch = heroOf(html);
   assert.ok(/id="doctor"/.test(ch), 'the doctor version did not render');
-  assert.ok(!/[[\]]|\{\{|⟦/.test(ch.replace(/<[^>]+>/g, '')), 'a bracket or an unrendered tag in the doctor story');
-  assert.ok(!/bridge__empty|fd-hero-elder|bridge__sign"|Someone had to/.test(ch), 'a placeholder or a founder part shows in the doctor story');
+  assert.ok(!/[[\]]|\{\{|⟦/.test(ch.replace(/<[^>]+>/g, '')), 'a bracket or an unrendered tag in the doctor block');
+  assert.ok(!/bridge__empty|fd-home|bridge__sign"|Someone had to/.test(ch), 'a placeholder or a founder part shows in the doctor block');
   const p = await open('shopify/_preview/doctor-real.html', 1440, 900);
-  const info = await storyInfo(p);
+  const info = await heroInfo(p);
   assert.deepEqual(p.errors, []);
   assert.deepEqual(info.acts, ACTS);
-  assert.deepEqual(info.heads, DOCTOR_HEADS);
-  assert.ok(info.pictured.every(n => n >= 1), `every act is shown with a picture (${info.pictured})`);
-  assert.deepEqual(info.end, ['bridge__intro', 'duo', 'bridge__sign--dr', 'bridge__note', 'story__end']);
-  assert.equal(info.turn, 6, 'the old way made new: three kept, three new');
+  assert.deepEqual(info.parts, S8_PARTS);
+  assert.equal(info.h, 'A California doctor went back for the secret.');
+  assert.deepEqual(info.end, ['hero8__dr', 'bridge__note', 'story__end']);
   const dr = info.imgs.filter(x => x.src.endsWith('tcm-photo-fd-journey-800.webp'));
-  assert.equal(dr.length, DR_SHOTS.length, 'eleven chosen doctor photos');
+  assert.equal(dr.length, 1, 'the chosen doctor photo');
   assert.ok(dr.every(x => x.loading === 'lazy' && x.sizes), JSON.stringify(dr));
-  assert.deepEqual(dr.map(x => x.alt), ['Dr. Person in the clinic, one hand on his own lower back', 'Dr. Person as a child, with family, in California',
-    'Dr. Person on a family visit to China, climbing the hill steps beside an elder', 'Dr. Person walking up into a Miao village in Guizhou',
-    'Dr. Person with a Miao master healer in Guizhou', 'Dr. Person with the eleven botanicals and a Norolax plaster',
-    'Dr. Person with the maker in Qiandongnan, weighing the herbs', 'Dr. Person holding up one Norolax plaster', 'Dr. Person at home, holding one Norolax plaster',
-    "Dr. Person pressing a Norolax plaster onto a patient's lower back", 'Dr. Test Person, DACM, L.Ac.'], 'the doctor photos are not in story order, or their alt does not name him');
-  for (const t of ['Dr. Test Person, DACM, L.Ac., has treated aching backs in Austin, Texas for 22 years. Then, at 40, his own lower back began to ache',
-    'Dr. Person was born and raised in California, in a family from Guangdong.', 'So Dr. Person flew to the Miao mountains of Guizhou. Three weeks in the mountains',
-    'Dr. Person with a Miao master healer in Guizhou, May 2026.', 'Dr. Person found the maker who still keeps the eleven botanicals whole.',
-    'Home in Austin, Texas, with the old outside way', "A test quote in the doctor's own words.", 'Licence: L.Ac., Texas, AC-0000'])
-    assert.ok(info.text.includes(t), `"${t}" missing from the doctor story`);
-  assert.ok(info.note.startsWith('Dr. Person is a paid adviser to Norolax.') && info.note.endsWith('The paintings in this step are illustrations.'), info.note);
-  assert.ok(!/[–—]/.test(info.text), 'a dash in the doctor story');
+  assert.deepEqual(dr.map(x => x.alt), ['Dr. Person holding up one Norolax plaster'], 'the doctor photo alt does not name him');
+  for (const t of ['Has treated aching backs in Austin, Texas for 22 years.', 'At 40, his own lower back began to ache.',
+    "A test quote in the doctor's own words.", 'Dr. Test Person, DACM, L.Ac.', 'Licence: L.Ac., Texas, AC-0000'])
+    assert.ok(info.text.includes(t), `"${t}" missing from the doctor block`);
+  assert.ok(info.note.startsWith('Dr. Person is a paid adviser to Norolax.') && info.note.includes("The words above are the doctor's own, agreed in writing."), info.note);
+  assert.ok(!/[–—]/.test(info.text), 'a dash in the doctor block');
   assert.equal(info.herbsH, 'The secret was never a hidden ingredient.', 'step 8 keeps the brand voice in both versions');
   for (const w of [390, 1440]) {
     await p.setViewportSize({ width: w, height: 900 });

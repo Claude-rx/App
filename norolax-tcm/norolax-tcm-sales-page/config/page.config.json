@@ -29,7 +29,7 @@
   "offer": {
     "needs_confirmation": true,
     "currency": "USD",
-    "default_pack": "4-box",
+    "default_pack": "5-box",
     "styles": [
       {
         "id": "lower-back",
@@ -56,91 +56,75 @@
         "compare_at": "$78",
         "per_day": "$1.95 a day",
         "flag": "",
-        "image": "nx-bundle-2",
+        "image": "nx-pack-2",
         "lines": [
           "One a day, for 20 days"
         ]
       },
       {
-        "id": "4-box",
-        "deal": "Buy 2, Get 2 Free",
-        "paid_boxes": 2,
+        "id": "5-box",
+        "deal": "Buy 3, Get 2 Free",
+        "paid_boxes": 3,
         "free_boxes": 2,
-        "boxes": 4,
-        "plasters": 40,
-        "price": "$78",
-        "compare_at": "$156",
-        "per_day": "$1.95 a day",
+        "boxes": 5,
+        "plasters": 50,
+        "price": "$117",
+        "compare_at": "$195",
+        "per_day": "$2.34 a day",
         "flag": "Recommended",
-        "image": "nx-bundle-4",
+        "image": "nx-pack-5",
         "lines": [
-          "One a day, for almost six weeks"
+          "One a day, for about seven weeks"
         ]
       },
       {
-        "id": "6-box",
-        "deal": "Buy 3, Get 3 Free",
-        "paid_boxes": 3,
+        "id": "8-box",
+        "deal": "Buy 5, Get 3 Free",
+        "paid_boxes": 5,
         "free_boxes": 3,
-        "boxes": 6,
-        "plasters": 60,
-        "price": "$117",
-        "compare_at": "$234",
-        "per_day": "$1.95 a day",
+        "boxes": 8,
+        "plasters": 80,
+        "price": "$195",
+        "compare_at": "$312",
+        "per_day": "$2.44 a day",
         "flag": "Most plasters",
         "kit_flag": "Most gifts",
-        "image": "nx-bundle-6",
+        "image": "nx-pack-8",
         "lines": [
-          "One a day, for about two months"
+          "One a day, for about eleven weeks"
         ]
       }
     ],
     "kit": {
       "needs_confirmation": true,
-      "name": "Welcome Kit",
+      "name": "Free gifts",
       "gifts": [
         {
-          "id": "guide",
-          "name": "The 24-Hour Back Guide",
-          "short": "Back Guide",
-          "image": "gift-guide",
-          "value": "$19",
-          "unlock_boxes": 2,
-          "alt": "The 24-Hour Back Guide, a printed booklet with an indigo flower-cloth band and the Norolax seal"
-        },
-        {
-          "id": "pouch",
-          "name": "Indigo travel pouch",
-          "short": "Indigo pouch",
-          "image": "gift-pouch",
-          "value": "$24",
-          "unlock_boxes": 4,
-          "alt": "A small zip pouch in Miao indigo flower cloth"
-        },
-        {
-          "id": "guasha",
-          "name": "Jade gua sha stone",
-          "short": "Jade gua sha",
-          "image": "gift-guasha",
-          "value": "$29",
-          "unlock_boxes": 4,
-          "alt": "A pale green jade gua sha stone on indigo cloth"
+          "id": "ebook",
+          "name": "The 24-Hour Back Guide, the ebook",
+          "short": "Free ebook",
+          "call": "the free ebook",
+          "image": "gift-ebook",
+          "value": null,
+          "unlock_boxes": 5,
+          "alt": "The 24-Hour Back Guide ebook open on a tablet on a walnut table"
         },
         {
           "id": "mystery",
           "name": "The Mystery gift",
           "short": "Mystery gift",
+          "call": "the Mystery gift",
           "image": "gift-mystery",
-          "value": "$25+",
-          "unlock_boxes": 6,
-          "alt": "The mystery gift: a small box wrapped in indigo flower cloth, tied with a red silk cord"
+          "value": null,
+          "unlock_boxes": 8,
+          "alt": "The Mystery gift: a small box wrapped in indigo flower cloth, tied with a red silk cord"
         }
       ],
-      "_note": "v8 (10 Dec 2026, Zed: \"more gifts, a mystery gift\"). The free Welcome Kit comes with the packs by box count (unlock_boxes). value is the struck \"worth\" price on each tile; \"$25+\" means \"worth at least $25\". A \"worth\" value must be the price Norolax really sells that gift at, on its own, so every value stays needs_confirmation until Zed sets them (FTC 16 CFR 233). The kit shows only in sample builds (toggles.sample) or once toggles.welcome_kit is on; on Shopify only on the preview theme or once the section switch \"Show the Welcome Kit\" is on. Pictures are Illustration until real photos exist. The total (worth up to $97) is computed, never typed."
+      "_note": "v10 (11 Dec 2026, Zed: \"if he buys the second offer he has a gift like an ebook; with the last offer the ebook plus the mystery gift. Just put a mystery gift.\"). The gifts unlock by the chosen pack's box count (unlock_boxes): the ebook with 5 boxes, the ebook and the Mystery gift with 8; the page shows it as a meter that fills as the pack grows. value stays null (no \"worth\" price) until Norolax really sells the gift at that price on its own (FTC 16 CFR 233); with no value the tile says Free. The ebook must exist as a file the buyer receives and the Mystery gift must be in stock before toggles.welcome_kit goes on: until then the gifts show only in sample builds and on the unpublished preview theme. v8 had a printed guide, an indigo pouch and a jade gua sha (gift-guide, gift-pouch, gift-guasha), retired in v10."
     },
     "launch_code": null,
     "shipping_line": "Free US shipping on every offer",
-    "_offer_note": "v8 (10 Dec 2026, Zed): Buy 1 Get 1 Free, Buy 2 Get 2 Free (recommended, the default) and Buy 3 Get 3 Free, all at $1.95 a plaster, plus the free Welcome Kit by pack (offer.kit). The regular price of one box stays $39 (the single-box variant stays on sale at it, off the cards), so \"free\" and the struck \"as single boxes\" price are true (FTC 16 CFR 251 and 233). \"Save 50%\" is computed from the two prices. The per-plaster price is the same in every pack, so no card says \"best value\" or \"most popular\" (no sales data): the flags are \"Recommended\" (our pick, the middle pack) and, with the kit on, \"Most gifts\" (kit_flag), else \"Most plasters\". deal = the headline of the card; image = the bundle picture (assets/photo/photos.json nx-bundle-N). docs/13 v8.",
+    "_offer_note": "v10 (11 Dec 2026, Zed: \"make buy one get one free, buy 3 get 2 free, buy 5 get 3 free, and show in images the quantity and which one is free\"): Buy 1 Get 1 Free (2 boxes, $39), Buy 3 Get 2 Free (5 boxes, $117, recommended, the default) and Buy 5 Get 3 Free (8 boxes, $195), plus the free gifts by pack (offer.kit: the ebook with 5 boxes, the ebook and the Mystery gift with 8). The regular price of one box stays $39 (the single-box variant stays on sale at it, off the cards), so \"free\" and the struck \"as single boxes\" price are true (FTC 16 CFR 251 and 233). Each card shows what you save in dollars (the free boxes at $39), computed from the two prices, never typed; the per-plaster price is NOT the same in every pack ($1.95, $2.34, $2.44), so no card says \"best value\" or \"most popular\" and the cards do not show a price a day. Flags: \"Recommended\" (our pick, the middle pack) and, with the gifts on, \"Most gifts\" (kit_flag), else \"Most plasters\". image = the pack picture (nx-pack-N: the paid boxes behind, the free boxes in front, each marked FREE). v8 was 2, 4 and 6 boxes (Buy 1 Get 1, Buy 2 Get 2, Buy 3 Get 3). docs/13 v10.",
     "single_box_price": "$39"
   },
   "guarantee": {
@@ -228,6 +212,13 @@
     "title": "Norolax Herbal Back Plaster · The Miao secret, made modern",
     "description": "Eleven botanicals from an old Miao formula in a 17 × 25 cm herbal plaster. Cool, then warm. Worn up to 24 hours for temporary relief of minor aches of the lower back.",
     "robots": "index,follow"
+  },
+  "story": {
+    "_note": "The story advertorial (prelander, docs/16): ads land on site/story.html (Shopify: a page with the template page.tcm-story), the reader follows the whole story, and every button goes to sales_url, the sales page. Keys are prefixed story_ because the build flattens the config into {placeholders} by key name. story_robots: noindex while the page only takes ad traffic.",
+    "sales_url": "/products/norolax-contour-patches",
+    "story_title": "Why the old healers of Guizhou never reached for a pill · Norolax",
+    "story_description": "The old Miao way with an aching back: eleven botanicals pressed right on the spot and left on for hours. How one man carried it home, in a plaster you wear for a day.",
+    "story_robots": "noindex,follow"
   },
   "structure": {
     "name": "Long Landing Page Structure P1 + P2 (Zed's training deck)",

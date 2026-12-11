@@ -942,6 +942,326 @@
       "kind": "dramatization",
       "shows": "Dramatization still life (v9, step 6 act 7): THEN, black herbal paste on frayed hemp cloth with an iron wok and a charcoal brazier; NOW, one Norolax plaster with its liner peeled back; eucommia bark, notoginseng and dragon's blood resin between them; the plaster in its real shape: the wide indigo cloud with scalloped edges, white diamond lattice of Miao flowers (v9, 10 Dec 2026, regenerated with Kie.ai GPT Image 2.5 from the real product photo nr-pack-back-1)",
       "made": "Kie.ai GPT Image 2.5, 10 Dec 2026 (v9)"
+    },
+    {
+      "name": "rp-tight",
+      "file": "rp-tight.jpg",
+      "person": false,
+      "kind": "illustration",
+      "shows": "Illustration (v10, step 6 act 1, the root problem loop, frame 1 of 4): TIGHT: a man hunched over a laptop at a desk for hours, the lower back starting to glow (cinnabar), the muscles holding. Indigo pencil anatomical drawing on cream paper with a soft cinnabar glow at the ache, in the style of pb-back; a drawn figure, not a photo of a person (tag Illustration)",
+      "made": "Kie.ai GPT Image 2.5 with pb-back as the style reference, 11 Dec 2026 (v10)"
+    },
+    {
+      "name": "rp-stiff",
+      "file": "rp-stiff.jpg",
+      "person": false,
+      "kind": "illustration",
+      "shows": "Illustration (v10, step 6 act 1, the root problem loop, frame 2 of 4): STIFF: a close look at the lower back, the muscles knotted, the flow lines thinning and fading where the glow sits. Indigo pencil anatomical drawing on cream paper with a soft cinnabar glow at the ache, in the style of pb-back; a drawn figure, not a photo of a person (tag Illustration)",
+      "made": "Kie.ai GPT Image 2.5 with pb-back as the style reference, 11 Dec 2026 (v10)"
+    },
+    {
+      "name": "rp-guarded",
+      "file": "rp-guarded.jpg",
+      "person": false,
+      "kind": "illustration",
+      "shows": "Illustration (v10, step 6 act 1, the root problem loop, frame 3 of 4): GUARDED: a man bending stiffly from the hips to lift a bag, one hand pressed to his lower back, moving around the ache. Indigo pencil anatomical drawing on cream paper with a soft cinnabar glow at the ache, in the style of pb-back; a drawn figure, not a photo of a person (tag Illustration)",
+      "made": "Kie.ai GPT Image 2.5 with pb-back as the style reference, 11 Dec 2026 (v10)"
+    },
+    {
+      "name": "rp-stuck",
+      "file": "rp-stuck.jpg",
+      "person": false,
+      "kind": "illustration",
+      "shows": "Illustration (v10, step 6 act 1, the root problem loop, frame 4 of 4): STUCK: a man sitting stiffly on a sofa, hand on his back, inside a sketched circle: the loop closes and comes back. Indigo pencil anatomical drawing on cream paper with a soft cinnabar glow at the ache, in the style of pb-back; a drawn figure, not a photo of a person (tag Illustration)",
+      "made": "Kie.ai GPT Image 2.5 with pb-back as the style reference, 11 Dec 2026 (v10)"
+    },
+    {
+      "name": "tcm-meridian",
+      "file": "tcm-meridian.jpg",
+      "person": false,
+      "kind": "illustration",
+      "shows": "A classical channel chart (Illustration, v10, sales page and story advertorial: the root cause, where the flow stops): a standing figure seen from the back on aged paper, fine indigo channel lines down both sides of the spine and the legs; at the lower back the lines crowd and knot over a soft cinnabar wash (the blockage). No text in the image; any labels are HTML",
+      "made": "Kie.ai GPT Image 2.5, 11 Dec 2026 (v10)"
+    },
+    {
+      "name": "tcm-river-flow",
+      "file": "tcm-river-flow.jpg",
+      "person": false,
+      "kind": "illustration",
+      "shows": "A classical Chinese ink-wash landscape painting (Illustration, v10, sales page and story advertorial, pair with tcm-river-blocked for the old saying 通则不痛，痛则不通): a mountain stream running clear and free between mossy boulders, a leaning pine, misty karst peaks",
+      "made": "Kie.ai GPT Image 2.5, 11 Dec 2026 (v10)"
+    },
+    {
+      "name": "tcm-river-blocked",
+      "file": "tcm-river-blocked.jpg",
+      "person": false,
+      "kind": "illustration",
+      "shows": "A classical Chinese ink-wash landscape painting (Illustration, v10, the pair of tcm-river-flow, same composition and palette): the same stream choked by a fallen trunk, branches and dead leaves, the water pooled still and dark above it, a thin trickle below. Made from tcm-river-flow as the reference",
+      "made": "Kie.ai GPT Image 2.5, 11 Dec 2026 (v10)"
+    },
+    {
+      "name": "tcm-pulse",
+      "file": "tcm-pulse.jpg",
+      "person": false,
+      "kind": "illustration",
+      "shows": "A classical Chinese painting (Illustration, v10, sales page and story advertorial: the old way of reading the body): an old master physician in indigo reads the pulse at a patient's wrist across a low table, herbs on paper, a brush on a stone rest, a celadon cup, misty mountains through the window. Painted figures, never named or quoted",
+      "made": "Kie.ai GPT Image 2.5, 11 Dec 2026 (v10)"
+    },
+    {
+      "name": "pt-shenjincao",
+      "file": "pt-shenjincao.jpg",
+      "person": false,
+      "kind": "illustration",
+      "shows": "A classical Chinese herbal plate (Illustration, v10, the eleven botanicals): stretch-sinew grass 伸筋草, the running clubmoss Lycopodium japonicum, a creeping rooting stem with upright shoots of tiny scale leaves and erect cones on long stalks; below, a coil of the dried herb. Made with pt-duzhong as the style reference",
+      "made": "Kie.ai GPT Image 2.5, 11 Dec 2026 (v10)"
+    },
+    {
+      "name": "pt-xuduan",
+      "file": "pt-xuduan.jpg",
+      "person": false,
+      "kind": "illustration",
+      "shows": "A classical Chinese herbal plate (Illustration, v10, the eleven botanicals): teasel 续断, Dipsacus asper, a prickly stem with opposite leaves and three spiny globe flower heads of small white flowers; below, the thick spindle-shaped roots. Made with pt-duzhong as the style reference",
+      "made": "Kie.ai GPT Image 2.5, 11 Dec 2026 (v10)"
+    },
+    {
+      "name": "pt-jiulongteng",
+      "file": "pt-jiulongteng.jpg",
+      "person": false,
+      "kind": "illustration",
+      "shows": "A classical Chinese herbal plate (Illustration, v10, the eleven botanicals): nine-dragon vine 九龙藤, Bauhinia championii, a twisting woody liana with two-lobed leaves, coiled tendrils and a spike of small white flowers; below, three cut slices of the stem with red-brown rings. Made with pt-duzhong as the style reference",
+      "made": "Kie.ai GPT Image 2.5, 11 Dec 2026 (v10)"
+    },
+    {
+      "name": "pt-xuchangqing",
+      "file": "pt-xuchangqing.jpg",
+      "person": false,
+      "kind": "illustration",
+      "shows": "A classical Chinese herbal plate (Illustration, v10, the eleven botanicals): Xu Changqing herb 徐长卿, Cynanchum paniculatum, two slender upright stems with narrow opposite leaves, sprays of small yellow-green star flowers, a slender pod, a short rhizome with a beard of fine roots. Made with pt-duzhong as the style reference",
+      "made": "Kie.ai GPT Image 2.5, 11 Dec 2026 (v10)"
+    },
+    {
+      "name": "pt-wuxiang",
+      "file": "pt-wuxiang.jpg",
+      "person": false,
+      "kind": "illustration",
+      "shows": "A classical Chinese herbal plate (Illustration, v10, the eleven botanicals): five-fragrance blood vine 五香血藤, drawn as a Kadsura vine (species to confirm with the maker, docs/14), a twining woody stem with glossy leathery leaves, a cream flower and two red globe clusters of berries on long stalks; below, cut slices of the stem. Made with pt-duzhong as the style reference",
+      "made": "Kie.ai GPT Image 2.5, 11 Dec 2026 (v10)"
+    },
+    {
+      "name": "tcm-apothecary",
+      "file": "tcm-apothecary.jpg",
+      "person": false,
+      "kind": "illustration",
+      "shows": "Staged photograph, AI-made, not a real shop (Illustration, v10, sales page and story advertorial): an old Chinese herbal pharmacy, a wall of small wooden drawers with brass rings and blank, worn label plates, a brass hand scale and six squares of paper with dried herbs on a worn counter, warm window light. No people, no text",
+      "made": "Kie.ai GPT Image 2.5, 11 Dec 2026 (v10)"
+    },
+    {
+      "name": "tcm-herbs-drying",
+      "file": "tcm-herbs-drying.jpg",
+      "person": false,
+      "kind": "illustration",
+      "shows": "Staged photograph, AI-made, not a real place (Illustration, v10, sales page and story advertorial): round bamboo trays of sliced roots, bark, coiled vines and roots drying on the wooden balcony of a Miao stilt house, dark-tiled houses, terraces and misty green ridges of Guizhou behind. No people, no text",
+      "made": "Kie.ai GPT Image 2.5, 11 Dec 2026 (v10)"
+    },
+    {
+      "name": "tcm-gaoyao-old",
+      "file": "tcm-gaoyao-old.jpg",
+      "person": false,
+      "kind": "illustration",
+      "shows": "Staged photograph, AI-made (Illustration, v10, sales page and story advertorial: the old way of making a gaoyao): an iron wok of thick black herbal paste with a wooden spatula on a clay brazier of grey ash, five squares of hemp cloth with black paste spread on them, bark, root slices, resin and a bowl of oil on a rustic table; one faint wisp of steam, nothing glowing. No person, no text",
+      "made": "Kie.ai GPT Image 2.5, 11 Dec 2026 (v10)"
+    },
+    {
+      "name": "nx-pack-2",
+      "file": "nx-pack-2.jpg",
+      "person": false,
+      "kind": "product",
+      "shows": "Buy 1 Get 1 Free (v10): exactly 2 Norolax book boxes standing on the walnut table. Back row: 1 paid box, no label. Front row, slightly larger and lower: 1 FREE box with a gold FREE sticker. Used by the offer card",
+      "made": "the real Norolax book box cut from nx-box-trio.jpg (the middle box, the box on the page today, real logo already on it) with a hand-measured anti-aliased matte, scaled and composited with Pillow and numpy onto bundle-bg.jpg (the same sunlit wall and walnut table, emptied); contact shadows, a faint reflection in the polished wood, a soft shadow from each front box on the row behind, window light from the left. The FREE label is a gold #E2C48C pill with indigo-deep #0F1C33 text in Figtree 700 (the site font, assets/fonts), letter-spaced, set as a sticker in the gap between the title slip and the logo band. Nothing generated in this image. 11 Dec 2026 (v10)"
+    },
+    {
+      "name": "nx-pack-5",
+      "file": "nx-pack-5.jpg",
+      "person": false,
+      "kind": "product",
+      "shows": "Buy 3 Get 2 Free (v10): exactly 5 Norolax book boxes standing on the walnut table. Back row: 3 paid boxes, no label. Front row, slightly larger and lower: 2 FREE boxes, each with a gold FREE sticker. Used by the offer card",
+      "made": "the real Norolax book box cut from nx-box-trio.jpg (the middle box, the box on the page today, real logo already on it) with a hand-measured anti-aliased matte, scaled and composited with Pillow and numpy onto bundle-bg.jpg (the same sunlit wall and walnut table, emptied); contact shadows, a faint reflection in the polished wood, a soft shadow from each front box on the row behind, window light from the left. The FREE label is a gold #E2C48C pill with indigo-deep #0F1C33 text in Figtree 700 (the site font, assets/fonts), letter-spaced, set as a sticker in the gap between the title slip and the logo band. Nothing generated in this image. 11 Dec 2026 (v10)"
+    },
+    {
+      "name": "nx-pack-8",
+      "file": "nx-pack-8.jpg",
+      "person": false,
+      "kind": "product",
+      "shows": "Buy 5 Get 3 Free (v10): exactly 8 Norolax book boxes standing on the walnut table. Back row: 5 paid boxes, no label. Front row, slightly larger and lower: 3 FREE boxes, each with a gold FREE sticker. Used by the offer card",
+      "made": "the real Norolax book box cut from nx-box-trio.jpg (the middle box, the box on the page today, real logo already on it) with a hand-measured anti-aliased matte, scaled and composited with Pillow and numpy onto bundle-bg.jpg (the same sunlit wall and walnut table, emptied); contact shadows, a faint reflection in the polished wood, a soft shadow from each front box on the row behind, window light from the left. The FREE label is a gold #E2C48C pill with indigo-deep #0F1C33 text in Figtree 700 (the site font, assets/fonts), letter-spaced, set as a sticker in the gap between the title slip and the logo band. Nothing generated in this image. 11 Dec 2026 (v10)"
+    },
+    {
+      "name": "gift-ebook",
+      "file": "gift-ebook.jpg",
+      "person": false,
+      "kind": "still",
+      "shows": "Free gift (v10, with the 5- and 8-box packs): the ebook \"The 24-Hour Back Guide\" on a tablet and a phone lying on the same walnut table under the sunlit wall. The screens show the guide cover from gift-guide.jpg, words exact; no other text",
+      "made": "Tablet, phone, wall and table: Kie.ai GPT Image 2.5 from nx-bundle-2.jpg as the reference, screens left blank green. The cover: rectified from gift-guide.jpg with a homography and warped onto each screen with Pillow (the words are the render's own pixels, never redrawn); green spill removed. 11 Dec 2026 (v10)"
+    },
+    {
+      "name": "nx-pack-5-gifts",
+      "file": "nx-pack-5-gifts.jpg",
+      "person": false,
+      "kind": "product",
+      "shows": "Buy 3 Get 2 Free with its gift (v10): exactly 5 Norolax book boxes (back row 3 paid, no label; front row 2 FREE with gold FREE stickers) and, beside them, the free ebook \"The 24-Hour Back Guide\" on a tablet in a walnut stand, also with a gold FREE sticker",
+      "made": "the real Norolax book box cut from nx-box-trio.jpg (the middle box, the box on the page today, real logo already on it) with a hand-measured anti-aliased matte, scaled and composited with Pillow and numpy onto bundle-bg.jpg (the same sunlit wall and walnut table, emptied); contact shadows, a faint reflection in the polished wood, a soft shadow from each front box on the row behind, window light from the left. The FREE label is a gold #E2C48C pill with indigo-deep #0F1C33 text in Figtree 700 (the site font, assets/fonts), letter-spaced, set as a sticker in the gap between the title slip and the logo band. The tablet on its stand: Kie.ai GPT Image 2.5 in the same scene (nx-bundle-2.jpg as reference), cut out by hand; the guide cover from gift-guide.jpg warped onto its screen. 11 Dec 2026 (v10)"
+    },
+    {
+      "name": "nx-pack-8-gifts",
+      "file": "nx-pack-8-gifts.jpg",
+      "person": false,
+      "kind": "product",
+      "shows": "Buy 5 Get 3 Free with its gifts (v10): exactly 8 Norolax book boxes (back row 5 paid, no label; front row 3 FREE with gold FREE stickers), and in front the free ebook on a tablet in a walnut stand and the mystery gift (the indigo flower-cloth bundle with the red cord), each gift with a gold FREE sticker",
+      "made": "the real Norolax book box cut from nx-box-trio.jpg (the middle box, the box on the page today, real logo already on it) with a hand-measured anti-aliased matte, scaled and composited with Pillow and numpy onto bundle-bg.jpg (the same sunlit wall and walnut table, emptied); contact shadows, a faint reflection in the polished wood, a soft shadow from each front box on the row behind, window light from the left. The FREE label is a gold #E2C48C pill with indigo-deep #0F1C33 text in Figtree 700 (the site font, assets/fonts), letter-spaced, set as a sticker in the gap between the title slip and the logo band. The tablet: as in nx-pack-5-gifts. The mystery gift: cut from gift-mystery.jpg (Kie.ai Recraft background removal), toned to the scene, its shadow and reflection following its base; it was shot from a little higher than the boxes. 11 Dec 2026 (v10)"
+    },
+    {
+      "name": "sample-docus-1",
+      "file": "sample-docus-1.jpg",
+      "person": true,
+      "kind": "sample",
+      "shows": "SAMPLE doctor in the USA (v10): a family physician, a woman in her mid fifties, white coat and stethoscope, sitting on a rolling stool in her exam room; editorial portrait, 4:5. AI stand-in, not a real doctor (no real person's likeness, no name); SAMPLE badge burned in (tools/stamp_sample.py, bottom right). Layout stand-in for the \"used by doctors in the USA\" block: review builds and the unpublished preview theme only (v10), never live; replace with a real, licensed doctor's own photo, name and signed consent",
+      "made": "Kie.ai GPT Image 2.5, 11 Dec 2026 (v10)"
+    },
+    {
+      "name": "sample-docus-2",
+      "file": "sample-docus-2.jpg",
+      "person": true,
+      "kind": "sample",
+      "shows": "SAMPLE doctor in the USA (v10): a physical medicine and rehabilitation physician, a Black man in his mid forties, white coat over a blue shirt, arms crossed in the rehab gym of his clinic; editorial portrait, 4:5. AI stand-in, not a real doctor (no real person's likeness, no name); SAMPLE badge burned in (tools/stamp_sample.py, bottom right). Layout stand-in for the \"used by doctors in the USA\" block: review builds and the unpublished preview theme only (v10), never live; replace with a real, licensed doctor's own photo, name and signed consent",
+      "made": "Kie.ai GPT Image 2.5, 11 Dec 2026 (v10)"
+    },
+    {
+      "name": "sample-docus-3",
+      "file": "sample-docus-3.jpg",
+      "person": true,
+      "kind": "sample",
+      "shows": "SAMPLE doctor in the USA (v10): a sports medicine physician, a Latina woman in her mid thirties, navy scrubs and white coat, holding up one Norolax box as if showing it to a patient (the Norolax book box made from the nx-bundle-2 photo); editorial portrait, 4:5. AI stand-in, not a real doctor (no real person's likeness, no name); SAMPLE badge burned in (tools/stamp_sample.py, bottom right). Layout stand-in for the \"used by doctors in the USA\" block: review builds and the unpublished preview theme only (v10), never live; replace with a real, licensed doctor's own photo, name and signed consent",
+      "made": "Kie.ai GPT Image 2.5, 11 Dec 2026 (v10)"
+    },
+    {
+      "name": "sample-docus-4",
+      "file": "sample-docus-4.jpg",
+      "person": true,
+      "kind": "sample",
+      "shows": "SAMPLE doctor in the USA (v10): an osteopathic physician (DO), a white man in his mid sixties with a grey beard, white coat over a checked shirt, one hand on a spine model; editorial portrait, 4:5. AI stand-in, not a real doctor (no real person's likeness, no name); SAMPLE badge burned in (tools/stamp_sample.py, bottom right). Layout stand-in for the \"used by doctors in the USA\" block: review builds and the unpublished preview theme only (v10), never live; replace with a real, licensed doctor's own photo, name and signed consent",
+      "made": "Kie.ai GPT Image 2.5, 11 Dec 2026 (v10)"
+    },
+    {
+      "name": "sample-docus-5",
+      "file": "sample-docus-5.jpg",
+      "person": true,
+      "kind": "sample",
+      "shows": "SAMPLE doctor in the USA (v10): an orthopedic surgeon, a South Asian woman in her mid forties, white coat over a green blouse, at her desk beside a lumbar spine X-ray on screen; editorial portrait, 4:5. AI stand-in, not a real doctor (no real person's likeness, no name); SAMPLE badge burned in (tools/stamp_sample.py, bottom right). Layout stand-in for the \"used by doctors in the USA\" block: review builds and the unpublished preview theme only (v10), never live; replace with a real, licensed doctor's own photo, name and signed consent",
+      "made": "Kie.ai GPT Image 2.5, 11 Dec 2026 (v10)"
+    },
+    {
+      "name": "sample-docus-6",
+      "file": "sample-docus-6.jpg",
+      "person": true,
+      "kind": "sample",
+      "shows": "SAMPLE doctor in the USA (v10): a doctor of chiropractic, a white man in his mid fifties, navy scrubs, holding up one plaster as if showing it to a patient; the plaster in its real shape (the wide indigo cloud with a rounded lobe at each end and a shallow arch top and bottom, white diamond lattice of Miao flowers), made from the real product photos nr-pack-back-1 and -2; editorial portrait, 4:5. AI stand-in, not a real doctor (no real person's likeness, no name); SAMPLE badge burned in (tools/stamp_sample.py, bottom right). Layout stand-in for the \"used by doctors in the USA\" block: review builds and the unpublished preview theme only (v10), never live; replace with a real, licensed doctor's own photo, name and signed consent",
+      "made": "Kie.ai GPT Image 2.5, 11 Dec 2026 (v10)"
+    },
+    {
+      "name": "sample-docus-7",
+      "file": "sample-docus-7.jpg",
+      "person": true,
+      "kind": "sample",
+      "shows": "SAMPLE doctor in the USA (v10): a physical therapist (DPT), an East Asian woman in her mid forties, charcoal polo, a resistance band over her shoulder, in an outpatient physical therapy clinic; editorial portrait, 4:5. AI stand-in, not a real doctor (no real person's likeness, no name); SAMPLE badge burned in (tools/stamp_sample.py, bottom right). Layout stand-in for the \"used by doctors in the USA\" block: review builds and the unpublished preview theme only (v10), never live; replace with a real, licensed doctor's own photo, name and signed consent",
+      "made": "Kie.ai GPT Image 2.5, 11 Dec 2026 (v10)"
+    },
+    {
+      "name": "sample-docus-8",
+      "file": "sample-docus-8.jpg",
+      "person": true,
+      "kind": "sample",
+      "shows": "SAMPLE doctor in the USA (v10): an integrative medicine physician, a Mexican-American man in his late fifties with a grey moustache, white coat over a grey sweater, at his desk; editorial portrait, 4:5. AI stand-in, not a real doctor (no real person's likeness, no name); SAMPLE badge burned in (tools/stamp_sample.py, bottom right). Layout stand-in for the \"used by doctors in the USA\" block: review builds and the unpublished preview theme only (v10), never live; replace with a real, licensed doctor's own photo, name and signed consent",
+      "made": "Kie.ai GPT Image 2.5, 11 Dec 2026 (v10)"
+    },
+    {
+      "name": "sample-tm-1",
+      "file": "sample-tm-1.jpg",
+      "person": true,
+      "kind": "sample",
+      "shows": "SAMPLE testimonial photo (v10): a woman about 64 kneeling at a raised vegetable bed in her backyard, her T-shirt riding up to show the plaster centred across her lower back above her jeans; the plaster in its real shape (the wide indigo cloud with a rounded lobe at each end and a shallow arch top and bottom, white diamond lattice of Miao flowers), made from the real product photos nr-pack-back-1 and -2; smartphone look, 4:5. AI stand-in, not a real customer; SAMPLE badge burned in (tools/stamp_sample.py, bottom right). A layout stand-in for the buyer's own photo (docs/15): review builds and the unpublished preview theme only (v10), never live",
+      "made": "Kie.ai GPT Image 2.5, 11 Dec 2026 (v10)"
+    },
+    {
+      "name": "sample-tm-2",
+      "file": "sample-tm-2.jpg",
+      "person": true,
+      "kind": "sample",
+      "shows": "SAMPLE testimonial photo (v10): a delivery driver about 44 taking a stretch break beside his plain white van on a suburban street (no logos; the plaster is not in frame); smartphone look, 4:5. AI stand-in, not a real customer; SAMPLE badge burned in (tools/stamp_sample.py, bottom right). A layout stand-in for the buyer's own photo (docs/15): review builds and the unpublished preview theme only (v10), never live",
+      "made": "Kie.ai GPT Image 2.5, 11 Dec 2026 (v10)"
+    },
+    {
+      "name": "sample-tm-3",
+      "file": "sample-tm-3.jpg",
+      "person": true,
+      "kind": "sample",
+      "shows": "SAMPLE testimonial photo (v10): a nurse about 55 in scrubs, back home after a shift, feet up on the sofa with a mug of tea (the plaster is not in frame); smartphone look, 4:5. AI stand-in, not a real customer; SAMPLE badge burned in (tools/stamp_sample.py, bottom right). A layout stand-in for the buyer's own photo (docs/15): review builds and the unpublished preview theme only (v10), never live",
+      "made": "Kie.ai GPT Image 2.5, 11 Dec 2026 (v10)"
+    },
+    {
+      "name": "sample-rvp-1",
+      "file": "sample-rvp-1.jpg",
+      "person": false,
+      "kind": "sample",
+      "shows": "SAMPLE review photo (v10, Amazon/Trustpilot-style customer photo): the Norolax book box made from the nx-bundle-2 photo opened on a kitchen counter, two plasters laid out beside it; the plaster in its real shape (the wide indigo cloud with a rounded lobe at each end and a shallow arch top and bottom, white diamond lattice of Miao flowers), made from the real product photos nr-pack-back-1 and -2; plain phone photo, 1:1. AI stand-in, not a real customer; SAMPLE badge burned in (tools/stamp_sample.py, bottom right). A layout stand-in for the buyer's own review photo (docs/15): review builds and the unpublished preview theme only (v10), never live",
+      "made": "Kie.ai GPT Image 2.5, 11 Dec 2026 (v10)"
+    },
+    {
+      "name": "sample-rvp-2",
+      "file": "sample-rvp-2.jpg",
+      "person": true,
+      "kind": "sample",
+      "shows": "SAMPLE review photo (v10, Amazon/Trustpilot-style customer photo): a bathroom mirror selfie of a man about 50 from behind, T-shirt lifted, the plaster centred across his lower back above his jeans; the plaster in its real shape (the wide indigo cloud with a rounded lobe at each end and a shallow arch top and bottom, white diamond lattice of Miao flowers), made from the real product photos nr-pack-back-1 and -2; plain phone photo, 1:1. AI stand-in, not a real customer; SAMPLE badge burned in (tools/stamp_sample.py, bottom right). A layout stand-in for the buyer's own review photo (docs/15): review builds and the unpublished preview theme only (v10), never live",
+      "made": "Kie.ai GPT Image 2.5, 11 Dec 2026 (v10)"
+    },
+    {
+      "name": "sample-rvp-3",
+      "file": "sample-rvp-3.jpg",
+      "person": true,
+      "kind": "sample",
+      "shows": "SAMPLE review photo (v10, Amazon/Trustpilot-style customer photo): a woman about 52 bending to tie her running shoe in her hallway, the plaster centred across her lower back above her leggings; the plaster in its real shape (the wide indigo cloud with a rounded lobe at each end and a shallow arch top and bottom, white diamond lattice of Miao flowers), made from the real product photos nr-pack-back-1 and -2; plain phone photo, 1:1. AI stand-in, not a real customer; SAMPLE badge burned in (tools/stamp_sample.py, bottom right). A layout stand-in for the buyer's own review photo (docs/15): review builds and the unpublished preview theme only (v10), never live",
+      "made": "Kie.ai GPT Image 2.5, 11 Dec 2026 (v10)"
+    },
+    {
+      "name": "sample-rvp-4",
+      "file": "sample-rvp-4.jpg",
+      "person": true,
+      "kind": "sample",
+      "shows": "SAMPLE review photo (v10, Amazon/Trustpilot-style customer photo): a woman's hands holding one plaster over a kitchen table, the white liner half peeled back to show the brown herbal layer; the plaster in its real shape (the wide indigo cloud with a rounded lobe at each end and a shallow arch top and bottom, white diamond lattice of Miao flowers), made from the real product photos nr-pack-back-1 and -2; plain phone photo, 1:1. AI stand-in, not a real customer; SAMPLE badge burned in (tools/stamp_sample.py, bottom right). A layout stand-in for the buyer's own review photo (docs/15): review builds and the unpublished preview theme only (v10), never live",
+      "made": "Kie.ai GPT Image 2.5, 11 Dec 2026 (v10)"
+    },
+    {
+      "name": "sample-vid-1",
+      "file": "sample-vid-1.jpg",
+      "person": true,
+      "kind": "sample",
+      "shows": "SAMPLE video review (v10): a man about 56 talking to his phone's front camera in his kitchen in the morning; selfie-video poster, 9:16. Poster (photo master) of assets/video/sample-vid-1.mp4, a 5 s muted loop made from this frame with Kie.ai Hailuo (image to video), the same SAMPLE badge burned in. AI stand-in, not a real customer; SAMPLE badge burned in (tools/stamp_sample.py, bottom right). A layout stand-in for the buyer's own video testimonial with a signed release (docs/15): review builds and the unpublished preview theme only (v10), never live",
+      "made": "Kie.ai GPT Image 2.5, 11 Dec 2026 (v10)"
+    },
+    {
+      "name": "sample-vid-2",
+      "file": "sample-vid-2.jpg",
+      "person": true,
+      "kind": "sample",
+      "shows": "SAMPLE video review (v10): a woman about 46 talking to her phone's front camera in her parked car; selfie-video poster, 9:16. Poster (photo master) of assets/video/sample-vid-2.mp4, a 5 s muted loop made from this frame with Kie.ai Hailuo (image to video), the same SAMPLE badge burned in. AI stand-in, not a real customer; SAMPLE badge burned in (tools/stamp_sample.py, bottom right). A layout stand-in for the buyer's own video testimonial with a signed release (docs/15): review builds and the unpublished preview theme only (v10), never live",
+      "made": "Kie.ai GPT Image 2.5, 11 Dec 2026 (v10)"
+    },
+    {
+      "name": "sample-vid-3",
+      "file": "sample-vid-3.jpg",
+      "person": true,
+      "kind": "sample",
+      "shows": "SAMPLE video review (v10): a woman about 66 filming herself in her bedroom mirror, holding up her T-shirt to show the plaster centred across her lower back; the plaster in its real shape (the wide indigo cloud with a rounded lobe at each end and a shallow arch top and bottom, white diamond lattice of Miao flowers), made from the real product photos nr-pack-back-1 and -2; selfie-video poster, 9:16. Poster (photo master) of assets/video/sample-vid-3.mp4, a 5 s muted loop made from this frame with Kie.ai Hailuo (image to video), using only the first 2.6 s played forward then back so the plaster stays fixed on the spine, the same SAMPLE badge burned in. AI stand-in, not a real customer; SAMPLE badge burned in (tools/stamp_sample.py, bottom right). A layout stand-in for the buyer's own video testimonial with a signed release (docs/15): review builds and the unpublished preview theme only (v10), never live",
+      "made": "Kie.ai GPT Image 2.5, 11 Dec 2026 (v10)"
     }
   ]
 }

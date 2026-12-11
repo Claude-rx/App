@@ -39,48 +39,26 @@
     "b05": {
      "type": "gift",
      "settings": {
-      "name": "The 24-Hour Back Guide",
-      "short": "Back Guide",
-      "value": "$19",
-      "unlock": 2,
-      "img_asset": "tcm-photo-gift-guide",
-      "alt": "The 24-Hour Back Guide, a printed booklet with an indigo flower-cloth band and the Norolax seal",
+      "name": "The 24-Hour Back Guide, the ebook",
+      "short": "Free ebook",
+      "call": "the free ebook",
+      "value": "",
+      "unlock": 5,
+      "img_asset": "tcm-photo-gift-ebook",
+      "alt": "The 24-Hour Back Guide ebook open on a tablet on a walnut table",
       "tag": "Illustration"
      }
     },
     "b06": {
      "type": "gift",
      "settings": {
-      "name": "Indigo travel pouch",
-      "short": "Indigo pouch",
-      "value": "$24",
-      "unlock": 4,
-      "img_asset": "tcm-photo-gift-pouch",
-      "alt": "A small zip pouch in Miao indigo flower cloth",
-      "tag": "Illustration"
-     }
-    },
-    "b07": {
-     "type": "gift",
-     "settings": {
-      "name": "Jade gua sha stone",
-      "short": "Jade gua sha",
-      "value": "$29",
-      "unlock": 4,
-      "img_asset": "tcm-photo-gift-guasha",
-      "alt": "A pale green jade gua sha stone on indigo cloth",
-      "tag": "Illustration"
-     }
-    },
-    "b08": {
-     "type": "gift",
-     "settings": {
       "name": "The Mystery gift",
       "short": "Mystery gift",
-      "value": "$25+",
-      "unlock": 6,
+      "call": "the Mystery gift",
+      "value": "",
+      "unlock": 8,
       "img_asset": "tcm-photo-gift-mystery",
-      "alt": "The mystery gift: a small box wrapped in indigo flower cloth, tied with a red silk cord",
+      "alt": "The Mystery gift: a small box wrapped in indigo flower cloth, tied with a red silk cord",
       "tag": "Illustration"
      }
     }
@@ -91,9 +69,7 @@
     "b03",
     "b04",
     "b05",
-    "b06",
-    "b07",
-    "b08"
+    "b06"
    ]
   },
   "problem": {
@@ -129,100 +105,188 @@
      "settings": {
       "b001": "One more pill, and the worry that comes with it."
      }
+    }
+   },
+   "block_order": [
+    "b01",
+    "b02",
+    "b03",
+    "b04",
+    "b05"
+   ]
+  },
+  "problem-mechanism": {
+   "type": "tcm-07-problem-mechanism",
+   "settings": {}
+  },
+  "solution-mechanism": {
+   "type": "tcm-08-solution-mechanism",
+   "settings": {},
+   "blocks": {
+    "b01": {
+     "type": "tst-c",
+     "settings": {
+      "b001": "Sample",
+      "b002": "\"I'm back on my knees in the garden.\"",
+      "b003": "Two summers of weeds, because kneeling hurt",
+      "b004": "Wears one through the day, under her T-shirt",
+      "b005": "Pulling carrots again by spring",
+      "b006": "<b>Joan R.</b> <span>64 · Boise, Idaho</span>",
+      "b007": "Verified buyer",
+      "img_asset": "tcm-photo-sample-tm-1-800.webp",
+      "a_alt": "Sample photo, an AI stand-in for a real customer: a woman kneeling at her raised vegetable bed, a Norolax plaster across her lower back"
+     }
+    },
+    "b02": {
+     "type": "tst-c",
+     "settings": {
+      "b001": "Sample",
+      "b002": "\"Ninety stops a day, and I still finish standing tall.\"",
+      "b003": "Loads and unloads his van all day",
+      "b004": "Puts one on before his route",
+      "b005": "Gets home with something left for his kids",
+      "b006": "<b>Marcus D.</b> <span>44 · Mesa, Arizona</span>",
+      "b007": "Verified buyer",
+      "img_asset": "tcm-photo-sample-tm-2-800.webp",
+      "a_alt": "Sample photo, an AI stand-in for a real customer: a delivery driver taking a stretch break beside his van"
+     }
+    },
+    "b03": {
+     "type": "tst-c",
+     "settings": {
+      "b001": "Sample",
+      "b002": "\"Twelve hours on my feet, and it stays put the whole shift.\"",
+      "b003": "Long shifts on a hospital floor",
+      "b004": "Wears it under her scrubs",
+      "b005": "Home, feet up, the ache finally eased",
+      "b006": "<b>Renee P.</b> <span>55 · Raleigh, North Carolina</span>",
+      "b007": "Verified buyer",
+      "img_asset": "tcm-photo-sample-tm-3-800.webp",
+      "a_alt": "Sample photo, an AI stand-in for a real customer: a nurse in scrubs at home after her shift, feet up with a mug of tea"
+     }
+    },
+    "b04": {
+     "type": "hero8-li",
+     "settings": {
+      "b001": "Born in China. A life in California, where a sore back meant another bottle of pills."
+     }
+    },
+    "b05": {
+     "type": "hero8-li",
+     "settings": {
+      "b001": "Went back to the Miao mountains of Guizhou to learn the old way from the masters."
+     }
     },
     "b06": {
-     "type": "loop-li",
+     "type": "hero8-li",
      "settings": {
-      "b001": "1",
-      "b002": "TIGHT",
-      "b003": "Hours of sitting, lifting and standing leave the deep muscles of your lower back tight and tired."
+      "b001": "Found the maker who still keeps the eleven botanicals whole."
      }
     },
     "b07": {
-     "type": "loop-li",
+     "type": "drw-li",
      "settings": {
-      "b001": "2",
-      "b002": "STIFF",
-      "b003": "Tight muscles hold you stiff. In the old Chinese view, the flow through that spot slows down."
+      "b001": "Physicians, chiropractors and physical therapists"
      }
     },
     "b08": {
-     "type": "loop-li",
+     "type": "drw-li",
      "settings": {
-      "b001": "3",
-      "b002": "GUARDED",
-      "b003": "You move less, to spare it."
+      "b001": "In [N] states, coast to coast"
      }
     },
     "b09": {
-     "type": "loop-li",
+     "type": "drw-li",
      "settings": {
-      "b001": "4",
-      "b002": "STUCK",
-      "b003": "Moving less leaves it tighter still. And the circle closes."
+      "b001": "Each one named, licensed and on the record"
      }
     },
     "b10": {
-     "type": "craft-i",
+     "type": "drw-c",
      "settings": {
-      "b001": "Illustration",
-      "b002": "<i aria-hidden=\"true\" lang=\"zh-Hans\">一</i><span><b>Grind by hand.</b> Roots, bark and vines from the mountain.</span>",
-      "img_asset": "tcm-photo-pt-grind-800.webp",
-      "a_alt": "A classical Chinese painting: an old healer rolls an iron grinding wheel over dried roots and bark"
+      "b001": "Sample",
+      "b002": "Dr. [Last name], MD",
+      "b003": "Family medicine",
+      "b004": "[City, State]",
+      "img_asset": "tcm-photo-sample-docus-1-480.webp",
+      "a_alt": "Sample photo, an AI stand-in for a real doctor: a family physician in her white coat, on a rolling stool in her exam room"
      }
     },
     "b11": {
-     "type": "craft-i",
+     "type": "drw-c",
      "settings": {
-      "b001": "Illustration",
-      "b002": "<i aria-hidden=\"true\" lang=\"zh-Hans\">二</i><span><b>Cook it down.</b> To a black paste, in an iron wok.</span>",
-      "img_asset": "tcm-photo-pt-cook-800.webp",
-      "a_alt": "A classical Chinese painting: a woman in Miao dress stirs a dark herbal paste in an iron wok over a wood fire"
+      "b001": "Sample",
+      "b002": "Dr. [Last name], MD",
+      "b003": "Physical medicine and rehabilitation",
+      "b004": "[City, State]",
+      "img_asset": "tcm-photo-sample-docus-2-480.webp",
+      "a_alt": "Sample photo, an AI stand-in for a real doctor: a rehabilitation physician in his white coat, arms crossed in the rehab gym of his clinic"
      }
     },
     "b12": {
-     "type": "craft-i",
+     "type": "drw-c",
      "settings": {
-      "b001": "Illustration",
-      "b002": "<i aria-hidden=\"true\" lang=\"zh-Hans\">三</i><span><b>Press it on the ache.</b> Warmed, spread on cloth, worn on the spot.</span>",
-      "img_asset": "tcm-photo-pt-press-800.webp",
-      "a_alt": "A classical Chinese painting: an old healer presses a herbal plaster onto the lower back of a seated man"
+      "b001": "Sample",
+      "b002": "Dr. [Last name], MD",
+      "b003": "Sports medicine",
+      "b004": "[City, State]",
+      "img_asset": "tcm-photo-sample-docus-3-480.webp",
+      "a_alt": "Sample photo, an AI stand-in for a real doctor: a sports medicine physician in navy scrubs and a white coat, holding up one Norolax box"
      }
     },
     "b13": {
-     "type": "turn-li",
+     "type": "drw-c",
      "settings": {
-      "b001": "All eleven botanicals, together."
+      "b001": "Sample",
+      "b002": "Dr. [Last name], DO",
+      "b003": "Osteopathic medicine",
+      "b004": "[City, State]",
+      "img_asset": "tcm-photo-sample-docus-4-480.webp",
+      "a_alt": "Sample photo, an AI stand-in for a real doctor: an osteopathic physician with a grey beard, one hand on a spine model"
      }
     },
     "b14": {
-     "type": "turn-li",
+     "type": "drw-c",
      "settings": {
-      "b001": "Herbs on cloth, held to the skin."
+      "b001": "Sample",
+      "b002": "Dr. [Last name], MD",
+      "b003": "Orthopedic surgery",
+      "b004": "[City, State]",
+      "img_asset": "tcm-photo-sample-docus-5-480.webp",
+      "a_alt": "Sample photo, an AI stand-in for a real doctor: an orthopedic surgeon at her desk beside a spine X-ray on screen"
      }
     },
     "b15": {
-     "type": "turn-li",
+     "type": "drw-c",
      "settings": {
-      "b001": "Worn right where it aches."
+      "b001": "Sample",
+      "b002": "Dr. [Last name], DC",
+      "b003": "Chiropractic",
+      "b004": "[City, State]",
+      "img_asset": "tcm-photo-sample-docus-6-480.webp",
+      "a_alt": "Sample photo, an AI stand-in for a real doctor: a chiropractor in navy scrubs holding up one Norolax plaster"
      }
     },
     "b16": {
-     "type": "turn-li-2",
+     "type": "drw-c",
      "settings": {
-      "b001": "No wok and no fire. Nothing to warm."
+      "b001": "Sample",
+      "b002": "Dr. [Last name], DPT",
+      "b003": "Physical therapy",
+      "b004": "[City, State]",
+      "img_asset": "tcm-photo-sample-docus-7-480.webp",
+      "a_alt": "Sample photo, an AI stand-in for a real doctor: a physical therapist with a resistance band over her shoulder, in her clinic"
      }
     },
     "b17": {
-     "type": "turn-li-2",
+     "type": "drw-c",
      "settings": {
-      "b001": "Peel, press, and get on with your day."
-     }
-    },
-    "b18": {
-     "type": "turn-li-2",
-     "settings": {
-      "b001": "One plaster, up to 24 hours."
+      "b001": "Sample",
+      "b002": "Dr. [Last name], MD",
+      "b003": "Integrative medicine",
+      "b004": "[City, State]",
+      "img_asset": "tcm-photo-sample-docus-8-480.webp",
+      "a_alt": "Sample photo, an AI stand-in for a real doctor: an integrative medicine physician with a grey moustache, at his desk"
      }
     }
    },
@@ -243,17 +307,8 @@
     "b14",
     "b15",
     "b16",
-    "b17",
-    "b18"
+    "b17"
    ]
-  },
-  "problem-mechanism": {
-   "type": "tcm-07-problem-mechanism",
-   "settings": {}
-  },
-  "solution-mechanism": {
-   "type": "tcm-08-solution-mechanism",
-   "settings": {}
   },
   "others-fall-short": {
    "type": "tcm-09-others-fall-short",
@@ -430,67 +485,122 @@
    "settings": {},
    "blocks": {
     "b01": {
-     "type": "ba-card",
+     "type": "bax-case",
      "settings": {
-      "b001": "Model",
-      "b002": "<span class=\"mono ba__t\">BEFORE · 9:40</span><span class=\"ba__sm\">Two hours into the workday. She has stopped hearing the meeting.</span>",
+      "b001": "Before",
+      "b002": "After",
       "b003": "Model",
-      "b004": "<span class=\"mono ba__t\">WITH NOROLAX · 15:10</span><span class=\"ba__sm\">On under the sweater since breakfast. Up to the top shelf without a second thought.</span>",
-      "img_asset": "tcm-photo-nx-ba-desk-before-480.webp",
-      "a_alt": "Model at a home desk, one hand pressed to her lower back",
-      "img_asset_2": "tcm-photo-nx-ba-desk-after-480.webp",
-      "a_alt_2": "The same model that afternoon, reaching up to a high shelf, a lower back plaster showing under her sweater"
+      "b004": "Before",
+      "b005": "After",
+      "b006": "Before:",
+      "b007": "Stiff from the first step of the day",
+      "b008": "The plaster:",
+      "b009": "One plaster at breakfast, worn all day",
+      "b010": "After:",
+      "b011": "In the garden by four, basket full",
+      "img_asset": "tcm-photo-nx-before-800.webp",
+      "a_alt": "Model at dawn, sitting on the edge of her bed with one hand on her lower back",
+      "img_asset_2": "tcm-photo-nx-after-800.webp",
+      "a_alt_2": "The same model later that day, kneeling in her vegetable garden with a basket of tomatoes, smiling"
      }
     },
     "b02": {
-     "type": "ba-card",
+     "type": "bax-case",
      "settings": {
-      "b001": "Model",
-      "b002": "<span class=\"mono ba__t\">BEFORE · 7:15</span><span class=\"ba__sm\">The toolbox off the truck. He holds his breath before he bends.</span>",
+      "b001": "Before",
+      "b002": "After",
       "b003": "Model",
-      "b004": "<span class=\"mono ba__t\">WITH NOROLAX · 18:30</span><span class=\"ba__sm\">Worn under the work shirt all shift. He sits down because he wants to.</span>",
-      "img_asset": "tcm-photo-nx-ba-lift-before-480.webp",
-      "a_alt": "Model bending to lift a toolbox off a pickup truck, one hand on his lower back",
-      "img_asset_2": "tcm-photo-nx-ba-lift-after-480.webp",
-      "a_alt_2": "The same model that evening, sitting on the tailgate with a bottle of water, a lower back plaster showing under his shirt"
+      "b004": "Before",
+      "b005": "After",
+      "b006": "Before:",
+      "b007": "Her back locks up by mid-afternoon at the desk",
+      "b008": "The plaster:",
+      "b009": "One plaster under her sweater",
+      "b010": "After:",
+      "b011": "Reaching the top shelf again",
+      "img_asset": "tcm-photo-nx-ba-desk-before-800.webp",
+      "a_alt": "Model at a home desk, one hand pressed to her lower back",
+      "img_asset_2": "tcm-photo-nx-ba-desk-after-800.webp",
+      "a_alt_2": "The same model that afternoon, reaching up to a high shelf, a lower back plaster showing under her sweater"
      }
     },
     "b03": {
-     "type": "ba-card",
+     "type": "bax-case",
      "settings": {
-      "b001": "Model",
-      "b002": "<span class=\"mono ba__t\">BEFORE · 10:00</span><span class=\"ba__sm\">\"Pick me up, Grandma.\" And she has to say not now.</span>",
+      "b001": "Before",
+      "b002": "After",
       "b003": "Model",
-      "b004": "<span class=\"mono ba__t\">WITH NOROLAX · 17:00</span><span class=\"ba__sm\">A plaster on since lunch. \"Up you go.\"</span>",
-      "img_asset": "tcm-photo-nx-ba-grandkid-before-480.webp",
-      "a_alt": "Model, a grandmother, bending toward her toddler granddaughter with a hand on her lower back",
-      "img_asset_2": "tcm-photo-nx-ba-grandkid-after-480.webp",
-      "a_alt_2": "The same model that afternoon in the garden, holding her granddaughter on her hip, both laughing"
+      "b004": "Before",
+      "b005": "After",
+      "b006": "Before:",
+      "b007": "Lifting all day, paying for it all night",
+      "b008": "The plaster:",
+      "b009": "One plaster before the first job",
+      "b010": "After:",
+      "b011": "Ends the day on the tailgate, not the couch",
+      "img_asset": "tcm-photo-nx-ba-lift-before-800.webp",
+      "a_alt": "Model bending to lift a toolbox off a pickup truck, one hand on his lower back",
+      "img_asset_2": "tcm-photo-nx-ba-lift-after-800.webp",
+      "a_alt_2": "The same model that evening, sitting on the tailgate with a bottle of water, a lower back plaster showing under his shirt"
      }
     },
     "b04": {
-     "type": "ba-card",
+     "type": "bax-case",
      "settings": {
-      "b001": "Model",
-      "b002": "<span class=\"mono ba__t\">BEFORE · 8:05</span><span class=\"ba__sm\">Out of the car after the commute, one slow piece at a time.</span>",
+      "b001": "Before",
+      "b002": "After",
       "b003": "Model",
-      "b004": "<span class=\"mono ba__t\">WITH NOROLAX · 19:20</span><span class=\"ba__sm\">On since the drive in. This time he says yes to catch.</span>",
-      "img_asset": "tcm-photo-nx-ba-drive-before-480.webp",
-      "a_alt": "Model getting out of his car, a hand on his lower back",
-      "img_asset_2": "tcm-photo-nx-ba-drive-after-480.webp",
-      "a_alt_2": "The same model that evening, throwing a ball to his son in the backyard"
+      "b004": "Before",
+      "b005": "After",
+      "b006": "Before:",
+      "b007": "Bending down to her granddaughter hurt",
+      "b008": "The plaster:",
+      "b009": "One plaster through the afternoon",
+      "b010": "After:",
+      "b011": "Carrying her on her hip again",
+      "img_asset": "tcm-photo-nx-ba-grandkid-before-800.webp",
+      "a_alt": "Model, a grandmother, bending toward her toddler granddaughter with a hand on her lower back",
+      "img_asset_2": "tcm-photo-nx-ba-grandkid-after-800.webp",
+      "a_alt_2": "The same model that afternoon in the garden, holding her granddaughter on her hip, both laughing"
      }
     },
     "b05": {
-     "type": "ba-card",
+     "type": "bax-case",
      "settings": {
-      "b001": "Model",
-      "b002": "<span class=\"mono ba__t\">BEFORE · 2:30</span><span class=\"ba__sm\">Awake again. No position works, and the alarm is four hours away.</span>",
+      "b001": "Before",
+      "b002": "After",
       "b003": "Model",
-      "b004": "<span class=\"mono ba__t\">WITH NOROLAX · 2:30</span><span class=\"ba__sm\">Worn to bed. This time 2:30 comes and goes while she sleeps.</span>",
-      "img_asset": "tcm-photo-nx-ba-night-before-480.webp",
+      "b004": "Before",
+      "b005": "After",
+      "b006": "Before:",
+      "b007": "Two hours at the wheel, stiff getting out",
+      "b008": "The plaster:",
+      "b009": "One plaster under his shirt for the drive",
+      "b010": "After:",
+      "b011": "Playing catch with his son at sundown",
+      "img_asset": "tcm-photo-nx-ba-drive-before-800.webp",
+      "a_alt": "Model getting out of his car, a hand on his lower back",
+      "img_asset_2": "tcm-photo-nx-ba-drive-after-800.webp",
+      "a_alt_2": "The same model that evening, throwing a ball to his son in the backyard"
+     }
+    },
+    "b06": {
+     "type": "bax-case",
+     "settings": {
+      "b001": "Before",
+      "b002": "After",
+      "b003": "Model",
+      "b004": "Before",
+      "b005": "After",
+      "b006": "Before:",
+      "b007": "Awake at 2 a.m., turning over and over",
+      "b008": "The plaster:",
+      "b009": "One plaster before bed",
+      "b010": "After:",
+      "b011": "Asleep on her side, through the night",
+      "img_asset": "tcm-photo-nx-ba-night-before-800.webp",
       "a_alt": "Model awake in bed at night, a hand on her lower back",
-      "img_asset_2": "tcm-photo-nx-ba-night-after-480.webp",
+      "img_asset_2": "tcm-photo-nx-ba-night-after-800.webp",
       "a_alt_2": "The same model on another night, asleep on her side, a lower back plaster showing"
      }
     }
@@ -500,7 +610,8 @@
     "b02",
     "b03",
     "b04",
-    "b05"
+    "b05",
+    "b06"
    ]
   },
   "proof": {
@@ -731,6 +842,38 @@
      }
     },
     "b06": {
+     "type": "rvw-li-2",
+     "settings": {
+      "b001": "Sample",
+      "img_asset": "tcm-photo-sample-rvp-1-480.webp",
+      "a_alt": "Sample photo, an AI stand-in for a real customer's photo: an open Norolax box on a kitchen counter, two plasters laid out beside it"
+     }
+    },
+    "b07": {
+     "type": "rvw-li-2",
+     "settings": {
+      "b001": "Sample",
+      "img_asset": "tcm-photo-sample-rvp-2-480.webp",
+      "a_alt": "Sample photo, an AI stand-in for a real customer's photo: a mirror selfie of a man from behind, the plaster across his lower back"
+     }
+    },
+    "b08": {
+     "type": "rvw-li-2",
+     "settings": {
+      "b001": "Sample",
+      "img_asset": "tcm-photo-sample-rvp-3-480.webp",
+      "a_alt": "Sample photo, an AI stand-in for a real customer's photo: a woman tying her running shoe in her hallway, the plaster on her lower back"
+     }
+    },
+    "b09": {
+     "type": "rvw-li-2",
+     "settings": {
+      "b001": "Sample",
+      "img_asset": "tcm-photo-sample-rvp-4-480.webp",
+      "a_alt": "Sample photo, an AI stand-in for a real customer's photo: a woman's hands peeling the liner off one plaster over a kitchen table"
+     }
+    },
+    "b10": {
      "type": "rvw-rvc",
      "settings": {
       "b001": "Sample",
@@ -741,7 +884,7 @@
       "a_aria_label": "Rated 4 out of 5"
      }
     },
-    "b07": {
+    "b11": {
      "type": "rvw-rvc",
      "settings": {
       "b001": "Sample",
@@ -752,7 +895,7 @@
       "a_aria_label": "Rated 5 out of 5"
      }
     },
-    "b08": {
+    "b12": {
      "type": "rvw-rvc",
      "settings": {
       "b001": "Sample",
@@ -761,36 +904,6 @@
       "b004": "<span class=\"rvc__name\">Gary L.</span> <span class=\"rvc__where\">63 · Omaha, Nebraska</span>",
       "b005": "<span class=\"rvc__ver\">Verified buyer</span> <span class=\"rvc__style\">Lower back plaster</span> <span class=\"rvc__date\">Oct 26, 2026</span>",
       "a_aria_label": "Rated 3 out of 5"
-     }
-    },
-    "b09": {
-     "type": "vids-vid",
-     "settings": {
-      "b001": "Sample",
-      "b002": "0:45",
-      "b003": "My first full night in months, and where I put it",
-      "b004": "<span class=\"rev__name\">Carol T.</span> <span class=\"rev__where\">61 · Tucson, Arizona</span>",
-      "b005": "<span class=\"rev__ver\">Verified buyer · filmed with written consent</span> <span>Lower back plaster</span>"
-     }
-    },
-    "b10": {
-     "type": "vids-vid",
-     "settings": {
-      "b001": "Sample",
-      "b002": "1:10",
-      "b003": "What I tried before, and why this one is different",
-      "b004": "<span class=\"rev__name\">Mike R.</span> <span class=\"rev__where\">54 · Erie, Pennsylvania</span>",
-      "b005": "<span class=\"rev__ver\">Verified buyer · filmed with written consent</span> <span>Lower back plaster</span>"
-     }
-    },
-    "b11": {
-     "type": "vids-vid",
-     "settings": {
-      "b001": "Sample",
-      "b002": "0:50",
-      "b003": "A week of wearing it under my uniform",
-      "b004": "<span class=\"rev__name\">Denise W.</span> <span class=\"rev__where\">47 · Columbus, Ohio</span>",
-      "b005": "<span class=\"rev__ver\">Verified buyer · filmed with written consent</span> <span>Neck or knee plaster</span>"
      }
     }
    },
@@ -805,7 +918,8 @@
     "b08",
     "b09",
     "b10",
-    "b11"
+    "b11",
+    "b12"
    ]
   },
   "faq": {
