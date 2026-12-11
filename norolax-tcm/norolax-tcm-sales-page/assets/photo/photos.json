@@ -5,9 +5,10 @@
       "name": "nx-still-duo",
       "file": "nx-still-duo.jpg",
       "person": false,
-      "shows": "Both patch shapes on rice paper over walnut, one liner peeled back, with notoginseng, dragon's blood resin and indigo cloth",
+      "shows": "Both patch shapes on rice paper over walnut (the lower back plaster and the three-lobed neck plaster), one liner peeled back, with dried roots, dragon's blood resin and indigo cloth",
       "kind": "product",
-      "thumb": true
+      "thumb": true,
+      "made": "Re-made 11 Dec 2026 (v10) from the real product photos: Kie.ai GPT Image 2.5, image-to-image with nr-pack-back-1, nr-coverage-dimensions and the worn-plaster photo as references"
     },
     {
       "name": "nx-macro-layer",
@@ -21,12 +22,13 @@
       "name": "nx-model-back",
       "file": "nx-model-back.jpg",
       "person": true,
-      "shows": "A woman smooths the lower back patch across her lower back by a window",
+      "shows": "A woman with grey hair smooths the real lower back plaster (a fat rounded rectangle, 25 x 17 cm, with two shallow notches on the top edge and two on the bottom, a big round lobe at each end and a broad dome in the middle; deep indigo cloth, white diamond lattice of Miao flowers) across her lower back by a window, white shirt lifted",
       "kind": "model",
       "quality": {
         "800": 70,
         "1200": 72
-      }
+      },
+      "made": "Re-made 11 Dec 2026 (v10) from the real product photos: Kie.ai GPT Image 2.5, image-to-image with nr-pack-back-1, nr-coverage-dimensions and the worn-plaster photo as references; every person is a model, never a customer"
     },
     {
       "name": "nx-model-neck",
@@ -40,7 +42,7 @@
       "name": "nx-model-knee",
       "file": "nx-model-knee.jpg",
       "person": true,
-      "shows": "The smaller patch worn on the front of a gardener's knee",
+      "shows": "The smaller plaster worn on the front of a gardener's knee. v10: off the page (the knee and leg look wrong, the plaster is a flat cut-out); remake before any use",
       "kind": "model",
       "thumb": true
     },
@@ -48,8 +50,9 @@
       "name": "nx-model-bedside",
       "file": "nx-model-bedside.jpg",
       "person": true,
-      "shows": "Evening: a wife presses the patch onto her husband's lower back",
-      "kind": "model"
+      "shows": "Evening: a husband lies face down on the bed with a lower back plaster just applied, his wife's hand on his shoulder; the real lower back plaster (a fat rounded rectangle, 25 x 17 cm, with two shallow notches on the top edge and two on the bottom, a big round lobe at each end and a broad dome in the middle; deep indigo cloth, white diamond lattice of Miao flowers)",
+      "kind": "model",
+      "made": "Re-made 11 Dec 2026 (v10) from the real product photos: Kie.ai GPT Image 2.5 scene, and the plaster in it is the real lower back plaster cut out of the product photo nr-coverage-dimensions and composited in (exact outline and pattern); every person is a model, never a customer"
     },
     {
       "name": "nx-herbs-flatlay",
@@ -112,14 +115,16 @@
       "file": "nx-before.jpg",
       "person": true,
       "kind": "model",
-      "shows": "Dawn: a woman in her early fifties sits on the edge of the bed, hand on her lower back"
+      "shows": "Dawn: a woman in her early fifties in pyjamas stops in her hallway, one hand on her lower back, the other against the wall, the garden behind the glass door",
+      "made": "Re-made 11 Dec 2026 (v10) from the real product photos: Kie.ai GPT Image 2.5, image-to-image with nr-pack-back-1, nr-coverage-dimensions and the worn-plaster photo as references; every person is a model, never a customer"
     },
     {
       "name": "nx-after",
       "file": "nx-after.jpg",
       "person": true,
       "kind": "model",
-      "shows": "The same woman later, kneeling in her vegetable garden with a basket of tomatoes, smiling"
+      "shows": "The same woman later, kneeling in her vegetable garden picking tomatoes, a basket beside her, smiling at the camera (no plaster in view)",
+      "made": "Re-made 11 Dec 2026 (v10) from the real product photos: Kie.ai GPT Image 2.5, image-to-image with nr-pack-back-1, nr-coverage-dimensions and the worn-plaster photo as references; every person is a model, never a customer"
     },
     {
       "name": "nx-dream",
@@ -133,35 +138,38 @@
       "file": "nx-use-peel.jpg",
       "person": false,
       "kind": "product",
-      "shows": "Hands peel the white liner off one Norolax plaster on linen, the brown herbal layer showing; the plaster in its real shape: the wide indigo cloud with scalloped edges, white diamond lattice of Miao flowers (v9, 10 Dec 2026, regenerated with Kie.ai GPT Image 2.5 from the real product photo nr-pack-back-1)",
+      "shows": "Hands peel the white liner off one Norolax lower back plaster on linen, the brown herbal layer showing, eucommia bark and dragon's blood resin beside it; the real lower back plaster (a fat rounded rectangle, 25 x 17 cm, with two shallow notches on the top edge and two on the bottom, a big round lobe at each end and a broad dome in the middle; deep indigo cloth, white diamond lattice of Miao flowers)",
       "quality": {
         "800": 70,
         "1200": 72
       },
       "thumb": true,
-      "made": "Kie.ai GPT Image 2.5, 10 Dec 2026 (v9: real plaster shape)"
+      "made": "Re-made 11 Dec 2026 (v10) from the real product photos: Kie.ai GPT Image 2.5, image-to-image with nr-pack-back-1, nr-coverage-dimensions and the worn-plaster photo as references",
+      "soften": 0.8
     },
     {
       "name": "nx-use-wear",
       "file": "nx-use-wear.jpg",
       "person": true,
       "kind": "model",
-      "shows": "A woman reaches for a kitchen shelf; the patch shows on her lower back",
+      "shows": "A woman reaches up to a kitchen shelf, seen from behind, grey t-shirt riding up; the real lower back plaster (a fat rounded rectangle, 25 x 17 cm, with two shallow notches on the top edge and two on the bottom, a big round lobe at each end and a broad dome in the middle; deep indigo cloth, white diamond lattice of Miao flowers) on her lower back above her jeans",
       "quality": {
         "800": 70,
         "1200": 72
-      }
+      },
+      "made": "Re-made 11 Dec 2026 (v10) from the real product photos: Kie.ai GPT Image 2.5 scene, and the plaster in it is the real lower back plaster cut out of the product photo nr-coverage-dimensions and composited in (exact outline and pattern); every person is a model, never a customer"
     },
     {
       "name": "nx-use-press",
       "file": "nx-use-press.jpg",
       "person": true,
       "kind": "model",
-      "shows": "Hands press the lower back plaster onto a lower back and smooth it from the middle out (model, no face)",
+      "shows": "Hands press the real lower back plaster (a fat rounded rectangle, 25 x 17 cm, with two shallow notches on the top edge and two on the bottom, a big round lobe at each end and a broad dome in the middle; deep indigo cloth, white diamond lattice of Miao flowers) onto a lower back, fingers smoothing the edges, shirt lifted (model, no face)",
       "quality": {
         "800": 70,
         "1200": 72
-      }
+      },
+      "made": "Re-made 11 Dec 2026 (v10) from the real product photos: Kie.ai GPT Image 2.5 scene, and the plaster in it is the real lower back plaster cut out of the product photo nr-coverage-dimensions and composited in (exact outline and pattern); every person is a model, never a customer"
     },
     {
       "name": "nx-box-trio",
@@ -196,8 +204,8 @@
       "file": "fd-handover.jpg",
       "person": true,
       "kind": "dramatization",
-      "shows": "Dramatization, models, hands only: an elder Miao herbalist hands one plaster to younger hands, the old black paste on hemp cloth and the iron wok beside them; the plaster in its real shape: the wide indigo cloud with scalloped edges, white diamond lattice of Miao flowers (v9, 10 Dec 2026, regenerated with Kie.ai GPT Image 2.5 from the real product photo nr-pack-back-1)",
-      "made": "Kie.ai GPT Image 2.5, 10 Dec 2026 (v9: real plaster shape)"
+      "shows": "Dramatization, models, hands only: an elder Miao herbalist hands one plaster to younger hands, the old black paste on hemp cloth and the iron wok beside them; the real lower back plaster (a fat rounded rectangle, 25 x 17 cm, with two shallow notches on the top edge and two on the bottom, a big round lobe at each end and a broad dome in the middle; deep indigo cloth, white diamond lattice of Miao flowers)",
+      "made": "Re-made 11 Dec 2026 (v10) from the real product photos: Kie.ai GPT Image 2.5 scene, and the plaster in it is the real lower back plaster cut out of the product photo nr-coverage-dimensions and composited in (exact outline and pattern)"
     },
     {
       "name": "fd-hero-elder",
@@ -225,8 +233,8 @@
       "file": "fd-home.jpg",
       "person": true,
       "kind": "dramatization",
-      "shows": "Dramatization, model: the founder on his back porch at golden hour, peeling back the liner of one plaster; the plaster in its real shape: the wide indigo cloud with scalloped edges, white diamond lattice of Miao flowers (v9, 10 Dec 2026, regenerated with Kie.ai GPT Image 2.5 from the real product photo nr-pack-back-1)",
-      "made": "Kie.ai GPT Image 2.5, 10 Dec 2026 (v9: real plaster shape)"
+      "shows": "Dramatization, model: the founder on his back porch at golden hour, peeling back the liner corner of one plaster; the real lower back plaster (a fat rounded rectangle, 25 x 17 cm, with two shallow notches on the top edge and two on the bottom, a big round lobe at each end and a broad dome in the middle; deep indigo cloth, white diamond lattice of Miao flowers)",
+      "made": "Re-made 11 Dec 2026 (v10) from the real product photos: Kie.ai GPT Image 2.5 scene, and the plaster in it is the real lower back plaster cut out of the product photo nr-coverage-dimensions and composited in (exact outline and pattern)"
     },
     {
       "name": "ing-duzhong",
@@ -470,8 +478,9 @@
       "name": "sample-dr-apply",
       "file": "sample-dr-apply.jpg",
       "person": true,
-      "shows": "SAMPLE stand-in (v9, Chinese-American persona: born and raised in California, about 43): in his clinic, white coat, pressing one indigo flower-cloth plaster in its real shape (a wide scalloped cloud with a rounded lobe at each end) onto the lower back of a male patient in his fifties, seen from behind, grey t-shirt lifted. Kie.ai (GPT Image 2.5) from the stand-in portrait and the real plaster photo; SAMPLE stamped. Never live",
-      "kind": "sample"
+      "shows": "SAMPLE stand-in (Chinese-American persona, about 43): in his clinic, white coat, seated beside a male patient in his fifties, hands clasped; the patient, seen from behind with his grey t-shirt lifted, wears the real lower back plaster (a fat rounded rectangle, 25 x 17 cm, with two shallow notches on the top edge and two on the bottom, a big round lobe at each end and a broad dome in the middle; deep indigo cloth, white diamond lattice of Miao flowers). SAMPLE badge stamped (small, bottom right). Never live",
+      "kind": "sample",
+      "made": "Re-made 11 Dec 2026 (v10) from the real product photos: Kie.ai GPT Image 2.5 scene, and the plaster in it is the real lower back plaster cut out of the product photo nr-coverage-dimensions and composited in (exact outline and pattern); scene from the stand-in portrait"
     },
     {
       "name": "nx-bundle-1",
@@ -520,9 +529,9 @@
       "file": "sample-dr-hold.jpg",
       "person": true,
       "kind": "sample",
-      "shows": "SAMPLE stand-in (Chinese-American persona, about 43): in a white coat in his consulting room, holding up one plaster with both hands; the plaster in its real shape: the wide indigo cloud with scalloped edges, white diamond lattice of Miao flowers (v9, 10 Dec 2026, regenerated with Kie.ai GPT Image 2.5 from the real product photo nr-pack-back-1). SAMPLE stamped. Also frame 2 of the gallery on the preview theme. Never live",
+      "shows": "SAMPLE stand-in (Chinese-American persona, about 43): in a white coat in his consulting room, holding up one plaster with both hands, thumbs at the two ends; the real lower back plaster (a fat rounded rectangle, 25 x 17 cm, with two shallow notches on the top edge and two on the bottom, a big round lobe at each end and a broad dome in the middle; deep indigo cloth, white diamond lattice of Miao flowers). Also frame 2 of the gallery on the preview theme. SAMPLE badge stamped (small, bottom right). Never live",
       "thumb": true,
-      "made": "Kie.ai GPT Image 2.5, 10 Dec 2026 (v9: real plaster shape)"
+      "made": "Re-made 11 Dec 2026 (v10) from the real product photos: Kie.ai GPT Image 2.5 scene, and the plaster in it is the real lower back plaster cut out of the product photo nr-coverage-dimensions and composited in (exact outline and pattern); scene from the stand-in portrait"
     },
     {
       "name": "sl-product",
@@ -628,87 +637,87 @@
       "person": true,
       "kind": "dramatization",
       "shows": "Model working at a home desk, wincing, one hand pressed to her lower back",
-      "made": "Kie.ai GPT Image 2.5, 10 Dec 2026 (v7); every person is a model, never a customer"
+      "made": "Re-made 11 Dec 2026 (v10) from the real product photos: Kie.ai GPT Image 2.5, image-to-image with nr-pack-back-1, nr-coverage-dimensions and the worn-plaster photo as references; every person is a model, never a customer"
     },
     {
       "name": "nx-ba-desk-after",
       "file": "nx-ba-desk-after.jpg",
       "person": true,
       "kind": "dramatization",
-      "shows": "The same model later, reaching up to a high bookshelf, a lower back plaster showing under her sweater",
-      "made": "Kie.ai GPT Image 2.5, 10 Dec 2026 (v7); every person is a model, never a customer"
+      "shows": "The same model in the same home office, reaching up to a high bookshelf (the plaster is under her sweater, not in view)",
+      "made": "Re-made 11 Dec 2026 (v10) from the real product photos: Kie.ai GPT Image 2.5, image-to-image with nr-pack-back-1, nr-coverage-dimensions and the worn-plaster photo as references; every person is a model, never a customer"
     },
     {
       "name": "nx-ba-lift-before",
       "file": "nx-ba-lift-before.jpg",
       "person": true,
       "kind": "dramatization",
-      "shows": "Model bending to lift a toolbox off a pickup truck, one hand on his lower back",
-      "made": "Kie.ai GPT Image 2.5, 10 Dec 2026 (v7); every person is a model, never a customer"
+      "shows": "Model bending to lift a toolbox off his pickup tailgate in the driveway, one hand on his lower back",
+      "made": "Re-made 11 Dec 2026 (v10) from the real product photos: Kie.ai GPT Image 2.5, image-to-image with nr-pack-back-1, nr-coverage-dimensions and the worn-plaster photo as references; every person is a model, never a customer"
     },
     {
       "name": "nx-ba-lift-after",
       "file": "nx-ba-lift-after.jpg",
       "person": true,
       "kind": "dramatization",
-      "shows": "The same model at the end of the day, sitting on the tailgate drinking water, a lower back plaster showing under his shirt",
-      "made": "Kie.ai GPT Image 2.5, 10 Dec 2026 (v7); every person is a model, never a customer"
+      "shows": "The same model at the end of the day, sitting on the same tailgate drinking water (the plaster is under his shirt, not in view)",
+      "made": "Re-made 11 Dec 2026 (v10) from the real product photos: Kie.ai GPT Image 2.5, image-to-image with nr-pack-back-1, nr-coverage-dimensions and the worn-plaster photo as references; every person is a model, never a customer"
     },
     {
       "name": "nx-ba-grandkid-before",
       "file": "nx-ba-grandkid-before.jpg",
       "person": true,
       "kind": "dramatization",
-      "shows": "Model, a grandmother, bending toward her toddler granddaughter with a hand on her lower back",
-      "made": "Kie.ai GPT Image 2.5, 10 Dec 2026 (v7); every person is a model, never a customer"
+      "shows": "Model, a grandmother, bending toward her toddler granddaughter in the living room, a hand on her lower back",
+      "made": "Re-made 11 Dec 2026 (v10) from the real product photos: Kie.ai GPT Image 2.5, image-to-image with nr-pack-back-1, nr-coverage-dimensions and the worn-plaster photo as references; every person is a model, never a customer"
     },
     {
       "name": "nx-ba-grandkid-after",
       "file": "nx-ba-grandkid-after.jpg",
       "person": true,
       "kind": "dramatization",
-      "shows": "The same model in the garden, holding her granddaughter on her hip, both laughing",
-      "made": "Kie.ai GPT Image 2.5, 10 Dec 2026 (v7); every person is a model, never a customer"
+      "shows": "The same model in the same living room, holding her granddaughter on her hip, both laughing (no plaster in view)",
+      "made": "Re-made 11 Dec 2026 (v10) from the real product photos: Kie.ai GPT Image 2.5, image-to-image with nr-pack-back-1, nr-coverage-dimensions and the worn-plaster photo as references; every person is a model, never a customer"
     },
     {
       "name": "nx-ba-drive-before",
       "file": "nx-ba-drive-before.jpg",
       "person": true,
       "kind": "dramatization",
-      "shows": "Model getting out of his car in a parking lot, a hand on his lower back",
-      "made": "Kie.ai GPT Image 2.5, 10 Dec 2026 (v7); every person is a model, never a customer"
+      "shows": "Model getting out of his car in his driveway, a hand on his lower back",
+      "made": "Re-made 11 Dec 2026 (v10) from the real product photos: Kie.ai GPT Image 2.5, image-to-image with nr-pack-back-1, nr-coverage-dimensions and the worn-plaster photo as references; every person is a model, never a customer"
     },
     {
       "name": "nx-ba-drive-after",
       "file": "nx-ba-drive-after.jpg",
       "person": true,
       "kind": "dramatization",
-      "shows": "The same model in the backyard at golden hour, throwing a baseball to his son",
-      "made": "Kie.ai GPT Image 2.5, 10 Dec 2026 (v7); every person is a model, never a customer"
+      "shows": "The same model in his driveway by the same car, throwing a football to his son (no plaster in view)",
+      "made": "Re-made 11 Dec 2026 (v10) from the real product photos: Kie.ai GPT Image 2.5, image-to-image with nr-pack-back-1, nr-coverage-dimensions and the worn-plaster photo as references; every person is a model, never a customer"
     },
     {
       "name": "nx-ba-night-before",
       "file": "nx-ba-night-before.jpg",
       "person": true,
       "kind": "dramatization",
-      "shows": "Model awake in bed at night, a hand on her lower back",
-      "made": "Kie.ai GPT Image 2.5, 10 Dec 2026 (v7); every person is a model, never a customer"
+      "shows": "Model lying awake in bed at night",
+      "made": "Re-made 11 Dec 2026 (v10) from the real product photos: Kie.ai GPT Image 2.5, image-to-image with nr-pack-back-1, nr-coverage-dimensions and the worn-plaster photo as references; every person is a model, never a customer"
     },
     {
       "name": "nx-ba-night-after",
       "file": "nx-ba-night-after.jpg",
       "person": true,
       "kind": "dramatization",
-      "shows": "The same model asleep on her side the same night, a lower back plaster showing",
-      "made": "Kie.ai GPT Image 2.5, 10 Dec 2026 (v7); every person is a model, never a customer"
+      "shows": "The same model asleep on her side under the duvet in the same bedroom (no plaster in view)",
+      "made": "Re-made 11 Dec 2026 (v10) from the real product photos: Kie.ai GPT Image 2.5, image-to-image with nr-pack-back-1, nr-coverage-dimensions and the worn-plaster photo as references; every person is a model, never a customer"
     },
     {
       "name": "nx-model-nurse",
       "file": "nx-model-nurse.jpg",
       "person": true,
       "kind": "model",
-      "shows": "Model in navy scrubs in a staff locker room, pressing a lower back plaster on",
-      "made": "Kie.ai GPT Image 2.5, 10 Dec 2026 (v7); every person is a model, never a customer",
+      "shows": "Model in navy scrubs in a staff locker room, both hands pressing the real lower back plaster (a fat rounded rectangle, 25 x 17 cm, with two shallow notches on the top edge and two on the bottom, a big round lobe at each end and a broad dome in the middle; deep indigo cloth, white diamond lattice of Miao flowers) onto her lower back",
+      "made": "Re-made 11 Dec 2026 (v10) from the real product photos: Kie.ai GPT Image 2.5, image-to-image with nr-pack-back-1, nr-coverage-dimensions and the worn-plaster photo as references; every person is a model, never a customer",
       "thumb": true
     },
     {
@@ -724,16 +733,16 @@
       "file": "nx-model-cafe.jpg",
       "person": true,
       "kind": "model",
-      "shows": "Model at a cafe table with a laptop, the neck plaster worn at the base of her neck",
-      "made": "Kie.ai GPT Image 2.5, 10 Dec 2026 (v7); every person is a model, never a customer"
+      "shows": "Model at a cafe table with a laptop, the neck and shoulder plaster (the real three-lobed neck shape) worn at the base of her neck",
+      "made": "Re-made 11 Dec 2026 (v10) from the real product photos: Kie.ai GPT Image 2.5, image-to-image with nr-pack-back-1, nr-coverage-dimensions and the worn-plaster photo as references; every person is a model, never a customer"
     },
     {
       "name": "nx-model-couple",
       "file": "nx-model-couple.jpg",
       "person": true,
       "kind": "model",
-      "shows": "Model couple in a kitchen: he smooths a lower back plaster onto her back, both smiling",
-      "made": "Kie.ai GPT Image 2.5, 10 Dec 2026 (v7); every person is a model, never a customer",
+      "shows": "Model couple in a kitchen: she presses a lower back plaster onto his lower back while he holds his shirt up, both smiling; the real lower back plaster (a fat rounded rectangle, 25 x 17 cm, with two shallow notches on the top edge and two on the bottom, a big round lobe at each end and a broad dome in the middle; deep indigo cloth, white diamond lattice of Miao flowers)",
+      "made": "Re-made 11 Dec 2026 (v10) from the real product photos: Kie.ai GPT Image 2.5 scene, and the plaster in it is the real lower back plaster cut out of the product photo nr-coverage-dimensions and composited in (exact outline and pattern); every person is a model, never a customer",
       "thumb": true
     },
     {
@@ -741,8 +750,8 @@
       "file": "nx-model-kitchen.jpg",
       "person": true,
       "kind": "model",
-      "shows": "Model at a kitchen table peeling the liner off a lower back plaster",
-      "made": "Kie.ai GPT Image 2.5, 10 Dec 2026 (v7); every person is a model, never a customer"
+      "shows": "Model at a kitchen table peeling the liner off a lower back plaster, the brown herbal layer showing at the corner (hands and plaster close up)",
+      "made": "Re-made 11 Dec 2026 (v10) from the real product photos: Kie.ai GPT Image 2.5, image-to-image with nr-pack-back-1, nr-coverage-dimensions and the worn-plaster photo as references; every person is a model, never a customer"
     },
     {
       "name": "nx-model-porch",
@@ -765,16 +774,16 @@
       "file": "sample-dr-herbs.jpg",
       "person": true,
       "kind": "sample",
-      "shows": "SAMPLE stand-in (Chinese-American persona, about 43): at a table of eleven small heaps of dried botanicals on rice paper, holding up one plaster and pointing to the red resin; the plaster in its real shape: the wide indigo cloud with scalloped edges, white diamond lattice of Miao flowers (v9, 10 Dec 2026, regenerated with Kie.ai GPT Image 2.5 from the real product photo nr-pack-back-1). SAMPLE stamped. Never live (v9: step 6, act 5)",
-      "made": "Kie.ai GPT Image 2.5, 10 Dec 2026 (v9: real plaster shape)"
+      "shows": "SAMPLE stand-in (Chinese-American persona, about 43): at a table of eleven small heaps of dried botanicals on rice paper, holding up one plaster by its edge and pointing to the heaps; the real lower back plaster (a fat rounded rectangle, 25 x 17 cm, with two shallow notches on the top edge and two on the bottom, a big round lobe at each end and a broad dome in the middle; deep indigo cloth, white diamond lattice of Miao flowers). SAMPLE badge stamped (small, bottom right). Never live (v9: step 6, act 5)",
+      "made": "Re-made 11 Dec 2026 (v10) from the real product photos: Kie.ai GPT Image 2.5 scene, and the plaster in it is the real lower back plaster cut out of the product photo nr-coverage-dimensions and composited in (exact outline and pattern); scene from the stand-in portrait"
     },
     {
       "name": "sample-rv-1",
       "file": "sample-rv-1.jpg",
       "person": true,
       "kind": "sample",
-      "shows": "SAMPLE review photo (v8): a woman about 58 kneeling at a raised vegetable bed in her garden with fresh carrots, laughing over her shoulder, an indigo flower-cloth plaster on her lower back. Kie.ai GPT Image 2.5, 10 Dec 2026 (v8) (product photos as references where the box or plaster shows); SAMPLE stamped (\"AI stand-in, not a real customer\"). A layout stand-in for the buyer's own photo: review builds and the preview theme only, never live",
-      "made": "Kie.ai GPT Image 2.5, 10 Dec 2026 (v8)"
+      "shows": "SAMPLE review photo: a woman about 58 kneeling at a raised vegetable bed in her garden with fresh carrots, laughing over her shoulder; the real lower back plaster (a fat rounded rectangle, 25 x 17 cm, with two shallow notches on the top edge and two on the bottom, a big round lobe at each end and a broad dome in the middle; deep indigo cloth, white diamond lattice of Miao flowers) on her lower back, half under her t-shirt hem, tucked into her jeans. SAMPLE badge stamped (small, bottom right) (\"AI stand-in, not a real customer\" lives in the page tag and alt). Review builds and the preview theme only, never live",
+      "made": "Re-made 11 Dec 2026 (v10) from the real product photos: Kie.ai GPT Image 2.5 scene, and the plaster in it is the real lower back plaster cut out of the product photo nr-coverage-dimensions and composited in (exact outline and pattern) (scene: v8)"
     },
     {
       "name": "sample-rv-2",
@@ -789,8 +798,8 @@
       "file": "sample-rv-3.jpg",
       "person": true,
       "kind": "sample",
-      "shows": "SAMPLE review photo: an unboxing on a white marble counter, the Norolax book box open, four plasters fanned out, one liner lifted, a coffee mug; the plaster in its real shape: the wide indigo cloud with scalloped edges, white diamond lattice of Miao flowers (v9, 10 Dec 2026, regenerated with Kie.ai GPT Image 2.5 from the real product photo nr-pack-back-1). SAMPLE stamped (\"AI stand-in, not a real customer\"). Review builds and the preview theme only, never live",
-      "made": "Kie.ai GPT Image 2.5, 10 Dec 2026 (v9: real plaster shape)"
+      "shows": "SAMPLE review photo: an unboxing on a white marble counter: one closed Norolax book box (the real box art), a second box open and empty with its lid swung open, two plasters side by side on the marble, one with the liner corner lifted, a coffee mug; the real lower back plaster (a fat rounded rectangle, 25 x 17 cm, with two shallow notches on the top edge and two on the bottom, a big round lobe at each end and a broad dome in the middle; deep indigo cloth, white diamond lattice of Miao flowers). SAMPLE badge stamped (small, bottom right) (\"AI stand-in, not a real customer\" lives in the page tag and alt). Review builds and the preview theme only, never live",
+      "made": "Re-made 11 Dec 2026 (v10) from the real product photos: Kie.ai GPT Image 2.5 scene, and the plaster in it is the real lower back plaster cut out of the product photo nr-coverage-dimensions and composited in (exact outline and pattern); the box from nx-box-trio as reference"
     },
     {
       "name": "sample-rv-4",
@@ -805,8 +814,8 @@
       "file": "sample-rv-5.jpg",
       "person": true,
       "kind": "sample",
-      "shows": "SAMPLE review photo: a contractor in his fifties on his pickup tailgate at a job site, grinning, holding up one plaster; the plaster in its real shape: the wide indigo cloud with scalloped edges, white diamond lattice of Miao flowers (v9, 10 Dec 2026, regenerated with Kie.ai GPT Image 2.5 from the real product photo nr-pack-back-1). SAMPLE stamped (\"AI stand-in, not a real customer\"). Review builds and the preview theme only, never live",
-      "made": "Kie.ai GPT Image 2.5, 10 Dec 2026 (v9: real plaster shape)"
+      "shows": "SAMPLE review photo: a contractor in his fifties in a grey t-shirt on his pickup tailgate at a job site, grinning, holding up one plaster; the real lower back plaster (a fat rounded rectangle, 25 x 17 cm, with two shallow notches on the top edge and two on the bottom, a big round lobe at each end and a broad dome in the middle; deep indigo cloth, white diamond lattice of Miao flowers). SAMPLE badge stamped (small, bottom right) (\"AI stand-in, not a real customer\" lives in the page tag and alt). Review builds and the preview theme only, never live",
+      "made": "Re-made 11 Dec 2026 (v10) from the real product photos: Kie.ai GPT Image 2.5 scene, and the plaster in it is the real lower back plaster cut out of the product photo nr-coverage-dimensions and composited in (exact outline and pattern)"
     },
     {
       "name": "sample-rv-6",
@@ -821,8 +830,8 @@
       "file": "sample-rv-7.jpg",
       "person": true,
       "kind": "sample",
-      "shows": "SAMPLE review photo (v8): a woman about 45 taking a phone photo in a bathroom, her t-shirt lifted a little to show an indigo flower-cloth plaster on her lower back. Kie.ai GPT Image 2.5, 10 Dec 2026 (v8) (product photos as references where the box or plaster shows); SAMPLE stamped (\"AI stand-in, not a real customer\"). A layout stand-in for the buyer's own photo: review builds and the preview theme only, never live",
-      "made": "Kie.ai GPT Image 2.5, 10 Dec 2026 (v8)"
+      "shows": "SAMPLE review photo: a woman about 45 taking a phone photo in a bathroom mirror, her t-shirt rolled up a little to show the real lower back plaster (a fat rounded rectangle, 25 x 17 cm, with two shallow notches on the top edge and two on the bottom, a big round lobe at each end and a broad dome in the middle; deep indigo cloth, white diamond lattice of Miao flowers) on her lower back, its top edge under the hem. SAMPLE badge stamped (small, bottom right) (\"AI stand-in, not a real customer\" lives in the page tag and alt). Review builds and the preview theme only, never live",
+      "made": "Re-made 11 Dec 2026 (v10) from the real product photos: Kie.ai GPT Image 2.5 scene, and the plaster in it is the real lower back plaster cut out of the product photo nr-coverage-dimensions and composited in (exact outline and pattern) (scene: v8)"
     },
     {
       "name": "sample-rv-8",
@@ -869,8 +878,8 @@
       "file": "gift-pouch.jpg",
       "person": false,
       "kind": "still",
-      "shows": "Free gift (v8, Welcome Kit): a small zip pouch in Miao indigo batik flower cloth on linen and walnut, a folded plaster beside it, dried herbs. Kie.ai GPT Image 2.5, 10 Dec 2026 (v8); shown with an Illustration tag until a real photo of the real pouch exists",
-      "made": "Kie.ai GPT Image 2.5, 10 Dec 2026 (v8)"
+      "shows": "Free gift (Welcome Kit): a closed flat zip pouch in Miao indigo batik flower cloth on linen over walnut, one lower back plaster lying beside it for scale, dried root slices, red resin and jute string; shown with an Illustration tag until a real photo of the real pouch exists",
+      "made": "Re-made 11 Dec 2026 (v10) from the real product photos: Kie.ai GPT Image 2.5 scene, and the plaster in it is the real lower back plaster cut out of the product photo nr-coverage-dimensions and composited in (exact outline and pattern)"
     },
     {
       "name": "gift-guasha",
@@ -916,8 +925,8 @@
       "file": "sample-dr-home.jpg",
       "person": true,
       "kind": "sample",
-      "shows": "SAMPLE stand-in (v9, step 6 final act): the doctor at home at his kitchen table at golden hour, the indigo book box open beside him, holding one plaster with a quiet smile; the plaster in its real shape: the wide indigo cloud with scalloped edges, white diamond lattice of Miao flowers (v9, 10 Dec 2026, regenerated with Kie.ai GPT Image 2.5 from the real product photo nr-pack-back-1). SAMPLE stamped. Never live",
-      "made": "Kie.ai GPT Image 2.5, 10 Dec 2026 (v9)"
+      "shows": "SAMPLE stand-in (Chinese-American persona, about 43): at home at his kitchen table at golden hour in a grey sweater, holding one plaster with both hands, a quiet smile; the real lower back plaster (a fat rounded rectangle, 25 x 17 cm, with two shallow notches on the top edge and two on the bottom, a big round lobe at each end and a broad dome in the middle; deep indigo cloth, white diamond lattice of Miao flowers). SAMPLE badge stamped (small, bottom right). Never live (v9: step 6 final act)",
+      "made": "Re-made 11 Dec 2026 (v10) from the real product photos: Kie.ai GPT Image 2.5 scene, and the plaster in it is the real lower back plaster cut out of the product photo nr-coverage-dimensions and composited in (exact outline and pattern); scene from the stand-in portrait"
     },
     {
       "name": "st-gather",
@@ -940,8 +949,8 @@
       "file": "st-then-now.jpg",
       "person": false,
       "kind": "dramatization",
-      "shows": "Dramatization still life (v9, step 6 act 7): THEN, black herbal paste on frayed hemp cloth with an iron wok and a charcoal brazier; NOW, one Norolax plaster with its liner peeled back; eucommia bark, notoginseng and dragon's blood resin between them; the plaster in its real shape: the wide indigo cloud with scalloped edges, white diamond lattice of Miao flowers (v9, 10 Dec 2026, regenerated with Kie.ai GPT Image 2.5 from the real product photo nr-pack-back-1)",
-      "made": "Kie.ai GPT Image 2.5, 10 Dec 2026 (v9)"
+      "shows": "Dramatization still life (v9 scene, step 6 act 7): THEN, black herbal paste on frayed hemp cloth with an iron wok and a charcoal brazier; NOW, one Norolax plaster with its liner peeled back at one corner; eucommia bark, notoginseng and dragon's blood resin between them; the real lower back plaster (a fat rounded rectangle, 25 x 17 cm, with two shallow notches on the top edge and two on the bottom, a big round lobe at each end and a broad dome in the middle; deep indigo cloth, white diamond lattice of Miao flowers)",
+      "made": "Re-made 11 Dec 2026 (v10) from the real product photos: Kie.ai GPT Image 2.5 scene, and the plaster in it is the real lower back plaster cut out of the product photo nr-coverage-dimensions and composited in (exact outline and pattern)"
     },
     {
       "name": "rp-tight",
@@ -1164,7 +1173,7 @@
       "file": "sample-docus-6.jpg",
       "person": true,
       "kind": "sample",
-      "shows": "SAMPLE doctor in the USA (v10): a doctor of chiropractic, a white man in his mid fifties, navy scrubs, holding up one plaster as if showing it to a patient; the plaster in its real shape (the wide indigo cloud with a rounded lobe at each end and a shallow arch top and bottom, white diamond lattice of Miao flowers), made from the real product photos nr-pack-back-1 and -2; editorial portrait, 4:5. AI stand-in, not a real doctor (no real person's likeness, no name); SAMPLE badge burned in (tools/stamp_sample.py, bottom right). Layout stand-in for the \"used by doctors in the USA\" block: review builds and the unpublished preview theme only (v10), never live; replace with a real, licensed doctor's own photo, name and signed consent",
+      "shows": "SAMPLE doctor in the USA (v10): a doctor of chiropractic, a white man in his mid fifties, navy scrubs, holding up one plaster as if showing it to a patient; the plaster in its real shape (wide and rounded, with a round lobe at each end and a shallow arch top and bottom, white diamond lattice of Miao flowers), made from the real product photos nr-pack-back-1 and -2; editorial portrait, 4:5. AI stand-in, not a real doctor (no real person's likeness, no name); SAMPLE badge burned in (tools/stamp_sample.py, bottom right). Layout stand-in for the \"used by doctors in the USA\" block: review builds and the unpublished preview theme only (v10), never live; replace with a real, licensed doctor's own photo, name and signed consent",
       "made": "Kie.ai GPT Image 2.5, 11 Dec 2026 (v10)"
     },
     {
@@ -1188,8 +1197,13 @@
       "file": "sample-tm-1.jpg",
       "person": true,
       "kind": "sample",
-      "shows": "SAMPLE testimonial photo (v10): a woman about 64 kneeling at a raised vegetable bed in her backyard, her T-shirt riding up to show the plaster centred across her lower back above her jeans; the plaster in its real shape (the wide indigo cloud with a rounded lobe at each end and a shallow arch top and bottom, white diamond lattice of Miao flowers), made from the real product photos nr-pack-back-1 and -2; smartphone look, 4:5. AI stand-in, not a real customer; SAMPLE badge burned in (tools/stamp_sample.py, bottom right). A layout stand-in for the buyer's own photo (docs/15): review builds and the unpublished preview theme only (v10), never live",
-      "made": "Kie.ai GPT Image 2.5, 11 Dec 2026 (v10)"
+      "shows": "SAMPLE testimonial photo (v10): a woman about 64 kneeling at a raised vegetable bed in her backyard, her T-shirt riding up to show the plaster centred across her lower back above her jeans; the plaster in its real shape (wide and rounded, with a round lobe at each end and a shallow arch top and bottom, white diamond lattice of Miao flowers), made from the real product photos nr-pack-back-1 and -2; smartphone look, 4:5. AI stand-in, not a real customer; SAMPLE badge burned in (tools/stamp_sample.py, bottom right). A layout stand-in for the buyer's own photo (docs/15): review builds and the unpublished preview theme only (v10), never live",
+      "made": "Kie.ai GPT Image 2.5, 11 Dec 2026 (v10)",
+      "quality": {
+        "480": 70,
+        "800": 66,
+        "1200": 66
+      }
     },
     {
       "name": "sample-tm-2",
@@ -1197,7 +1211,12 @@
       "person": true,
       "kind": "sample",
       "shows": "SAMPLE testimonial photo (v10): a delivery driver about 44 taking a stretch break beside his plain white van on a suburban street (no logos; the plaster is not in frame); smartphone look, 4:5. AI stand-in, not a real customer; SAMPLE badge burned in (tools/stamp_sample.py, bottom right). A layout stand-in for the buyer's own photo (docs/15): review builds and the unpublished preview theme only (v10), never live",
-      "made": "Kie.ai GPT Image 2.5, 11 Dec 2026 (v10)"
+      "made": "Kie.ai GPT Image 2.5, 11 Dec 2026 (v10)",
+      "quality": {
+        "480": 70,
+        "800": 66,
+        "1200": 66
+      }
     },
     {
       "name": "sample-tm-3",
@@ -1212,15 +1231,20 @@
       "file": "sample-rvp-1.jpg",
       "person": false,
       "kind": "sample",
-      "shows": "SAMPLE review photo (v10, Amazon/Trustpilot-style customer photo): the Norolax book box made from the nx-bundle-2 photo opened on a kitchen counter, two plasters laid out beside it; the plaster in its real shape (the wide indigo cloud with a rounded lobe at each end and a shallow arch top and bottom, white diamond lattice of Miao flowers), made from the real product photos nr-pack-back-1 and -2; plain phone photo, 1:1. AI stand-in, not a real customer; SAMPLE badge burned in (tools/stamp_sample.py, bottom right). A layout stand-in for the buyer's own review photo (docs/15): review builds and the unpublished preview theme only (v10), never live",
-      "made": "Kie.ai GPT Image 2.5, 11 Dec 2026 (v10)"
+      "shows": "SAMPLE review photo (v10, Amazon/Trustpilot-style customer photo): the Norolax book box made from the nx-bundle-2 photo opened on a kitchen counter, two plasters laid out beside it; the plaster in its real shape (wide and rounded, with a round lobe at each end and a shallow arch top and bottom, white diamond lattice of Miao flowers), made from the real product photos nr-pack-back-1 and -2; plain phone photo, 1:1. AI stand-in, not a real customer; SAMPLE badge burned in (tools/stamp_sample.py, bottom right). A layout stand-in for the buyer's own review photo (docs/15): review builds and the unpublished preview theme only (v10), never live",
+      "made": "Kie.ai GPT Image 2.5, 11 Dec 2026 (v10)",
+      "quality": {
+        "480": 70,
+        "800": 66,
+        "1200": 66
+      }
     },
     {
       "name": "sample-rvp-2",
       "file": "sample-rvp-2.jpg",
       "person": true,
       "kind": "sample",
-      "shows": "SAMPLE review photo (v10, Amazon/Trustpilot-style customer photo): a bathroom mirror selfie of a man about 50 from behind, T-shirt lifted, the plaster centred across his lower back above his jeans; the plaster in its real shape (the wide indigo cloud with a rounded lobe at each end and a shallow arch top and bottom, white diamond lattice of Miao flowers), made from the real product photos nr-pack-back-1 and -2; plain phone photo, 1:1. AI stand-in, not a real customer; SAMPLE badge burned in (tools/stamp_sample.py, bottom right). A layout stand-in for the buyer's own review photo (docs/15): review builds and the unpublished preview theme only (v10), never live",
+      "shows": "SAMPLE review photo (v10, Amazon/Trustpilot-style customer photo): a bathroom mirror selfie of a man about 50 from behind, T-shirt lifted, the plaster centred across his lower back above his jeans; the plaster in its real shape (wide and rounded, with a round lobe at each end and a shallow arch top and bottom, white diamond lattice of Miao flowers), made from the real product photos nr-pack-back-1 and -2; plain phone photo, 1:1. AI stand-in, not a real customer; SAMPLE badge burned in (tools/stamp_sample.py, bottom right). A layout stand-in for the buyer's own review photo (docs/15): review builds and the unpublished preview theme only (v10), never live",
       "made": "Kie.ai GPT Image 2.5, 11 Dec 2026 (v10)"
     },
     {
@@ -1228,7 +1252,7 @@
       "file": "sample-rvp-3.jpg",
       "person": true,
       "kind": "sample",
-      "shows": "SAMPLE review photo (v10, Amazon/Trustpilot-style customer photo): a woman about 52 bending to tie her running shoe in her hallway, the plaster centred across her lower back above her leggings; the plaster in its real shape (the wide indigo cloud with a rounded lobe at each end and a shallow arch top and bottom, white diamond lattice of Miao flowers), made from the real product photos nr-pack-back-1 and -2; plain phone photo, 1:1. AI stand-in, not a real customer; SAMPLE badge burned in (tools/stamp_sample.py, bottom right). A layout stand-in for the buyer's own review photo (docs/15): review builds and the unpublished preview theme only (v10), never live",
+      "shows": "SAMPLE review photo (v10, Amazon/Trustpilot-style customer photo): a woman about 52 bending to tie her running shoe in her hallway, the plaster centred across her lower back above her leggings; the plaster in its real shape (wide and rounded, with a round lobe at each end and a shallow arch top and bottom, white diamond lattice of Miao flowers), made from the real product photos nr-pack-back-1 and -2; plain phone photo, 1:1. AI stand-in, not a real customer; SAMPLE badge burned in (tools/stamp_sample.py, bottom right). A layout stand-in for the buyer's own review photo (docs/15): review builds and the unpublished preview theme only (v10), never live",
       "made": "Kie.ai GPT Image 2.5, 11 Dec 2026 (v10)"
     },
     {
@@ -1236,8 +1260,13 @@
       "file": "sample-rvp-4.jpg",
       "person": true,
       "kind": "sample",
-      "shows": "SAMPLE review photo (v10, Amazon/Trustpilot-style customer photo): a woman's hands holding one plaster over a kitchen table, the white liner half peeled back to show the brown herbal layer; the plaster in its real shape (the wide indigo cloud with a rounded lobe at each end and a shallow arch top and bottom, white diamond lattice of Miao flowers), made from the real product photos nr-pack-back-1 and -2; plain phone photo, 1:1. AI stand-in, not a real customer; SAMPLE badge burned in (tools/stamp_sample.py, bottom right). A layout stand-in for the buyer's own review photo (docs/15): review builds and the unpublished preview theme only (v10), never live",
-      "made": "Kie.ai GPT Image 2.5, 11 Dec 2026 (v10)"
+      "shows": "SAMPLE review photo (v10, Amazon/Trustpilot-style customer photo): a woman's hands holding one plaster over a kitchen table, the white liner half peeled back to show the brown herbal layer; the plaster in its real shape (wide and rounded, with a round lobe at each end and a shallow arch top and bottom, white diamond lattice of Miao flowers), made from the real product photos nr-pack-back-1 and -2; plain phone photo, 1:1. AI stand-in, not a real customer; SAMPLE badge burned in (tools/stamp_sample.py, bottom right). A layout stand-in for the buyer's own review photo (docs/15): review builds and the unpublished preview theme only (v10), never live",
+      "made": "Kie.ai GPT Image 2.5, 11 Dec 2026 (v10)",
+      "quality": {
+        "480": 70,
+        "800": 66,
+        "1200": 66
+      }
     },
     {
       "name": "sample-vid-1",
@@ -1253,14 +1282,19 @@
       "person": true,
       "kind": "sample",
       "shows": "SAMPLE video review (v10): a woman about 46 talking to her phone's front camera in her parked car; selfie-video poster, 9:16. Poster (photo master) of assets/video/sample-vid-2.mp4, a 5 s muted loop made from this frame with Kie.ai Hailuo (image to video), the same SAMPLE badge burned in. AI stand-in, not a real customer; SAMPLE badge burned in (tools/stamp_sample.py, bottom right). A layout stand-in for the buyer's own video testimonial with a signed release (docs/15): review builds and the unpublished preview theme only (v10), never live",
-      "made": "Kie.ai GPT Image 2.5, 11 Dec 2026 (v10)"
+      "made": "Kie.ai GPT Image 2.5, 11 Dec 2026 (v10)",
+      "quality": {
+        "480": 70,
+        "800": 66,
+        "1200": 66
+      }
     },
     {
       "name": "sample-vid-3",
       "file": "sample-vid-3.jpg",
       "person": true,
       "kind": "sample",
-      "shows": "SAMPLE video review (v10): a woman about 66 filming herself in her bedroom mirror, holding up her T-shirt to show the plaster centred across her lower back; the plaster in its real shape (the wide indigo cloud with a rounded lobe at each end and a shallow arch top and bottom, white diamond lattice of Miao flowers), made from the real product photos nr-pack-back-1 and -2; selfie-video poster, 9:16. Poster (photo master) of assets/video/sample-vid-3.mp4, a 5 s muted loop made from this frame with Kie.ai Hailuo (image to video), using only the first 2.6 s played forward then back so the plaster stays fixed on the spine, the same SAMPLE badge burned in. AI stand-in, not a real customer; SAMPLE badge burned in (tools/stamp_sample.py, bottom right). A layout stand-in for the buyer's own video testimonial with a signed release (docs/15): review builds and the unpublished preview theme only (v10), never live",
+      "shows": "SAMPLE video review (v10): a woman about 66 filming herself in her bedroom mirror, holding up her T-shirt to show the plaster centred across her lower back; the plaster in its real shape (wide and rounded, with a round lobe at each end and a shallow arch top and bottom, white diamond lattice of Miao flowers), made from the real product photos nr-pack-back-1 and -2; selfie-video poster, 9:16. Poster (photo master) of assets/video/sample-vid-3.mp4, a 5 s muted loop made from this frame with Kie.ai Hailuo (image to video), using only the first 2.6 s played forward then back so the plaster stays fixed on the spine, the same SAMPLE badge burned in. AI stand-in, not a real customer; SAMPLE badge burned in (tools/stamp_sample.py, bottom right). A layout stand-in for the buyer's own video testimonial with a signed release (docs/15): review builds and the unpublished preview theme only (v10), never live",
       "made": "Kie.ai GPT Image 2.5, 11 Dec 2026 (v10)"
     }
   ]

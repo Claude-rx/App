@@ -124,6 +124,27 @@
    "settings": {},
    "blocks": {
     "b01": {
+     "type": "keys-li",
+     "settings": {
+      "b001": "Eleven botanicals",
+      "b002": "in one thick herbal layer on soft indigo cloth."
+     }
+    },
+    "b02": {
+     "type": "keys-li",
+     "settings": {
+      "b001": "Right where it aches,",
+      "b002": "worn for up to 24 hours."
+     }
+    },
+    "b03": {
+     "type": "keys-li",
+     "settings": {
+      "b001": "Nothing to swallow.",
+      "b002": "Nothing to plug in."
+     }
+    },
+    "b04": {
      "type": "tst-c",
      "settings": {
       "b001": "Sample",
@@ -137,7 +158,7 @@
       "a_alt": "Sample photo, an AI stand-in for a real customer: a woman kneeling at her raised vegetable bed, a Norolax plaster across her lower back"
      }
     },
-    "b02": {
+    "b05": {
      "type": "tst-c",
      "settings": {
       "b001": "Sample",
@@ -151,7 +172,7 @@
       "a_alt": "Sample photo, an AI stand-in for a real customer: a delivery driver taking a stretch break beside his van"
      }
     },
-    "b03": {
+    "b06": {
      "type": "tst-c",
      "settings": {
       "b001": "Sample",
@@ -165,43 +186,43 @@
       "a_alt": "Sample photo, an AI stand-in for a real customer: a nurse in scrubs at home after her shift, feet up with a mug of tea"
      }
     },
-    "b04": {
+    "b07": {
      "type": "hero8-li",
      "settings": {
       "b001": "Born in China. A life in California, where a sore back meant another bottle of pills."
      }
     },
-    "b05": {
+    "b08": {
      "type": "hero8-li",
      "settings": {
       "b001": "Went back to the Miao mountains of Guizhou to learn the old way from the masters."
      }
     },
-    "b06": {
+    "b09": {
      "type": "hero8-li",
      "settings": {
       "b001": "Found the maker who still keeps the eleven botanicals whole."
      }
     },
-    "b07": {
+    "b10": {
      "type": "drw-li",
      "settings": {
       "b001": "Physicians, chiropractors and physical therapists"
      }
     },
-    "b08": {
+    "b11": {
      "type": "drw-li",
      "settings": {
       "b001": "In [N] states, coast to coast"
      }
     },
-    "b09": {
+    "b12": {
      "type": "drw-li",
      "settings": {
       "b001": "Each one named, licensed and on the record"
      }
     },
-    "b10": {
+    "b13": {
      "type": "drw-c",
      "settings": {
       "b001": "Sample",
@@ -212,7 +233,7 @@
       "a_alt": "Sample photo, an AI stand-in for a real doctor: a family physician in her white coat, on a rolling stool in her exam room"
      }
     },
-    "b11": {
+    "b14": {
      "type": "drw-c",
      "settings": {
       "b001": "Sample",
@@ -223,7 +244,7 @@
       "a_alt": "Sample photo, an AI stand-in for a real doctor: a rehabilitation physician in his white coat, arms crossed in the rehab gym of his clinic"
      }
     },
-    "b12": {
+    "b15": {
      "type": "drw-c",
      "settings": {
       "b001": "Sample",
@@ -234,7 +255,7 @@
       "a_alt": "Sample photo, an AI stand-in for a real doctor: a sports medicine physician in navy scrubs and a white coat, holding up one Norolax box"
      }
     },
-    "b13": {
+    "b16": {
      "type": "drw-c",
      "settings": {
       "b001": "Sample",
@@ -245,7 +266,7 @@
       "a_alt": "Sample photo, an AI stand-in for a real doctor: an osteopathic physician with a grey beard, one hand on a spine model"
      }
     },
-    "b14": {
+    "b17": {
      "type": "drw-c",
      "settings": {
       "b001": "Sample",
@@ -256,7 +277,7 @@
       "a_alt": "Sample photo, an AI stand-in for a real doctor: an orthopedic surgeon at her desk beside a spine X-ray on screen"
      }
     },
-    "b15": {
+    "b18": {
      "type": "drw-c",
      "settings": {
       "b001": "Sample",
@@ -267,7 +288,7 @@
       "a_alt": "Sample photo, an AI stand-in for a real doctor: a chiropractor in navy scrubs holding up one Norolax plaster"
      }
     },
-    "b16": {
+    "b19": {
      "type": "drw-c",
      "settings": {
       "b001": "Sample",
@@ -278,7 +299,7 @@
       "a_alt": "Sample photo, an AI stand-in for a real doctor: a physical therapist with a resistance band over her shoulder, in her clinic"
      }
     },
-    "b17": {
+    "b20": {
      "type": "drw-c",
      "settings": {
       "b001": "Sample",
@@ -307,7 +328,10 @@
     "b14",
     "b15",
     "b16",
-    "b17"
+    "b17",
+    "b18",
+    "b19",
+    "b20"
    ]
   },
   "others-fall-short": {
@@ -623,27 +647,55 @@
    "settings": {},
    "blocks": {
     "b01": {
+     "type": "keys-li",
+     "settings": {
+      "b001": "The drive",
+      "b002": "without counting exits."
+     }
+    },
+    "b02": {
+     "type": "keys-li",
+     "settings": {
+      "b001": "A grandchild",
+      "b002": "on your hip."
+     }
+    },
+    "b03": {
+     "type": "keys-li",
+     "settings": {
+      "b001": "Dinner",
+      "b002": "to the last bite."
+     }
+    },
+    "b04": {
+     "type": "keys-li",
+     "settings": {
+      "b001": "A night",
+      "b002": "that runs all the way to morning, not to 2:30."
+     }
+    },
+    "b05": {
      "type": "ruler-li",
      "settings": {
       "b001": "FIRST",
       "b002": "The cool of menthol"
      }
     },
-    "b02": {
+    "b06": {
      "type": "ruler-li",
      "settings": {
       "b001": "THEN",
       "b002": "A gentle warmth"
      }
     },
-    "b03": {
+    "b07": {
      "type": "ruler-li",
      "settings": {
       "b001": "ALL DAY",
       "b002": "Under your clothes"
      }
     },
-    "b04": {
+    "b08": {
      "type": "ruler-li",
      "settings": {
       "b001": "HOUR 24",
@@ -655,7 +707,11 @@
     "b01",
     "b02",
     "b03",
-    "b04"
+    "b04",
+    "b05",
+    "b06",
+    "b07",
+    "b08"
    ]
   },
   "usage": {
@@ -787,7 +843,35 @@
   },
   "guarantee": {
    "type": "tcm-15-guarantee",
-   "settings": {}
+   "settings": {},
+   "blocks": {
+    "b01": {
+     "type": "gsteps-li",
+     "settings": {
+      "b001": "1 · WEAR IT",
+      "b002": "Through real days and real nights."
+     }
+    },
+    "b02": {
+     "type": "gsteps-li",
+     "settings": {
+      "b001": "2 · NOT HELPING?",
+      "b002": "Write to us within 90 days."
+     }
+    },
+    "b03": {
+     "type": "gsteps-li",
+     "settings": {
+      "b001": "3 · YOUR MONEY BACK",
+      "b002": "A full refund."
+     }
+    }
+   },
+   "block_order": [
+    "b01",
+    "b02",
+    "b03"
+   ]
   },
   "offer": {
    "type": "tcm-16-offer",

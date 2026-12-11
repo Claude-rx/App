@@ -4,6 +4,13 @@
 Since v9 the whole story is told in step 6, in nine acts (Act 0 to the final act); the store shows the founder as its
 hero until a real, licensed doctor has sent every fact and all eleven photos below and signed the paperwork in part B.
 
+**Since v10 (11 Dec 2026).** The whole story, act by act, moved to the story page (`site/story.html`, docs/16), which
+leads to the sales page. On the sales page the doctor now sits in **step 8e, "who brought it home"**, right after why
+the outside way works (one photo, `sample-dr-hold`), and as frame 2 of the gallery; his eleven photos tell the story on
+the story page (its doctor version is a prototype only: `site/story-preview-doctor.html`, not committed). Parts A2,
+A3 and B4 still describe the v9 layout in step 6; the words, facts and photos he is asked for are unchanged. After
+him come the **doctors wall** and the video reviews (B5).
+
 Zed, 10 Dec 2026: "For the doctor, it's mandatory to create a whole persona around the doctor, to make it as a public,
 as an authority figure, to be the hero of the story… make it as a sample. At the end, I can give you the real doctor
 with the real name… so I can show to the real doctor, and he can take the same content."
@@ -251,8 +258,9 @@ leave some space around it. Photos sit in story order; the Shopify picker carrie
 | 10 | Final | Doctor photo, 10 new way 4:3 | You pressing a **real Norolax plaster** onto a lower back | Your clinic | What you really wear at work | Your hands and the plaster on the lower back in the centre, your face visible | 3:2 landscape | 4:3 | `sample-dr-apply.jpg` |
 | 11 | Final | Doctor photo, 11 portrait 3:4 | Your portrait | Your consulting room, a soft window light | What you really wear at work | Head and shoulders, looking at the camera, a calm half smile | 3:4 portrait | 3:4 | `sample-dr-portrait.jpg` |
 
-**The plaster in photos 6, 8, 9 and 10 is always a real Norolax plaster in its real shape:** a wide indigo cloud with
-scalloped edges, a rounded lobe at each end, 25 × 17 cm, white Miao flowers on deep indigo cloth. Never a square or
+**The plaster in photos 6, 8, 9 and 10 is always a real Norolax plaster in its real shape:** wide and rounded,
+25 × 17 cm, with a broad dome at the top and bottom, a shallow notch either side of each dome and a round
+lobe at each end, white Miao flowers on deep indigo cloth. Never a square or
 round patch.
 
 Web copies of every sample, for phones: `assets/web/photo/sample-dr-*-800.webp`. (`sample-dr-study` is the v7
@@ -536,14 +544,44 @@ padding.
 | Shopify port | `tools/port_shopify.py`: the facts become settings, the photos eleven image pickers on `tcm-06-problem`; a Liquid guard (`tcm_doctor_ok`) checks the switch, every field for brackets and all eleven photos. Since v7 the stamped sample photos are theme assets that render **only on an unpublished or development theme** with "Preview theme only: show the SAMPLE parts" ticked (`tcm_preview`); an empty slot otherwise stays a card |
 | Shopify tests | `tools/test_shopify.mjs`: the guard (off by default, off with any bracket or any photo missing, on in the theme editor); on the live theme (role main) no SAMPLE part in six render modes; on a preview theme the doctor and his eleven stand-ins in step 6 and frame 2 of the gallery; eleven editor slots on the live theme; the real render (alt text, order, no horizontal scroll) |
 
+### B5 · The doctors wall (v10, SAMPLE)
+
+Zed, 11 Dec 2026: "used by hundreds of doctors in USA now, and put different doctor images, make sure to be super
+realistic. Put a sample on that… just put a small title… a small element with sample on it."
+
+**Where:** step 8, right after the doctor (8e+, `#doctors`), then the video reviews (`#videos`). Review builds and the
+unpublished preview theme only, behind `sample`; never on the live store.
+
+**What it shows:** "Used by [N] doctors in the USA." Three points: "Physicians, chiropractors and physical
+therapists" · "In [N] states, coast to coast" · "Each one named, licensed and on the record". Eight cards: an AI
+stand-in photo (`sample-docus-1` to `-8`, stamped SAMPLE in the pixels, tagged Sample on the page), "Dr. [Last name],
+MD / DO / DC / DPT", the specialty (family medicine, physical medicine and rehabilitation, sports medicine,
+osteopathic medicine, orthopedic surgery, chiropractic, physical therapy, integrative medicine) and "[City, State]".
+
+**The words.** Always "used by" or "recommended by", never "approved", "endorsed" or "certified" (docs/08; a test
+fails on any of them). The wall counts chiropractors and physical therapists: the real line should read "Used by [N]
+doctors, chiropractors and physical therapists in the USA", or count licensed physicians (MD, DO) only.
+
+**Before it goes live, for every person on it:**
+1. a real, licensed practitioner who uses or recommends the plaster to patients, by their own choice;
+2. their licence checked on the state board's public lookup (name, licence type, state, active), kept on file;
+3. a signed release for their name, photo, title, specialty and city, for web, email and ads, two years, revocable
+   for future use; their own photo, never an AI one;
+4. any payment, free product or affiliate link disclosed on the card ("Received free product", FTC 16 CFR 255);
+5. [N] is a count of the people who signed, not an estimate; "hundreds" only when it is true.
+
+**How it goes live.** Like the paperwork: real-only settings (photo, name, credential, specialty, city) on step 8 with
+a Liquid guard that shows the wall only when every card is filled without brackets and the count is a number. About
+two hours of work once the first eight are signed.
+
 ---
 
 ## Part C · The sample persona (never published)
 
 Made with AI on 10 Dec 2026 (re-made for v8 and v9 the same day) so Zed and the doctor can see the story finished. **It is
-not a person, it is never published, and it never goes in an ad.** Every sample image carries a diagonal SAMPLE
-watermark and a band reading "SAMPLE · AI stand-in, not a real doctor · replace with a real photo" in the pixels, plus
-a "Sample photo · replace" tag on the page. On the store the stamped files render only on an unpublished or
+not a person, it is never published, and it never goes in an ad.** Every sample image carries a small SAMPLE
+badge in its pixels (v10; until v9 a diagonal watermark and a band reading "SAMPLE · AI stand-in, not a real doctor ·
+replace with a real photo"), plus a "Sample photo · replace" tag on the page and "AI stand-in" in its alt text. On the store the stamped files render only on an unpublished or
 development theme with the preview box ticked, and a test checks that the live theme never shows one.
 
 | | |

@@ -59,8 +59,9 @@ body { font-family: var(--font-text); color: var(--ink); -webkit-font-smoothing:
 .dark .k { color: var(--gold); }
 .dark .lede { color: color-mix(in srgb, var(--on-indigo) 80%, transparent); }
 .dark .pager { color: color-mix(in srgb, var(--on-indigo) 60%, transparent); }
-.stamp { position: absolute; z-index: 5; top: 44px; right: -78px; transform: rotate(35deg); width: 320px; text-align: center; padding: 9px 0;
-  background: var(--indigo); color: var(--on-indigo); font-family: var(--font-label); font-weight: 700; font-size: 22px; letter-spacing: .3em; }
+/* v10: the same small SAMPLE badge as on the page (.rev__stamp) and in the photos (tools/stamp_sample.py), not a corner sash */
+.stamp { position: absolute; z-index: 5; top: 30px; right: 30px; padding: 7px 12px; border: 1px dashed var(--gold); border-radius: 99px;
+  background: var(--indigo-deep); color: var(--gold); font-family: var(--font-label); font-weight: 700; font-size: 15px; line-height: 1; letter-spacing: .14em; text-transform: uppercase; }
 .tick { flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--indigo) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6.5 12.5l3.6 3.6 7.4-8.2' fill='none' stroke='%23F5EFE6' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 20px no-repeat; }
 `;
 

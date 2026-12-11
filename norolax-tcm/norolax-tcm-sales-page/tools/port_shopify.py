@@ -1199,7 +1199,7 @@ def gallery_settings(fig_html):
            {'type': 'text', 'id': 'gallery_chip', 'label': 'Image chip', 'default': chip}]
     names = ('in action: peel, press, wear', 'slide, the plaster', 'slide, the 24-hour herb layer', 'slide, the history',
              'slide, the story behind it', 'slide, the comparison', 'slide, the offer',
-             'still life, both shapes', 'herbal layer close up', 'model, neck', 'model, knee',
+             'still life, both shapes', 'herbal layer close up', 'model, neck',
              'model, nurse before a shift', 'models, a couple')
     assert len(alts) == len(names), f'gallery has {len(alts)} images, the settings name {len(names)}'
     for i, (a, what, b) in enumerate(zip(alts, names, frames), 1):

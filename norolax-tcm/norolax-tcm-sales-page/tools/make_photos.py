@@ -9,10 +9,12 @@ Output: assets/web/photo/{name}-{w}.webp at 480, 800, 1200 and 1600 px wide (nev
 plus {name}-240.webp for thumbnails (quality 68), and {name}-160.webp for the photos marked "thumb": true
 (the gallery strip, where a thumb shows 57 to 88 px wide: a phone at 2x and a desktop pick 160, a phone at 3x 240). A photo can lower the quality of
 some widths with "quality": {"800": 70} in photos.json: the three hero frames do, so the first screen stays light.
+A photo with fine film grain can take "soften": 0.8 (a Gaussian radius in master pixels, applied before the resize):
+the grain costs bytes, not detail (v10: the remade hero, nx-use-peel, 143 KB at 800 px without it, 122 KB with it).
 Run: python3 tools/make_photos.py [name ...]   (names: only those photos; none: all)
 """
 import json, os, sys
-from PIL import Image
+from PIL import Image, ImageFilter
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, 'assets', 'photo', 'src')
@@ -31,6 +33,8 @@ def main():
         if only and p['name'] not in only:
             continue
         im = Image.open(os.path.join(SRC, p['file'])).convert('RGB')
+        if p.get('soften'):
+            im = im.filter(ImageFilter.GaussianBlur(p['soften']))
         q = {**QUALITY, **{int(k): v for k, v in p.get('quality', {}).items()}}
         for w in ((THUMB,) if p.get('thumb') else ()) + WIDTHS:
             if w > im.width:

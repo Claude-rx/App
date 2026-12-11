@@ -81,8 +81,14 @@
 <div class="gcard__txt">
 <p class="eyebrow eyebrow--light">{{ section.settings.t_b71ac5f }}</p>
 <h2 class="h2">{{ section.settings.t_318e92e }}</h2>
-<p class="lede">{{ section.settings.t_c0db931 }}</p>
+<ol class="gsteps" role="list">
+{%- for block in section.blocks -%}{%- if block.type == 'gsteps-li' %}<li {{ block.shopify_attributes }}><b class="mono">{{ block.settings.b001 }}</b><span>{{ block.settings.b002 }}</span></li>
+{% endif -%}{%- endfor -%}
+
+
+</ol>
 <p class="gcard__second">{{ section.settings.t_b96e712 }}</p>
+<p class="gcard__fine">{{ section.settings.t_63241fb }}</p>
 </div>
 </div>
 </div>
@@ -111,17 +117,38 @@
    "default": "Judge it on <em>your own back.</em>"
   },
   {
-   "type": "textarea",
-   "id": "t_c0db931",
-   "label": "Wear it through real days and real nights. If it doe…",
-   "default": "Wear it through real days and real nights. If it does not help, write to us within 90 days for a full refund. Final terms are set with the offer and shown on our returns page."
-  },
-  {
    "type": "text",
    "id": "t_b96e712",
    "label": "You either get your days back, or you get your money…",
    "default": "You either get your days back, or you get your money back. There is no third option."
+  },
+  {
+   "type": "text",
+   "id": "t_63241fb",
+   "label": "Final terms are set with the offer and shown on our …",
+   "default": "Final terms are set with the offer and shown on our returns page."
   }
- ]
+ ],
+ "blocks": [
+  {
+   "type": "gsteps-li",
+   "name": "Gsteps li",
+   "settings": [
+    {
+     "type": "text",
+     "id": "b001",
+     "label": "1 · WEAR IT",
+     "default": "1 · WEAR IT"
+    },
+    {
+     "type": "text",
+     "id": "b002",
+     "label": "Through real days and real nights.",
+     "default": "Through real days and real nights."
+    }
+   ]
+  }
+ ],
+ "max_blocks": 50
 }
 {% endschema %}

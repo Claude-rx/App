@@ -134,7 +134,13 @@
 <div class="reveal__txt">
 <p class="eyebrow">{{ section.settings.t_f67ec53 }}</p>
 <h2 class="h2">{{ section.settings.t_54f33c7 }}</h2>
-<p class="lede">{{ section.settings.t_aa85a79 }}</p>
+<p class="lede">{{ section.settings.t_da7f278 }}</p>
+<ul class="keys" role="list">
+{%- for block in section.blocks -%}{%- if block.type == 'keys-li' %}<li {{ block.shopify_attributes }}><b>{{ block.settings.b001 }}</b> {{ block.settings.b002 }}</li>
+{% endif -%}{%- endfor -%}
+
+
+</ul>
 <p class="reveal__name">{{ section.settings.t_37c8907 }}</p>
 </div>
 </div>
@@ -602,10 +608,10 @@
    "default": "A gāoyào: <em>the old outside way, made to wear.</em>"
   },
   {
-   "type": "textarea",
-   "id": "t_aa85a79",
-   "label": "Norolax keeps the Miao way whole: eleven botanicals …",
-   "default": "Norolax keeps the Miao way whole: eleven botanicals in one thick herbal layer on soft indigo cloth. You press it right where it aches and wear it for up to 24 hours. Nothing to swallow. Nothing to plug in."
+   "type": "text",
+   "id": "t_da7f278",
+   "label": "Norolax keeps the Miao way whole.",
+   "default": "Norolax keeps the Miao way whole."
   },
   {
    "type": "html",
@@ -1389,6 +1395,24 @@
   }
  ],
  "blocks": [
+  {
+   "type": "keys-li",
+   "name": "Keys li",
+   "settings": [
+    {
+     "type": "text",
+     "id": "b001",
+     "label": "Eleven botanicals",
+     "default": "Eleven botanicals"
+    },
+    {
+     "type": "text",
+     "id": "b002",
+     "label": "in one thick herbal layer on soft indigo cloth.",
+     "default": "in one thick herbal layer on soft indigo cloth."
+    }
+   ]
+  },
   {
    "type": "tst-c",
    "name": "Tst c",

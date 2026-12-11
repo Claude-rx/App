@@ -78,7 +78,15 @@
 <p class="dream__cn" lang="zh-Hans">千年苗医 · 万年苗药</p>
 <p class="mono dream__cap">{{ section.settings.t_78742fd }}</p>
 <p class="capsline">{{ section.settings.t_1667281 }}</p>
-<p class="lede dream__lede">{{ section.settings.t_856f799 }}</p>
+<p class="lede dream__lede">{{ section.settings.t_92ed6e5 }}</p>
+<ul class="keys dream__keys" role="list">
+{%- for block in section.blocks -%}{%- if block.type == 'keys-li' %}<li {{ block.shopify_attributes }}><b>{{ block.settings.b001 }}</b> {{ block.settings.b002 }}</li>
+{% endif -%}{%- endfor -%}
+
+
+
+</ul>
+<p class="dream__end">{{ section.settings.t_87d028e }}</p>
 </div>
 <ol aria-label="What you feel, and when" class="ruler">
 {%- for block in section.blocks -%}{%- if block.type == 'ruler-li' %}<li {{ block.shopify_attributes }}><b class="mono">{{ block.settings.b001 }}</b><span>{{ block.settings.b002 }}</span></li>
@@ -120,13 +128,37 @@
    "default": "Ancestral ingredients. <em>Modern medicine.</em>"
   },
   {
-   "type": "textarea",
-   "id": "t_856f799",
-   "label": "Picture next Tuesday. The drive without counting exi…",
-   "default": "Picture next Tuesday. The drive without counting exits. A grandchild on your hip. Dinner to the last bite, and a night that runs all the way to morning, not to 2:30. You, back to being you."
+   "type": "text",
+   "id": "t_92ed6e5",
+   "label": "Picture next Tuesday.",
+   "default": "Picture next Tuesday."
+  },
+  {
+   "type": "text",
+   "id": "t_87d028e",
+   "label": "You, back to being you.",
+   "default": "You, back to being you."
   }
  ],
  "blocks": [
+  {
+   "type": "keys-li",
+   "name": "Keys li",
+   "settings": [
+    {
+     "type": "text",
+     "id": "b001",
+     "label": "The drive",
+     "default": "The drive"
+    },
+    {
+     "type": "text",
+     "id": "b002",
+     "label": "without counting exits.",
+     "default": "without counting exits."
+    }
+   ]
+  },
   {
    "type": "ruler-li",
    "name": "Ruler li",

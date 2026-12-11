@@ -226,7 +226,7 @@ button { font: inherit; }
 /* ---------- type ---------- */
 .h1, .h2, .h3, .pack__title, .pack__now, .capsline, .closing__h, .age__n, .usp__n, .cert__t, .herb__en { font-variant-numeric: lining-nums; }
 .h1 { font-family: var(--font-display); font-weight: 420; font-size: 40px; line-height: 44px; letter-spacing: -.024em; text-wrap: balance; color: var(--ink); }
-.h2 { font-family: var(--font-display); font-weight: 400; font-size: 36px; line-height: 41px; letter-spacing: -.024em; text-wrap: balance; }
+.h2 { font-family: var(--font-display); font-weight: 400; font-size: 38px; line-height: 43px; letter-spacing: -.024em; text-wrap: balance; }
 .h1 em, .h2 em, .h3 em, .capsline em, .closing__h em { font-style: italic; font-weight: inherit; color: var(--indigo); }
 .band--indigo .h2 em, .band--walnut .h2 em, .place .h2 em, .dream .h2 em, .dream .capsline em, .closing__h em { color: var(--gold); }
 .h3 { font-family: var(--font-display); font-weight: 450; font-size: 25px; line-height: 30px; letter-spacing: -.015em; text-wrap: balance; }
@@ -303,7 +303,7 @@ button { font: inherit; }
 .gal__main.is-anim .gal__count { display: none; }
 /* a story slide carries its own words and logo: no chip or seal badge over it */
 .gal__main.is-slide .gal__chip, .gal__main.is-slide .gal__age, .gal__main.is-sample .gal__chip, .gal__main.is-sample .gal__age { display: none; }
-.gal__sample { display: none; position: absolute; left: 12px; top: 12px; z-index: 2; background: var(--indigo); color: var(--on-indigo); font-family: var(--font-label); font-weight: 700; font-size: 11.5px; line-height: 1; letter-spacing: .03em; padding: 6px 10px; border-radius: var(--radius-pill); }
+.gal__sample { display: none; position: absolute; left: 12px; top: 12px; z-index: 2; padding: 5px 9px; border: 1px dashed var(--gold); border-radius: var(--radius-pill); background: var(--indigo-deep); color: var(--gold); font-family: var(--font-label); font-size: 10.5px; font-weight: 700; line-height: 1; letter-spacing: .14em; text-transform: uppercase; }
 .gal__main.is-sample .gal__sample { display: block; }
 .gal__tag { position: absolute; left: 3px; bottom: 3px; background: color-mix(in srgb, var(--paper-raised) 92%, transparent); color: var(--ink); font-family: var(--font-label); font-weight: 600; font-size: 9px; line-height: 1; letter-spacing: .02em; padding: 3px 5px; border-radius: var(--radius-pill); }
 
@@ -468,7 +468,8 @@ button { font: inherit; }
 .doc__t { margin-top: 6px; font-family: var(--font-display); font-weight: 450; font-size: 21px; line-height: 27px; letter-spacing: -.01em; text-wrap: pretty; }
 .doc__n { margin-top: 14px; padding: 8px 10px; background: var(--celadon); color: var(--on-celadon); border-radius: 4px; font-family: var(--font-label); font-weight: 700; font-size: 14px; line-height: 20px; letter-spacing: .04em; font-variant-numeric: tabular-nums lining-nums; overflow-wrap: anywhere; }
 .doc__s { margin-top: 8px; font-size: 14px; line-height: 21px; color: var(--ink-muted); }
-.doc__stamp { position: absolute; top: 18px; right: -34px; transform: rotate(35deg); width: 140px; text-align: center; padding: 4px 0; background: var(--indigo); color: var(--on-indigo); font-family: var(--font-label); font-size: 11px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; }
+/* v10: the same small badge as .rev__stamp and .ph__tag--sample (Zed: "a small element with sample on it; for all the disclaimers use the same thing"), at the picture's top right corner, never a sash */
+.doc__stamp { position: absolute; z-index: 2; top: 22px; right: 22px; padding: 5px 9px; border: 1px dashed var(--gold); border-radius: var(--radius-pill); background: var(--indigo-deep); color: var(--gold); font-family: var(--font-label); font-size: 10.5px; font-weight: 700; line-height: 1; letter-spacing: .14em; text-transform: uppercase; }
 .docs__fine { margin-top: var(--space-5); font-size: 14px; line-height: 21px; color: var(--ink-muted); }
 
 .capsline { font-family: var(--font-display); font-weight: 400; font-size: 40px; line-height: 44px; letter-spacing: -.024em; text-wrap: balance; }
@@ -619,12 +620,33 @@ button { font: inherit; }
 .sticky__pick [data-bind="price"] { color: var(--cinnabar-text); font-weight: 600; }
 .sticky__btn { min-height: 48px; padding: 0 22px; font-size: 14px; white-space: nowrap; border-radius: var(--radius-pill); }
 
+/* v10 · key points (Zed: "big titles, bullet points, people don't read"): the long ledes of 7, 8a and 13 cut into short
+   lines, each led by its words in bold; a small indigo diamond, gold on the indigo and walnut bands */
+.keys { display: grid; gap: 10px; margin-top: var(--space-4); }
+.keys li { position: relative; padding-left: 26px; font-size: 18px; line-height: 27px; text-wrap: pretty; }
+.keys li::before { content: ""; position: absolute; left: 3px; top: 10px; width: 8px; height: 8px; transform: rotate(45deg); background: var(--indigo); }
+.keys b { font-weight: 700; }
+.dream__keys li { color: color-mix(in srgb, var(--on-indigo) 92%, transparent); }
+.dream__keys li::before, .band--indigo .keys li::before, .band--walnut .keys li::before { background: var(--gold); }
+.dream__end { margin-top: var(--space-4); font-family: var(--font-display); font-style: italic; font-size: 24px; line-height: 30px; color: var(--gold); }
+/* 15 · the promise in three steps */
+.gsteps { display: grid; gap: 10px; margin: var(--space-5) 0 0; text-align: left; }
+.gsteps li { display: grid; gap: 4px; padding: 14px 18px; border: 1px solid color-mix(in srgb, var(--gold) 45%, transparent); border-radius: var(--radius-m); }
+.gsteps b { color: var(--gold); font-size: 12px; line-height: 16px; letter-spacing: .14em; }
+.gsteps span { font-size: 19px; line-height: 27px; color: var(--on-indigo); }
+.gcard__fine { margin-top: var(--space-4); font-size: 14px; line-height: 21px; color: color-mix(in srgb, var(--on-indigo) 78%, transparent); }
+@media (min-width: 768px) {
+  .keys li { font-size: 20px; line-height: 30px; }
+  .gsteps li { grid-template-columns: 190px minmax(0, 1fr); align-items: baseline; column-gap: 16px; }
+  .dream__end { font-size: 28px; line-height: 34px; }
+}
+
 /* ================= 768 ================= */
 @media (min-width: 768px) {
   :root { --gutter: 28px; }
   .band { padding-block: 104px; }
   .h1 { font-size: 46px; line-height: 50px; }
-  .h2 { font-size: 48px; line-height: 52px; }
+  .h2 { font-size: 52px; line-height: 56px; }
   .h3 { font-size: 27px; line-height: 32px; }
   .ann { font-size: 13.5px; padding-block: 8px; }
   .ann__wide { display: inline; }
@@ -684,7 +706,7 @@ button { font: inherit; }
   :root { --gutter: 32px; }
   .band { padding-block: var(--space-9); }
   .band--tight { padding-block: var(--space-8); }
-  .h2 { font-size: 56px; line-height: 60px; }
+  .h2 { font-size: 60px; line-height: 64px; }
   .h3 { font-size: 28px; line-height: 34px; }
   .lede, .prose p { font-size: 19px; line-height: 32px; }
   .eyebrow { font-size: 12.5px; }
@@ -767,7 +789,7 @@ button { font: inherit; }
   .h1 { font-size: 48px; line-height: 51px; }
   .atf__grid { column-gap: 64px; }
   .atf__sum .lede { font-size: 17px; line-height: 27px; }
-  .h2 { font-size: 60px; line-height: 64px; }
+  .h2 { font-size: 66px; line-height: 70px; }
 }
 
 /* short desktop screens: keep steps 1 to 5 and Add to cart above the fold */
@@ -1057,9 +1079,8 @@ button { font: inherit; }
 .doc__open img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; transition: transform .5s ease; }
 .doc__open:hover img { transform: scale(1.03); }
 .doc__open:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3px; }
-/* tags and the zoom mark sit just above the SAMPLE line stamped along the bottom of every stand-in (2.2 % of its height) */
-.doc__open .ph__tag { top: auto; left: 10px; bottom: calc(3% + 8px); max-width: calc(100% - 66px); }
-.doc__zoom { position: absolute; right: 10px; bottom: calc(3% + 6px); width: 40px; height: 40px; border-radius: 50%; background: var(--paper-raised); box-shadow: var(--shadow-card); }
+/* the zoom mark sits bottom left: the small SAMPLE badge stamped in the picture's own pixels stays visible bottom right */
+.doc__zoom { position: absolute; left: 10px; bottom: 10px; width: 40px; height: 40px; border-radius: 50%; background: var(--paper-raised); box-shadow: var(--shadow-card); }
 .doc__zoom::before { content: ""; position: absolute; left: 11px; top: 10px; width: 13px; height: 13px; border: 2px solid var(--indigo); border-radius: 50%; }
 .doc__zoom::after { content: ""; position: absolute; left: 24px; top: 24px; width: 7px; height: 2px; background: var(--indigo); transform: rotate(45deg); transform-origin: 0 50%; }
 .doc__body { padding: 16px 8px 0; }
@@ -1068,8 +1089,7 @@ button { font: inherit; }
 /* phones: each document is a row, the picture on the left (tap to open it larger), the words on the right */
 @media (max-width: 767px) {
   .doc:has(.doc__open) { display: grid; grid-template-columns: 128px minmax(0, 1fr); column-gap: 16px; align-items: start; padding: 12px; }
-  .doc:has(.doc__open) .doc__stamp { right: auto; left: -40px; top: 14px; transform: rotate(-35deg); }
-  .doc__open .ph__tag { left: 6px; right: 6px; max-width: none; padding: 3px 6px; font-size: 9px; line-height: 12px; letter-spacing: .02em; white-space: normal; text-align: center; }
+  .doc:has(.doc__open) .doc__stamp { top: 18px; right: auto; left: 18px; padding: 4px 7px; font-size: 9.5px; }
   .doc__open .doc__zoom { display: none; }
   .doc:has(.doc__open) .doc__body { padding: 4px 0 0; }
   .doc:has(.doc__open) .doc__t { font-size: 19px; line-height: 25px; }
@@ -1081,7 +1101,7 @@ button { font: inherit; }
 .docview__fig { position: relative; margin: 0; }
 .docview__img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: contain; border-radius: 6px; background: var(--paper-deep); }
 .docview__ph { position: relative; }
-.docview__ph .ph__tag { top: auto; left: 10px; bottom: calc(3% + 8px); }
+.docview__ph .ph__tag { left: 10px; top: 10px; }   /* top left: the Close button holds the top right corner */
 .docview__cap { display: grid; gap: 4px; padding: 14px 6px 4px; }
 .docview__cap .doc__t { margin-top: 0; }
 .docview__cap .doc__n { margin-top: 6px; justify-self: start; }

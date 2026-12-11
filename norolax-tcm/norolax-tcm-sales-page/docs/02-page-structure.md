@@ -3,6 +3,14 @@
 This page follows Zed's **Long Landing Page Structure P1 and P2** exactly (the two slides are in `reference/structure/`). Twenty steps, in this order, nothing added between them, nothing skipped. Steps 1 to 5 are the first screen ("above the fold").
 
 **Story order inside the structure (Zed, 8 Dec 2026; v8 and v9, 10 Dec 2026):**
+**v10 (11 Dec 2026, Zed: "a prelander as an advertorial, focusing on the whole story… and then the story page take
+to the sales page. And the sales page can be directly problem, root problem, solution, root solution"):** the journey
+(acts 2 to the final act) moved to **the story page** (`site/story.html`, docs/16), which leads here. The sales page
+now runs: **6** the problem and the root problem (Act 0 and Act 1 only, no story index); **7** the root cause, the old
+saying as pictures, and why the usual fixes cannot reach it; **8** the root solution (the plaster, SAMPLE
+testimonials, the eleven, how they are gathered, how a gāoyào was always made, the history, why the outside way
+works, the hero, the SAMPLE doctors wall and video reviews); **9** not a patch; **10** the product. The list below is
+the v9 order, kept for the story page.
 1. **Step 6: the whole story, in nine acts, each with a picture** (v9, Zed: "the whole story from Act 0 to the final act… shown in the 6th page with images, and the whole travel"): the ache, the root problem, the question, the root solution (the Miao outside way, 外治), the journey, the mountain (how hard the herbs are to reach), three thousand years of master and apprentice, the shift to a modern plaster, and home. The hero walks through it.
 2. Step 7: the root cause in the old Chinese view, and why the usual fixes cannot reach it.
 3. **Step 8: the root solution in your hands**: the plaster itself, a gāoyào, the eleven botanicals as tradition, and why the outside way works.
@@ -48,6 +56,12 @@ Wrap steps 1 to 5 in one `<section class="atf">` with the print frame (2.4 px ci
 ### 6 · State the problem clearly, then tell the whole story `06-problem`
 **Slide:** the problem in language that resonates with the customer's experience.
 **Build** (v9, 10 Dec 2026; Zed: "the whole story from Act 0 to the final act must be explained not as a small part, but shown in the 6th page with images"; "they need to feel the whole heritage and the whole story"). The step opens on the problem, then tells the whole story in nine acts. A story index under the step (THE WHOLE STORY · 来龙去脉, `#story`) links every act (`#act-0` to `#act-8`); each act has its own picture. The past is painted (classical Chinese paintings, Illustration), the present photographed (Dramatization, Model; Sample photo in the doctor build). Every plaster shown has its real shape. Every fact and its source: docs/09.
+**v10:** only **Act 0** (the ache, word for word; the lede now "It lives in one place: the deep muscles of your lower
+back. Then it starts making your decisions for you.") and **Act 1** (why it keeps coming back) stay here; Act 1's
+circle is a **loop of four drawings** (`rp-tight`, `rp-stiff`, `rp-guarded`, `rp-stuck`, Illustration) that plays
+while on screen, the step in the list lighting with its picture; a tap on a step shows its picture; no autoplay with
+reduced motion. The story index and acts 2 to the final act are gone from this page (they are the story page). The
+header's "The secret" opens step 8 (`#secret`).
 - **Act 0 · 痛 The ache** (v8, unchanged): an anatomical plate of the lower back with the ache where it sits ("The ache sits here", Illustration, no figure in pain), the headline "How long has your back been running your day?", the four moments in the buyer's words (the morning, the drive, the grandkids, the night) and what it takes from you (five lines).
 - **Act 1 · 根 The root problem**: "Why it keeps coming back." The circle in four cards: TIGHT, STIFF ("in the old Chinese view, the flow through that spot slows down"), GUARDED, STUCK; then "That is the root problem: one spot, tight and tired, all day long. Whatever helps has to stay on that spot all day too." Then the hero's own ache (the founder in California with a pill bottle; or, SAMPLE, the doctor's back at 40).
 - **Act 2 · 问 The question**: where the hero comes from (born in China, a life in California; or the doctor's family kitchen and the elders of eighty on the hill steps), then "What did they know that we had forgotten?"
@@ -62,10 +76,19 @@ Wrap steps 1 to 5 in one `<section class="atf">` with the print frame (2.4 px ci
 ### 7 · Explain the problem mechanism `07-problem-mechanism`
 **Slide:** the root cause; help them understand what has led to their issues.
 **Build** (v5): **the root cause, the old Chinese view.** Eyebrow THE ROOT CAUSE · THE OLD CHINESE VIEW, the headline "Where it aches, the flow has stopped." and one paragraph: the body as one whole (整体), qi and blood moving along the channels (经络), the ache where the flow stops. Left: a classical channel chart painted on aged paper (Illustration) with the ache marked at the lower back, and the saying 通则不痛，痛则不通 "Where it flows, it does not hurt. Where it hurts, it does not flow." Right: **what stops the flow**, three cards with brush characters and a Huangdi Neijing line each (久坐 long sitting, 寒湿 cold and damp, 劳损 strain) and the source line. Below: "Your ache lives in one spot. Your pills go everywhere else.", the two routes (a pill, the long way round; the outside way, on the spot) and the "Not your fault" line, which hands over to the solution.
+**v10:** the lede is one line ("Chinese medicine sees the body as one whole (整体).") and three bold-led points; **7a**
+shows the old saying as pictures: the same mountain stream blocked (不通) and flowing (通), and the channel chart with
+通则不痛, 痛则不通 (all Illustration).
 
 ### 8 · Detail the solution mechanism: the root solution in your hands `08-solution-mechanism`
 **Slide:** how the solution works, the special features or technology.
 **Build** (v9, 10 Dec 2026; the story moved to step 6): three parts in one section (`#secret`).
+**v10 order inside `#secret`:** `#reveal` (8a, the plaster, its lede as three points) · `#voices` (8a+, three SAMPLE
+testimonials) · `#herbs` (8b) · `#gather` (how the eleven are gathered) · `#craft` (8d, from the mountain to your back:
+gathered, weighed, cooked, now ready to wear) · `#miao` (the history) · `#why` (8c, why the outside way works) ·
+`#who` (8e, who brought it home: the founder, or the SAMPLE doctor) · `#doctors` (8e+, SAMPLE: "Used by [N] doctors in
+the USA", eight cards) · `#videos` (8e++, three SAMPLE video reviews). The SAMPLE blocks show on review builds and the
+unpublished preview theme only (docs/14 B5, docs/15).
 - **8a · The answer**: the plaster itself (`nx-still-duo`), "A gāoyào: the old outside way, made to wear.", its name (gāoyào · the Chinese herbal plaster. Not a patch.) and what it is.
 - **8b · The eleven botanicals** (`#herbs`), in the brand's own voice in both versions: "The secret was never a hidden ingredient.", the herbs photo, eight herbs each with one line told as tradition, the cooling three (borneol, camphor, menthol), the US actives line and the tradition note.
 - **8c · 外治, why the outside way works** (deep band): three lines with icons (it goes where the ache is, it stays while you live your day, you feel it working).
@@ -84,10 +107,16 @@ Wrap steps 1 to 5 in one `<section class="atf">` with the print frame (2.4 px ci
 - **10d · The secret, revealed: the eleven botanicals**: section title with 古方本草 vertical, the 4-column herb grid (engraving, specimen label, literal meaning), the cooling row (borneol, camphor, menthol), the US-label note. Data: `config/ingredients.json`.
 - **10e · Why only Norolax** (five reasons as rows) and the **honest-limit box** with the red-flag line.
 - The hero (the founder, or the SAMPLE doctor) lives in **step 6** since v9 (8c in v8, 8f in v5, 8e before): he carries the old way to the new plaster. A real licensed practitioner, if one ever agrees, goes in step 12 (`toggles.practitioner`).
+- **v10:** the hero lives in **step 8e** (`#who`), right after why the outside way works, followed by the doctors wall
+  and the video reviews; on the story page he walks through every act.
 
 ### 11 · Include before and after scenarios `11-before-after`
 **Slide:** visuals or anecdotes that illustrate the transformation.
 **Honest version:** **anecdotes, not bodies.** A split timeline "A Tuesday before" vs "A Tuesday with Norolax" (5 matching times of day). Print-style, no photos of people required; if photos are used, label them "Model". Caption: "Illustrated day. Relief is temporary and results vary." Real customer before/after stories only with consent (`toggles.real_before_after`).
+**v10 (Zed: "very small, so no need the text, just show before and after… quick bullet point"):** six big pairs with
+no words on the pictures, three bullets under each (what hurt, the plaster, the change); on phones one big frame
+flips Before / After (tap, or on its own while on screen, never with reduced motion), from 768 px both halves side by
+side. Models, labelled; the line under the pairs says they are not customer results.
 
 ### 12 · Proof elements `12-proof`
 **Slide:** studies, testimonials, certifications, endorsements from authority figures.
@@ -105,6 +134,7 @@ Wrap steps 1 to 5 in one `<section class="atf">` with the print frame (2.4 px ci
 ### 13 · Big promise and dream outcome `13-big-promise`
 **Slide:** the significant benefits and the ultimate positive outcome.
 **Build:** the brand moment, rebuilt in live HTML from the key visual: calligraphy 千年苗医 / 万年苗药 (Noto Serif SC 900 + print filter) over the khaki mountain, the seal, "ANCESTRAL INGREDIENTS. MODERN MEDICINE.", the dream-outcome paragraph, and the sensation timeline on the ruler. Engraved herbs with specimen labels at both sides on desktop; carved leaves behind at 30 percent.
+**v10:** next Tuesday as four bold-led points (the drive, a grandchild, dinner, a night), then "You, back to being you."
 
 ### 14 · Usage instructions `14-usage`
 **Slide:** clear, simple instructions.
@@ -113,10 +143,15 @@ Wrap steps 1 to 5 in one `<section class="atf">` with the print frame (2.4 px ci
 ### 15 · Feature an ironclad guarantee `15-guarantee`
 **Slide:** reiterate the guarantee.
 **Build:** the round PromiseSeal (诺 at the centre, ring text with the guarantee name) and the terms. Paper-raised card with a double rule. Large and calm.
+**v10:** the promise in three steps (1 · Wear it, 2 · Not helping? Write to us within {guarantee_days} days, 3 · Your
+money back), the closing line, then the terms in small type.
 
 ### 16 · Highlight an irresistible offer with urgency `16-offer`
 **Slide:** a strong, time-sensitive offer.
 **Build:** the value stack ("What's inside the book box", with prices anchored against what they already spend), the three packs (synced with step 5; no buttons here, the sticky bar is on screen), bonuses only if real.
+**v10 (offer v4):** the three deals as three lines (Buy 1 Get 1, Buy 3 Get 2, Buy 5 Get 3), each pack card showing its
+boxes with the free ones marked (`nx-pack-2`, `-5`, `-8`); the gift ladder (ebook at 5 boxes; ebook and Mystery gift
+at 8) behind `welcome_kit`.
 **Honest urgency only** (config `urgency`): the real shipping cutoff ("Order before 2 PM ET and it ships today", only if the warehouse does that) and, only if Zed sets a real end date, "Launch price until {offer_end_date}". **Never a countdown timer, never an end date that resets.**
 
 ### 17 · Emphasize scarcity `17-scarcity`
@@ -130,6 +165,9 @@ Never invented numbers, never "selling fast" claims without data.
 ### 18 · Incorporate customer reviews with images `18-reviews`
 **Slide:** testimonials and images.
 **Build:** review cards with customer photos, star rating, date, "Verified buyer", every star level shown. **Real-only** (`toggles.reviews_wall`): hidden until there are real reviews. Never sample or invented reviews on the live page; never AI photos. v6: the finished layout is built as a SAMPLE (rating summary, six cards with every field [bracketed], one translated-review card format), seen only in `npm run build:preview-samples`.
+**v10:** reviews come three times on the page, each in its own format: testimonials (8a+), video reviews (8e++), and
+this wall, now with a strip of four customer photos between the summary and the filters. All SAMPLE until real
+(docs/15); the layout borrows the feel of a marketplace review wall, never another brand's name, logo or colours.
 
 ### 19 · Address FAQs `19-faq`
 **Slide:** common questions and objections.

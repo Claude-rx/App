@@ -88,7 +88,7 @@ The words live in `site/story/`; there is no separate deck. Every line is either
 - **Honest pictures.** Every picture of a person or a painting carries a small chip in its corner (the sales page's
   `.ph__tag`, smaller on thumbnails): Model, Dramatization · Model(s), Illustration, Illustrative scene, and
   Sample photo · replace on the doctor's stand-ins. The chip never covers more than a corner. Product photos carry
-  none. Every photo of the plaster shows its real shape (the wide indigo cloud with scalloped edges).
+  none. Every photo of the plaster shows its real shape (wide and rounded, with a dome at the top and bottom and a lobe at each end).
 - **True numbers only.** The offer reads `config offer` through the sales page's own `pack_view`: deal, boxes,
   plasters, price, the struck single-box price ("As single boxes"), the saving, the flag, the recommended pack. The
   prose is computed, never typed: *From Buy 1, Get 1 Free: up to three book boxes free.* With `toggles.welcome_kit`

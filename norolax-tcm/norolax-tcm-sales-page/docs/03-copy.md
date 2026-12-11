@@ -67,9 +67,8 @@ Image chip (mono): PEEL · PRESS · WEAR UP TO 24 HOURS
 - Thumbnail: Both plaster shapes on rice paper · main image alt: Norolax plasters in both shapes on rice paper, one liner peeled back to show the herbal layer
 - Thumbnail: The herbal layer, close up · main image alt: Close up: the liner peeled back from the indigo cloth to show the thick herbal layer
 - Thumbnail: Model wearing the neck or knee plaster [labelled Model] · main image alt: Model wearing the neck or knee plaster at the base of her neck
-- Thumbnail: Model wearing the smaller plaster on the knee [labelled Model] · main image alt: Model wearing the neck or knee plaster on the knee, in a garden
 - Thumbnail: Model pressing the plaster on under her scrubs [labelled Model] · main image alt: Model in navy scrubs in a staff locker room, pressing the lower back plaster on before a shift
-- Thumbnail: Model couple: he presses the plaster onto her back [labelled Model] · main image alt: Model couple in a kitchen: he smooths the lower back plaster onto her back, both smiling
+- Thumbnail: Model couple: she presses the plaster onto his back [labelled Model] · main image alt: Model couple in a kitchen: she presses the lower back plaster onto his back, both smiling
 
 ---
 
@@ -149,7 +148,7 @@ Caption: Not in your head. Not in your stomach. **In the muscles that hold you u
 Eyebrow (mono): 痛 THE ACHE
 
 H2: **How long has your back been *running your day?***
-Lede: It lives in one place: the deep muscles of your lower back. Hours of sitting, lifting and standing leave them tight and tired, and the ache settles in. Then it starts making your decisions for you.
+Lede: It lives in one place: **the deep muscles of your lower back.** Then it starts making your decisions for you.
 
 - **The morning.** First steps holding the counter.
 - **The drive.** Shifting in your seat by the second exit.
@@ -187,7 +186,11 @@ Image alt: Illustration, 4 of 4, stuck: a man sitting stiffly on a sofa, hand on
 Eyebrow (mono): THE ROOT CAUSE · THE OLD CHINESE VIEW
 
 H2: **Where it aches, *the flow has stopped.***
-Lede: Chinese medicine sees the body as one whole (整体 ). Qi and blood move through it along channels (经络 ), and several run down your back. When they move freely, nothing hurts. When something stops them, the ache settles in one spot.
+Lede: Chinese medicine sees the body as one whole (整体 ).
+
+- **Qi and blood move along channels** (经络 ). Several run down your back.
+- **Moving freely:** nothing hurts.
+- **Stopped:** the ache settles in one spot.
 
 ### 7a · v10: the old saying as a picture, the same stream blocked and flowing
 
@@ -255,7 +258,11 @@ Image alt: Norolax plasters in both shapes on rice paper, with dried herbs and i
 Eyebrow (mono): THE ROOT SOLUTION, IN YOUR HANDS
 
 H2: **A gāoyào: *the old outside way, made to wear.***
-Lede: Norolax keeps the Miao way whole: eleven botanicals in one thick herbal layer on soft indigo cloth. You press it right where it aches and wear it for up to 24 hours. Nothing to swallow. Nothing to plug in.
+Lede: Norolax keeps the Miao way whole.
+
+- **Eleven botanicals** in one thick herbal layer on soft indigo cloth.
+- **Right where it aches,** worn for up to 24 hours.
+- **Nothing to swallow.** Nothing to plug in.
 
 膏药 · **gāoyào** · the Chinese herbal plaster. *Not a patch.*
 
@@ -372,7 +379,7 @@ H2: **Aches treated from the outside, *right on the spot.***
 ### 8e · who brought it home
 
 > *shown while toggle `doctor` is off (now off, so this is the live version):*
-> Image alt: Dramatization with a model: the founder on his back porch at golden hour, holding a Norolax plaster, a wide indigo cloud with scalloped edges, its liner half peeled [labelled Dramatization · Model]
+> Image alt: Dramatization with a model: the founder on his back porch at golden hour, holding a Norolax plaster, wide and rounded, with a dome at the top and bottom and a lobe at each end, its liner half peeled [labelled Dramatization · Model]
 > Eyebrow (mono): WHO BROUGHT IT HOME · 寻根
 >
 > H2: **Someone had to *carry it across.***
@@ -389,7 +396,7 @@ H2: **Aches treated from the outside, *right on the spot.***
 > The photo is a dramatization: the founder is played by a model.
 >
 > *shown only when toggle `doctor` is on (now off):*
-> Image alt: Sample photo, an AI stand-in for the real doctor: the doctor in a white coat holding up one Norolax plaster, a wide indigo cloud with scalloped edges, in his consulting room [labelled Sample photo · replace]
+> Image alt: Sample photo, an AI stand-in for the real doctor: the doctor in a white coat holding up one Norolax plaster, wide and rounded, with a dome at the top and bottom and a lobe at each end, in his consulting room [labelled Sample photo · replace]
 > Eyebrow (mono): THE DOCTOR · 医
 >
 > H2: **A California doctor went back *for the secret.***
@@ -533,23 +540,23 @@ Eyebrow (mono): BEFORE AND AFTER
 
 H2: **Same day. *Different back.***
 - Before · After · Before · After · Before: Stiff from the first step of the day · The plaster: One plaster at breakfast, worn all day · After: In the garden by four, basket full
-  - Image alt: Model at dawn, sitting on the edge of her bed with one hand on her lower back
-  - Image alt: The same model later that day, kneeling in her vegetable garden with a basket of tomatoes, smiling
+  - Image alt: Model at dawn in her hallway, one hand on the wall and one on her lower back
+  - Image alt: The same model later that day, kneeling in her vegetable garden picking tomatoes, a basket beside her
 - Before · After · Before · After · Before: Her back locks up by mid-afternoon at the desk · The plaster: One plaster under her sweater · After: Reaching the top shelf again
   - Image alt: Model at a home desk, one hand pressed to her lower back
-  - Image alt: The same model that afternoon, reaching up to a high shelf, a lower back plaster showing under her sweater
+  - Image alt: The same model that afternoon, reaching up to a high shelf
 - Before · After · Before · After · Before: Lifting all day, paying for it all night · The plaster: One plaster before the first job · After: Ends the day on the tailgate, not the couch
   - Image alt: Model bending to lift a toolbox off a pickup truck, one hand on his lower back
-  - Image alt: The same model that evening, sitting on the tailgate with a bottle of water, a lower back plaster showing under his shirt
+  - Image alt: The same model that evening, sitting on the tailgate with a bottle of water
 - Before · After · Before · After · Before: Bending down to her granddaughter hurt · The plaster: One plaster through the afternoon · After: Carrying her on her hip again
   - Image alt: Model, a grandmother, bending toward her toddler granddaughter with a hand on her lower back
-  - Image alt: The same model that afternoon in the garden, holding her granddaughter on her hip, both laughing
+  - Image alt: The same model that afternoon in the same living room, holding her granddaughter on her hip, both laughing
 - Before · After · Before · After · Before: Two hours at the wheel, stiff getting out · The plaster: One plaster under his shirt for the drive · After: Playing catch with his son at sundown
-  - Image alt: Model getting out of his car, a hand on his lower back
-  - Image alt: The same model that evening, throwing a ball to his son in the backyard
+  - Image alt: Model getting out of his car in his driveway, a hand on his lower back
+  - Image alt: The same model that evening, throwing a football to his son in the driveway
 - Before · After · Before · After · Before: Awake at 2 a.m., turning over and over · The plaster: One plaster before bed · After: Asleep on her side, through the night
   - Image alt: Model awake in bed at night, a hand on her lower back
-  - Image alt: The same model on another night, asleep on her side, a lower back plaster showing
+  - Image alt: The same model on another night, fast asleep
 
 Illustrative scenes with models, not customer results. Relief is temporary and results vary.
 
@@ -602,7 +609,14 @@ Mono: A Miao saying: a thousand years of healers, ten thousand years of herbs
 
 Tagline: Ancestral ingredients. *Modern medicine.*
 
-Lede: Picture next Tuesday. The drive without counting exits. A grandchild on your hip. Dinner to the last bite, and a night that runs all the way to morning, not to 2:30. You, back to being you.
+Lede: Picture next Tuesday.
+
+- **The drive** without counting exits.
+- **A grandchild** on your hip.
+- **Dinner** to the last bite.
+- **A night** that runs all the way to morning, not to 2:30.
+
+You, back to being you.
 
 - **FIRST** · The cool of menthol
 - **THEN** · A gentle warmth
@@ -633,7 +647,7 @@ H3: **One plaster, under whatever you wear.**
 - 13:00 · A FRESH ONE · Peel, press, back to lunch.
   - Image alt: Model at a kitchen table peeling the liner off a lower back plaster [labelled Model]
 - 19:00 · A HELPING HAND · Someone to press it on.
-  - Image alt: Model couple in a kitchen: he smooths a lower back plaster onto her back, both smiling [labelled Model]
+  - Image alt: Model couple in a kitchen: she smooths a lower back plaster onto his back, both smiling [labelled Model]
 - 21:00 · FEET UP · Still on, under the cardigan.
   - Image alt: Model resting in a rocking chair on a porch in the evening light, at ease [labelled Model]
 
@@ -644,7 +658,6 @@ Mono: LOWER BACK · 17 × 25 CM
 The whole lower back in one piece.
 
 Image alt: Model wearing the neck or knee plaster at the base of her neck [labelled Model]
-Image alt: Model wearing the neck or knee plaster on the knee [labelled Model]
 Mono: NECK OR KNEE · 13 × 16 CM
 
 A smaller, curved cloth for the neck or the knee.
@@ -680,9 +693,13 @@ Do not use on wounds or damaged, broken or irritated skin. Do not use with a hea
 Eyebrow (mono): {guarantee_name_caps}
 
 H2: **Judge it on *your own back.***
-Lede: {guarantee_text}
+- **1 · WEAR IT** · Through real days and real nights.
+- **2 · NOT HELPING?** · Write to us within {guarantee_days} days.
+- **3 · YOUR MONEY BACK** · A full refund.
 
 You either get your days back, or you get your money back. There is no third option.
+
+Final terms are set with the offer and shown on our returns page.
 
 ---
 
@@ -785,7 +802,7 @@ Mono: SMALL BATCHES FROM GUIZHOU · 黔东南
 > > - I picked up my grandson without bracing for it · For a year I sat on the couch and let him climb on me, because lifting him meant paying for it all evening. My wife ordered these after reading about the old Miao plasters. I wear one through the day now. Last Sunday I swung him up over my head in the backyard, and only afterwards noticed I hadn't braced for it. · Ray D. · 64 · Knoxville, Tennessee · Verified buyer · Lower back plaster · Nov 21, 2026
 > >   - Image alt: Sample photo, an AI stand-in for a real customer: a grandfather lifting his laughing toddler grandson high in a sunny backyard [labelled Sample photo · replace]
 > > - This is not a drugstore patch · I've tried every thin patch at the pharmacy and they curl up by lunch. This is a real cloth plaster with a thick herb layer: you can see it, you can smell it. It stayed on through a full shift and a full night. Even the box feels like a gift. I ordered the bigger set so my sister could have two. · Patricia K. · 61 · Spokane, Washington · Verified buyer · Lower back plaster · Dec 2, 2026
-> >   - Image alt: Sample photo, an AI stand-in for a real customer: the Norolax book box open on a kitchen counter, four indigo plasters fanned out beside a coffee mug [labelled Sample photo · replace]
+> >   - Image alt: Sample photo, an AI stand-in for a real customer: two Norolax book boxes on a marble counter, one closed and one open and empty, two indigo plasters in front of them, a cup of coffee behind [labelled Sample photo · replace]
 > > - Twelve-hour shifts, and I'm not counting the minutes · Nursing is lifting, bending and standing for twelve hours. By hour eight my lower back used to scream. I press one on before my shift and forget it's there. It doesn't show under scrubs, it doesn't peel, and the menthol smell has faded by the time I'm on the floor. There's a box in my locker now. · Angela R. · 45 · Fresno, California · Verified buyer · Lower back plaster · Nov 17, 2026
 > >   - Image alt: Sample photo, an AI stand-in for a real customer: a nurse in navy scrubs in a hospital break room, smiling, holding the Norolax box [labelled Sample photo · replace]
 > > - Six hours to my daughter's, and I drove it myself · Driving used to be the worst of it. By the second hour I was shifting in my seat every few minutes. I wore one for the whole drive to Los Angeles and back. I'm not saying it's magic, but I got out of that car standing straight, and that hasn't happened in years. · Carol J. · 59 · Sacramento, California · Verified buyer · Lower back plaster · Nov 12, 2026
@@ -809,7 +826,7 @@ Mono: SMALL BATCHES FROM GUIZHOU · 黔东南
 ## 19 · FAQ
 
 H2: **Before you buy: *the honest answers***
-Image alt: Models at home in the evening: a woman presses a Norolax plaster onto her husband's lower back [labelled Models]
+Image alt: Models at home in the evening: a man lies face down on the bed, a Norolax plaster just pressed onto his lower back, his wife's hand on his shoulder [labelled Models]
 Caption: Yes, you can sleep in it.
 **Q: Isn't this just another patch?**
 A: No. A drugstore patch is usually a thin film with one or two actives, often small, and many are made to come off within the day. This is a gāoyào (膏药 ), the Chinese herbal plaster: a thick layer of eleven botanicals on indigo flower cloth, 17 × 25 cm, worn up to 24 hours right on the spot that aches. Hold one in your hand and you feel the difference.

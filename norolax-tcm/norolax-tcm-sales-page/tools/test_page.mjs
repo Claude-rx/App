@@ -255,7 +255,7 @@ test('founder: step 6 is the problem and the root problem; step 8 ends with who 
     assert.equal(ph.length, 1, 'the founder card shows him at home with the plaster');
     assert.equal(ph[0].tag, 'Dramatization · Model');
     assert.match(ph[0].alt, /^Dramatization with a model: /);
-    assert.match(ph[0].alt, /a wide indigo cloud with scalloped edges/, 'the plaster in its real shape: say so');
+    assert.match(ph[0].alt, /wide and rounded, with a dome at the top and bottom and a lobe at each end/, 'the plaster in its real shape: say so');
     assert.ok(ph[0].ok, 'the founder photo did not load');
     if (signed) assert.ok(info.empty, 'no photo set: the placeholder card must show (the portrait is never generated)');
     else {
@@ -310,7 +310,7 @@ test('doctor: the doctor in step 8 is a sample behind toggles.doctor; the live p
     assert.match(x.src, /^assets\/web\/photo\/sample-dr-hold-\d+\.webp$/, `not a stamped sample: ${x.src}`);
     assert.equal(x.tag, 'Sample photo · replace', `a sample without its tag: ${x.src}`);
     assert.match(x.alt, /^Sample photo, an AI stand-in for the real doctor: /, `a sample whose alt does not say so: ${x.src}`);
-    assert.match(x.alt, /a wide indigo cloud with scalloped edges/, 'the plaster in its real shape: say so');
+    assert.match(x.alt, /wide and rounded, with a dome at the top and bottom and a lobe at each end/, 'the plaster in its real shape: say so');
     assert.ok(x.ok, `a sample did not load: ${x.src}`);
   }
   for (const k of DR_SHOWN) assert.ok(info.text.includes(CFG.doctor[k]), `placeholder ${k} does not show in the preview`);
@@ -797,7 +797,7 @@ for (const [w, h] of [[390, 844], [1440, 900]]) {
 // ================================================================= GALLERY
 const SLIDES = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets', 'photo', 'slides.json'), 'utf8')).slides;
 // the live gallery, in order: in action, the six story slides (not the SAMPLE reviews slide), then the photos
-const GAL_LIVE = ['nx-use-peel', 'sl-product', 'sl-benefits', 'sl-history', 'sl-story', 'sl-compare', 'sl-offer', 'nx-still-duo', 'nx-macro-layer', 'nx-model-neck', 'nx-model-knee', 'nx-model-nurse', 'nx-model-couple'];
+const GAL_LIVE = ['nx-use-peel', 'sl-product', 'sl-benefits', 'sl-history', 'sl-story', 'sl-compare', 'sl-offer', 'nx-still-duo', 'nx-macro-layer', 'nx-model-neck', 'nx-model-nurse', 'nx-model-couple'];
 const galState = p => p.evaluate(() => {
   const m = document.querySelector('.gal__main');
   return { src: document.querySelector('#gal-img').getAttribute('src'), alt: document.querySelector('#gal-img').alt,

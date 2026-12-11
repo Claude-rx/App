@@ -5,6 +5,101 @@ two patch styles × 1, 2 or 3 book boxes of 10). Method: the Seven Sweeps (clari
 specificity, emotion, zero risk), then an expert panel. Rules kept: no new claims, no em or en dashes, compliance per
 docs/08, the voice of docs/04.
 
+## v10, problem to root solution, the story page, offer v4, proof in three places, one small SAMPLE badge (11 Dec 2026)
+
+**What Zed asked** (in order): "Why we have this? … I think no need to have it" (the story index under step 6); "for
+this section where we talk about the root problem, we must have images, we must have animations… GIF, videos, not too
+much text. In the whole page, we need to have more images, big titles, bullet points… people they don't read, and make
+the copywriting more persuasive"; "more images with the Chinese traditional medicine style"; "add a prelander as an
+advertorial, focusing on the whole story… and then the story page take to the sales page. And the sales page can be
+directly problem, root problem, solution, root solution… the transition from the traditional way to the new plaster…
+with the doctor authority, reviews"; "always use our 100% product with the exact shape… super realistic"; before and
+after "very small, so no need the text, just show before and after… quick bullet point"; "Buy one, get one free… buy
+3, get 2 free… buy 5, get 3 free… show them in images the quantity… and which one is free… the second offer, a gift
+like an ebook; the last offer, an ebook plus the mystery gift"; reviews "in different parts of the page… after the
+introduction of the product, also after the authority figure… at least 3 times… testimonial, video reviews, and the
+real Amazon or Trustpilot style"; "used by hundreds of doctors in USA… different doctor images… super realistic. Put a
+sample on that… just put a small title… a small element with sample on it. For all the disclaimers, use the same thing."
+
+**What changed.**
+- **The story page (new, docs/16).** The whole journey, Act 0 to home, is now an advertorial: `site/story.html`
+  (Shopify: a page with the template `page.tcm-story`), told in the founder's voice in the third person (the doctor
+  version is a SAMPLE), every button to the sales page. Ads land there; the sales page starts at the problem.
+- **Step 6 is the problem and the root problem only.** The story index is gone (and with it the nine acts on this
+  page). Act 0, the ache, word for word; Act 1, why it keeps coming back: **the circle is a loop of four drawings**
+  (tight, stiff, guarded, stuck) that plays while on screen, the step in the list lighting with its picture; a tap on
+  a step shows its picture; no autoplay with reduced motion. The lede now says where, then hands over to the four
+  moments: "It lives in one place: **the deep muscles of your lower back.** Then it starts making your decisions for
+  you." (the sentence on sitting, lifting and standing is the circle's first step).
+- **Step 7, the old saying as pictures (Illustration):** the same mountain stream blocked (不通) and flowing (通), and
+  a classical channel chart; 通则不痛, 痛则不通. The lede is one line and three points: "Qi and blood move along
+  channels (经络). Several run down your back." · "Moving freely: nothing hurts." · "Stopped: the ache settles in one spot."
+- **Step 8, solution to root solution, then authority, then proof:**
+  - 8a, the plaster in three points: "Eleven botanicals in one thick herbal layer on soft indigo cloth." · "Right where
+    it aches, worn for up to 24 hours." · "Nothing to swallow. Nothing to plug in."
+  - **8a+, testimonials (SAMPLE):** three cards, photo, five stars, a one-line quote, three short points, name, age
+    and city, "Verified buyer". Swipe row on phones.
+  - 8b, the eleven botanicals; how the eleven are gathered (three that cannot be hurried).
+  - **8d, from the mountain to your back (new):** how a gāoyào was always made, in three pictures (gathered, weighed,
+    cooked into a black paste over a fire), then "Now · ready to wear". Then the history.
+  - 8c, why the outside way works; 8e, who brought it home (the founder live, the doctor as SAMPLE).
+  - **8e+, the doctors wall (SAMPLE):** "Used by [N] doctors in the USA.", eight doctors (MD, DO, DC, DPT), each with
+    name, specialty and city in brackets. Never "approved", "endorsed" or "certified".
+  - **8e++, video reviews (SAMPLE):** three vertical clips (5 s, muted, looped), play while on screen, pause when they
+    leave or on a tap; never by themselves with reduced motion. Moved here from step 18.
+- **Step 11, big pairs, no words on the pictures:** six before/after pairs, three bullets under each (what hurt, the
+  plaster, the change). On phones one big frame flips Before / After. Models, labelled; not customer results.
+- **Step 12:** the paperwork keeps one small SAMPLE badge per document (the rotated sash and the second tag are gone).
+- **Step 13, next Tuesday as four points:** "The drive without counting exits." · "A grandchild on your hip." · "Dinner
+  to the last bite." · "A night that runs all the way to morning, not to 2:30." Then "You, back to being you."
+- **Step 15, the promise in three steps:** 1 · Wear it, through real days and real nights; 2 · Not helping? Write to us
+  within {guarantee_days} days; 3 · Your money back, a full refund. The terms line in small type. Same promise, same
+  words, terms still to confirm.
+- **Offer v4 (steps 5, 16, sticky bar, carousel slide):** Buy 1 Get 1 (2 boxes, $39), **Buy 3 Get 2 (5 boxes, $117,
+  recommended, default)**, Buy 5 Get 3 (8 boxes, $195); each card shows its boxes with the free ones marked
+  (`nx-pack-2`, `nx-pack-5`, `nx-pack-8`). **The gift ladder:** a meter that fills as the pack grows: the ebook with 5
+  boxes, the ebook and the Mystery gift with 8 (behind `welcome_kit`, off until both gifts exist). No "worth" value
+  until Norolax sells each gift at that price.
+- **Step 18:** customer photos (SAMPLE, four) between the summary and the filters; the video slots moved to 8e++.
+- **Bigger titles everywhere:** section titles 38 px on phones (was 36), 52 / 60 / 66 px at 768 / 1024 / 1280 (was
+  48 / 56 / 60). Long ledes cut into bold-led points (`.keys`).
+- **One small SAMPLE badge, everywhere.** In the pixels: `tools/stamp_sample.py` now burns one small pill (deep indigo,
+  gold rule, SAMPLE) in the bottom right corner; every stand-in was re-stamped from its raw (no more diagonal
+  watermark or band). On the page: the review stamp, the photo tag, the document stamp and the gallery tag share the
+  same look (deep indigo, dashed gold, small capitals, upright). A test holds them to it. The SAMPLE reviews slide of
+  the gallery carries the same badge (its corner sash is gone; `npm run slides`).
+- **SAMPLE styles load only where samples show:** `site/samples.css` (prototype review builds) and
+  `assets/tcm-preview.css` (the unpublished preview theme only), so the live page carries none of their weight.
+- **The photos, realistic and in the real shape (Zed: "always use our 100% product with the exact shape every time…
+  make sure the images are super realistic").** Every photo was audited against the real plaster: 34 were remade.
+  Where the plaster shows, it is the real cut-out of the product composited at its real size with matched light, grain
+  and a contact shadow (16 photos), or re-rendered from the real product photos (6). The shape in words, in every alt
+  text: wide and rounded, with a dome at the top and bottom and a lobe at each end (25 × 17 cm). Fixed along the way:
+  the couple (she now presses it onto his back), the bedside (he lies face down, it is just on), the doctor applying it
+  (now seated beside the patient), the review box photo (one closed box, one open, two plasters), the gift pouch
+  (closed, one real plaster beside it); the five before/after pairs share one room and its props, before and after.
+  Every SAMPLE photo is re-stamped with the small badge. The knee photo is off the page (step 14 and the gallery): the
+  leg looked wrong; step 14 now shows one photo per shape. All alt texts follow the new pictures.
+
+**What was not done, and why.**
+- **The plaster on the afters.** None of the five before/after afters shows the plaster: every version that showed it
+  was refused by the image model. It is under the clothes or the duvet; the alt texts no longer say it shows.
+- **Pixel-perfect shapes everywhere.** Six re-rendered photos (peel, back, nurse, cafe, kitchen and the two shapes on rice
+  paper) are close to the real shape, not the cut-out itself; a few composites have small fill smudges
+  (BUILD.md lists them). Real photography of the real plaster replaces them all (docs/06 shot list).
+- **A filmed or AI video for the root problem.** The loop of four drawings does the job of the GIF; the AI clips made
+  for Act 1 were lost before they could be checked. A real video can replace the loop later without layout changes.
+- **"Approved by hundreds of doctors."** Never "approved" (docs/08). The wall says "Used by [N] doctors in the USA",
+  and [N] stays in brackets until it is a real, countable number of named, licensed people who agreed in writing.
+  Note: the wall counts chiropractors (DC) and physical therapists (DPT); the real copy should say "doctors,
+  chiropractors and physical therapists", or count licensed physicians only.
+- **Real names for the platforms.** The review wall is "Amazon or Trustpilot style" in layout only: no logo, colour or
+  name of either (never impersonate another brand).
+- **Lower price per plaster on bigger packs.** At these prices one plaster costs $1.95 (2 boxes), $2.34 (5) and $2.44
+  (8): the bigger packs cost more per plaster. The page never claims otherwise; Zed to decide (BUILD.md, question b).
+- **Any SAMPLE on the live store.** Testimonials, doctors, videos and customer photos show on review builds and the
+  unpublished preview theme only, stamped SAMPLE, until real ones exist (docs/15).
+
 ## v9, the whole story in step 6, in nine acts (10 Dec 2026)
 
 **What Zed asked** (in order): "the whole story from Act 0 to the final act must be explained not as a small part,
@@ -47,8 +142,8 @@ the whole story."
 - **The doctor** has eleven photos (new: `roots`, the family kitchen; `home`), in story order; the theme editor's
   pickers are numbered 1 to 11 with the crop each needs; the Shopify settings moved from `tcm-08` to `tcm-06`; docs/14
   A2, A3 and A5 rewritten act by act.
-- **The real shape, every time.** Every photo that shows the plaster shows its real shape: a wide indigo cloud with
-  scalloped edges and a rounded lobe at each end. Re-made: `nx-use-peel`, `fd-home`, `fd-handover`, `sample-dr-hold`,
+- **The real shape, every time.** Every photo that shows the plaster shows its real shape: wide and rounded, with a
+  dome at the top and bottom and a round lobe at each end. Re-made: `nx-use-peel`, `fd-home`, `fd-handover`, `sample-dr-hold`,
   `sample-dr-herbs`, `sample-dr-apply`, `sample-rv-3`, `sample-rv-5`; new: `st-then-now`, `sample-dr-home`. New photos
   without the plaster: `st-flight`, `st-gather`, `sample-dr-roots`.
 

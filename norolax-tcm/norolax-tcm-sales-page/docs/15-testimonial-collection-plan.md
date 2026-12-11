@@ -2,7 +2,7 @@
 
 Zed, 10 Dec 2026: "We need more people testimonials showing how this patch changed their lives. We need more social proof."
 
-The page now has the **places** for that proof, built and tested: the review wall and three video slots in step 18, and the real before/after stories slot in step 11. On the store's live theme they stay empty or hidden until the proof is real. They show as SAMPLE only in the review build and on the unpublished preview theme. This document covers **how to fill them with real buyers**, legally, within 60 days of the first orders.
+The page now has the **places** for that proof, built and tested. Since v10 (11 Dec 2026, Zed: "the reviews in different parts of the page… at least 3 times… testimonial, video reviews, and the real Amazon or Trustpilot style") they come three times, each in a different format: **three testimonials right after the plaster** (step 8a+, `#voices`), **three video reviews right after the doctor and the doctors wall** (step 8e++, `#videos`), and **the review wall with customer photos** (step 18). The real before/after stories slot is in step 11. On the store's live theme they stay empty or hidden until the proof is real. They show as SAMPLE only in the review build and on the unpublished preview theme. This document covers **how to fill them with real buyers**, legally, within 60 days of the first orders.
 
 What we never do, whatever the deadline:
 
@@ -35,9 +35,26 @@ What we never do, whatever the deadline:
 
 4. **Target:** 30 reviews with a photo before the wall goes live; it opens at 10. Each photo is the buyer's own. The plaster on their back with no face is fine and is what most will send.
 
-## 2. Video testimonials (step 18, three slots)
+### 1b. Testimonials after the plaster (step 8a+, three cards, v10)
 
-The slots show the layout: a 4:5 frame, the buyer's first name and last initial, their age and city, "Verified buyer · filmed with written consent", and which patch. Every slot is [bracketed] until a real video exists.
+The three cards are the strongest reviews **with a photo**, chosen from the wall by a fixed rule so nobody is picked
+for being glowing: the most helpful-voted review with a photo for each of the three most common situations (gardening
+or housework, a physical job, long shifts on your feet). Each card: the buyer's photo, their star rating as given, one
+line of their own words, three short points taken from their review (their words, trimmed, never added to), first
+name and last initial, age and city, "Verified buyer". A written release covers the photo and the quote; a 3-star
+review with a good photo is as eligible as a 5-star one. The same incentive disclosure applies (section 4).
+
+### 1c. Customer photos (step 18, the strip above the filters, v10)
+
+Four photos from verified reviews, the newest first, straight from the review app (its photo gallery block). Never a
+stock or AI photo; a photo without consent for the page stays inside the app's widget only.
+
+## 2. Video testimonials (step 8e++, three slots, after the doctor; v10)
+
+Since v10 the slots sit right after the doctor and the doctors wall, not in step 18. On the page each clip is vertical
+(9:16), muted and looped, plays while on screen and pauses when it leaves or on a tap; never by itself with reduced
+motion. Keep each clip short (5 to 15 seconds on the page, the full video one tap away), H.264, under 600 KB for the
+page loop. The slots show the layout: a 9:16 frame, the buyer's first name and last initial, their age and city, "Verified buyer · filmed with written consent", and which patch. Every slot is [bracketed] until a real video exists.
 
 1. **Who:** any verified buyer who has worn it for at least 14 nights. Invite every reviewer, at every rating; nobody is picked for being glowing.
 2. **What we offer:** default, one free Buy-3 box set ($117 value) for a usable video. It is the same whatever they say. It is disclosed on screen and under the video: "Received free product for this video."
@@ -47,7 +64,7 @@ The slots show the layout: a 4:5 frame, the buyer's first name and last initial,
    3. a normal day with the plaster on, and how they wear it.
 4. **Written release before we use a second of it** (the template is in section 6). It covers their name, face, voice and words; web, email and paid ads; two years; and the right to withdraw for future use.
 5. **Edit rules:** we may trim length. We never re-order sentences to change their meaning. We never add music that implies a claim, and we never add on-screen text they did not say. We keep the raw file.
-6. **On the page:** the three slots are a layout. When the first three real videos are in hand with signed releases, we add real-only video settings to step 18 (video picker, name, age, city, patch). That is about an hour of work. It uses the same guard as the paperwork: the slot shows on the live store only when every field is filled in without brackets. Until then, the review app's own video reviews show inside its widget.
+6. **On the page:** the three slots are a layout. When the first three real videos are in hand with signed releases, we add real-only video settings to step 8 (video picker, name, age, city, patch). That is about an hour of work. It uses the same guard as the paperwork: the slot shows on the live store only when every field is filled in without brackets. Until then, the review app's own video reviews show inside its widget.
 
 ## 3. Real before/after stories (step 11)
 
@@ -73,7 +90,7 @@ The FTC no longer accepts "results not typical" as a defence: if a story is bett
 ## 5. What the page shows meanwhile
 
 - **Live store:** step 18 hidden; step 11 shows the model scenes with their caption; step 12 shows only real proof.
-- **Unpublished preview theme** (`theme.role` unpublished, "Preview theme only: show the SAMPLE parts" ticked): the SAMPLE review cards, the three video slots, the stamped paperwork, the SAMPLE doctor in step 6 (eleven photos across the acts, v9) and in frame 2 of the gallery. Publishing the theme switches all of them off by itself.
+- **Unpublished preview theme** (`theme.role` unpublished, "Preview theme only: show the SAMPLE parts" ticked): the three SAMPLE testimonials (8a+), the doctors wall and the three SAMPLE video reviews (8e+, 8e++), the SAMPLE review cards and customer photos (18), the stamped paperwork, the SAMPLE doctor in step 6 (eleven photos across the acts, v9) and in frame 2 of the gallery. Publishing the theme switches all of them off by itself.
 
 ## 6. Release template (short form, to adapt with a lawyer)
 

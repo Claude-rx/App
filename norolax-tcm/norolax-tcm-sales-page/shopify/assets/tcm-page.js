@@ -512,7 +512,7 @@
         b.addEventListener('click', function () {
           if (!dv) buildViewer();
           dvFrom = b;
-          var doc = b.closest('.doc'), im = $('img', b), tag = $('.ph__tag', b);
+          var doc = b.closest('.doc'), im = $('img', b), tag = $('.ph__tag', b) || (doc && $('.doc__stamp', doc));
           dvImg.src = b.getAttribute('data-src') || (im && (im.currentSrc || im.src)) || '';
           dvImg.alt = im ? im.alt : '';
           dvTag.textContent = tag ? tag.textContent : '';
