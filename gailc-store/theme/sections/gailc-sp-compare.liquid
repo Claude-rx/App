@@ -17,7 +17,7 @@
       endif
     -%}
     {%- if section.blocks.size > 0 -%}
-    <div class="g-compare-wrap g-sp__table" tabindex="0" role="region" aria-label="{{ s.heading | escape }}">
+    <div class="g-compare-wrap g-sp__table" tabindex="0" role="group" aria-label="Comparison table: {{ s.heading | escape }}">
       <table class="g-compare">
         <thead><tr><th scope="col"><span class="g-sr">What matters</span></th><th scope="col" class="is-us">{{ s.us | escape }}</th>
           {%- if cols contains '1' -%}<th scope="col">{{ s.col1 | escape }}</th>{%- endif -%}

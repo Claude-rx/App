@@ -185,7 +185,7 @@
           {%- for shot in detail.gallery limit: 6 -%}
             <li>
               <figure class="g-media">
-                <div class="g-media__frame" style="--g-media-ratio: 1 / 1"><img src="{{ shot.u | split: '?' | first }}?width=720" alt="{{ shot.c | escape }}" width="720" height="720" loading="lazy"></div>
+                <div class="g-media__frame" style="--g-media-ratio: 1 / 1"><img src="{{ shot.u | split: '?' | first }}?width=720" alt="" width="720" height="720" loading="lazy"></div>
                 <figcaption class="g-media__cap">{{ shot.c | escape }}</figcaption>
               </figure>
             </li>

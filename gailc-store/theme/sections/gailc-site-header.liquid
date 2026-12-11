@@ -39,7 +39,7 @@
   assign hero = all_products['gailc-dog-odor-spray']
 -%}
 {%- if section.settings.announce != blank or request.design_mode -%}
-  <div class="g-announce{% if section.settings.announce_ink %} g-announce--ink{% endif %}">
+  <div class="g-announce{% if section.settings.announce_ink %} g-announce--ink{% endif %}" role="region" aria-label="Announcement">
     {%- render 'gailc-icon', name: section.settings.announce_icon, class: 'g-icon--sm' -%}
     <span>
       {%- if section.settings.announce_link != blank -%}<a href="{{ section.settings.announce_link }}">{{ section.settings.announce | escape }}</a>{%- else -%}{{ section.settings.announce | escape }}{%- endif -%}

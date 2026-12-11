@@ -1,0 +1,68 @@
+{
+  "390": [
+    {
+      "id": "image-redundant-alt",
+      "impact": "minor",
+      "help": "Alternative text of images should not be repeated as text",
+      "nodes": 2,
+      "sample": [
+        {
+          "target": "img[alt=\"Single pocket pack\"]",
+          "html": "<img src=\"https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-pdp-14-1.jpg?width=720\" alt=\"Single pocket pack\" width=\"720\" height=\"720\" loading=\"lazy\">",
+          "summary": "Fix all of the following: |   Element contains <img> element with alt text that duplicates existing text"
+        },
+        {
+          "target": "img[alt=\"Glove-shaped wipe\"]",
+          "html": "<img src=\"https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-pdp-14-2.jpg?width=720\" alt=\"Glove-shaped wipe\" width=\"720\" height=\"720\" loading=\"lazy\">",
+          "summary": "Fix all of the following: |   Element contains <img> element with alt text that duplicates existing text"
+        }
+      ]
+    },
+    {
+      "id": "region",
+      "impact": "moderate",
+      "help": "All page content should be contained by landmarks",
+      "nodes": 1,
+      "sample": [
+        {
+          "target": ".g-announce > span",
+          "html": "<span>The baby-grade standard for pets</span>",
+          "summary": "Fix any of the following: |   Some page content is not contained by landmarks"
+        }
+      ]
+    }
+  ],
+  "1440": [
+    {
+      "id": "image-redundant-alt",
+      "impact": "minor",
+      "help": "Alternative text of images should not be repeated as text",
+      "nodes": 2,
+      "sample": [
+        {
+          "target": "img[alt=\"Single pocket pack\"]",
+          "html": "<img src=\"https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-pdp-14-1.jpg?width=720\" alt=\"Single pocket pack\" width=\"720\" height=\"720\" loading=\"lazy\">",
+          "summary": "Fix all of the following: |   Element contains <img> element with alt text that duplicates existing text"
+        },
+        {
+          "target": "img[alt=\"Glove-shaped wipe\"]",
+          "html": "<img src=\"https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-pdp-14-2.jpg?width=720\" alt=\"Glove-shaped wipe\" width=\"720\" height=\"720\" loading=\"lazy\">",
+          "summary": "Fix all of the following: |   Element contains <img> element with alt text that duplicates existing text"
+        }
+      ]
+    },
+    {
+      "id": "region",
+      "impact": "moderate",
+      "help": "All page content should be contained by landmarks",
+      "nodes": 1,
+      "sample": [
+        {
+          "target": ".g-announce > span",
+          "html": "<span>The baby-grade standard for pets</span>",
+          "summary": "Fix any of the following: |   Some page content is not contained by landmarks"
+        }
+      ]
+    }
+  ]
+}

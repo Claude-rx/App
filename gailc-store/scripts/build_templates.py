@@ -66,7 +66,7 @@ write('index.json', template([
         'dramatization': True, 'ratio': '1 / 1', 'surface': 'soft',
     }, None),
     ('trust', 'gailc-trust', {}, [
-        ('item', {'icon': 'flask', 'text': 'Independent lab test on file'}),
+        ('item', {'icon': 'flask', 'text': 'Independent lab test, report number shown'}),
         ('item', {'icon': 'refill', 'text': 'Refills for the sprayer'}),
         ('item', {'icon': 'lock', 'text': 'Secure checkout'}),
         ('item', {'icon': 'mail', 'text': 'Help by email'}),
@@ -111,7 +111,7 @@ write('index.json', template([
     ('guarantee', 'gailc-guarantee-band', {'surface': 'card'}, None),
     ('faq', 'gailc-faq', {'eyebrow': 'Good to know', 'heading': 'Questions, answered', 'schema': True, 'surface': 'page'}, [
         ('qa', {'q': 'What does GAILC make?', 'a': '<p>Everyday care for dogs and cats: odor care for the home, oral care, grooming, litter and treats. The Dog Odor Sprayer is where most homes start.</p>'}),
-        ('qa', {'q': 'What did the lab test measure?', 'a': LAB_Q}),
+        ('qa', {'q': 'What did the lab test measure?', 'a': LAB_Q, 'todo': 'English copy of report 2024ZD01151R01 on file (A8)'}),
         ('qa', {'q': 'Can I spray the odor sprayer on my pet?', 'a': '<p>No. Mist surfaces, not pets. Keep pets away until the area is dry.</p>'}),
         ('qa', {'q': 'Where do the reviews come from?', 'a': REVIEW_Q}),
         ('qa', {'q': 'How do I get help with an order?', 'a': '<p>Email support@gailcpet.com with your order number and we will look it up.</p>'}),
@@ -198,7 +198,7 @@ write('page.help.json', template([
     ('use', 'gailc-faq', {'eyebrow': 'Using the products', 'heading': 'Odor sprayer', 'schema': True, 'surface': 'card'}, [
         ('qa', {'q': 'How do I use the odor sprayer?', 'a': '<p>Mist the surface where the smell sits and let it dry. Start with a light mist and add more if needed.</p>'}),
         ('qa', {'q': 'Can I spray it on my pet?', 'a': '<p>No. Mist surfaces, not pets. Keep pets away until the area is dry.</p>'}),
-        ('qa', {'q': 'What did the lab test measure?', 'a': LAB_Q}),
+        ('qa', {'q': 'What did the lab test measure?', 'a': LAB_Q, 'todo': 'English copy of report 2024ZD01151R01 on file (A8)'}),
         ('qa', {'q': 'Where do the reviews on this site come from?', 'a': REVIEW_Q}),
     ]),
     ('contact', 'gailc-rich', {'heading': 'Still stuck?', 'lead': 'Send us a message with your order number. A person reads every email.',

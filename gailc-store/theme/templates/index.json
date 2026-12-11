@@ -29,7 +29,7 @@
           "type": "item",
           "settings": {
             "icon": "flask",
-            "text": "Independent lab test on file"
+            "text": "Independent lab test, report number shown"
           }
         },
         "item-2": {
@@ -286,7 +286,8 @@
           "type": "qa",
           "settings": {
             "q": "What did the lab test measure?",
-            "a": "<p>An independent lab measured ammonia in a sealed gas sample. It went from 1.53 mg/m³ to 0.09 mg/m³ after 24 hours, which is 94% less. The report number is 2024ZD01151R01. The test did not measure odor on a floor or fabric at home.</p>"
+            "a": "<p>An independent lab measured ammonia in a sealed gas sample. It went from 1.53 mg/m³ to 0.09 mg/m³ after 24 hours, which is 94% less. The report number is 2024ZD01151R01. The test did not measure odor on a floor or fabric at home.</p>",
+            "todo": "English copy of report 2024ZD01151R01 on file (A8)"
           }
         },
         "qa-3": {

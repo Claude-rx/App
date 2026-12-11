@@ -1,6 +1,6 @@
 # Launch to-do
 
-Everything that is still a placeholder, grouped by who can close it. Updated 11 Dec 2026 (Checkpoint 1).
+Everything that is still a placeholder, grouped by who can close it. Updated 11 Dec 2026 (Checkpoint 2).
 Placeholders show in yellow on the theme preview and are hidden automatically on a published theme.
 
 ## Zed
@@ -22,6 +22,9 @@ Placeholders show in yellow on the theme preview and are hidden automatically on
 | Z-13 | Checkout logo: approve uploading it in checkout settings. This changes the live checkout (D-24) | Checkout branding |
 | Z-14 | Approve publishing the 10 collections and the About, Help and Reviews pages to the Online Store when v2 is ready | Navigation, SEO |
 | Z-15 | Gate 3: remove the Chamomile variants; merge the 8 dental-water listings (proposal follows) | Catalogue |
+| Z-16 | **Nothing can be bought today.** Every variant is priced 0.00, and a test add-to-cart was refused with "already sold out". The only active market is the United States; the only shipping zone is Hong Kong. Needed: prices (Z-5) and a US shipping zone with real rates (Z-4) | Every order; the cart-to-checkout test |
+| Z-17 | **Was publishing `GAILC Brand v2 — 2026-12-11` on 11 Dec at 16:22 UTC intended?** It is live now with the old pages plus the new logo and favicon. To undo: publish `Shrine Pro - Cats & Dogs | Home` again in Online Store → Themes | Which theme is live |
+| Z-18 | `[CONFIRM: US delivery time and daily dispatch cut-off]` | Section 16 urgency line on every sales page |
 
 ## Ops / Supplier
 
@@ -37,6 +40,10 @@ Placeholders show in yellow on the theme preview and are hidden automatically on
 | O-8 | Original product videos from the Tmall listings (11 exist, none could be downloaded) | Hero media |
 | O-9 | English-language pack shots that match the shipped product exactly | Every product page |
 | O-10 | Confirm US import status of each formula, and that Chamomile (PHMB) will not ship | Catalogue |
+| O-11 | Dog Dental Water: `[CONFIRM: minimum age for puppies and any dogs that should not use it]` | Sections 14 and 19 |
+| O-12 | Dog Dental Water: `[CONFIRM: how long a mixed bowl can stand]` and `[CONFIRM: mL per pump]` (to state how many bowls a bottle makes) | Sections 14 and 16 |
+| O-13 | Dog Dental Water: `[CONFIRM: batch size or restock lead time]`, if supply is limited in practice | Section 17 |
+| O-14 | Product list export from the Tmall and 1688 shops, or the Mac folder `Gailc Products`. Both links are behind a login wall | `docs/PRODUCTS.md`, every sales page |
 
 ## Legal
 
@@ -49,6 +56,7 @@ Placeholders show in yellow on the theme preview and are hidden automatically on
 | L-5 | `[LEGAL CHECK]` Structure/function wording and the disclaimer for dental water, probiotic, oral spray, ear cleaner and treats | Part 7 pages |
 | L-6 | No vet agreements exist. The three named vets and their 17 photos come off every page unless a signed agreement arrives | Part 8 item 5 |
 | L-7 | Policies: returns, shipping, subscription terms must match what checkout does | Footer, sections 15 and 19 |
+| L-8 | Dog Dental Water: `[PROOF NEEDED: supplier or lab test of the effect on breath odor]`. Until then the page states no result of its own; fresh-breath statements appear only inside buyer reviews | Sections 8 and 12 |
 
 ## Creative
 
@@ -62,7 +70,15 @@ Placeholders show in yellow on the theme preview and are hidden automatically on
 | C-6 | Any AI-generated person or scene must carry the label "Dramatization" | All pages |
 | C-7 | Hero image or GIF per product, 4:5 or 1:1, product in use | Section 1 of every page |
 | C-8 | Diagram briefs for problem and solution mechanisms (delivered with each copy deck) | Sections 7 and 8 |
+| C-9 | Clean English pack shots for the first photo of: Folding Litter Box, Pet Toothpaste and Brush Set, Pet Toothbrush, Dog Pee Pads. Today the first photo is a supplier infographic with text baked in | Product cards, product pages |
+| C-10 | Dog Dental Water: higher-resolution label art (ingredient panel 790 px wide, pump guide 710 px wide) | Sections 8 and 14 |
+| C-11 | Dog Dental Water: real owner photos or a real before and after, if a result is to be shown in section 11. Today the section is a written routine comparison | Section 11 |
+| C-12 | Replace the three "Dramatization" images with real GAILC photography when it exists (home hero; dental water problem and outcome) | Home, section 6, section 13 |
 
 ## Markers on the style guide today (15)
 
 Compact lockup · stacked lockup · guarantee terms × 4 · price × 2 · scent panel · social URLs · sprays per refill · distance and amount · free US shipping at checkout · dog and cat tile photos · English lab report on file.
+
+## Markers on the Dog Dental Water sales page today (18 in the deck, 23 shown with cards and footer)
+
+Guarantee terms × 2 · price × 4 · breath-effect proof × 2 · review photos · real before and after · mixed-bowl standing time · puppy age · delivery time and mL per pump · batch or restock time · support hours · US shipping · refund policy text.

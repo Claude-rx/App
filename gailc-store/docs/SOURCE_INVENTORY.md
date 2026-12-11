@@ -33,3 +33,12 @@ The store already holds most of the sheet. The same review is stored under sever
 ## Where prompt and attachments disagree
 
 Logged with the ruling in `DECISIONS.md`: red usage (D-2), page background (D-3), radius (D-4), logo minimums (D-5), the "MADE IN CHINA" ticket tag (D-8), review count (D-12), ratings (D-13).
+
+## Supplier links sent on 11 Dec 2026
+
+| Link | Result |
+|---|---|
+| Tmall shop category page (`gailc.tmall.com/category.htm`) | Login wall and bot check. Not read. This job does not work around either |
+| 1688 shop page (`shop405y665368057.1688.com`) | Same: login wall and bot check. Not read |
+
+What is needed instead: an export or screenshots of the two product lists, or the Mac folder `Gailc Products` shared with this session (it was checked again on 11 Dec 2026 and is still not connected). The product list this job can stand behind today is `docs/PRODUCTS.md`, built from the Shopify records.

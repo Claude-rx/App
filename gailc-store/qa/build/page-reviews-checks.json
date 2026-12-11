@@ -1,34 +1,54 @@
 {
   "390": {
-    "height": 844,
+    "height": 17140,
     "hscroll": false,
     "scrollWidth": 390,
     "broken": [],
     "liquidError": false,
     "nan": false,
     "zero": false,
-    "fonts": [],
-    "overflowing": [],
+    "fonts": [
+      "Noto Sans SC 900",
+      "Noto Sans SC 300",
+      "Noto Sans 400",
+      "Noto Sans 500",
+      "Noto Sans 700",
+      "Noto Sans Fallback normal"
+    ],
+    "overflowing": [
+      "g-chip"
+    ],
     "h1": 1,
-    "jsErrors": [
-      "Error: HTTP error! status: 422",
-      "Error: HTTP error! status: 422"
-    ]
+    "theme": 187774828621,
+    "title": "Contact | GAILC",
+    "todos": 1,
+    "sp": "",
+    "jsErrors": []
   },
   "1440": {
-    "height": 900,
+    "height": 6965,
     "hscroll": false,
     "scrollWidth": 1440,
     "broken": [],
     "liquidError": false,
     "nan": false,
     "zero": false,
-    "fonts": [],
-    "overflowing": [],
+    "fonts": [
+      "Noto Sans SC 900",
+      "Noto Sans SC 300",
+      "Noto Sans 400",
+      "Noto Sans 500",
+      "Noto Sans 700",
+      "Noto Sans Fallback normal"
+    ],
+    "overflowing": [
+      "g-chip"
+    ],
     "h1": 1,
-    "jsErrors": [
-      "Error: HTTP error! status: 422",
-      "Error: HTTP error! status: 422"
-    ]
+    "theme": 187774828621,
+    "title": "Contact | GAILC",
+    "todos": 1,
+    "sp": "",
+    "jsErrors": []
   }
 }
