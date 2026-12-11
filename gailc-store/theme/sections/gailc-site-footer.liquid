@@ -1,0 +1,98 @@
+{%- comment -%} GAILC site footer: brand line, email sign-up, shop / company / help links, policies, real payment icons. {%- endcomment -%}
+{%- liquid
+  capture u_dogs
+    render 'gailc-links', to: 'dogs'
+  endcapture
+  capture u_cats
+    render 'gailc-links', to: 'cats'
+  endcapture
+  capture u_all
+    render 'gailc-links', to: 'all'
+  endcapture
+  capture u_about
+    render 'gailc-links', to: 'about'
+  endcapture
+  capture u_help
+    render 'gailc-links', to: 'help'
+  endcapture
+  capture u_reviews
+    render 'gailc-links', to: 'reviews'
+  endcapture
+  capture u_dogodor
+    render 'gailc-links', to: 'dog-odor'
+  endcapture
+  capture u_catodor
+    render 'gailc-links', to: 'cat-odor'
+  endcapture
+-%}
+<footer class="g-footer g-on-dark g-site-footer">
+  <div class="g-container">
+    <div class="g-footer__grid">
+      <div class="g-footer__brand g-stack g-stack--6">
+        <img src="{{ 'gailc-lockup-horizontal-white.svg' | asset_url }}" alt="GAILC, probiotic products for pets" width="220" height="44" loading="lazy">
+        <p>{{ section.settings.line | escape }}</p>
+        {%- form 'customer', class: 'g-news', id: 'g-footer-news' -%}
+          <input type="hidden" name="contact[tags]" value="newsletter">
+          <div class="g-inline-form">
+            <label class="g-sr" for="g-foot-email">Email address</label>
+            <input class="g-input" id="g-foot-email" type="email" name="contact[email]" autocomplete="email" placeholder="Email address" required>
+            <button class="g-btn g-btn--primary" type="submit">Sign up</button>
+          </div>
+          {%- if form.posted_successfully? -%}
+            <p class="g-small" role="status">Thanks. You are on the list.</p>
+          {%- elsif form.errors -%}
+            <p class="g-small" role="alert">Enter a full email address, like name@example.com.</p>
+          {%- else -%}
+            <p class="g-legal">{{ section.settings.news_note | escape }}</p>
+          {%- endif -%}
+        {%- endform -%}
+      </div>
+      <nav aria-label="Shop">
+        <p class="g-footer__title">Shop</p>
+        <ul class="g-footer__links">
+          <li><a href="{{ u_dogs }}">Shop dogs</a></li>
+          <li><a href="{{ u_cats }}">Shop cats</a></li>
+          <li><a href="{{ u_all }}">Shop all</a></li>
+          <li><a href="{{ u_dogodor }}">Dog Odor Sprayer</a></li>
+          <li><a href="{{ u_catodor }}">Cat Odor Sprayer</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="GAILC">
+        <p class="g-footer__title">GAILC</p>
+        <ul class="g-footer__links">
+          <li><a href="{{ u_about }}">Our story</a></li>
+          <li><a href="{{ u_reviews }}">Customer reviews</a></li>
+          <li><a href="{{ routes.search_url }}">Search</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Help">
+        <p class="g-footer__title">Help</p>
+        <ul class="g-footer__links">
+          <li><a href="{{ u_help }}">Care and order help</a></li>
+          {%- if shop.shipping_policy -%}<li><a href="{{ shop.shipping_policy.url }}">Shipping</a></li>{%- endif -%}
+          {%- if shop.refund_policy -%}<li><a href="{{ shop.refund_policy.url }}">Returns and refunds</a></li>{%- endif -%}
+          <li><a href="/pages/contact">Contact</a></li>
+          <li><a href="mailto:support@gailcpet.com">support@gailcpet.com</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="g-footer__base">
+      <p>Copyright © {{ 'now' | date: '%Y' }} GAILC. All rights reserved.
+        {%- if shop.privacy_policy %} <a class="g-link" href="{{ shop.privacy_policy.url }}">Privacy</a> ·{% endif -%}
+        {%- if shop.terms_of_service %} <a class="g-link" href="{{ shop.terms_of_service.url }}">Terms</a> ·{% endif %}
+        <a class="g-link" href="/pages/data-sharing-opt-out">Your privacy choices</a></p>
+      <ul class="g-footer__pay" aria-label="Payment methods accepted">
+        {%- for type in shop.enabled_payment_types -%}<li>{{ type | payment_type_svg_tag: class: 'g-pay' }}</li>{%- endfor -%}
+      </ul>
+    </div>
+  </div>
+</footer>
+{% schema %}
+{
+  "name": "GAILC footer",
+  "settings": [
+    { "type": "text", "id": "line", "label": "Brand line", "default": "The baby-grade standard for pets." },
+    { "type": "text", "id": "news_note", "label": "Note under the email form", "default": "New products and care tips. No made-up discounts." }
+  ]
+}
+{% endschema %}

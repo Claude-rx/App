@@ -1,0 +1,32 @@
+{%- comment -%}
+  Sales-page picture. Order of preference: picked image, product photo number (1 = first), theme asset. Nothing found: an [IMAGE NEEDED] marker on preview only.
+  {% render 'gailc-sp-media', s: section.settings, product: product %}
+{%- endcomment -%}
+{%- liquid
+  assign g_img = s.image
+  if g_img == blank and s.photo > 0 and product
+    assign g_idx = s.photo | minus: 1
+    assign g_imgs = product.media | where: 'media_type', 'image'
+    assign g_img = g_imgs[g_idx].preview_image
+  endif
+  assign g_ratio = s.ratio | default: '1 / 1'
+  if g_ratio == 'auto'
+    assign g_ratio = '1 / 1'
+    if g_img != blank
+      assign g_ratio = g_img.aspect_ratio
+    endif
+  endif
+-%}
+{%- if g_img != blank or s.asset != blank -%}
+  <figure class="g-media g-sp__media">
+    <div class="g-media__frame" style="--g-media-ratio: {{ g_ratio }}">
+      {%- render 'gailc-img', image: g_img, asset: s.asset, alt: s.alt, sizes: '(min-width: 990px) 46vw, 100vw' -%}
+      {%- if s.dramatization -%}<span class="g-media__flag g-badge g-badge--ink">Dramatization</span>{%- endif -%}
+    </div>
+    {%- if s.caption != blank -%}<figcaption class="g-media__cap">{{ s.caption | escape }}</figcaption>{%- endif -%}
+  </figure>
+{%- elsif s.image_todo != blank -%}
+  {%- if theme.role != 'main' or request.design_mode -%}
+    <div class="g-sp__media g-sp__media--todo">{% render 'gailc-todo', kind: 'IMAGE NEEDED', text: s.image_todo %}</div>
+  {%- endif -%}
+{%- endif -%}

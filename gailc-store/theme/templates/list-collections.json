@@ -1,0 +1,17 @@
+{
+  "layout": "gailc",
+  "sections": {
+    "main": {
+      "type": "gailc-collections-list",
+      "settings": {}
+    },
+    "email": {
+      "type": "gailc-email",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main",
+    "email"
+  ]
+}

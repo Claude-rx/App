@@ -1,0 +1,12 @@
+{
+  "layout": "gailc",
+  "sections": {
+    "main": {
+      "type": "gailc-page",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

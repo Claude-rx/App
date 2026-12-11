@@ -1,0 +1,306 @@
+{%- comment -%} Sales page 20: customer service. Real channels only. {%- endcomment -%}
+{%- assign s = section.settings -%}
+<section class="g-section g-sp {% if s.surface == 'dark' %}g-on-dark{% else %}g-surface-{{ s.surface }}{% endif %}" data-g-sp="{{ s.sp }}" aria-labelledby="sp-{{ section.id }}">
+  <div class="g-container">
+    {%- render 'gailc-sp-head', s: s, id: section.id -%}
+    <ul class="g-sp-service" role="list">
+      {%- for block in section.blocks -%}
+        {%- assign b = block.settings -%}
+        <li class="g-sp-service__card" {{ block.shopify_attributes }}>
+          <span class="g-icon-disc">{% render 'gailc-icon', name: b.icon %}</span>
+          <div class="g-stack g-stack--2">
+            <p class="g-sp-point__title">{{ b.title | escape }}</p>
+            {%- if b.text != blank -%}<p class="g-small">{{ b.text | escape }}{% if b.todo != blank %} {% render 'gailc-todo', text: b.todo %}{% endif %}</p>{%- endif -%}
+            {%- if b.link_label != blank -%}<p><a class="g-link g-small" href="{% if b.email != blank %}mailto:{{ b.email }}{% elsif b.url != blank %}{{ b.url }}{% else %}{% render 'gailc-links', to: b.to %}{% endif %}">{{ b.link_label | escape }}</a></p>{%- endif -%}
+          </div>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "GAILC sales: service",
+  "settings": [
+    {
+      "type": "text",
+      "id": "sp",
+      "label": "Sales-page section number",
+      "default": "20"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Real people, here to help"
+    },
+    {
+      "type": "textarea",
+      "id": "lead",
+      "label": "Lead paragraph"
+    },
+    {
+      "type": "select",
+      "id": "surface",
+      "label": "Background",
+      "default": "soft",
+      "options": [
+        {
+          "value": "page",
+          "label": "Warm white"
+        },
+        {
+          "value": "soft",
+          "label": "Cream"
+        },
+        {
+          "value": "card",
+          "label": "White"
+        },
+        {
+          "value": "dark",
+          "label": "Ink"
+        }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Service card",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "default": "mail",
+          "options": [
+            {
+              "value": "check-circle",
+              "label": "Check circle"
+            },
+            {
+              "value": "shield-check",
+              "label": "Shield check"
+            },
+            {
+              "value": "flask",
+              "label": "Flask"
+            },
+            {
+              "value": "droplets",
+              "label": "Droplets"
+            },
+            {
+              "value": "droplet",
+              "label": "Droplet"
+            },
+            {
+              "value": "leaf",
+              "label": "Leaf"
+            },
+            {
+              "value": "wind",
+              "label": "Wind"
+            },
+            {
+              "value": "sun",
+              "label": "Sun"
+            },
+            {
+              "value": "home",
+              "label": "Home"
+            },
+            {
+              "value": "heart",
+              "label": "Heart"
+            },
+            {
+              "value": "smile",
+              "label": "Smile"
+            },
+            {
+              "value": "paw",
+              "label": "Paw"
+            },
+            {
+              "value": "dog",
+              "label": "Dog"
+            },
+            {
+              "value": "cat",
+              "label": "Cat"
+            },
+            {
+              "value": "bone",
+              "label": "Bone"
+            },
+            {
+              "value": "spray",
+              "label": "Spray"
+            },
+            {
+              "value": "refill",
+              "label": "Refill"
+            },
+            {
+              "value": "recycle",
+              "label": "Recycle"
+            },
+            {
+              "value": "clock",
+              "label": "Clock"
+            },
+            {
+              "value": "timer",
+              "label": "Timer"
+            },
+            {
+              "value": "calendar",
+              "label": "Calendar"
+            },
+            {
+              "value": "truck",
+              "label": "Truck"
+            },
+            {
+              "value": "returns",
+              "label": "Returns"
+            },
+            {
+              "value": "package-check",
+              "label": "Package check"
+            },
+            {
+              "value": "mail",
+              "label": "Mail"
+            },
+            {
+              "value": "chat",
+              "label": "Chat"
+            },
+            {
+              "value": "phone",
+              "label": "Phone"
+            },
+            {
+              "value": "award",
+              "label": "Award"
+            },
+            {
+              "value": "eye",
+              "label": "Eye"
+            },
+            {
+              "value": "sparkles",
+              "label": "Sparkles"
+            },
+            {
+              "value": "hand",
+              "label": "Hand"
+            },
+            {
+              "value": "ban",
+              "label": "Ban"
+            },
+            {
+              "value": "info",
+              "label": "Info"
+            },
+            {
+              "value": "alert",
+              "label": "Alert"
+            },
+            {
+              "value": "bath",
+              "label": "Bath"
+            },
+            {
+              "value": "layers",
+              "label": "Layers"
+            },
+            {
+              "value": "ruler",
+              "label": "Ruler"
+            },
+            {
+              "value": "cookie",
+              "label": "Cookie"
+            },
+            {
+              "value": "lock",
+              "label": "Lock"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Email us"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text"
+        },
+        {
+          "type": "text",
+          "id": "todo",
+          "label": "Open point (preview only)"
+        },
+        {
+          "type": "text",
+          "id": "link_label",
+          "label": "Link label"
+        },
+        {
+          "type": "text",
+          "id": "email",
+          "label": "Email address (makes a mail link)"
+        },
+        {
+          "type": "select",
+          "id": "to",
+          "label": "Or link to",
+          "default": "help",
+          "options": [
+            {
+              "value": "help",
+              "label": "Help"
+            },
+            {
+              "value": "contact",
+              "label": "Contact"
+            },
+            {
+              "value": "reviews",
+              "label": "Reviews"
+            },
+            {
+              "value": "about",
+              "label": "Our story"
+            }
+          ]
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "Or a custom link"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 3,
+  "presets": [
+    {
+      "name": "GAILC sales: service"
+    }
+  ]
+}
+{% endschema %}

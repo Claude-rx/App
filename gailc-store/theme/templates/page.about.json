@@ -1,0 +1,107 @@
+{
+  "layout": "gailc",
+  "sections": {
+    "hero": {
+      "type": "gailc-rich",
+      "settings": {
+        "eyebrow": "Our story",
+        "heading": "The baby-grade standard for pets.",
+        "level": "h1",
+        "lead": "GAILC makes everyday care for dogs and cats: odor care for the home, oral care, grooming, litter and treats.",
+        "body": "<p>The idea is simple. A pet shares your floor, your sofa and often your bed. What you use around them should be held to the bar you would set for a small child: a plain formula, a clear label and proof you can check.</p><p>That is what we mean by baby-grade. It is a standard for how we make and describe a product. It is not a medical claim.</p>",
+        "todo": "founding story, who is behind GAILC, where products are made (A6)",
+        "asset": "gailc-life-dog.jpg",
+        "alt": "A golden retriever resting on a sofa",
+        "dramatization": true,
+        "media_right": true,
+        "ratio": "4 / 5",
+        "surface": "soft"
+      }
+    },
+    "why": {
+      "type": "gailc-icon-cols",
+      "settings": {
+        "eyebrow": "How we work",
+        "heading": "Four rules we keep",
+        "surface": "page"
+      },
+      "blocks": {
+        "col-1": {
+          "type": "col",
+          "settings": {
+            "icon": "award",
+            "title": "One standard",
+            "text": "The same bar for every product, from the sprayer to the treats."
+          }
+        },
+        "col-2": {
+          "type": "col",
+          "settings": {
+            "icon": "flask",
+            "title": "Proof with a number",
+            "text": "A lab result comes with its report number and what was measured."
+          }
+        },
+        "col-3": {
+          "type": "col",
+          "settings": {
+            "icon": "eye",
+            "title": "Plain words",
+            "text": "What it does, how to use it, where it does not belong."
+          }
+        },
+        "col-4": {
+          "type": "col",
+          "settings": {
+            "icon": "refill",
+            "title": "Made to refill",
+            "text": "Keep the sprayer. Replace the bottle."
+          }
+        }
+      },
+      "block_order": [
+        "col-1",
+        "col-2",
+        "col-3",
+        "col-4"
+      ]
+    },
+    "proof": {
+      "type": "gailc-rich",
+      "settings": {
+        "eyebrow": "Proof",
+        "heading": "What our lab test shows, and what it does not",
+        "body": "<p>An independent lab measured ammonia in a sealed gas sample. It went from 1.53 mg/m³ to 0.09 mg/m³ after 24 hours, which is 94% less. The report number is 2024ZD01151R01. The test did not measure odor on a floor or fabric at home.</p><p>We quote it that way everywhere. If a number on this site has no source next to it, tell us and we will fix it.</p>",
+        "todo": "English copy of report 2024ZD01151R01 on file (A8)",
+        "center": true,
+        "surface": "card"
+      }
+    },
+    "feature": {
+      "type": "gailc-feature-product",
+      "settings": {
+        "product": "gailc-dog-odor-spray",
+        "eyebrow": "Where most homes start",
+        "heading": "The Dog Odor Sprayer",
+        "text": "A powered handheld sprayer with refills, for the places dog smells settle.",
+        "bullets": "Fine mist for floors, fabric and pet beds\nNo pumping: one button\nKeep the sprayer, replace the refill",
+        "btn_label": "Shop the Dog Odor Sprayer",
+        "safety": "Mist surfaces, not pets. Keep pets away until the area is dry.",
+        "product2": "gailc-refillable-pet-odor-sprayer",
+        "link2_label": "Have a cat? See the Cat Odor Sprayer",
+        "surface": "page"
+      }
+    },
+    "email": {
+      "type": "gailc-email",
+      "settings": {}
+    }
+  },
+  "order": [
+    "hero",
+    "why",
+    "proof",
+    "feature",
+    "email"
+  ]
+}

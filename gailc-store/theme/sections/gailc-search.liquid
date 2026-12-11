@@ -1,0 +1,46 @@
+{%- comment -%} Search results in the GAILC grid. {%- endcomment -%}
+<section class="g-section g-surface-page" aria-labelledby="search-title">
+  <div class="g-container">
+    <header class="g-section-head">
+      <p class="g-eyebrow">Search</p>
+      <h1 class="g-h1" id="search-title">{% if search.performed %}{{ search.results_count }} {% if search.results_count == 1 %}result{% else %}results{% endif %} for “{{ search.terms | escape }}”{% else %}Search GAILC{% endif %}</h1>
+      <form class="g-inline-form g-search-form" action="{{ routes.search_url }}" method="get" role="search">
+        <label class="g-sr" for="g-search-page">Search products</label>
+        <input class="g-input" id="g-search-page" type="search" name="q" value="{{ search.terms | escape }}" placeholder="Search products">
+        <input type="hidden" name="type" value="product">
+        <button class="g-btn g-btn--primary" type="submit">Search</button>
+      </form>
+    </header>
+    {%- if search.performed -%}
+      {%- paginate search.results by 24 -%}
+        {%- if search.results_count == 0 -%}
+          <div class="g-empty g-stack g-stack--6">
+            <p class="g-h3">No match for that</p>
+            <p class="g-muted">Check the spelling, or try a simpler word like “odor”, “dental” or “litter”.</p>
+            <p><a class="g-btn g-btn--ink" href="{% render 'gailc-links', to: 'all' %}">Shop all products</a></p>
+          </div>
+        {%- else -%}
+          <ul class="g-pgrid g-pgrid--4" role="list">
+            {%- for item in search.results -%}
+              {%- if item.object_type == 'product' -%}
+                <li>{% render 'gailc-product-card', product: item, heading: 'h2' %}</li>
+              {%- else -%}
+                <li><article class="g-card g-card--line g-stack g-stack--2"><h2 class="g-h3"><a class="g-link" href="{{ item.url }}">{{ item.title | escape }}</a></h2><p class="g-small g-muted">{{ item.content | strip_html | truncatewords: 24 }}</p></article></li>
+              {%- endif -%}
+            {%- endfor -%}
+          </ul>
+          {%- if paginate.pages > 1 -%}
+            <nav class="g-pagination" aria-label="Pages">
+              {%- if paginate.previous -%}<a class="g-btn g-btn--outline g-btn--sm" href="{{ paginate.previous.url }}">Previous</a>{%- endif -%}
+              <span class="g-small g-muted">Page {{ paginate.current_page }} of {{ paginate.pages }}</span>
+              {%- if paginate.next -%}<a class="g-btn g-btn--outline g-btn--sm" href="{{ paginate.next.url }}">Next</a>{%- endif -%}
+            </nav>
+          {%- endif -%}
+        {%- endif -%}
+      {%- endpaginate -%}
+    {%- endif -%}
+  </div>
+</section>
+{% schema %}
+{ "name": "GAILC search", "settings": [] }
+{% endschema %}

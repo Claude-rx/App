@@ -1,0 +1,265 @@
+{%- comment -%}
+  GAILC product page, above the fold. Sections 1 to 5 of the 20-section sales page:
+  01 hero image · 02 headline · 03 summary · 04 key benefits with guarantee · 05 call to action with offer.
+  Every fact is live Shopify data or a section setting. No handle checks, no hard-coded prices.
+  A variant priced at 0 shows no price to shoppers and cannot be bought on the live theme.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign v = product.selected_or_first_available_variant
+  assign detail = product.metafields.gailc_us.pdp_detail.value
+  assign headline = s.headline | default: product.title
+  assign summary = s.summary
+  if summary == blank
+    assign summary = detail.intro
+  endif
+  assign benefit_lines = s.benefits | newline_to_br | split: '<br />'
+  assign pack_list = detail.packs
+  if s.packs != blank
+    assign pack_list = s.packs | newline_to_br | strip_newlines | split: '<br />'
+  endif
+  assign n_reviews = product.metafields.gailc_page.review_count.value | default: 0
+  assign multi = false
+  unless product.has_only_default_variant
+    assign multi = true
+  endunless
+  assign g_pet = ''
+  if product.tags contains 'pet:dog'
+    assign g_pet = 'For dogs'
+  elsif product.tags contains 'pet:cat'
+    assign g_pet = 'For cats'
+  elsif product.tags contains 'pet:both'
+    assign g_pet = 'Dogs and cats'
+  endif
+  assign images = product.media | where: 'media_type', 'image'
+  assign form_id = 'g-product-form-' | append: section.id
+  assign live_block = false
+  if v.price == 0 and theme.role == 'main'
+    assign live_block = true
+  endif
+-%}
+<section class="g-pdp g-surface-page" data-g-product aria-labelledby="pdp-title-{{ section.id }}">
+  <div class="g-container">
+    <nav class="g-crumbs g-pdp__crumbs" aria-label="Breadcrumb">
+      <a href="{{ routes.root_url }}">Home</a> <span aria-hidden="true">/</span>
+      {%- if collection -%}<a href="{{ collection.url }}">{{ collection.title | escape }}</a> <span aria-hidden="true">/</span>{%- endif %}
+      <span aria-current="page">{{ product.title | escape }}</span>
+    </nav>
+    <div class="g-pdp__grid">
+      <div class="g-pdp__gallery" data-g-sp="01">
+        <div class="g-gallery{% if images.size < 2 %} g-gallery--single{% endif %}">
+          <div class="g-gallery__track" data-g-gallery-track tabindex="0" role="group" aria-label="Product photos">
+            {%- for media in images -%}
+              <figure class="g-gallery__slide" data-g-media-id="{{ media.id }}">
+                <img src="{{ media | image_url: width: 1100 }}"
+                  srcset="{{ media | image_url: width: 480 }} 480w, {{ media | image_url: width: 750 }} 750w, {{ media | image_url: width: 1100 }} 1100w, {{ media | image_url: width: 1500 }} 1500w"
+                  sizes="(min-width: 990px) 46vw, 100vw" alt="{{ media.alt | default: product.title | escape }}"
+                  width="1100" height="1100" {% if forloop.first %}loading="eager" fetchpriority="high"{% else %}loading="lazy"{% endif %}>
+              </figure>
+            {%- else -%}
+              <figure class="g-gallery__slide"><span class="g-center">{% render 'gailc-todo', kind: 'IMAGE NEEDED', text: 'product photo' %}</span></figure>
+            {%- endfor -%}
+          </div>
+          {%- if images.size > 1 -%}
+            <div class="g-gallery__thumbs" role="group" aria-label="Choose a photo">
+              {%- for media in images -%}
+                <button class="g-gallery__thumb" type="button" data-g-thumb="{{ media.id }}" aria-current="{% if forloop.first %}true{% else %}false{% endif %}" aria-label="Photo {{ forloop.index }} of {{ images.size }}">
+                  <img src="{{ media | image_url: width: 160 }}" alt="" width="80" height="80" loading="lazy">
+                </button>
+              {%- endfor -%}
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+
+      <div class="g-pdp__buy">
+        <div class="g-pdp__flags">
+          {%- if g_pet != blank -%}<span class="g-badge g-badge--line">{{ g_pet }}</span>{%- endif -%}
+          {%- if product.type != blank -%}<span class="g-badge g-badge--cream">{{ product.type | escape }}</span>{%- endif -%}
+        </div>
+        <h1 class="g-h1 g-pdp__title" id="pdp-title-{{ section.id }}" data-g-sp="02">{{ headline | escape }}</h1>
+        {%- if s.subhead != blank -%}<p class="g-pdp__subhead">{{ s.subhead | escape }}</p>{%- endif -%}
+        {%- if summary != blank -%}<p class="g-lead" data-g-sp="03">{{ summary | escape }}</p>{%- endif -%}
+        {%- if n_reviews > 0 -%}
+          <a class="g-pdp__meta" href="#reviews">{% render 'gailc-icon', name: 'chat' %} {{ n_reviews }} buyer {% if n_reviews == 1 %}review{% else %}reviews{% endif %} on file. Read a selection</a>
+        {%- endif -%}
+
+        <div data-g-sp="04" class="g-stack">
+          {%- if benefit_lines.size > 0 and s.benefits != blank -%}
+            <ul class="g-ticks">
+              {%- for line in benefit_lines -%}{%- assign t = line | strip -%}{%- if t != blank -%}<li class="g-tick">{% render 'gailc-icon', name: 'check' %}<span>{{ t | escape }}</span></li>{%- endif -%}{%- endfor -%}
+            </ul>
+          {%- endif -%}
+          {%- if s.guarantee_days > 0 -%}
+            {%- render 'gailc-guarantee', inline: true, title: s.guarantee_title -%}
+          {%- else -%}
+            <p class="g-guarantee g-guarantee--inline">{% render 'gailc-icon', name: 'shield-check' %}<span>Not right? Email support@gailcpet.com and we will sort it out. {% render 'gailc-todo', text: 'guarantee name, days and terms (A10)' %}</span></p>
+          {%- endif -%}
+        </div>
+
+        <div class="g-pdp__form" data-g-sp="05" id="buy">
+          <div class="g-pdp__price">
+            <div class="g-price" data-g-price-live>
+              {%- if v.price > 0 -%}
+                <span class="g-price__now">{{ v.price | money }}</span>
+                {%- if v.compare_at_price > v.price -%}
+                  {%- assign pct = v.compare_at_price | minus: v.price | times: 100.0 | divided_by: v.compare_at_price | round -%}
+                  <s class="g-price__was">{{ v.compare_at_price | money }}</s>
+                  {%- if pct >= 1 -%}<span class="g-badge g-badge--yellow g-price__save">Save {{ pct }}%</span>{%- endif -%}
+                {%- endif -%}
+              {%- else -%}
+                {%- render 'gailc-todo', text: 'price' -%}
+              {%- endif -%}
+            </div>
+          </div>
+
+          {%- form 'product', product, id: form_id, novalidate: 'novalidate', data-g-product-form: 'true' -%}
+            <input type="hidden" name="id" value="{{ v.id }}">
+            {%- if multi -%}
+              <fieldset>
+                <legend class="g-pdp__legend">{{ product.options_with_values.first.name | escape }}{% if product.options.size > 1 %} and {{ product.options_with_values.last.name | downcase | escape }}{% endif %} <span data-g-variant-name>{{ v.title | escape }}</span></legend>
+                <div class="g-packs">
+                  {%- for va in product.variants -%}
+                    {%- assign pack_note = pack_list[forloop.index0] | strip -%}
+                    <label class="g-pack">
+                      <input class="g-pack__input" type="radio" name="g-variant-{{ section.id }}" value="{{ va.id }}" data-g-variant-input{% if va.id == v.id %} checked{% endif %}{% unless va.available %} disabled{% endunless %}>
+                      <span class="g-pack__card">
+                        <span class="g-pack__dot" aria-hidden="true"></span>
+                        <span>
+                          <span class="g-pack__title">{{ va.title | escape }}{% unless va.available %} <span class="g-badge g-badge--muted">{% if va.price == 0 %}Coming soon{% else %}Sold out{% endif %}</span>{% endunless %}</span>
+                          {%- if s.pack_notes and pack_note != blank and product.variants.size == pack_list.size -%}<span class="g-pack__meta">{{ pack_note | escape }}</span>{%- endif -%}
+                        </span>
+                        <span class="g-pack__price">{% if va.price > 0 %}{% render 'gailc-price', price: va.price, compare_at_price: va.compare_at_price, class: 'g-price--sm' %}{% endif %}</span>
+                      </span>
+                    </label>
+                  {%- endfor -%}
+                </div>
+              </fieldset>
+              <noscript>
+                <label class="g-field__label" for="g-ns-{{ section.id }}">Choose an option</label>
+                <select class="g-input g-select" id="g-ns-{{ section.id }}" name="id">
+                  {%- for va in product.variants -%}<option value="{{ va.id }}"{% if va.id == v.id %} selected{% endif %}{% unless va.available %} disabled{% endunless %}>{{ va.title | escape }}</option>{%- endfor -%}
+                </select>
+              </noscript>
+            {%- endif -%}
+            <div class="g-pdp__atc" data-g-atc-anchor>
+              <div class="g-qty" data-g-qty>
+                <button class="g-qty__btn" type="button" data-g-qty-minus aria-label="Decrease quantity">{% render 'gailc-icon', name: 'minus', class: 'g-icon--sm' %}</button>
+                <input class="g-qty__input" type="number" inputmode="numeric" name="quantity" min="1" max="20" value="1" aria-label="Quantity">
+                <button class="g-qty__btn" type="button" data-g-qty-plus aria-label="Increase quantity">{% render 'gailc-icon', name: 'plus', class: 'g-icon--sm' %}</button>
+              </div>
+              <button class="g-btn g-btn--primary g-btn--lg" type="submit" data-g-atc data-label="{{ s.cta_label | escape }}"{% if v.available == false or live_block %} disabled{% endif %}>
+                <span data-g-atc-label>{% if v.price == 0 and v.available == false %}Available soon{% elsif v.available == false %}Sold out{% elsif live_block %}Available soon{% else %}{{ s.cta_label | escape }}{% endif %}</span>
+              </button>
+            </div>
+            <p class="g-pdp__status" role="alert" data-g-atc-status hidden></p>
+          {%- endform -%}
+
+          <ul class="g-pdp__assure" role="list">
+            {%- for block in section.blocks -%}
+              <li {{ block.shopify_attributes }}>{% render 'gailc-icon', name: block.settings.icon %}<span>{{ block.settings.text | escape }}{% if block.settings.todo != blank %} {% render 'gailc-todo', text: block.settings.todo %}{% endif %}</span></li>
+            {%- endfor -%}
+          </ul>
+          {%- if s.safety != blank -%}<p class="g-pdp__safety">{{ s.safety | escape }}</p>{%- endif -%}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="application/json" data-g-product-json>[{%- for va in product.variants -%}{"id":{{ va.id }},"title":{{ va.title | json }},"price":{{ va.price }},"compare_at_price":{{ va.compare_at_price | default: 0 }},"available":{{ va.available }},"media_id":{% if va.featured_media %}{{ va.featured_media.id }}{% else %}null{% endif %}}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}]</script>
+</section>
+
+{%- if s.show_details -%}
+  <section class="g-section g-section--tight g-surface-card" aria-labelledby="pdp-details-{{ section.id }}">
+    <div class="g-container g-pdp-details">
+      <div class="g-stack g-stack--6">
+        <h2 class="g-h2" id="pdp-details-{{ section.id }}">Product details</h2>
+        {%- if product.description != blank -%}
+          <div class="g-prose g-rte">{{ product.description }}</div>
+        {%- else -%}
+          <p>{% render 'gailc-todo', text: 'product description' %}</p>
+        {%- endif -%}
+      </div>
+      {%- if detail.gallery.size > 0 -%}
+        <ul class="g-pdp-shots" role="list" aria-label="Product photos with notes">
+          {%- for shot in detail.gallery limit: 6 -%}
+            <li>
+              <figure class="g-media">
+                <div class="g-media__frame" style="--g-media-ratio: 1 / 1"><img src="{{ shot.u | split: '?' | first }}?width=720" alt="{{ shot.c | escape }}" width="720" height="720" loading="lazy"></div>
+                <figcaption class="g-media__cap">{{ shot.c | escape }}</figcaption>
+              </figure>
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </div>
+  </section>
+{%- endif -%}
+
+<div class="g-sticky-atc" data-g-sticky-atc aria-hidden="true" inert>
+  {%- if product.featured_image -%}<img class="g-sticky-atc__thumb" src="{{ product.featured_image | image_url: width: 96 }}" alt="" width="48" height="48" loading="lazy">{%- else -%}<span></span>{%- endif -%}
+  <div>
+    <p class="g-sticky-atc__name">{{ product.title | escape }}</p>
+    <div class="g-price g-price--sm" data-g-price-live>{% if v.price > 0 %}<span class="g-price__now">{{ v.price | money }}</span>{% endif %}</div>
+  </div>
+  <button class="g-btn g-btn--primary g-btn--sm" type="button" data-g-sticky-submit data-g-atc data-label="{{ s.cta_label | escape }}"{% if v.available == false or live_block %} disabled{% endif %}><span data-g-atc-label>{% if v.price == 0 and v.available == false %}Available soon{% elsif v.available == false %}Sold out{% elsif live_block %}Available soon{% else %}{{ s.cta_label | escape }}{% endif %}</span></button>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": {{ product.title | json }},
+  "description": {{ product.description | strip_html | truncate: 480 | json }},
+  "url": {{ shop.url | append: product.url | json }},
+  {%- if product.featured_image %}"image": [{% for media in images limit: 4 %}{{ media | image_url: width: 1200 | prepend: 'https:' | json }}{% unless forloop.last %},{% endunless %}{% endfor %}],{% endif %}
+  "brand": { "@type": "Brand", "name": "GAILC" }
+  {%- if v.price > 0 -%},
+  "offers": {
+    "@type": "AggregateOffer",
+    "priceCurrency": {{ cart.currency.iso_code | json }},
+    "lowPrice": {{ product.price_min | divided_by: 100.0 | json }},
+    "highPrice": {{ product.price_max | divided_by: 100.0 | json }},
+    "offerCount": {{ product.variants.size }},
+    "availability": "https://schema.org/{% if product.available %}InStock{% else %}OutOfStock{% endif %}"
+  }
+  {%- endif %}
+}
+</script>
+
+{% schema %}
+{
+  "name": "GAILC product top",
+  "tag": "div",
+  "settings": [
+    { "type": "header", "content": "02 Headline and 03 summary" },
+    { "type": "text", "id": "headline", "label": "Headline", "info": "Blank: the product title." },
+    { "type": "text", "id": "subhead", "label": "Sub-headline" },
+    { "type": "textarea", "id": "summary", "label": "Summary", "info": "Blank: the product intro on file." },
+    { "type": "header", "content": "04 Key benefits with guarantee" },
+    { "type": "textarea", "id": "benefits", "label": "Key benefits", "info": "One per line. Facts only." },
+    { "type": "range", "id": "guarantee_days", "label": "Guarantee days", "min": 0, "max": 120, "step": 5, "default": 0, "info": "0 until the real guarantee is confirmed." },
+    { "type": "text", "id": "guarantee_title", "label": "Guarantee line", "default": "Money-back guarantee" },
+    { "type": "header", "content": "05 Call to action with offer" },
+    { "type": "text", "id": "cta_label", "label": "Button label", "default": "Add to cart" },
+    { "type": "checkbox", "id": "pack_notes", "label": "Show pack notes under each option", "default": true },
+    { "type": "textarea", "id": "packs", "label": "Pack notes", "info": "One line per variant, in variant order. Blank: the notes on file." },
+    { "type": "text", "id": "safety", "label": "Use note under the button" },
+    { "type": "checkbox", "id": "show_details", "label": "Show the product description below", "default": true }
+  ],
+  "blocks": [
+    {
+      "type": "assure",
+      "name": "Assurance line",
+      "settings": [
+        { "type": "select", "id": "icon", "label": "Icon", "default": "lock", "options": [
+          { "value": "lock", "label": "Lock" }, { "value": "mail", "label": "Mail" }, { "value": "truck", "label": "Truck" },
+          { "value": "returns", "label": "Returns" }, { "value": "shield-check", "label": "Shield" }, { "value": "refill", "label": "Refill" }, { "value": "flask", "label": "Flask" } ] },
+        { "type": "text", "id": "text", "label": "Text", "default": "Secure checkout" },
+        { "type": "text", "id": "todo", "label": "Open question (preview only)" }
+      ]
+    }
+  ],
+  "max_blocks": 4
+}
+{% endschema %}

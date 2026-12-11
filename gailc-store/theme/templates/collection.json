@@ -1,0 +1,26 @@
+{
+  "layout": "gailc",
+  "sections": {
+    "main": {
+      "type": "gailc-collection",
+      "settings": {
+        "per_page": 24
+      }
+    },
+    "guarantee": {
+      "type": "gailc-guarantee-band",
+      "settings": {
+        "surface": "page"
+      }
+    },
+    "email": {
+      "type": "gailc-email",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main",
+    "guarantee",
+    "email"
+  ]
+}

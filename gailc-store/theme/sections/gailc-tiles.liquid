@@ -1,0 +1,58 @@
+{%- comment -%} Shop-by tiles: by pet (photo tiles) or by need (product on a colour field). {%- endcomment -%}
+{%- assign s = section.settings -%}
+<section class="g-section{% if s.tight %} g-section--tight{% endif %} g-surface-{{ s.surface }}" aria-labelledby="tiles-{{ section.id }}">
+  <div class="g-container">
+    <header class="g-section-head">
+      {%- if s.eyebrow != blank -%}<p class="g-eyebrow">{{ s.eyebrow | escape }}</p>{%- endif -%}
+      <h2 class="g-h2" id="tiles-{{ section.id }}">{{ s.heading | escape }}</h2>
+      {%- if s.text != blank -%}<p class="g-lead">{{ s.text | escape }}</p>{%- endif -%}
+    </header>
+    <div class="g-tiles g-tiles--{{ s.layout }}">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign b = block.settings
+          assign p = b.product
+        -%}
+        <a class="g-tile g-tile--{{ b.color }}{% if b.image != blank or b.asset != blank %} g-tile--photo{% elsif p != blank %} g-tile--product{% endif %}" href="{% if b.url != blank %}{{ b.url }}{% else %}{% render 'gailc-links', to: b.to %}{% endif %}" {{ block.shopify_attributes }}>
+          {%- if b.image != blank or b.asset != blank -%}
+            {%- render 'gailc-img', image: b.image, asset: b.asset, alt: b.alt, sizes: '(min-width: 750px) 50vw, 100vw' -%}
+            {%- if b.dramatization -%}<span class="g-tile__flag g-badge g-badge--ink">Dramatization</span>{%- endif -%}
+          {%- elsif p != blank and p.featured_image -%}
+            <img src="{{ p.featured_image | image_url: width: 480 }}" srcset="{{ p.featured_image | image_url: width: 320 }} 320w, {{ p.featured_image | image_url: width: 480 }} 480w, {{ p.featured_image | image_url: width: 720 }} 720w" sizes="(min-width: 990px) 20vw, 46vw" alt="" width="480" height="480" loading="lazy">
+          {%- endif -%}
+          <span class="g-tile__label"><span>{{ b.label | escape }}{% if b.note != blank %}<small>{{ b.note | escape }}</small>{% endif %}</span>{% render 'gailc-icon', name: 'arrow-right', class: 'g-icon--sm' %}</span>
+        </a>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "GAILC shop-by tiles",
+  "max_blocks": 8,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Shop by pet" },
+    { "type": "text", "id": "text", "label": "Text" },
+    { "type": "select", "id": "layout", "label": "Layout", "default": "pet", "options": [ { "value": "pet", "label": "Two large photo tiles" }, { "value": "need", "label": "Row of need tiles" } ] },
+    { "type": "select", "id": "surface", "label": "Background", "default": "page", "options": [ { "value": "page", "label": "Warm white" }, { "value": "soft", "label": "Cream" }, { "value": "card", "label": "White" } ] },
+    { "type": "checkbox", "id": "tight", "label": "Less space above and below", "default": false }
+  ],
+  "blocks": [
+    { "type": "tile", "name": "Tile", "settings": [
+      { "type": "text", "id": "label", "label": "Label", "default": "Shop dogs" },
+      { "type": "text", "id": "note", "label": "Small note" },
+      { "type": "select", "id": "to", "label": "Goes to", "default": "dogs", "options": [
+        { "value": "dogs", "label": "Shop dogs" }, { "value": "cats", "label": "Shop cats" }, { "value": "all", "label": "Shop all" }, { "value": "home", "label": "Home and odor care" }, { "value": "oral", "label": "Oral care" }, { "value": "grooming", "label": "Grooming and coat" }, { "value": "litter", "label": "Litter" }, { "value": "treats", "label": "Treats and nutrition" } ] },
+      { "type": "url", "id": "url", "label": "Or a custom link" },
+      { "type": "image_picker", "id": "image", "label": "Photo" },
+      { "type": "text", "id": "asset", "label": "Or a theme asset file name" },
+      { "type": "text", "id": "alt", "label": "Photo description (alt text)" },
+      { "type": "checkbox", "id": "dramatization", "label": "AI-generated scene: show the Dramatization flag", "default": false },
+      { "type": "product", "id": "product", "label": "Or show this product's photo" },
+      { "type": "select", "id": "color", "label": "Colour field", "default": "soft", "options": [ { "value": "soft", "label": "Cream" }, { "value": "accent", "label": "Yellow" }, { "value": "mint", "label": "Mint" }, { "value": "studio", "label": "Studio grey" }, { "value": "card", "label": "White" } ] }
+    ] }
+  ],
+  "presets": [ { "name": "GAILC shop-by tiles" } ]
+}
+{% endschema %}

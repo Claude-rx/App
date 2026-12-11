@@ -1,0 +1,161 @@
+{%- comment -%}
+  GAILC site header: announcement bar, logo, five links, search, account, cart, mega menu and mobile drawer.
+  Navigation (Part 5.2): Shop Dogs · Shop Cats · Shop by Need · Our Story · Help.
+{%- endcomment -%}
+{%- liquid
+  capture u_dogs
+    render 'gailc-links', to: 'dogs'
+  endcapture
+  capture u_cats
+    render 'gailc-links', to: 'cats'
+  endcapture
+  capture u_all
+    render 'gailc-links', to: 'all'
+  endcapture
+  capture u_oral
+    render 'gailc-links', to: 'oral'
+  endcapture
+  capture u_home
+    render 'gailc-links', to: 'home'
+  endcapture
+  capture u_groom
+    render 'gailc-links', to: 'grooming'
+  endcapture
+  capture u_litter
+    render 'gailc-links', to: 'litter'
+  endcapture
+  capture u_treats
+    render 'gailc-links', to: 'treats'
+  endcapture
+  capture u_about
+    render 'gailc-links', to: 'about'
+  endcapture
+  capture u_help
+    render 'gailc-links', to: 'help'
+  endcapture
+  capture u_dogodor
+    render 'gailc-links', to: 'dog-odor'
+  endcapture
+  assign hero = all_products['gailc-dog-odor-spray']
+-%}
+{%- if section.settings.announce != blank or request.design_mode -%}
+  <div class="g-announce{% if section.settings.announce_ink %} g-announce--ink{% endif %}">
+    {%- render 'gailc-icon', name: section.settings.announce_icon, class: 'g-icon--sm' -%}
+    <span>
+      {%- if section.settings.announce_link != blank -%}<a href="{{ section.settings.announce_link }}">{{ section.settings.announce | escape }}</a>{%- else -%}{{ section.settings.announce | escape }}{%- endif -%}
+    </span>
+  </div>
+{%- endif -%}
+<header class="g-header g-site-header" data-g-header>
+  <div class="g-container g-header__bar">
+    <div class="g-header__left">
+      <button class="g-icon-btn" type="button" aria-label="Open menu" aria-controls="g-menu-drawer" aria-expanded="false" data-g-drawer-open="g-menu-drawer">{% render 'gailc-icon', name: 'menu' %}</button>
+    </div>
+    <a class="g-header__logo" href="{{ routes.root_url }}" aria-label="GAILC home">
+      <img src="{{ 'gailc-lockup-compact.svg' | asset_url }}" alt="GAILC" width="176" height="30">
+    </a>
+    <nav class="g-header__nav" aria-label="Main">
+      <a class="g-nav__link" href="{{ u_dogs }}"{% if canonical_url contains '/collections/dogs' %} aria-current="page"{% endif %}>Shop Dogs</a>
+      <a class="g-nav__link" href="{{ u_cats }}"{% if canonical_url contains '/collections/cats' %} aria-current="page"{% endif %}>Shop Cats</a>
+      <button class="g-nav__link" type="button" aria-expanded="false" aria-controls="g-mega-need" data-g-toggle="#g-mega-need">Shop by Need {% render 'gailc-icon', name: 'chevron-down' %}</button>
+      <a class="g-nav__link" href="{{ u_about }}">Our Story</a>
+      <a class="g-nav__link" href="{{ u_help }}">Help</a>
+    </nav>
+    <div class="g-header__tools">
+      <button class="g-icon-btn" type="button" aria-label="Search" aria-expanded="false" aria-controls="g-search-panel" data-g-toggle="#g-search-panel">{% render 'gailc-icon', name: 'search' %}</button>
+      {%- if shop.customer_accounts_enabled -%}
+        <a class="g-icon-btn g-desk-only" href="{{ routes.account_url }}" aria-label="Account">{% render 'gailc-icon', name: 'account' %}</a>
+      {%- endif -%}
+      <a class="g-icon-btn" href="{{ routes.cart_url }}" data-g-cart-open aria-label="Cart, {{ cart.item_count }} {% if cart.item_count == 1 %}item{% else %}items{% endif %}" data-g-cart-label>
+        {%- render 'gailc-icon', name: 'cart' -%}
+        <span class="g-cart-count" aria-hidden="true" data-g-cart-count{% if cart.item_count == 0 %} hidden{% endif %}>{{ cart.item_count }}</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="g-mega g-site-mega" id="g-mega-need" hidden>
+    <div class="g-container g-mega__grid">
+      <div>
+        <p class="g-label">Shop by need</p>
+        <ul class="g-mega__list">
+          <li><a href="{{ u_home }}">{% render 'gailc-icon', name: 'spray' %} Home and odor care</a></li>
+          <li><a href="{{ u_oral }}">{% render 'gailc-icon', name: 'smile' %} Oral care</a></li>
+          <li><a href="{{ u_groom }}">{% render 'gailc-icon', name: 'bath' %} Grooming and coat</a></li>
+          <li><a href="{{ u_litter }}">{% render 'gailc-icon', name: 'cat' %} Litter</a></li>
+          <li><a href="{{ u_treats }}">{% render 'gailc-icon', name: 'bone' %} Treats and nutrition</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="g-label">Shop by pet</p>
+        <ul class="g-mega__list">
+          <li><a href="{{ u_dogs }}">{% render 'gailc-icon', name: 'dog' %} Everything for dogs</a></li>
+          <li><a href="{{ u_cats }}">{% render 'gailc-icon', name: 'cat' %} Everything for cats</a></li>
+          <li><a href="{{ u_all }}">{% render 'gailc-icon', name: 'package' %} Shop all</a></li>
+        </ul>
+      </div>
+      {%- if hero != blank and hero.featured_image -%}
+        <a class="g-tile g-site-mega__tile" href="{{ u_dogodor }}">
+          <img src="{{ hero.featured_image | image_url: width: 720 }}" alt="" width="720" height="{{ 720 | divided_by: hero.featured_image.aspect_ratio | round }}" loading="lazy">
+          <span class="g-tile__label">Dog Odor Sprayer {% render 'gailc-icon', name: 'arrow-right', class: 'g-icon--sm' %}</span>
+        </a>
+      {%- endif -%}
+    </div>
+  </div>
+
+  <div class="g-site-search" id="g-search-panel" hidden>
+    <form class="g-container g-site-search__form" action="{{ routes.search_url }}" method="get" role="search">
+      <label class="g-sr" for="g-search-input">Search products</label>
+      <div class="g-inline-form">
+        <input class="g-input" id="g-search-input" type="search" name="q" placeholder="Search products" autocomplete="off" value="{{ search.terms | escape }}">
+        <input type="hidden" name="type" value="product">
+        <button class="g-btn g-btn--primary" type="submit">Search</button>
+      </div>
+    </form>
+  </div>
+</header>
+
+<div class="g-overlay-wrap" id="g-menu-drawer" hidden data-g-drawer>
+  <div class="g-overlay" data-g-drawer-close></div>
+  <div class="g-drawer g-site-drawer" role="dialog" aria-modal="true" aria-label="Menu" tabindex="-1">
+    <div class="g-drawer__head">
+      <img src="{{ 'gailc-symbol.svg' | asset_url }}" alt="GAILC" width="66" height="32">
+      <button class="g-icon-btn" type="button" aria-label="Close menu" data-g-drawer-close>{% render 'gailc-icon', name: 'close' %}</button>
+    </div>
+    <nav class="g-drawer__body" aria-label="Menu">
+      <a class="g-drawer__link" href="{{ u_dogs }}">Shop Dogs {% render 'gailc-icon', name: 'chevron-right', class: 'g-icon--sm' %}</a>
+      <a class="g-drawer__link" href="{{ u_cats }}">Shop Cats {% render 'gailc-icon', name: 'chevron-right', class: 'g-icon--sm' %}</a>
+      <details class="g-drawer__group" open>
+        <summary>Shop by Need {% render 'gailc-icon', name: 'chevron-down', class: 'g-icon--sm' %}</summary>
+        <div class="g-drawer__sub">
+          <a href="{{ u_home }}">{% render 'gailc-icon', name: 'spray', class: 'g-icon--sm' %} Home and odor care</a>
+          <a href="{{ u_oral }}">{% render 'gailc-icon', name: 'smile', class: 'g-icon--sm' %} Oral care</a>
+          <a href="{{ u_groom }}">{% render 'gailc-icon', name: 'bath', class: 'g-icon--sm' %} Grooming and coat</a>
+          <a href="{{ u_litter }}">{% render 'gailc-icon', name: 'cat', class: 'g-icon--sm' %} Litter</a>
+          <a href="{{ u_treats }}">{% render 'gailc-icon', name: 'bone', class: 'g-icon--sm' %} Treats and nutrition</a>
+          <a href="{{ u_all }}">{% render 'gailc-icon', name: 'package', class: 'g-icon--sm' %} Shop all</a>
+        </div>
+      </details>
+      <a class="g-drawer__link" href="{{ u_about }}">Our Story {% render 'gailc-icon', name: 'chevron-right', class: 'g-icon--sm' %}</a>
+      <a class="g-drawer__link" href="{{ u_help }}">Help {% render 'gailc-icon', name: 'chevron-right', class: 'g-icon--sm' %}</a>
+    </nav>
+    <div class="g-drawer__foot">
+      {%- if shop.customer_accounts_enabled -%}
+        <a class="g-btn g-btn--ink g-btn--block" href="{{ routes.account_url }}">{% render 'gailc-icon', name: 'account', class: 'g-icon--sm' %} {% if customer %}Your account{% else %}Log in{% endif %}</a>
+      {%- endif -%}
+      <p class="g-small g-muted"><a class="g-link" href="mailto:support@gailcpet.com">support@gailcpet.com</a></p>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "GAILC header",
+  "settings": [
+    { "type": "text", "id": "announce", "label": "Announcement", "info": "Only state what is true at checkout. Leave empty to hide the bar.", "default": "The baby-grade standard for pets" },
+    { "type": "url", "id": "announce_link", "label": "Announcement link" },
+    { "type": "select", "id": "announce_icon", "label": "Announcement icon", "default": "heart", "options": [
+      { "value": "heart", "label": "Heart" }, { "value": "truck", "label": "Truck" }, { "value": "shield-check", "label": "Shield" }, { "value": "refill", "label": "Refill" }, { "value": "paw", "label": "Paw" } ] },
+    { "type": "checkbox", "id": "announce_ink", "label": "Dark announcement bar", "default": false }
+  ]
+}
+{% endschema %}

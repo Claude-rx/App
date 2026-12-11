@@ -1,0 +1,446 @@
+{%- comment -%} Sales page story block. Used for 06 the problem, 07 why it happens, 08 how the product works, 10 why it works, 13 the outcome. {%- endcomment -%}
+{%- assign s = section.settings -%}
+<section class="g-section g-sp {% if s.surface == 'dark' %}g-on-dark{% else %}g-surface-{{ s.surface }}{% endif %}" data-g-sp="{{ s.sp }}" aria-labelledby="sp-{{ section.id }}">
+  <div class="g-container">
+    {%- liquid
+      assign has_media = false
+      if s.image != blank or s.asset != blank or s.photo > 0
+        assign has_media = true
+      endif
+      assign center = false
+      if s.layout == 'promise' and has_media == false
+        assign center = true
+      endif
+    -%}
+    <div class="{% if has_media %}g-split{% if s.media_right %} g-split--media-right{% endif %}{% elsif center %}g-sp-promise{% else %}g-sp__solo{% endif %}">
+      {%- if has_media -%}{%- render 'gailc-sp-media', s: s, product: product -%}{%- endif -%}
+      <div class="g-stack g-stack--6{% if center %} g-sp-promise__in{% endif %}">
+        {%- render 'gailc-sp-head', s: s, id: section.id, center: center -%}
+        {%- if s.body != blank -%}<div class="g-sp__body g-rte">{{ s.body }}</div>{%- endif -%}
+        {%- unless has_media -%}{%- render 'gailc-sp-media', s: s, product: product -%}{%- endunless -%}
+        {%- if section.blocks.size > 0 -%}
+          {%- case s.layout -%}
+            {%- when 'flow' -%}
+              <ol class="g-sp-flow{% unless has_media %} g-sp-flow--row{% endunless %}" style="--g-flow-n: {{ section.blocks.size | at_most: 4 }}" role="list">
+                {%- for block in section.blocks -%}
+                  <li class="g-sp-flow__step" {{ block.shopify_attributes }}><p class="g-sp-point__title">{{ block.settings.title | escape }}</p>{% if block.settings.text != blank %}<p class="g-small">{{ block.settings.text | escape }}</p>{% endif %}</li>
+                {%- endfor -%}
+              </ol>
+            {%- when 'promise' -%}
+              <ul class="g-ticks" role="list">
+                {%- for block in section.blocks -%}
+                  <li class="g-tick" {{ block.shopify_attributes }}>{% render 'gailc-icon', name: 'check' %}<span>{% if block.settings.title != blank %}<strong>{{ block.settings.title | escape }}</strong>{% if block.settings.text != blank %}. {% endif %}{% endif %}{{ block.settings.text | escape }}</span></li>
+                {%- endfor -%}
+              </ul>
+            {%- else -%}
+              <ul class="g-sp-points{% unless has_media %} g-sp-points--{% if section.blocks.size == 2 or section.blocks.size == 4 %}2{% else %}3{% endif %}{% endunless %}" role="list">
+                {%- for block in section.blocks -%}
+                  <li class="g-sp-point" {{ block.shopify_attributes }}>
+                    <span class="g-icon-disc">{% render 'gailc-icon', name: block.settings.icon %}</span>
+                    <div class="g-stack g-stack--2"><p class="g-sp-point__title">{{ block.settings.title | escape }}</p>{% if block.settings.text != blank %}<p class="g-small">{{ block.settings.text | escape }}</p>{% endif %}</div>
+                  </li>
+                {%- endfor -%}
+              </ul>
+          {%- endcase -%}
+        {%- endif -%}
+        {%- if s.note != blank -%}<p class="g-legal">{{ s.note | escape }}</p>{%- endif -%}
+        {%- if s.todo != blank -%}<p>{% render 'gailc-todo', kind: s.todo_kind, text: s.todo %}</p>{%- endif -%}
+        {%- if s.cta_label != blank -%}<p class="g-sp__cta"><a class="g-btn {% if s.surface == 'dark' %}g-btn--primary{% else %}g-btn--ink{% endif %} g-btn--lg" href="#buy">{{ s.cta_label | escape }}</a></p>{%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "GAILC sales: story",
+  "settings": [
+    {
+      "type": "text",
+      "id": "sp",
+      "label": "Sales-page section number",
+      "default": "06"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "The problem"
+    },
+    {
+      "type": "textarea",
+      "id": "lead",
+      "label": "Lead paragraph"
+    },
+    {
+      "type": "select",
+      "id": "surface",
+      "label": "Background",
+      "default": "page",
+      "options": [
+        {
+          "value": "page",
+          "label": "Warm white"
+        },
+        {
+          "value": "soft",
+          "label": "Cream"
+        },
+        {
+          "value": "card",
+          "label": "White"
+        },
+        {
+          "value": "dark",
+          "label": "Ink"
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "id": "body",
+      "label": "Body"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Blocks show as",
+      "default": "points",
+      "options": [
+        {
+          "value": "points",
+          "label": "Icon cards"
+        },
+        {
+          "value": "flow",
+          "label": "Numbered chain"
+        },
+        {
+          "value": "promise",
+          "label": "Centred promise with ticks"
+        }
+      ]
+    },
+    {
+      "type": "textarea",
+      "id": "note",
+      "label": "Small print under the block"
+    },
+    {
+      "type": "header",
+      "content": "Picture"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "range",
+      "id": "photo",
+      "label": "Or product photo number",
+      "min": 0,
+      "max": 12,
+      "step": 1,
+      "default": 0,
+      "info": "0 = none. 1 = the first product photo."
+    },
+    {
+      "type": "text",
+      "id": "asset",
+      "label": "Or a theme asset file name"
+    },
+    {
+      "type": "text",
+      "id": "alt",
+      "label": "Image description (alt text)"
+    },
+    {
+      "type": "text",
+      "id": "caption",
+      "label": "Caption"
+    },
+    {
+      "type": "checkbox",
+      "id": "dramatization",
+      "label": "Label as Dramatization (AI-made or staged scene)",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "image_todo",
+      "label": "Image still needed (shows on preview only)"
+    },
+    {
+      "type": "checkbox",
+      "id": "media_right",
+      "label": "Picture on the right",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "ratio",
+      "label": "Image shape",
+      "default": "1 / 1",
+      "options": [
+        {
+          "value": "1 / 1",
+          "label": "Square"
+        },
+        {
+          "value": "4 / 5",
+          "label": "Portrait 4:5"
+        },
+        {
+          "value": "5 / 4",
+          "label": "Landscape 5:4"
+        },
+        {
+          "value": "auto",
+          "label": "Natural shape of the picture"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Button"
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "Button label",
+      "info": "Blank: no button. The button jumps to the buy box."
+    },
+    {
+      "type": "header",
+      "content": "Open point (preview only)"
+    },
+    {
+      "type": "select",
+      "id": "todo_kind",
+      "label": "Kind",
+      "default": "CONFIRM",
+      "options": [
+        {
+          "value": "CONFIRM",
+          "label": "CONFIRM"
+        },
+        {
+          "value": "PROOF NEEDED",
+          "label": "PROOF NEEDED"
+        },
+        {
+          "value": "REAL REVIEW NEEDED",
+          "label": "REAL REVIEW NEEDED"
+        },
+        {
+          "value": "IMAGE NEEDED",
+          "label": "IMAGE NEEDED"
+        },
+        {
+          "value": "LEGAL CHECK",
+          "label": "LEGAL CHECK"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "todo",
+      "label": "What is still missing"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "point",
+      "name": "Point",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "default": "check-circle",
+          "options": [
+            {
+              "value": "check-circle",
+              "label": "Check circle"
+            },
+            {
+              "value": "shield-check",
+              "label": "Shield check"
+            },
+            {
+              "value": "flask",
+              "label": "Flask"
+            },
+            {
+              "value": "droplets",
+              "label": "Droplets"
+            },
+            {
+              "value": "droplet",
+              "label": "Droplet"
+            },
+            {
+              "value": "leaf",
+              "label": "Leaf"
+            },
+            {
+              "value": "wind",
+              "label": "Wind"
+            },
+            {
+              "value": "sun",
+              "label": "Sun"
+            },
+            {
+              "value": "home",
+              "label": "Home"
+            },
+            {
+              "value": "heart",
+              "label": "Heart"
+            },
+            {
+              "value": "smile",
+              "label": "Smile"
+            },
+            {
+              "value": "paw",
+              "label": "Paw"
+            },
+            {
+              "value": "dog",
+              "label": "Dog"
+            },
+            {
+              "value": "cat",
+              "label": "Cat"
+            },
+            {
+              "value": "bone",
+              "label": "Bone"
+            },
+            {
+              "value": "spray",
+              "label": "Spray"
+            },
+            {
+              "value": "refill",
+              "label": "Refill"
+            },
+            {
+              "value": "recycle",
+              "label": "Recycle"
+            },
+            {
+              "value": "clock",
+              "label": "Clock"
+            },
+            {
+              "value": "timer",
+              "label": "Timer"
+            },
+            {
+              "value": "calendar",
+              "label": "Calendar"
+            },
+            {
+              "value": "truck",
+              "label": "Truck"
+            },
+            {
+              "value": "returns",
+              "label": "Returns"
+            },
+            {
+              "value": "package-check",
+              "label": "Package check"
+            },
+            {
+              "value": "mail",
+              "label": "Mail"
+            },
+            {
+              "value": "chat",
+              "label": "Chat"
+            },
+            {
+              "value": "phone",
+              "label": "Phone"
+            },
+            {
+              "value": "award",
+              "label": "Award"
+            },
+            {
+              "value": "eye",
+              "label": "Eye"
+            },
+            {
+              "value": "sparkles",
+              "label": "Sparkles"
+            },
+            {
+              "value": "hand",
+              "label": "Hand"
+            },
+            {
+              "value": "ban",
+              "label": "Ban"
+            },
+            {
+              "value": "info",
+              "label": "Info"
+            },
+            {
+              "value": "alert",
+              "label": "Alert"
+            },
+            {
+              "value": "bath",
+              "label": "Bath"
+            },
+            {
+              "value": "layers",
+              "label": "Layers"
+            },
+            {
+              "value": "ruler",
+              "label": "Ruler"
+            },
+            {
+              "value": "cookie",
+              "label": "Cookie"
+            },
+            {
+              "value": "lock",
+              "label": "Lock"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Title"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [
+    {
+      "name": "GAILC sales: story"
+    }
+  ]
+}
+{% endschema %}

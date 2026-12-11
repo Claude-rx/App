@@ -1,0 +1,58 @@
+{%- comment -%} GAILC hero: brand promise, one yellow button, one photo. {%- endcomment -%}
+{%- assign s = section.settings -%}
+<section class="g-hero g-surface-{{ s.surface }}" aria-labelledby="hero-{{ section.id }}">
+  <div class="g-container g-hero__grid">
+    <div class="g-hero__copy g-stack g-stack--6">
+      {%- if s.eyebrow != blank -%}<p class="g-eyebrow">{{ s.eyebrow | escape }}</p>{%- endif -%}
+      <h1 class="g-display g-hero__title" id="hero-{{ section.id }}">{{ s.heading | escape }}</h1>
+      {%- if s.text != blank -%}<p class="g-lead g-hero__lead">{{ s.text | escape }}</p>{%- endif -%}
+      <div class="g-row g-hero__cta">
+        {%- if s.btn_label != blank -%}<a class="g-btn g-btn--primary g-btn--lg" href="{% if s.btn_url != blank %}{{ s.btn_url }}{% else %}{% render 'gailc-links', to: s.btn_to %}{% endif %}">{{ s.btn_label | escape }}</a>{%- endif -%}
+        {%- if s.btn2_label != blank -%}<a class="g-btn g-btn--outline g-btn--lg" href="{% if s.btn2_url != blank %}{{ s.btn2_url }}{% else %}{% render 'gailc-links', to: s.btn2_to %}{% endif %}">{{ s.btn2_label | escape }}</a>{%- endif -%}
+      </div>
+      {%- if s.tick1 != blank -%}
+        <ul class="g-ticks g-hero__ticks">
+          <li class="g-tick">{% render 'gailc-icon', name: 'check' %}<span>{{ s.tick1 | escape }}</span></li>
+          {%- if s.tick2 != blank -%}<li class="g-tick">{% render 'gailc-icon', name: 'check' %}<span>{{ s.tick2 | escape }}</span></li>{%- endif -%}
+          {%- if s.tick3 != blank -%}<li class="g-tick">{% render 'gailc-icon', name: 'check' %}<span>{{ s.tick3 | escape }}</span></li>{%- endif -%}
+        </ul>
+      {%- endif -%}
+    </div>
+    <figure class="g-hero__media">
+      <div class="g-media__frame" style="--g-media-ratio: {{ s.ratio }}">
+        {%- render 'gailc-img', image: s.image, asset: s.asset, alt: s.alt, eager: true, sizes: '(min-width: 990px) 46vw, 100vw' -%}
+        {%- if s.dramatization -%}<span class="g-media__flag g-badge g-badge--ink">Dramatization</span>{%- endif -%}
+      </div>
+      {%- if s.caption != blank -%}<figcaption class="g-media__cap">{{ s.caption | escape }}</figcaption>{%- endif -%}
+    </figure>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "GAILC hero",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "The baby-grade standard for pets." },
+    { "type": "textarea", "id": "text", "label": "Text" },
+    { "type": "text", "id": "btn_label", "label": "Button label" },
+    { "type": "select", "id": "btn_to", "label": "Button goes to", "default": "dog-odor", "options": [
+      { "value": "dog-odor", "label": "Dog Odor Sprayer" }, { "value": "cat-odor", "label": "Cat Odor Sprayer" }, { "value": "all", "label": "Shop all" }, { "value": "dogs", "label": "Shop dogs" }, { "value": "cats", "label": "Shop cats" }, { "value": "about", "label": "Our story" }, { "value": "help", "label": "Help" } ] },
+    { "type": "url", "id": "btn_url", "label": "Or a custom link" },
+    { "type": "text", "id": "btn2_label", "label": "Second button label" },
+    { "type": "select", "id": "btn2_to", "label": "Second button goes to", "default": "all", "options": [
+      { "value": "dog-odor", "label": "Dog Odor Sprayer" }, { "value": "cat-odor", "label": "Cat Odor Sprayer" }, { "value": "all", "label": "Shop all" }, { "value": "dogs", "label": "Shop dogs" }, { "value": "cats", "label": "Shop cats" }, { "value": "about", "label": "Our story" }, { "value": "help", "label": "Help" } ] },
+    { "type": "url", "id": "btn2_url", "label": "Or a custom link" },
+    { "type": "text", "id": "tick1", "label": "Tick 1", "info": "Facts only. See docs/DECISIONS.md and Part 6 of the brief." },
+    { "type": "text", "id": "tick2", "label": "Tick 2" },
+    { "type": "text", "id": "tick3", "label": "Tick 3" },
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "text", "id": "asset", "label": "Or a theme asset file name" },
+    { "type": "text", "id": "alt", "label": "Image description (alt text)" },
+    { "type": "checkbox", "id": "dramatization", "label": "AI-generated person or scene: show the Dramatization flag", "default": false },
+    { "type": "text", "id": "caption", "label": "Caption" },
+    { "type": "select", "id": "ratio", "label": "Image shape", "default": "1 / 1", "options": [ { "value": "1 / 1", "label": "Square" }, { "value": "4 / 5", "label": "Portrait 4:5" }, { "value": "5 / 4", "label": "Landscape 5:4" } ] },
+    { "type": "select", "id": "surface", "label": "Background", "default": "page", "options": [ { "value": "page", "label": "Warm white" }, { "value": "soft", "label": "Cream" }, { "value": "card", "label": "White" } ] }
+  ],
+  "presets": [ { "name": "GAILC hero" } ]
+}
+{% endschema %}

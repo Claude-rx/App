@@ -1,0 +1,34 @@
+{%- comment -%} Guarantee band. Real terms only: days stays at 0 (and a CONFIRM marker shows on preview) until Zed confirms the guarantee. {%- endcomment -%}
+{%- assign s = section.settings -%}
+<section class="g-section g-section--tight g-surface-{{ s.surface }}" aria-label="Guarantee">
+  <div class="g-container g-guarantee-band">
+    {%- if s.days > 0 -%}
+      {%- capture g_text -%}{{ s.text | escape }}{%- endcapture -%}
+      {%- capture g_url -%}{% render 'gailc-links', to: 'help' %}{%- endcapture -%}
+      {%- render 'gailc-guarantee', days: s.days, title: s.title, text: g_text, url: g_url -%}
+    {%- else -%}
+      <div class="g-guarantee">
+        <div class="g-guarantee__seal" aria-hidden="true">{% render 'gailc-icon', name: 'shield-check' %}</div>
+        <div class="g-stack g-stack--2">
+          <h2 class="g-h3">{{ s.title_pending | escape }}</h2>
+          <p class="g-small">{{ s.text_pending | escape }} {% render 'gailc-todo', text: 'guarantee name, days and terms (A10); no refund policy is published yet' %}</p>
+          <p><a class="g-link g-small" href="{% render 'gailc-links', to: 'help' %}">Care and order help</a></p>
+        </div>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "GAILC guarantee",
+  "settings": [
+    { "type": "range", "id": "days", "label": "Guarantee days (0 = not confirmed yet)", "min": 0, "max": 120, "step": 10, "default": 0 },
+    { "type": "text", "id": "title", "label": "Guarantee name", "default": "Money-back guarantee" },
+    { "type": "textarea", "id": "text", "label": "Guarantee terms" },
+    { "type": "text", "id": "title_pending", "label": "Title while the terms are not confirmed", "default": "If something is not right, write to us" },
+    { "type": "textarea", "id": "text_pending", "label": "Text while the terms are not confirmed", "default": "Email support@gailcpet.com with your order number and we will sort it out." },
+    { "type": "select", "id": "surface", "label": "Background", "default": "page", "options": [ { "value": "page", "label": "Warm white" }, { "value": "soft", "label": "Cream" }, { "value": "card", "label": "White" } ] }
+  ],
+  "presets": [ { "name": "GAILC guarantee" } ]
+}
+{% endschema %}

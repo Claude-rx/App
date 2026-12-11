@@ -1,0 +1,39 @@
+{
+  "layout": "gailc",
+  "sections": {
+    "hero": {
+      "type": "gailc-rich",
+      "settings": {
+        "eyebrow": "Reviews",
+        "heading": "What buyers say",
+        "level": "h1",
+        "lead": "Real reviews, shown with their source. We leave out reviews that make health claims, and we keep critical ones in.",
+        "center": true,
+        "tight": true,
+        "surface": "soft"
+      }
+    },
+    "reviews": {
+      "type": "gailc-reviews",
+      "settings": {
+        "eyebrow": "",
+        "heading": "Reviews by product",
+        "mode": "all",
+        "collection_handle": "shop-all",
+        "per_product": 12,
+        "surface": "page"
+      }
+    },
+    "guarantee": {
+      "type": "gailc-guarantee-band",
+      "settings": {
+        "surface": "page"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "reviews",
+    "guarantee"
+  ]
+}

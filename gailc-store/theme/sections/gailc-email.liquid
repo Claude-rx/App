@@ -1,0 +1,38 @@
+{%- comment -%} Email capture. No discount is promised unless a real one exists. {%- endcomment -%}
+{%- assign s = section.settings -%}
+<section class="g-section g-section--tight g-surface-{{ s.surface }}" aria-labelledby="news-{{ section.id }}">
+  <div class="g-container g-emailband">
+    <div class="g-stack g-stack--3">
+      <h2 class="g-h2" id="news-{{ section.id }}">{{ s.heading | escape }}</h2>
+      <p>{{ s.text | escape }}</p>
+    </div>
+    {%- form 'customer', class: 'g-news', id: 'g-news-form' -%}
+      <input type="hidden" name="contact[tags]" value="newsletter">
+      <div class="g-inline-form">
+        <label class="g-sr" for="g-news-email">Email address</label>
+        <input class="g-input" id="g-news-email" type="email" name="contact[email]" autocomplete="email" placeholder="Email address" required>
+        <button class="g-btn g-btn--ink" type="submit">{{ s.btn | escape }}</button>
+      </div>
+      {%- if form.posted_successfully? -%}
+        <p class="g-small" role="status">{% render 'gailc-icon', name: 'check-circle', class: 'g-icon--sm' %} Thanks. You are on the list.</p>
+      {%- elsif form.errors -%}
+        <p class="g-small" role="alert">Enter a full email address, like name@example.com.</p>
+      {%- else -%}
+        <p class="g-legal">{{ s.note | escape }}</p>
+      {%- endif -%}
+    {%- endform -%}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "GAILC email sign-up",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Care notes, now and then" },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "New products and plain how-to notes for a home with pets. No made-up discounts, and you can leave any time." },
+    { "type": "text", "id": "btn", "label": "Button label", "default": "Sign up" },
+    { "type": "text", "id": "note", "label": "Note under the form", "default": "We only use your email for GAILC news." },
+    { "type": "select", "id": "surface", "label": "Background", "default": "accent", "options": [ { "value": "accent", "label": "Yellow" }, { "value": "soft", "label": "Cream" }, { "value": "page", "label": "Warm white" } ] }
+  ],
+  "presets": [ { "name": "GAILC email sign-up" } ]
+}
+{% endschema %}

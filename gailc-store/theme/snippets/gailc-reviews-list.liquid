@@ -1,0 +1,14 @@
+{%- comment -%}
+  Prints review cards for one product from its curated gailc_page.reviews metafield.
+  Every review is a real row from the Tmall / 1688 master sheet that passed the claims filter (scripts/build_reviews.py).
+  {% render 'gailc-reviews-list', product: product, limit: 6, wrap: 'li', group: product.handle %}
+{%- endcomment -%}
+{%- liquid
+  assign g_reviews = product.metafields.gailc_page.reviews.value
+  assign g_limit = limit | default: 6
+-%}
+{%- for r in g_reviews limit: g_limit -%}
+  <li{% if group %} data-g-filter-item="{{ group }}"{% endif %}>
+    {%- render 'gailc-review-card', quote: r.q, owner: r.o, date: r.d, platform: r.p, variant: r.v -%}
+  </li>
+{%- endfor -%}

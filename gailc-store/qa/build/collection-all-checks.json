@@ -1,0 +1,50 @@
+{
+  "390": {
+    "height": 5981,
+    "hscroll": false,
+    "scrollWidth": 390,
+    "broken": [],
+    "liquidError": false,
+    "nan": false,
+    "zero": false,
+    "fonts": [
+      "Noto Sans SC 900",
+      "Noto Sans 400",
+      "Noto Sans 500",
+      "Noto Sans 700",
+      "Noto Sans Fallback normal"
+    ],
+    "overflowing": [
+      "g-chip"
+    ],
+    "h1": 1,
+    "theme": 187774828621,
+    "title": "All GAILC Products for Dogs and Cats | GAILC",
+    "todos": 24,
+    "sp": "",
+    "jsErrors": []
+  },
+  "1440": {
+    "height": 4058,
+    "hscroll": false,
+    "scrollWidth": 1440,
+    "broken": [],
+    "liquidError": false,
+    "nan": false,
+    "zero": false,
+    "fonts": [
+      "Noto Sans SC 900",
+      "Noto Sans 400",
+      "Noto Sans 500",
+      "Noto Sans 700",
+      "Noto Sans Fallback normal"
+    ],
+    "overflowing": [],
+    "h1": 1,
+    "theme": 187774828621,
+    "title": "All GAILC Products for Dogs and Cats | GAILC",
+    "todos": 24,
+    "sp": "",
+    "jsErrors": []
+  }
+}

@@ -1,0 +1,48 @@
+{%- comment -%} Icon + benefit columns ("Why GAILC"). {%- endcomment -%}
+{%- assign s = section.settings -%}
+<section class="g-section {% if s.surface == 'dark' %}g-on-dark{% else %}g-surface-{{ s.surface }}{% endif %}" aria-labelledby="cols-{{ section.id }}">
+  <div class="g-container">
+    <header class="g-section-head{% if s.center %} g-section-head--center{% endif %}">
+      {%- if s.eyebrow != blank -%}<p class="g-eyebrow">{{ s.eyebrow | escape }}</p>{%- endif -%}
+      <h2 class="g-h2" id="cols-{{ section.id }}">{{ s.heading | escape }}</h2>
+      {%- if s.text != blank -%}<p class="g-lead">{{ s.text | escape }}</p>{%- endif -%}
+    </header>
+    <ul class="g-cols g-cols--{{ section.blocks.size }}" role="list">
+      {%- for block in section.blocks -%}
+        <li class="g-col" {{ block.shopify_attributes }}>
+          <span class="g-icon-disc{% if s.surface == 'dark' %} g-icon-disc--accent{% endif %}">{% render 'gailc-icon', name: block.settings.icon %}</span>
+          <h3 class="g-h3">{{ block.settings.title | escape }}</h3>
+          <p>{{ block.settings.text | escape }}</p>
+        </li>
+      {%- endfor -%}
+    </ul>
+    {%- if s.btn_label != blank -%}
+      <p class="g-cols__more{% if s.center %} g-center{% endif %}"><a class="g-btn {% if s.surface == 'dark' %}g-btn--primary{% else %}g-btn--ink{% endif %}" href="{% if s.btn_url != blank %}{{ s.btn_url }}{% else %}{% render 'gailc-links', to: s.btn_to %}{% endif %}">{{ s.btn_label | escape }}</a></p>
+    {%- endif -%}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "GAILC icon columns",
+  "max_blocks": 4,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Why GAILC" },
+    { "type": "textarea", "id": "text", "label": "Text" },
+    { "type": "checkbox", "id": "center", "label": "Centre the heading", "default": false },
+    { "type": "text", "id": "btn_label", "label": "Button label" },
+    { "type": "select", "id": "btn_to", "label": "Button goes to", "default": "about", "options": [ { "value": "about", "label": "Our story" }, { "value": "all", "label": "Shop all" }, { "value": "help", "label": "Help" }, { "value": "reviews", "label": "Reviews" }, { "value": "dog-odor", "label": "Dog Odor Sprayer" } ] },
+    { "type": "url", "id": "btn_url", "label": "Or a custom link" },
+    { "type": "select", "id": "surface", "label": "Background", "default": "soft", "options": [ { "value": "page", "label": "Warm white" }, { "value": "soft", "label": "Cream" }, { "value": "card", "label": "White" }, { "value": "dark", "label": "Ink" } ] }
+  ],
+  "blocks": [
+    { "type": "col", "name": "Column", "settings": [
+      { "type": "select", "id": "icon", "label": "Icon", "default": "heart", "options": [
+        { "value": "heart", "label": "Heart" }, { "value": "flask", "label": "Flask" }, { "value": "refill", "label": "Refill" }, { "value": "leaf", "label": "Leaf" }, { "value": "shield-check", "label": "Shield" }, { "value": "truck", "label": "Truck" }, { "value": "returns", "label": "Returns" }, { "value": "mail", "label": "Mail" }, { "value": "chat", "label": "Chat" }, { "value": "clock", "label": "Clock" }, { "value": "paw", "label": "Paw" }, { "value": "droplets", "label": "Droplets" }, { "value": "wind", "label": "Wind" }, { "value": "sun", "label": "Sun" }, { "value": "home", "label": "Home" }, { "value": "smile", "label": "Smile" }, { "value": "award", "label": "Award" }, { "value": "package-check", "label": "Package" }, { "value": "eye", "label": "Eye" }, { "value": "sparkles", "label": "Sparkles" } ] },
+      { "type": "text", "id": "title", "label": "Title", "default": "Title" },
+      { "type": "textarea", "id": "text", "label": "Text" }
+    ] }
+  ],
+  "presets": [ { "name": "GAILC icon columns" } ]
+}
+{% endschema %}

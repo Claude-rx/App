@@ -1,0 +1,752 @@
+{
+  "layout": "gailc",
+  "sections": {
+    "main": {
+      "type": "gailc-pdp",
+      "settings": {
+        "headline": "Daily mouth care for dogs, poured into the water bowl",
+        "cta_label": "Add to cart",
+        "pack_notes": true,
+        "show_details": false,
+        "guarantee_days": 0,
+        "subhead": "A probiotic water additive for dogs who will not sit still for a toothbrush.",
+        "summary": "Dog Dental Water is a water additive made for dogs only. Add 3 to 6 pumps to every 100 mL of fresh drinking water, and your dog's mouth-care routine happens while they drink. No toothbrush and no wrestling. The label lists four named cultures, three enzymes, vitamin B2, prebiotics and purified water.",
+        "benefits": "Made for dogs only, in 102 mL and 305 mL bottles\nDosing pump included: 3 to 6 pumps per 100 mL of water\nFour named cultures and three enzymes, listed on the label\nShelf life of 18 months, printed on the label",
+        "packs": "One 102 mL bottle of the dog formula with a dosing pump.\nOne 305 mL bottle of the dog formula with a dosing pump.",
+        "safety": "For dogs only. Dilute as shown on the label and keep a bowl of plain fresh water available."
+      },
+      "blocks": {
+        "assure-1": {
+          "type": "assure",
+          "settings": {
+            "icon": "lock",
+            "text": "Secure checkout"
+          }
+        },
+        "assure-2": {
+          "type": "assure",
+          "settings": {
+            "icon": "mail",
+            "text": "Questions? Email support@gailcpet.com"
+          }
+        },
+        "assure-3": {
+          "type": "assure",
+          "settings": {
+            "icon": "truck",
+            "text": "Shipping cost is shown at checkout before you pay",
+            "todo": "US shipping zone, cost and delivery time"
+          }
+        }
+      },
+      "block_order": [
+        "assure-1",
+        "assure-2",
+        "assure-3"
+      ]
+    },
+    "sp06": {
+      "type": "gailc-sp-story",
+      "settings": {
+        "sp": "06",
+        "heading": "Most dogs will not let you brush their teeth",
+        "surface": "page",
+        "eyebrow": "The problem",
+        "lead": "Everyone agrees that dogs need mouth care. Very few dogs agree to the toothbrush.",
+        "body": "<p>You buy the brush and the paste. Your dog clamps their jaw, backs under the table, and looks at you as if you have broken a promise. You try again on Sunday. By the second week the brush is in a drawer.</p><p>The breath does not go away because the routine did. You notice it at close range: the face lick in the morning, the yawn on the sofa, the car ride with the windows up. One buyer put it this way: \"every time is like a battle.\"</p>",
+        "layout": "points",
+        "asset": "gailc-ddw-problem.jpg",
+        "alt": "A dog turning its head away from a toothbrush",
+        "ratio": "4 / 5",
+        "dramatization": true,
+        "media_right": true
+      },
+      "blocks": {
+        "point-1": {
+          "type": "point",
+          "settings": {
+            "icon": "hand",
+            "title": "Brushing turns into a wrestling match",
+            "text": "So it happens once, or never."
+          }
+        },
+        "point-2": {
+          "type": "point",
+          "settings": {
+            "icon": "cookie",
+            "title": "Chews are gone in seconds",
+            "text": "A treat is not a daily routine."
+          }
+        },
+        "point-3": {
+          "type": "point",
+          "settings": {
+            "icon": "wind",
+            "title": "You notice it up close",
+            "text": "On the sofa, in the car, during a cuddle."
+          }
+        }
+      },
+      "block_order": [
+        "point-1",
+        "point-2",
+        "point-3"
+      ]
+    },
+    "sp07": {
+      "type": "gailc-sp-story",
+      "settings": {
+        "sp": "07",
+        "heading": "Why dog breath builds up between meals",
+        "surface": "soft",
+        "eyebrow": "Why it happens",
+        "lead": "A dog cannot rinse, floss or brush. Whatever a meal leaves behind stays where it is.",
+        "body": "<p>Every bowl of food leaves traces of protein, fat and plant fibre on the teeth, the tongue and along the gum line. Those traces sit there between meals. As they break down, they smell. The next meal adds another layer.</p><p>The usual answer is brushing, and the earlier section explains how that goes. So the real problem is not that owners do not care. It is that the one routine built for this job depends on a dog holding still.</p>",
+        "layout": "flow"
+      },
+      "blocks": {
+        "point-1": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "A meal leaves residue",
+            "text": "Protein, fat and plant fibre stay on teeth and tongue."
+          }
+        },
+        "point-2": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Residue sits between meals",
+            "text": "A dog has no way to rinse it off."
+          }
+        },
+        "point-3": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "The smell builds",
+            "text": "Layer on layer, day after day."
+          }
+        },
+        "point-4": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Brushing gets skipped",
+            "text": "Because the dog will not hold still, the cycle repeats."
+          }
+        }
+      },
+      "block_order": [
+        "point-1",
+        "point-2",
+        "point-3",
+        "point-4"
+      ]
+    },
+    "sp08": {
+      "type": "gailc-sp-story",
+      "settings": {
+        "sp": "08",
+        "heading": "A routine that rides on the water bowl",
+        "surface": "card",
+        "eyebrow": "How it works",
+        "lead": "Your dog already drinks many times a day. Dog Dental Water puts the routine there.",
+        "body": "<p>You pump the formula into fresh drinking water. Your dog drinks as usual, and each drink carries the formula across the teeth and the tongue. Nothing to hold, nothing to chew, nothing to chase.</p><p><strong>What the label lists:</strong> four named cultures (Lactobacillus reuteri LR108, Lactobacillus plantarum LP194, Pediococcus acidilactici PA153 and Lactobacillus acidophilus LA71), at least 7.7 million CFU per mL on the production date. Three enzymes: neutral protease, lipase and cellulase, the enzyme types that act on protein, fat and plant fibre. Plus vitamin B2, prebiotics and purified water.</p>",
+        "layout": "flow",
+        "note": "Not intended to diagnose, treat, cure or prevent any disease. Ask your veterinarian about health concerns.",
+        "photo": 4,
+        "alt": "The ingredient panel printed on the 305 mL Dog Dental Water bottle",
+        "caption": "The ingredient panel on the 305 mL bottle.",
+        "ratio": "auto",
+        "todo_kind": "PROOF NEEDED",
+        "todo": "supplier or lab test of the effect on breath odor, so the page can state the result as a GAILC claim"
+      },
+      "blocks": {
+        "point-1": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Pump",
+            "text": "3 to 6 pumps for every 100 mL of fresh water."
+          }
+        },
+        "point-2": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Drink",
+            "text": "Your dog drinks as usual."
+          }
+        },
+        "point-3": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Refill",
+            "text": "Mix a fresh bowl at every water change."
+          }
+        }
+      },
+      "block_order": [
+        "point-1",
+        "point-2",
+        "point-3"
+      ]
+    },
+    "sp09": {
+      "type": "gailc-sp-compare",
+      "settings": {
+        "sp": "09",
+        "heading": "Why the usual fixes get dropped",
+        "surface": "soft",
+        "eyebrow": "How it compares",
+        "lead": "Each of these can work. The trouble is how often they actually happen in a real home.",
+        "note": "Categories only, no brands. Brushing is still the most direct way to clean teeth. Dental water is for the days brushing does not happen, and for dogs who refuse the brush.",
+        "us": "Dog Dental Water",
+        "col1": "Toothbrush and paste",
+        "col2": "Dental chews",
+        "col3": "Mouth sprays and wipes"
+      },
+      "blocks": {
+        "row-1": {
+          "type": "row",
+          "settings": {
+            "label": "No handling of your dog's mouth",
+            "us": "yes",
+            "c1": "no",
+            "c2": "yes",
+            "c3": "no"
+          }
+        },
+        "row-2": {
+          "type": "row",
+          "settings": {
+            "label": "Rides on something your dog does every day",
+            "us": "yes",
+            "us_note": "drinking",
+            "c1": "no",
+            "c2": "text",
+            "c2_note": "Given as a treat",
+            "c3": "no"
+          }
+        },
+        "row-3": {
+          "type": "row",
+          "settings": {
+            "label": "A measured amount each time",
+            "us": "yes",
+            "us_note": "3 to 6 pumps per 100 mL",
+            "c1": "text",
+            "c1_note": "Judged by eye",
+            "c2": "yes",
+            "c2_note": "one chew",
+            "c3": "text",
+            "c3_note": "Judged by eye"
+          }
+        },
+        "row-4": {
+          "type": "row",
+          "settings": {
+            "label": "Takes seconds",
+            "us": "yes",
+            "c1": "no",
+            "c2": "yes",
+            "c3": "text",
+            "c3_note": "Depends on the dog"
+          }
+        }
+      },
+      "block_order": [
+        "row-1",
+        "row-2",
+        "row-3",
+        "row-4"
+      ]
+    },
+    "sp10": {
+      "type": "gailc-sp-story",
+      "settings": {
+        "sp": "10",
+        "heading": "Built for the dog, and for the person holding the bottle",
+        "surface": "page",
+        "eyebrow": "Why owners stick with it",
+        "lead": "A routine only works if it survives a busy week. These are the details that make this one easy to keep.",
+        "layout": "points"
+      },
+      "blocks": {
+        "point-1": {
+          "type": "point",
+          "settings": {
+            "icon": "dog",
+            "title": "Made for dogs only",
+            "text": "A dog formula in a dog bottle. Cats have their own Cat Dental Water."
+          }
+        },
+        "point-2": {
+          "type": "point",
+          "settings": {
+            "icon": "droplets",
+            "title": "A pump, not guesswork",
+            "text": "The dosing pump comes with the bottle: 3 to 6 pumps per 100 mL of water."
+          }
+        },
+        "point-3": {
+          "type": "point",
+          "settings": {
+            "icon": "flask",
+            "title": "Named cultures, not a vague blend",
+            "text": "Four cultures with their strain codes are printed on the label."
+          }
+        },
+        "point-4": {
+          "type": "point",
+          "settings": {
+            "icon": "eye",
+            "title": "A label you can read",
+            "text": "Ingredients, shelf life, storage and the standard number Q/YYQM01001-2025 are all on the bottle."
+          }
+        },
+        "point-5": {
+          "type": "point",
+          "settings": {
+            "icon": "smile",
+            "title": "An easy start for fussy drinkers",
+            "text": "Begin with 3 pumps per 100 mL and keep a bowl of plain water next to it."
+          }
+        },
+        "point-6": {
+          "type": "point",
+          "settings": {
+            "icon": "layers",
+            "title": "Two sizes, one ratio",
+            "text": "The 102 mL and 305 mL bottles are mixed exactly the same way."
+          }
+        }
+      },
+      "block_order": [
+        "point-1",
+        "point-2",
+        "point-3",
+        "point-4",
+        "point-5",
+        "point-6"
+      ]
+    },
+    "sp11": {
+      "type": "gailc-sp-ba",
+      "settings": {
+        "sp": "11",
+        "heading": "The same week, two ways",
+        "surface": "card",
+        "eyebrow": "A week at home",
+        "lead": "A written picture of the routine, not a photo of a result.",
+        "before": "The toothbrush comes out and your dog leaves the room\nYou skip brushing \"just this week\", again\nYou turn your head during the morning face lick\nYou are not sure what, if anything, you are doing about it",
+        "after": "Mouth care happens at the water bowl, at every refill\nNo holding, no chasing, no wrestling\nA measured amount you can see: 3 to 6 pumps per 100 mL\nYou know what is in the bowl, because the ingredient list is on the label",
+        "note": "A typical routine, described in words. Results vary from dog to dog.",
+        "todo_kind": "IMAGE NEEDED",
+        "todo": "real owner photos or a before and after breath test, if GAILC wants to show a result here"
+      }
+    },
+    "sp12": {
+      "type": "gailc-sp-proof",
+      "settings": {
+        "sp": "12",
+        "heading": "Proof you can check",
+        "surface": "soft",
+        "eyebrow": "What we can show you",
+        "lead": "We only show what is on file. Where proof is still missing, we say nothing rather than guess."
+      },
+      "blocks": {
+        "card-1": {
+          "type": "card",
+          "settings": {
+            "kind": "reviews",
+            "label": "written buyer reviews on file",
+            "text": "From GAILC's own store listings in China, translated into English. A selection is shown below, including a critical one."
+          }
+        },
+        "card-2": {
+          "type": "card",
+          "settings": {
+            "kind": "fact",
+            "label": "named cultures on the label",
+            "text": "Lactobacillus reuteri LR108, Lactobacillus plantarum LP194, Pediococcus acidilactici PA153 and Lactobacillus acidophilus LA71.",
+            "figure": "4",
+            "source": "Source: product label"
+          }
+        },
+        "card-3": {
+          "type": "card",
+          "settings": {
+            "kind": "fact",
+            "label": "CFU per mL, at least",
+            "text": "The label value for live cultures, measured on the production date.",
+            "figure": "7.7M",
+            "source": "Source: product label"
+          }
+        },
+        "card-4": {
+          "type": "card",
+          "settings": {
+            "kind": "fact",
+            "label": "months of shelf life",
+            "text": "Stored in a cool, dry place away from direct sunlight.",
+            "figure": "18",
+            "source": "Source: product label"
+          }
+        },
+        "card-5": {
+          "type": "card",
+          "settings": {
+            "kind": "pending",
+            "label": "Proof still needed",
+            "text": "English lab report or supplier test for the breath effect"
+          }
+        },
+        "card-6": {
+          "type": "card",
+          "settings": {
+            "kind": "pending",
+            "label": "Proof still needed",
+            "text": "buyer review photos (the A9 photo files were not received)"
+          }
+        }
+      },
+      "block_order": [
+        "card-1",
+        "card-2",
+        "card-3",
+        "card-4",
+        "card-5",
+        "card-6"
+      ]
+    },
+    "sp13": {
+      "type": "gailc-sp-story",
+      "settings": {
+        "sp": "13",
+        "heading": "Mouth care that actually happens",
+        "surface": "dark",
+        "eyebrow": "The outcome",
+        "lead": "Picture the routine at its simplest. You fill the bowl, press the pump a few times, and walk away.",
+        "body": "<p>No brush to find, no dog to catch, no guilt about another skipped week. The job is done at the bowl, every day, by the dog. What you get back is the easy part of having a dog: the close moments, without the daily battle before them.</p>",
+        "layout": "promise",
+        "asset": "gailc-ddw-outcome.jpg",
+        "alt": "A dog drinking from a water bowl at home",
+        "ratio": "4 / 5",
+        "dramatization": true,
+        "media_right": false,
+        "cta_label": "Add Dog Dental Water"
+      },
+      "blocks": {
+        "point-1": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Seconds, not a struggle",
+            "text": "Fill, pump, done."
+          }
+        },
+        "point-2": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Every bowl, every day",
+            "text": "The routine no longer depends on your dog's mood."
+          }
+        },
+        "point-3": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "One less thing to feel bad about",
+            "text": "Mouth care is finally on the done list."
+          }
+        }
+      },
+      "block_order": [
+        "point-1",
+        "point-2",
+        "point-3"
+      ]
+    },
+    "sp14": {
+      "type": "gailc-sp-steps",
+      "settings": {
+        "sp": "14",
+        "heading": "Three pumps to start",
+        "surface": "card",
+        "eyebrow": "How to use it",
+        "care": "<p>Store the bottle in a cool, dry place away from direct sunlight. Shelf life is 18 months; the production date is in the code on the bottle. For dogs only.</p><p>Not intended to diagnose, treat, cure or prevent any disease. Ask your veterinarian about health concerns.</p>",
+        "photo": 5,
+        "alt": "Label diagram: 100 mL of water to 3 to 6 pumps of Dog Dental Water",
+        "caption": "The pump guide printed on the label.",
+        "ratio": "auto",
+        "todo_kind": "CONFIRM",
+        "todo": "minimum age for puppies, and any dogs that should not use it, from the supplier spec"
+      },
+      "blocks": {
+        "step-1": {
+          "type": "step",
+          "settings": {
+            "title": "Fill the bowl with fresh water",
+            "text": "Use the amount your dog normally drinks."
+          }
+        },
+        "step-2": {
+          "type": "step",
+          "settings": {
+            "title": "Add 3 to 6 pumps for every 100 mL",
+            "text": "Start with 3 pumps per 100 mL while your dog gets used to the taste."
+          }
+        },
+        "step-3": {
+          "type": "step",
+          "settings": {
+            "title": "Let your dog drink as usual",
+            "text": "Keep a separate bowl of plain fresh water available."
+          }
+        },
+        "step-4": {
+          "type": "step",
+          "settings": {
+            "title": "Mix a fresh bowl at every refill",
+            "text": "The 102 mL and 305 mL bottles use the same ratio.",
+            "todo": "how long a mixed bowl can stand before it should be replaced"
+          }
+        }
+      },
+      "block_order": [
+        "step-1",
+        "step-2",
+        "step-3",
+        "step-4"
+      ]
+    },
+    "sp15": {
+      "type": "gailc-sp-guarantee",
+      "settings": {
+        "sp": "15",
+        "surface": "soft",
+        "heading": "Try it with your own dog. If it is not right, you get your money back.",
+        "days": 0,
+        "eyebrow": "Our promise",
+        "heading_pending": "If it is not right for your dog, write to us",
+        "body_pending": "<p>Some dogs take to it on day one and some need a little time. If Dog Dental Water is not right for your dog, email support@gailcpet.com with your order number. A person reads every message and will put it right.</p>",
+        "body": "<p>Some dogs take to it on day one and some need a little time. If Dog Dental Water is not right for your dog, email support@gailcpet.com with your order number. A person reads every message and will put it right.</p>",
+        "cta_label": "Add Dog Dental Water"
+      }
+    },
+    "sp16": {
+      "type": "gailc-sp-offer",
+      "settings": {
+        "sp": "16",
+        "heading": "Pick your bottle",
+        "surface": "page",
+        "eyebrow": "The offer",
+        "lead": "Two sizes, one formula, one mixing ratio.",
+        "body": "<p>The 102 mL bottle is the simple way to find out whether your dog takes to it. The 305 mL bottle is the one for daily use, a big drinker, or a home with more than one dog. Both come with the dosing pump, so there is nothing else to buy. The price you see is the price you pay, with no made-up discount.</p>",
+        "packs": "The try-it size, with a dosing pump.\nThe daily-use size, with a dosing pump.",
+        "urgency": "A routine only works once it starts. Order today and the first bowl can be down the day your bottle arrives.",
+        "urgency_todo": "US delivery time and daily dispatch cut-off; mL per pump, to state how many bowls each bottle makes",
+        "reassure": "Secure checkout. Questions go to support@gailcpet.com.",
+        "cta_label": "Choose your bottle",
+        "scarcity": "We do not run countdown timers or fake low-stock warnings. If a size is out of stock, this page says so and the button switches off. When stock is tracked and running low, the real number shows here.",
+        "scarcity_todo": "batch size or restock lead time, if supply is limited in practice",
+        "show_stock": true
+      }
+    },
+    "sp18": {
+      "type": "gailc-reviews",
+      "settings": {
+        "sp": "18",
+        "heading": "What dog owners say",
+        "mode": "product",
+        "per_product": 6,
+        "surface": "soft",
+        "btn_label": "Read reviews for every product",
+        "eyebrow": "Real buyers",
+        "text": "Real buyers, in their own words. Each review shows where it came from and when it was written. One of them is critical, because that is what real reviews look like."
+      }
+    },
+    "sp19": {
+      "type": "gailc-faq",
+      "settings": {
+        "sp": "19",
+        "heading": "Questions, answered",
+        "schema": true,
+        "surface": "card",
+        "btn_label": "More help",
+        "eyebrow": "Good to know"
+      },
+      "blocks": {
+        "qa-1": {
+          "type": "qa",
+          "settings": {
+            "q": "Is it for dogs only?",
+            "a": "<p>Yes. This is the dog formula. Cats have their own Cat Dental Water, with its own label and mixing instructions.</p>"
+          }
+        },
+        "qa-2": {
+          "type": "qa",
+          "settings": {
+            "q": "How much do I add?",
+            "a": "<p>Add 3 to 6 pumps for every 100 mL of fresh drinking water, using the pump that comes with the bottle. Start with 3 pumps per 100 mL.</p>"
+          }
+        },
+        "qa-3": {
+          "type": "qa",
+          "settings": {
+            "q": "My dog is fussy. Will they drink it?",
+            "a": "<p>Many buyers write that their dog drinks it without fuss. Some say their dog needed a couple of days, and one review on this page describes exactly that. Start with 3 pumps per 100 mL and keep a separate bowl of plain fresh water available.</p>"
+          }
+        },
+        "qa-4": {
+          "type": "qa",
+          "settings": {
+            "q": "What is in it?",
+            "a": "<p>The label lists Lactobacillus reuteri LR108, Lactobacillus plantarum LP194, Pediococcus acidilactici PA153, Lactobacillus acidophilus LA71, neutral protease, lipase, cellulase, vitamin B2, prebiotics and purified water.</p>"
+          }
+        },
+        "qa-5": {
+          "type": "qa",
+          "settings": {
+            "q": "Does it replace brushing?",
+            "a": "<p>No. Brushing is still the most direct way to clean teeth. Dental water is an everyday addition, and a fallback for dogs who refuse the brush.</p>"
+          }
+        },
+        "qa-6": {
+          "type": "qa",
+          "settings": {
+            "q": "Do the 102 mL and 305 mL bottles use the same ratio?",
+            "a": "<p>Yes. Both dog bottles are mixed at 3 to 6 pumps per 100 mL of water.</p>"
+          }
+        },
+        "qa-7": {
+          "type": "qa",
+          "settings": {
+            "q": "How do I store it, and how long does it keep?",
+            "a": "<p>Store it in a cool, dry place away from direct sunlight. The shelf life on the label is 18 months, and the production date is in the code on the bottle.</p>"
+          }
+        },
+        "qa-8": {
+          "type": "qa",
+          "settings": {
+            "q": "Can puppies, or dogs with a health condition, use it?",
+            "a": "<p>Ask your veterinarian first. This product is not intended to diagnose, treat, cure or prevent any disease.</p>",
+            "todo": "minimum age from the supplier spec"
+          }
+        },
+        "qa-9": {
+          "type": "qa",
+          "settings": {
+            "q": "Where do the reviews come from?",
+            "a": "<p>They are real reviews from buyers on GAILC's own store listings in China, translated into English. Each one shows its source and date. The source has no star ratings, so we show none.</p>"
+          }
+        },
+        "qa-10": {
+          "type": "qa",
+          "settings": {
+            "q": "How do I get help with an order?",
+            "a": "<p>Email support@gailcpet.com with your order number. A person reads every message.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "qa-1",
+        "qa-2",
+        "qa-3",
+        "qa-4",
+        "qa-5",
+        "qa-6",
+        "qa-7",
+        "qa-8",
+        "qa-9",
+        "qa-10"
+      ]
+    },
+    "sp20": {
+      "type": "gailc-sp-service",
+      "settings": {
+        "sp": "20",
+        "heading": "A person answers your email",
+        "surface": "soft",
+        "eyebrow": "Help",
+        "lead": "Questions before you order and help after it go to the same inbox: support@gailcpet.com. A person reads every message."
+      },
+      "blocks": {
+        "card-1": {
+          "type": "card",
+          "settings": {
+            "icon": "mail",
+            "title": "Email us",
+            "text": "Write to support@gailcpet.com before or after you order.",
+            "todo": "reply time and support hours",
+            "link_label": "Write to support",
+            "email": "support@gailcpet.com"
+          }
+        },
+        "card-2": {
+          "type": "card",
+          "settings": {
+            "icon": "package-check",
+            "title": "Orders and delivery",
+            "text": "Shipping cost is shown at checkout before you pay.",
+            "todo": "US shipping zone, cost and delivery time",
+            "link_label": "Care and order help",
+            "to": "help"
+          }
+        },
+        "card-3": {
+          "type": "card",
+          "settings": {
+            "icon": "returns",
+            "title": "If it is not right",
+            "text": "Tell us your order number and what went wrong, and we will sort it out.",
+            "todo": "refund policy text",
+            "link_label": "Contact us",
+            "to": "contact"
+          }
+        }
+      },
+      "block_order": [
+        "card-1",
+        "card-2",
+        "card-3"
+      ]
+    },
+    "related": {
+      "type": "gailc-product-grid",
+      "settings": {
+        "eyebrow": "Goes well with",
+        "heading": "More from GAILC",
+        "collection_handle": "shop-all",
+        "limit": 4,
+        "cols": "4",
+        "chips": false,
+        "skip_current": true,
+        "surface": "page"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "sp06",
+    "sp07",
+    "sp08",
+    "sp09",
+    "sp10",
+    "sp11",
+    "sp12",
+    "sp13",
+    "sp14",
+    "sp15",
+    "sp16",
+    "sp18",
+    "sp19",
+    "sp20",
+    "related"
+  ]
+}

@@ -1,0 +1,56 @@
+{%- comment -%} Text with an optional image: page heroes, brand story blocks. Heading level is a setting so each page has one H1. {%- endcomment -%}
+{%- assign s = section.settings -%}
+<section class="g-section{% if s.tight %} g-section--tight{% endif %} {% if s.surface == 'dark' %}g-on-dark{% else %}g-surface-{{ s.surface }}{% endif %}" aria-labelledby="rich-{{ section.id }}">
+  <div class="g-container{% if s.image != blank or s.asset != blank %} g-split{% if s.media_right %} g-split--media-right{% endif %}{% endif %}">
+    {%- if s.image != blank or s.asset != blank -%}
+      <figure class="g-media">
+        <div class="g-media__frame" style="--g-media-ratio: {{ s.ratio }}">
+          {%- render 'gailc-img', image: s.image, asset: s.asset, alt: s.alt -%}
+          {%- if s.dramatization -%}<span class="g-media__flag g-badge g-badge--ink">Dramatization</span>{%- endif -%}
+        </div>
+        {%- if s.caption != blank -%}<figcaption class="g-media__cap">{{ s.caption | escape }}</figcaption>{%- endif -%}
+      </figure>
+    {%- endif -%}
+    <div class="g-stack g-stack--6 g-rich{% if s.center %} g-rich--center{% endif %}">
+      {%- if s.eyebrow != blank -%}<p class="g-eyebrow">{{ s.eyebrow | escape }}</p>{%- endif -%}
+      {%- if s.level == 'h1' -%}
+        <h1 class="g-h1" id="rich-{{ section.id }}">{{ s.heading | default: page.title | escape }}</h1>
+      {%- else -%}
+        <h2 class="g-h2" id="rich-{{ section.id }}">{{ s.heading | escape }}</h2>
+      {%- endif -%}
+      {%- if s.lead != blank -%}<p class="g-lead">{{ s.lead | escape }}</p>{%- endif -%}
+      {%- if s.body != blank -%}<div class="g-prose g-rte">{{ s.body }}</div>{%- endif -%}
+      {%- if s.todo != blank -%}<p>{% render 'gailc-todo', text: s.todo %}</p>{%- endif -%}
+      {%- if s.btn_label != blank -%}
+        <div class="g-row"><a class="g-btn {% if s.surface == 'dark' %}g-btn--primary{% else %}g-btn--ink{% endif %}" href="{% if s.btn_url != blank %}{{ s.btn_url }}{% else %}{% render 'gailc-links', to: s.btn_to %}{% endif %}">{{ s.btn_label | escape }}</a></div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "GAILC text + image",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "text", "id": "heading", "label": "Heading" },
+    { "type": "select", "id": "level", "label": "Heading level", "default": "h2", "options": [ { "value": "h1", "label": "H1 (page title)" }, { "value": "h2", "label": "H2" } ] },
+    { "type": "textarea", "id": "lead", "label": "Lead text" },
+    { "type": "richtext", "id": "body", "label": "Body" },
+    { "type": "text", "id": "todo", "label": "Open point to confirm (shows only on preview themes)" },
+    { "type": "text", "id": "btn_label", "label": "Button label" },
+    { "type": "select", "id": "btn_to", "label": "Button goes to", "default": "all", "options": [ { "value": "all", "label": "Shop all" }, { "value": "dogs", "label": "Shop dogs" }, { "value": "cats", "label": "Shop cats" }, { "value": "dog-odor", "label": "Dog Odor Sprayer" }, { "value": "about", "label": "Our story" }, { "value": "help", "label": "Help" }, { "value": "reviews", "label": "Reviews" }, { "value": "contact", "label": "Contact" } ] },
+    { "type": "url", "id": "btn_url", "label": "Or a custom link" },
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "text", "id": "asset", "label": "Or a theme asset file name" },
+    { "type": "text", "id": "alt", "label": "Image description (alt text)" },
+    { "type": "text", "id": "caption", "label": "Caption" },
+    { "type": "checkbox", "id": "dramatization", "label": "AI-generated scene: show the Dramatization flag", "default": false },
+    { "type": "checkbox", "id": "media_right", "label": "Image on the right", "default": false },
+    { "type": "checkbox", "id": "center", "label": "Centre the text (no image)", "default": false },
+    { "type": "checkbox", "id": "tight", "label": "Less space above and below", "default": false },
+    { "type": "select", "id": "ratio", "label": "Image shape", "default": "5 / 4", "options": [ { "value": "1 / 1", "label": "Square" }, { "value": "4 / 5", "label": "Portrait 4:5" }, { "value": "5 / 4", "label": "Landscape 5:4" } ] },
+    { "type": "select", "id": "surface", "label": "Background", "default": "page", "options": [ { "value": "page", "label": "Warm white" }, { "value": "soft", "label": "Cream" }, { "value": "card", "label": "White" }, { "value": "dark", "label": "Ink" } ] }
+  ],
+  "presets": [ { "name": "GAILC text + image" } ]
+}
+{% endschema %}

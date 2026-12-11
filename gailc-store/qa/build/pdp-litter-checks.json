@@ -1,0 +1,54 @@
+{
+  "390": {
+    "height": 5700,
+    "hscroll": false,
+    "scrollWidth": 390,
+    "broken": [],
+    "liquidError": false,
+    "nan": false,
+    "zero": false,
+    "fonts": [
+      "Noto Sans SC 900",
+      "Noto Sans 400",
+      "Noto Sans 500",
+      "Noto Sans 700",
+      "Noto Sans Fallback normal"
+    ],
+    "overflowing": [
+      "g-gallery__slide",
+      "IMG"
+    ],
+    "h1": 1,
+    "theme": 187774828621,
+    "title": "Mineral Clumping Cat Litter | GAILC",
+    "todos": 9,
+    "sp": "01 02 03 04 05",
+    "jsErrors": []
+  },
+  "1440": {
+    "height": 3805,
+    "hscroll": false,
+    "scrollWidth": 1440,
+    "broken": [],
+    "liquidError": false,
+    "nan": false,
+    "zero": false,
+    "fonts": [
+      "Noto Sans SC 900",
+      "Noto Sans 400",
+      "Noto Sans 500",
+      "Noto Sans 700",
+      "Noto Sans Fallback normal"
+    ],
+    "overflowing": [
+      "g-gallery__slide",
+      "IMG"
+    ],
+    "h1": 1,
+    "theme": 187774828621,
+    "title": "Mineral Clumping Cat Litter | GAILC",
+    "todos": 9,
+    "sp": "01 02 03 04 05",
+    "jsErrors": []
+  }
+}

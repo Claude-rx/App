@@ -1,0 +1,50 @@
+{
+  "layout": "gailc",
+  "sections": {
+    "main": {
+      "type": "gailc-contact-form",
+      "settings": {}
+    },
+    "faq": {
+      "type": "gailc-faq",
+      "settings": {
+        "heading": "Before you write",
+        "surface": "soft"
+      },
+      "blocks": {
+        "qa-1": {
+          "type": "qa",
+          "settings": {
+            "q": "Where is my order?",
+            "a": "<p>Send us your order number and the email you used at checkout. We will check the status and reply.</p>",
+            "todo": "tracking page or carrier link"
+          }
+        },
+        "qa-2": {
+          "type": "qa",
+          "settings": {
+            "q": "Can I return a product?",
+            "a": "<p>Write to support@gailcpet.com and tell us what went wrong. We will sort it out with you.</p>",
+            "todo": "return window and refund terms (no refund policy is published)"
+          }
+        },
+        "qa-3": {
+          "type": "qa",
+          "settings": {
+            "q": "How do I use the odor sprayer?",
+            "a": "<p>Mist the surface where the smell sits and let it dry. Mist surfaces, not pets. Keep pets away until the area is dry.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "qa-1",
+        "qa-2",
+        "qa-3"
+      ]
+    }
+  },
+  "order": [
+    "main",
+    "faq"
+  ]
+}

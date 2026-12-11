@@ -1,0 +1,26 @@
+{
+  "layout": "gailc",
+  "sections": {
+    "main": {
+      "type": "gailc-404",
+      "settings": {}
+    },
+    "grid": {
+      "type": "gailc-product-grid",
+      "settings": {
+        "eyebrow": "Start here",
+        "heading": "Popular with GAILC homes",
+        "collection_handle": "shop-all",
+        "limit": 4,
+        "cols": "4",
+        "chips": false,
+        "skip_current": false,
+        "surface": "soft"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "grid"
+  ]
+}

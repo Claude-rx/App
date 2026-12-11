@@ -1,0 +1,170 @@
+{%- comment -%} Sales page 11: before and after. Written day-in-the-life scenarios; photos only when they are real and from the same place. {%- endcomment -%}
+{%- assign s = section.settings -%}
+<section class="g-section g-sp {% if s.surface == 'dark' %}g-on-dark{% else %}g-surface-{{ s.surface }}{% endif %}" data-g-sp="{{ s.sp }}" aria-labelledby="sp-{{ section.id }}">
+  <div class="g-container">
+    {%- render 'gailc-sp-head', s: s, id: section.id -%}
+    {%- liquid
+      assign before = s.before | newline_to_br | split: '<br />'
+      assign after = s.after | newline_to_br | split: '<br />'
+    -%}
+    <div class="g-sp-ba">
+      <div class="g-sp-ba__col g-sp-ba__col--before">
+        <p class="g-badge g-badge--line">{{ s.before_label | escape }}</p>
+        {%- if s.before_image != blank -%}<div class="g-media__frame" style="--g-media-ratio: 5 / 4">{% render 'gailc-img', image: s.before_image, alt: s.before_alt %}</div>{%- endif -%}
+        <ul class="g-sp-ba__list" role="list">{%- for line in before -%}{%- assign t = line | strip -%}{%- if t != blank -%}<li>{% render 'gailc-icon', name: 'minus' %}<span>{{ t | escape }}</span></li>{%- endif -%}{%- endfor -%}</ul>
+      </div>
+      <div class="g-sp-ba__col g-sp-ba__col--after">
+        <p class="g-badge g-badge--ink">{{ s.after_label | escape }}</p>
+        {%- if s.after_image != blank -%}<div class="g-media__frame" style="--g-media-ratio: 5 / 4">{% render 'gailc-img', image: s.after_image, alt: s.after_alt %}</div>{%- endif -%}
+        <ul class="g-sp-ba__list" role="list">{%- for line in after -%}{%- assign t = line | strip -%}{%- if t != blank -%}<li>{% render 'gailc-icon', name: 'check' %}<span>{{ t | escape }}</span></li>{%- endif -%}{%- endfor -%}</ul>
+      </div>
+    </div>
+    {%- if s.note != blank -%}<p class="g-legal g-sp-ba__note">{{ s.note | escape }}</p>{%- endif -%}
+    {%- if s.todo != blank -%}<p>{% render 'gailc-todo', kind: s.todo_kind, text: s.todo %}</p>{%- endif -%}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "GAILC sales: before/after",
+  "settings": [
+    {
+      "type": "text",
+      "id": "sp",
+      "label": "Sales-page section number",
+      "default": "11"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Before and after"
+    },
+    {
+      "type": "textarea",
+      "id": "lead",
+      "label": "Lead paragraph"
+    },
+    {
+      "type": "select",
+      "id": "surface",
+      "label": "Background",
+      "default": "page",
+      "options": [
+        {
+          "value": "page",
+          "label": "Warm white"
+        },
+        {
+          "value": "soft",
+          "label": "Cream"
+        },
+        {
+          "value": "card",
+          "label": "White"
+        },
+        {
+          "value": "dark",
+          "label": "Ink"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "before_label",
+      "label": "Before label",
+      "default": "Before"
+    },
+    {
+      "type": "textarea",
+      "id": "before",
+      "label": "Before",
+      "info": "One line per point."
+    },
+    {
+      "type": "image_picker",
+      "id": "before_image",
+      "label": "Before photo (real only)"
+    },
+    {
+      "type": "text",
+      "id": "before_alt",
+      "label": "Before photo description"
+    },
+    {
+      "type": "text",
+      "id": "after_label",
+      "label": "After label",
+      "default": "After"
+    },
+    {
+      "type": "textarea",
+      "id": "after",
+      "label": "After",
+      "info": "One line per point."
+    },
+    {
+      "type": "image_picker",
+      "id": "after_image",
+      "label": "After photo (real only)"
+    },
+    {
+      "type": "text",
+      "id": "after_alt",
+      "label": "After photo description"
+    },
+    {
+      "type": "textarea",
+      "id": "note",
+      "label": "Small print",
+      "default": "A typical routine, described in words. Results vary by pet and by home."
+    },
+    {
+      "type": "header",
+      "content": "Open point (preview only)"
+    },
+    {
+      "type": "select",
+      "id": "todo_kind",
+      "label": "Kind",
+      "default": "CONFIRM",
+      "options": [
+        {
+          "value": "CONFIRM",
+          "label": "CONFIRM"
+        },
+        {
+          "value": "PROOF NEEDED",
+          "label": "PROOF NEEDED"
+        },
+        {
+          "value": "REAL REVIEW NEEDED",
+          "label": "REAL REVIEW NEEDED"
+        },
+        {
+          "value": "IMAGE NEEDED",
+          "label": "IMAGE NEEDED"
+        },
+        {
+          "value": "LEGAL CHECK",
+          "label": "LEGAL CHECK"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "todo",
+      "label": "What is still missing"
+    }
+  ],
+  "presets": [
+    {
+      "name": "GAILC sales: before/after"
+    }
+  ]
+}
+{% endschema %}

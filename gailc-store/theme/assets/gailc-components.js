@@ -45,6 +45,7 @@
         var past = !en.isIntersecting && en.boundingClientRect.top < 0;
         sticky.classList.toggle('is-visible', past);
         sticky.setAttribute('aria-hidden', past ? 'false' : 'true');
+        sticky.inert = !past;
       });
     }).observe(anchor);
   }

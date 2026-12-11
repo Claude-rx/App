@@ -36,6 +36,8 @@ const url = /^https?:/.test(target) ? target : 'file://' + path.resolve(target);
         liquidError: /Liquid error/i.test(text), nan: /\bNaN\b/.test(text), zero: /\$0\.00/.test(text),
         fonts: [...document.fonts].filter((f) => f.status === 'loaded').map((f) => f.family + ' ' + f.weight),
         overflowing: [...new Set(over)].slice(0, 12), h1: [...document.querySelectorAll('h1')].length,
+        theme: (window.Shopify && window.Shopify.theme && window.Shopify.theme.id) || null, title: document.title, todos: document.querySelectorAll('[data-g-todo]').length,
+        sp: [...document.querySelectorAll('[data-g-sp]')].map((e) => e.getAttribute('data-g-sp')).join(' '),
       };
     });
     info.jsErrors = errors;

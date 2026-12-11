@@ -1,0 +1,48 @@
+{%- comment -%} FAQ accordion: native details/summary. Emits FAQPage structured data from the same blocks. {%- endcomment -%}
+{%- assign s = section.settings -%}
+<section class="g-section g-surface-{{ s.surface }}" {% if s.sp != blank %}data-g-sp="{{ s.sp }}" {% endif %}aria-labelledby="faq-{{ section.id }}">
+  <div class="g-container g-faq-wrap">
+    <header class="g-section-head">
+      {%- if s.eyebrow != blank -%}<p class="g-eyebrow">{{ s.eyebrow | escape }}</p>{%- endif -%}
+      <h2 class="g-h2" id="faq-{{ section.id }}">{{ s.heading | escape }}</h2>
+      {%- if s.text != blank -%}<p class="g-lead">{{ s.text | escape }}</p>{%- endif -%}
+      {%- if s.btn_label != blank -%}<p><a class="g-btn g-btn--ink" href="{% render 'gailc-links', to: 'help' %}">{{ s.btn_label | escape }}</a></p>{%- endif -%}
+    </header>
+    <div class="g-faq">
+      {%- for block in section.blocks -%}
+        <details class="g-faq__item" {{ block.shopify_attributes }}>
+          <summary class="g-faq__q">{{ block.settings.q | escape }}<span class="g-faq__sign" aria-hidden="true"></span></summary>
+          <div class="g-faq__a">{{ block.settings.a }}{% if block.settings.todo != blank %}<p>{% render 'gailc-todo', text: block.settings.todo %}</p>{% endif %}</div>
+        </details>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+{%- if s.schema and section.blocks.size > 0 -%}
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{%- for block in section.blocks -%}{"@type":"Question","name":{{ block.settings.q | json }},"acceptedAnswer":{"@type":"Answer","text":{{ block.settings.a | strip_html | json }}}}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}]}
+</script>
+{%- endif -%}
+{% schema %}
+{
+  "name": "GAILC FAQ",
+  "max_blocks": 16,
+  "settings": [
+    { "type": "text", "id": "sp", "label": "Sales-page section number", "info": "Leave blank outside product pages." },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Questions, answered" },
+    { "type": "textarea", "id": "text", "label": "Text" },
+    { "type": "text", "id": "btn_label", "label": "Button label (links to the help page)" },
+    { "type": "checkbox", "id": "schema", "label": "Add FAQ structured data", "default": false },
+    { "type": "select", "id": "surface", "label": "Background", "default": "card", "options": [ { "value": "page", "label": "Warm white" }, { "value": "soft", "label": "Cream" }, { "value": "card", "label": "White" } ] }
+  ],
+  "blocks": [
+    { "type": "qa", "name": "Question", "settings": [
+      { "type": "text", "id": "q", "label": "Question", "default": "Question" },
+      { "type": "richtext", "id": "a", "label": "Answer", "default": "<p>Answer</p>" },
+      { "type": "text", "id": "todo", "label": "Open point to confirm (shows only on preview themes)" }
+    ] }
+  ],
+  "presets": [ { "name": "GAILC FAQ" } ]
+}
+{% endschema %}

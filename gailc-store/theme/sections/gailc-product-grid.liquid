@@ -1,0 +1,87 @@
+{%- comment -%} Product grid from a collection, with optional need filter chips. Used on the home page and as "Goes well with" on product pages. {%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign col = s.collection
+  if col == blank
+    assign col = collections[s.collection_handle]
+  endif
+  assign skip_id = 0
+  if s.skip_current and product
+    assign skip_id = product.id
+  endif
+  if s.match_pet and product
+    if product.tags contains 'pet:dog'
+      assign col = collections['dogs']
+    elsif product.tags contains 'pet:cat'
+      assign col = collections['cats']
+    endif
+  endif
+-%}
+{%- if col != blank and col.products_count > 0 -%}
+<section class="g-section g-surface-{{ s.surface }}" aria-labelledby="grid-{{ section.id }}">
+  <div class="g-container">
+    <header class="g-section-head g-grid-head">
+      <div class="g-stack g-stack--3">
+        {%- if s.eyebrow != blank -%}<p class="g-eyebrow">{{ s.eyebrow | escape }}</p>{%- endif -%}
+        <h2 class="g-h2" id="grid-{{ section.id }}">{{ s.heading | escape }}</h2>
+        {%- if s.text != blank -%}<p class="g-lead">{{ s.text | escape }}</p>{%- endif -%}
+      </div>
+    </header>
+    {%- if s.chips -%}
+      <div class="g-chips" role="group" aria-label="Filter products by need" data-g-filter-group="grid-items-{{ section.id }}">
+        <button class="g-chip" type="button" aria-pressed="true" data-g-filter="all">All</button>
+        <button class="g-chip" type="button" aria-pressed="false" data-g-filter="home">Home and odor care</button>
+        <button class="g-chip" type="button" aria-pressed="false" data-g-filter="oral">Oral care</button>
+        <button class="g-chip" type="button" aria-pressed="false" data-g-filter="grooming">Grooming and coat</button>
+        <button class="g-chip" type="button" aria-pressed="false" data-g-filter="litter">Litter</button>
+        <button class="g-chip" type="button" aria-pressed="false" data-g-filter="treats">Treats and nutrition</button>
+      </div>
+    {%- endif -%}
+    <ul class="g-pgrid g-pgrid--{{ s.cols }}" id="grid-items-{{ section.id }}" role="list">
+      {%- assign shown = 0 -%}
+      {%- for p in col.products limit: 50 -%}
+        {%- if p.id == skip_id or shown >= s.limit -%}{%- continue -%}{%- endif -%}
+        {%- liquid
+          assign shown = shown | plus: 1
+          assign need = 'other'
+          if p.tags contains 'need:home'
+            assign need = 'home'
+          elsif p.tags contains 'need:oral'
+            assign need = 'oral'
+          elsif p.tags contains 'need:grooming' or p.tags contains 'need:coat'
+            assign need = 'grooming'
+          elsif p.tags contains 'need:litter'
+            assign need = 'litter'
+          elsif p.tags contains 'need:treats' or p.tags contains 'need:nutrition'
+            assign need = 'treats'
+          endif
+        -%}
+        <li data-g-filter-item="{{ need }}">{% render 'gailc-product-card', product: p %}</li>
+      {%- endfor -%}
+    </ul>
+    {%- if s.more_label != blank -%}
+      <p class="g-center g-grid-more"><a class="g-btn g-btn--outline" href="{{ col.url }}">{{ s.more_label | escape }}</a></p>
+    {%- endif -%}
+  </div>
+</section>
+{%- endif -%}
+{% schema %}
+{
+  "name": "GAILC product grid",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Everything GAILC makes" },
+    { "type": "text", "id": "text", "label": "Text" },
+    { "type": "collection", "id": "collection", "label": "Collection" },
+    { "type": "text", "id": "collection_handle", "label": "Or a collection handle", "default": "shop-all" },
+    { "type": "range", "id": "limit", "label": "Products to show", "min": 2, "max": 48, "step": 1, "default": 24 },
+    { "type": "select", "id": "cols", "label": "Columns on desktop", "default": "4", "options": [ { "value": "3", "label": "3" }, { "value": "4", "label": "4" } ] },
+    { "type": "checkbox", "id": "chips", "label": "Show the need filter", "default": false },
+    { "type": "checkbox", "id": "skip_current", "label": "On a product page, leave out the product being viewed", "default": true },
+    { "type": "checkbox", "id": "match_pet", "label": "On a product page, show products for the same pet", "info": "A dog product page lists dog products only; a cat page, cat products only.", "default": true },
+    { "type": "text", "id": "more_label", "label": "Button label under the grid" },
+    { "type": "select", "id": "surface", "label": "Background", "default": "page", "options": [ { "value": "page", "label": "Warm white" }, { "value": "soft", "label": "Cream" }, { "value": "card", "label": "White" } ] }
+  ],
+  "presets": [ { "name": "GAILC product grid" } ]
+}
+{% endschema %}

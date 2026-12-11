@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en" class="g-html">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#FFCC00">
+    <link rel="canonical" href="{{ canonical_url }}">
+    <link rel="preconnect" href="https://cdn.shopify.com" crossorigin>
+    {%- render 'gailc-head' -%}
+    <link rel="preload" as="font" type="font/woff2" href="{{ 'gailc-display-900.woff2' | asset_url | split: '?' | first }}" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="{{ 'gailc-text-400.woff2' | asset_url | split: '?' | first }}" crossorigin>
+    {{ 'gailc-tokens.css' | asset_url | stylesheet_tag }}
+    {{ 'gailc-components.css' | asset_url | stylesheet_tag }}
+    {{ 'gailc-store.css' | asset_url | stylesheet_tag }}
+    {{ content_for_header }}
+  </head>
+  <body class="g-scope g-page g-t-{{ template.name }}{% if template.suffix != blank %} g-t-{{ template.name }}-{{ template.suffix | handleize }}{% endif %}">
+    <a class="g-skip g-btn g-btn--ink g-btn--sm" href="#MainContent">Skip to content</a>
+    {% section 'gailc-site-header' %}
+    <main id="MainContent" tabindex="-1">
+      {{ content_for_layout }}
+    </main>
+    {% section 'gailc-site-footer' %}
+    {% section 'gailc-site-cart' %}
+    <script>
+      window.GAILC = {
+        root: {{ routes.root_url | json }},
+        cartAdd: {{ routes.cart_add_url | json }},
+        cartChange: {{ routes.cart_change_url | json }},
+        cartUrl: {{ routes.cart_url | json }},
+        moneyFormat: {{ shop.money_format | json }},
+        preview: {% if theme.role != 'main' %}true{% else %}false{% endif %}
+      };
+    </script>
+    <script src="{{ 'gailc-components.js' | asset_url }}" defer></script>
+    <script src="{{ 'gailc-store.js' | asset_url }}" defer></script>
+  </body>
+</html>

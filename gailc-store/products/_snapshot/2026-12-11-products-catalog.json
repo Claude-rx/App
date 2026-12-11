@@ -1,0 +1,3582 @@
+{
+ "data": {
+  "products": {
+   "nodes": [
+    {
+     "id": "gid://shopify/Product/15542700310605",
+     "handle": "gailc-baked-chicken-dog-treats",
+     "title": "Baked Chicken Dog Treats",
+     "status": "ACTIVE",
+     "productType": "Treats",
+     "tags": [
+      "Dogs",
+      "GAILC US",
+      "Treats"
+     ],
+     "templateSuffix": null,
+     "onlineStoreUrl": "https://gailcpet.com/products/gailc-baked-chicken-dog-treats",
+     "seo": {
+      "title": "Baked Chicken Dog Treats | GAILC",
+      "description": "Baked chicken treats for a small reward between meals. Choose a portion suited to your dog’s size."
+     },
+     "featuredMedia": {
+      "image": {
+       "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-pdp-21-1.jpg?v=1796102466",
+       "width": 800,
+       "height": 800,
+       "altText": "Baked Chicken Dog Treats — Chicken recipe canister"
+      }
+     },
+     "media": {
+      "nodes": [
+       {
+        "id": "gid://shopify/MediaImage/47807139774541",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-pdp-21-1.jpg?v=1796102466",
+         "width": 800,
+         "height": 800,
+         "altText": "Baked Chicken Dog Treats — Chicken recipe canister"
+        }
+       },
+       {
+        "id": "gid://shopify/MediaImage/47806765072461",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/us26-gailc-baked-chicken-dog-treats.jpg?v=1796101114",
+         "width": 860,
+         "height": 860,
+         "altText": "Baked Chicken Dog Treats"
+        }
+       }
+      ]
+     },
+     "options": [
+      {
+       "name": "Title",
+       "values": [
+        "Default Title"
+       ]
+      }
+     ],
+     "variants": {
+      "nodes": [
+       {
+        "id": "gid://shopify/ProductVariant/68124143255629",
+        "title": "Default Title",
+        "price": "0.00",
+        "compareAtPrice": null,
+        "sku": null,
+        "availableForSale": true,
+        "selectedOptions": [
+         {
+          "name": "Title",
+          "value": "Default Title"
+         }
+        ]
+       }
+      ]
+     },
+     "collections": {
+      "nodes": [
+       {
+        "handle": "gailc-all"
+       },
+       {
+        "handle": "for-dogs"
+       },
+       {
+        "handle": "gailc-treats"
+       }
+      ]
+     }
+    },
+    {
+     "id": "gid://shopify/Product/15542700408909",
+     "handle": "gailc-baked-duck-and-sweet-potato-dog-treats",
+     "title": "Baked Duck & Sweet Potato Dog Treats",
+     "status": "ACTIVE",
+     "productType": "Treats",
+     "tags": [
+      "Dogs",
+      "GAILC US",
+      "Treats"
+     ],
+     "templateSuffix": null,
+     "onlineStoreUrl": "https://gailcpet.com/products/gailc-baked-duck-and-sweet-potato-dog-treats",
+     "seo": {
+      "title": "Baked Duck & Sweet Potato Dog Treats | GAILC",
+      "description": "Duck and sweet potato in a baked dog treat. Offer as an occasional reward and keep fresh water available."
+     },
+     "featuredMedia": {
+      "image": {
+       "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-pdp-23-1.jpg?v=1796102496",
+       "width": 800,
+       "height": 800,
+       "altText": "Baked Duck & Sweet Potato Dog Treats — Duck and sweet potato canister"
+      }
+     },
+     "media": {
+      "nodes": [
+       {
+        "id": "gid://shopify/MediaImage/47807145279565",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-pdp-23-1.jpg?v=1796102496",
+         "width": 800,
+         "height": 800,
+         "altText": "Baked Duck & Sweet Potato Dog Treats — Duck and sweet potato canister"
+        }
+       },
+       {
+        "id": "gid://shopify/MediaImage/47806766547021",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/us26-gailc-baked-duck-and-sweet-potato-dog-treats.jpg?v=1796101127",
+         "width": 860,
+         "height": 860,
+         "altText": "Baked Duck & Sweet Potato Dog Treats"
+        }
+       }
+      ]
+     },
+     "options": [
+      {
+       "name": "Title",
+       "values": [
+        "Default Title"
+       ]
+      }
+     ],
+     "variants": {
+      "nodes": [
+       {
+        "id": "gid://shopify/ProductVariant/68124143353933",
+        "title": "Default Title",
+        "price": "0.00",
+        "compareAtPrice": null,
+        "sku": null,
+        "availableForSale": true,
+        "selectedOptions": [
+         {
+          "name": "Title",
+          "value": "Default Title"
+         }
+        ]
+       }
+      ]
+     },
+     "collections": {
+      "nodes": [
+       {
+        "handle": "gailc-all"
+       },
+       {
+        "handle": "for-dogs"
+       },
+       {
+        "handle": "gailc-treats"
+       }
+      ]
+     }
+    },
+    {
+     "id": "gid://shopify/Product/15542700376141",
+     "handle": "gailc-baked-duck-dog-treats",
+     "title": "Baked Duck Dog Treats",
+     "status": "ACTIVE",
+     "productType": "Treats",
+     "tags": [
+      "Dogs",
+      "GAILC US",
+      "Treats"
+     ],
+     "templateSuffix": null,
+     "onlineStoreUrl": "https://gailcpet.com/products/gailc-baked-duck-dog-treats",
+     "seo": {
+      "title": "Baked Duck Dog Treats | GAILC",
+      "description": "Baked duck treats for a reward after a walk or a moment of training. Follow the feeding guide on the pack."
+     },
+     "featuredMedia": {
+      "image": {
+       "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-pdp-22-1.jpg?v=1796102473",
+       "width": 800,
+       "height": 800,
+       "altText": "Baked Duck Dog Treats — Duck recipe canister"
+      }
+     },
+     "media": {
+      "nodes": [
+       {
+        "id": "gid://shopify/MediaImage/47807141380173",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-pdp-22-1.jpg?v=1796102473",
+         "width": 800,
+         "height": 800,
+         "altText": "Baked Duck Dog Treats — Duck recipe canister"
+        }
+       },
+       {
+        "id": "gid://shopify/MediaImage/47806767202381",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/us26-gailc-baked-duck-dog-treats.jpg?v=1796101133",
+         "width": 860,
+         "height": 860,
+         "altText": "Baked Duck Dog Treats"
+        }
+       }
+      ]
+     },
+     "options": [
+      {
+       "name": "Title",
+       "values": [
+        "Default Title"
+       ]
+      }
+     ],
+     "variants": {
+      "nodes": [
+       {
+        "id": "gid://shopify/ProductVariant/68124143321165",
+        "title": "Default Title",
+        "price": "0.00",
+        "compareAtPrice": null,
+        "sku": null,
+        "availableForSale": true,
+        "selectedOptions": [
+         {
+          "name": "Title",
+          "value": "Default Title"
+         }
+        ]
+       }
+      ]
+     },
+     "collections": {
+      "nodes": [
+       {
+        "handle": "gailc-all"
+       },
+       {
+        "handle": "for-dogs"
+       },
+       {
+        "handle": "gailc-treats"
+       }
+      ]
+     }
+    },
+    {
+     "id": "gid://shopify/Product/15542698803277",
+     "handle": "gailc-cat-dental-water",
+     "title": "Cat Dental Water",
+     "status": "ACTIVE",
+     "productType": "Oral care",
+     "tags": [
+      "Cats",
+      "GAILC US",
+      "Oral care"
+     ],
+     "templateSuffix": null,
+     "onlineStoreUrl": "https://gailcpet.com/products/gailc-cat-dental-water",
+     "seo": {
+      "title": "Cat Dental Water | GAILC",
+      "description": "A water additive made for cats. Follow the cat-specific mixing directions and always offer fresh plain water alongside it."
+     },
+     "featuredMedia": {
+      "image": {
+       "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-pdp-03-1.jpg?v=1796102017",
+       "width": 800,
+       "height": 800,
+       "altText": "Cat Dental Water — Cat formula · 102 mL"
+      }
+     },
+     "media": {
+      "nodes": [
+       {
+        "id": "gid://shopify/MediaImage/47806959583309",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-pdp-03-1.jpg?v=1796102017",
+         "width": 800,
+         "height": 800,
+         "altText": "Cat Dental Water — Cat formula · 102 mL"
+        }
+       },
+       {
+        "id": "gid://shopify/MediaImage/47806743445581",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/us26-gailc-cat-dental-water.jpg?v=1796100978",
+         "width": 800,
+         "height": 800,
+         "altText": "Cat Dental Water"
+        }
+       },
+       {
+        "id": "gid://shopify/MediaImage/47806963679309",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-pdp-03-2.jpg?v=1796102037",
+         "width": 800,
+         "height": 800,
+         "altText": "Cat Dental Water — Cat formula · 305 mL"
+        }
+       },
+       {
+        "id": "gid://shopify/MediaImage/47807280906317",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-pdp-cat-305-panel.jpg?v=1796102723",
+         "width": 790,
+         "height": 623,
+         "altText": "Cat Dental Water — Cat 305 mL · formula panel"
+        }
+       }
+      ]
+     },
+     "options": [
+      {
+       "name": "Bottle",
+       "values": [
+        "102 mL",
+        "305 mL"
+       ]
+      }
+     ],
+     "variants": {
+      "nodes": [
+       {
+        "id": "gid://shopify/ProductVariant/68124140470349",
+        "title": "102 mL",
+        "price": "0.00",
+        "compareAtPrice": null,
+        "sku": null,
+        "availableForSale": true,
+        "selectedOptions": [
+         {
+          "name": "Bottle",
+          "value": "102 mL"
+         }
+        ]
+       },
+       {
+        "id": "gid://shopify/ProductVariant/68124140503117",
+        "title": "305 mL",
+        "price": "0.00",
+        "compareAtPrice": null,
+        "sku": null,
+        "availableForSale": true,
+        "selectedOptions": [
+         {
+          "name": "Bottle",
+          "value": "305 mL"
+         }
+        ]
+       }
+      ]
+     },
+     "collections": {
+      "nodes": [
+       {
+        "handle": "gailc-all"
+       },
+       {
+        "handle": "for-cats"
+       },
+       {
+        "handle": "gailc-oral-care"
+       }
+      ]
+     }
+    },
+    {
+     "id": "gid://shopify/Product/15542700703821",
+     "handle": "gailc-cat-litter-companion",
+     "title": "Cat Litter Companion",
+     "status": "ACTIVE",
+     "productType": "Litter care",
+     "tags": [
+      "Cats",
+      "GAILC US",
+      "Litter care"
+     ],
+     "templateSuffix": null,
+     "onlineStoreUrl": "https://gailcpet.com/products/gailc-cat-litter-companion",
+     "seo": {
+      "title": "Cat Litter Companion | GAILC",
+      "description": "A companion product for the litter tray. Check the pack for the amount and type of litter to use it with."
+     },
+     "featuredMedia": {
+      "image": {
+       "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-pdp-20-1.jpg?v=1796102458",
+       "width": 800,
+       "height": 800,
+       "altText": "Cat Litter Companion — Litter companion carton and sachet"
+      }
+     },
+     "media": {
+      "nodes": [
+       {
+        "id": "gid://shopify/MediaImage/47807136596045",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-pdp-20-1.jpg?v=1796102458",
+         "width": 800,
+         "height": 800,
+         "altText": "Cat Litter Companion — Litter companion carton and sachet"
+        }
+       },
+       {
+        "id": "gid://shopify/MediaImage/47806763630669",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/us26-gailc-cat-litter-companion.jpg?v=1796101100",
+         "width": 860,
+         "height": 860,
+         "altText": "Cat Litter Companion"
+        }
+       },
+       {
+        "id": "gid://shopify/MediaImage/47807143280717",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-pdp-20-2.jpg?v=1796102486",
+         "width": 790,
+         "height": 1214,
+         "altText": "Cat Litter Companion — Individual litter companion sachet"
+        }
+       }
+      ]
+     },
+     "options": [
+      {
+       "name": "Title",
+       "values": [
+        "Default Title"
+       ]
+      }
+     ],
+     "variants": {
+      "nodes": [
+       {
+        "id": "gid://shopify/ProductVariant/68124143878221",
+        "title": "Default Title",
+        "price": "0.00",
+        "compareAtPrice": null,
+        "sku": null,
+        "availableForSale": true,
+        "selectedOptions": [
+         {
+          "name": "Title",
+          "value": "Default Title"
+         }
+        ]
+       }
+      ]
+     },
+     "collections": {
+      "nodes": [
+       {
+        "handle": "gailc-all"
+       },
+       {
+        "handle": "for-cats"
+       },
+       {
+        "handle": "gailc-litter-care"
+       }
+      ]
+     }
+    },
+    {
+     "id": "gid://shopify/Product/15542699458637",
+     "handle": "gailc-refillable-pet-odor-sprayer",
+     "title": "Cat Odor Sprayer",
+     "status": "ACTIVE",
+     "productType": "Home care",
+     "tags": [
+      "Cats & dogs",
+      "GAILC US",
+      "Home care"
+     ],
+     "templateSuffix": null,
+     "onlineStoreUrl": "https://gailcpet.com/products/gailc-refillable-pet-odor-sprayer",
+     "seo": {
+      "title": "Refillable Pet Odor Sprayer | GAILC",
+      "description": "A handheld mist sprayer with a removable bottle for odor care on suitable household surfaces. Check the surface and refill label before use."
+     },
+     "featuredMedia": {
+      "image": {
+       "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-pdp-reed-starter-kit.jpg?v=1796102967",
+       "width": 484,
+       "height": 492,
+       "altText": "Refillable Pet Odor Sprayer — Reed-scent starter kit · two bottles and one sprayer head"
+      }
+     },
+     "media": {
+      "nodes": [
+       {
+        "id": "gid://shopify/MediaImage/47807447105613",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-pdp-reed-starter-kit.jpg?v=1796102967",
+         "width": 484,
+         "height": 492,
+         "altText": "Refillable Pet Odor Sprayer — Reed-scent starter kit · two bottles and one sprayer head"
+        }
+       },
+       {
+        "id": "gid://shopify/MediaImage/47806753374285",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/us26-gailc-refillable-pet-odor-sprayer.jpg?v=1796101012",
+         "width": 800,
+         "height": 800,
+         "altText": "Refillable Pet Odor Sprayer"
+        }
+       },
+       {
+        "id": "gid://shopify/MediaImage/47807017320525",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-pdp-07-2.jpg?v=1796102114",
+         "width": 800,
+         "height": 800,
+         "altText": "Refillable Pet Odor Sprayer — Reed-scent refill pack · three bottles"
+        }
+       },
+       {
+        "id": "gid://shopify/MediaImage/47807043108941",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-pdp-07-3.jpg?v=1796102136",
+         "width": 800,
+         "height": 800,
+         "altText": "Refillable Pet Odor Sprayer — Reusable sprayer body"
+        }
+       },
+       {
+        "id": "gid://shopify/MediaImage/47807025086541",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-pdp-07-4.jpg?v=1796102121",
+         "width": 800,
+         "height": 800,
+         "altText": "Refillable Pet Odor Sprayer — Single reed-scent bottle detail"
+        }
+       },
+       {
+        "id": "gid://shopify/MediaImage/47808517963853",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-label-surface-care.jpg?v=1796104667",
+         "width": 790,
+         "height": 1044,
+         "altText": "GAILC surface care"
+        }
+       }
+      ]
+     },
+     "options": [
+      {
+       "name": "Set",
+       "values": [
+        "Sprayer with two reed-scent refills",
+        "Three reed-scent refills",
+        "Sprayer with two chamomile-scent refills",
+        "Three chamomile-scent refills"
+       ]
+      }
+     ],
+     "variants": {
+      "nodes": [
+       {
+        "id": "gid://shopify/ProductVariant/68124141486157",
+        "title": "Sprayer with two reed-scent refills",
+        "price": "0.00",
+        "compareAtPrice": null,
+        "sku": null,
+        "availableForSale": true,
+        "selectedOptions": [
+         {
+          "name": "Set",
+          "value": "Sprayer with two reed-scent refills"
+         }
+        ]
+       },
+       {
+        "id": "gid://shopify/ProductVariant/68124141518925",
+        "title": "Three reed-scent refills",
+        "price": "0.00",
+        "compareAtPrice": null,
+        "sku": null,
+        "availableForSale": true,
+        "selectedOptions": [
+         {
+          "name": "Set",
+          "value": "Three reed-scent refills"
+         }
+        ]
+       },
+       {
+        "id": "gid://shopify/ProductVariant/68152182341709",
+        "title": "Sprayer with two chamomile-scent refills",
+        "price": "0.00",
+        "compareAtPrice": null,
+        "sku": null,
+        "availableForSale": true,
+        "selectedOptions": [
+         {
+          "name": "Set",
+          "value": "Sprayer with two chamomile-scent refills"
+         }
+        ]
+       },
+       {
+        "id": "gid://shopify/ProductVariant/68152182374477",
+        "title": "Three chamomile-scent refills",
+        "price": "0.00",
+        "compareAtPrice": null,
+        "sku": null,
+        "availableForSale": true,
+        "selectedOptions": [
+         {
+          "name": "Set",
+          "value": "Three chamomile-scent refills"
+         }
+        ]
+       }
+      ]
+     },
+     "collections": {
+      "nodes": [
+       {
+        "handle": "gailc-all"
+       },
+       {
+        "handle": "for-cats"
+       },
+       {
+        "handle": "for-dogs"
+       },
+       {
+        "handle": "gailc-home-care"
+       }
+      ]
+     }
+    },
+    {
+     "id": "gid://shopify/Product/15542698836045",
+     "handle": "gailc-dog-dental-water",
+     "title": "Dog Dental Water",
+     "status": "ACTIVE",
+     "productType": "Oral care",
+     "tags": [
+      "Dogs",
+      "GAILC US",
+      "Oral care"
+     ],
+     "templateSuffix": null,
+     "onlineStoreUrl": "https://gailcpet.com/products/gailc-dog-dental-water",
+     "seo": {
+      "title": "Dog Dental Water | GAILC",
+      "description": "A dog-specific water additive for your feeding station. Measure according to the bottle when you refill the bowl."
+     },
+     "featuredMedia": {
+      "image": {
+       "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-pdp-dog-dental-102.jpg?v=1796102030",
+       "width": 800,
+       "height": 800,
+       "altText": "Dog Dental Water — Dog formula · 102 mL"
+      }
+     },
+     "media": {
+      "nodes": [
+       {
+        "id": "gid://shopify/MediaImage/47806962565197",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-pdp-dog-dental-102.jpg?v=1796102030",
+         "width": 800,
+         "height": 800,
+         "altText": "Dog Dental Water — Dog formula · 102 mL"
+        }
+       },
+       {
+        "id": "gid://shopify/MediaImage/47806742364237",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/us26-gailc-dog-dental-water.jpg?v=1796100972",
+         "width": 800,
+         "height": 800,
+         "altText": "Dog Dental Water"
+        }
+       },
+       {
+        "id": "gid://shopify/MediaImage/47806998118477",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-pdp-04-1.jpg?v=1796102090",
+         "width": 800,
+         "height": 800,
+         "altText": "Dog Dental Water — Dog formula · 305 mL"
+        }
+       },
+       {
+        "id": "gid://shopify/MediaImage/47807267635277",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-pdp-dog-305-panel.jpg?v=1796102716",
+         "width": 790,
+         "height": 571,
+         "altText": "Dog Dental Water — Dog 305 mL · formula panel"
+        }
+       },
+       {
+        "id": "gid://shopify/MediaImage/47808470483021",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-label-dog-pump-guide.jpg?v=1796104602",
+         "width": 710,
+         "height": 509,
+         "altText": "GAILC dog pump guide"
+        }
+       }
+      ]
+     },
+     "options": [
+      {
+       "name": "Bottle",
+       "values": [
+        "102 mL",
+        "305 mL"
+       ]
+      }
+     ],
+     "variants": {
+      "nodes": [
+       {
+        "id": "gid://shopify/ProductVariant/68124140535885",
+        "title": "102 mL",
+        "price": "0.00",
+        "compareAtPrice": null,
+        "sku": null,
+        "availableForSale": true,
+        "selectedOptions": [
+         {
+          "name": "Bottle",
+          "value": "102 mL"
+         }
+        ]
+       },
+       {
+        "id": "gid://shopify/ProductVariant/68124140568653",
+        "title": "305 mL",
+        "price": "0.00",
+        "compareAtPrice": null,
+        "sku": null,
+        "availableForSale": true,
+        "selectedOptions": [
+         {
+          "name": "Bottle",
+          "value": "305 mL"
+         }
+        ]
+       }
+      ]
+     },
+     "collections": {
+      "nodes": [
+       {
+        "handle": "gailc-all"
+       },
+       {
+        "handle": "for-dogs"
+       },
+       {
+        "handle": "gailc-oral-care"
+       }
+      ]
+     }
+    },
+    {
+     "id": "gid://shopify/Product/15542699360333",
+     "handle": "gailc-dog-pee-pads",
+     "title": "Dog Pee Pads",
+     "status": "ACTIVE",
+     "productType": "Home care",
+     "tags": [
+      "Dogs",
+      "GAILC US",
+      "Home care"
+     ],
+     "templateSuffix": null,
+     "onlineStoreUrl": "https://gailcpet.com/products/gailc-dog-pee-pads",
+     "seo": {
+      "title": "Dog Pee Pads | GAILC",
+      "description": "An absorbent pad for an indoor potty spot. Lay it flat where your dog can reach it and replace it after use."
+     },
+     "featuredMedia": {
+      "image": {
+       "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-pdp-trial-pad-pack.jpg?v=1796103076",
+       "width": 224,
+       "height": 184,
+       "altText": "Trial pack · medium training pads"
+      }
+     },
+     "media": {
+      "nodes": [
+       {
+        "id": "gid://shopify/MediaImage/47807491637325",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-pdp-trial-pad-pack.jpg?v=1796103076",
+         "width": 224,
+         "height": 184,
+         "altText": "Trial pack · medium training pads"
+        }
+       },
+       {
+        "id": "gid://shopify/MediaImage/47806751375437",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/us26-gailc-dog-pee-pads.jpg?v=1796100998",
+         "width": 800,
+         "height": 800,
+         "altText": "Dog Pee Pads"
+        }
+       },
+       {
+        "id": "gid://shopify/MediaImage/47806965645389",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-pdp-06-1.jpg?v=1796102045",
+         "width": 781,
+         "height": 1499,
+         "altText": "Dog Pee Pads — Pad layout and placement guide"
+        }
+       },
+       {
+        "id": "gid://shopify/MediaImage/47807000641613",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-pdp-06-2.jpg?v=1796102100",
+         "width": 790,
+         "height": 1468,
+         "altText": "Dog Pee Pads — Absorbent layer construction · detail"
+        }
+       },
+       {
+        "id": "gid://shopify/MediaImage/47807311446093",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-pdp-pad-placement.jpg?v=1796102752",
+         "width": 781,
+         "height": 675,
+         "altText": "Dog Pee Pads — Four-step potty-pad placement guide"
+        }
+       },
+       {
+        "id": "gid://shopify/MediaImage/47807459524685",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-pdp-patterned-training-pad.jpg?v=1796102981",
+         "width": 164,
+         "height": 272,
+         "altText": "Dog Pee Pads — Training pad · printed top sheet"
+        }
+       },
+       {
+        "id": "gid://shopify/MediaImage/47808486703181",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-label-pad-pack-guide.jpg?v=1796104630",
+         "width": 684,
+         "height": 143,
+         "altText": "GAILC pad pack guide"
+        }
+       }
+      ]
+     },
+     "options": [
+      {
+       "name": "Format",
+       "values": [
+        "Trial pack",
+        "Standard pack"
+       ]
+      }
+     ],
+     "variants": {
+      "nodes": [
+       {
+        "id": "gid://shopify/ProductVariant/68124141355085",
+        "title": "Trial pack",
+        "price": "0.00",
+        "compareAtPrice": null,
+        "sku": null,
+        "availableForSale": true,
+        "selectedOptions": [
+         {
+          "name": "Format",
+          "value": "Trial pack"
+         }
+        ]
+       },
+       {
+        "id": "gid://shopify/ProductVariant/68124141387853",
+        "title": "Standard pack",
+        "price": "0.00",
+        "compareAtPrice": null,
+        "sku": null,
+        "availableForSale": true,
+        "selectedOptions": [
+         {
+          "name": "Format",
+          "value": "Standard pack"
+         }
+        ]
+       }
+      ]
+     },
+     "collections": {
+      "nodes": [
+       {
+        "handle": "gailc-all"
+       },
+       {
+        "handle": "for-dogs"
+       },
+       {
+        "handle": "gailc-home-care"
+       }
+      ]
+     }
+    },
+    {
+     "id": "gid://shopify/Product/15542699294797",
+     "handle": "gailc-dog-shampoo-and-conditioner",
+     "title": "Dog Shampoo & Conditioner",
+     "status": "ACTIVE",
+     "productType": "Coat care",
+     "tags": [
+      "Coat care",
+      "Dogs",
+      "GAILC US"
+     ],
+     "templateSuffix": null,
+     "onlineStoreUrl": "https://gailcpet.com/products/gailc-dog-shampoo-and-conditioner",
+     "seo": {
+      "title": "Dog Shampoo & Conditioner | GAILC",
+      "description": "A wash and conditioning range for bath day. Choose the formula that matches your dog’s coat and follow the rinse directions on the bottle."
+     },
+     "featuredMedia": {
+      "image": {
+       "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-pdp-05-1.jpg?v=1796102068",
+       "width": 800,
+       "height": 800,
+       "altText": "Dog Shampoo & Conditioner — Long-coat shampoo and pump · 350 mL shown"
+      }
+     },
+     "media": {
+      "nodes": [
+       {
+        "id": "gid://shopify/MediaImage/47806972067917",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-pdp-05-1.jpg?v=1796102068",
+         "width": 800,
+         "height": 800,
+         "altText": "Dog Shampoo & Conditioner — Long-coat shampoo and pump · 350 mL shown"
+        }
+       },
+       {
+        "id": "gid://shopify/MediaImage/47806745313357",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/us26-gailc-dog-shampoo-and-conditioner.jpg?v=1796100991",
+         "width": 800,
+         "height": 800,
+         "altText": "Dog Shampoo & Conditioner"
+        }
+       },
+       {
+        "id": "gid://shopify/MediaImage/47806982783053",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-pdp-05-2.jpg?v=1796102075",
+         "width": 800,
+         "height": 800,
+         "altText": "Dog Shampoo & Conditioner — Long-coat conditioner and pump · 250 mL shown"
+        }
+       },
+       {
+        "id": "gid://shopify/MediaImage/47806988812365",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-pdp-05-3.jpg?v=1796102082",
+         "width": 800,
+         "height": 800,
+         "altText": "Dog Shampoo & Conditioner — Shampoo and conditioner together"
+        }
+       },
+       {
+        "id": "gid://shopify/MediaImage/47806968594509",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-pdp-05-4.jpg?v=1796102056",
+         "width": 2480,
+         "height": 4960,
+         "altText": "Dog Shampoo & Conditioner — Coat types in the range"
+        }
+       },
+       {
+        "id": "gid://shopify/MediaImage/47808478740557",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-label-long-coat-shampoo.jpg?v=1796104617",
+         "width": 774,
+         "height": 669,
+         "altText": "GAILC long coat shampoo"
+        }
+       },
+       {
+        "id": "gid://shopify/MediaImage/47808483524685",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-label-long-coat-conditioner.jpg?v=1796104623",
+         "width": 770,
+         "height": 602,
+         "altText": "GAILC long coat conditioner"
+        }
+       }
+      ]
+     },
+     "options": [
+      {
+       "name": "Routine",
+       "values": [
+        "Shampoo",
+        "Conditioner",
+        "Shampoo & conditioner"
+       ]
+      }
+     ],
+     "variants": {
+      "nodes": [
+       {
+        "id": "gid://shopify/ProductVariant/68124141256781",
+        "title": "Shampoo",
+        "price": "0.00",
+        "compareAtPrice": null,
+        "sku": null,
+        "availableForSale": true,
+        "selectedOptions": [
+         {
+          "name": "Routine",
+          "value": "Shampoo"
+         }
+        ]
+       },
+       {
+        "id": "gid://shopify/ProductVariant/68124141289549",
+        "title": "Conditioner",
+        "price": "0.00",
+        "compareAtPrice": null,
+        "sku": null,
+        "availableForSale": true,
+        "selectedOptions": [
+         {
+          "name": "Routine",
+          "value": "Conditioner"
+         }
+        ]
+       },
+       {
+        "id": "gid://shopify/ProductVariant/68124141322317",
+        "title": "Shampoo & conditioner",
+        "price": "0.00",
+        "compareAtPrice": null,
+        "sku": null,
+        "availableForSale": true,
+        "selectedOptions": [
+         {
+          "name": "Routine",
+          "value": "Shampoo & conditioner"
+         }
+        ]
+       }
+      ]
+     },
+     "collections": {
+      "nodes": [
+       {
+        "handle": "gailc-all"
+       },
+       {
+        "handle": "for-dogs"
+       },
+       {
+        "handle": "gailc-coat-care"
+       }
+      ]
+     }
+    },
+    {
+     "id": "gid://shopify/Product/15542698770509",
+     "handle": "gailc-folding-litter-box",
+     "title": "Folding Litter Box",
+     "status": "ACTIVE",
+     "productType": "Litter care",
+     "tags": [
+      "Cats",
+      "GAILC US",
+      "Litter care"
+     ],
+     "templateSuffix": null,
+     "onlineStoreUrl": "https://gailcpet.com/products/gailc-folding-litter-box",
+     "seo": {
+      "title": "Folding Litter Box | GAILC",
+      "description": "A litter tray that folds flat between uses. Open the sides for a familiar place to go, at home or away."
+     },
+     "featuredMedia": {
+      "image": {
+       "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-pdp-small-open.jpg?v=1796102702",
+       "width": 800,
+       "height": 800,
+       "altText": "Folding Litter Box — Small tray · open dimensions"
+      }
+     },
+     "media": {
+      "nodes": [
+       {
+        "id": "gid://shopify/MediaImage/47807252693069",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-pdp-small-open.jpg?v=1796102702",
+         "width": 800,
+         "height": 800,
+         "altText": "Folding Litter Box — Small tray · open dimensions"
+        }
+       },
+       {
+        "id": "gid://shopify/MediaImage/47806741381197",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/us26-gailc-folding-litter-box.jpg?v=1796100963",
+         "width": 800,
+         "height": 800,
+         "altText": "Folding Litter Box"
+        }
+       },
+       {
+        "id": "gid://shopify/MediaImage/47806952570957",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-pdp-02-1.jpg?v=1796101993",
+         "width": 800,
+         "height": 800,
+         "altText": "Folding Litter Box — Open tray"
+        }
+       },
+       {
+        "id": "gid://shopify/MediaImage/47806961483853",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-pdp-02-2.jpg?v=1796102024",
+         "width": 800,
+         "height": 800,
+         "altText": "Folding Litter Box — Materials and frame"
+        }
+       },
+       {
+        "id": "gid://shopify/MediaImage/47806956372045",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-pdp-02-3.jpg?v=1796102008",
+         "width": 755,
+         "height": 1236,
+         "altText": "Folding Litter Box — Carry handles"
+        }
+       },
+       {
+        "id": "gid://shopify/MediaImage/47806954373197",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-pdp-02-4.jpg?v=1796102000",
+         "width": 800,
+         "height": 800,
+         "altText": "Folding Litter Box — Folded tray profile"
+        }
+       },
+       {
+        "id": "gid://shopify/MediaImage/47807254855757",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-pdp-large-open.jpg?v=1796102709",
+         "width": 800,
+         "height": 800,
+         "altText": "Folding Litter Box — Large tray · open dimensions"
+        }
+       },
+       {
+        "id": "gid://shopify/MediaImage/47808464748621",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-label-small-open-tray.jpg?v=1796104586",
+         "width": 741,
+         "height": 408,
+         "altText": "GAILC small open tray"
+        }
+       },
+       {
+        "id": "gid://shopify/MediaImage/47808467009613",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-label-large-open-tray.jpg?v=1796104594",
+         "width": 741,
+         "height": 415,
+         "altText": "GAILC large open tray"
+        }
+       }
+      ]
+     },
+     "options": [
+      {
+       "name": "Size",
+       "values": [
+        "Small",
+        "Large"
+       ]
+      }
+     ],
+     "variants": {
+      "nodes": [
+       {
+        "id": "gid://shopify/ProductVariant/68124140404813",
+        "title": "Small",
+        "price": "0.00",
+        "compareAtPrice": null,
+        "sku": null,
+        "availableForSale": true,
+        "selectedOptions": [
+         {
+          "name": "Size",
+          "value": "Small"
+         }
+        ]
+       },
+       {
+        "id": "gid://shopify/ProductVariant/68124140437581",
+        "title": "Large",
+        "price": "0.00",
+        "compareAtPrice": null,
+        "sku": null,
+        "availableForSale": true,
+        "selectedOptions": [
+         {
+          "name": "Size",
+          "value": "Large"
+         }
+        ]
+       }
+      ]
+     },
+     "collections": {
+      "nodes": [
+       {
+        "handle": "gailc-all"
+       },
+       {
+        "handle": "for-cats"
+       },
+       {
+        "handle": "gailc-litter-care"
+       }
+      ]
+     }
+    },
+    {
+     "id": "gid://shopify/Product/15589457756237",
+     "handle": "gailc-cat-dental-water-1",
+     "title": "GAILC Cat Dental Water",
+     "status": "ACTIVE",
+     "productType": "Pet dental water",
+     "tags": [],
+     "templateSuffix": "cat-dental-water",
+     "onlineStoreUrl": null,
+     "seo": {
+      "title": null,
+      "description": null
+     },
+     "featuredMedia": {
+      "image": {
+       "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gcw35-hero.jpg?v=1796982316",
+       "width": 1600,
+       "height": 1600,
+       "altText": "GAILC Cat Dental Water — cat formula"
+      }
+     },
+     "media": {
+      "nodes": [
+       {
+        "id": "gid://shopify/MediaImage/48189254369357",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gcw35-hero.jpg?v=1796982316",
+         "width": 1600,
+         "height": 1600,
+         "altText": "GAILC Cat Dental Water — cat formula"
+        }
+       }
+      ]
+     },
+     "options": [
+      {
+       "name": "Size",
+       "values": [
+        "150 mL",
+        "2 × 150 mL",
+        "400 mL"
+       ]
+      }
+     ],
+     "variants": {
+      "nodes": [
+       {
+        "id": "gid://shopify/ProductVariant/68323045834829",
+        "title": "150 mL",
+        "price": "0.00",
+        "compareAtPrice": null,
+        "sku": null,
+        "availableForSale": true,
+        "selectedOptions": [
+         {
+          "name": "Size",
+          "value": "150 mL"
+         }
+        ]
+       },
+       {
+        "id": "gid://shopify/ProductVariant/68323045867597",
+        "title": "2 × 150 mL",
+        "price": "0.00",
+        "compareAtPrice": null,
+        "sku": null,
+        "availableForSale": true,
+        "selectedOptions": [
+         {
+          "name": "Size",
+          "value": "2 × 150 mL"
+         }
+        ]
+       },
+       {
+        "id": "gid://shopify/ProductVariant/68323045900365",
+        "title": "400 mL",
+        "price": "0.00",
+        "compareAtPrice": null,
+        "sku": null,
+        "availableForSale": true,
+        "selectedOptions": [
+         {
+          "name": "Size",
+          "value": "400 mL"
+         }
+        ]
+       }
+      ]
+     },
+     "collections": {
+      "nodes": []
+     }
+    },
+    {
+     "id": "gid://shopify/Product/15589457887309",
+     "handle": "gailc-dog-dental-water-1",
+     "title": "GAILC Dog Dental Water",
+     "status": "ACTIVE",
+     "productType": "",
+     "tags": [],
+     "templateSuffix": "dog-dental-water",
+     "onlineStoreUrl": null,
+     "seo": {
+      "title": null,
+      "description": null
+     },
+     "featuredMedia": {
+      "image": {
+       "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gdog-en-d21.jpg?v=1796805237",
+       "width": 800,
+       "height": 800,
+       "altText": "GAILC probiotic dental water for dogs, English product image"
+      }
+     },
+     "media": {
+      "nodes": [
+       {
+        "id": "gid://shopify/MediaImage/48101725864013",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gdog-en-d21.jpg?v=1796805237",
+         "width": 800,
+         "height": 800,
+         "altText": "GAILC probiotic dental water for dogs, English product image"
+        }
+       }
+      ]
+     },
+     "options": [
+      {
+       "name": "Pack size",
+       "values": [
+        "150 mL",
+        "2 × 150 mL",
+        "400 mL"
+       ]
+      }
+     ],
+     "variants": {
+      "nodes": [
+       {
+        "id": "gid://shopify/ProductVariant/68323046785101",
+        "title": "150 mL",
+        "price": "0.00",
+        "compareAtPrice": null,
+        "sku": null,
+        "availableForSale": true,
+        "selectedOptions": [
+         {
+          "name": "Pack size",
+          "value": "150 mL"
+         }
+        ]
+       },
+       {
+        "id": "gid://shopify/ProductVariant/68323046817869",
+        "title": "2 × 150 mL",
+        "price": "0.00",
+        "compareAtPrice": null,
+        "sku": null,
+        "availableForSale": true,
+        "selectedOptions": [
+         {
+          "name": "Pack size",
+          "value": "2 × 150 mL"
+         }
+        ]
+       },
+       {
+        "id": "gid://shopify/ProductVariant/68323046850637",
+        "title": "400 mL",
+        "price": "0.00",
+        "compareAtPrice": null,
+        "sku": null,
+        "availableForSale": true,
+        "selectedOptions": [
+         {
+          "name": "Pack size",
+          "value": "400 mL"
+         }
+        ]
+       }
+      ]
+     },
+     "collections": {
+      "nodes": []
+     }
+    },
+    {
+     "id": "gid://shopify/Product/15589457494093",
+     "handle": "gailc-dog-odor-spray",
+     "title": "GAILC Dog Odor Spray",
+     "status": "ACTIVE",
+     "productType": "Home care",
+     "tags": [
+      "Cats & dogs",
+      "GAILC US",
+      "Home care"
+     ],
+     "templateSuffix": "dog-odor-spray",
+     "onlineStoreUrl": "https://gailcpet.com/products/gailc-dog-odor-spray",
+     "seo": {
+      "title": "Advanced Dog Odor Sprayer",
+      "description": null
+     },
+     "featuredMedia": {
+      "image": {
+       "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-pdp-reed-starter-kit.jpg?v=1796102967",
+       "width": 484,
+       "height": 492,
+       "altText": "Refillable Pet Odor Sprayer — Reed-scent starter kit · two bottles and one sprayer head"
+      }
+     },
+     "media": {
+      "nodes": [
+       {
+        "id": "gid://shopify/MediaImage/47807447105613",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-pdp-reed-starter-kit.jpg?v=1796102967",
+         "width": 484,
+         "height": 492,
+         "altText": "Refillable Pet Odor Sprayer — Reed-scent starter kit · two bottles and one sprayer head"
+        }
+       },
+       {
+        "id": "gid://shopify/MediaImage/47806753374285",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/us26-gailc-refillable-pet-odor-sprayer.jpg?v=1796101012",
+         "width": 800,
+         "height": 800,
+         "altText": "Refillable Pet Odor Sprayer"
+        }
+       },
+       {
+        "id": "gid://shopify/MediaImage/47807017320525",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-pdp-07-2.jpg?v=1796102114",
+         "width": 800,
+         "height": 800,
+         "altText": "Refillable Pet Odor Sprayer — Reed-scent refill pack · three bottles"
+        }
+       },
+       {
+        "id": "gid://shopify/MediaImage/47807043108941",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-pdp-07-3.jpg?v=1796102136",
+         "width": 800,
+         "height": 800,
+         "altText": "Refillable Pet Odor Sprayer — Reusable sprayer body"
+        }
+       },
+       {
+        "id": "gid://shopify/MediaImage/47807025086541",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-pdp-07-4.jpg?v=1796102121",
+         "width": 800,
+         "height": 800,
+         "altText": "Refillable Pet Odor Sprayer — Single reed-scent bottle detail"
+        }
+       },
+       {
+        "id": "gid://shopify/MediaImage/47808517963853",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-label-surface-care.jpg?v=1796104667",
+         "width": 790,
+         "height": 1044,
+         "altText": "GAILC surface care"
+        }
+       }
+      ]
+     },
+     "options": [
+      {
+       "name": "Set",
+       "values": [
+        "Sprayer with two reed-scent refills",
+        "Three reed-scent refills",
+        "Sprayer with two chamomile-scent refills",
+        "Three chamomile-scent refills"
+       ]
+      }
+     ],
+     "variants": {
+      "nodes": [
+       {
+        "id": "gid://shopify/ProductVariant/68323045015629",
+        "title": "Sprayer with two reed-scent refills",
+        "price": "0.00",
+        "compareAtPrice": null,
+        "sku": null,
+        "availableForSale": true,
+        "selectedOptions": [
+         {
+          "name": "Set",
+          "value": "Sprayer with two reed-scent refills"
+         }
+        ]
+       },
+       {
+        "id": "gid://shopify/ProductVariant/68323045048397",
+        "title": "Three reed-scent refills",
+        "price": "0.00",
+        "compareAtPrice": null,
+        "sku": null,
+        "availableForSale": true,
+        "selectedOptions": [
+         {
+          "name": "Set",
+          "value": "Three reed-scent refills"
+         }
+        ]
+       },
+       {
+        "id": "gid://shopify/ProductVariant/68323045081165",
+        "title": "Sprayer with two chamomile-scent refills",
+        "price": "0.00",
+        "compareAtPrice": null,
+        "sku": null,
+        "availableForSale": true,
+        "selectedOptions": [
+         {
+          "name": "Set",
+          "value": "Sprayer with two chamomile-scent refills"
+         }
+        ]
+       },
+       {
+        "id": "gid://shopify/ProductVariant/68323045113933",
+        "title": "Three chamomile-scent refills",
+        "price": "0.00",
+        "compareAtPrice": null,
+        "sku": null,
+        "availableForSale": true,
+        "selectedOptions": [
+         {
+          "name": "Set",
+          "value": "Three chamomile-scent refills"
+         }
+        ]
+       }
+      ]
+     },
+     "collections": {
+      "nodes": [
+       {
+        "handle": "gailc-all"
+       },
+       {
+        "handle": "for-cats"
+       },
+       {
+        "handle": "for-dogs"
+       },
+       {
+        "handle": "gailc-home-care"
+       }
+      ]
+     }
+    },
+    {
+     "id": "gid://shopify/Product/15578165280845",
+     "handle": "gailc-probiotic-dental-water",
+     "title": "GAILC Probiotic Dental Water",
+     "status": "DRAFT",
+     "productType": "Pet oral care",
+     "tags": [],
+     "templateSuffix": "gailc-dental",
+     "onlineStoreUrl": null,
+     "seo": {
+      "title": null,
+      "description": null
+     },
+     "featuredMedia": {
+      "image": {
+       "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/O1CN01omNdzR1dcIlFb4gxo__2216254743756-0-cib.jpg?v=1796797520",
+       "width": 800,
+       "height": 800,
+       "altText": "GAILC probiotic dental water for cats and dogs — original supplier packaging photo"
+      }
+     },
+     "media": {
+      "nodes": [
+       {
+        "id": "gid://shopify/MediaImage/48097044955213",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/O1CN01omNdzR1dcIlFb4gxo__2216254743756-0-cib.jpg?v=1796797520",
+         "width": 800,
+         "height": 800,
+         "altText": "GAILC probiotic dental water for cats and dogs — original supplier packaging photo"
+        }
+       }
+      ]
+     },
+     "options": [
+      {
+       "name": "Formula",
+       "values": [
+        "Cat",
+        "Dog"
+       ]
+      },
+      {
+       "name": "Pack",
+       "values": [
+        "150 mL",
+        "2 × 150 mL",
+        "400 mL"
+       ]
+      }
+     ],
+     "variants": {
+      "nodes": [
+       {
+        "id": "gid://shopify/ProductVariant/68260597268557",
+        "title": "Cat / 150 mL",
+        "price": "0.00",
+        "compareAtPrice": null,
+        "sku": null,
+        "availableForSale": true,
+        "selectedOptions": [
+         {
+          "name": "Formula",
+          "value": "Cat"
+         },
+         {
+          "name": "Pack",
+          "value": "150 mL"
+         }
+        ]
+       },
+       {
+        "id": "gid://shopify/ProductVariant/68260597301325",
+        "title": "Cat / 2 × 150 mL",
+        "price": "0.00",
+        "compareAtPrice": null,
+        "sku": null,
+        "availableForSale": true,
+        "selectedOptions": [
+         {
+          "name": "Formula",
+          "value": "Cat"
+         },
+         {
+          "name": "Pack",
+          "value": "2 × 150 mL"
+         }
+        ]
+       },
+       {
+        "id": "gid://shopify/ProductVariant/68260597334093",
+        "title": "Cat / 400 mL",
+        "price": "0.00",
+        "compareAtPrice": null,
+        "sku": null,
+        "availableForSale": true,
+        "selectedOptions": [
+         {
+          "name": "Formula",
+          "value": "Cat"
+         },
+         {
+          "name": "Pack",
+          "value": "400 mL"
+         }
+        ]
+       },
+       {
+        "id": "gid://shopify/ProductVariant/68260597366861",
+        "title": "Dog / 150 mL",
+        "price": "0.00",
+        "compareAtPrice": null,
+        "sku": null,
+        "availableForSale": true,
+        "selectedOptions": [
+         {
+          "name": "Formula",
+          "value": "Dog"
+         },
+         {
+          "name": "Pack",
+          "value": "150 mL"
+         }
+        ]
+       },
+       {
+        "id": "gid://shopify/ProductVariant/68260597399629",
+        "title": "Dog / 2 × 150 mL",
+        "price": "0.00",
+        "compareAtPrice": null,
+        "sku": null,
+        "availableForSale": true,
+        "selectedOptions": [
+         {
+          "name": "Formula",
+          "value": "Dog"
+         },
+         {
+          "name": "Pack",
+          "value": "2 × 150 mL"
+         }
+        ]
+       },
+       {
+        "id": "gid://shopify/ProductVariant/68260597432397",
+        "title": "Dog / 400 mL",
+        "price": "0.00",
+        "compareAtPrice": null,
+        "sku": null,
+        "availableForSale": true,
+        "selectedOptions": [
+         {
+          "name": "Formula",
+          "value": "Dog"
+         },
+         {
+          "name": "Pack",
+          "value": "400 mL"
+         }
+        ]
+       }
+      ]
+     },
+     "collections": {
+      "nodes": []
+     }
+    },
+    {
+     "id": "gid://shopify/Product/15587506094157",
+     "handle": "gailc-probiotic-dental-water-for-cats",
+     "title": "GAILC Probiotic Dental Water for Cats",
+     "status": "DRAFT",
+     "productType": "Pet dental water",
+     "tags": [],
+     "templateSuffix": "gailc-cat-water",
+     "onlineStoreUrl": null,
+     "seo": {
+      "title": null,
+      "description": null
+     },
+     "featuredMedia": null,
+     "media": {
+      "nodes": []
+     },
+     "options": [
+      {
+       "name": "Size",
+       "values": [
+        "150 mL",
+        "2 × 150 mL",
+        "400 mL"
+       ]
+      }
+     ],
+     "variants": {
+      "nodes": [
+       {
+        "id": "gid://shopify/ProductVariant/68312385093709",
+        "title": "150 mL",
+        "price": "0.00",
+        "compareAtPrice": null,
+        "sku": null,
+        "availableForSale": true,
+        "selectedOptions": [
+         {
+          "name": "Size",
+          "value": "150 mL"
+         }
+        ]
+       },
+       {
+        "id": "gid://shopify/ProductVariant/68312385126477",
+        "title": "2 × 150 mL",
+        "price": "0.00",
+        "compareAtPrice": null,
+        "sku": null,
+        "availableForSale": true,
+        "selectedOptions": [
+         {
+          "name": "Size",
+          "value": "2 × 150 mL"
+         }
+        ]
+       },
+       {
+        "id": "gid://shopify/ProductVariant/68312385159245",
+        "title": "400 mL",
+        "price": "0.00",
+        "compareAtPrice": null,
+        "sku": null,
+        "availableForSale": true,
+        "selectedOptions": [
+         {
+          "name": "Size",
+          "value": "400 mL"
+         }
+        ]
+       }
+      ]
+     },
+     "collections": {
+      "nodes": []
+     }
+    },
+    {
+     "id": "gid://shopify/Product/15578513604685",
+     "handle": "gailc-probiotic-dental-water-for-dogs",
+     "title": "GAILC Probiotic Dental Water for Dogs",
+     "status": "DRAFT",
+     "productType": "",
+     "tags": [],
+     "templateSuffix": "gailc-dental",
+     "onlineStoreUrl": null,
+     "seo": {
+      "title": null,
+      "description": null
+     },
+     "featuredMedia": {
+      "image": {
+       "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gdog-en-d21.jpg?v=1796805237",
+       "width": 800,
+       "height": 800,
+       "altText": "GAILC probiotic dental water for dogs, English product image"
+      }
+     },
+     "media": {
+      "nodes": [
+       {
+        "id": "gid://shopify/MediaImage/48101725864013",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gdog-en-d21.jpg?v=1796805237",
+         "width": 800,
+         "height": 800,
+         "altText": "GAILC probiotic dental water for dogs, English product image"
+        }
+       }
+      ]
+     },
+     "options": [
+      {
+       "name": "Pack size",
+       "values": [
+        "150 mL",
+        "2 × 150 mL",
+        "400 mL"
+       ]
+      }
+     ],
+     "variants": {
+      "nodes": [
+       {
+        "id": "gid://shopify/ProductVariant/68261519523917",
+        "title": "150 mL",
+        "price": "0.00",
+        "compareAtPrice": null,
+        "sku": null,
+        "availableForSale": true,
+        "selectedOptions": [
+         {
+          "name": "Pack size",
+          "value": "150 mL"
+         }
+        ]
+       },
+       {
+        "id": "gid://shopify/ProductVariant/68261519556685",
+        "title": "2 × 150 mL",
+        "price": "0.00",
+        "compareAtPrice": null,
+        "sku": null,
+        "availableForSale": true,
+        "selectedOptions": [
+         {
+          "name": "Pack size",
+          "value": "2 × 150 mL"
+         }
+        ]
+       },
+       {
+        "id": "gid://shopify/ProductVariant/68261519589453",
+        "title": "400 mL",
+        "price": "0.00",
+        "compareAtPrice": null,
+        "sku": null,
+        "availableForSale": true,
+        "selectedOptions": [
+         {
+          "name": "Pack size",
+          "value": "400 mL"
+         }
+        ]
+       }
+      ]
+     },
+     "collections": {
+      "nodes": []
+     }
+    },
+    {
+     "id": "gid://shopify/Product/15542700179533",
+     "handle": "gailc-liquid-probiotic-for-pets",
+     "title": "Liquid Probiotic for Pets",
+     "status": "ACTIVE",
+     "productType": "Nutrition",
+     "tags": [
+      "Cats & dogs",
+      "GAILC US",
+      "Nutrition"
+     ],
+     "templateSuffix": null,
+     "onlineStoreUrl": "https://gailcpet.com/products/gailc-liquid-probiotic-for-pets",
+     "seo": {
+      "title": "Liquid Probiotic for Pets | GAILC",
+      "description": "A liquid probiotic in individual portions. Check the pack for the serving that fits your pet and for storage instructions."
+     },
+     "featuredMedia": {
+      "image": {
+       "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-pdp-15-1.jpg?v=1796102367",
+       "width": 800,
+       "height": 800,
+       "altText": "Liquid Probiotic for Pets — Cat pack · six 3 mL vials"
+      }
+     },
+     "media": {
+      "nodes": [
+       {
+        "id": "gid://shopify/MediaImage/47807112183885",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-pdp-15-1.jpg?v=1796102367",
+         "width": 800,
+         "height": 800,
+         "altText": "Liquid Probiotic for Pets — Cat pack · six 3 mL vials"
+        }
+       },
+       {
+        "id": "gid://shopify/MediaImage/47806758715469",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/us26-gailc-liquid-probiotic-for-pets.jpg?v=1796101053",
+         "width": 800,
+         "height": 800,
+         "altText": "Liquid Probiotic for Pets"
+        }
+       },
+       {
+        "id": "gid://shopify/MediaImage/47807113330765",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-pdp-15-2.jpg?v=1796102374",
+         "width": 800,
+         "height": 800,
+         "altText": "Liquid Probiotic for Pets — Dog pack · six 6 mL vials"
+        }
+       },
+       {
+        "id": "gid://shopify/MediaImage/47807109726285",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-pdp-15-4.jpg?v=1796102353",
+         "width": 1301,
+         "height": 1920,
+         "altText": "Liquid Probiotic for Pets — Species and vial-size guide"
+        }
+       }
+      ]
+     },
+     "options": [
+      {
+       "name": "Pack",
+       "values": [
+        "Cat · 6 × 3 mL",
+        "Dog · 6 × 6 mL"
+       ]
+      }
+     ],
+     "variants": {
+      "nodes": [
+       {
+        "id": "gid://shopify/ProductVariant/68124143059021",
+        "title": "Cat · 6 × 3 mL",
+        "price": "0.00",
+        "compareAtPrice": null,
+        "sku": null,
+        "availableForSale": true,
+        "selectedOptions": [
+         {
+          "name": "Pack",
+          "value": "Cat · 6 × 3 mL"
+         }
+        ]
+       },
+       {
+        "id": "gid://shopify/ProductVariant/68124143091789",
+        "title": "Dog · 6 × 6 mL",
+        "price": "0.00",
+        "compareAtPrice": null,
+        "sku": null,
+        "availableForSale": true,
+        "selectedOptions": [
+         {
+          "name": "Pack",
+          "value": "Dog · 6 × 6 mL"
+         }
+        ]
+       }
+      ]
+     },
+     "collections": {
+      "nodes": [
+       {
+        "handle": "gailc-all"
+       },
+       {
+        "handle": "for-cats"
+       },
+       {
+        "handle": "for-dogs"
+       },
+       {
+        "handle": "gailc-nutrition"
+       }
+      ]
+     }
+    },
+    {
+     "id": "gid://shopify/Product/15542698737741",
+     "handle": "gailc-mineral-clumping-cat-litter",
+     "title": "Mineral Clumping Cat Litter",
+     "status": "ACTIVE",
+     "productType": "Litter care",
+     "tags": [
+      "Cats",
+      "GAILC US",
+      "Litter care"
+     ],
+     "templateSuffix": null,
+     "onlineStoreUrl": "https://gailcpet.com/products/gailc-mineral-clumping-cat-litter",
+     "seo": {
+      "title": "Mineral Clumping Cat Litter | GAILC",
+      "description": "Sodium bentonite clay forms scoopable clumps. A mineral litter for the tray your cat already knows."
+     },
+     "featuredMedia": {
+      "image": {
+       "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-pdp-01-2.jpg?v=1796101985",
+       "width": 800,
+       "height": 800,
+       "altText": "Mineral Clumping Cat Litter — 4 kg mineral litter pack"
+      }
+     },
+     "media": {
+      "nodes": [
+       {
+        "id": "gid://shopify/MediaImage/47806949916749",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-pdp-01-2.jpg?v=1796101985",
+         "width": 800,
+         "height": 800,
+         "altText": "Mineral Clumping Cat Litter — 4 kg mineral litter pack"
+        }
+       },
+       {
+        "id": "gid://shopify/MediaImage/47806744395853",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/us26-gailc-mineral-clumping-cat-litter.jpg?v=1796100984",
+         "width": 1200,
+         "height": 1200,
+         "altText": "Mineral Clumping Cat Litter"
+        }
+       },
+       {
+        "id": "gid://shopify/MediaImage/47806947688525",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-pdp-01-1.jpg?v=1796101977",
+         "width": 800,
+         "height": 800,
+         "altText": "Mineral Clumping Cat Litter — Clay granules up close"
+        }
+       },
+       {
+        "id": "gid://shopify/MediaImage/47808456949837",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-label-four-kg-litter.jpg?v=1796104568",
+         "width": 800,
+         "height": 800,
+         "altText": "GAILC mineral litter, two 2 kg bags"
+        }
+       },
+       {
+        "id": "gid://shopify/MediaImage/47808473923661",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-label-litter-fill-guide.jpg?v=1796104610",
+         "width": 409,
+         "height": 87,
+         "altText": "GAILC litter fill guide"
+        }
+       }
+      ]
+     },
+     "options": [
+      {
+       "name": "Bag",
+       "values": [
+        "4 kg",
+        "20 kg"
+       ]
+      }
+     ],
+     "variants": {
+      "nodes": [
+       {
+        "id": "gid://shopify/ProductVariant/68124140339277",
+        "title": "4 kg",
+        "price": "0.00",
+        "compareAtPrice": null,
+        "sku": null,
+        "availableForSale": true,
+        "selectedOptions": [
+         {
+          "name": "Bag",
+          "value": "4 kg"
+         }
+        ]
+       },
+       {
+        "id": "gid://shopify/ProductVariant/68124140372045",
+        "title": "20 kg",
+        "price": "0.00",
+        "compareAtPrice": null,
+        "sku": null,
+        "availableForSale": true,
+        "selectedOptions": [
+         {
+          "name": "Bag",
+          "value": "20 kg"
+         }
+        ]
+       }
+      ]
+     },
+     "collections": {
+      "nodes": [
+       {
+        "handle": "frontpage"
+       },
+       {
+        "handle": "gailc-all"
+       },
+       {
+        "handle": "for-cats"
+       },
+       {
+        "handle": "gailc-litter-care"
+       }
+      ]
+     }
+    },
+    {
+     "id": "gid://shopify/Product/15542700212301",
+     "handle": "gailc-pet-bowl-cleaning-mousse",
+     "title": "Pet Bowl Cleaning Mousse",
+     "status": "ACTIVE",
+     "productType": "Home care",
+     "tags": [
+      "Cats & dogs",
+      "GAILC US",
+      "Home care"
+     ],
+     "templateSuffix": null,
+     "onlineStoreUrl": "https://gailcpet.com/products/gailc-pet-bowl-cleaning-mousse",
+     "seo": {
+      "title": "Pet Bowl Cleaning Mousse | GAILC",
+      "description": "A pump-dispenser mousse for washing pet bowls. Follow the washing and rinsing directions before refilling the bowl."
+     },
+     "featuredMedia": {
+      "image": {
+       "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-pdp-16-1.jpg?v=1796102395",
+       "width": 800,
+       "height": 800,
+       "altText": "Pet Bowl Cleaning Mousse — Single mousse pump"
+      }
+     },
+     "media": {
+      "nodes": [
+       {
+        "id": "gid://shopify/MediaImage/47807115362381",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-pdp-16-1.jpg?v=1796102395",
+         "width": 800,
+         "height": 800,
+         "altText": "Pet Bowl Cleaning Mousse — Single mousse pump"
+        }
+       },
+       {
+        "id": "gid://shopify/MediaImage/47806759567437",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/us26-gailc-pet-bowl-cleaning-mousse.jpg?v=1796101061",
+         "width": 800,
+         "height": 800,
+         "altText": "Pet Bowl Cleaning Mousse"
+        }
+       },
+       {
+        "id": "gid://shopify/MediaImage/47807116804173",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-pdp-16-2.jpg?v=1796102401",
+         "width": 790,
+         "height": 1162,
+         "altText": "Pet Bowl Cleaning Mousse — Pump bottle detail"
+        }
+       },
+       {
+        "id": "gid://shopify/MediaImage/47807129616461",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-pdp-16-3.jpg?v=1796102423",
+         "width": 790,
+         "height": 1346,
+         "altText": "Pet Bowl Cleaning Mousse — Product and storage information"
+        }
+       },
+       {
+        "id": "gid://shopify/MediaImage/47808521404493",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-label-bowl-label.jpg?v=1796104683",
+         "width": 768,
+         "height": 580,
+         "altText": "GAILC bowl label"
+        }
+       }
+      ]
+     },
+     "options": [
+      {
+       "name": "Size",
+       "values": [
+        "300 mL"
+       ]
+      }
+     ],
+     "variants": {
+      "nodes": [
+       {
+        "id": "gid://shopify/ProductVariant/68124143124557",
+        "title": "300 mL",
+        "price": "0.00",
+        "compareAtPrice": null,
+        "sku": null,
+        "availableForSale": true,
+        "selectedOptions": [
+         {
+          "name": "Size",
+          "value": "300 mL"
+         }
+        ]
+       }
+      ]
+     },
+     "collections": {
+      "nodes": [
+       {
+        "handle": "gailc-all"
+       },
+       {
+        "handle": "for-cats"
+       },
+       {
+        "handle": "for-dogs"
+       },
+       {
+        "handle": "gailc-home-care"
+       }
+      ]
+     }
+    },
+    {
+     "id": "gid://shopify/Product/15542699491405",
+     "handle": "gailc-pet-dental-water",
+     "title": "Pet Dental Water",
+     "status": "ACTIVE",
+     "productType": "Oral care",
+     "tags": [
+      "Cats & dogs",
+      "GAILC US",
+      "Oral care"
+     ],
+     "templateSuffix": null,
+     "onlineStoreUrl": "https://gailcpet.com/products/gailc-pet-dental-water",
+     "seo": {
+      "title": "Pet Dental Water | GAILC",
+      "description": "A dental-water range with cat and dog formulas. Check the species on the bottle before adding it to the drinking bowl."
+     },
+     "featuredMedia": {
+      "image": {
+       "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-pdp-08-1.jpg?v=1796102128",
+       "width": 800,
+       "height": 800,
+       "altText": "Pet Dental Water — Cat formula packaging"
+      }
+     },
+     "media": {
+      "nodes": [
+       {
+        "id": "gid://shopify/MediaImage/47807035506765",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-pdp-08-1.jpg?v=1796102128",
+         "width": 800,
+         "height": 800,
+         "altText": "Pet Dental Water — Cat formula packaging"
+        }
+       },
+       {
+        "id": "gid://shopify/MediaImage/47806752489549",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/us26-gailc-pet-dental-water.jpg?v=1796101005",
+         "width": 800,
+         "height": 800,
+         "altText": "Pet Dental Water"
+        }
+       },
+       {
+        "id": "gid://shopify/MediaImage/47807052841037",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-pdp-08-2.jpg?v=1796102142",
+         "width": 800,
+         "height": 800,
+         "altText": "Pet Dental Water — Dog formula packaging"
+        }
+       },
+       {
+        "id": "gid://shopify/MediaImage/47807288574029",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-pdp-dog-formula-panel.jpg?v=1796102732",
+         "width": 790,
+         "height": 572,
+         "altText": "Pet Dental Water — Dog formula · pack information"
+        }
+       },
+       {
+        "id": "gid://shopify/MediaImage/47807298142285",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-pdp-cat-formula-panel.jpg?v=1796102738",
+         "width": 790,
+         "height": 636,
+         "altText": "Pet Dental Water — Cat formula · pack information"
+        }
+       },
+       {
+        "id": "gid://shopify/MediaImage/47808496631885",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-label-dental-water-300.jpg?v=1796104637",
+         "width": 742,
+         "height": 1117,
+         "altText": "GAILC dental water 300"
+        }
+       }
+      ]
+     },
+     "options": [
+      {
+       "name": "Formula",
+       "values": [
+        "Cat",
+        "Dog"
+       ]
+      }
+     ],
+     "variants": {
+      "nodes": [
+       {
+        "id": "gid://shopify/ProductVariant/68124141551693",
+        "title": "Cat",
+        "price": "0.00",
+        "compareAtPrice": null,
+        "sku": null,
+        "availableForSale": true,
+        "selectedOptions": [
+         {
+          "name": "Formula",
+          "value": "Cat"
+         }
+        ]
+       },
+       {
+        "id": "gid://shopify/ProductVariant/68124141584461",
+        "title": "Dog",
+        "price": "0.00",
+        "compareAtPrice": null,
+        "sku": null,
+        "availableForSale": true,
+        "selectedOptions": [
+         {
+          "name": "Formula",
+          "value": "Dog"
+         }
+        ]
+       }
+      ]
+     },
+     "collections": {
+      "nodes": [
+       {
+        "handle": "gailc-all"
+       },
+       {
+        "handle": "for-cats"
+       },
+       {
+        "handle": "for-dogs"
+       },
+       {
+        "handle": "gailc-oral-care"
+       }
+      ]
+     }
+    },
+    {
+     "id": "gid://shopify/Product/15542699819085",
+     "handle": "gailc-pet-ear-cleaner",
+     "title": "Pet Ear Cleaner",
+     "status": "ACTIVE",
+     "productType": "Grooming",
+     "tags": [
+      "Cats & dogs",
+      "GAILC US",
+      "Grooming"
+     ],
+     "templateSuffix": null,
+     "onlineStoreUrl": "https://gailcpet.com/products/gailc-pet-ear-cleaner",
+     "seo": {
+      "title": "Pet Ear Cleaner | GAILC",
+      "description": "Individually portioned ear-care applicators, ready to take out one at a time. Follow the pack directions for routine use."
+     },
+     "featuredMedia": {
+      "image": {
+       "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-pdp-12-1.jpg?v=1796102215",
+       "width": 800,
+       "height": 800,
+       "altText": "Pet Ear Cleaner — Cat pack · ten 3 mL vials"
+      }
+     },
+     "media": {
+      "nodes": [
+       {
+        "id": "gid://shopify/MediaImage/47807077646413",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-pdp-12-1.jpg?v=1796102215",
+         "width": 800,
+         "height": 800,
+         "altText": "Pet Ear Cleaner — Cat pack · ten 3 mL vials"
+        }
+       },
+       {
+        "id": "gid://shopify/MediaImage/47806756028493",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/us26-gailc-pet-ear-cleaner.jpg?v=1796101032",
+         "width": 800,
+         "height": 800,
+         "altText": "Pet Ear Cleaner"
+        }
+       },
+       {
+        "id": "gid://shopify/MediaImage/47807083577421",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-pdp-12-2.jpg?v=1796102236",
+         "width": 800,
+         "height": 800,
+         "altText": "Pet Ear Cleaner — Dog pack · ten 5 mL vials"
+        }
+       },
+       {
+        "id": "gid://shopify/MediaImage/47807081906253",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-pdp-12-3.jpg?v=1796102229",
+         "width": 800,
+         "height": 800,
+         "altText": "Pet Ear Cleaner — Individual applicator"
+        }
+       },
+       {
+        "id": "gid://shopify/MediaImage/47808500793421",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-label-cat-ear-pack.jpg?v=1796104644",
+         "width": 766,
+         "height": 591,
+         "altText": "GAILC cat ear pack"
+        }
+       },
+       {
+        "id": "gid://shopify/MediaImage/47808510001229",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-label-dog-ear-pack.jpg?v=1796104651",
+         "width": 766,
+         "height": 578,
+         "altText": "GAILC dog ear pack"
+        }
+       }
+      ]
+     },
+     "options": [
+      {
+       "name": "Pack",
+       "values": [
+        "Cat · 10 × 3 mL",
+        "Dog · 10 × 5 mL"
+       ]
+      }
+     ],
+     "variants": {
+      "nodes": [
+       {
+        "id": "gid://shopify/ProductVariant/68124142534733",
+        "title": "Cat · 10 × 3 mL",
+        "price": "0.00",
+        "compareAtPrice": null,
+        "sku": null,
+        "availableForSale": true,
+        "selectedOptions": [
+         {
+          "name": "Pack",
+          "value": "Cat · 10 × 3 mL"
+         }
+        ]
+       },
+       {
+        "id": "gid://shopify/ProductVariant/68124142567501",
+        "title": "Dog · 10 × 5 mL",
+        "price": "0.00",
+        "compareAtPrice": null,
+        "sku": null,
+        "availableForSale": true,
+        "selectedOptions": [
+         {
+          "name": "Pack",
+          "value": "Dog · 10 × 5 mL"
+         }
+        ]
+       }
+      ]
+     },
+     "collections": {
+      "nodes": [
+       {
+        "handle": "gailc-all"
+       },
+       {
+        "handle": "for-cats"
+       },
+       {
+        "handle": "for-dogs"
+       },
+       {
+        "handle": "gailc-grooming"
+       }
+      ]
+     }
+    },
+    {
+     "id": "gid://shopify/Product/15542700671053",
+     "handle": "gailc-pet-finger-wipes",
+     "title": "Pet Finger Wipes",
+     "status": "ACTIVE",
+     "productType": "Grooming",
+     "tags": [
+      "Cats & dogs",
+      "GAILC US",
+      "Grooming"
+     ],
+     "templateSuffix": null,
+     "onlineStoreUrl": "https://gailcpet.com/products/gailc-pet-finger-wipes",
+     "seo": {
+      "title": "Pet Finger Wipes | GAILC",
+      "description": "A wipe that slips over a finger for a more controlled grip during routine pet care. Follow the pack for suitable areas."
+     },
+     "featuredMedia": {
+      "image": {
+       "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-pdp-19-1.jpg?v=1796102453",
+       "width": 800,
+       "height": 800,
+       "altText": "Pet Finger Wipes — Finger-wipe box and individual packet"
+      }
+     },
+     "media": {
+      "nodes": [
+       {
+        "id": "gid://shopify/MediaImage/47807135449165",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-pdp-19-1.jpg?v=1796102453",
+         "width": 800,
+         "height": 800,
+         "altText": "Pet Finger Wipes — Finger-wipe box and individual packet"
+        }
+       },
+       {
+        "id": "gid://shopify/MediaImage/47806762811469",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/us26-gailc-pet-finger-wipes.jpg?v=1796101091",
+         "width": 860,
+         "height": 860,
+         "altText": "Pet Finger Wipes"
+        }
+       }
+      ]
+     },
+     "options": [
+      {
+       "name": "Title",
+       "values": [
+        "Default Title"
+       ]
+      }
+     ],
+     "variants": {
+      "nodes": [
+       {
+        "id": "gid://shopify/ProductVariant/68124143845453",
+        "title": "Default Title",
+        "price": "0.00",
+        "compareAtPrice": null,
+        "sku": null,
+        "availableForSale": true,
+        "selectedOptions": [
+         {
+          "name": "Title",
+          "value": "Default Title"
+         }
+        ]
+       }
+      ]
+     },
+     "collections": {
+      "nodes": [
+       {
+        "handle": "gailc-all"
+       },
+       {
+        "handle": "for-cats"
+       },
+       {
+        "handle": "for-dogs"
+       },
+       {
+        "handle": "gailc-grooming"
+       }
+      ]
+     }
+    },
+    {
+     "id": "gid://shopify/Product/15542700605517",
+     "handle": "gailc-pet-odor-mist-sprayer",
+     "title": "Pet Odor Mist Sprayer",
+     "status": "ACTIVE",
+     "productType": "Home care",
+     "tags": [
+      "Cats & dogs",
+      "GAILC US",
+      "Home care"
+     ],
+     "templateSuffix": null,
+     "onlineStoreUrl": "https://gailcpet.com/products/gailc-pet-odor-mist-sprayer",
+     "seo": {
+      "title": "Pet Odor Mist Sprayer | GAILC",
+      "description": "A handheld sprayer in the GAILC household odor-care range. Use the matching bottle and follow the directions on the pack."
+     },
+     "featuredMedia": {
+      "image": {
+       "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-pdp-17-1.jpg?v=1796102430",
+       "width": 800,
+       "height": 800,
+       "altText": "Pet Odor Mist Sprayer — GAILC mist sprayer"
+      }
+     },
+     "media": {
+      "nodes": [
+       {
+        "id": "gid://shopify/MediaImage/47807130959949",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-pdp-17-1.jpg?v=1796102430",
+         "width": 800,
+         "height": 800,
+         "altText": "Pet Odor Mist Sprayer — GAILC mist sprayer"
+        }
+       },
+       {
+        "id": "gid://shopify/MediaImage/47806761730125",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/us26-gailc-pet-odor-mist-sprayer.jpg?v=1796101081",
+         "width": 800,
+         "height": 800,
+         "altText": "Pet Odor Mist Sprayer"
+        }
+       },
+       {
+        "id": "gid://shopify/MediaImage/47807128404045",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-pdp-17-2.jpg?v=1796102416",
+         "width": 1240,
+         "height": 1920,
+         "altText": "Pet Odor Mist Sprayer — Handheld sprayer profile"
+        }
+       },
+       {
+        "id": "gid://shopify/MediaImage/47807127388237",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-pdp-17-3.jpg?v=1796102410",
+         "width": 790,
+         "height": 681,
+         "altText": "Pet Odor Mist Sprayer — Sprayer head design"
+        }
+       },
+       {
+        "id": "gid://shopify/MediaImage/47808517963853",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-label-surface-care.jpg?v=1796104667",
+         "width": 790,
+         "height": 1044,
+         "altText": "GAILC surface care"
+        }
+       }
+      ]
+     },
+     "options": [
+      {
+       "name": "Title",
+       "values": [
+        "Default Title"
+       ]
+      }
+     ],
+     "variants": {
+      "nodes": [
+       {
+        "id": "gid://shopify/ProductVariant/68124143779917",
+        "title": "Default Title",
+        "price": "0.00",
+        "compareAtPrice": null,
+        "sku": null,
+        "availableForSale": true,
+        "selectedOptions": [
+         {
+          "name": "Title",
+          "value": "Default Title"
+         }
+        ]
+       }
+      ]
+     },
+     "collections": {
+      "nodes": [
+       {
+        "handle": "gailc-all"
+       },
+       {
+        "handle": "for-cats"
+       },
+       {
+        "handle": "for-dogs"
+       },
+       {
+        "handle": "gailc-home-care"
+       }
+      ]
+     }
+    },
+    {
+     "id": "gid://shopify/Product/15542700638285",
+     "handle": "gailc-pet-odor-pump-spray",
+     "title": "Pet Odor Pump Spray",
+     "status": "ACTIVE",
+     "productType": "Home care",
+     "tags": [
+      "Cats & dogs",
+      "GAILC US",
+      "Home care"
+     ],
+     "templateSuffix": null,
+     "onlineStoreUrl": "https://gailcpet.com/products/gailc-pet-odor-pump-spray",
+     "seo": {
+      "title": "Pet Odor Pump Spray | GAILC",
+      "description": "A standalone pump bottle for household odor care. Direct it at a suitable surface following the label directions."
+     },
+     "featuredMedia": {
+      "image": {
+       "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-pdp-18-1.jpg?v=1796102436",
+       "width": 800,
+       "height": 800,
+       "altText": "Pet Odor Pump Spray — Cat version · standalone pump"
+      }
+     },
+     "media": {
+      "nodes": [
+       {
+        "id": "gid://shopify/MediaImage/47807132172365",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-pdp-18-1.jpg?v=1796102436",
+         "width": 800,
+         "height": 800,
+         "altText": "Pet Odor Pump Spray — Cat version · standalone pump"
+        }
+       },
+       {
+        "id": "gid://shopify/MediaImage/47806761140301",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/us26-gailc-pet-odor-pump-spray.jpg?v=1796101075",
+         "width": 800,
+         "height": 800,
+         "altText": "Pet Odor Pump Spray"
+        }
+       },
+       {
+        "id": "gid://shopify/MediaImage/47807142625357",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-pdp-18-2.jpg?v=1796102480",
+         "width": 800,
+         "height": 800,
+         "altText": "Pet Odor Pump Spray — Dog version · standalone pump"
+        }
+       },
+       {
+        "id": "gid://shopify/MediaImage/47807134269517",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-pdp-18-3.jpg?v=1796102447",
+         "width": 790,
+         "height": 1400,
+         "altText": "Pet Odor Pump Spray — Cat and dog bottle identification"
+        }
+       },
+       {
+        "id": "gid://shopify/MediaImage/47808519733325",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-label-pump-surface-care.jpg?v=1796104675",
+         "width": 697,
+         "height": 988,
+         "altText": "GAILC pump surface care"
+        }
+       }
+      ]
+     },
+     "options": [
+      {
+       "name": "Formula",
+       "values": [
+        "Cat home",
+        "Dog home"
+       ]
+      }
+     ],
+     "variants": {
+      "nodes": [
+       {
+        "id": "gid://shopify/ProductVariant/68124143812685",
+        "title": "Cat home",
+        "price": "0.00",
+        "compareAtPrice": null,
+        "sku": null,
+        "availableForSale": true,
+        "selectedOptions": [
+         {
+          "name": "Formula",
+          "value": "Cat home"
+         }
+        ]
+       },
+       {
+        "id": "gid://shopify/ProductVariant/68124255191117",
+        "title": "Dog home",
+        "price": "0.00",
+        "compareAtPrice": null,
+        "sku": null,
+        "availableForSale": true,
+        "selectedOptions": [
+         {
+          "name": "Formula",
+          "value": "Dog home"
+         }
+        ]
+       }
+      ]
+     },
+     "collections": {
+      "nodes": [
+       {
+        "handle": "gailc-all"
+       },
+       {
+        "handle": "for-cats"
+       },
+       {
+        "handle": "for-dogs"
+       },
+       {
+        "handle": "gailc-home-care"
+       }
+      ]
+     }
+    },
+    {
+     "id": "gid://shopify/Product/15542699786317",
+     "handle": "gailc-pet-oral-care-spray",
+     "title": "Pet Oral Care Spray",
+     "status": "ACTIVE",
+     "productType": "Oral care",
+     "tags": [
+      "Cats & dogs",
+      "GAILC US",
+      "Oral care"
+     ],
+     "templateSuffix": null,
+     "onlineStoreUrl": "https://gailcpet.com/products/gailc-pet-oral-care-spray",
+     "seo": {
+      "title": "Pet Oral Care Spray | GAILC",
+      "description": "A twist-and-press dispenser for your pet’s oral-care routine. Follow the label for where and how much to apply."
+     },
+     "featuredMedia": {
+      "image": {
+       "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-pdp-11-1.jpg?v=1796102187",
+       "width": 800,
+       "height": 800,
+       "altText": "Pet Oral Care Spray — Single oral spray"
+      }
+     },
+     "media": {
+      "nodes": [
+       {
+        "id": "gid://shopify/MediaImage/47807066013773",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-pdp-11-1.jpg?v=1796102187",
+         "width": 800,
+         "height": 800,
+         "altText": "Pet Oral Care Spray — Single oral spray"
+        }
+       },
+       {
+        "id": "gid://shopify/MediaImage/47806756716621",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/us26-gailc-pet-oral-care-spray.jpg?v=1796101038",
+         "width": 800,
+         "height": 800,
+         "altText": "Pet Oral Care Spray"
+        }
+       },
+       {
+        "id": "gid://shopify/MediaImage/47807076728909",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-pdp-11-2.jpg?v=1796102207",
+         "width": 800,
+         "height": 606,
+         "altText": "Pet Oral Care Spray — Twist and press dispenser"
+        }
+       },
+       {
+        "id": "gid://shopify/MediaImage/47807069880397",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-pdp-11-3.jpg?v=1796102200",
+         "width": 750,
+         "height": 1402,
+         "altText": "Pet Oral Care Spray — Dispenser detail"
+        }
+       }
+      ]
+     },
+     "options": [
+      {
+       "name": "Title",
+       "values": [
+        "Default Title"
+       ]
+      }
+     ],
+     "variants": {
+      "nodes": [
+       {
+        "id": "gid://shopify/ProductVariant/68124142501965",
+        "title": "Default Title",
+        "price": "0.00",
+        "compareAtPrice": null,
+        "sku": null,
+        "availableForSale": true,
+        "selectedOptions": [
+         {
+          "name": "Title",
+          "value": "Default Title"
+         }
+        ]
+       }
+      ]
+     },
+     "collections": {
+      "nodes": [
+       {
+        "handle": "gailc-all"
+       },
+       {
+        "handle": "for-cats"
+       },
+       {
+        "handle": "for-dogs"
+       },
+       {
+        "handle": "gailc-oral-care"
+       }
+      ]
+     }
+    },
+    {
+     "id": "gid://shopify/Product/15542699753549",
+     "handle": "gailc-pet-toothbrush",
+     "title": "Pet Toothbrush",
+     "status": "ACTIVE",
+     "productType": "Oral care",
+     "tags": [
+      "Cats & dogs",
+      "GAILC US",
+      "Oral care"
+     ],
+     "templateSuffix": null,
+     "onlineStoreUrl": "https://gailcpet.com/products/gailc-pet-toothbrush",
+     "seo": {
+      "title": "Pet Toothbrush | GAILC",
+      "description": "A slim-handled toothbrush with a small replaceable head for reaching your pet’s teeth. Introduce it gradually."
+     },
+     "featuredMedia": {
+      "image": {
+       "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-pdp-10-1.jpg?v=1796102156",
+       "width": 800,
+       "height": 800,
+       "altText": "Pet Toothbrush — Replaceable brush head"
+      }
+     },
+     "media": {
+      "nodes": [
+       {
+        "id": "gid://shopify/MediaImage/47807057002573",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-pdp-10-1.jpg?v=1796102156",
+         "width": 800,
+         "height": 800,
+         "altText": "Pet Toothbrush — Replaceable brush head"
+        }
+       },
+       {
+        "id": "gid://shopify/MediaImage/47806755274829",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/us26-gailc-pet-toothbrush.jpg?v=1796101025",
+         "width": 800,
+         "height": 800,
+         "altText": "Pet Toothbrush"
+        }
+       },
+       {
+        "id": "gid://shopify/MediaImage/47807059230797",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-pdp-10-2.jpg?v=1796102163",
+         "width": 800,
+         "height": 800,
+         "altText": "Pet Toothbrush — Bristle detail"
+        }
+       },
+       {
+        "id": "gid://shopify/MediaImage/47807063752781",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-pdp-10-3.jpg?v=1796102179",
+         "width": 790,
+         "height": 1056,
+         "altText": "Pet Toothbrush — Angled brush head"
+        }
+       },
+       {
+        "id": "gid://shopify/MediaImage/47807300075597",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-pdp-brush-measurements.jpg?v=1796102745",
+         "width": 790,
+         "height": 684,
+         "altText": "Pet Toothbrush — Brush-head measurements and replacement guide"
+        }
+       },
+       {
+        "id": "gid://shopify/MediaImage/47808523927629",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-label-brush-photo-1.jpg?v=1796104691",
+         "width": 792,
+         "height": 752,
+         "altText": "GAILC brush photo 1"
+        }
+       },
+       {
+        "id": "gid://shopify/MediaImage/47808525828173",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-label-brush-photo-2.jpg?v=1796104699",
+         "width": 792,
+         "height": 752,
+         "altText": "GAILC brush photo 2"
+        }
+       },
+       {
+        "id": "gid://shopify/MediaImage/47808532774989",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-label-brush-photo-3.jpg?v=1796104706",
+         "width": 712,
+         "height": 985,
+         "altText": "GAILC brush photo 3"
+        }
+       }
+      ]
+     },
+     "options": [
+      {
+       "name": "Title",
+       "values": [
+        "Default Title"
+       ]
+      }
+     ],
+     "variants": {
+      "nodes": [
+       {
+        "id": "gid://shopify/ProductVariant/68124142469197",
+        "title": "Default Title",
+        "price": "0.00",
+        "compareAtPrice": null,
+        "sku": null,
+        "availableForSale": true,
+        "selectedOptions": [
+         {
+          "name": "Title",
+          "value": "Default Title"
+         }
+        ]
+       }
+      ]
+     },
+     "collections": {
+      "nodes": [
+       {
+        "handle": "gailc-all"
+       },
+       {
+        "handle": "for-cats"
+       },
+       {
+        "handle": "for-dogs"
+       },
+       {
+        "handle": "gailc-oral-care"
+       }
+      ]
+     }
+    },
+    {
+     "id": "gid://shopify/Product/15542699688013",
+     "handle": "gailc-pet-toothpaste-and-brush-set",
+     "title": "Pet Toothpaste & Brush Set",
+     "status": "ACTIVE",
+     "productType": "Oral care",
+     "tags": [
+      "Cats & dogs",
+      "GAILC US",
+      "Oral care"
+     ],
+     "templateSuffix": null,
+     "onlineStoreUrl": "https://gailcpet.com/products/gailc-pet-toothpaste-and-brush-set",
+     "seo": {
+      "title": "Pet Toothpaste & Brush Set | GAILC",
+      "description": "A pet toothpaste and brush for hands-on dental care. Start with a brief session and follow the directions for your pet."
+     },
+     "featuredMedia": {
+      "image": {
+       "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-pdp-cat-paste-panel.jpg?v=1796103068",
+       "width": 790,
+       "height": 704,
+       "altText": "Cat toothpaste · 80 g formula panel"
+      }
+     },
+     "media": {
+      "nodes": [
+       {
+        "id": "gid://shopify/MediaImage/47807489867853",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-pdp-cat-paste-panel.jpg?v=1796103068",
+         "width": 790,
+         "height": 704,
+         "altText": "Cat toothpaste · 80 g formula panel"
+        }
+       },
+       {
+        "id": "gid://shopify/MediaImage/47806754488397",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/us26-gailc-pet-toothpaste-and-brush-set.jpg?v=1796101019",
+         "width": 800,
+         "height": 800,
+         "altText": "Pet Toothpaste & Brush Set"
+        }
+       },
+       {
+        "id": "gid://shopify/MediaImage/47807067717709",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-pdp-09-1.jpg?v=1796102194",
+         "width": 800,
+         "height": 800,
+         "altText": "Pet Toothpaste & Brush Set — Pump bottle detail"
+        }
+       },
+       {
+        "id": "gid://shopify/MediaImage/47807054938189",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-pdp-09-2.jpg?v=1796102149",
+         "width": 800,
+         "height": 800,
+         "altText": "Pet Toothpaste & Brush Set — Toothpaste and toothbrush presentation"
+        }
+       },
+       {
+        "id": "gid://shopify/MediaImage/47807061524557",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-pdp-09-3.jpg?v=1796102173",
+         "width": 790,
+         "height": 936,
+         "altText": "Pet Toothpaste & Brush Set — Introducing the brush"
+        }
+       },
+       {
+        "id": "gid://shopify/MediaImage/47807488393293",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-pdp-dog-paste-panel.jpg?v=1796103061",
+         "width": 790,
+         "height": 668,
+         "altText": "Dog toothpaste · 80 g formula panel"
+        }
+       },
+       {
+        "id": "gid://shopify/MediaImage/47808513015885",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-label-brush-strokes.jpg?v=1796104659",
+         "width": 723,
+         "height": 887,
+         "altText": "GAILC brush strokes"
+        }
+       }
+      ]
+     },
+     "options": [
+      {
+       "name": "Set",
+       "values": [
+        "Cat toothpaste",
+        "Dog toothpaste",
+        "Toothpaste & brush"
+       ]
+      }
+     ],
+     "variants": {
+      "nodes": [
+       {
+        "id": "gid://shopify/ProductVariant/68124142338125",
+        "title": "Cat toothpaste",
+        "price": "0.00",
+        "compareAtPrice": null,
+        "sku": null,
+        "availableForSale": true,
+        "selectedOptions": [
+         {
+          "name": "Set",
+          "value": "Cat toothpaste"
+         }
+        ]
+       },
+       {
+        "id": "gid://shopify/ProductVariant/68124142370893",
+        "title": "Dog toothpaste",
+        "price": "0.00",
+        "compareAtPrice": null,
+        "sku": null,
+        "availableForSale": true,
+        "selectedOptions": [
+         {
+          "name": "Set",
+          "value": "Dog toothpaste"
+         }
+        ]
+       },
+       {
+        "id": "gid://shopify/ProductVariant/68124142403661",
+        "title": "Toothpaste & brush",
+        "price": "0.00",
+        "compareAtPrice": null,
+        "sku": null,
+        "availableForSale": true,
+        "selectedOptions": [
+         {
+          "name": "Set",
+          "value": "Toothpaste & brush"
+         }
+        ]
+       }
+      ]
+     },
+     "collections": {
+      "nodes": [
+       {
+        "handle": "gailc-all"
+       },
+       {
+        "handle": "for-cats"
+       },
+       {
+        "handle": "for-dogs"
+       },
+       {
+        "handle": "gailc-oral-care"
+       }
+      ]
+     }
+    },
+    {
+     "id": "gid://shopify/Product/15542700146765",
+     "handle": "gailc-pocket-grooming-wipes",
+     "title": "Pocket Grooming Wipes",
+     "status": "ACTIVE",
+     "productType": "Grooming",
+     "tags": [
+      "Cats & dogs",
+      "GAILC US",
+      "Grooming"
+     ],
+     "templateSuffix": null,
+     "onlineStoreUrl": "https://gailcpet.com/products/gailc-pocket-grooming-wipes",
+     "seo": {
+      "title": "Pocket Grooming Wipes | GAILC",
+      "description": "A pocket-sized pack of grooming wipes for quick cleanups away from the bath. Close the pack after each use."
+     },
+     "featuredMedia": {
+      "image": {
+       "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-pdp-14-1.jpg?v=1796102381",
+       "width": 800,
+       "height": 800,
+       "altText": "Pocket Grooming Wipes — Single pocket pack"
+      }
+     },
+     "media": {
+      "nodes": [
+       {
+        "id": "gid://shopify/MediaImage/47807114248269",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-pdp-14-1.jpg?v=1796102381",
+         "width": 800,
+         "height": 800,
+         "altText": "Pocket Grooming Wipes — Single pocket pack"
+        }
+       },
+       {
+        "id": "gid://shopify/MediaImage/47806758060109",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/us26-gailc-pocket-grooming-wipes.jpg?v=1796101046",
+         "width": 800,
+         "height": 800,
+         "altText": "Pocket Grooming Wipes"
+        }
+       },
+       {
+        "id": "gid://shopify/MediaImage/47807110840397",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-pdp-14-2.jpg?v=1796102360",
+         "width": 790,
+         "height": 1494,
+         "altText": "Pocket Grooming Wipes — Glove-shaped wipe"
+        }
+       }
+      ]
+     },
+     "options": [
+      {
+       "name": "Pack",
+       "values": [
+        "10 wipes"
+       ]
+      }
+     ],
+     "variants": {
+      "nodes": [
+       {
+        "id": "gid://shopify/ProductVariant/68124143026253",
+        "title": "10 wipes",
+        "price": "0.00",
+        "compareAtPrice": null,
+        "sku": null,
+        "availableForSale": true,
+        "selectedOptions": [
+         {
+          "name": "Pack",
+          "value": "10 wipes"
+         }
+        ]
+       }
+      ]
+     },
+     "collections": {
+      "nodes": [
+       {
+        "handle": "gailc-all"
+       },
+       {
+        "handle": "for-cats"
+       },
+       {
+        "handle": "for-dogs"
+       },
+       {
+        "handle": "gailc-grooming"
+       }
+      ]
+     }
+    },
+    {
+     "id": "gid://shopify/Product/15542700048461",
+     "handle": "gailc-waterless-bath-spray",
+     "title": "Waterless Bath Spray",
+     "status": "ACTIVE",
+     "productType": "Coat care",
+     "tags": [
+      "Cats & dogs",
+      "Coat care",
+      "GAILC US"
+     ],
+     "templateSuffix": null,
+     "onlineStoreUrl": "https://gailcpet.com/products/gailc-waterless-bath-spray",
+     "seo": {
+      "title": "Waterless Bath Spray | GAILC",
+      "description": "A no-rinse grooming spray for days between baths. Check the coat-care directions before applying."
+     },
+     "featuredMedia": {
+      "image": {
+       "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-pdp-13-1.jpg?v=1796102242",
+       "width": 800,
+       "height": 800,
+       "altText": "Waterless Bath Spray — Single waterless bath spray"
+      }
+     },
+     "media": {
+      "nodes": [
+       {
+        "id": "gid://shopify/MediaImage/47807084494925",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-pdp-13-1.jpg?v=1796102242",
+         "width": 800,
+         "height": 800,
+         "altText": "Waterless Bath Spray — Single waterless bath spray"
+        }
+       },
+       {
+        "id": "gid://shopify/MediaImage/47806760321101",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/us26-gailc-waterless-bath-spray.jpg?v=1796101067",
+         "width": 800,
+         "height": 800,
+         "altText": "Waterless Bath Spray"
+        }
+       },
+       {
+        "id": "gid://shopify/MediaImage/47807079383117",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-pdp-13-2.jpg?v=1796102221",
+         "width": 800,
+         "height": 800,
+         "altText": "Waterless Bath Spray — Bottle and pump detail"
+        }
+       },
+       {
+        "id": "gid://shopify/MediaImage/47807108841549",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-pdp-13-3.jpg?v=1796102346",
+         "width": 800,
+         "height": 800,
+         "altText": "Waterless Bath Spray — Bottle in natural light"
+        }
+       },
+       {
+        "id": "gid://shopify/MediaImage/47807326650445",
+        "image": {
+         "url": "https://cdn.shopify.com/s/files/1/0801/0173/6525/files/gailc-pdp-coat-spray-label.jpg?v=1796102764",
+         "width": 790,
+         "height": 928,
+         "altText": "Waterless Bath Spray — 200 mL can · ingredients and storage"
+        }
+       }
+      ]
+     },
+     "options": [
+      {
+       "name": "Size",
+       "values": [
+        "200 mL"
+       ]
+      }
+     ],
+     "variants": {
+      "nodes": [
+       {
+        "id": "gid://shopify/ProductVariant/68124142764109",
+        "title": "200 mL",
+        "price": "0.00",
+        "compareAtPrice": null,
+        "sku": null,
+        "availableForSale": true,
+        "selectedOptions": [
+         {
+          "name": "Size",
+          "value": "200 mL"
+         }
+        ]
+       }
+      ]
+     },
+     "collections": {
+      "nodes": [
+       {
+        "handle": "gailc-all"
+       },
+       {
+        "handle": "for-cats"
+       },
+       {
+        "handle": "for-dogs"
+       },
+       {
+        "handle": "gailc-coat-care"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

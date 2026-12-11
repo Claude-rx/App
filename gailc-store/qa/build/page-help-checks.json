@@ -1,0 +1,34 @@
+{
+  "390": {
+    "height": 844,
+    "hscroll": false,
+    "scrollWidth": 390,
+    "broken": [],
+    "liquidError": false,
+    "nan": false,
+    "zero": false,
+    "fonts": [],
+    "overflowing": [],
+    "h1": 1,
+    "jsErrors": [
+      "Error: HTTP error! status: 422",
+      "Error: HTTP error! status: 422"
+    ]
+  },
+  "1440": {
+    "height": 900,
+    "hscroll": false,
+    "scrollWidth": 1440,
+    "broken": [],
+    "liquidError": false,
+    "nan": false,
+    "zero": false,
+    "fonts": [],
+    "overflowing": [],
+    "h1": 1,
+    "jsErrors": [
+      "Error: HTTP error! status: 422",
+      "Error: HTTP error! status: 422"
+    ]
+  }
+}

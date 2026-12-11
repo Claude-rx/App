@@ -1,0 +1,94 @@
+{
+ "gailc-dog-odor-spray": [
+  "pet:dog",
+  "need:home"
+ ],
+ "gailc-refillable-pet-odor-sprayer": [
+  "pet:cat",
+  "need:home"
+ ],
+ "gailc-pet-odor-mist-sprayer": [
+  "pet:both",
+  "need:home"
+ ],
+ "gailc-pet-odor-pump-spray": [
+  "pet:both",
+  "need:home"
+ ],
+ "gailc-pet-bowl-cleaning-mousse": [
+  "pet:both",
+  "need:home"
+ ],
+ "gailc-dog-pee-pads": [
+  "pet:dog",
+  "need:home"
+ ],
+ "gailc-dog-dental-water": [
+  "pet:dog",
+  "need:oral"
+ ],
+ "gailc-cat-dental-water": [
+  "pet:cat",
+  "need:oral"
+ ],
+ "gailc-pet-oral-care-spray": [
+  "pet:both",
+  "need:oral"
+ ],
+ "gailc-pet-toothbrush": [
+  "pet:both",
+  "need:oral"
+ ],
+ "gailc-pet-toothpaste-and-brush-set": [
+  "pet:both",
+  "need:oral"
+ ],
+ "gailc-pet-ear-cleaner": [
+  "pet:both",
+  "need:grooming"
+ ],
+ "gailc-pet-finger-wipes": [
+  "pet:both",
+  "need:grooming"
+ ],
+ "gailc-pocket-grooming-wipes": [
+  "pet:both",
+  "need:grooming"
+ ],
+ "gailc-waterless-bath-spray": [
+  "pet:both",
+  "need:coat"
+ ],
+ "gailc-dog-shampoo-and-conditioner": [
+  "pet:dog",
+  "need:coat"
+ ],
+ "gailc-folding-litter-box": [
+  "pet:cat",
+  "need:litter"
+ ],
+ "gailc-mineral-clumping-cat-litter": [
+  "pet:cat",
+  "need:litter"
+ ],
+ "gailc-cat-litter-companion": [
+  "pet:cat",
+  "need:litter"
+ ],
+ "gailc-liquid-probiotic-for-pets": [
+  "pet:both",
+  "need:nutrition"
+ ],
+ "gailc-baked-chicken-dog-treats": [
+  "pet:dog",
+  "need:treats"
+ ],
+ "gailc-baked-duck-dog-treats": [
+  "pet:dog",
+  "need:treats"
+ ],
+ "gailc-baked-duck-and-sweet-potato-dog-treats": [
+  "pet:dog",
+  "need:treats"
+ ]
+}

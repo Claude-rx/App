@@ -1,0 +1,78 @@
+{
+  "layout": "gailc",
+  "sections": {
+    "main": {
+      "type": "gailc-pdp",
+      "settings": {
+        "cta_label": "Add to cart",
+        "pack_notes": true,
+        "show_details": true
+      },
+      "blocks": {
+        "assure-1": {
+          "type": "assure",
+          "settings": {
+            "icon": "lock",
+            "text": "Secure checkout"
+          }
+        },
+        "assure-2": {
+          "type": "assure",
+          "settings": {
+            "icon": "mail",
+            "text": "Questions? Email support@gailcpet.com"
+          }
+        },
+        "assure-3": {
+          "type": "assure",
+          "settings": {
+            "icon": "truck",
+            "text": "Shipping cost is shown at checkout before you pay",
+            "todo": "US shipping zone, cost and delivery time"
+          }
+        }
+      },
+      "block_order": [
+        "assure-1",
+        "assure-2",
+        "assure-3"
+      ]
+    },
+    "reviews": {
+      "type": "gailc-reviews",
+      "settings": {
+        "eyebrow": "Real buyers",
+        "heading": "What buyers say",
+        "mode": "product",
+        "per_product": 6,
+        "btn_label": "Read reviews for every product",
+        "surface": "page"
+      }
+    },
+    "guarantee": {
+      "type": "gailc-guarantee-band",
+      "settings": {
+        "surface": "page"
+      }
+    },
+    "related": {
+      "type": "gailc-product-grid",
+      "settings": {
+        "eyebrow": "Goes well with",
+        "heading": "More from GAILC",
+        "collection_handle": "shop-all",
+        "limit": 4,
+        "cols": "4",
+        "chips": false,
+        "skip_current": true,
+        "surface": "soft"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "reviews",
+    "guarantee",
+    "related"
+  ]
+}

@@ -1,0 +1,80 @@
+{%- comment -%}
+  GAILC collection page: banner, intro, filter by need (native tag URLs), sort, grid, pagination.
+  Works for /collections/all too. Tag filters use the catalogue scheme need:oral|home|grooming|coat|litter|nutrition|treats.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign needs = 'need:home|need:oral|need:grooming|need:coat|need:litter|need:treats|need:nutrition' | split: '|'
+  assign labels = 'Home and odor care|Oral care|Grooming|Coat care|Litter|Treats|Nutrition' | split: '|'
+  assign intro = collection.description
+  assign active = current_tags | first
+-%}
+<section class="g-collection-hero g-surface-soft" aria-labelledby="col-title">
+  <div class="g-container g-collection-hero__grid{% if collection.image %} has-image{% endif %}">
+    <div class="g-stack g-stack--3">
+      <nav class="g-crumbs" aria-label="Breadcrumb"><a href="{{ routes.root_url }}">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">{{ collection.title | escape }}</span></nav>
+      <h1 class="g-h1" id="col-title">{{ collection.title | escape }}</h1>
+      {%- if intro != blank -%}<div class="g-lead g-rte g-collection-hero__intro">{{ intro }}</div>{%- endif -%}
+    </div>
+    {%- if collection.image -%}
+      <div class="g-collection-hero__media">{% render 'gailc-img', image: collection.image, alt: collection.image.alt, eager: true, sizes: '(min-width: 990px) 40vw, 100vw' %}</div>
+    {%- endif -%}
+  </div>
+</section>
+
+<section class="g-section g-section--tight g-surface-page" aria-label="Products">
+  <div class="g-container">
+    {%- paginate collection.products by s.per_page -%}
+      <div class="g-toolbar">
+        <div class="g-chips" role="group" aria-label="Filter by need">
+          <a class="g-chip" href="{{ collection.url }}"{% unless active %} aria-current="true"{% endunless %}>All</a>
+          {%- for need in needs -%}
+            {%- if collection.all_tags contains need -%}
+              {%- assign need_handle = need | handleize -%}
+              <a class="g-chip" href="{{ collection.url }}/{{ need_handle }}"{% if active == need %} aria-current="true"{% endif %}>{{ labels[forloop.index0] }}</a>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+        <div class="g-toolbar__sort">
+          <p class="g-small g-muted" aria-live="polite">{{ collection.products_count }} {% if collection.products_count == 1 %}product{% else %}products{% endif %}</p>
+          <label class="g-sr" for="g-sort">Sort by</label>
+          <select class="g-input g-select" id="g-sort" data-g-sort>
+            {%- assign sort_by = collection.sort_by | default: collection.default_sort_by -%}
+            {%- for option in collection.sort_options -%}
+              <option value="{{ option.value }}"{% if option.value == sort_by %} selected{% endif %}>{{ option.name | escape }}</option>
+            {%- endfor -%}
+          </select>
+        </div>
+      </div>
+      {%- if collection.products.size == 0 -%}
+        <div class="g-empty g-stack g-stack--6">
+          <p class="g-h3">Nothing here yet</p>
+          <p class="g-muted">Try another need, or see everything GAILC makes.</p>
+          <p><a class="g-btn g-btn--ink" href="{% render 'gailc-links', to: 'all' %}">Shop all products</a></p>
+        </div>
+      {%- else -%}
+        <ul class="g-pgrid g-pgrid--4" role="list">
+          {%- for p in collection.products -%}
+            <li>{%- if forloop.index <= 2 -%}{% render 'gailc-product-card', product: p, eager: true, heading: 'h2' %}{%- else -%}{% render 'gailc-product-card', product: p, heading: 'h2' %}{%- endif -%}</li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+      {%- if paginate.pages > 1 -%}
+        <nav class="g-pagination" aria-label="Pages">
+          {%- if paginate.previous -%}<a class="g-btn g-btn--outline g-btn--sm" href="{{ paginate.previous.url }}">{% render 'gailc-icon', name: 'arrow-left', class: 'g-icon--sm' %} Previous</a>{%- endif -%}
+          <span class="g-small g-muted">Page {{ paginate.current_page }} of {{ paginate.pages }}</span>
+          {%- if paginate.next -%}<a class="g-btn g-btn--outline g-btn--sm" href="{{ paginate.next.url }}">Next {% render 'gailc-icon', name: 'arrow-right', class: 'g-icon--sm' %}</a>{%- endif -%}
+        </nav>
+      {%- endif -%}
+    {%- endpaginate -%}
+  </div>
+</section>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":{{ shop.url | json }}},{"@type":"ListItem","position":2,"name":{{ collection.title | json }},"item":{{ shop.url | append: collection.url | json }}}]}
+</script>
+{% schema %}
+{
+  "name": "GAILC collection",
+  "settings": [ { "type": "range", "id": "per_page", "label": "Products per page", "min": 8, "max": 48, "step": 4, "default": 24 } ]
+}
+{% endschema %}

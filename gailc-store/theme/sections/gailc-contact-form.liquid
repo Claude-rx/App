@@ -1,0 +1,40 @@
+{%- comment -%} Contact: real channel (support@gailcpet.com) and a working form. Hours and response time stay a CONFIRM marker until Zed supplies them. {%- endcomment -%}
+{%- assign s = section.settings -%}
+<section class="g-section g-surface-page" aria-labelledby="contact-{{ section.id }}">
+  <div class="g-container g-split g-contact">
+    <div class="g-stack g-stack--6">
+      <p class="g-eyebrow">Contact</p>
+      <h1 class="g-h1" id="contact-{{ section.id }}">{{ s.heading | escape }}</h1>
+      <p class="g-lead">{{ s.text | escape }}</p>
+      <ul class="g-benefits">
+        <li class="g-benefit"><span class="g-icon-disc">{% render 'gailc-icon', name: 'mail' %}</span><div><p class="g-benefit__title">Email</p><p><a class="g-link" href="mailto:support@gailcpet.com">support@gailcpet.com</a></p></div></li>
+        <li class="g-benefit"><span class="g-icon-disc">{% render 'gailc-icon', name: 'clock' %}</span><div><p class="g-benefit__title">Reply time</p><p class="g-small g-muted">{% if s.hours != blank %}{{ s.hours | escape }}{% else %}We answer every message. {% render 'gailc-todo', text: 'support hours and response time' %}{% endif %}</p></div></li>
+        <li class="g-benefit"><span class="g-icon-disc">{% render 'gailc-icon', name: 'package' %}</span><div><p class="g-benefit__title">About an order</p><p class="g-small g-muted">Add your order number and we can look it up straight away.</p></div></li>
+      </ul>
+    </div>
+    <div class="g-card g-card--line">
+      {%- form 'contact', class: 'g-stack g-stack--6', id: 'g-contact-form' -%}
+        {%- if form.posted_successfully? -%}
+          <div class="g-alert g-alert--positive" role="status" tabindex="-1">{% render 'gailc-icon', name: 'check-circle' %}<p><b class="g-strong">Thanks, we have your message.</b> We reply to the email address you gave.</p></div>
+        {%- elsif form.errors -%}
+          <div class="g-alert g-alert--error" role="alert">{% render 'gailc-icon', name: 'alert' %}<p><b class="g-strong">Check the form.</b> We need a full email address, like name@example.com, and a message.</p></div>
+        {%- endif -%}
+        <div class="g-field"><label class="g-field__label" for="g-c-name">Name</label><input class="g-input" id="g-c-name" type="text" name="contact[name]" autocomplete="name" value="{% if form.name %}{{ form.name }}{% elsif customer %}{{ customer.name }}{% endif %}"></div>
+        <div class="g-field"><label class="g-field__label" for="g-c-email">Email</label><input class="g-input" id="g-c-email" type="email" name="contact[email]" autocomplete="email" required aria-required="true" value="{% if form.email %}{{ form.email }}{% elsif customer %}{{ customer.email }}{% endif %}"></div>
+        <div class="g-field"><label class="g-field__label" for="g-c-order">Order number <span class="g-muted">(optional)</span></label><input class="g-input" id="g-c-order" type="text" name="contact[order_number]" autocomplete="off"></div>
+        <div class="g-field"><label class="g-field__label" for="g-c-body">Message</label><textarea class="g-input g-input--area" id="g-c-body" name="contact[body]" rows="5" required aria-required="true">{% if form.body %}{{ form.body }}{% endif %}</textarea></div>
+        <button class="g-btn g-btn--primary g-btn--lg" type="submit">Send message</button>
+      {%- endform -%}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "GAILC contact form",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "We are here to help" },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Questions about a product, an order or how to use something? Write to us and a person will answer." },
+    { "type": "text", "id": "hours", "label": "Support hours and response time", "info": "Leave empty until confirmed." }
+  ]
+}
+{% endschema %}

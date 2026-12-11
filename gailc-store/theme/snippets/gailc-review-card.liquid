@@ -17,7 +17,9 @@
       {%- for i in (1..rating) -%}{%- render 'gailc-icon', name: 'star' -%}{%- endfor -%}
     </div>
   {%- endif -%}
-  <blockquote class="g-review__quote">{{ quote | escape }}</blockquote>
+  {%- assign g_parts = quote | split: ' || ' -%}
+  <blockquote class="g-review__quote">{{ g_parts.first | escape }}</blockquote>
+  {%- if g_parts.size > 1 -%}{%- for g_part in g_parts offset: 1 -%}<p class="g-review__follow">{{ g_part | escape }}</p>{%- endfor -%}{%- endif -%}
   <p class="g-review__who">
     <b>{{ owner | default: 'GAILC buyer' | escape }}</b>
     {%- if date != blank %} <time datetime="{{ date | date: '%Y-%m-%d' }}">{{ date | date: '%b %-d, %Y' }}</time>{% endif -%}

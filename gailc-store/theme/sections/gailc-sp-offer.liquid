@@ -1,0 +1,198 @@
+{%- comment -%} Sales page 16 and 17: the offer, with urgency and scarcity. Prices and stock are read live from Shopify. A deadline shows only while its real date is in the future. No timers, no invented stock. {%- endcomment -%}
+{%- assign s = section.settings -%}
+<section class="g-section g-sp {% if s.surface == 'dark' %}g-on-dark{% else %}g-surface-{{ s.surface }}{% endif %}" data-g-sp="{{ s.sp }}" aria-labelledby="sp-{{ section.id }}">
+  <div class="g-container">
+    {%- liquid
+      assign priced = false
+      for variant in product.variants
+        if variant.price > 0
+          assign priced = true
+        endif
+      endfor
+      assign pack_lines = s.packs | newline_to_br | split: '<br />'
+      assign deadline_ok = false
+      if s.deadline != blank
+        assign now_s = 'now' | date: '%s' | plus: 0
+        assign end_s = s.deadline | date: '%s' | plus: 0
+        if end_s > now_s
+          assign deadline_ok = true
+        endif
+      endif
+    -%}
+    <div class="g-sp-offer">
+      {%- render 'gailc-sp-head', s: s, id: section.id -%}
+      {%- if s.body != blank -%}<div class="g-sp__body g-rte">{{ s.body }}</div>{%- endif -%}
+      <div class="g-sp-offer__rows">
+        {%- for variant in product.variants -%}
+          <div class="g-sp-offer__row">
+            <div class="g-stack g-stack--2">
+              <p class="g-sp-offer__name">{% if product.has_only_default_variant %}{{ product.title | escape }}{% else %}{{ variant.title | escape }}{% endif %}</p>
+              {%- assign note = pack_lines[forloop.index0] | strip -%}
+              {%- if note != blank -%}<p class="g-small g-muted">{{ note | escape }}</p>{%- endif -%}
+            </div>
+            <div>{%- if variant.price > 0 -%}{% render 'gailc-price', price: variant.price, compare_at_price: variant.compare_at_price %}{%- else -%}{% render 'gailc-todo', text: 'price' %}{%- endif -%}</div>
+          </div>
+        {%- endfor -%}
+      </div>
+      {%- if deadline_ok and s.deadline_text != blank -%}
+        <p class="g-sp-scarcity" data-g-sp-deadline>{% render 'gailc-icon', name: 'calendar' %}<span>{{ s.deadline_text | escape }} <strong>{{ s.deadline | date: '%B %-d, %Y' }}</strong>.</span></p>
+      {%- endif -%}
+      {%- if s.urgency != blank -%}<p class="g-sp-scarcity">{% render 'gailc-icon', name: 'truck' %}<span>{{ s.urgency | escape }}{% if s.urgency_todo != blank %} {% render 'gailc-todo', text: s.urgency_todo %}{% endif %}</span></p>{%- endif -%}
+      <div data-g-sp="17">
+        {%- if s.scarcity != blank -%}<p class="g-sp-scarcity">{% render 'gailc-icon', name: 'package' %}<span>{{ s.scarcity | escape }}{% if s.scarcity_todo != blank %} {% render 'gailc-todo', text: s.scarcity_todo %}{% endif %}</span></p>{%- endif -%}
+        {%- if s.show_stock -%}
+          {%- assign v0 = product.selected_or_first_available_variant -%}
+          {%- if v0.inventory_management == 'shopify' and v0.inventory_policy == 'deny' and v0.inventory_quantity > 0 and v0.inventory_quantity <= s.low_stock -%}
+            <p class="g-sp-scarcity">{% render 'gailc-icon', name: 'alert' %}<span>{{ v0.inventory_quantity }} left in stock right now.</span></p>
+          {%- endif -%}
+        {%- endif -%}
+      </div>
+      <div class="g-sp-offer__cta">
+        <a class="g-btn g-btn--primary g-btn--lg" href="#buy">{{ s.cta_label | default: 'Choose your pack' | escape }}</a>
+        {%- if s.reassure != blank -%}<p class="g-small g-muted">{{ s.reassure | escape }}</p>{%- endif -%}
+      </div>
+      {%- unless priced -%}<p>{% render 'gailc-todo', text: 'prices are 0 in Shopify. Shoppers see no price and cannot buy until they are set (gate 2).' %}</p>{%- endunless -%}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "GAILC sales: offer",
+  "settings": [
+    {
+      "type": "text",
+      "id": "sp",
+      "label": "Sales-page section number",
+      "default": "16"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Choose your pack"
+    },
+    {
+      "type": "textarea",
+      "id": "lead",
+      "label": "Lead paragraph"
+    },
+    {
+      "type": "select",
+      "id": "surface",
+      "label": "Background",
+      "default": "page",
+      "options": [
+        {
+          "value": "page",
+          "label": "Warm white"
+        },
+        {
+          "value": "soft",
+          "label": "Cream"
+        },
+        {
+          "value": "card",
+          "label": "White"
+        },
+        {
+          "value": "dark",
+          "label": "Ink"
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "id": "body",
+      "label": "Body"
+    },
+    {
+      "type": "textarea",
+      "id": "packs",
+      "label": "One note per option",
+      "info": "Line 1 is for the first option, line 2 for the second."
+    },
+    {
+      "type": "header",
+      "content": "Urgency (real reasons only)"
+    },
+    {
+      "type": "text",
+      "id": "urgency",
+      "label": "Reason to order now",
+      "info": "For example a real dispatch cut-off. Blank: nothing shows."
+    },
+    {
+      "type": "text",
+      "id": "urgency_todo",
+      "label": "Open point on that reason (preview only)"
+    },
+    {
+      "type": "text",
+      "id": "deadline",
+      "label": "Real offer end date",
+      "info": "Format 2027-01-31. Shows only while the date is in the future."
+    },
+    {
+      "type": "text",
+      "id": "deadline_text",
+      "label": "Deadline sentence",
+      "default": "This offer ends on"
+    },
+    {
+      "type": "header",
+      "content": "Scarcity (section 17, real reasons only)"
+    },
+    {
+      "type": "textarea",
+      "id": "scarcity",
+      "label": "Why supply is limited"
+    },
+    {
+      "type": "text",
+      "id": "scarcity_todo",
+      "label": "Open point on that reason (preview only)"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_stock",
+      "label": "Show the real stock count when it is low",
+      "default": true,
+      "info": "Only when Shopify tracks stock and does not oversell."
+    },
+    {
+      "type": "range",
+      "id": "low_stock",
+      "label": "Low stock means at most",
+      "min": 1,
+      "max": 50,
+      "step": 1,
+      "default": 10
+    },
+    {
+      "type": "header",
+      "content": "Button"
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "Button label",
+      "default": "Choose your pack"
+    },
+    {
+      "type": "text",
+      "id": "reassure",
+      "label": "Line under the button"
+    }
+  ],
+  "presets": [
+    {
+      "name": "GAILC sales: offer"
+    }
+  ]
+}
+{% endschema %}

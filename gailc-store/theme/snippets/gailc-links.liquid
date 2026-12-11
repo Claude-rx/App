@@ -1,0 +1,75 @@
+{%- comment -%}
+  One place for the store's navigation targets. Renders nothing; it only prints the URL asked for.
+  {% render 'gailc-links', to: 'about' %}
+  Pages that are still unpublished (audit defect 24) fall back to a preview route so the unpublished theme can be reviewed.
+  Once the page is published the real /pages/ URL is used automatically.
+{%- endcomment -%}
+{%- liquid
+  assign g_root = routes.collections_url
+  case to
+    when 'dogs'
+      echo g_root | append: '/dogs'
+    when 'cats'
+      echo g_root | append: '/cats'
+    when 'all'
+      echo g_root | append: '/shop-all'
+    when 'oral'
+      echo g_root | append: '/oral-care'
+    when 'home'
+      echo g_root | append: '/home-odor-care'
+    when 'grooming'
+      echo g_root | append: '/grooming-coat'
+    when 'litter'
+      echo g_root | append: '/litter'
+    when 'treats'
+      echo g_root | append: '/treats-nutrition'
+    when 'dog-odor'
+      echo routes.root_url | append: 'products/gailc-dog-odor-spray' | replace: '//', '/'
+    when 'cat-odor'
+      echo routes.root_url | append: 'products/gailc-refillable-pet-odor-sprayer' | replace: '//', '/'
+    when 'about'
+      if pages['gailc-about'].id
+        echo pages['gailc-about'].url
+      else
+        echo '/pages/contact?view=about'
+      endif
+    when 'help'
+      if pages['gailc-help'].id
+        echo pages['gailc-help'].url
+      else
+        echo '/pages/contact?view=help'
+      endif
+    when 'reviews'
+      if pages['gailc-reviews'].id
+        echo pages['gailc-reviews'].url
+      else
+        echo '/pages/contact?view=reviews'
+      endif
+    when 'contact'
+      echo '/pages/contact'
+    when 'shipping'
+      if shop.shipping_policy
+        echo shop.shipping_policy.url
+      else
+        echo '/policies/shipping-policy'
+      endif
+    when 'refund'
+      if shop.refund_policy
+        echo shop.refund_policy.url
+      else
+        echo '/policies/refund-policy'
+      endif
+    when 'privacy'
+      if shop.privacy_policy
+        echo shop.privacy_policy.url
+      else
+        echo '/policies/privacy-policy'
+      endif
+    when 'terms'
+      if shop.terms_of_service
+        echo shop.terms_of_service.url
+      else
+        echo '/policies/terms-of-service'
+      endif
+  endcase
+-%}

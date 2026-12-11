@@ -1,0 +1,83 @@
+{%- comment -%}
+  Feature one product (home page: the Dog Odor Sprayer). Price and availability are live Shopify data.
+  The lab card quotes report 2024ZD01151R01 exactly: 1.53 to 0.09 mg/m3 is 94%, in a lab gas sample after 24 hours.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign p = s.product
+  assign lines = s.bullets | newline_to_br | split: '<br />'
+-%}
+{%- if p != blank -%}
+<section class="g-section g-surface-{{ s.surface }}" aria-labelledby="feat-{{ section.id }}">
+  <div class="g-container g-split{% if s.media_right %} g-split--media-right{% endif %}">
+    <figure class="g-media g-feature__media">
+      <div class="g-media__frame" style="--g-media-ratio: 1 / 1">
+        {%- if s.image != blank or s.asset != blank -%}
+          {%- render 'gailc-img', image: s.image, asset: s.asset, alt: s.alt -%}
+          {%- if s.dramatization -%}<span class="g-media__flag g-badge g-badge--ink">Dramatization</span>{%- endif -%}
+        {%- elsif p.featured_image -%}
+          {%- render 'gailc-img', image: p.featured_image, alt: p.featured_image.alt -%}
+        {%- endif -%}
+      </div>
+    </figure>
+    <div class="g-stack g-stack--6">
+      {%- if s.eyebrow != blank -%}<p class="g-eyebrow">{{ s.eyebrow | escape }}</p>{%- endif -%}
+      <h2 class="g-h1" id="feat-{{ section.id }}">{{ s.heading | default: p.title | escape }}</h2>
+      {%- if s.text != blank -%}<p class="g-lead">{{ s.text | escape }}</p>{%- endif -%}
+      <ul class="g-ticks">
+        {%- for line in lines -%}{%- assign t = line | strip -%}{%- if t != blank -%}<li class="g-tick">{% render 'gailc-icon', name: 'check' %}<span>{{ t | escape }}</span></li>{%- endif -%}{%- endfor -%}
+      </ul>
+      {%- if s.show_lab -%}
+        <div class="g-lab g-lab--compact">
+          <div class="g-stack g-stack--2">
+            <p class="g-label">Independent lab test</p>
+            <p class="g-lab__stat">94%<small>less ammonia</small></p>
+            <p class="g-lab__claim">in a lab gas sample after 24 hours</p>
+          </div>
+          <dl class="g-lab__rows">
+            <div class="g-lab__row"><dt>Before</dt><dd>1.53 mg/m³</dd></div>
+            <div class="g-lab__row"><dt>After 24 hours</dt><dd>0.09 mg/m³</dd></div>
+            <div class="g-lab__row"><dt>Report</dt><dd>2024ZD01151R01</dd></div>
+          </dl>
+          <p class="g-legal g-lab__note">The test measured ammonia in a sealed gas sample. It did not measure odor on a floor or fabric at home. {% render 'gailc-todo', kind: 'PROOF NEEDED', text: 'English copy of report 2024ZD01151R01 on file (A8)' %}</p>
+        </div>
+      {%- endif -%}
+      <div class="g-row g-feature__buy">
+        <a class="g-btn g-btn--primary g-btn--lg" href="{{ p.url }}">{{ s.btn_label | escape }}</a>
+        <div class="g-feature__price">
+          {%- if p.price_varies and p.price_min > 0 -%}<span class="g-small g-muted">From</span>{%- endif -%}
+          {%- render 'gailc-price', price: p.price_min, compare_at_price: p.compare_at_price_min, show_save: false -%}
+        </div>
+      </div>
+      {%- if s.safety != blank -%}<p class="g-small g-muted">{{ s.safety | escape }}</p>{%- endif -%}
+      {%- if s.link2_label != blank and s.product2 != blank -%}
+        <p><a class="g-link g-link--arrow" href="{{ s.product2.url }}">{{ s.link2_label | escape }} {% render 'gailc-icon', name: 'arrow-right' %}</a></p>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+{%- endif -%}
+{% schema %}
+{
+  "name": "GAILC featured product",
+  "settings": [
+    { "type": "product", "id": "product", "label": "Product" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Where most homes start" },
+    { "type": "text", "id": "heading", "label": "Heading" },
+    { "type": "textarea", "id": "text", "label": "Text" },
+    { "type": "textarea", "id": "bullets", "label": "Benefits, one per line", "info": "Use only wording allowed in Part 6.2 of the brief." },
+    { "type": "checkbox", "id": "show_lab", "label": "Show the ammonia lab-test card", "default": false },
+    { "type": "text", "id": "btn_label", "label": "Button label", "default": "Shop the sprayer" },
+    { "type": "text", "id": "safety", "label": "Safety line", "default": "Mist surfaces, not pets. Keep pets away until the area is dry." },
+    { "type": "product", "id": "product2", "label": "Second product to link" },
+    { "type": "text", "id": "link2_label", "label": "Second link label" },
+    { "type": "image_picker", "id": "image", "label": "Image (optional; default is the product photo)" },
+    { "type": "text", "id": "asset", "label": "Or a theme asset file name" },
+    { "type": "text", "id": "alt", "label": "Image description (alt text)" },
+    { "type": "checkbox", "id": "dramatization", "label": "AI-generated scene: show the Dramatization flag", "default": false },
+    { "type": "checkbox", "id": "media_right", "label": "Image on the right", "default": false },
+    { "type": "select", "id": "surface", "label": "Background", "default": "card", "options": [ { "value": "page", "label": "Warm white" }, { "value": "soft", "label": "Cream" }, { "value": "card", "label": "White" } ] }
+  ],
+  "presets": [ { "name": "GAILC featured product" } ]
+}
+{% endschema %}

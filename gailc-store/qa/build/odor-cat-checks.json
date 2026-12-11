@@ -1,0 +1,69 @@
+{
+  "390": {
+    "height": 31143,
+    "hscroll": false,
+    "scrollWidth": 390,
+    "broken": [
+      ""
+    ],
+    "liquidError": false,
+    "nan": false,
+    "zero": true,
+    "fonts": [
+      "GailcDisplay 900"
+    ],
+    "overflowing": [
+      "BUTTON",
+      "IMG",
+      "FIGURE",
+      "FIGCAPTION",
+      "STRONG",
+      "P",
+      "ARTICLE",
+      "H3",
+      "BLOCKQUOTE",
+      "cp-tip",
+      "cp-tip-copy",
+      "cp-credential"
+    ],
+    "h1": 1,
+    "theme": 187774828621,
+    "title": "Advanced Cat Odor Sprayer | GAILC",
+    "todos": 0,
+    "sp": "",
+    "jsErrors": [
+      "Error: HTTP error! status: 422",
+      "Error: HTTP error! status: 422"
+    ]
+  },
+  "1440": {
+    "height": 31530,
+    "hscroll": false,
+    "scrollWidth": 1440,
+    "broken": [
+      ""
+    ],
+    "liquidError": false,
+    "nan": false,
+    "zero": true,
+    "fonts": [
+      "GailcDisplay 900"
+    ],
+    "overflowing": [
+      "IMG",
+      "gr-card",
+      "H3",
+      "gr-page",
+      "gr-stat"
+    ],
+    "h1": 1,
+    "theme": 187774828621,
+    "title": "Advanced Cat Odor Sprayer | GAILC",
+    "todos": 0,
+    "sp": "",
+    "jsErrors": [
+      "Error: HTTP error! status: 422",
+      "Error: HTTP error! status: 422"
+    ]
+  }
+}

@@ -17,6 +17,7 @@ slots_file = os.environ.get("GAILC_SLOTS")
 if not slots_file:
     sys.exit("set GAILC_SLOTS to the file that holds the signed upload URLs")
 slots = [l.strip() for l in Path(slots_file).read_text().splitlines() if l.strip()]
+slots = slots[int(os.environ.get("GAILC_SLOT_OFFSET", "0")):]       # skip slots a running job may still be reading
 files = sys.argv[1:]
 if len(files) > len(slots):
     sys.exit(f"{len(files)} files but only {len(slots)} slots")

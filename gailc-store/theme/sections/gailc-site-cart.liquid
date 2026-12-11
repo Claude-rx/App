@@ -1,0 +1,85 @@
+{%- comment -%}
+  GAILC cart drawer. No countdown timer (Part 6.3). The shipping line and the refill slot only show what is set and true.
+  Re-rendered through the Section Rendering API by assets/gailc-store.js after every cart change.
+{%- endcomment -%}
+<div class="g-overlay-wrap" id="g-cart-drawer" hidden data-g-drawer data-g-cart>
+  <div class="g-overlay" data-g-drawer-close></div>
+  <aside class="g-cartdrawer" role="dialog" aria-modal="true" aria-labelledby="g-cart-title" tabindex="-1">
+    <div class="g-drawer__head">
+      <h2 class="g-h3" id="g-cart-title">Your cart{% if cart.item_count > 0 %} <span class="g-muted">({{ cart.item_count }})</span>{% endif %}</h2>
+      <button class="g-icon-btn" type="button" aria-label="Close cart" data-g-drawer-close>{% render 'gailc-icon', name: 'close' %}</button>
+    </div>
+    <div class="g-cartdrawer__inner" data-g-cart-inner data-count="{{ cart.item_count }}">
+      {%- if cart.item_count == 0 -%}
+        <div class="g-cartdrawer__empty g-stack g-stack--6">
+          <span class="g-icon-disc">{% render 'gailc-icon', name: 'cart' %}</span>
+          <p class="g-h3">Your cart is empty</p>
+          <p class="g-small g-muted">Start with the product most GAILC homes begin with.</p>
+          <a class="g-btn g-btn--primary g-btn--block" href="{% render 'gailc-links', to: 'dog-odor' %}">Shop the Dog Odor Sprayer</a>
+          <a class="g-btn g-btn--outline g-btn--block" href="{% render 'gailc-links', to: 'all' %}">Shop all products</a>
+        </div>
+      {%- else -%}
+        <ul class="g-cartdrawer__items" role="list">
+          {%- for item in cart.items -%}
+            <li class="g-cartline" data-line="{{ forloop.index }}" data-key="{{ item.key }}">
+              <a class="g-cartline__media" href="{{ item.url }}" tabindex="-1" aria-hidden="true">
+                {%- if item.image -%}<img src="{{ item.image | image_url: width: 160 }}" alt="" width="80" height="80" loading="lazy">{%- endif -%}
+              </a>
+              <div class="g-cartline__main">
+                <a class="g-cartline__title" href="{{ item.url }}">{{ item.product.title | escape }}</a>
+                {%- unless item.product.has_only_default_variant -%}<p class="g-small g-muted">{{ item.variant.title | escape }}</p>{%- endunless -%}
+                {%- if item.selling_plan_allocation -%}<p class="g-small g-muted">{{ item.selling_plan_allocation.selling_plan.name | escape }}</p>{%- endif -%}
+                <div class="g-cartline__row">
+                  <div class="g-qty g-qty--sm" data-g-qty>
+                    <button class="g-qty__btn" type="button" data-g-qty-minus aria-label="Decrease quantity of {{ item.product.title | escape }}">{% render 'gailc-icon', name: 'minus', class: 'g-icon--sm' %}</button>
+                    <input class="g-qty__input" type="number" inputmode="numeric" min="0" max="99" value="{{ item.quantity }}" aria-label="Quantity of {{ item.product.title | escape }}" data-g-cart-qty>
+                    <button class="g-qty__btn" type="button" data-g-qty-plus aria-label="Increase quantity of {{ item.product.title | escape }}">{% render 'gailc-icon', name: 'plus', class: 'g-icon--sm' %}</button>
+                  </div>
+                  {%- render 'gailc-price', price: item.final_line_price, compare_at_price: item.original_line_price, class: 'g-price--sm', show_save: false -%}
+                </div>
+              </div>
+              <button class="g-icon-btn g-cartline__remove" type="button" aria-label="Remove {{ item.product.title | escape }}" data-g-cart-remove>{% render 'gailc-icon', name: 'trash', class: 'g-icon--sm' %}</button>
+            </li>
+          {%- endfor -%}
+        </ul>
+
+        {%- assign upsell = section.settings.upsell -%}
+        {%- if upsell != blank and upsell.available -%}
+          {%- assign in_cart = false -%}
+          {%- for item in cart.items -%}{%- if item.product_id == upsell.id -%}{%- assign in_cart = true -%}{%- endif -%}{%- endfor -%}
+          {%- unless in_cart -%}
+            <div class="g-cartdrawer__upsell">
+              {%- if upsell.featured_image -%}<img src="{{ upsell.featured_image | image_url: width: 128 }}" alt="" width="64" height="64" loading="lazy">{%- endif -%}
+              <div><p class="g-label">{{ section.settings.upsell_label | escape }}</p><p class="g-strong g-small">{{ upsell.title | escape }}</p>{% render 'gailc-price', price: upsell.selected_or_first_available_variant.price, class: 'g-price--sm' %}</div>
+              <button class="g-btn g-btn--ink g-btn--sm" type="button" data-g-quick-add="{{ upsell.selected_or_first_available_variant.id }}">Add</button>
+            </div>
+          {%- endunless -%}
+        {%- endif -%}
+      {%- endif -%}
+    </div>
+    {%- if cart.item_count > 0 -%}
+      <div class="g-cartdrawer__foot" data-g-cart-foot>
+        <div class="g-cartdrawer__total"><span class="g-strong">Subtotal</span>{% render 'gailc-price', price: cart.total_price %}</div>
+        <p class="g-small g-muted">
+          {%- if section.settings.shipping_note != blank -%}{{ section.settings.shipping_note | escape }}{%- else -%}Shipping and taxes are calculated at checkout.{%- endif -%}
+        </p>
+        <form action="{{ routes.cart_url }}" method="post">
+          <button class="g-btn g-btn--primary g-btn--lg g-btn--block" type="submit" name="checkout">{% render 'gailc-icon', name: 'lock', class: 'g-icon--sm' %} Check out</button>
+        </form>
+        <p class="g-cartdrawer__trust g-small">{% render 'gailc-icon', name: 'shield-check', class: 'g-icon--sm' %}<span>{{ section.settings.trust | escape }}</span></p>
+        <a class="g-link g-small g-center" href="{{ routes.cart_url }}">View cart</a>
+      </div>
+    {%- endif -%}
+  </aside>
+</div>
+{% schema %}
+{
+  "name": "GAILC cart drawer",
+  "settings": [
+    { "type": "text", "id": "shipping_note", "label": "Shipping message", "info": "Shown only when filled in. It must be true at checkout, for example a real free-shipping rule." },
+    { "type": "text", "id": "trust", "label": "Trust line", "default": "Secure checkout. Questions? support@gailcpet.com" },
+    { "type": "product", "id": "upsell", "label": "Refill or consumable to suggest" },
+    { "type": "text", "id": "upsell_label", "label": "Suggestion label", "default": "Add a refill" }
+  ]
+}
+{% endschema %}

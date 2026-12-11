@@ -1,0 +1,36 @@
+{%- comment -%}
+  GAILC product card. Reads real Shopify data only. A product priced at 0 shows no price to shoppers.
+  {% render 'gailc-product-card', product: product, eager: false, heading: 'h3' %}
+{%- endcomment -%}
+{%- liquid
+  assign g_pet = ''
+  if product.tags contains 'pet:dog'
+    assign g_pet = 'For dogs'
+  elsif product.tags contains 'pet:cat'
+    assign g_pet = 'For cats'
+  elsif product.tags contains 'pet:both'
+    assign g_pet = 'Dogs and cats'
+  endif
+  assign g_sub = product.metafields.gailc_page.card_line.value | default: product.type
+  assign g_tag = heading | default: 'h3'
+-%}
+<article class="g-pcard">
+  <div class="g-pcard__media">
+    {%- if product.featured_image -%}
+      <img src="{{ product.featured_image | image_url: width: 600 }}"
+        srcset="{{ product.featured_image | image_url: width: 360 }} 360w, {{ product.featured_image | image_url: width: 600 }} 600w, {{ product.featured_image | image_url: width: 900 }} 900w"
+        sizes="(min-width: 990px) 300px, (min-width: 750px) 30vw, 46vw"
+        alt="{{ product.featured_image.alt | default: product.title | escape }}" width="600" height="600" {% if eager %}loading="eager" fetchpriority="high"{% else %}loading="lazy"{% endif %}>
+    {%- endif -%}
+    <div class="g-pcard__flags">
+      {%- if g_pet != blank -%}<span class="g-badge g-badge--line">{{ g_pet }}</span>{%- endif -%}
+      {%- if product.price_min == 0 -%}<span class="g-badge g-badge--muted">Coming soon</span>{%- elsif product.available == false -%}<span class="g-badge g-badge--muted">Sold out</span>{%- endif -%}
+    </div>
+  </div>
+  <{{ g_tag }} class="g-pcard__title"><a href="{{ product.url | within: collection }}">{{ product.title | escape }}</a></{{ g_tag }}>
+  {%- if g_sub != blank -%}<p class="g-pcard__sub">{{ g_sub | escape }}</p>{%- endif -%}
+  <div class="g-pcard__price">
+    {%- if product.price_varies and product.price_min > 0 -%}<span class="g-small g-muted">From</span>{%- endif -%}
+    {%- render 'gailc-price', price: product.price_min, compare_at_price: product.compare_at_price_min, class: 'g-price--sm', show_save: false -%}
+  </div>
+</article>

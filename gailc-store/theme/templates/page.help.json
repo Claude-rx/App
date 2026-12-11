@@ -1,0 +1,127 @@
+{
+  "layout": "gailc",
+  "sections": {
+    "hero": {
+      "type": "gailc-rich",
+      "settings": {
+        "eyebrow": "Help",
+        "heading": "Care and order help",
+        "level": "h1",
+        "lead": "Answers to the questions we hear most. For anything else, email support@gailcpet.com.",
+        "center": true,
+        "tight": true,
+        "surface": "soft"
+      }
+    },
+    "orders": {
+      "type": "gailc-faq",
+      "settings": {
+        "eyebrow": "Orders",
+        "heading": "Orders, shipping and returns",
+        "surface": "page"
+      },
+      "blocks": {
+        "qa-1": {
+          "type": "qa",
+          "settings": {
+            "q": "How much is shipping and how long does it take?",
+            "a": "<p>The shipping cost is shown at checkout before you pay.</p>",
+            "todo": "US shipping zone, cost and delivery time (no shipping policy is published)"
+          }
+        },
+        "qa-2": {
+          "type": "qa",
+          "settings": {
+            "q": "Where is my order?",
+            "a": "<p>Email support@gailcpet.com with your order number and the email you used at checkout. We will check the status and reply.</p>",
+            "todo": "tracking page or carrier link"
+          }
+        },
+        "qa-3": {
+          "type": "qa",
+          "settings": {
+            "q": "Can I return a product?",
+            "a": "<p>Write to support@gailcpet.com and tell us what went wrong. We will sort it out with you.</p>",
+            "todo": "return window and refund terms (no refund policy is published)"
+          }
+        },
+        "qa-4": {
+          "type": "qa",
+          "settings": {
+            "q": "Which payment methods do you accept?",
+            "a": "<p>The payment methods available to you are shown at checkout and in the footer of this site.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "qa-1",
+        "qa-2",
+        "qa-3",
+        "qa-4"
+      ]
+    },
+    "use": {
+      "type": "gailc-faq",
+      "settings": {
+        "eyebrow": "Using the products",
+        "heading": "Odor sprayer",
+        "schema": true,
+        "surface": "card"
+      },
+      "blocks": {
+        "qa-1": {
+          "type": "qa",
+          "settings": {
+            "q": "How do I use the odor sprayer?",
+            "a": "<p>Mist the surface where the smell sits and let it dry. Start with a light mist and add more if needed.</p>"
+          }
+        },
+        "qa-2": {
+          "type": "qa",
+          "settings": {
+            "q": "Can I spray it on my pet?",
+            "a": "<p>No. Mist surfaces, not pets. Keep pets away until the area is dry.</p>"
+          }
+        },
+        "qa-3": {
+          "type": "qa",
+          "settings": {
+            "q": "What did the lab test measure?",
+            "a": "<p>An independent lab measured ammonia in a sealed gas sample. It went from 1.53 mg/m³ to 0.09 mg/m³ after 24 hours, which is 94% less. The report number is 2024ZD01151R01. The test did not measure odor on a floor or fabric at home.</p>"
+          }
+        },
+        "qa-4": {
+          "type": "qa",
+          "settings": {
+            "q": "Where do the reviews on this site come from?",
+            "a": "<p>They are real reviews from buyers on GAILC's Tmall and 1688 stores in China, translated into English. Each one is labelled with its source. The source has no star ratings, so we show none.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "qa-1",
+        "qa-2",
+        "qa-3",
+        "qa-4"
+      ]
+    },
+    "contact": {
+      "type": "gailc-rich",
+      "settings": {
+        "heading": "Still stuck?",
+        "lead": "Send us a message with your order number. A person reads every email.",
+        "btn_label": "Contact us",
+        "btn_to": "contact",
+        "center": true,
+        "tight": true,
+        "surface": "soft"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "orders",
+    "use",
+    "contact"
+  ]
+}

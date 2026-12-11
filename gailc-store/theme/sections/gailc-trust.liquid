@@ -1,0 +1,22 @@
+{%- comment -%} Trust strip. Each item must be true at checkout; an item with an open point shows a CONFIRM marker on preview themes. {%- endcomment -%}
+<div class="g-trust-wrap">
+  <ul class="g-trust g-trust--bar" role="list">
+    {%- for block in section.blocks -%}
+      <li class="g-trust__item" {{ block.shopify_attributes }}>{% render 'gailc-icon', name: block.settings.icon %} <span>{{ block.settings.text | escape }}{% if block.settings.todo != blank %} {% render 'gailc-todo', text: block.settings.todo %}{% endif %}</span></li>
+    {%- endfor -%}
+  </ul>
+</div>
+{% schema %}
+{
+  "name": "GAILC trust strip",
+  "max_blocks": 5,
+  "blocks": [
+    { "type": "item", "name": "Item", "settings": [
+      { "type": "select", "id": "icon", "label": "Icon", "default": "shield-check", "options": [ { "value": "shield-check", "label": "Shield" }, { "value": "truck", "label": "Truck" }, { "value": "refill", "label": "Refill" }, { "value": "flask", "label": "Flask" }, { "value": "mail", "label": "Mail" }, { "value": "lock", "label": "Lock" }, { "value": "returns", "label": "Returns" }, { "value": "heart", "label": "Heart" }, { "value": "paw", "label": "Paw" } ] },
+      { "type": "text", "id": "text", "label": "Text", "default": "Secure checkout" },
+      { "type": "text", "id": "todo", "label": "Open point to confirm (shows only on preview themes)" }
+    ] }
+  ],
+  "presets": [ { "name": "GAILC trust strip" } ]
+}
+{% endschema %}

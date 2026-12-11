@@ -1,0 +1,340 @@
+{
+  "layout": "gailc",
+  "sections": {
+    "hero": {
+      "type": "gailc-hero",
+      "settings": {
+        "eyebrow": "Probiotic care for pets",
+        "heading": "The baby-grade standard for pets.",
+        "text": "Odor care for your home, plus oral care, grooming and litter for dogs and cats. One standard for all of it: plain formulas, clear labels and proof you can check.",
+        "btn_label": "Shop the Dog Odor Sprayer",
+        "btn_to": "dog-odor",
+        "btn2_label": "Shop all products",
+        "btn2_to": "all",
+        "tick1": "Independent lab test, report number shown",
+        "tick2": "One sprayer to keep, refills after that",
+        "tick3": "Real buyer reviews with the source named",
+        "asset": "gailc-life-home.jpg",
+        "alt": "A dog and a cat resting on a rug in a bright living room",
+        "dramatization": true,
+        "ratio": "1 / 1",
+        "surface": "soft"
+      }
+    },
+    "trust": {
+      "type": "gailc-trust",
+      "settings": {},
+      "blocks": {
+        "item-1": {
+          "type": "item",
+          "settings": {
+            "icon": "flask",
+            "text": "Independent lab test on file"
+          }
+        },
+        "item-2": {
+          "type": "item",
+          "settings": {
+            "icon": "refill",
+            "text": "Refills for the sprayer"
+          }
+        },
+        "item-3": {
+          "type": "item",
+          "settings": {
+            "icon": "lock",
+            "text": "Secure checkout"
+          }
+        },
+        "item-4": {
+          "type": "item",
+          "settings": {
+            "icon": "mail",
+            "text": "Help by email"
+          }
+        }
+      },
+      "block_order": [
+        "item-1",
+        "item-2",
+        "item-3",
+        "item-4"
+      ]
+    },
+    "pets": {
+      "type": "gailc-tiles",
+      "settings": {
+        "eyebrow": "Shop by pet",
+        "heading": "Who are you shopping for?",
+        "layout": "pet",
+        "surface": "page"
+      },
+      "blocks": {
+        "tile-1": {
+          "type": "tile",
+          "settings": {
+            "label": "Shop dogs",
+            "note": "Odor, oral care, coat and treats",
+            "to": "dogs",
+            "asset": "gailc-life-dog.jpg",
+            "alt": "A golden retriever resting on a sofa",
+            "dramatization": true,
+            "color": "soft"
+          }
+        },
+        "tile-2": {
+          "type": "tile",
+          "settings": {
+            "label": "Shop cats",
+            "note": "Odor, oral care, litter and grooming",
+            "to": "cats",
+            "asset": "gailc-life-cat.jpg",
+            "alt": "A tabby cat sitting on a cushion by a window",
+            "dramatization": true,
+            "color": "soft"
+          }
+        }
+      },
+      "block_order": [
+        "tile-1",
+        "tile-2"
+      ]
+    },
+    "feature": {
+      "type": "gailc-feature-product",
+      "settings": {
+        "product": "gailc-dog-odor-spray",
+        "eyebrow": "Where most homes start",
+        "heading": "The Dog Odor Sprayer",
+        "text": "A powered handheld sprayer with refills. Press the button and it lays a fine mist on the places dog smells settle: floors, beds, sofas and the car.",
+        "bullets": "Fine mist for floors, fabric and pet beds\nNo pumping: one button\nKeep the sprayer, replace the refill",
+        "show_lab": true,
+        "btn_label": "Shop the Dog Odor Sprayer",
+        "safety": "Mist surfaces, not pets. Keep pets away until the area is dry.",
+        "product2": "gailc-refillable-pet-odor-sprayer",
+        "link2_label": "Have a cat? See the Cat Odor Sprayer",
+        "surface": "card"
+      }
+    },
+    "needs": {
+      "type": "gailc-tiles",
+      "settings": {
+        "eyebrow": "Shop by need",
+        "heading": "What do you need today?",
+        "layout": "need",
+        "surface": "page"
+      },
+      "blocks": {
+        "tile-1": {
+          "type": "tile",
+          "settings": {
+            "label": "Home and odor care",
+            "to": "home",
+            "product": "gailc-dog-odor-spray",
+            "color": "accent"
+          }
+        },
+        "tile-2": {
+          "type": "tile",
+          "settings": {
+            "label": "Oral care",
+            "to": "oral",
+            "product": "gailc-dog-dental-water",
+            "color": "mint"
+          }
+        },
+        "tile-3": {
+          "type": "tile",
+          "settings": {
+            "label": "Grooming and coat",
+            "to": "grooming",
+            "product": "gailc-waterless-bath-spray",
+            "color": "studio"
+          }
+        },
+        "tile-4": {
+          "type": "tile",
+          "settings": {
+            "label": "Litter",
+            "to": "litter",
+            "product": "gailc-mineral-clumping-cat-litter",
+            "color": "soft"
+          }
+        },
+        "tile-5": {
+          "type": "tile",
+          "settings": {
+            "label": "Treats and nutrition",
+            "to": "treats",
+            "product": "gailc-baked-chicken-dog-treats",
+            "color": "mint"
+          }
+        }
+      },
+      "block_order": [
+        "tile-1",
+        "tile-2",
+        "tile-3",
+        "tile-4",
+        "tile-5"
+      ]
+    },
+    "all": {
+      "type": "gailc-product-grid",
+      "settings": {
+        "eyebrow": "The full range",
+        "heading": "Everything GAILC makes",
+        "text": "Filter by what you need today.",
+        "collection_handle": "shop-all",
+        "limit": 24,
+        "cols": "4",
+        "chips": true,
+        "skip_current": false,
+        "surface": "soft"
+      }
+    },
+    "why": {
+      "type": "gailc-icon-cols",
+      "settings": {
+        "eyebrow": "Why GAILC",
+        "heading": "One standard, on every product",
+        "surface": "dark",
+        "btn_label": "Read our story",
+        "btn_to": "about"
+      },
+      "blocks": {
+        "col-1": {
+          "type": "col",
+          "settings": {
+            "icon": "award",
+            "title": "One standard",
+            "text": "Every product is held to the same bar, whether it goes on your floor or in a water bowl."
+          }
+        },
+        "col-2": {
+          "type": "col",
+          "settings": {
+            "icon": "flask",
+            "title": "Proof with a number",
+            "text": "When we quote a lab test we give the report number and say exactly what was measured."
+          }
+        },
+        "col-3": {
+          "type": "col",
+          "settings": {
+            "icon": "refill",
+            "title": "Refill, not rebuy",
+            "text": "The sprayer is made to keep. When a bottle runs out, a refill takes its place."
+          }
+        },
+        "col-4": {
+          "type": "col",
+          "settings": {
+            "icon": "eye",
+            "title": "Plain words",
+            "text": "We tell you what a product does, how to use it and where it does not belong."
+          }
+        }
+      },
+      "block_order": [
+        "col-1",
+        "col-2",
+        "col-3",
+        "col-4"
+      ]
+    },
+    "reviews": {
+      "type": "gailc-reviews",
+      "settings": {
+        "eyebrow": "Real buyers",
+        "heading": "What buyers say",
+        "text": "Translated reviews from GAILC's stores in China, each with its source. No star ratings exist in the source, so we show none.",
+        "mode": "picked",
+        "products": [
+          "gailc-dog-odor-spray",
+          "gailc-dog-dental-water",
+          "gailc-pet-toothpaste-and-brush-set"
+        ],
+        "per_product": 2,
+        "btn_label": "Read more buyer reviews",
+        "surface": "page"
+      }
+    },
+    "guarantee": {
+      "type": "gailc-guarantee-band",
+      "settings": {
+        "surface": "card"
+      }
+    },
+    "faq": {
+      "type": "gailc-faq",
+      "settings": {
+        "eyebrow": "Good to know",
+        "heading": "Questions, answered",
+        "schema": true,
+        "surface": "page"
+      },
+      "blocks": {
+        "qa-1": {
+          "type": "qa",
+          "settings": {
+            "q": "What does GAILC make?",
+            "a": "<p>Everyday care for dogs and cats: odor care for the home, oral care, grooming, litter and treats. The Dog Odor Sprayer is where most homes start.</p>"
+          }
+        },
+        "qa-2": {
+          "type": "qa",
+          "settings": {
+            "q": "What did the lab test measure?",
+            "a": "<p>An independent lab measured ammonia in a sealed gas sample. It went from 1.53 mg/m³ to 0.09 mg/m³ after 24 hours, which is 94% less. The report number is 2024ZD01151R01. The test did not measure odor on a floor or fabric at home.</p>"
+          }
+        },
+        "qa-3": {
+          "type": "qa",
+          "settings": {
+            "q": "Can I spray the odor sprayer on my pet?",
+            "a": "<p>No. Mist surfaces, not pets. Keep pets away until the area is dry.</p>"
+          }
+        },
+        "qa-4": {
+          "type": "qa",
+          "settings": {
+            "q": "Where do the reviews come from?",
+            "a": "<p>They are real reviews from buyers on GAILC's Tmall and 1688 stores in China, translated into English. Each one is labelled with its source. The source has no star ratings, so we show none.</p>"
+          }
+        },
+        "qa-5": {
+          "type": "qa",
+          "settings": {
+            "q": "How do I get help with an order?",
+            "a": "<p>Email support@gailcpet.com with your order number and we will look it up.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "qa-1",
+        "qa-2",
+        "qa-3",
+        "qa-4",
+        "qa-5"
+      ]
+    },
+    "email": {
+      "type": "gailc-email",
+      "settings": {}
+    }
+  },
+  "order": [
+    "hero",
+    "trust",
+    "pets",
+    "feature",
+    "needs",
+    "all",
+    "why",
+    "reviews",
+    "guarantee",
+    "faq",
+    "email"
+  ]
+}

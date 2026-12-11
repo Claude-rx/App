@@ -1,0 +1,26 @@
+{%- comment -%} /collections: every GAILC collection as a tile. Legacy collections (handles starting gailc-, for-, frontpage) are left out. {%- endcomment -%}
+<section class="g-section g-surface-page" aria-labelledby="cl-title">
+  <div class="g-container">
+    <header class="g-section-head"><p class="g-eyebrow">Shop</p><h1 class="g-h1" id="cl-title">Shop GAILC</h1><p class="g-lead">By pet or by need. Everything is made to one standard.</p></header>
+    <div class="g-tiles g-tiles--need">
+      {%- assign keys = 'dogs,cats,home-odor-care,oral-care,grooming-coat,litter,treats-nutrition,shop-all' | split: ',' -%}
+      {%- assign colors = 'accent,soft,studio,mint,soft,studio,mint,card' | split: ',' -%}
+      {%- for key in keys -%}
+        {%- assign c = collections[key] -%}
+        {%- if c.id -%}
+          <a class="g-tile g-tile--{{ colors[forloop.index0] }} {% if c.image %}g-tile--photo{% else %}g-tile--product{% endif %}" href="{{ c.url }}">
+            {%- if c.image -%}
+              {%- render 'gailc-img', image: c.image, alt: '', sizes: '(min-width: 990px) 25vw, 46vw' -%}
+            {%- elsif c.products.first.featured_image -%}
+              <img src="{{ c.products.first.featured_image | image_url: width: 480 }}" alt="" width="480" height="480" loading="lazy">
+            {%- endif -%}
+            <span class="g-tile__label"><span>{{ c.title | escape }}<small>{{ c.products_count }} {% if c.products_count == 1 %}product{% else %}products{% endif %}</small></span>{% render 'gailc-icon', name: 'arrow-right', class: 'g-icon--sm' %}</span>
+          </a>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+{% schema %}
+{ "name": "GAILC collections list", "settings": [] }
+{% endschema %}

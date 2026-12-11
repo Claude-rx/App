@@ -1,0 +1,6 @@
+{%- comment -%} Heading block shared by the sales-page sections. {% render 'gailc-sp-head', s: section.settings, id: section.id, center: false %} {%- endcomment -%}
+<header class="g-section-head{% if center %} g-section-head--center{% endif %}">
+  {%- if s.eyebrow != blank -%}<p class="g-eyebrow">{{ s.eyebrow | escape }}</p>{%- endif -%}
+  <h2 class="g-h2" id="sp-{{ id }}">{{ s.heading | escape }}</h2>
+  {%- if s.lead != blank -%}<p class="g-lead">{{ s.lead | escape }}</p>{%- endif -%}
+</header>
