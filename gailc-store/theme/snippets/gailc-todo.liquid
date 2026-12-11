@@ -1,0 +1,9 @@
+{%- comment -%}
+  Editorial marker for missing facts. Shows on preview themes and in the theme editor; renders NOTHING on the live theme.
+  {% render 'gailc-todo', text: 'guarantee terms' %}                 -> [CONFIRM: guarantee terms]
+  {% render 'gailc-todo', kind: 'PROOF NEEDED', text: 'English lab report' %}
+  Kinds: CONFIRM · REAL REVIEW NEEDED · PROOF NEEDED · IMAGE NEEDED · LEGAL CHECK. Every marker is also logged in docs/LAUNCH_TODO.md.
+{%- endcomment -%}
+{%- if theme.role != 'main' or request.design_mode -%}
+  <span class="g-todo" data-g-todo>[{{ kind | default: 'CONFIRM' }}: {{ text }}]</span>
+{%- endif -%}

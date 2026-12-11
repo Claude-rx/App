@@ -1,0 +1,91 @@
+{%- comment -%}
+  GAILC living style guide. The QA reference for every token and component (master prompt Part 4.5).
+  View on the preview theme:  /?view=gailc-style-guide   or   /pages/gailc-style-guide (page is hidden until published)
+  Token blocks are generated from brand/tokens.json (scripts/build_styleguide.py). Component demos use the real snippets.
+{%- endcomment -%}
+{{ 'gailc-tokens.css' | asset_url | stylesheet_tag }}
+{{ 'gailc-components.css' | asset_url | stylesheet_tag }}
+{{ 'gailc-style-guide.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'gailc-components.js' | asset_url }}" defer></script>
+
+<div class="g-scope g-surface-page sg" id="gailc-style-guide">
+  <a class="g-btn g-btn--ink g-btn--sm g-skip" href="#sg-main">Skip to the guide</a>
+  <header class="sg-cover g-surface-accent">
+    <div class="g-container sg-cover__in">
+      <img class="sg-cover__logo" src="{{ 'gailc-lockup-horizontal.svg' | asset_url }}" alt="GAILC, probiotic products for pets" width="321" height="64">
+      <div class="g-stack g-stack--6">
+        <p class="g-eyebrow">Brand system v2 · living style guide</p>
+        <h1 class="g-display">One brand. Every page.</h1>
+        <p class="g-lead sg-cover__lead">Tokens, logo, type and every component of the GAILC store, rendered live from the theme. If it is not on this page, it does not ship.</p>
+        <ul class="g-row" aria-label="Status">
+          <li class="g-badge g-badge--ink">Preview theme only</li>
+          <li class="g-badge g-badge--line">Updated {{ section.settings.updated | default: '2026-12-11' }}</li>
+          <li class="g-badge g-badge--line">WCAG 2.2 AA</li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <div class="g-container sg-layout">
+    <nav class="sg-toc" aria-label="Style guide sections">
+      <p class="g-label">On this page</p>
+      <ol>
+        <li><a href="#sg-principles">Principles</a></li>
+        <li><a href="#sg-logo">Logo</a></li>
+        <li><a href="#sg-color">Colour</a></li>
+        <li><a href="#sg-type">Typography</a></li>
+        <li><a href="#sg-space">Spacing, shape, motion</a></li>
+        <li><a href="#sg-icons">Icons</a></li>
+        <li><a href="#sg-actions">Buttons and badges</a></li>
+        <li><a href="#sg-buy">Buying</a></li>
+        <li><a href="#sg-trust">Trust and proof</a></li>
+        <li><a href="#sg-story">Explaining</a></li>
+        <li><a href="#sg-shop">Shopping and forms</a></li>
+        <li><a href="#sg-nav">Navigation</a></li>
+        <li><a href="#sg-voice">Voice and claims</a></li>
+      </ol>
+    </nav>
+
+    <div class="sg-main" id="sg-main">
+      <section class="sg-block" id="sg-principles" aria-labelledby="sg-principles-h">
+        <header class="sg-head"><p class="g-eyebrow">Start here</p><h2 class="g-h2" id="sg-principles-h">Principles</h2>
+          <p class="g-lead g-prose">Rule zero: we do not redesign GAILC. We apply it. The US mission is one line: the baby-grade standard for pets.</p></header>
+        <div class="g-grid g-grid--4">
+          <div class="g-card g-card--line g-stack g-stack--2"><span class="g-icon-disc g-icon-disc--accent">{% render 'gailc-icon', name: 'award' %}</span><p class="g-strong">Baby-grade standard</p><p class="g-small g-muted">Care products held to the bar parents expect. Clean, calm, exact.</p></div>
+          <div class="g-card g-card--line g-stack g-stack--2"><span class="g-icon-disc g-icon-disc--accent">{% render 'gailc-icon', name: 'flask' %}</span><p class="g-strong">Probiotic science</p><p class="g-small g-muted">Scientific without being clinical. Every number has a report behind it.</p></div>
+          <div class="g-card g-card--line g-stack g-stack--2"><span class="g-icon-disc g-icon-disc--accent">{% render 'gailc-icon', name: 'heart' %}</span><p class="g-strong">Design as care</p><p class="g-small g-muted">White space, one yellow highlight, nothing shouting. Premium is quiet.</p></div>
+          <div class="g-card g-card--line g-stack g-stack--2"><span class="g-icon-disc g-icon-disc--accent">{% render 'gailc-icon', name: 'home' %}</span><p class="g-strong">Living together</p><p class="g-small g-muted">Pets and people share a home. Show that home: warm, sunny, real.</p></div>
+        </div>
+        <div class="sg-premium g-on-dark">
+          <p class="g-eyebrow">What makes it feel premium</p>
+          <ul class="g-grid g-grid--3">
+            <li><p class="g-strong">One bold face, used large</p><p class="g-small">Black display type with tight leading, in sentence case. Confident, not loud.</p></li>
+            <li><p class="g-strong">Flat colour, generous space</p><p class="g-small">Solid yellow, ink and cream fields. No gradients, no glass, no clutter.</p></li>
+            <li><p class="g-strong">Proof with a paper trail</p><p class="g-small">Sources, dates and report numbers in view. Honesty is the luxury signal.</p></li>
+          </ul>
+        </div>
+      </section>
+
+      {% render 'gailc-sg-logo' %}
+      {% render 'gailc-sg-tokens' %}
+      {% render 'gailc-sg-components' %}
+
+      <footer class="sg-foot">
+        <img src="{{ 'gailc-symbol.svg' | asset_url }}" alt="" width="66" height="32" loading="lazy">
+        <p class="g-small g-muted">GAILC Brand System v2. Source of truth: <span class="sg-code">brand/tokens.json</span>. Use your smile to change the world.</p>
+      </footer>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "GAILC style guide",
+  "tag": "div",
+  "class": "gailc-style-guide-section",
+  "settings": [
+    { "type": "text", "id": "updated", "label": "Last updated", "default": "2026-12-11" }
+  ],
+  "presets": [{ "name": "GAILC style guide" }]
+}
+{% endschema %}

@@ -1,0 +1,30 @@
+{%- comment -%}
+  GAILC review card. Real reviews only, and every card carries its source label (Part 6.1).
+
+  {% render 'gailc-review-card', quote: r.quote, owner: 'Dog owner', date: '2026-11-11', platform: 'Tmall', variant: 'Reed, 2 refills + sprayer', photo: url, photo_alt: '...' %}
+
+  - owner: "Dog owner" / "Cat owner" or the reviewer's real initial. Never an invented name.
+  - platform: Tmall | 1688. The label always says the review is translated and where it came from.
+  - rating: optional. Pass it ONLY when the source row has a real star rating. No rating, no stars.
+  - No "Verified" badge exists in this component on purpose.
+{%- endcomment -%}
+<article class="g-review">
+  {%- if photo != blank -%}
+    <img class="g-review__photo" src="{{ photo }}" alt="{{ photo_alt | default: 'Photo posted with this review' | escape }}" loading="lazy" width="600" height="450">
+  {%- endif -%}
+  {%- if rating != blank -%}
+    <div class="g-stars" role="img" aria-label="{{ rating }} out of 5 stars">
+      {%- for i in (1..rating) -%}{%- render 'gailc-icon', name: 'star' -%}{%- endfor -%}
+    </div>
+  {%- endif -%}
+  <blockquote class="g-review__quote">{{ quote | escape }}</blockquote>
+  <p class="g-review__who">
+    <b>{{ owner | default: 'GAILC buyer' | escape }}</b>
+    {%- if date != blank %} <time datetime="{{ date | date: '%Y-%m-%d' }}">{{ date | date: '%b %-d, %Y' }}</time>{% endif -%}
+    {%- if variant != blank %} <span class="g-muted">Bought: {{ variant | escape }}</span>{% endif -%}
+  </p>
+  <p class="g-review__source">
+    {%- render 'gailc-icon', name: 'globe' -%}
+    <span>Translated review from a GAILC buyer on {{ platform | default: 'Tmall' | escape }}, China.</span>
+  </p>
+</article>

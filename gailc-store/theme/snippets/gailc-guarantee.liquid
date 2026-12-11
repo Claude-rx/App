@@ -1,0 +1,17 @@
+{%- comment -%}
+  GAILC guarantee badge. Real terms only.
+  {% render 'gailc-guarantee', days: 60, title: '60-day money-back guarantee', text: '...', url: '/pages/gailc-help' %}
+  {% render 'gailc-guarantee', inline: true, title: '60-day money-back guarantee' %}   one-line version for under a button
+{%- endcomment -%}
+{%- if inline -%}
+  <p class="g-guarantee g-guarantee--inline">{%- render 'gailc-icon', name: 'shield-check' -%}<span>{{ title | escape }}</span></p>
+{%- else -%}
+  <div class="g-guarantee">
+    <div class="g-guarantee__seal" aria-hidden="true"><span>{{ days }}<small>days</small></span></div>
+    <div class="g-stack g-stack--2">
+      <h3 class="g-h3">{{ title | escape }}</h3>
+      <p class="g-small">{{ text }}</p>
+      {%- if url != blank -%}<p><a class="g-link g-small" href="{{ url }}">How the guarantee works</a></p>{%- endif -%}
+    </div>
+  </div>
+{%- endif -%}

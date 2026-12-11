@@ -1,0 +1,8 @@
+Noto Sans and Noto Sans SC are licensed under the SIL Open Font License 1.1
+https://openfontlicense.org
+
+gailc-display-900.woff2           Noto Sans SC Black, Latin subset of the brand-kit OTF
+gailc-display-300-numerals.woff2  Noto Sans SC Light, digits and math punctuation only
+gailc-text-400/500/700.woff2      Noto Sans, Latin subset (@fontsource/noto-sans)
+
+The GAILC wordmark is never typed. Always use the logo files in brand/logo.

@@ -1,0 +1,95 @@
+{%- comment -%} Living style guide: logo and identity. Marks are the brand-kit master vectors (A3), never redrawn. {%- endcomment -%}
+<section class="sg-block" id="sg-logo" aria-labelledby="sg-logo-h">
+  <header class="sg-head">
+    <p class="g-eyebrow">Identity</p>
+    <h2 class="g-h2" id="sg-logo-h">Logo</h2>
+    <p class="g-lead g-prose">The symbol <span class="g-sr">plus, circle, square</span><span aria-hidden="true">+ ● ■</span> is a sideways smiling face. The wordmark is never typed: always use the files. Ink on light, white on ink. The logo itself is never yellow.</p>
+  </header>
+
+  <h3 class="g-h3 sg-sub">Lockups</h3>
+  <ul class="sg-logos">
+    <li class="sg-logo sg-logo--wide">
+      <div class="sg-logo__stage"><img src="{{ 'gailc-lockup-horizontal.svg' | asset_url }}" alt="GAILC horizontal lockup with descriptor" width="321" height="64" loading="lazy"></div>
+      <p class="g-strong">Horizontal lockup (master)</p><p class="g-small g-muted">Symbol, dashed divider, wordmark, descriptor. Use at 200px wide or more.</p><p class="sg-code">gailc-lockup-horizontal.svg</p>
+    </li>
+    <li class="sg-logo sg-logo--wide">
+      <div class="sg-logo__stage g-on-dark"><img src="{{ 'gailc-lockup-horizontal-white.svg' | asset_url }}" alt="GAILC horizontal lockup, white on ink" width="321" height="64" loading="lazy"></div>
+      <p class="g-strong">Reversed</p><p class="g-small g-muted">White on ink. Footer and dark sections.</p><p class="sg-code">gailc-lockup-horizontal-white.svg</p>
+    </li>
+    <li class="sg-logo">
+      <div class="sg-logo__stage"><img src="{{ 'gailc-lockup-compact.svg' | asset_url }}" alt="GAILC compact lockup" width="235" height="40" loading="lazy"></div>
+      <p class="g-strong">Compact lockup {% render 'gailc-todo', text: 'compact lockup arrangement' %}</p><p class="g-small g-muted">Master lockup without the descriptor. Header and checkout, 120px to 200px wide.</p><p class="sg-code">gailc-lockup-compact.svg</p>
+    </li>
+    <li class="sg-logo">
+      <div class="sg-logo__stage"><img src="{{ 'gailc-lockup-stacked.svg' | asset_url }}" alt="GAILC stacked lockup" width="119" height="95" loading="lazy"></div>
+      <p class="g-strong">Stacked lockup {% render 'gailc-todo', text: 'stacked lockup arrangement' %}</p><p class="g-small g-muted">Symbol over wordmark, one unit apart. Square spaces and packaging inserts.</p><p class="sg-code">gailc-lockup-stacked.svg</p>
+    </li>
+    <li class="sg-logo">
+      <div class="sg-logo__stage"><img src="{{ 'gailc-symbol.svg' | asset_url }}" alt="GAILC symbol" width="132" height="64" loading="lazy"></div>
+      <p class="g-strong">Symbol</p><p class="g-small g-muted">On its own once the brand is established on the page. 24px wide or more.</p><p class="sg-code">gailc-symbol.svg</p>
+    </li>
+    <li class="sg-logo">
+      <div class="sg-logo__stage"><img src="{{ 'gailc-wordmark.svg' | asset_url }}" alt="GAILC wordmark" width="170" height="55" loading="lazy"></div>
+      <p class="g-strong">Wordmark</p><p class="g-small g-muted">On its own where the symbol already appears. 60px wide or more.</p><p class="sg-code">gailc-wordmark.svg</p>
+    </li>
+    <li class="sg-logo">
+      <div class="sg-logo__stage g-surface-accent"><img src="{{ 'gailc-lockup-compact.svg' | asset_url }}" alt="GAILC compact lockup on yellow" width="235" height="40" loading="lazy"></div>
+      <p class="g-strong">On yellow</p><p class="g-small g-muted">Ink logo on a yellow field is approved. A yellow logo is not.</p>
+    </li>
+    <li class="sg-logo">
+      <div class="sg-logo__stage sg-logo__stage--fav">
+        <img src="{{ 'gailc-apple-touch-icon.png' | asset_url }}" alt="GAILC app icon, 180 pixels" width="72" height="72" loading="lazy">
+        <img src="{{ 'gailc-favicon-32.png' | asset_url }}" alt="GAILC favicon, 32 pixels" width="32" height="32" loading="lazy">
+        <img src="{{ 'gailc-favicon-32.png' | asset_url }}" alt="GAILC favicon, 16 pixels" width="16" height="16" loading="lazy">
+      </div>
+      <p class="g-strong">Favicon and app icon</p><p class="g-small g-muted">Small-size symbol (heavier strokes, drawn by the brand for tags) on yellow. 16, 32, 180, 192 and 512px.</p>
+    </li>
+  </ul>
+
+  <h3 class="g-h3 sg-sub">Clear space and minimum size</h3>
+  <div class="g-grid g-grid--2 sg-rules">
+    <div class="g-card g-card--line">
+      <div class="sg-clear" aria-hidden="true">
+        <div class="sg-clear__zone"><img src="{{ 'gailc-lockup-compact.svg' | asset_url }}" alt="" width="235" height="40" loading="lazy"></div>
+        <span class="sg-clear__unit sg-clear__unit--t"></span><span class="sg-clear__unit sg-clear__unit--l"></span>
+      </div>
+      <p class="g-strong">Clear space = the height of the ●</p>
+      <p class="g-small g-muted">Keep at least one ● of empty space on every side. Nothing enters it: no text, no edges, no other logos.</p>
+    </div>
+    <div class="g-card g-card--line">
+      <div class="sg-mins">
+        <div><img src="{{ 'gailc-lockup-compact.svg' | asset_url }}" alt="" width="120" height="20" loading="lazy"><p class="sg-code">120px</p><p class="g-small g-muted">Lockup</p></div>
+        <div><img src="{{ 'gailc-wordmark.svg' | asset_url }}" alt="" width="60" height="19" loading="lazy"><p class="sg-code">60px</p><p class="g-small g-muted">Wordmark</p></div>
+        <div><img src="{{ 'gailc-symbol.svg' | asset_url }}" alt="" width="24" height="12" loading="lazy"><p class="sg-code">24px</p><p class="g-small g-muted">Symbol</p></div>
+        <div><img src="{{ 'gailc-symbol-small.svg' | asset_url }}" alt="" width="16" height="5" loading="lazy"><p class="sg-code">16px</p><p class="g-small g-muted">Small symbol</p></div>
+      </div>
+      <p class="g-strong">Minimum widths</p>
+      <p class="g-small g-muted">Below 24px switch to the small-size symbol, which has heavier strokes. Never go below 16px.</p>
+    </div>
+  </div>
+
+  <h3 class="g-h3 sg-sub">Do not</h3>
+  <ul class="sg-donts">
+    <li><div class="sg-dont"><img style="transform:scaleX(1.5)" src="{{ 'gailc-symbol.svg' | asset_url }}" alt="" width="99" height="48" loading="lazy"></div><p class="g-small"><b class="g-strong">Stretch or squash.</b> Scale in proportion only.</p></li>
+    <li><div class="sg-dont"><img style="filter:invert(18%) sepia(98%) saturate(4200%) hue-rotate(352deg)" src="{{ 'gailc-symbol.svg' | asset_url }}" alt="" width="99" height="48" loading="lazy"></div><p class="g-small"><b class="g-strong">Recolour.</b> Ink or white only. Never yellow, gold or a gradient.</p></li>
+    <li><div class="sg-dont"><img style="filter:drop-shadow(4px 6px 3px rgba(14,5,11,.45))" src="{{ 'gailc-symbol.svg' | asset_url }}" alt="" width="99" height="48" loading="lazy"></div><p class="g-small"><b class="g-strong">Add effects.</b> No shadows, glows, outlines or bevels.</p></li>
+    <li><div class="sg-dont sg-dont--busy"><img src="{{ 'gailc-symbol-white.svg' | asset_url }}" alt="" width="99" height="48" loading="lazy"></div><p class="g-small"><b class="g-strong">Place on busy photos.</b> Use a clean area or a solid field.</p></li>
+    <li><div class="sg-dont"><img style="transform:rotate(-14deg)" src="{{ 'gailc-symbol.svg' | asset_url }}" alt="" width="99" height="48" loading="lazy"></div><p class="g-small"><b class="g-strong">Rotate or rearrange.</b> The face always reads + ● ■.</p></li>
+    <li><div class="sg-dont"><span class="sg-dont__typed">GAILC</span></div><p class="g-small"><b class="g-strong">Type the wordmark.</b> Use the logo file. In sentences write "GAILC" in plain text.</p></li>
+  </ul>
+
+  <h3 class="g-h3 sg-sub">Files</h3>
+  <div class="sg-tablewrap" tabindex="0" role="region" aria-label="Logo files">
+    <table class="sg-table">
+      <thead><tr><th scope="col">Deliverable</th><th scope="col">Where</th><th scope="col">Notes</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Optimised SVG, 12 files</th><td class="sg-code">brand/logo/svg/</td><td>Symbol, small symbol, wordmark, horizontal, compact, stacked. Ink and white.</td></tr>
+        <tr><th scope="row">PNG @1x and @2x, 24 files</th><td class="sg-code">brand/logo/png/</td><td>Transparent. For email, marketplaces and documents.</td></tr>
+        <tr><th scope="row">Favicon set</th><td class="sg-code">brand/logo/favicon/</td><td>favicon.ico (16, 32, 48), favicon.svg, 32px PNG, apple-touch-icon 180, icons 192 and 512, web manifest.</td></tr>
+        <tr><th scope="row">Social share image</th><td class="sg-code">brand/logo/social/</td><td>1200 × 630 PNG, on-yellow lockup with the US brand line.</td></tr>
+        <tr><th scope="row">Checkout logo</th><td class="sg-code">brand/logo/checkout/</td><td>800px transparent PNG, ink and white.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="sg-og"><img src="{{ 'gailc-og-1200x630.png' | asset_url }}" alt="GAILC social share image: lockup on yellow with the line The baby-grade standard for pets" width="1200" height="630" loading="lazy"><p class="g-small g-muted">Social share image, 1200 × 630.</p></div>
+</section>

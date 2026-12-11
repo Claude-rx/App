@@ -1,0 +1,45 @@
+{%- comment -%}
+  GAILC price block. Token-driven, NaN-proof, reads real variant data only.
+
+  {% render 'gailc-price', price: variant.price, compare_at_price: variant.compare_at_price %}
+  Optional: unit_count: 3, unit_label: 'refill'   -> "$8.33 per refill"
+            class: 'g-price--sm' | 'g-price--lg'
+            show_save: false                        -> hide the "Save N%" badge
+
+  Rules (docs/DECISIONS.md D-07):
+  - "Was" price and "Save N%" appear ONLY when compare-at is greater than price. No division happens otherwise,
+    so the old "Computation results in 'NaN' %" error cannot occur.
+  - A price of 0 or blank is never shown to shoppers. Preview themes show a [CONFIRM: price] marker instead.
+{%- endcomment -%}
+{%- liquid
+  assign g_price = price | default: 0 | plus: 0
+  assign g_compare = compare_at_price | default: 0 | plus: 0
+  assign g_units = unit_count | default: 1 | plus: 0
+  assign g_on_sale = false
+  assign g_pct = 0
+  if g_price > 0 and g_compare > g_price
+    assign g_on_sale = true
+    assign g_pct = g_compare | minus: g_price | times: 100.0 | divided_by: g_compare | round
+  endif
+-%}
+{%- if g_price > 0 -%}
+  <div class="g-price{% if class %} {{ class }}{% endif %}" data-g-price>
+    {%- if g_on_sale -%}
+      <span class="g-sr">Sale price</span>
+      <span class="g-price__now" data-g-price-now>{{ g_price | money }}</span>
+      <span class="g-sr">Regular price</span>
+      <s class="g-price__was" data-g-price-was>{{ g_compare | money }}</s>
+      {%- if show_save != false and g_pct >= 1 -%}
+        <span class="g-badge g-badge--yellow g-price__save" data-g-price-save>Save {{ g_pct }}%</span>
+      {%- endif -%}
+    {%- else -%}
+      <span class="g-sr">Price</span>
+      <span class="g-price__now" data-g-price-now>{{ g_price | money }}</span>
+    {%- endif -%}
+    {%- if g_units > 1 -%}
+      <span class="g-price__unit">{{ g_price | times: 1.0 | divided_by: g_units | round | money }} per {{ unit_label | default: 'unit' }}</span>
+    {%- endif -%}
+  </div>
+{%- else -%}
+  {%- render 'gailc-todo', text: 'price' -%}
+{%- endif -%}

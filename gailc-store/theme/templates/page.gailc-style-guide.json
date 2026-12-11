@@ -1,0 +1,6 @@
+{
+  "sections": {
+    "guide": { "type": "gailc-style-guide", "settings": { "updated": "2026-12-11" } }
+  },
+  "order": ["guide"]
+}

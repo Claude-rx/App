@@ -1,0 +1,500 @@
+{%- comment -%}
+  Living style guide: every component, rendered with the same classes and snippets the store uses.
+  Copy here follows docs Part 6: no invented reviews, ratings, prices or deadlines. Numbers marked "sample" are layout samples only.
+{%- endcomment -%}
+{%- assign img_sprayer = 'gailc-studio-sprayer.webp' | asset_url -%}
+{%- assign img_refills = 'gailc-cat-reed-refills.webp' | asset_url -%}
+{%- assign img_kit = 'gailc-cat-reed-kit.webp' | asset_url -%}
+{%- assign img_action = 'gailc-dog-pdp-hero.webp' | asset_url -%}
+{%- assign img_before = 'gailc-reed-under-mat-before.webp' | asset_url -%}
+{%- assign img_after = 'gailc-reed-under-mat-after.webp' | asset_url -%}
+{%- assign img_sofa = 'gailc-dog-pdp-sofa.webp' | asset_url -%}
+
+<section class="sg-block" id="sg-actions" aria-labelledby="sg-actions-h">
+  <header class="sg-head"><p class="g-eyebrow">Components</p><h2 class="g-h2" id="sg-actions-h">Buttons, links and badges</h2>
+    <p class="g-lead g-prose">One yellow button per view. Ink for the second choice, outline for the third. Labels start with a verb.</p></header>
+
+  <div class="sg-demo"><h3 class="sg-demo__title">Buttons</h3>
+    <div class="sg-demo__stage">
+      <div class="g-row">
+        <button class="g-btn g-btn--primary" type="button">Add to cart</button>
+        <button class="g-btn g-btn--ink" type="button">Shop dog care</button>
+        <button class="g-btn g-btn--outline" type="button">See how it works</button>
+        <a class="g-link g-link--arrow" href="#sg-actions">Read the lab report {% render 'gailc-icon', name: 'arrow-right' %}</a>
+      </div>
+      <div class="g-row">
+        <button class="g-btn g-btn--primary g-btn--lg" type="button">{% render 'gailc-icon', name: 'cart' %} Add to cart</button>
+        <button class="g-btn g-btn--primary g-btn--sm" type="button">Quick add</button>
+        <button class="g-btn g-btn--primary" type="button" disabled>Sold out</button>
+      </div>
+    </div>
+    <div class="sg-demo__stage g-on-dark">
+      <div class="g-row">
+        <button class="g-btn g-btn--primary" type="button">Add to cart</button>
+        <button class="g-btn g-btn--outline" type="button">See how it works</button>
+        <a class="g-link" href="#sg-actions">Shipping and returns</a>
+      </div>
+    </div>
+    <p class="sg-demo__note">48px tall, 56px large, 44px small. Hover on yellow goes to amber. Focus ring: 2px ink, 2px offset (yellow on dark). Press Tab to see it.</p>
+  </div>
+
+  <div class="sg-demo"><h3 class="sg-demo__title">Badges: real states only</h3>
+    <div class="sg-demo__stage">
+      <div class="g-row">
+        <span class="g-badge g-badge--yellow">Save 20%</span>
+        <span class="g-badge g-badge--ink">New</span>
+        <span class="g-badge g-badge--cream">{% render 'gailc-icon', name: 'refill' %} Refill</span>
+        <span class="g-badge g-badge--line">For dogs</span>
+        <span class="g-badge g-badge--line">For cats</span>
+        <span class="g-badge g-badge--mint">In stock</span>
+        <span class="g-badge g-badge--navy">{% render 'gailc-icon', name: 'flask' %} Lab tested</span>
+        <span class="g-badge g-badge--muted">Sold out</span>
+        <span class="g-badge g-badge--ink">Dramatization</span>
+      </div>
+    </div>
+    <p class="sg-demo__note">A badge states a fact the store can prove. "Save N%" needs a real compare-at price. "Lab tested" needs the report. "In stock" and "Sold out" come from inventory. There is no "Verified", "Best seller" or "Vet" badge.</p>
+  </div>
+</section>
+
+<section class="sg-block" id="sg-buy" aria-labelledby="sg-buy-h">
+  <header class="sg-head"><p class="g-eyebrow">Components</p><h2 class="g-h2" id="sg-buy-h">Buying</h2>
+    <p class="g-lead g-prose">Price, quantity, packs and bundles. All of them read live Shopify variant data. Numbers below are layout samples, not GAILC prices.</p></header>
+
+  <div class="sg-demo"><h3 class="sg-demo__title">Price block</h3>
+    <div class="sg-demo__stage">
+      <div class="g-grid g-grid--3">
+        <div class="g-stack g-stack--2"><p class="g-label">Regular</p>{% render 'gailc-price', price: 2400 %}<p class="sg-code">compare-at empty</p></div>
+        <div class="g-stack g-stack--2"><p class="g-label">On sale</p>{% render 'gailc-price', price: 2400, compare_at_price: 3000 %}<p class="sg-code">compare-at above price</p></div>
+        <div class="g-stack g-stack--2"><p class="g-label">Pack with per-unit value</p>{% render 'gailc-price', price: 6000, compare_at_price: 7200, unit_count: 3, unit_label: 'refill' %}</div>
+        <div class="g-stack g-stack--2"><p class="g-label">Compare-at equal or lower</p>{% render 'gailc-price', price: 2400, compare_at_price: 2400 %}<p class="sg-code">no "was", no badge</p></div>
+        <div class="g-stack g-stack--2"><p class="g-label">Price is 0 or missing</p>{% render 'gailc-price', price: 0, compare_at_price: 0 %}<p class="sg-code">never shown to shoppers</p></div>
+        <div class="g-stack g-stack--2"><p class="g-label">Large, for offer boxes</p>{% render 'gailc-price', price: 2400, compare_at_price: 3000, class: 'g-price--lg' %}</div>
+      </div>
+    </div>
+    <p class="sg-demo__note">Fixes the live price error: the saving is only calculated when compare-at is greater than price, so it can never divide by zero. A compare-at price must be a real earlier selling price.</p>
+  </div>
+
+  <div class="sg-demo"><h3 class="sg-demo__title">Pack cards and quantity</h3>
+    <div class="sg-demo__stage">
+      <div class="g-grid g-grid--2">
+        <fieldset class="g-packs" data-g-packs>
+          <legend class="g-label" style="margin-bottom: var(--g-space-4)">Choose your pack</legend>
+          <label class="g-pack">
+            <input class="g-pack__input" type="radio" name="sg-pack" value="1" data-price="2400" data-compare="">
+            <span class="g-pack__card"><span class="g-pack__dot" aria-hidden="true"></span>
+              <span><span class="g-pack__title">1 refill</span><br><span class="g-pack__meta">150 ml</span></span>
+              <span class="g-pack__price">{% render 'gailc-price', price: 2400, class: 'g-price--sm' %}</span></span>
+          </label>
+          <label class="g-pack">
+            <input class="g-pack__input" type="radio" name="sg-pack" value="3" data-price="6000" data-compare="7200" checked>
+            <span class="g-pack__flag g-badge g-badge--ink">Lowest price per refill</span>
+            <span class="g-pack__card"><span class="g-pack__dot" aria-hidden="true"></span>
+              <span><span class="g-pack__title">3 refills</span><br><span class="g-pack__meta">3 × 150 ml</span></span>
+              <span class="g-pack__price">{% render 'gailc-price', price: 6000, compare_at_price: 7200, unit_count: 3, unit_label: 'refill', class: 'g-price--sm' %}</span></span>
+          </label>
+          <label class="g-pack">
+            <input class="g-pack__input" type="radio" name="sg-pack" value="s" data-price="5400" data-compare="">
+            <span class="g-pack__card"><span class="g-pack__dot" aria-hidden="true"></span>
+              <span><span class="g-pack__title">Starter kit</span><br><span class="g-pack__meta">Sprayer + 2 refills</span></span>
+              <span class="g-pack__price">{% render 'gailc-price', price: 5400, class: 'g-price--sm' %}</span></span>
+          </label>
+        </fieldset>
+        <div class="g-stack g-stack--6">
+          <div class="g-stack g-stack--2">
+            <label class="g-label" for="sg-qty">Quantity</label>
+            <div class="g-qty" data-g-qty>
+              <button class="g-qty__btn" type="button" data-g-qty-minus aria-label="Decrease quantity">{% render 'gailc-icon', name: 'minus', class: 'g-icon--sm' %}</button>
+              <input class="g-qty__input" id="sg-qty" type="number" inputmode="numeric" min="1" max="10" value="1">
+              <button class="g-qty__btn" type="button" data-g-qty-plus aria-label="Increase quantity">{% render 'gailc-icon', name: 'plus', class: 'g-icon--sm' %}</button>
+            </div>
+          </div>
+          <button class="g-btn g-btn--primary g-btn--lg g-btn--block" type="button">Add to cart</button>
+          {% render 'gailc-guarantee', inline: true, title: '60-day money-back guarantee' %}
+          <p class="g-small g-muted">{% render 'gailc-todo', text: 'guarantee terms and days (A10 offer rules)' %}</p>
+        </div>
+      </div>
+    </div>
+    <p class="sg-demo__note">Pack cards are radio buttons: arrow keys move, Space selects. The flag states a checkable fact ("Lowest price per refill"), never "Most popular" without sales data.</p>
+  </div>
+
+  <div class="sg-demo"><h3 class="sg-demo__title">Bundle selector</h3>
+    <div class="sg-demo__stage">
+      <div class="g-bundle" style="max-width: 560px">
+        <div class="g-bundle__head"><p class="g-strong">Build your routine</p><span class="g-badge g-badge--ink">Bundle</span></div>
+        <label class="g-bundle__item"><input class="g-check" type="checkbox" checked><img class="g-bundle__thumb" src="{{ img_kit }}" alt="" width="64" height="64" loading="lazy"><span><span class="g-strong">Starter kit</span><br><span class="g-small g-muted">Sprayer + 2 refills</span></span>{% render 'gailc-price', price: 5400, class: 'g-price--sm' %}</label>
+        <label class="g-bundle__item"><input class="g-check" type="checkbox" checked><img class="g-bundle__thumb" src="{{ img_refills }}" alt="" width="64" height="64" loading="lazy"><span><span class="g-strong">3 refills</span><br><span class="g-small g-muted">3 × 150 ml</span></span>{% render 'gailc-price', price: 6000, class: 'g-price--sm' %}</label>
+        <div class="g-bundle__foot">
+          <div class="g-bundle__total"><span class="g-strong">Bundle total</span>{% render 'gailc-price', price: 11400 %}</div>
+          <button class="g-btn g-btn--primary g-btn--block" type="button">Add bundle to cart</button>
+        </div>
+      </div>
+    </div>
+    <p class="sg-demo__note">A bundle shows a saving only when Shopify holds a real bundle price below the sum of its parts.</p>
+  </div>
+
+  <div class="sg-demo"><h3 class="sg-demo__title">Sticky add-to-cart (mobile)</h3>
+    <div class="sg-demo__stage sg-demo__stage--phone">
+      <div class="sg-phone">
+        <div class="sg-phone__page"><p class="g-small g-muted">Page content scrolls behind. The bar appears once the main button scrolls out of view.</p></div>
+        <div class="g-sticky-atc g-sticky-atc--static">
+          <img class="g-sticky-atc__thumb" src="{{ img_kit }}" alt="" width="48" height="48" loading="lazy">
+          <div><p class="g-sticky-atc__name">Dog Odor Sprayer starter kit</p>{% render 'gailc-price', price: 5400, class: 'g-price--sm' %}</div>
+          <button class="g-btn g-btn--primary g-btn--sm" type="button">Add to cart</button>
+        </div>
+      </div>
+    </div>
+    <p class="sg-demo__note">Shown under 990px only. Respects the iPhone safe area. Slides in over 250ms; no motion when "reduce motion" is on.</p>
+  </div>
+</section>
+
+<section class="sg-block" id="sg-trust" aria-labelledby="sg-trust-h">
+  <header class="sg-head"><p class="g-eyebrow">Components</p><h2 class="g-h2" id="sg-trust-h">Trust and proof</h2>
+    <p class="g-lead g-prose">Proof is shown plainly: what was tested, by whom, with the report number. Reviews always say where they came from.</p></header>
+
+  <div class="sg-demo"><h3 class="sg-demo__title">Trust strip</h3>
+    <div class="sg-demo__stage sg-demo__stage--flush">
+      <ul class="g-trust g-trust--bar">
+        <li class="g-trust__item">{% render 'gailc-icon', name: 'shield-check' %} 60-day money-back guarantee</li>
+        <li class="g-trust__item">{% render 'gailc-icon', name: 'truck' %} Free US shipping</li>
+        <li class="g-trust__item">{% render 'gailc-icon', name: 'refill' %} Refillable sprayer</li>
+        <li class="g-trust__item">{% render 'gailc-icon', name: 'flask' %} Independent lab test</li>
+      </ul>
+    </div>
+    <p class="sg-demo__note">Each item must be true at checkout. {% render 'gailc-todo', text: 'free US shipping and guarantee days (A10)' %}</p>
+  </div>
+
+  <div class="sg-demo"><h3 class="sg-demo__title">Guarantee badge</h3>
+    <div class="sg-demo__stage">
+      <div style="max-width: 560px">
+        {% capture g_text %}Try it at home for 60 days. If it is not for you, email us and we refund your order. {% render 'gailc-todo', text: 'exact terms: days, who pays return shipping, how to claim' %}{% endcapture %}
+        {% render 'gailc-guarantee', days: 60, title: '60-day money-back guarantee', text: g_text, url: '#sg-trust' %}
+      </div>
+    </div>
+  </div>
+
+  <div class="sg-demo"><h3 class="sg-demo__title">Icon + benefit list</h3>
+    <div class="sg-demo__stage">
+      <div class="g-grid g-grid--2">
+        <ul class="g-benefits">
+          <li class="g-benefit"><span class="g-icon-disc">{% render 'gailc-icon', name: 'droplets' %}</span><div><p class="g-benefit__title">Breaks down protein residue</p><p class="g-small g-muted">Probiotics and a protease enzyme work on the residue that causes odor.</p></div></li>
+          <li class="g-benefit"><span class="g-icon-disc">{% render 'gailc-icon', name: 'wind' %}</span><div><p class="g-benefit__title">Neutralizes odor at the source</p><p class="g-small g-muted">It works on the spot itself instead of covering it with perfume.</p></div></li>
+          <li class="g-benefit"><span class="g-icon-disc">{% render 'gailc-icon', name: 'refill' %}</span><div><p class="g-benefit__title">Refillable. Keep the sprayer.</p><p class="g-small g-muted">Twist in a new 150 ml bottle when the old one is empty.</p></div></li>
+        </ul>
+        <ul class="g-ticks">
+          <li class="g-tick">{% render 'gailc-icon', name: 'check' %}<span>Breaks down protein residue</span></li>
+          <li class="g-tick">{% render 'gailc-icon', name: 'check' %}<span>Neutralizes odor at the source</span></li>
+          <li class="g-tick">{% render 'gailc-icon', name: 'check' %}<span>Light scent, no heavy perfume {% render 'gailc-todo', text: 'scent panel' %}</span></li>
+          <li class="g-tick">{% render 'gailc-icon', name: 'check' %}<span>Refillable, keep the sprayer</span></li>
+        </ul>
+      </div>
+    </div>
+    <p class="sg-demo__note">Long list for benefit sections, tick list for the hero. Benefit first, feature second.</p>
+  </div>
+
+  <div class="sg-demo"><h3 class="sg-demo__title">Lab-proof card</h3>
+    <div class="sg-demo__stage">
+      <div class="g-lab">
+        <div class="g-stack g-stack--3">
+          <p class="g-label">Independent lab test</p>
+          <p class="g-lab__stat">94%<small>less ammonia</small></p>
+          <p class="g-lab__claim">in a lab gas sample after 24 hours</p>
+          <p class="g-legal">This test measured ammonia in a sealed gas sample. It did not measure odor on a floor or fabric at home.</p>
+        </div>
+        <div class="g-stack g-stack--4">
+          <dl class="g-lab__rows">
+            <div class="g-lab__row"><dt>Before</dt><dd>1.53 mg/m³</dd></div>
+            <div class="g-lab__row"><dt>After 24 hours</dt><dd>0.09 mg/m³</dd></div>
+            <div class="g-lab__row"><dt>Report</dt><dd>2024ZD01151R01</dd></div>
+            <div class="g-lab__row"><dt>Laboratory</dt><dd>Guangdong Detection Center of Microbiology</dd></div>
+          </dl>
+          <p><a class="g-link g-link--arrow g-small" href="#sg-trust">View the report {% render 'gailc-icon', name: 'arrow-right' %}</a></p>
+        </div>
+      </div>
+    </div>
+    <p class="sg-demo__note">Quote the report exactly and say what was tested. 1.53 to 0.09 is 94%. Worded as an "independent lab test", never "certified". {% render 'gailc-todo', kind: 'PROOF NEEDED', text: 'English report 2024ZD01151R01 on file (A8)' %}</p>
+  </div>
+
+  <div class="sg-demo"><h3 class="sg-demo__title">Review cards</h3>
+    <div class="sg-demo__stage">
+      <div class="g-grid g-grid--3">
+        {% render 'gailc-review-card', quote: "I've been burned by many deodorizing sprays; this one deodorizes the best and its scent is light and pleasant. The urine smell from my dog's accidents really disappears after spraying, and the air at home is much fresher.", owner: 'Dog owner', date: '2026-11-11', platform: 'Tmall', variant: 'Reed, 2 refills + sprayer' %}
+        {% render 'gailc-review-card', quote: 'Strong deodorizing, great for spraying around the litter box. The odor disappears shortly after spraying, and the scent is light, not one of those overpowering ones.', owner: 'Cat owner', date: '2026-11-04', platform: 'Tmall', variant: 'Reed, 2 refills + sprayer' %}
+        {% render 'gailc-review-card', quote: "I feel the deodorizing doesn't last very long; needs frequent reapplication.", owner: 'GAILC buyer', date: '2026-08-14', platform: 'Tmall', variant: 'Refill mix, 5 bottles' %}
+      </div>
+    </div>
+    <p class="sg-demo__note">These three are real rows from the review master sheet (rows 824, 833 and 811). No names, no faces, no "Verified", and no stars: the sheet holds no star ratings, so the store shows none. Critical reviews are shown too.</p>
+  </div>
+
+  <div class="sg-demo"><h3 class="sg-demo__title">Comparison table: categories only</h3>
+    <div class="sg-demo__stage">
+      <div class="g-compare-wrap" tabindex="0" role="region" aria-label="How approaches to pet odor compare">
+        <table class="g-compare">
+          <thead><tr><th scope="col"><span class="g-sr">What it does</span></th><th scope="col" class="is-us">GAILC sprayer</th><th scope="col">Fragrance sprays</th><th scope="col">Vinegar and DIY mixes</th><th scope="col">Carpet machines</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Works on the protein residue behind the odor</th><td class="is-us">{% render 'gailc-icon', name: 'check', label: 'Yes' %}</td><td>{% render 'gailc-icon', name: 'minus', class: 'g-compare__no', label: 'No' %}<span class="g-compare__note">Adds scent on top</span></td><td>{% render 'gailc-icon', name: 'minus', class: 'g-compare__no', label: 'No' %}</td><td>{% render 'gailc-icon', name: 'minus', class: 'g-compare__no', label: 'No' %}<span class="g-compare__note">Lifts surface dirt</span></td></tr>
+            <tr><th scope="row">Ready in seconds, no setup</th><td class="is-us">{% render 'gailc-icon', name: 'check', label: 'Yes' %}</td><td>{% render 'gailc-icon', name: 'check', label: 'Yes' %}</td><td>{% render 'gailc-icon', name: 'minus', class: 'g-compare__no', label: 'No' %}<span class="g-compare__note">Mix it yourself</span></td><td>{% render 'gailc-icon', name: 'minus', class: 'g-compare__no', label: 'No' %}<span class="g-compare__note">Fill, run, empty</span></td></tr>
+            <tr><th scope="row">Refillable bottle system</th><td class="is-us">{% render 'gailc-icon', name: 'check', label: 'Yes' %}</td><td>{% render 'gailc-icon', name: 'minus', class: 'g-compare__no', label: 'No' %}<span class="g-compare__note">Usually single-use</span></td><td>{% render 'gailc-icon', name: 'check', label: 'Yes' %}</td><td>{% render 'gailc-icon', name: 'minus', class: 'g-compare__no', label: 'Not applicable' %}</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p class="sg-demo__note">Compare categories, never named brands, and only on rows that are true and checkable. Scrolls sideways on phones and can be reached by keyboard.</p>
+  </div>
+</section>
+
+<section class="sg-block" id="sg-story" aria-labelledby="sg-story-h">
+  <header class="sg-head"><p class="g-eyebrow">Components</p><h2 class="g-h2" id="sg-story-h">Explaining</h2>
+    <p class="g-lead g-prose">Media with captions, before and after, steps and answers. Warm, sunny homes. Dog pages show dogs, cat pages show cats.</p></header>
+
+  <div class="sg-demo"><h3 class="sg-demo__title">Media block</h3>
+    <div class="sg-demo__stage">
+      <div class="g-grid g-grid--3">
+        <figure class="g-media" style="--g-media-ratio: 1 / 1"><div class="g-media__frame"><img src="{{ img_sprayer }}" alt="White GAILC sprayer with a yellow refill bottle on a white shelf" width="752" height="732" loading="lazy"></div><figcaption class="g-media__cap">Product photo. Matches the real product exactly.</figcaption></figure>
+        <figure class="g-media" style="--g-media-ratio: 1 / 1"><div class="g-media__frame"><img src="{{ img_action }}" alt="A hand mists the floor beside a puppy pad with the GAILC sprayer" width="1100" height="1100" loading="lazy"><span class="g-media__flag g-badge g-badge--ink">Dramatization</span></div><figcaption class="g-media__cap">Any AI-generated person or scene carries the "Dramatization" flag.</figcaption></figure>
+        <figure class="g-media" style="--g-media-ratio: 1 / 1"><div class="g-media__frame"><img src="{{ img_sofa }}" alt="A woman and her dog relax on a sofa in a sunny living room" width="900" height="600" loading="lazy"><span class="g-media__flag g-badge g-badge--ink">Dramatization</span><span class="g-media__play" aria-hidden="true">{% render 'gailc-icon', name: 'play', class: 'g-icon--sm' %}</span></div><figcaption class="g-media__cap">GIF or video: muted, looped, with a visible pause control.</figcaption></figure>
+      </div>
+    </div>
+    <p class="sg-demo__note">English-only packaging in every image. No country-of-origin text in visuals. Alt text describes the picture.</p>
+  </div>
+
+  <div class="sg-demo"><h3 class="sg-demo__title">Before and after</h3>
+    <div class="sg-demo__stage">
+      <div class="g-grid g-grid--2">
+        <figure class="g-media">
+          <div class="g-ba-slider" data-g-ba>
+            <img src="{{ img_before }}" alt="Before: a woman finds a stain under the mat by the litter box" width="885" height="887" loading="lazy">
+            <div class="g-ba-slider__after"><img src="{{ img_after }}" alt="After: the same room, tidy, with friends on the sofa" width="885" height="887" loading="lazy"></div>
+            <span class="g-ba__tag g-badge g-badge--line">Before</span><span class="g-ba__tag g-ba__tag--after g-badge g-badge--yellow">After</span>
+            <label class="g-sr" for="sg-ba-range">Slide to compare before and after</label>
+            <input class="g-ba-slider__range" id="sg-ba-range" type="range" min="0" max="100" value="50" data-g-ba-range>
+            <span class="g-ba-slider__line" aria-hidden="true"></span><span class="g-ba-slider__knob" aria-hidden="true">{% render 'gailc-icon', name: 'arrows-h', class: 'g-icon--sm' %}</span>
+          </div>
+          <figcaption class="g-media__cap"><span class="g-badge g-badge--ink">Dramatization</span> Illustrative scene, not a customer photo.</figcaption>
+        </figure>
+        <figure class="g-media">
+          <div class="g-ba">
+            <div class="g-ba__pane"><img src="{{ img_before }}" alt="Before: a stain under the mat by the litter box" width="885" height="887" loading="lazy"><span class="g-ba__tag g-badge g-badge--line">Before</span></div>
+            <div class="g-ba__pane"><img src="{{ img_after }}" alt="After: the same room, tidy" width="885" height="887" loading="lazy"><span class="g-ba__tag g-badge g-badge--yellow">After</span></div>
+          </div>
+          <figcaption class="g-media__cap">Side by side for narrow columns. Real customer photos get the source label instead of the flag.</figcaption>
+        </figure>
+      </div>
+    </div>
+    <p class="sg-demo__note">Keep before and after honest: same place, same light, no retouching of the result. The slider works with touch, mouse and arrow keys.</p>
+  </div>
+
+  <div class="sg-demo"><h3 class="sg-demo__title">Steps: how to use</h3>
+    <div class="sg-demo__stage">
+      <ol class="g-steps g-steps--row" style="--g-step-count: 3">
+        <li class="g-step"><span class="g-step__num" aria-hidden="true"></span><div class="g-step__body"><p class="g-h3">Find the spot</p><p class="g-small g-muted">The floor by the puppy pad, the sofa throw, the bed cover.</p></div></li>
+        <li class="g-step"><span class="g-step__num" aria-hidden="true"></span><div class="g-step__body"><p class="g-h3">Mist the surface</p><p class="g-small g-muted">Hold the sprayer about 8 inches away and press. {% render 'gailc-todo', text: 'distance and amount from the label (A5)' %}</p></div></li>
+        <li class="g-step"><span class="g-step__num" aria-hidden="true"></span><div class="g-step__body"><p class="g-h3">Let it dry</p><p class="g-small g-muted">Mist surfaces, not pets. Keep pets away until the area is dry.</p></div></li>
+      </ol>
+    </div>
+    <p class="sg-demo__note">Three or four steps, each starting with a verb. The safety line is part of the component, not an afterthought.</p>
+  </div>
+
+  <div class="sg-demo"><h3 class="sg-demo__title">FAQ accordion</h3>
+    <div class="sg-demo__stage">
+      <div class="g-faq" style="max-width: 760px">
+        <details class="g-faq__item" open><summary class="g-faq__q">Where can I use it?<span class="g-faq__sign" aria-hidden="true"></span></summary><div class="g-faq__a"><p>On sealed floors, washable throws and pet bed covers. Test a hidden area first. Mist surfaces, not pets, and keep pets away until the area is dry.</p></div></details>
+        <details class="g-faq__item"><summary class="g-faq__q">How long does one refill last?<span class="g-faq__sign" aria-hidden="true"></span></summary><div class="g-faq__a"><p>{% render 'gailc-todo', text: 'sprays per 150 ml refill (A5)' %}</p></div></details>
+        <details class="g-faq__item"><summary class="g-faq__q">What if it does not work for me?<span class="g-faq__sign" aria-hidden="true"></span></summary><div class="g-faq__a"><p>Email support@gailcpet.com and we will make it right. {% render 'gailc-todo', text: 'guarantee terms (A10)' %}</p></div></details>
+      </div>
+    </div>
+    <p class="sg-demo__note">Native details and summary: works without JavaScript, with keyboard and screen readers. 64px rows for easy tapping.</p>
+  </div>
+</section>
+
+<section class="sg-block" id="sg-shop" aria-labelledby="sg-shop-h">
+  <header class="sg-head"><p class="g-eyebrow">Components</p><h2 class="g-h2" id="sg-shop-h">Shopping and forms</h2>
+    <p class="g-lead g-prose">Cards for collections and the home page, shop-by tiles, inputs and messages.</p></header>
+
+  <div class="sg-demo"><h3 class="sg-demo__title">Product cards</h3>
+    <div class="sg-demo__stage">
+      <div class="g-grid g-grid--4">
+        <article class="g-pcard"><div class="g-pcard__media g-pcard__media--fit"><img src="{{ img_kit }}" alt="GAILC sprayer with two yellow refill bottles" width="725" height="473" loading="lazy"><div class="g-pcard__flags"><span class="g-badge g-badge--line">For dogs</span></div></div><h3 class="g-pcard__title"><a href="#sg-shop">Dog Odor Sprayer</a></h3><p class="g-pcard__sub">Starter kit: sprayer + 2 refills</p>{% render 'gailc-price', price: 5400, class: 'g-price--sm' %}</article>
+        <article class="g-pcard"><div class="g-pcard__media g-pcard__media--fit"><img src="{{ img_refills }}" alt="Three yellow GAILC refill bottles" width="685" height="531" loading="lazy"><div class="g-pcard__flags"><span class="g-badge g-badge--cream">Refill</span></div></div><h3 class="g-pcard__title"><a href="#sg-shop">Reed refills</a></h3><p class="g-pcard__sub">3 × 150 ml</p>{% render 'gailc-price', price: 6000, compare_at_price: 7200, class: 'g-price--sm' %}</article>
+        <article class="g-pcard"><div class="g-pcard__media"><img src="{{ img_sprayer }}" alt="White GAILC sprayer" width="752" height="732" loading="lazy"><div class="g-pcard__flags"><span class="g-badge g-badge--muted">Sold out</span></div></div><h3 class="g-pcard__title"><a href="#sg-shop">Odor sprayer, single</a></h3><p class="g-pcard__sub">Sprayer only</p>{% render 'gailc-price', price: 3000, class: 'g-price--sm' %}</article>
+        <article class="g-pcard"><div class="g-pcard__media"><img src="{{ img_sprayer }}" alt="White GAILC sprayer" width="752" height="732" loading="lazy"></div><h3 class="g-pcard__title"><a href="#sg-shop">Product without a price</a></h3><p class="g-pcard__sub">Hidden from shoppers until priced</p>{% render 'gailc-price', price: 0, class: 'g-price--sm' %}</article>
+      </div>
+    </div>
+    <p class="sg-demo__note">The whole card is one link. Product photos sit on the cool studio backdrop. Sample numbers only.</p>
+  </div>
+
+  <div class="sg-demo"><h3 class="sg-demo__title">Shop-by tiles</h3>
+    <div class="sg-demo__stage">
+      <div class="g-grid g-grid--4">
+        <a class="g-tile" href="#sg-shop" style="background: var(--g-surface-accent)"><span class="g-tile__label">Shop dogs {% render 'gailc-icon', name: 'arrow-right', class: 'g-icon--sm' %}</span></a>
+        <a class="g-tile" href="#sg-shop"><span class="g-tile__label">Shop cats {% render 'gailc-icon', name: 'arrow-right', class: 'g-icon--sm' %}</span></a>
+        <a class="g-tile" href="#sg-shop" style="background: var(--g-surface-positive)"><span class="g-tile__label">Oral care {% render 'gailc-icon', name: 'arrow-right', class: 'g-icon--sm' %}</span></a>
+        <a class="g-tile" href="#sg-shop" style="background: var(--g-surface-studio)"><span class="g-tile__label">Home and odor care {% render 'gailc-icon', name: 'arrow-right', class: 'g-icon--sm' %}</span></a>
+      </div>
+    </div>
+    <p class="sg-demo__note">Flat colour fields or a photo. {% render 'gailc-todo', kind: 'IMAGE NEEDED', text: 'one dog-only and one cat-only lifestyle photo per tile' %}</p>
+  </div>
+
+  <div class="sg-demo"><h3 class="sg-demo__title">Forms and messages</h3>
+    <div class="sg-demo__stage">
+      <div class="g-grid g-grid--2">
+        <div class="g-stack g-stack--6">
+          <div class="g-field"><label class="g-field__label" for="sg-name">First name</label><input class="g-input" id="sg-name" type="text" autocomplete="given-name" placeholder="Your first name"></div>
+          <div class="g-field g-field--error"><label class="g-field__label" for="sg-email">Email</label><input class="g-input" id="sg-email" type="email" autocomplete="email" value="name@" aria-invalid="true" aria-describedby="sg-email-err"><p class="g-field__error" id="sg-email-err">{% render 'gailc-icon', name: 'alert' %} Enter a full email address, like name@example.com.</p></div>
+          <form class="g-inline-form" onsubmit="return false"><label class="g-sr" for="sg-news">Email address</label><input class="g-input" id="sg-news" type="email" autocomplete="email" placeholder="Email address"><button class="g-btn g-btn--primary" type="submit">Sign up</button></form>
+        </div>
+        <div class="g-stack">
+          <div class="g-alert g-alert--positive" role="status">{% render 'gailc-icon', name: 'check-circle' %}<p><b class="g-strong">Added to your cart.</b> Dog Odor Sprayer starter kit.</p></div>
+          <div class="g-alert g-alert--note">{% render 'gailc-icon', name: 'info' %}<p><b class="g-strong">Mist surfaces, not pets.</b> Keep pets away until the area is dry.</p></div>
+          <div class="g-alert g-alert--error" role="alert">{% render 'gailc-icon', name: 'alert' %}<p><b class="g-strong">We could not add that.</b> Only 2 left in stock. Lower the quantity and try again.</p></div>
+          <div class="g-row"><label class="g-row"><input class="g-check" type="checkbox" checked> <span class="g-small">Email me care tips</span></label><label class="g-row"><input class="g-check g-check--radio" type="radio" name="sg-r" checked> <span class="g-small">Dog</span></label><label class="g-row"><input class="g-check g-check--radio" type="radio" name="sg-r"> <span class="g-small">Cat</span></label></div>
+        </div>
+      </div>
+    </div>
+    <p class="sg-demo__note">Labels sit above fields and never disappear. Errors say what went wrong and how to fix it. Red appears only here.</p>
+  </div>
+</section>
+
+<section class="sg-block" id="sg-nav" aria-labelledby="sg-nav-h">
+  <header class="sg-head"><p class="g-eyebrow">Components</p><h2 class="g-h2" id="sg-nav-h">Navigation</h2>
+    <p class="g-lead g-prose">Announcement bar, header, menus and footer. Shop Dogs, Shop Cats, Shop by Need, Our Story, Help.</p></header>
+
+  <div class="sg-demo"><h3 class="sg-demo__title">Announcement bar and header (desktop)</h3>
+    <div class="sg-demo__stage sg-demo__stage--flush sg-demo__stage--desktop" tabindex="0" role="region" aria-label="Desktop header example">
+      <div class="g-announce">{% render 'gailc-icon', name: 'truck', class: 'g-icon--sm' %}<span>Free US shipping on every order {% render 'gailc-todo', text: 'true at checkout?' %}</span></div>
+      <div class="g-header">
+        <div class="g-container g-header__bar">
+          <div class="g-header__left"><button class="g-icon-btn" type="button" aria-label="Open menu">{% render 'gailc-icon', name: 'menu' %}</button></div>
+          <a class="g-header__logo" href="#sg-nav" aria-label="GAILC home"><img src="{{ 'gailc-lockup-compact.svg' | asset_url }}" alt="GAILC" width="176" height="30"></a>
+          <nav class="g-header__nav" aria-label="Main (demo)">
+            <a class="g-nav__link" href="#sg-nav">Shop Dogs</a>
+            <a class="g-nav__link" href="#sg-nav">Shop Cats</a>
+            <button class="g-nav__link" type="button" aria-expanded="true">Shop by Need {% render 'gailc-icon', name: 'chevron-down' %}</button>
+            <a class="g-nav__link" href="#sg-nav">Our Story</a>
+            <a class="g-nav__link" href="#sg-nav">Help</a>
+          </nav>
+          <div class="g-header__tools">
+            <button class="g-icon-btn" type="button" aria-label="Search">{% render 'gailc-icon', name: 'search' %}</button>
+            <a class="g-icon-btn" href="#sg-nav" aria-label="Account">{% render 'gailc-icon', name: 'account' %}</a>
+            <a class="g-icon-btn" href="#sg-nav" aria-label="Cart, 2 items">{% render 'gailc-icon', name: 'cart' %}<span class="g-cart-count" aria-hidden="true">2</span></a>
+          </div>
+        </div>
+      </div>
+      <div class="g-mega">
+        <div class="g-container g-mega__grid">
+          <div><p class="g-label">Shop by need</p>
+            <ul class="g-mega__list">
+              <li><a href="#sg-nav">{% render 'gailc-icon', name: 'smile' %} Oral care</a></li>
+              <li><a href="#sg-nav">{% render 'gailc-icon', name: 'spray' %} Home and odor care</a></li>
+              <li><a href="#sg-nav">{% render 'gailc-icon', name: 'bath' %} Grooming and coat</a></li>
+              <li><a href="#sg-nav">{% render 'gailc-icon', name: 'cat' %} Litter</a></li>
+              <li><a href="#sg-nav">{% render 'gailc-icon', name: 'bone' %} Treats and nutrition</a></li>
+            </ul>
+          </div>
+          <div><p class="g-label">Shop by pet</p>
+            <ul class="g-mega__list">
+              <li><a href="#sg-nav">{% render 'gailc-icon', name: 'dog' %} Everything for dogs</a></li>
+              <li><a href="#sg-nav">{% render 'gailc-icon', name: 'cat' %} Everything for cats</a></li>
+              <li><a href="#sg-nav">{% render 'gailc-icon', name: 'refill' %} Refills</a></li>
+            </ul>
+          </div>
+          <a class="g-tile" href="#sg-nav" style="min-height: 220px"><img src="{{ img_kit }}" alt="" width="725" height="473" loading="lazy"><span class="g-tile__label">Dog Odor Sprayer {% render 'gailc-icon', name: 'arrow-right', class: 'g-icon--sm' %}</span></a>
+        </div>
+      </div>
+    </div>
+    <p class="sg-demo__note">Logo left, five links, three tools. The mega menu opens on click and closes with Escape. Cart count sits on yellow with ink numerals.</p>
+  </div>
+
+  <div class="sg-demo"><h3 class="sg-demo__title">Header and menu (mobile)</h3>
+    <div class="sg-demo__stage">
+      <div class="g-grid g-grid--2">
+        <div class="sg-phone">
+          <div class="g-announce">Free US shipping on every order</div>
+          <div class="g-header" style="container-type: normal">
+            <div class="g-header__bar sg-mobilebar" style="padding-inline: var(--g-space-2)">
+              <div class="g-header__left" style="display:flex"><button class="g-icon-btn" type="button" aria-label="Open menu">{% render 'gailc-icon', name: 'menu' %}</button></div>
+              <a class="g-header__logo" href="#sg-nav" aria-label="GAILC home" style="justify-self:center;order:0"><img src="{{ 'gailc-lockup-compact.svg' | asset_url }}" alt="GAILC" width="148" height="25" style="width:148px"></a>
+              <div class="g-header__tools"><a class="g-icon-btn" href="#sg-nav" aria-label="Cart, 2 items">{% render 'gailc-icon', name: 'cart' %}<span class="g-cart-count" aria-hidden="true">2</span></a></div>
+            </div>
+          </div>
+          <div class="sg-phone__page"><p class="g-small g-muted">Menu left, logo centred, cart right. 44px touch targets.</p></div>
+        </div>
+        <div class="g-drawer">
+          <div class="g-drawer__head"><img src="{{ 'gailc-symbol.svg' | asset_url }}" alt="GAILC" width="66" height="32"><button class="g-icon-btn" type="button" aria-label="Close menu">{% render 'gailc-icon', name: 'close' %}</button></div>
+          <div class="g-drawer__body">
+            <a class="g-drawer__link" href="#sg-nav">Shop Dogs {% render 'gailc-icon', name: 'chevron-right', class: 'g-icon--sm' %}</a>
+            <a class="g-drawer__link" href="#sg-nav">Shop Cats {% render 'gailc-icon', name: 'chevron-right', class: 'g-icon--sm' %}</a>
+            <details class="g-drawer__group" open><summary>Shop by Need {% render 'gailc-icon', name: 'chevron-down', class: 'g-icon--sm' %}</summary>
+              <div class="g-drawer__sub"><a href="#sg-nav">{% render 'gailc-icon', name: 'smile', class: 'g-icon--sm' %} Oral care</a><a href="#sg-nav">{% render 'gailc-icon', name: 'spray', class: 'g-icon--sm' %} Home and odor care</a><a href="#sg-nav">{% render 'gailc-icon', name: 'bath', class: 'g-icon--sm' %} Grooming and coat</a><a href="#sg-nav">{% render 'gailc-icon', name: 'cat', class: 'g-icon--sm' %} Litter</a><a href="#sg-nav">{% render 'gailc-icon', name: 'bone', class: 'g-icon--sm' %} Treats and nutrition</a></div>
+            </details>
+            <a class="g-drawer__link" href="#sg-nav">Our Story {% render 'gailc-icon', name: 'chevron-right', class: 'g-icon--sm' %}</a>
+            <a class="g-drawer__link" href="#sg-nav">Help {% render 'gailc-icon', name: 'chevron-right', class: 'g-icon--sm' %}</a>
+          </div>
+          <div class="g-drawer__foot"><a class="g-btn g-btn--ink g-btn--block" href="#sg-nav">{% render 'gailc-icon', name: 'account', class: 'g-icon--sm' %} Log in</a><p class="g-small g-muted">support@gailcpet.com</p></div>
+        </div>
+      </div>
+    </div>
+    <p class="sg-demo__note">The drawer traps focus while open, closes with Escape and returns focus to the menu button.</p>
+  </div>
+
+  <div class="sg-demo"><h3 class="sg-demo__title">Footer</h3>
+    <div class="sg-demo__stage sg-demo__stage--flush">
+      <div class="g-footer g-on-dark">
+        <div class="g-container">
+          <div class="g-footer__grid">
+            <div class="g-footer__brand g-stack g-stack--6">
+              <img src="{{ 'gailc-lockup-horizontal-white.svg' | asset_url }}" alt="GAILC, probiotic products for pets" width="220" height="44" loading="lazy">
+              <p>The baby-grade standard for pets.</p>
+              <form class="g-inline-form" onsubmit="return false"><label class="g-sr" for="sg-foot-news">Email address</label><input class="g-input" id="sg-foot-news" type="email" autocomplete="email" placeholder="Email address"><button class="g-btn g-btn--primary" type="submit">Sign up</button></form>
+              <p class="g-legal">New products and care tips. No made-up discounts.</p>
+            </div>
+            <div><p class="g-footer__title">Shop</p><ul class="g-footer__links"><li><a href="#sg-nav">Shop dogs</a></li><li><a href="#sg-nav">Shop cats</a></li><li><a href="#sg-nav">Shop by need</a></li><li><a href="#sg-nav">Refills</a></li></ul></div>
+            <div><p class="g-footer__title">GAILC</p><ul class="g-footer__links"><li><a href="#sg-nav">Our story</a></li><li><a href="#sg-nav">Customer reviews</a></li><li><a href="#sg-nav">Lab tests</a></li></ul></div>
+            <div><p class="g-footer__title">Help</p><ul class="g-footer__links"><li><a href="#sg-nav">Care and order help</a></li><li><a href="#sg-nav">Shipping and returns</a></li><li><a href="#sg-nav">Contact</a></li><li><a href="#sg-nav">support@gailcpet.com</a></li></ul></div>
+          </div>
+          <div class="g-footer__base">
+            <p>Copyright © {{ 'now' | date: '%Y' }} GAILC. All rights reserved. <a class="g-link" href="#sg-nav">Privacy</a> · <a class="g-link" href="#sg-nav">Terms</a> · <a class="g-link" href="#sg-nav">Your privacy choices</a></p>
+            <ul class="g-footer__pay" aria-label="Payment methods accepted">
+              {%- for type in shop.enabled_payment_types -%}<li>{{ type | payment_type_svg_tag: class: 'g-pay' }}</li>{%- endfor -%}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="sg-demo__note">Ink ground, reversed lockup. Payment icons come from the store's real enabled methods. Social links appear once the accounts exist. {% render 'gailc-todo', text: 'social account URLs' %}</p>
+  </div>
+</section>
+
+<section class="sg-block" id="sg-voice" aria-labelledby="sg-voice-h">
+  <header class="sg-head"><p class="g-eyebrow">Rules</p><h2 class="g-h2" id="sg-voice-h">Voice, claims and imagery</h2>
+    <p class="g-lead g-prose">Calm, precise, caring. Short sentences in plain US English. Specific beats clever. Odor language is about smell and residue.</p></header>
+  <div class="g-grid g-grid--2">
+    <div class="g-card g-card--line g-stack">
+      <p class="g-badge g-badge--mint" style="align-self:flex-start">Say</p>
+      <ul class="g-ticks">
+        <li class="g-tick">{% render 'gailc-icon', name: 'check' %}<span>"Breaks down protein residue that causes odor."</span></li>
+        <li class="g-tick">{% render 'gailc-icon', name: 'check' %}<span>"Neutralizes odor at the source."</span></li>
+        <li class="g-tick">{% render 'gailc-icon', name: 'check' %}<span>"Reduced ammonia by 94% in a 24-hour lab gas test (Report 2024ZD01151R01)."</span></li>
+        <li class="g-tick">{% render 'gailc-icon', name: 'check' %}<span>"Mist surfaces, not pets. Keep pets away until the area is dry."</span></li>
+        <li class="g-tick">{% render 'gailc-icon', name: 'check' %}<span>"Helps freshen breath." "Supports a clean-mouth routine."</span></li>
+        <li class="g-tick">{% render 'gailc-icon', name: 'check' %}<span>"Translated review from a GAILC buyer on Tmall, China."</span></li>
+      </ul>
+    </div>
+    <div class="g-card g-card--line g-stack">
+      <p class="g-badge g-badge--ink" style="align-self:flex-start">Never</p>
+      <ul class="g-stack g-stack--3 g-small">
+        <li><b class="g-strong">Claims about microbes or pests.</b> GAILC talks about smell and residue only.</li>
+        <li><b class="g-strong">Safety promises for pets or children.</b> Use the "mist surfaces, not pets" line.</li>
+        <li><b class="g-strong">Health or disease claims.</b> Add: "Not intended to diagnose, treat, cure or prevent any disease. Ask your veterinarian about health concerns."</li>
+        <li><b class="g-strong">Invented proof.</b> No made-up reviews, names, ratings, experts, seals or statistics.</li>
+        <li><b class="g-strong">Named competitors.</b> Compare categories on true, checkable points.</li>
+        <li><b class="g-strong">False urgency.</b> No countdowns, no stock counters, no "was" price that was never charged.</li>
+        <li><b class="g-strong">Exclamation marks, fear or "miracle" talk.</b></li>
+      </ul>
+    </div>
+  </div>
+  <div class="g-grid g-grid--3 sg-rules">
+    <div class="g-card g-card--line g-stack g-stack--2"><span class="g-icon-disc">{% render 'gailc-icon', name: 'sun' %}</span><p class="g-strong">Warm, sunny homes</p><p class="g-small g-muted">Cream, wood and natural light. Real product photos that match the product exactly.</p></div>
+    <div class="g-card g-card--line g-stack g-stack--2"><span class="g-icon-disc">{% render 'gailc-icon', name: 'paw' %}</span><p class="g-strong">One pet per page</p><p class="g-small g-muted">Dog pages show dogs only. Cat pages show cats only. Mascots stay on snacks, pads and promos.</p></div>
+    <div class="g-card g-card--line g-stack g-stack--2"><span class="g-icon-disc">{% render 'gailc-icon', name: 'eye' %}</span><p class="g-strong">Honest pictures</p><p class="g-small g-muted">English-only packaging. Any AI-generated person, vet or scene is labelled "Dramatization".</p></div>
+  </div>
+</section>

@@ -1,0 +1,1080 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GAILC style guide (local render)</title>
+<style>html{font-size:62.5%}body{margin:0;font-family:Arial,sans-serif;font-size:1.6rem;color:#0E050B}h1,h2,h3{font-family:Arial;font-size:3rem;margin:0 0 1rem}a{color:blue}</style></head><body><main id="MainContent"><link rel="stylesheet" href="../../theme/assets/gailc-tokens.css">
+<link rel="stylesheet" href="../../theme/assets/gailc-components.css">
+<link rel="stylesheet" href="../../theme/assets/gailc-style-guide.css">
+<script src="../../theme/assets/gailc-components.js" defer></script>
+
+<div class="g-scope g-surface-page sg" id="gailc-style-guide">
+  <a class="g-btn g-btn--ink g-btn--sm g-skip" href="#sg-main">Skip to the guide</a>
+  <header class="sg-cover g-surface-accent">
+    <div class="g-container sg-cover__in">
+      <img class="sg-cover__logo" src="../../theme/assets/gailc-lockup-horizontal.svg" alt="GAILC, probiotic products for pets" width="321" height="64">
+      <div class="g-stack g-stack--6">
+        <p class="g-eyebrow">Brand system v2 · living style guide</p>
+        <h1 class="g-display">One brand. Every page.</h1>
+        <p class="g-lead sg-cover__lead">Tokens, logo, type and every component of the GAILC store, rendered live from the theme. If it is not on this page, it does not ship.</p>
+        <ul class="g-row" aria-label="Status">
+          <li class="g-badge g-badge--ink">Preview theme only</li>
+          <li class="g-badge g-badge--line">Updated 2026-12-11</li>
+          <li class="g-badge g-badge--line">WCAG 2.2 AA</li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <div class="g-container sg-layout">
+    <nav class="sg-toc" aria-label="Style guide sections">
+      <p class="g-label">On this page</p>
+      <ol>
+        <li><a href="#sg-principles">Principles</a></li>
+        <li><a href="#sg-logo">Logo</a></li>
+        <li><a href="#sg-color">Colour</a></li>
+        <li><a href="#sg-type">Typography</a></li>
+        <li><a href="#sg-space">Spacing, shape, motion</a></li>
+        <li><a href="#sg-icons">Icons</a></li>
+        <li><a href="#sg-actions">Buttons and badges</a></li>
+        <li><a href="#sg-buy">Buying</a></li>
+        <li><a href="#sg-trust">Trust and proof</a></li>
+        <li><a href="#sg-story">Explaining</a></li>
+        <li><a href="#sg-shop">Shopping and forms</a></li>
+        <li><a href="#sg-nav">Navigation</a></li>
+        <li><a href="#sg-voice">Voice and claims</a></li>
+      </ol>
+    </nav>
+
+    <div class="sg-main" id="sg-main">
+      <section class="sg-block" id="sg-principles" aria-labelledby="sg-principles-h">
+        <header class="sg-head"><p class="g-eyebrow">Start here</p><h2 class="g-h2" id="sg-principles-h">Principles</h2>
+          <p class="g-lead g-prose">Rule zero: we do not redesign GAILC. We apply it. The US mission is one line: the baby-grade standard for pets.</p></header>
+        <div class="g-grid g-grid--4">
+          <div class="g-card g-card--line g-stack g-stack--2"><span class="g-icon-disc g-icon-disc--accent"><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/><circle cx="12" cy="8" r="6"/></svg>
+</span><p class="g-strong">Baby-grade standard</p><p class="g-small g-muted">Care products held to the bar parents expect. Clean, calm, exact.</p></div>
+          <div class="g-card g-card--line g-stack g-stack--2"><span class="g-icon-disc g-icon-disc--accent"><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"/><path d="M6.453 15h11.094"/><path d="M8.5 2h7"/></svg>
+</span><p class="g-strong">Probiotic science</p><p class="g-small g-muted">Scientific without being clinical. Every number has a report behind it.</p></div>
+          <div class="g-card g-card--line g-stack g-stack--2"><span class="g-icon-disc g-icon-disc--accent"><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/></svg>
+</span><p class="g-strong">Design as care</p><p class="g-small g-muted">White space, one yellow highlight, nothing shouting. Premium is quiet.</p></div>
+          <div class="g-card g-card--line g-stack g-stack--2"><span class="g-icon-disc g-icon-disc--accent"><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+</span><p class="g-strong">Living together</p><p class="g-small g-muted">Pets and people share a home. Show that home: warm, sunny, real.</p></div>
+        </div>
+        <div class="sg-premium g-on-dark">
+          <p class="g-eyebrow">What makes it feel premium</p>
+          <ul class="g-grid g-grid--3">
+            <li><p class="g-strong">One bold face, used large</p><p class="g-small">Black display type with tight leading, in sentence case. Confident, not loud.</p></li>
+            <li><p class="g-strong">Flat colour, generous space</p><p class="g-small">Solid yellow, ink and cream fields. No gradients, no glass, no clutter.</p></li>
+            <li><p class="g-strong">Proof with a paper trail</p><p class="g-small">Sources, dates and report numbers in view. Honesty is the luxury signal.</p></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="sg-block" id="sg-logo" aria-labelledby="sg-logo-h">
+  <header class="sg-head">
+    <p class="g-eyebrow">Identity</p>
+    <h2 class="g-h2" id="sg-logo-h">Logo</h2>
+    <p class="g-lead g-prose">The symbol <span class="g-sr">plus, circle, square</span><span aria-hidden="true">+ ● ■</span> is a sideways smiling face. The wordmark is never typed: always use the files. Ink on light, white on ink. The logo itself is never yellow.</p>
+  </header>
+
+  <h3 class="g-h3 sg-sub">Lockups</h3>
+  <ul class="sg-logos">
+    <li class="sg-logo sg-logo--wide">
+      <div class="sg-logo__stage"><img src="../../theme/assets/gailc-lockup-horizontal.svg" alt="GAILC horizontal lockup with descriptor" width="321" height="64" loading="lazy"></div>
+      <p class="g-strong">Horizontal lockup (master)</p><p class="g-small g-muted">Symbol, dashed divider, wordmark, descriptor. Use at 200px wide or more.</p><p class="sg-code">gailc-lockup-horizontal.svg</p>
+    </li>
+    <li class="sg-logo sg-logo--wide">
+      <div class="sg-logo__stage g-on-dark"><img src="../../theme/assets/gailc-lockup-horizontal-white.svg" alt="GAILC horizontal lockup, white on ink" width="321" height="64" loading="lazy"></div>
+      <p class="g-strong">Reversed</p><p class="g-small g-muted">White on ink. Footer and dark sections.</p><p class="sg-code">gailc-lockup-horizontal-white.svg</p>
+    </li>
+    <li class="sg-logo">
+      <div class="sg-logo__stage"><img src="../../theme/assets/gailc-lockup-compact.svg" alt="GAILC compact lockup" width="235" height="40" loading="lazy"></div>
+      <p class="g-strong">Compact lockup </p><p class="g-small g-muted">Master lockup without the descriptor. Header and checkout, 120px to 200px wide.</p><p class="sg-code">gailc-lockup-compact.svg</p>
+    </li>
+    <li class="sg-logo">
+      <div class="sg-logo__stage"><img src="../../theme/assets/gailc-lockup-stacked.svg" alt="GAILC stacked lockup" width="119" height="95" loading="lazy"></div>
+      <p class="g-strong">Stacked lockup </p><p class="g-small g-muted">Symbol over wordmark, one unit apart. Square spaces and packaging inserts.</p><p class="sg-code">gailc-lockup-stacked.svg</p>
+    </li>
+    <li class="sg-logo">
+      <div class="sg-logo__stage"><img src="../../theme/assets/gailc-symbol.svg" alt="GAILC symbol" width="132" height="64" loading="lazy"></div>
+      <p class="g-strong">Symbol</p><p class="g-small g-muted">On its own once the brand is established on the page. 24px wide or more.</p><p class="sg-code">gailc-symbol.svg</p>
+    </li>
+    <li class="sg-logo">
+      <div class="sg-logo__stage"><img src="../../theme/assets/gailc-wordmark.svg" alt="GAILC wordmark" width="170" height="55" loading="lazy"></div>
+      <p class="g-strong">Wordmark</p><p class="g-small g-muted">On its own where the symbol already appears. 60px wide or more.</p><p class="sg-code">gailc-wordmark.svg</p>
+    </li>
+    <li class="sg-logo">
+      <div class="sg-logo__stage g-surface-accent"><img src="../../theme/assets/gailc-lockup-compact.svg" alt="GAILC compact lockup on yellow" width="235" height="40" loading="lazy"></div>
+      <p class="g-strong">On yellow</p><p class="g-small g-muted">Ink logo on a yellow field is approved. A yellow logo is not.</p>
+    </li>
+    <li class="sg-logo">
+      <div class="sg-logo__stage sg-logo__stage--fav">
+        <img src="../../theme/assets/gailc-apple-touch-icon.png" alt="GAILC app icon, 180 pixels" width="72" height="72" loading="lazy">
+        <img src="../../theme/assets/gailc-favicon-32.png" alt="GAILC favicon, 32 pixels" width="32" height="32" loading="lazy">
+        <img src="../../theme/assets/gailc-favicon-32.png" alt="GAILC favicon, 16 pixels" width="16" height="16" loading="lazy">
+      </div>
+      <p class="g-strong">Favicon and app icon</p><p class="g-small g-muted">Small-size symbol (heavier strokes, drawn by the brand for tags) on yellow. 16, 32, 180, 192 and 512px.</p>
+    </li>
+  </ul>
+
+  <h3 class="g-h3 sg-sub">Clear space and minimum size</h3>
+  <div class="g-grid g-grid--2 sg-rules">
+    <div class="g-card g-card--line">
+      <div class="sg-clear" aria-hidden="true">
+        <div class="sg-clear__zone"><img src="../../theme/assets/gailc-lockup-compact.svg" alt="" width="235" height="40" loading="lazy"></div>
+        <span class="sg-clear__unit sg-clear__unit--t"></span><span class="sg-clear__unit sg-clear__unit--l"></span>
+      </div>
+      <p class="g-strong">Clear space = the height of the ●</p>
+      <p class="g-small g-muted">Keep at least one ● of empty space on every side. Nothing enters it: no text, no edges, no other logos.</p>
+    </div>
+    <div class="g-card g-card--line">
+      <div class="sg-mins">
+        <div><img src="../../theme/assets/gailc-lockup-compact.svg" alt="" width="120" height="20" loading="lazy"><p class="sg-code">120px</p><p class="g-small g-muted">Lockup</p></div>
+        <div><img src="../../theme/assets/gailc-wordmark.svg" alt="" width="60" height="19" loading="lazy"><p class="sg-code">60px</p><p class="g-small g-muted">Wordmark</p></div>
+        <div><img src="../../theme/assets/gailc-symbol.svg" alt="" width="24" height="12" loading="lazy"><p class="sg-code">24px</p><p class="g-small g-muted">Symbol</p></div>
+        <div><img src="../../theme/assets/gailc-symbol-small.svg" alt="" width="16" height="5" loading="lazy"><p class="sg-code">16px</p><p class="g-small g-muted">Small symbol</p></div>
+      </div>
+      <p class="g-strong">Minimum widths</p>
+      <p class="g-small g-muted">Below 24px switch to the small-size symbol, which has heavier strokes. Never go below 16px.</p>
+    </div>
+  </div>
+
+  <h3 class="g-h3 sg-sub">Do not</h3>
+  <ul class="sg-donts">
+    <li><div class="sg-dont"><img style="transform:scaleX(1.5)" src="../../theme/assets/gailc-symbol.svg" alt="" width="99" height="48" loading="lazy"></div><p class="g-small"><b class="g-strong">Stretch or squash.</b> Scale in proportion only.</p></li>
+    <li><div class="sg-dont"><img style="filter:invert(18%) sepia(98%) saturate(4200%) hue-rotate(352deg)" src="../../theme/assets/gailc-symbol.svg" alt="" width="99" height="48" loading="lazy"></div><p class="g-small"><b class="g-strong">Recolour.</b> Ink or white only. Never yellow, gold or a gradient.</p></li>
+    <li><div class="sg-dont"><img style="filter:drop-shadow(4px 6px 3px rgba(14,5,11,.45))" src="../../theme/assets/gailc-symbol.svg" alt="" width="99" height="48" loading="lazy"></div><p class="g-small"><b class="g-strong">Add effects.</b> No shadows, glows, outlines or bevels.</p></li>
+    <li><div class="sg-dont sg-dont--busy"><img src="../../theme/assets/gailc-symbol-white.svg" alt="" width="99" height="48" loading="lazy"></div><p class="g-small"><b class="g-strong">Place on busy photos.</b> Use a clean area or a solid field.</p></li>
+    <li><div class="sg-dont"><img style="transform:rotate(-14deg)" src="../../theme/assets/gailc-symbol.svg" alt="" width="99" height="48" loading="lazy"></div><p class="g-small"><b class="g-strong">Rotate or rearrange.</b> The face always reads + ● ■.</p></li>
+    <li><div class="sg-dont"><span class="sg-dont__typed">GAILC</span></div><p class="g-small"><b class="g-strong">Type the wordmark.</b> Use the logo file. In sentences write "GAILC" in plain text.</p></li>
+  </ul>
+
+  <h3 class="g-h3 sg-sub">Files</h3>
+  <div class="sg-tablewrap" tabindex="0" role="region" aria-label="Logo files">
+    <table class="sg-table">
+      <thead><tr><th scope="col">Deliverable</th><th scope="col">Where</th><th scope="col">Notes</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Optimised SVG, 12 files</th><td class="sg-code">brand/logo/svg/</td><td>Symbol, small symbol, wordmark, horizontal, compact, stacked. Ink and white.</td></tr>
+        <tr><th scope="row">PNG @1x and @2x, 24 files</th><td class="sg-code">brand/logo/png/</td><td>Transparent. For email, marketplaces and documents.</td></tr>
+        <tr><th scope="row">Favicon set</th><td class="sg-code">brand/logo/favicon/</td><td>favicon.ico (16, 32, 48), favicon.svg, 32px PNG, apple-touch-icon 180, icons 192 and 512, web manifest.</td></tr>
+        <tr><th scope="row">Social share image</th><td class="sg-code">brand/logo/social/</td><td>1200 × 630 PNG, on-yellow lockup with the US brand line.</td></tr>
+        <tr><th scope="row">Checkout logo</th><td class="sg-code">brand/logo/checkout/</td><td>800px transparent PNG, ink and white.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="sg-og"><img src="../../theme/assets/gailc-og-1200x630.png" alt="GAILC social share image: lockup on yellow with the line The baby-grade standard for pets" width="1200" height="630" loading="lazy"><p class="g-small g-muted">Social share image, 1200 × 630.</p></div>
+</section>
+
+      <section class="sg-block" id="sg-color" aria-labelledby="sg-color-h">
+<header class="sg-head"><p class="g-eyebrow">Foundations</p><h2 class="g-h2" id="sg-color-h">Colour</h2><p class="g-lead g-prose">White first, ink for words, yellow for the one thing that matters on each screen. Roughly 70% white, 15% ink, 10% yellow. Everything else is an accent.</p></header>
+<div class="sg-ratio" role="img" aria-label="Colour proportion: 70 percent white, 15 percent ink, 10 percent yellow, 5 percent accents"><span style="flex:70;background:var(--g-color-white)"><b>70%</b> white</span><span class="g-on-dark" style="flex:15"><b style="color:var(--g-text-on-dark)">15%</b></span><span style="flex:10;background:var(--g-color-yellow)"><b>10%</b></span><span style="flex:5;background:var(--g-color-cream)"></span></div>
+<h3 class="g-h3 sg-sub">Brand palette</h3><p class="g-small g-muted sg-subintro">The nine brand colours. Hex values are copied from the brand kit.</p>
+<ul class="sg-swatches">
+<li class="sg-swatch"><div class="sg-swatch__chip" style="background:var(--g-color-yellow);color:var(--g-color-ink)"><span class="sg-swatch__aa">Aa</span><span class="sg-swatch__ratio">ink text 13.3:1</span></div><div class="sg-swatch__meta"><p class="g-strong">yellow</p><p class="sg-code">#FFCC00</p><p class="sg-code">--g-color-yellow</p><p class="g-small g-muted">The brand colour. CTAs, highlights, tags. Text on it is always ink, never white.</p></div></li>
+<li class="sg-swatch"><div class="sg-swatch__chip" style="background:var(--g-color-ink);color:var(--g-color-white)"><span class="sg-swatch__aa">Aa</span><span class="sg-swatch__ratio">white text 20.1:1</span></div><div class="sg-swatch__meta"><p class="g-strong">ink</p><p class="sg-code">#0E050B</p><p class="sg-code">--g-color-ink</p><p class="g-small g-muted">Logo, headings, dark sections.</p></div></li>
+<li class="sg-swatch"><div class="sg-swatch__chip sg-swatch__chip--edge" style="background:var(--g-color-white);color:var(--g-color-ink)"><span class="sg-swatch__aa">Aa</span><span class="sg-swatch__ratio">ink text 20.1:1</span></div><div class="sg-swatch__meta"><p class="g-strong">white</p><p class="sg-code">#FFFFFF</p><p class="sg-code">--g-color-white</p><p class="g-small g-muted">White-first layouts, cards.</p></div></li>
+<li class="sg-swatch"><div class="sg-swatch__chip" style="background:var(--g-color-amber);color:var(--g-color-ink)"><span class="sg-swatch__aa">Aa</span><span class="sg-swatch__ratio">ink text 8.6:1</span></div><div class="sg-swatch__meta"><p class="g-strong">amber</p><p class="sg-code">#D99F28</p><p class="sg-code">--g-color-amber</p><p class="g-small g-muted">Hover on yellow, accent, badges. Large fills; ink text on it.</p></div></li>
+<li class="sg-swatch"><div class="sg-swatch__chip" style="background:var(--g-color-cream);color:var(--g-color-ink)"><span class="sg-swatch__aa">Aa</span><span class="sg-swatch__ratio">ink text 16.1:1</span></div><div class="sg-swatch__meta"><p class="g-strong">cream</p><p class="sg-code">#F0E7BA</p><p class="sg-code">--g-color-cream</p><p class="g-small g-muted">Soft section backgrounds, refill and subscription messaging.</p></div></li>
+<li class="sg-swatch"><div class="sg-swatch__chip" style="background:var(--g-color-champagne);color:var(--g-color-ink)"><span class="sg-swatch__aa">Aa</span><span class="sg-swatch__ratio">ink text 9.9:1</span></div><div class="sg-swatch__meta"><p class="g-strong">champagne</p><p class="sg-code">#C8B48C</p><p class="sg-code">--g-color-champagne</p><p class="g-small g-muted">Premium details and dividers. Never a UI state colour, never text.</p></div></li>
+<li class="sg-swatch"><div class="sg-swatch__chip" style="background:var(--g-color-red);color:var(--g-color-white)"><span class="sg-swatch__aa">Aa</span><span class="sg-swatch__ratio">white text 5.7:1</span></div><div class="sg-swatch__meta"><p class="g-strong">red</p><p class="sg-code">#C82020</p><p class="sg-code">--g-color-red</p><p class="g-small g-muted">Errors and alerts only. Never decoration.</p></div></li>
+<li class="sg-swatch"><div class="sg-swatch__chip" style="background:var(--g-color-navy);color:var(--g-color-white)"><span class="sg-swatch__aa">Aa</span><span class="sg-swatch__ratio">white text 13.3:1</span></div><div class="sg-swatch__meta"><p class="g-strong">navy</p><p class="sg-code">#142873</p><p class="sg-code">--g-color-navy</p><p class="g-small g-muted">Science and lab blocks. One cool accent per layout.</p></div></li>
+<li class="sg-swatch"><div class="sg-swatch__chip" style="background:var(--g-color-mint);color:var(--g-color-ink)"><span class="sg-swatch__aa">Aa</span><span class="sg-swatch__ratio">ink text 11.8:1</span></div><div class="sg-swatch__meta"><p class="g-strong">mint</p><p class="sg-code">#A2D2A8</p><p class="sg-code">--g-color-mint</p><p class="g-small g-muted">Positive states, how-it-works accents. Ink text on it.</p></div></li>
+</ul>
+<h3 class="g-h3 sg-sub">Neutrals and surfaces</h3><p class="g-small g-muted sg-subintro">Text greys, hairlines and backgrounds from the kit.</p>
+<ul class="sg-swatches">
+<li class="sg-swatch"><div class="sg-swatch__chip" style="background:var(--g-color-ink-strong);color:var(--g-color-white)"><span class="sg-swatch__aa">Aa</span><span class="sg-swatch__ratio">white text 12.6:1</span></div><div class="sg-swatch__meta"><p class="g-strong">ink-strong</p><p class="sg-code">#333333</p><p class="sg-code">--g-color-ink-strong</p><p class="g-small g-muted">Long-form body copy.</p></div></li>
+<li class="sg-swatch"><div class="sg-swatch__chip" style="background:var(--g-color-ink-muted);color:var(--g-color-white)"><span class="sg-swatch__aa">Aa</span><span class="sg-swatch__ratio">white text 9.5:1</span></div><div class="sg-swatch__meta"><p class="g-strong">ink-muted</p><p class="sg-code">#4A4448</p><p class="sg-code">--g-color-ink-muted</p><p class="g-small g-muted">Secondary text, captions.</p></div></li>
+<li class="sg-swatch"><div class="sg-swatch__chip" style="background:var(--g-color-ink-subtle);color:var(--g-color-ink)"><span class="sg-swatch__aa">Aa</span><span class="sg-swatch__ratio">ink text 5.3:1</span></div><div class="sg-swatch__meta"><p class="g-strong">ink-subtle</p><p class="sg-code">#868285</p><p class="sg-code">--g-color-ink-subtle</p><p class="g-small g-muted">Input borders, large (18px+) helper text only.</p></div></li>
+<li class="sg-swatch"><div class="sg-swatch__chip" style="background:var(--g-color-line);color:var(--g-color-ink)"><span class="sg-swatch__aa">Aa</span><span class="sg-swatch__ratio">ink text 14.3:1</span></div><div class="sg-swatch__meta"><p class="g-strong">line</p><p class="sg-code">#D9D9DE</p><p class="sg-code">--g-color-line</p><p class="g-small g-muted">Decorative hairlines and dividers.</p></div></li>
+<li class="sg-swatch"><div class="sg-swatch__chip sg-swatch__chip--edge" style="background:var(--g-color-mist);color:var(--g-color-ink)"><span class="sg-swatch__aa">Aa</span><span class="sg-swatch__ratio">ink text 17.3:1</span></div><div class="sg-swatch__meta"><p class="g-strong">mist</p><p class="sg-code">#EEEEEE</p><p class="sg-code">--g-color-mist</p><p class="g-small g-muted">Section bands, image backplates.</p></div></li>
+<li class="sg-swatch"><div class="sg-swatch__chip" style="background:var(--g-color-studio);color:var(--g-color-ink)"><span class="sg-swatch__aa">Aa</span><span class="sg-swatch__ratio">ink text 15.5:1</span></div><div class="sg-swatch__meta"><p class="g-strong">studio</p><p class="sg-code">#E1E1EB</p><p class="sg-code">--g-color-studio</p><p class="g-small g-muted">Cool studio backdrop behind product renders.</p></div></li>
+<li class="sg-swatch"><div class="sg-swatch__chip sg-swatch__chip--edge" style="background:var(--g-color-warm-white);color:var(--g-color-ink)"><span class="sg-swatch__aa">Aa</span><span class="sg-swatch__ratio">ink text 19.3:1</span></div><div class="sg-swatch__meta"><p class="g-strong">warm-white</p><p class="sg-code">#FBFBF3</p><p class="sg-code">--g-color-warm-white</p><p class="g-small g-muted">Light cream page background.</p></div></li>
+<li class="sg-swatch"><div class="sg-swatch__chip" style="background:var(--g-color-deep-gold);color:var(--g-color-ink)"><span class="sg-swatch__aa">Aa</span><span class="sg-swatch__ratio">ink text 7.6:1</span></div><div class="sg-swatch__meta"><p class="g-strong">deep-gold</p><p class="sg-code">#C89810</p><p class="sg-code">--g-color-deep-gold</p><p class="g-small g-muted">Graphic shapes only, never text.</p></div></li>
+</ul>
+<h3 class="g-h3 sg-sub">On dark</h3><p class="g-small g-muted sg-subintro">The kit&#x27;s dark-theme values, for ink sections and the footer.</p>
+<ul class="sg-swatches">
+<li class="sg-swatch"><div class="sg-swatch__chip" style="background:var(--g-color-dark-raise);color:var(--g-color-white)"><span class="sg-swatch__aa">Aa</span><span class="sg-swatch__ratio">white text 17.9:1</span></div><div class="sg-swatch__meta"><p class="g-strong">dark-raise</p><p class="sg-code">#1C1519</p><p class="sg-code">--g-color-dark-raise</p><p class="g-small g-muted">Raised card on ink.</p></div></li>
+<li class="sg-swatch"><div class="sg-swatch__chip" style="background:var(--g-color-dark-raise-2);color:var(--g-color-white)"><span class="sg-swatch__aa">Aa</span><span class="sg-swatch__ratio">white text 15.3:1</span></div><div class="sg-swatch__meta"><p class="g-strong">dark-raise-2</p><p class="sg-code">#2A2328</p><p class="sg-code">--g-color-dark-raise-2</p><p class="g-small g-muted">Second raise on ink.</p></div></li>
+<li class="sg-swatch"><div class="sg-swatch__chip" style="background:var(--g-color-dark-line);color:var(--g-color-white)"><span class="sg-swatch__aa">Aa</span><span class="sg-swatch__ratio">white text 12.4:1</span></div><div class="sg-swatch__meta"><p class="g-strong">dark-line</p><p class="sg-code">#3A3237</p><p class="sg-code">--g-color-dark-line</p><p class="g-small g-muted">Hairlines on ink.</p></div></li>
+<li class="sg-swatch"><div class="sg-swatch__chip" style="background:var(--g-color-dark-muted);color:var(--g-color-ink)"><span class="sg-swatch__aa">Aa</span><span class="sg-swatch__ratio">ink text 11.8:1</span></div><div class="sg-swatch__meta"><p class="g-strong">dark-muted</p><p class="sg-code">#C9C5C8</p><p class="sg-code">--g-color-dark-muted</p><p class="g-small g-muted">Secondary text on ink.</p></div></li>
+</ul>
+<h3 class="g-h3 sg-sub">Roles</h3><p class="g-small g-muted sg-subintro">Components use roles, never raw colours. Change a role and every component follows.</p>
+<div class="sg-tablewrap" tabindex="0" role="region" aria-label="Role tokens"><table class="sg-table"><thead><tr><th scope="col">Role token</th><th scope="col">Points to</th><th scope="col">Hex</th></tr></thead><tbody>
+<tr><th scope="row"><span class="sg-code">--g-surface-page</span></th><td><span class="sg-dot" style="background:var(--g-color-warm-white)"></span>warm-white</td><td class="sg-code">#FBFBF3</td></tr>
+<tr><th scope="row"><span class="sg-code">--g-surface-card</span></th><td><span class="sg-dot" style="background:var(--g-color-white)"></span>white</td><td class="sg-code">#FFFFFF</td></tr>
+<tr><th scope="row"><span class="sg-code">--g-surface-soft</span></th><td><span class="sg-dot" style="background:var(--g-color-cream)"></span>cream</td><td class="sg-code">#F0E7BA</td></tr>
+<tr><th scope="row"><span class="sg-code">--g-surface-band</span></th><td><span class="sg-dot" style="background:var(--g-color-mist)"></span>mist</td><td class="sg-code">#EEEEEE</td></tr>
+<tr><th scope="row"><span class="sg-code">--g-surface-studio</span></th><td><span class="sg-dot" style="background:var(--g-color-studio)"></span>studio</td><td class="sg-code">#E1E1EB</td></tr>
+<tr><th scope="row"><span class="sg-code">--g-surface-dark</span></th><td><span class="sg-dot" style="background:var(--g-color-ink)"></span>ink</td><td class="sg-code">#0E050B</td></tr>
+<tr><th scope="row"><span class="sg-code">--g-surface-dark-raise</span></th><td><span class="sg-dot" style="background:var(--g-color-dark-raise)"></span>dark-raise</td><td class="sg-code">#1C1519</td></tr>
+<tr><th scope="row"><span class="sg-code">--g-surface-accent</span></th><td><span class="sg-dot" style="background:var(--g-color-yellow)"></span>yellow</td><td class="sg-code">#FFCC00</td></tr>
+<tr><th scope="row"><span class="sg-code">--g-surface-positive</span></th><td><span class="sg-dot" style="background:var(--g-color-mint)"></span>mint</td><td class="sg-code">#A2D2A8</td></tr>
+<tr><th scope="row"><span class="sg-code">--g-text</span></th><td><span class="sg-dot" style="background:var(--g-color-ink)"></span>ink</td><td class="sg-code">#0E050B</td></tr>
+<tr><th scope="row"><span class="sg-code">--g-text-body</span></th><td><span class="sg-dot" style="background:var(--g-color-ink-strong)"></span>ink-strong</td><td class="sg-code">#333333</td></tr>
+<tr><th scope="row"><span class="sg-code">--g-text-muted</span></th><td><span class="sg-dot" style="background:var(--g-color-ink-muted)"></span>ink-muted</td><td class="sg-code">#4A4448</td></tr>
+<tr><th scope="row"><span class="sg-code">--g-text-on-dark</span></th><td><span class="sg-dot" style="background:var(--g-color-white)"></span>white</td><td class="sg-code">#FFFFFF</td></tr>
+<tr><th scope="row"><span class="sg-code">--g-text-on-dark-muted</span></th><td><span class="sg-dot" style="background:var(--g-color-dark-muted)"></span>dark-muted</td><td class="sg-code">#C9C5C8</td></tr>
+<tr><th scope="row"><span class="sg-code">--g-text-on-accent</span></th><td><span class="sg-dot" style="background:var(--g-color-ink)"></span>ink</td><td class="sg-code">#0E050B</td></tr>
+<tr><th scope="row"><span class="sg-code">--g-text-error</span></th><td><span class="sg-dot" style="background:var(--g-color-red)"></span>red</td><td class="sg-code">#C82020</td></tr>
+<tr><th scope="row"><span class="sg-code">--g-border</span></th><td><span class="sg-dot" style="background:var(--g-color-line)"></span>line</td><td class="sg-code">#D9D9DE</td></tr>
+<tr><th scope="row"><span class="sg-code">--g-border-strong</span></th><td><span class="sg-dot" style="background:var(--g-color-ink-subtle)"></span>ink-subtle</td><td class="sg-code">#868285</td></tr>
+<tr><th scope="row"><span class="sg-code">--g-border-ink</span></th><td><span class="sg-dot" style="background:var(--g-color-ink)"></span>ink</td><td class="sg-code">#0E050B</td></tr>
+<tr><th scope="row"><span class="sg-code">--g-border-on-dark</span></th><td><span class="sg-dot" style="background:var(--g-color-dark-line)"></span>dark-line</td><td class="sg-code">#3A3237</td></tr>
+<tr><th scope="row"><span class="sg-code">--g-action-bg</span></th><td><span class="sg-dot" style="background:var(--g-color-yellow)"></span>yellow</td><td class="sg-code">#FFCC00</td></tr>
+<tr><th scope="row"><span class="sg-code">--g-action-bg-hover</span></th><td><span class="sg-dot" style="background:var(--g-color-amber)"></span>amber</td><td class="sg-code">#D99F28</td></tr>
+<tr><th scope="row"><span class="sg-code">--g-action-fg</span></th><td><span class="sg-dot" style="background:var(--g-color-ink)"></span>ink</td><td class="sg-code">#0E050B</td></tr>
+<tr><th scope="row"><span class="sg-code">--g-action-ink-bg</span></th><td><span class="sg-dot" style="background:var(--g-color-ink)"></span>ink</td><td class="sg-code">#0E050B</td></tr>
+<tr><th scope="row"><span class="sg-code">--g-action-ink-bg-hover</span></th><td><span class="sg-dot" style="background:var(--g-color-ink-strong)"></span>ink-strong</td><td class="sg-code">#333333</td></tr>
+<tr><th scope="row"><span class="sg-code">--g-action-ink-fg</span></th><td><span class="sg-dot" style="background:var(--g-color-white)"></span>white</td><td class="sg-code">#FFFFFF</td></tr>
+<tr><th scope="row"><span class="sg-code">--g-focus</span></th><td><span class="sg-dot" style="background:var(--g-color-ink)"></span>ink</td><td class="sg-code">#0E050B</td></tr>
+<tr><th scope="row"><span class="sg-code">--g-focus-on-dark</span></th><td><span class="sg-dot" style="background:var(--g-color-yellow)"></span>yellow</td><td class="sg-code">#FFCC00</td></tr>
+<tr><th scope="row"><span class="sg-code">--g-state-error</span></th><td><span class="sg-dot" style="background:var(--g-color-red)"></span>red</td><td class="sg-code">#C82020</td></tr>
+<tr><th scope="row"><span class="sg-code">--g-state-positive</span></th><td><span class="sg-dot" style="background:var(--g-color-mint)"></span>mint</td><td class="sg-code">#A2D2A8</td></tr>
+<tr><th scope="row"><span class="sg-code">--g-state-info</span></th><td><span class="sg-dot" style="background:var(--g-color-navy)"></span>navy</td><td class="sg-code">#142873</td></tr>
+</tbody></table></div>
+<h3 class="g-h3 sg-sub" id="sg-contrast">Contrast proof</h3><p class="g-small g-muted sg-subintro">Computed with the WCAG 2.2 formula. Body text needs 4.5:1. Large text, icons, focus rings and input borders need 3:1. Full table: brand/CONTRAST.md.</p>
+<ul class="sg-pairs">
+<li class="sg-pair sg-pair--edge" style="background:var(--g-color-white);color:var(--g-color-ink)"><span class="sg-pair__aa">Aa</span><span class="sg-pair__txt">ink on white</span><span class="sg-pair__num">20.09:1 · needs 4.5 · pass</span></li>
+<li class="sg-pair sg-pair--edge" style="background:var(--g-color-warm-white);color:var(--g-color-ink)"><span class="sg-pair__aa">Aa</span><span class="sg-pair__txt">ink on warm-white</span><span class="sg-pair__num">19.32:1 · needs 4.5 · pass</span></li>
+<li class="sg-pair sg-pair--edge" style="background:var(--g-color-white);color:var(--g-color-ink-strong)"><span class="sg-pair__aa">Aa</span><span class="sg-pair__txt">ink-strong on white</span><span class="sg-pair__num">12.63:1 · needs 4.5 · pass</span></li>
+<li class="sg-pair sg-pair--edge" style="background:var(--g-color-warm-white);color:var(--g-color-ink-strong)"><span class="sg-pair__aa">Aa</span><span class="sg-pair__txt">ink-strong on warm-white</span><span class="sg-pair__num">12.15:1 · needs 4.5 · pass</span></li>
+<li class="sg-pair sg-pair--edge" style="background:var(--g-color-white);color:var(--g-color-ink-muted)"><span class="sg-pair__aa">Aa</span><span class="sg-pair__txt">ink-muted on white</span><span class="sg-pair__num">9.50:1 · needs 4.5 · pass</span></li>
+<li class="sg-pair sg-pair--edge" style="background:var(--g-color-warm-white);color:var(--g-color-ink-muted)"><span class="sg-pair__aa">Aa</span><span class="sg-pair__txt">ink-muted on warm-white</span><span class="sg-pair__num">9.13:1 · needs 4.5 · pass</span></li>
+<li class="sg-pair sg-pair--edge" style="background:var(--g-color-mist);color:var(--g-color-ink-muted)"><span class="sg-pair__aa">Aa</span><span class="sg-pair__txt">ink-muted on mist</span><span class="sg-pair__num">8.18:1 · needs 4.5 · pass</span></li>
+<li class="sg-pair" style="background:var(--g-color-studio);color:var(--g-color-ink-muted)"><span class="sg-pair__aa">Aa</span><span class="sg-pair__txt">ink-muted on studio</span><span class="sg-pair__num">7.31:1 · needs 4.5 · pass</span></li>
+<li class="sg-pair" style="background:var(--g-color-cream);color:var(--g-color-ink-muted)"><span class="sg-pair__aa">Aa</span><span class="sg-pair__txt">ink-muted on cream</span><span class="sg-pair__num">7.62:1 · needs 4.5 · pass</span></li>
+<li class="sg-pair" style="background:var(--g-color-yellow);color:var(--g-color-ink)"><span class="sg-pair__aa">Aa</span><span class="sg-pair__txt">ink on yellow</span><span class="sg-pair__num">13.29:1 · needs 4.5 · pass</span></li>
+<li class="sg-pair" style="background:var(--g-color-amber);color:var(--g-color-ink)"><span class="sg-pair__aa">Aa</span><span class="sg-pair__txt">ink on amber</span><span class="sg-pair__num">8.55:1 · needs 4.5 · pass</span></li>
+<li class="sg-pair" style="background:var(--g-color-cream);color:var(--g-color-ink)"><span class="sg-pair__aa">Aa</span><span class="sg-pair__txt">ink on cream</span><span class="sg-pair__num">16.12:1 · needs 4.5 · pass</span></li>
+<li class="sg-pair" style="background:var(--g-color-mint);color:var(--g-color-ink)"><span class="sg-pair__aa">Aa</span><span class="sg-pair__txt">ink on mint</span><span class="sg-pair__num">11.79:1 · needs 4.5 · pass</span></li>
+<li class="sg-pair sg-pair--edge" style="background:var(--g-color-mist);color:var(--g-color-ink)"><span class="sg-pair__aa">Aa</span><span class="sg-pair__txt">ink on mist</span><span class="sg-pair__num">17.32:1 · needs 4.5 · pass</span></li>
+<li class="sg-pair" style="background:var(--g-color-studio);color:var(--g-color-ink)"><span class="sg-pair__aa">Aa</span><span class="sg-pair__txt">ink on studio</span><span class="sg-pair__num">15.47:1 · needs 4.5 · pass</span></li>
+<li class="sg-pair" style="background:var(--g-color-champagne);color:var(--g-color-ink)"><span class="sg-pair__aa">Aa</span><span class="sg-pair__txt">ink on champagne</span><span class="sg-pair__num">9.91:1 · needs 4.5 · pass</span></li>
+<li class="sg-pair" style="background:var(--g-color-ink);color:var(--g-color-white)"><span class="sg-pair__aa">Aa</span><span class="sg-pair__txt">white on ink</span><span class="sg-pair__num">20.09:1 · needs 4.5 · pass</span></li>
+<li class="sg-pair" style="background:var(--g-color-ink);color:var(--g-color-dark-muted)"><span class="sg-pair__aa">Aa</span><span class="sg-pair__txt">dark-muted on ink</span><span class="sg-pair__num">11.77:1 · needs 4.5 · pass</span></li>
+<li class="sg-pair" style="background:var(--g-color-ink);color:var(--g-color-yellow)"><span class="sg-pair__aa">Aa</span><span class="sg-pair__txt">yellow on ink</span><span class="sg-pair__num">13.29:1 · needs 4.5 · pass</span></li>
+<li class="sg-pair" style="background:var(--g-color-navy);color:var(--g-color-white)"><span class="sg-pair__aa">Aa</span><span class="sg-pair__txt">white on navy</span><span class="sg-pair__num">13.28:1 · needs 4.5 · pass</span></li>
+<li class="sg-pair" style="background:var(--g-color-red);color:var(--g-color-white)"><span class="sg-pair__aa">Aa</span><span class="sg-pair__txt">white on red</span><span class="sg-pair__num">5.70:1 · needs 4.5 · pass</span></li>
+<li class="sg-pair sg-pair--edge" style="background:var(--g-color-white);color:var(--g-color-red)"><span class="sg-pair__aa">Aa</span><span class="sg-pair__txt">red on white</span><span class="sg-pair__num">5.70:1 · needs 4.5 · pass</span></li>
+<li class="sg-pair sg-pair--edge" style="background:var(--g-color-warm-white);color:var(--g-color-red)"><span class="sg-pair__aa">Aa</span><span class="sg-pair__txt">red on warm-white</span><span class="sg-pair__num">5.48:1 · needs 4.5 · pass</span></li>
+<li class="sg-pair sg-pair--edge" style="background:var(--g-color-white);color:var(--g-color-navy)"><span class="sg-pair__aa">Aa</span><span class="sg-pair__txt">navy on white</span><span class="sg-pair__num">13.28:1 · needs 4.5 · pass</span></li>
+<li class="sg-pair sg-pair--edge sg-pair--large" style="background:var(--g-color-white);color:var(--g-color-ink-subtle)"><span class="sg-pair__aa">Aa</span><span class="sg-pair__txt">ink-subtle on white</span><span class="sg-pair__num">3.79:1 · needs 3 · pass</span></li>
+<li class="sg-pair sg-pair--edge sg-pair--large" style="background:var(--g-color-warm-white);color:var(--g-color-ink-subtle)"><span class="sg-pair__aa">Aa</span><span class="sg-pair__txt">ink-subtle on warm-white</span><span class="sg-pair__num">3.64:1 · needs 3 · pass</span></li>
+</ul>
+<h3 class="g-h3 sg-sub">Never</h3><ul class="sg-nevers">
+<li class="sg-never"><span class="sg-never__chips" aria-hidden="true"><i style="background:var(--g-color-yellow)"></i><i style="background:var(--g-color-white)"></i></span><span><b class="g-strong">white on yellow</b> <span class="sg-code">1.51:1</span><br><span class="g-small g-muted">White text on yellow. Use ink.</span></span></li>
+<li class="sg-never"><span class="sg-never__chips" aria-hidden="true"><i style="background:var(--g-color-amber)"></i><i style="background:var(--g-color-white)"></i></span><span><b class="g-strong">white on amber</b> <span class="sg-code">2.35:1</span><br><span class="g-small g-muted">White text on amber. Use ink.</span></span></li>
+<li class="sg-never"><span class="sg-never__chips" aria-hidden="true"><i style="background:var(--g-color-mint)"></i><i style="background:var(--g-color-white)"></i></span><span><b class="g-strong">white on mint</b> <span class="sg-code">1.70:1</span><br><span class="g-small g-muted">White text on mint. Use ink.</span></span></li>
+<li class="sg-never"><span class="sg-never__chips" aria-hidden="true"><i style="background:var(--g-color-cream)"></i><i style="background:var(--g-color-white)"></i></span><span><b class="g-strong">white on cream</b> <span class="sg-code">1.25:1</span><br><span class="g-small g-muted">White text on cream. Use ink.</span></span></li>
+<li class="sg-never"><span class="sg-never__chips" aria-hidden="true"><i style="background:var(--g-color-white)"></i><i style="background:var(--g-color-yellow)"></i></span><span><b class="g-strong">yellow on white</b> <span class="sg-code">1.51:1</span><br><span class="g-small g-muted">Yellow text on white. Yellow is a fill, not a text colour.</span></span></li>
+<li class="sg-never"><span class="sg-never__chips" aria-hidden="true"><i style="background:var(--g-color-white)"></i><i style="background:var(--g-color-amber)"></i></span><span><b class="g-strong">amber on white</b> <span class="sg-code">2.35:1</span><br><span class="g-small g-muted">Amber text on white. Amber is a fill, not a text colour.</span></span></li>
+<li class="sg-never"><span class="sg-never__chips" aria-hidden="true"><i style="background:var(--g-color-white)"></i><i style="background:var(--g-color-champagne)"></i></span><span><b class="g-strong">champagne on white</b> <span class="sg-code">2.03:1</span><br><span class="g-small g-muted">Champagne text on white. Dividers only.</span></span></li>
+<li class="sg-never"><span class="sg-never__chips" aria-hidden="true"><i style="background:var(--g-color-white)"></i><i style="background:var(--g-color-ink-subtle)"></i></span><span><b class="g-strong">ink-subtle on white</b> <span class="sg-code">3.79:1</span><br><span class="g-small g-muted">ink-subtle as body-size text (needs 4.5). Use ink-muted.</span></span></li>
+<li class="sg-never"><span class="sg-never__chips" aria-hidden="true"><i style="background:var(--g-color-white)"></i><i style="background:var(--g-color-line)"></i></span><span><b class="g-strong">line on white</b> <span class="sg-code">1.41:1</span><br><span class="g-small g-muted">line as an input border (needs 3). Use ink-subtle.</span></span></li>
+</ul></section>
+<section class="sg-block" id="sg-type" aria-labelledby="sg-type-h">
+<header class="sg-head"><p class="g-eyebrow">Foundations</p><h2 class="g-h2" id="sg-type-h">Typography</h2><p class="g-lead g-prose">Two families, both self-hosted WOFF2 with <span class="sg-code">font-display: swap</span>, Latin subset. Noto Sans SC Black is the wordmark face and sets headlines. Noto Sans sets everything else. Sizes scale smoothly from 390px to 1440px.</p></header>
+<div class="sg-fonts"><div class="g-card g-card--line"><p class="g-label">Display</p><p class="sg-fontdemo" style="font-family:var(--g-font-display);font-weight:900">Aa</p><p class="g-strong">Noto Sans SC Black</p><p class="g-small g-muted">900 for headlines. 300 for lab numerals only. 16 KB + 3 KB.</p></div><div class="g-card g-card--line"><p class="g-label">Text</p><p class="sg-fontdemo" style="font-family:var(--g-font-text);font-weight:500">Aa</p><p class="g-strong">Noto Sans</p><p class="g-small g-muted">400 body, 500 labels and UI, 700 emphasis. 13 KB each.</p></div></div>
+<ul class="sg-types">
+<li class="sg-type"><div class="sg-type__meta"><p class="g-strong">display</p><p class="sg-code">.g-display</p><p class="g-small g-muted">Noto Sans SC 900 · mobile 44/46 · desktop 72/70 · tracking -0.01em</p><p class="g-small g-muted">One brand hero line per page (kit display-xl).</p></div><p class="g-display sg-type__demo">Odor gone. Naturally.</p></li>
+<li class="sg-type"><div class="sg-type__meta"><p class="g-strong">h1</p><p class="sg-code">.g-h1</p><p class="g-small g-muted">Noto Sans SC 900 · mobile 34/38 · desktop 56/60 · tracking -0.01em</p><p class="g-small g-muted">Page title.</p></div><p class="g-h1 sg-type__demo">The baby-grade standard for pets.</p></li>
+<li class="sg-type"><div class="sg-type__meta"><p class="g-strong">h2</p><p class="sg-code">.g-h2</p><p class="g-small g-muted">Noto Sans SC 900 · mobile 26/30 · desktop 40/46 · tracking -0.005em</p><p class="g-small g-muted">Section title.</p></div><p class="g-h2 sg-type__demo">Breaks down the residue that causes odor.</p></li>
+<li class="sg-type"><div class="sg-type__meta"><p class="g-strong">h3</p><p class="sg-code">.g-h3</p><p class="g-small g-muted">Noto Sans 700 · mobile 20/26 · desktop 24/30</p><p class="g-small g-muted">Card and block title.</p></div><p class="g-h3 sg-type__demo">Refillable. Keep the sprayer, replace the bottle.</p></li>
+<li class="sg-type"><div class="sg-type__meta"><p class="g-strong">body</p><p class="sg-code">.g-body</p><p class="g-small g-muted">Noto Sans 400 · mobile 16/26 · desktop 18/28</p><p class="g-small g-muted">Default copy.</p></div><p class="g-body sg-type__demo">Mist the spot, let it dry, and get on with your day. Mist surfaces, not pets. Keep pets away until the area is dry.</p></li>
+<li class="sg-type"><div class="sg-type__meta"><p class="g-strong">small</p><p class="sg-code">.g-small</p><p class="g-small g-muted">Noto Sans 400 · mobile 14/20 · desktop 14/20</p><p class="g-small g-muted">Specs, helper text, captions.</p></div><p class="g-small sg-type__demo">150 ml refill. Fits the GAILC sprayer.</p></li>
+<li class="sg-type"><div class="sg-type__meta"><p class="g-strong">label</p><p class="sg-code">.g-label</p><p class="g-small g-muted">Noto Sans 700 · mobile 12/16 · desktop 12/16 · tracking 0.14em</p><p class="g-small g-muted">Eyebrows and uppercase labels.</p></div><p class="g-label sg-type__demo">Probiotic products for pets</p></li>
+<li class="sg-type"><div class="sg-type__meta"><p class="g-strong">legal</p><p class="sg-code">.g-legal</p><p class="g-small g-muted">Noto Sans 500 · mobile 12/16 · desktop 12/16 · tracking 0.02em</p><p class="g-small g-muted">Footnotes, report numbers, disclaimers.</p></div><p class="g-legal sg-type__demo">Lab gas test, 24 hours. Report 2024ZD01151R01.</p></li>
+<li class="sg-type"><div class="sg-type__meta"><p class="g-strong">stat</p><p class="sg-code">.g-stat__num</p><p class="g-small g-muted">Noto Sans SC 300 · mobile 44/44 · desktop 64/64 · tracking 0.01em</p><p class="g-small g-muted">Lab numerals. Only with a footnoted report.</p></div><p class="g-stat__num sg-type__demo">94%</p></li>
+</ul></section>
+<section class="sg-block" id="sg-space" aria-labelledby="sg-space-h">
+<header class="sg-head"><p class="g-eyebrow">Foundations</p><h2 class="g-h2" id="sg-space-h">Spacing, shape and motion</h2><p class="g-lead g-prose">A 4-point spacing scale, four radii, two shadows and two speeds. GAILC layouts are airy: when unsure, add space.</p></header>
+<h3 class="g-h3 sg-sub">Spacing</h3><ul class="sg-spaces">
+<li><span class="sg-code">--g-space-1</span><span class="sg-space__bar" style="width:4px"></span><span class="g-small g-muted">4px</span></li>
+<li><span class="sg-code">--g-space-2</span><span class="sg-space__bar" style="width:8px"></span><span class="g-small g-muted">8px</span></li>
+<li><span class="sg-code">--g-space-3</span><span class="sg-space__bar" style="width:12px"></span><span class="g-small g-muted">12px</span></li>
+<li><span class="sg-code">--g-space-4</span><span class="sg-space__bar" style="width:16px"></span><span class="g-small g-muted">16px</span></li>
+<li><span class="sg-code">--g-space-5</span><span class="sg-space__bar" style="width:20px"></span><span class="g-small g-muted">20px</span></li>
+<li><span class="sg-code">--g-space-6</span><span class="sg-space__bar" style="width:24px"></span><span class="g-small g-muted">24px</span></li>
+<li><span class="sg-code">--g-space-8</span><span class="sg-space__bar" style="width:32px"></span><span class="g-small g-muted">32px</span></li>
+<li><span class="sg-code">--g-space-10</span><span class="sg-space__bar" style="width:40px"></span><span class="g-small g-muted">40px</span></li>
+<li><span class="sg-code">--g-space-12</span><span class="sg-space__bar" style="width:48px"></span><span class="g-small g-muted">48px</span></li>
+<li><span class="sg-code">--g-space-16</span><span class="sg-space__bar" style="width:64px"></span><span class="g-small g-muted">64px</span></li>
+<li><span class="sg-code">--g-space-20</span><span class="sg-space__bar" style="width:80px"></span><span class="g-small g-muted">80px</span></li>
+<li><span class="sg-code">--g-space-24</span><span class="sg-space__bar" style="width:96px"></span><span class="g-small g-muted">96px</span></li>
+<li><span class="sg-code">--g-space-32</span><span class="sg-space__bar" style="width:128px"></span><span class="g-small g-muted">128px</span></li>
+</ul>
+<h3 class="g-h3 sg-sub">Radius</h3><ul class="sg-radii">
+<li><span class="sg-radius" style="border-radius:var(--g-radius-none)"></span><p class="g-strong">none</p><p class="sg-code">0px</p><p class="g-small g-muted">The ■ of the symbol, tables</p></li>
+<li><span class="sg-radius" style="border-radius:var(--g-radius-sm)"></span><p class="g-strong">sm</p><p class="sg-code">6px</p><p class="g-small g-muted">Chips, thumbnails, checkboxes</p></li>
+<li><span class="sg-radius" style="border-radius:var(--g-radius-md)"></span><p class="g-strong">md</p><p class="sg-code">12px</p><p class="g-small g-muted">Inputs, pack cards, alerts</p></li>
+<li><span class="sg-radius" style="border-radius:var(--g-radius-lg)"></span><p class="g-strong">lg</p><p class="sg-code">20px</p><p class="g-small g-muted">Cards, media, panels</p></li>
+<li><span class="sg-radius" style="border-radius:var(--g-radius-pill)"></span><p class="g-strong">pill</p><p class="sg-code">999px</p><p class="g-small g-muted">Buttons, badges, the ● itself</p></li>
+</ul>
+<h3 class="g-h3 sg-sub">Shadow</h3><ul class="sg-shadows">
+<li><span class="sg-shadow" style="box-shadow:var(--g-shadow-1)"></span><p class="g-strong">shadow-1</p><p class="g-small g-muted">Sticky bars, popovers.</p></li>
+<li><span class="sg-shadow" style="box-shadow:var(--g-shadow-2)"></span><p class="g-strong">shadow-2</p><p class="g-small g-muted">Product cards on white (kit shadow-soft). The only lift.</p></li>
+<li><span class="sg-shadow sg-shadow--flat"></span><p class="g-strong">none (default)</p><p class="g-small g-muted">GAILC is flat. Separate with space and surfaces first.</p></li></ul>
+<h3 class="g-h3 sg-sub">Motion</h3><div class="sg-motion"><div class="g-card g-card--line"><p class="g-strong">fast · 150ms</p><p class="g-small g-muted">Hover, press, focus.</p><span class="sg-motion__dot sg-motion__dot--fast" aria-hidden="true"></span></div><div class="g-card g-card--line"><p class="g-strong">base · 250ms</p><p class="g-small g-muted">Accordions, drawers, reveal.</p><span class="sg-motion__dot sg-motion__dot--base" aria-hidden="true"></span></div><div class="g-card g-card--line"><p class="g-strong">ease-out</p><p class="g-small g-muted">One curve. With "reduce motion" on, both speeds drop to 0.</p><p class="sg-code">cubic-bezier(0, 0, 0.2, 1)</p></div></div>
+</section>
+<section class="sg-block" id="sg-icons" aria-labelledby="sg-icons-h">
+<header class="sg-head"><p class="g-eyebrow">Foundations</p><h2 class="g-h2" id="sg-icons-h">Icons</h2><p class="g-lead g-prose">One line-icon family: 24px grid, 2px stroke, round caps and joins, coloured by the text colour. 64 icons. No emoji anywhere in the interface.</p></header>
+<ul class="sg-icons">
+<li><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+<span>search</span></li>
+<li><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+<span>account</span></li>
+<li><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M16 10a4 4 0 0 1-8 0"/><path d="M3.103 6.034h17.794"/><path d="M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z"/></svg>
+<span>cart</span></li>
+<li><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg>
+<span>menu</span></li>
+<li><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+<span>close</span></li>
+<li><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+<span>chevron-down</span></li>
+<li><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+<span>chevron-right</span></li>
+<li><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+<span>arrow-right</span></li>
+<li><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+<span>arrow-left</span></li>
+<li><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+<span>check</span></li>
+<li><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16 9-5.5 5.5L8 12"/></svg>
+<span>check-circle</span></li>
+<li><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+<span>plus</span></li>
+<li><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M5 12h14"/></svg>
+<span>minus</span></li>
+<li><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z"/></svg>
+<span>star</span></li>
+<li><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+<span>shield-check</span></li>
+<li><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>
+<span>truck</span></li>
+<li><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+<span>returns</span></li>
+<li><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
+<span>refill</span></li>
+<li><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+<span>lock</span></li>
+<li><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/><path d="M6 14h2"/></svg>
+<span>card</span></li>
+<li><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+<span>info</span></li>
+<li><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+<span>alert</span></li>
+<li><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5"/><path d="M12 17h.01"/></svg>
+<span>help</span></li>
+<li><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg>
+<span>mail</span></li>
+<li><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg>
+<span>phone</span></li>
+<li><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg>
+<span>chat</span></li>
+<li><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+<span>clock</span></li>
+<li><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M8 2v3"/><path d="M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/></svg>
+<span>calendar</span></li>
+<li><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045q-.64-2.065-2.7-2.705A3.5 3.5 0 0 1 5.5 10Z"/></svg>
+<span>paw</span></li>
+<li><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M11.25 16.25h1.5L12 17z"/><path d="M16 14v.5"/><path d="M4.42 11.247A13.2 13.2 0 0 0 4 14.556C4 18.728 7.582 21 12 21s8-2.272 8-6.444a11.7 11.7 0 0 0-.493-3.309"/><path d="M8 14v.5"/><path d="M8.5 8.5c-.384 1.05-1.083 2.028-2.344 2.5-1.931.722-3.576-.297-3.656-1-.113-.994 1.177-6.53 4-7 1.923-.321 3.651.845 3.651 2.235A7.5 7.5 0 0 1 14 5.277c0-1.39 1.844-2.598 3.767-2.277 2.823.47 4.113 6.006 4 7-.08.703-1.725 1.722-3.656 1-1.261-.472-1.855-1.45-2.239-2.5"/></svg>
+<span>dog</span></li>
+<li><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M12 5c.67 0 1.35.09 2 .26 1.78-2 5.03-2.84 6.42-2.26 1.4.58-.42 7-.42 7 .57 1.07 1 2.24 1 3.44C21 17.9 16.97 21 12 21s-9-3-9-7.56c0-1.25.5-2.4 1-3.44 0 0-1.89-6.42-.5-7s4.72.23 6.5 2.23A9 9 0 0 1 12 5"/><path d="M8 14v.5"/><path d="M16 14v.5"/><path d="M11.25 16.25h1.5L12 17z"/></svg>
+<span>cat</span></li>
+<li><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M17 10c.7-.7 1.69 0 2.5 0a2.5 2.5 0 1 0 0-5 .5.5 0 0 1-.5-.5 2.5 2.5 0 1 0-5 0c0 .81.7 1.8 0 2.5l-7 7c-.7.7-1.69 0-2.5 0a2.5 2.5 0 0 0 0 5c.28 0 .5.22.5.5a2.5 2.5 0 1 0 5 0c0-.81-.7-1.8 0-2.5Z"/></svg>
+<span>bone</span></li>
+<li><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="m12 19 8-3"/><path d="M14 6h-2"/><path d="M18 8.172V5a1 1 0 0 0-1-1h-2a1 1 0 0 0-1 1v3.172"/><path d="m20 11-8 3"/><path d="M20 20a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2v-9a3 3 0 0 1 3-3h2a3 3 0 0 1 3 3z"/><path d="M4 10h.01"/><path d="M4 2h.01"/><path d="M4 6h.01"/><path d="M8 4h.01"/><path d="M8 8h.01"/></svg>
+<span>spray</span></li>
+<li><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5S5 13 5 15a7 7 0 0 0 7 7"/></svg>
+<span>droplet</span></li>
+<li><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05"/><path d="M12.56 6.6A11 11 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97"/></svg>
+<span>droplets</span></li>
+<li><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M11 20a10 10 0 0 0 10-10 25.9 25.9 0 0 0-1.04-7.281 1 1 0 0 0-1.755-.325C15.833 5.5 13 5.5 9.8 6.1A7 7 0 0 0 11 20"/><path d="M2 21a5 5 0 0 1 2.911-4.544C7.613 15.212 8.351 15.24 11 13"/></svg>
+<span>leaf</span></li>
+<li><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M12.8 19.6A2 2 0 1 0 14 16H2"/><path d="M17.5 8a2.5 2.5 0 1 1 2 4H2"/><path d="M9.8 4.4A2 2 0 1 1 11 8H2"/></svg>
+<span>wind</span></li>
+<li><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+<span>sun</span></li>
+<li><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"/><path d="M6.453 15h11.094"/><path d="M8.5 2h7"/></svg>
+<span>flask</span></li>
+<li><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/></svg>
+<span>sparkles</span></li>
+<li><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+<span>home</span></li>
+<li><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/></svg>
+<span>heart</span></li>
+<li><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M15 10V9"/><path d="M16.472 15a6 6 0 0 1-8.943 0"/><path d="M9 10V9"/><circle cx="12" cy="12" r="10"/></svg>
+<span>smile</span></li>
+<li><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><polyline points="3.29 7 12 12 20.71 7"/><path d="m7.5 4.27 9 5.15"/></svg>
+<span>package</span></li>
+<li><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M12 22V12"/><path d="m16 17 2 2 4-4"/><path d="M21 11.127V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.729l7 4a2 2 0 0 0 2 .001l1.32-.753"/><path d="M3.29 7 12 12l8.71-5"/><path d="m7.5 4.27 8.997 5.148"/></svg>
+<span>package-check</span></li>
+<li><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M7 19H4.815a1.83 1.83 0 0 1-1.57-.881 1.79 1.79 0 0 1-.004-1.784L7.196 9.5"/><path d="M11 19h8.203a1.83 1.83 0 0 0 1.556-.89 1.78 1.78 0 0 0 0-1.775l-1.226-2.12"/><path d="m14 16-3 3 3 3"/><path d="M8.293 13.596 7.196 9.5 3.1 10.598"/><path d="m9.344 5.811 1.093-1.892A1.83 1.83 0 0 1 11.985 3a1.78 1.78 0 0 1 1.546.888l3.943 6.843"/><path d="m13.378 9.633 4.096 1.098 1.097-4.096"/></svg>
+<span>recycle</span></li>
+<li><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/><circle cx="12" cy="8" r="6"/></svg>
+<span>award</span></li>
+<li><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M10 4 8 6"/><path d="M17 19v2"/><path d="M2 12h20"/><path d="M7 19v2"/><path d="M9 5 7.621 3.621A2.121 2.121 0 0 0 4 5v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></svg>
+<span>bath</span></li>
+<li><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><circle cx="6" cy="6" r="3"/><path d="M8.12 8.12 12 12"/><path d="M20 4 8.12 15.88"/><circle cx="6" cy="18" r="3"/><path d="M14.8 14.8 20 20"/></svg>
+<span>scissors</span></li>
+<li><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M11 17h.01"/><path d="M11.496 2c.324-.016.558.292.529.615a4 4 0 0 0 4.235 4.368.713.713 0 0 1 .758.757 4 4 0 0 0 4.366 4.237c.323-.03.63.204.614.527a10 10 0 0 1-2.915 6.566A1 1 0 1 1 4.93 4.918 10 10 0 0 1 11.496 2"/><path d="M12 12h.01"/><path d="M16 16h.01"/><path d="M16 3h.01"/><path d="M21 4h.01"/><path d="M21 8h.01"/><path d="M7 14h.01"/><path d="M9 8h.01"/></svg>
+<span>cookie</span></li>
+<li><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></svg>
+<span>layers</span></li>
+<li><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/><path d="m17.5 15.5 2-2"/></svg>
+<span>ruler</span></li>
+<li><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/></svg>
+<span>timer</span></li>
+<li><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M18 11V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2"/><path d="M14 10V4a2 2 0 0 0-2-2 2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg>
+<span>hand</span></li>
+<li><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M4.929 4.929 19.07 19.071"/></svg>
+<span>ban</span></li>
+<li><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
+<span>eye</span></li>
+<li><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg>
+<span>play</span></li>
+<li><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/><path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/></svg>
+<span>quote</span></li>
+<li><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+<span>external</span></li>
+<li><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M10 5H3"/><path d="M12 19H3"/><path d="M14 3v4"/><path d="M16 17v4"/><path d="M21 12h-9"/><path d="M21 19h-5"/><path d="M21 5h-7"/><path d="M8 10v4"/><path d="M8 12H3"/></svg>
+<span>filter</span></li>
+<li><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M10 11v6"/><path d="M14 11v6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+<span>trash</span></li>
+<li><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+<span>globe</span></li>
+<li><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
+<span>map-pin</span></li>
+<li><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="m9 7-5 5 5 5"/><path d="m15 7 5 5-5 5"/></svg>
+<span>arrows-h</span></li>
+</ul>
+<div class="g-row sg-icondemo"><span class="g-icon-disc"><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045q-.64-2.065-2.7-2.705A3.5 3.5 0 0 1 5.5 10Z"/></svg>
+</span><span class="g-icon-disc g-icon-disc--accent"><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+</span><span class="g-icon-disc g-icon-disc--ink"><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"/><path d="M6.453 15h11.094"/><path d="M8.5 2h7"/></svg>
+</span><p class="g-small g-muted">Icon discs: cream, yellow, ink.</p></div>
+</section>
+
+      <section class="sg-block" id="sg-actions" aria-labelledby="sg-actions-h">
+  <header class="sg-head"><p class="g-eyebrow">Components</p><h2 class="g-h2" id="sg-actions-h">Buttons, links and badges</h2>
+    <p class="g-lead g-prose">One yellow button per view. Ink for the second choice, outline for the third. Labels start with a verb.</p></header>
+
+  <div class="sg-demo"><h3 class="sg-demo__title">Buttons</h3>
+    <div class="sg-demo__stage">
+      <div class="g-row">
+        <button class="g-btn g-btn--primary" type="button">Add to cart</button>
+        <button class="g-btn g-btn--ink" type="button">Shop dog care</button>
+        <button class="g-btn g-btn--outline" type="button">See how it works</button>
+        <a class="g-link g-link--arrow" href="#sg-actions">Read the lab report <svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+</a>
+      </div>
+      <div class="g-row">
+        <button class="g-btn g-btn--primary g-btn--lg" type="button"><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M16 10a4 4 0 0 1-8 0"/><path d="M3.103 6.034h17.794"/><path d="M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z"/></svg>
+ Add to cart</button>
+        <button class="g-btn g-btn--primary g-btn--sm" type="button">Quick add</button>
+        <button class="g-btn g-btn--primary" type="button" disabled>Sold out</button>
+      </div>
+    </div>
+    <div class="sg-demo__stage g-on-dark">
+      <div class="g-row">
+        <button class="g-btn g-btn--primary" type="button">Add to cart</button>
+        <button class="g-btn g-btn--outline" type="button">See how it works</button>
+        <a class="g-link" href="#sg-actions">Shipping and returns</a>
+      </div>
+    </div>
+    <p class="sg-demo__note">48px tall, 56px large, 44px small. Hover on yellow goes to amber. Focus ring: 2px ink, 2px offset (yellow on dark). Press Tab to see it.</p>
+  </div>
+
+  <div class="sg-demo"><h3 class="sg-demo__title">Badges: real states only</h3>
+    <div class="sg-demo__stage">
+      <div class="g-row">
+        <span class="g-badge g-badge--yellow">Save 20%</span>
+        <span class="g-badge g-badge--ink">New</span>
+        <span class="g-badge g-badge--cream"><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
+ Refill</span>
+        <span class="g-badge g-badge--line">For dogs</span>
+        <span class="g-badge g-badge--line">For cats</span>
+        <span class="g-badge g-badge--mint">In stock</span>
+        <span class="g-badge g-badge--navy"><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"/><path d="M6.453 15h11.094"/><path d="M8.5 2h7"/></svg>
+ Lab tested</span>
+        <span class="g-badge g-badge--muted">Sold out</span>
+        <span class="g-badge g-badge--ink">Dramatization</span>
+      </div>
+    </div>
+    <p class="sg-demo__note">A badge states a fact the store can prove. "Save N%" needs a real compare-at price. "Lab tested" needs the report. "In stock" and "Sold out" come from inventory. There is no "Verified", "Best seller" or "Vet" badge.</p>
+  </div>
+</section>
+
+<section class="sg-block" id="sg-buy" aria-labelledby="sg-buy-h">
+  <header class="sg-head"><p class="g-eyebrow">Components</p><h2 class="g-h2" id="sg-buy-h">Buying</h2>
+    <p class="g-lead g-prose">Price, quantity, packs and bundles. All of them read live Shopify variant data. Numbers below are layout samples, not GAILC prices.</p></header>
+
+  <div class="sg-demo"><h3 class="sg-demo__title">Price block</h3>
+    <div class="sg-demo__stage">
+      <div class="g-grid g-grid--3">
+        <div class="g-stack g-stack--2"><p class="g-label">Regular</p><div class="g-price" data-g-price><span class="g-sr">Price</span>
+      <span class="g-price__now" data-g-price-now>$24.00</span></div><p class="sg-code">compare-at empty</p></div>
+        <div class="g-stack g-stack--2"><p class="g-label">On sale</p><div class="g-price" data-g-price><span class="g-sr">Sale price</span>
+      <span class="g-price__now" data-g-price-now>$24.00</span>
+      <span class="g-sr">Regular price</span>
+      <s class="g-price__was" data-g-price-was>$30.00</s><span class="g-badge g-badge--yellow g-price__save" data-g-price-save>Save 20%</span></div><p class="sg-code">compare-at above price</p></div>
+        <div class="g-stack g-stack--2"><p class="g-label">Pack with per-unit value</p><div class="g-price" data-g-price><span class="g-sr">Sale price</span>
+      <span class="g-price__now" data-g-price-now>$60.00</span>
+      <span class="g-sr">Regular price</span>
+      <s class="g-price__was" data-g-price-was>$72.00</s><span class="g-badge g-badge--yellow g-price__save" data-g-price-save>Save 17%</span><span class="g-price__unit">$20.00 per refill</span></div></div>
+        <div class="g-stack g-stack--2"><p class="g-label">Compare-at equal or lower</p><div class="g-price" data-g-price><span class="g-sr">Price</span>
+      <span class="g-price__now" data-g-price-now>$24.00</span></div><p class="sg-code">no "was", no badge</p></div>
+        <div class="g-stack g-stack--2"><p class="g-label">Price is 0 or missing</p><p class="sg-code">never shown to shoppers</p></div>
+        <div class="g-stack g-stack--2"><p class="g-label">Large, for offer boxes</p><div class="g-price g-price--lg" data-g-price><span class="g-sr">Sale price</span>
+      <span class="g-price__now" data-g-price-now>$24.00</span>
+      <span class="g-sr">Regular price</span>
+      <s class="g-price__was" data-g-price-was>$30.00</s><span class="g-badge g-badge--yellow g-price__save" data-g-price-save>Save 20%</span></div></div>
+      </div>
+    </div>
+    <p class="sg-demo__note">Fixes the live price error: the saving is only calculated when compare-at is greater than price, so it can never divide by zero. A compare-at price must be a real earlier selling price.</p>
+  </div>
+
+  <div class="sg-demo"><h3 class="sg-demo__title">Pack cards and quantity</h3>
+    <div class="sg-demo__stage">
+      <div class="g-grid g-grid--2">
+        <fieldset class="g-packs" data-g-packs>
+          <legend class="g-label" style="margin-bottom: var(--g-space-4)">Choose your pack</legend>
+          <label class="g-pack">
+            <input class="g-pack__input" type="radio" name="sg-pack" value="1" data-price="2400" data-compare="">
+            <span class="g-pack__card"><span class="g-pack__dot" aria-hidden="true"></span>
+              <span><span class="g-pack__title">1 refill</span><br><span class="g-pack__meta">150 ml</span></span>
+              <span class="g-pack__price"><div class="g-price g-price--sm" data-g-price><span class="g-sr">Price</span>
+      <span class="g-price__now" data-g-price-now>$24.00</span></div></span></span>
+          </label>
+          <label class="g-pack">
+            <input class="g-pack__input" type="radio" name="sg-pack" value="3" data-price="6000" data-compare="7200" checked>
+            <span class="g-pack__flag g-badge g-badge--ink">Lowest price per refill</span>
+            <span class="g-pack__card"><span class="g-pack__dot" aria-hidden="true"></span>
+              <span><span class="g-pack__title">3 refills</span><br><span class="g-pack__meta">3 × 150 ml</span></span>
+              <span class="g-pack__price"><div class="g-price g-price--sm" data-g-price><span class="g-sr">Sale price</span>
+      <span class="g-price__now" data-g-price-now>$60.00</span>
+      <span class="g-sr">Regular price</span>
+      <s class="g-price__was" data-g-price-was>$72.00</s><span class="g-badge g-badge--yellow g-price__save" data-g-price-save>Save 17%</span><span class="g-price__unit">$20.00 per refill</span></div></span></span>
+          </label>
+          <label class="g-pack">
+            <input class="g-pack__input" type="radio" name="sg-pack" value="s" data-price="5400" data-compare="">
+            <span class="g-pack__card"><span class="g-pack__dot" aria-hidden="true"></span>
+              <span><span class="g-pack__title">Starter kit</span><br><span class="g-pack__meta">Sprayer + 2 refills</span></span>
+              <span class="g-pack__price"><div class="g-price g-price--sm" data-g-price><span class="g-sr">Price</span>
+      <span class="g-price__now" data-g-price-now>$54.00</span></div></span></span>
+          </label>
+        </fieldset>
+        <div class="g-stack g-stack--6">
+          <div class="g-stack g-stack--2">
+            <label class="g-label" for="sg-qty">Quantity</label>
+            <div class="g-qty" data-g-qty>
+              <button class="g-qty__btn" type="button" data-g-qty-minus aria-label="Decrease quantity"><svg class="g-icon g-icon--sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M5 12h14"/></svg>
+</button>
+              <input class="g-qty__input" id="sg-qty" type="number" inputmode="numeric" min="1" max="10" value="1">
+              <button class="g-qty__btn" type="button" data-g-qty-plus aria-label="Increase quantity"><svg class="g-icon g-icon--sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+</button>
+            </div>
+          </div>
+          <button class="g-btn g-btn--primary g-btn--lg g-btn--block" type="button">Add to cart</button>
+          <p class="g-guarantee g-guarantee--inline"><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+<span>60-day money-back guarantee</span></p>
+          <p class="g-small g-muted"></p>
+        </div>
+      </div>
+    </div>
+    <p class="sg-demo__note">Pack cards are radio buttons: arrow keys move, Space selects. The flag states a checkable fact ("Lowest price per refill"), never "Most popular" without sales data.</p>
+  </div>
+
+  <div class="sg-demo"><h3 class="sg-demo__title">Bundle selector</h3>
+    <div class="sg-demo__stage">
+      <div class="g-bundle" style="max-width: 560px">
+        <div class="g-bundle__head"><p class="g-strong">Build your routine</p><span class="g-badge g-badge--ink">Bundle</span></div>
+        <label class="g-bundle__item"><input class="g-check" type="checkbox" checked><img class="g-bundle__thumb" src="https://gailcpet.com/cdn/shop/t/14/assets/gailc-cat-reed-kit.webp" alt="" width="64" height="64" loading="lazy"><span><span class="g-strong">Starter kit</span><br><span class="g-small g-muted">Sprayer + 2 refills</span></span><div class="g-price g-price--sm" data-g-price><span class="g-sr">Price</span>
+      <span class="g-price__now" data-g-price-now>$54.00</span></div></label>
+        <label class="g-bundle__item"><input class="g-check" type="checkbox" checked><img class="g-bundle__thumb" src="https://gailcpet.com/cdn/shop/t/14/assets/gailc-cat-reed-refills.webp" alt="" width="64" height="64" loading="lazy"><span><span class="g-strong">3 refills</span><br><span class="g-small g-muted">3 × 150 ml</span></span><div class="g-price g-price--sm" data-g-price><span class="g-sr">Price</span>
+      <span class="g-price__now" data-g-price-now>$60.00</span></div></label>
+        <div class="g-bundle__foot">
+          <div class="g-bundle__total"><span class="g-strong">Bundle total</span><div class="g-price" data-g-price><span class="g-sr">Price</span>
+      <span class="g-price__now" data-g-price-now>$114.00</span></div></div>
+          <button class="g-btn g-btn--primary g-btn--block" type="button">Add bundle to cart</button>
+        </div>
+      </div>
+    </div>
+    <p class="sg-demo__note">A bundle shows a saving only when Shopify holds a real bundle price below the sum of its parts.</p>
+  </div>
+
+  <div class="sg-demo"><h3 class="sg-demo__title">Sticky add-to-cart (mobile)</h3>
+    <div class="sg-demo__stage sg-demo__stage--phone">
+      <div class="sg-phone">
+        <div class="sg-phone__page"><p class="g-small g-muted">Page content scrolls behind. The bar appears once the main button scrolls out of view.</p></div>
+        <div class="g-sticky-atc g-sticky-atc--static">
+          <img class="g-sticky-atc__thumb" src="https://gailcpet.com/cdn/shop/t/14/assets/gailc-cat-reed-kit.webp" alt="" width="48" height="48" loading="lazy">
+          <div><p class="g-sticky-atc__name">Dog Odor Sprayer starter kit</p><div class="g-price g-price--sm" data-g-price><span class="g-sr">Price</span>
+      <span class="g-price__now" data-g-price-now>$54.00</span></div></div>
+          <button class="g-btn g-btn--primary g-btn--sm" type="button">Add to cart</button>
+        </div>
+      </div>
+    </div>
+    <p class="sg-demo__note">Shown under 990px only. Respects the iPhone safe area. Slides in over 250ms; no motion when "reduce motion" is on.</p>
+  </div>
+</section>
+
+<section class="sg-block" id="sg-trust" aria-labelledby="sg-trust-h">
+  <header class="sg-head"><p class="g-eyebrow">Components</p><h2 class="g-h2" id="sg-trust-h">Trust and proof</h2>
+    <p class="g-lead g-prose">Proof is shown plainly: what was tested, by whom, with the report number. Reviews always say where they came from.</p></header>
+
+  <div class="sg-demo"><h3 class="sg-demo__title">Trust strip</h3>
+    <div class="sg-demo__stage sg-demo__stage--flush">
+      <ul class="g-trust g-trust--bar">
+        <li class="g-trust__item"><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+ 60-day money-back guarantee</li>
+        <li class="g-trust__item"><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>
+ Free US shipping</li>
+        <li class="g-trust__item"><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
+ Refillable sprayer</li>
+        <li class="g-trust__item"><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"/><path d="M6.453 15h11.094"/><path d="M8.5 2h7"/></svg>
+ Independent lab test</li>
+      </ul>
+    </div>
+    <p class="sg-demo__note">Each item must be true at checkout. </p>
+  </div>
+
+  <div class="sg-demo"><h3 class="sg-demo__title">Guarantee badge</h3>
+    <div class="sg-demo__stage">
+      <div style="max-width: 560px">
+        
+        <div class="g-guarantee">
+    <div class="g-guarantee__seal" aria-hidden="true"><span>60<small>days</small></span></div>
+    <div class="g-stack g-stack--2">
+      <h3 class="g-h3">60-day money-back guarantee</h3>
+      <p class="g-small">Try it at home for 60 days. If it is not for you, email us and we refund your order. </p><p><a class="g-link g-small" href="#sg-trust">How the guarantee works</a></p></div>
+  </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sg-demo"><h3 class="sg-demo__title">Icon + benefit list</h3>
+    <div class="sg-demo__stage">
+      <div class="g-grid g-grid--2">
+        <ul class="g-benefits">
+          <li class="g-benefit"><span class="g-icon-disc"><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05"/><path d="M12.56 6.6A11 11 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97"/></svg>
+</span><div><p class="g-benefit__title">Breaks down protein residue</p><p class="g-small g-muted">Probiotics and a protease enzyme work on the residue that causes odor.</p></div></li>
+          <li class="g-benefit"><span class="g-icon-disc"><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M12.8 19.6A2 2 0 1 0 14 16H2"/><path d="M17.5 8a2.5 2.5 0 1 1 2 4H2"/><path d="M9.8 4.4A2 2 0 1 1 11 8H2"/></svg>
+</span><div><p class="g-benefit__title">Neutralizes odor at the source</p><p class="g-small g-muted">It works on the spot itself instead of covering it with perfume.</p></div></li>
+          <li class="g-benefit"><span class="g-icon-disc"><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
+</span><div><p class="g-benefit__title">Refillable. Keep the sprayer.</p><p class="g-small g-muted">Twist in a new 150 ml bottle when the old one is empty.</p></div></li>
+        </ul>
+        <ul class="g-ticks">
+          <li class="g-tick"><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+<span>Breaks down protein residue</span></li>
+          <li class="g-tick"><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+<span>Neutralizes odor at the source</span></li>
+          <li class="g-tick"><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+<span>Light scent, no heavy perfume </span></li>
+          <li class="g-tick"><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+<span>Refillable, keep the sprayer</span></li>
+        </ul>
+      </div>
+    </div>
+    <p class="sg-demo__note">Long list for benefit sections, tick list for the hero. Benefit first, feature second.</p>
+  </div>
+
+  <div class="sg-demo"><h3 class="sg-demo__title">Lab-proof card</h3>
+    <div class="sg-demo__stage">
+      <div class="g-lab">
+        <div class="g-stack g-stack--3">
+          <p class="g-label">Independent lab test</p>
+          <p class="g-lab__stat">94%<small>less ammonia</small></p>
+          <p class="g-lab__claim">in a lab gas sample after 24 hours</p>
+          <p class="g-legal">This test measured ammonia in a sealed gas sample. It did not measure odor on a floor or fabric at home.</p>
+        </div>
+        <div class="g-stack g-stack--4">
+          <dl class="g-lab__rows">
+            <div class="g-lab__row"><dt>Before</dt><dd>1.53 mg/m³</dd></div>
+            <div class="g-lab__row"><dt>After 24 hours</dt><dd>0.09 mg/m³</dd></div>
+            <div class="g-lab__row"><dt>Report</dt><dd>2024ZD01151R01</dd></div>
+            <div class="g-lab__row"><dt>Laboratory</dt><dd>Guangdong Detection Center of Microbiology</dd></div>
+          </dl>
+          <p><a class="g-link g-link--arrow g-small" href="#sg-trust">View the report <svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+</a></p>
+        </div>
+      </div>
+    </div>
+    <p class="sg-demo__note">Quote the report exactly and say what was tested. 1.53 to 0.09 is 94%. Worded as an "independent lab test", never "certified". </p>
+  </div>
+
+  <div class="sg-demo"><h3 class="sg-demo__title">Review cards</h3>
+    <div class="sg-demo__stage">
+      <div class="g-grid g-grid--3">
+        <article class="g-review"><blockquote class="g-review__quote">I&#39;ve been burned by many deodorizing sprays; this one deodorizes the best and its scent is light and pleasant. The urine smell from my dog&#39;s accidents really disappears after spraying, and the air at home is much fresher.</blockquote>
+  <p class="g-review__who">
+    <b>Dog owner</b> <time datetime="2026-11-11">Nov 11, 2026</time> <span class="g-muted">Bought: Reed, 2 refills + sprayer</span></p>
+  <p class="g-review__source"><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+<span>Translated review from a GAILC buyer on Tmall, China.</span>
+  </p>
+</article>
+
+        <article class="g-review"><blockquote class="g-review__quote">Strong deodorizing, great for spraying around the litter box. The odor disappears shortly after spraying, and the scent is light, not one of those overpowering ones.</blockquote>
+  <p class="g-review__who">
+    <b>Cat owner</b> <time datetime="2026-11-04">Nov 4, 2026</time> <span class="g-muted">Bought: Reed, 2 refills + sprayer</span></p>
+  <p class="g-review__source"><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+<span>Translated review from a GAILC buyer on Tmall, China.</span>
+  </p>
+</article>
+
+        <article class="g-review"><blockquote class="g-review__quote">I feel the deodorizing doesn&#39;t last very long; needs frequent reapplication.</blockquote>
+  <p class="g-review__who">
+    <b>GAILC buyer</b> <time datetime="2026-08-14">Aug 14, 2026</time> <span class="g-muted">Bought: Refill mix, 5 bottles</span></p>
+  <p class="g-review__source"><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+<span>Translated review from a GAILC buyer on Tmall, China.</span>
+  </p>
+</article>
+
+      </div>
+    </div>
+    <p class="sg-demo__note">These three are real rows from the review master sheet (rows 824, 833 and 811). No names, no faces, no "Verified", and no stars: the sheet holds no star ratings, so the store shows none. Critical reviews are shown too.</p>
+  </div>
+
+  <div class="sg-demo"><h3 class="sg-demo__title">Comparison table: categories only</h3>
+    <div class="sg-demo__stage">
+      <div class="g-compare-wrap" tabindex="0" role="region" aria-label="How approaches to pet odor compare">
+        <table class="g-compare">
+          <thead><tr><th scope="col"><span class="g-sr">What it does</span></th><th scope="col" class="is-us">GAILC sprayer</th><th scope="col">Fragrance sprays</th><th scope="col">Vinegar and DIY mixes</th><th scope="col">Carpet machines</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Works on the protein residue behind the odor</th><td class="is-us"><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" role="img" aria-label="Yes"><path d="M20 6 9 17l-5-5"/></svg>
+</td><td><svg class="g-icon g-compare__no" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" role="img" aria-label="No"><path d="M5 12h14"/></svg>
+<span class="g-compare__note">Adds scent on top</span></td><td><svg class="g-icon g-compare__no" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" role="img" aria-label="No"><path d="M5 12h14"/></svg>
+</td><td><svg class="g-icon g-compare__no" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" role="img" aria-label="No"><path d="M5 12h14"/></svg>
+<span class="g-compare__note">Lifts surface dirt</span></td></tr>
+            <tr><th scope="row">Ready in seconds, no setup</th><td class="is-us"><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" role="img" aria-label="Yes"><path d="M20 6 9 17l-5-5"/></svg>
+</td><td><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" role="img" aria-label="Yes"><path d="M20 6 9 17l-5-5"/></svg>
+</td><td><svg class="g-icon g-compare__no" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" role="img" aria-label="No"><path d="M5 12h14"/></svg>
+<span class="g-compare__note">Mix it yourself</span></td><td><svg class="g-icon g-compare__no" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" role="img" aria-label="No"><path d="M5 12h14"/></svg>
+<span class="g-compare__note">Fill, run, empty</span></td></tr>
+            <tr><th scope="row">Refillable bottle system</th><td class="is-us"><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" role="img" aria-label="Yes"><path d="M20 6 9 17l-5-5"/></svg>
+</td><td><svg class="g-icon g-compare__no" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" role="img" aria-label="No"><path d="M5 12h14"/></svg>
+<span class="g-compare__note">Usually single-use</span></td><td><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" role="img" aria-label="Yes"><path d="M20 6 9 17l-5-5"/></svg>
+</td><td><svg class="g-icon g-compare__no" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" role="img" aria-label="Not applicable"><path d="M5 12h14"/></svg>
+</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p class="sg-demo__note">Compare categories, never named brands, and only on rows that are true and checkable. Scrolls sideways on phones and can be reached by keyboard.</p>
+  </div>
+</section>
+
+<section class="sg-block" id="sg-story" aria-labelledby="sg-story-h">
+  <header class="sg-head"><p class="g-eyebrow">Components</p><h2 class="g-h2" id="sg-story-h">Explaining</h2>
+    <p class="g-lead g-prose">Media with captions, before and after, steps and answers. Warm, sunny homes. Dog pages show dogs, cat pages show cats.</p></header>
+
+  <div class="sg-demo"><h3 class="sg-demo__title">Media block</h3>
+    <div class="sg-demo__stage">
+      <div class="g-grid g-grid--3">
+        <figure class="g-media" style="--g-media-ratio: 1 / 1"><div class="g-media__frame"><img src="https://gailcpet.com/cdn/shop/t/14/assets/gailc-studio-sprayer.webp" alt="White GAILC sprayer with a yellow refill bottle on a white shelf" width="752" height="732" loading="lazy"></div><figcaption class="g-media__cap">Product photo. Matches the real product exactly.</figcaption></figure>
+        <figure class="g-media" style="--g-media-ratio: 1 / 1"><div class="g-media__frame"><img src="https://gailcpet.com/cdn/shop/t/14/assets/gailc-dog-pdp-hero.webp" alt="A hand mists the floor beside a puppy pad with the GAILC sprayer" width="1100" height="1100" loading="lazy"><span class="g-media__flag g-badge g-badge--ink">Dramatization</span></div><figcaption class="g-media__cap">Any AI-generated person or scene carries the "Dramatization" flag.</figcaption></figure>
+        <figure class="g-media" style="--g-media-ratio: 1 / 1"><div class="g-media__frame"><img src="https://gailcpet.com/cdn/shop/t/14/assets/gailc-dog-pdp-sofa.webp" alt="A woman and her dog relax on a sofa in a sunny living room" width="900" height="600" loading="lazy"><span class="g-media__flag g-badge g-badge--ink">Dramatization</span><span class="g-media__play" aria-hidden="true"><svg class="g-icon g-icon--sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg>
+</span></div><figcaption class="g-media__cap">GIF or video: muted, looped, with a visible pause control.</figcaption></figure>
+      </div>
+    </div>
+    <p class="sg-demo__note">English-only packaging in every image. No country-of-origin text in visuals. Alt text describes the picture.</p>
+  </div>
+
+  <div class="sg-demo"><h3 class="sg-demo__title">Before and after</h3>
+    <div class="sg-demo__stage">
+      <div class="g-grid g-grid--2">
+        <figure class="g-media">
+          <div class="g-ba-slider" data-g-ba>
+            <img src="https://gailcpet.com/cdn/shop/t/14/assets/gailc-reed-under-mat-before.webp" alt="Before: a woman finds a stain under the mat by the litter box" width="885" height="887" loading="lazy">
+            <div class="g-ba-slider__after"><img src="https://gailcpet.com/cdn/shop/t/14/assets/gailc-reed-under-mat-after.webp" alt="After: the same room, tidy, with friends on the sofa" width="885" height="887" loading="lazy"></div>
+            <span class="g-ba__tag g-badge g-badge--line">Before</span><span class="g-ba__tag g-ba__tag--after g-badge g-badge--yellow">After</span>
+            <label class="g-sr" for="sg-ba-range">Slide to compare before and after</label>
+            <input class="g-ba-slider__range" id="sg-ba-range" type="range" min="0" max="100" value="50" data-g-ba-range>
+            <span class="g-ba-slider__line" aria-hidden="true"></span><span class="g-ba-slider__knob" aria-hidden="true"><svg class="g-icon g-icon--sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="m9 7-5 5 5 5"/><path d="m15 7 5 5-5 5"/></svg>
+</span>
+          </div>
+          <figcaption class="g-media__cap"><span class="g-badge g-badge--ink">Dramatization</span> Illustrative scene, not a customer photo.</figcaption>
+        </figure>
+        <figure class="g-media">
+          <div class="g-ba">
+            <div class="g-ba__pane"><img src="https://gailcpet.com/cdn/shop/t/14/assets/gailc-reed-under-mat-before.webp" alt="Before: a stain under the mat by the litter box" width="885" height="887" loading="lazy"><span class="g-ba__tag g-badge g-badge--line">Before</span></div>
+            <div class="g-ba__pane"><img src="https://gailcpet.com/cdn/shop/t/14/assets/gailc-reed-under-mat-after.webp" alt="After: the same room, tidy" width="885" height="887" loading="lazy"><span class="g-ba__tag g-badge g-badge--yellow">After</span></div>
+          </div>
+          <figcaption class="g-media__cap">Side by side for narrow columns. Real customer photos get the source label instead of the flag.</figcaption>
+        </figure>
+      </div>
+    </div>
+    <p class="sg-demo__note">Keep before and after honest: same place, same light, no retouching of the result. The slider works with touch, mouse and arrow keys.</p>
+  </div>
+
+  <div class="sg-demo"><h3 class="sg-demo__title">Steps: how to use</h3>
+    <div class="sg-demo__stage">
+      <ol class="g-steps g-steps--row" style="--g-step-count: 3">
+        <li class="g-step"><span class="g-step__num" aria-hidden="true"></span><div class="g-step__body"><p class="g-h3">Find the spot</p><p class="g-small g-muted">The floor by the puppy pad, the sofa throw, the bed cover.</p></div></li>
+        <li class="g-step"><span class="g-step__num" aria-hidden="true"></span><div class="g-step__body"><p class="g-h3">Mist the surface</p><p class="g-small g-muted">Hold the sprayer about 8 inches away and press. </p></div></li>
+        <li class="g-step"><span class="g-step__num" aria-hidden="true"></span><div class="g-step__body"><p class="g-h3">Let it dry</p><p class="g-small g-muted">Mist surfaces, not pets. Keep pets away until the area is dry.</p></div></li>
+      </ol>
+    </div>
+    <p class="sg-demo__note">Three or four steps, each starting with a verb. The safety line is part of the component, not an afterthought.</p>
+  </div>
+
+  <div class="sg-demo"><h3 class="sg-demo__title">FAQ accordion</h3>
+    <div class="sg-demo__stage">
+      <div class="g-faq" style="max-width: 760px">
+        <details class="g-faq__item" open><summary class="g-faq__q">Where can I use it?<span class="g-faq__sign" aria-hidden="true"></span></summary><div class="g-faq__a"><p>On sealed floors, washable throws and pet bed covers. Test a hidden area first. Mist surfaces, not pets, and keep pets away until the area is dry.</p></div></details>
+        <details class="g-faq__item"><summary class="g-faq__q">How long does one refill last?<span class="g-faq__sign" aria-hidden="true"></span></summary><div class="g-faq__a"><p></p></div></details>
+        <details class="g-faq__item"><summary class="g-faq__q">What if it does not work for me?<span class="g-faq__sign" aria-hidden="true"></span></summary><div class="g-faq__a"><p>Email support@gailcpet.com and we will make it right. </p></div></details>
+      </div>
+    </div>
+    <p class="sg-demo__note">Native details and summary: works without JavaScript, with keyboard and screen readers. 64px rows for easy tapping.</p>
+  </div>
+</section>
+
+<section class="sg-block" id="sg-shop" aria-labelledby="sg-shop-h">
+  <header class="sg-head"><p class="g-eyebrow">Components</p><h2 class="g-h2" id="sg-shop-h">Shopping and forms</h2>
+    <p class="g-lead g-prose">Cards for collections and the home page, shop-by tiles, inputs and messages.</p></header>
+
+  <div class="sg-demo"><h3 class="sg-demo__title">Product cards</h3>
+    <div class="sg-demo__stage">
+      <div class="g-grid g-grid--4">
+        <article class="g-pcard"><div class="g-pcard__media g-pcard__media--fit"><img src="https://gailcpet.com/cdn/shop/t/14/assets/gailc-cat-reed-kit.webp" alt="GAILC sprayer with two yellow refill bottles" width="725" height="473" loading="lazy"><div class="g-pcard__flags"><span class="g-badge g-badge--line">For dogs</span></div></div><h3 class="g-pcard__title"><a href="#sg-shop">Dog Odor Sprayer</a></h3><p class="g-pcard__sub">Starter kit: sprayer + 2 refills</p><div class="g-price g-price--sm" data-g-price><span class="g-sr">Price</span>
+      <span class="g-price__now" data-g-price-now>$54.00</span></div></article>
+        <article class="g-pcard"><div class="g-pcard__media g-pcard__media--fit"><img src="https://gailcpet.com/cdn/shop/t/14/assets/gailc-cat-reed-refills.webp" alt="Three yellow GAILC refill bottles" width="685" height="531" loading="lazy"><div class="g-pcard__flags"><span class="g-badge g-badge--cream">Refill</span></div></div><h3 class="g-pcard__title"><a href="#sg-shop">Reed refills</a></h3><p class="g-pcard__sub">3 × 150 ml</p><div class="g-price g-price--sm" data-g-price><span class="g-sr">Sale price</span>
+      <span class="g-price__now" data-g-price-now>$60.00</span>
+      <span class="g-sr">Regular price</span>
+      <s class="g-price__was" data-g-price-was>$72.00</s><span class="g-badge g-badge--yellow g-price__save" data-g-price-save>Save 17%</span></div></article>
+        <article class="g-pcard"><div class="g-pcard__media"><img src="https://gailcpet.com/cdn/shop/t/14/assets/gailc-studio-sprayer.webp" alt="White GAILC sprayer" width="752" height="732" loading="lazy"><div class="g-pcard__flags"><span class="g-badge g-badge--muted">Sold out</span></div></div><h3 class="g-pcard__title"><a href="#sg-shop">Odor sprayer, single</a></h3><p class="g-pcard__sub">Sprayer only</p><div class="g-price g-price--sm" data-g-price><span class="g-sr">Price</span>
+      <span class="g-price__now" data-g-price-now>$30.00</span></div></article>
+        <article class="g-pcard"><div class="g-pcard__media"><img src="https://gailcpet.com/cdn/shop/t/14/assets/gailc-studio-sprayer.webp" alt="White GAILC sprayer" width="752" height="732" loading="lazy"></div><h3 class="g-pcard__title"><a href="#sg-shop">Product without a price</a></h3><p class="g-pcard__sub">Hidden from shoppers until priced</p></article>
+      </div>
+    </div>
+    <p class="sg-demo__note">The whole card is one link. Product photos sit on the cool studio backdrop. Sample numbers only.</p>
+  </div>
+
+  <div class="sg-demo"><h3 class="sg-demo__title">Shop-by tiles</h3>
+    <div class="sg-demo__stage">
+      <div class="g-grid g-grid--4">
+        <a class="g-tile" href="#sg-shop" style="background: var(--g-surface-accent)"><span class="g-tile__label">Shop dogs <svg class="g-icon g-icon--sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+</span></a>
+        <a class="g-tile" href="#sg-shop"><span class="g-tile__label">Shop cats <svg class="g-icon g-icon--sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+</span></a>
+        <a class="g-tile" href="#sg-shop" style="background: var(--g-surface-positive)"><span class="g-tile__label">Oral care <svg class="g-icon g-icon--sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+</span></a>
+        <a class="g-tile" href="#sg-shop" style="background: var(--g-surface-studio)"><span class="g-tile__label">Home and odor care <svg class="g-icon g-icon--sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+</span></a>
+      </div>
+    </div>
+    <p class="sg-demo__note">Flat colour fields or a photo. </p>
+  </div>
+
+  <div class="sg-demo"><h3 class="sg-demo__title">Forms and messages</h3>
+    <div class="sg-demo__stage">
+      <div class="g-grid g-grid--2">
+        <div class="g-stack g-stack--6">
+          <div class="g-field"><label class="g-field__label" for="sg-name">First name</label><input class="g-input" id="sg-name" type="text" autocomplete="given-name" placeholder="Your first name"></div>
+          <div class="g-field g-field--error"><label class="g-field__label" for="sg-email">Email</label><input class="g-input" id="sg-email" type="email" autocomplete="email" value="name@" aria-invalid="true" aria-describedby="sg-email-err"><p class="g-field__error" id="sg-email-err"><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+ Enter a full email address, like name@example.com.</p></div>
+          <form class="g-inline-form" onsubmit="return false"><label class="g-sr" for="sg-news">Email address</label><input class="g-input" id="sg-news" type="email" autocomplete="email" placeholder="Email address"><button class="g-btn g-btn--primary" type="submit">Sign up</button></form>
+        </div>
+        <div class="g-stack">
+          <div class="g-alert g-alert--positive" role="status"><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16 9-5.5 5.5L8 12"/></svg>
+<p><b class="g-strong">Added to your cart.</b> Dog Odor Sprayer starter kit.</p></div>
+          <div class="g-alert g-alert--note"><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+<p><b class="g-strong">Mist surfaces, not pets.</b> Keep pets away until the area is dry.</p></div>
+          <div class="g-alert g-alert--error" role="alert"><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+<p><b class="g-strong">We could not add that.</b> Only 2 left in stock. Lower the quantity and try again.</p></div>
+          <div class="g-row"><label class="g-row"><input class="g-check" type="checkbox" checked> <span class="g-small">Email me care tips</span></label><label class="g-row"><input class="g-check g-check--radio" type="radio" name="sg-r" checked> <span class="g-small">Dog</span></label><label class="g-row"><input class="g-check g-check--radio" type="radio" name="sg-r"> <span class="g-small">Cat</span></label></div>
+        </div>
+      </div>
+    </div>
+    <p class="sg-demo__note">Labels sit above fields and never disappear. Errors say what went wrong and how to fix it. Red appears only here.</p>
+  </div>
+</section>
+
+<section class="sg-block" id="sg-nav" aria-labelledby="sg-nav-h">
+  <header class="sg-head"><p class="g-eyebrow">Components</p><h2 class="g-h2" id="sg-nav-h">Navigation</h2>
+    <p class="g-lead g-prose">Announcement bar, header, menus and footer. Shop Dogs, Shop Cats, Shop by Need, Our Story, Help.</p></header>
+
+  <div class="sg-demo"><h3 class="sg-demo__title">Announcement bar and header (desktop)</h3>
+    <div class="sg-demo__stage sg-demo__stage--flush sg-demo__stage--desktop" tabindex="0" role="region" aria-label="Desktop header example">
+      <div class="g-announce"><svg class="g-icon g-icon--sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>
+<span>Free US shipping on every order </span></div>
+      <div class="g-header">
+        <div class="g-container g-header__bar">
+          <div class="g-header__left"><button class="g-icon-btn" type="button" aria-label="Open menu"><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg>
+</button></div>
+          <a class="g-header__logo" href="#sg-nav" aria-label="GAILC home"><img src="../../theme/assets/gailc-lockup-compact.svg" alt="GAILC" width="176" height="30"></a>
+          <nav class="g-header__nav" aria-label="Main (demo)">
+            <a class="g-nav__link" href="#sg-nav">Shop Dogs</a>
+            <a class="g-nav__link" href="#sg-nav">Shop Cats</a>
+            <button class="g-nav__link" type="button" aria-expanded="true">Shop by Need <svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+</button>
+            <a class="g-nav__link" href="#sg-nav">Our Story</a>
+            <a class="g-nav__link" href="#sg-nav">Help</a>
+          </nav>
+          <div class="g-header__tools">
+            <button class="g-icon-btn" type="button" aria-label="Search"><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+</button>
+            <a class="g-icon-btn" href="#sg-nav" aria-label="Account"><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+</a>
+            <a class="g-icon-btn" href="#sg-nav" aria-label="Cart, 2 items"><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M16 10a4 4 0 0 1-8 0"/><path d="M3.103 6.034h17.794"/><path d="M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z"/></svg>
+<span class="g-cart-count" aria-hidden="true">2</span></a>
+          </div>
+        </div>
+      </div>
+      <div class="g-mega">
+        <div class="g-container g-mega__grid">
+          <div><p class="g-label">Shop by need</p>
+            <ul class="g-mega__list">
+              <li><a href="#sg-nav"><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M15 10V9"/><path d="M16.472 15a6 6 0 0 1-8.943 0"/><path d="M9 10V9"/><circle cx="12" cy="12" r="10"/></svg>
+ Oral care</a></li>
+              <li><a href="#sg-nav"><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="m12 19 8-3"/><path d="M14 6h-2"/><path d="M18 8.172V5a1 1 0 0 0-1-1h-2a1 1 0 0 0-1 1v3.172"/><path d="m20 11-8 3"/><path d="M20 20a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2v-9a3 3 0 0 1 3-3h2a3 3 0 0 1 3 3z"/><path d="M4 10h.01"/><path d="M4 2h.01"/><path d="M4 6h.01"/><path d="M8 4h.01"/><path d="M8 8h.01"/></svg>
+ Home and odor care</a></li>
+              <li><a href="#sg-nav"><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M10 4 8 6"/><path d="M17 19v2"/><path d="M2 12h20"/><path d="M7 19v2"/><path d="M9 5 7.621 3.621A2.121 2.121 0 0 0 4 5v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></svg>
+ Grooming and coat</a></li>
+              <li><a href="#sg-nav"><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M12 5c.67 0 1.35.09 2 .26 1.78-2 5.03-2.84 6.42-2.26 1.4.58-.42 7-.42 7 .57 1.07 1 2.24 1 3.44C21 17.9 16.97 21 12 21s-9-3-9-7.56c0-1.25.5-2.4 1-3.44 0 0-1.89-6.42-.5-7s4.72.23 6.5 2.23A9 9 0 0 1 12 5"/><path d="M8 14v.5"/><path d="M16 14v.5"/><path d="M11.25 16.25h1.5L12 17z"/></svg>
+ Litter</a></li>
+              <li><a href="#sg-nav"><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M17 10c.7-.7 1.69 0 2.5 0a2.5 2.5 0 1 0 0-5 .5.5 0 0 1-.5-.5 2.5 2.5 0 1 0-5 0c0 .81.7 1.8 0 2.5l-7 7c-.7.7-1.69 0-2.5 0a2.5 2.5 0 0 0 0 5c.28 0 .5.22.5.5a2.5 2.5 0 1 0 5 0c0-.81-.7-1.8 0-2.5Z"/></svg>
+ Treats and nutrition</a></li>
+            </ul>
+          </div>
+          <div><p class="g-label">Shop by pet</p>
+            <ul class="g-mega__list">
+              <li><a href="#sg-nav"><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M11.25 16.25h1.5L12 17z"/><path d="M16 14v.5"/><path d="M4.42 11.247A13.2 13.2 0 0 0 4 14.556C4 18.728 7.582 21 12 21s8-2.272 8-6.444a11.7 11.7 0 0 0-.493-3.309"/><path d="M8 14v.5"/><path d="M8.5 8.5c-.384 1.05-1.083 2.028-2.344 2.5-1.931.722-3.576-.297-3.656-1-.113-.994 1.177-6.53 4-7 1.923-.321 3.651.845 3.651 2.235A7.5 7.5 0 0 1 14 5.277c0-1.39 1.844-2.598 3.767-2.277 2.823.47 4.113 6.006 4 7-.08.703-1.725 1.722-3.656 1-1.261-.472-1.855-1.45-2.239-2.5"/></svg>
+ Everything for dogs</a></li>
+              <li><a href="#sg-nav"><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M12 5c.67 0 1.35.09 2 .26 1.78-2 5.03-2.84 6.42-2.26 1.4.58-.42 7-.42 7 .57 1.07 1 2.24 1 3.44C21 17.9 16.97 21 12 21s-9-3-9-7.56c0-1.25.5-2.4 1-3.44 0 0-1.89-6.42-.5-7s4.72.23 6.5 2.23A9 9 0 0 1 12 5"/><path d="M8 14v.5"/><path d="M16 14v.5"/><path d="M11.25 16.25h1.5L12 17z"/></svg>
+ Everything for cats</a></li>
+              <li><a href="#sg-nav"><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
+ Refills</a></li>
+            </ul>
+          </div>
+          <a class="g-tile" href="#sg-nav" style="min-height: 220px"><img src="https://gailcpet.com/cdn/shop/t/14/assets/gailc-cat-reed-kit.webp" alt="" width="725" height="473" loading="lazy"><span class="g-tile__label">Dog Odor Sprayer <svg class="g-icon g-icon--sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+</span></a>
+        </div>
+      </div>
+    </div>
+    <p class="sg-demo__note">Logo left, five links, three tools. The mega menu opens on click and closes with Escape. Cart count sits on yellow with ink numerals.</p>
+  </div>
+
+  <div class="sg-demo"><h3 class="sg-demo__title">Header and menu (mobile)</h3>
+    <div class="sg-demo__stage">
+      <div class="g-grid g-grid--2">
+        <div class="sg-phone">
+          <div class="g-announce">Free US shipping on every order</div>
+          <div class="g-header" style="container-type: normal">
+            <div class="g-header__bar sg-mobilebar" style="padding-inline: var(--g-space-2)">
+              <div class="g-header__left" style="display:flex"><button class="g-icon-btn" type="button" aria-label="Open menu"><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg>
+</button></div>
+              <a class="g-header__logo" href="#sg-nav" aria-label="GAILC home" style="justify-self:center;order:0"><img src="../../theme/assets/gailc-lockup-compact.svg" alt="GAILC" width="148" height="25" style="width:148px"></a>
+              <div class="g-header__tools"><a class="g-icon-btn" href="#sg-nav" aria-label="Cart, 2 items"><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M16 10a4 4 0 0 1-8 0"/><path d="M3.103 6.034h17.794"/><path d="M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z"/></svg>
+<span class="g-cart-count" aria-hidden="true">2</span></a></div>
+            </div>
+          </div>
+          <div class="sg-phone__page"><p class="g-small g-muted">Menu left, logo centred, cart right. 44px touch targets.</p></div>
+        </div>
+        <div class="g-drawer">
+          <div class="g-drawer__head"><img src="../../theme/assets/gailc-symbol.svg" alt="GAILC" width="66" height="32"><button class="g-icon-btn" type="button" aria-label="Close menu"><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+</button></div>
+          <div class="g-drawer__body">
+            <a class="g-drawer__link" href="#sg-nav">Shop Dogs <svg class="g-icon g-icon--sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+</a>
+            <a class="g-drawer__link" href="#sg-nav">Shop Cats <svg class="g-icon g-icon--sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+</a>
+            <details class="g-drawer__group" open><summary>Shop by Need <svg class="g-icon g-icon--sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+</summary>
+              <div class="g-drawer__sub"><a href="#sg-nav"><svg class="g-icon g-icon--sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M15 10V9"/><path d="M16.472 15a6 6 0 0 1-8.943 0"/><path d="M9 10V9"/><circle cx="12" cy="12" r="10"/></svg>
+ Oral care</a><a href="#sg-nav"><svg class="g-icon g-icon--sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="m12 19 8-3"/><path d="M14 6h-2"/><path d="M18 8.172V5a1 1 0 0 0-1-1h-2a1 1 0 0 0-1 1v3.172"/><path d="m20 11-8 3"/><path d="M20 20a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2v-9a3 3 0 0 1 3-3h2a3 3 0 0 1 3 3z"/><path d="M4 10h.01"/><path d="M4 2h.01"/><path d="M4 6h.01"/><path d="M8 4h.01"/><path d="M8 8h.01"/></svg>
+ Home and odor care</a><a href="#sg-nav"><svg class="g-icon g-icon--sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M10 4 8 6"/><path d="M17 19v2"/><path d="M2 12h20"/><path d="M7 19v2"/><path d="M9 5 7.621 3.621A2.121 2.121 0 0 0 4 5v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></svg>
+ Grooming and coat</a><a href="#sg-nav"><svg class="g-icon g-icon--sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M12 5c.67 0 1.35.09 2 .26 1.78-2 5.03-2.84 6.42-2.26 1.4.58-.42 7-.42 7 .57 1.07 1 2.24 1 3.44C21 17.9 16.97 21 12 21s-9-3-9-7.56c0-1.25.5-2.4 1-3.44 0 0-1.89-6.42-.5-7s4.72.23 6.5 2.23A9 9 0 0 1 12 5"/><path d="M8 14v.5"/><path d="M16 14v.5"/><path d="M11.25 16.25h1.5L12 17z"/></svg>
+ Litter</a><a href="#sg-nav"><svg class="g-icon g-icon--sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M17 10c.7-.7 1.69 0 2.5 0a2.5 2.5 0 1 0 0-5 .5.5 0 0 1-.5-.5 2.5 2.5 0 1 0-5 0c0 .81.7 1.8 0 2.5l-7 7c-.7.7-1.69 0-2.5 0a2.5 2.5 0 0 0 0 5c.28 0 .5.22.5.5a2.5 2.5 0 1 0 5 0c0-.81-.7-1.8 0-2.5Z"/></svg>
+ Treats and nutrition</a></div>
+            </details>
+            <a class="g-drawer__link" href="#sg-nav">Our Story <svg class="g-icon g-icon--sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+</a>
+            <a class="g-drawer__link" href="#sg-nav">Help <svg class="g-icon g-icon--sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+</a>
+          </div>
+          <div class="g-drawer__foot"><a class="g-btn g-btn--ink g-btn--block" href="#sg-nav"><svg class="g-icon g-icon--sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+ Log in</a><p class="g-small g-muted">support@gailcpet.com</p></div>
+        </div>
+      </div>
+    </div>
+    <p class="sg-demo__note">The drawer traps focus while open, closes with Escape and returns focus to the menu button.</p>
+  </div>
+
+  <div class="sg-demo"><h3 class="sg-demo__title">Footer</h3>
+    <div class="sg-demo__stage sg-demo__stage--flush">
+      <div class="g-footer g-on-dark">
+        <div class="g-container">
+          <div class="g-footer__grid">
+            <div class="g-footer__brand g-stack g-stack--6">
+              <img src="../../theme/assets/gailc-lockup-horizontal-white.svg" alt="GAILC, probiotic products for pets" width="220" height="44" loading="lazy">
+              <p>The baby-grade standard for pets.</p>
+              <form class="g-inline-form" onsubmit="return false"><label class="g-sr" for="sg-foot-news">Email address</label><input class="g-input" id="sg-foot-news" type="email" autocomplete="email" placeholder="Email address"><button class="g-btn g-btn--primary" type="submit">Sign up</button></form>
+              <p class="g-legal">New products and care tips. No made-up discounts.</p>
+            </div>
+            <div><p class="g-footer__title">Shop</p><ul class="g-footer__links"><li><a href="#sg-nav">Shop dogs</a></li><li><a href="#sg-nav">Shop cats</a></li><li><a href="#sg-nav">Shop by need</a></li><li><a href="#sg-nav">Refills</a></li></ul></div>
+            <div><p class="g-footer__title">GAILC</p><ul class="g-footer__links"><li><a href="#sg-nav">Our story</a></li><li><a href="#sg-nav">Customer reviews</a></li><li><a href="#sg-nav">Lab tests</a></li></ul></div>
+            <div><p class="g-footer__title">Help</p><ul class="g-footer__links"><li><a href="#sg-nav">Care and order help</a></li><li><a href="#sg-nav">Shipping and returns</a></li><li><a href="#sg-nav">Contact</a></li><li><a href="#sg-nav">support@gailcpet.com</a></li></ul></div>
+          </div>
+          <div class="g-footer__base">
+            <p>Copyright © 2026 GAILC. All rights reserved. <a class="g-link" href="#sg-nav">Privacy</a> · <a class="g-link" href="#sg-nav">Terms</a> · <a class="g-link" href="#sg-nav">Your privacy choices</a></p>
+            <ul class="g-footer__pay" aria-label="Payment methods accepted"><li><svg class="g-pay" viewBox="0 0 38 24" role="img" aria-label="visa"><rect width="38" height="24" rx="4" fill="#fff"/></svg></li><li><svg class="g-pay" viewBox="0 0 38 24" role="img" aria-label="master"><rect width="38" height="24" rx="4" fill="#fff"/></svg></li><li><svg class="g-pay" viewBox="0 0 38 24" role="img" aria-label="american_express"><rect width="38" height="24" rx="4" fill="#fff"/></svg></li><li><svg class="g-pay" viewBox="0 0 38 24" role="img" aria-label="shopify_pay"><rect width="38" height="24" rx="4" fill="#fff"/></svg></li><li><svg class="g-pay" viewBox="0 0 38 24" role="img" aria-label="apple_pay"><rect width="38" height="24" rx="4" fill="#fff"/></svg></li><li><svg class="g-pay" viewBox="0 0 38 24" role="img" aria-label="paypal"><rect width="38" height="24" rx="4" fill="#fff"/></svg></li></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="sg-demo__note">Ink ground, reversed lockup. Payment icons come from the store's real enabled methods. Social links appear once the accounts exist. </p>
+  </div>
+</section>
+
+<section class="sg-block" id="sg-voice" aria-labelledby="sg-voice-h">
+  <header class="sg-head"><p class="g-eyebrow">Rules</p><h2 class="g-h2" id="sg-voice-h">Voice, claims and imagery</h2>
+    <p class="g-lead g-prose">Calm, precise, caring. Short sentences in plain US English. Specific beats clever. Odor language is about smell and residue.</p></header>
+  <div class="g-grid g-grid--2">
+    <div class="g-card g-card--line g-stack">
+      <p class="g-badge g-badge--mint" style="align-self:flex-start">Say</p>
+      <ul class="g-ticks">
+        <li class="g-tick"><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+<span>"Breaks down protein residue that causes odor."</span></li>
+        <li class="g-tick"><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+<span>"Neutralizes odor at the source."</span></li>
+        <li class="g-tick"><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+<span>"Reduced ammonia by 94% in a 24-hour lab gas test (Report 2024ZD01151R01)."</span></li>
+        <li class="g-tick"><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+<span>"Mist surfaces, not pets. Keep pets away until the area is dry."</span></li>
+        <li class="g-tick"><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+<span>"Helps freshen breath." "Supports a clean-mouth routine."</span></li>
+        <li class="g-tick"><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+<span>"Translated review from a GAILC buyer on Tmall, China."</span></li>
+      </ul>
+    </div>
+    <div class="g-card g-card--line g-stack">
+      <p class="g-badge g-badge--ink" style="align-self:flex-start">Never</p>
+      <ul class="g-stack g-stack--3 g-small">
+        <li><b class="g-strong">Claims about microbes or pests.</b> GAILC talks about smell and residue only.</li>
+        <li><b class="g-strong">Safety promises for pets or children.</b> Use the "mist surfaces, not pets" line.</li>
+        <li><b class="g-strong">Health or disease claims.</b> Add: "Not intended to diagnose, treat, cure or prevent any disease. Ask your veterinarian about health concerns."</li>
+        <li><b class="g-strong">Invented proof.</b> No made-up reviews, names, ratings, experts, seals or statistics.</li>
+        <li><b class="g-strong">Named competitors.</b> Compare categories on true, checkable points.</li>
+        <li><b class="g-strong">False urgency.</b> No countdowns, no stock counters, no "was" price that was never charged.</li>
+        <li><b class="g-strong">Exclamation marks, fear or "miracle" talk.</b></li>
+      </ul>
+    </div>
+  </div>
+  <div class="g-grid g-grid--3 sg-rules">
+    <div class="g-card g-card--line g-stack g-stack--2"><span class="g-icon-disc"><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+</span><p class="g-strong">Warm, sunny homes</p><p class="g-small g-muted">Cream, wood and natural light. Real product photos that match the product exactly.</p></div>
+    <div class="g-card g-card--line g-stack g-stack--2"><span class="g-icon-disc"><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045q-.64-2.065-2.7-2.705A3.5 3.5 0 0 1 5.5 10Z"/></svg>
+</span><p class="g-strong">One pet per page</p><p class="g-small g-muted">Dog pages show dogs only. Cat pages show cats only. Mascots stay on snacks, pads and promos.</p></div>
+    <div class="g-card g-card--line g-stack g-stack--2"><span class="g-icon-disc"><svg class="g-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
+</span><p class="g-strong">Honest pictures</p><p class="g-small g-muted">English-only packaging. Any AI-generated person, vet or scene is labelled "Dramatization".</p></div>
+  </div>
+</section>
+
+
+      <footer class="sg-foot">
+        <img src="../../theme/assets/gailc-symbol.svg" alt="" width="66" height="32" loading="lazy">
+        <p class="g-small g-muted">GAILC Brand System v2. Source of truth: <span class="sg-code">brand/tokens.json</span>. Use your smile to change the world.</p>
+      </footer>
+    </div>
+  </div>
+</div>
+
+
+</main></body></html>

@@ -28,3 +28,14 @@ campaigns/skinofab/_site/
 node_modules/
 .DS_Store
 cowork-skills/
+
+# secrets: never commit
+.env
+.env.*
+!.env.example
+
+# gailc-store: full-page QA screenshots are large and regenerable (JPEG slices are committed)
+gailc-store/qa/**/*-390.png
+gailc-store/qa/**/*-1440.png
+gailc-store/brand/logo/logo-sheet.html
+gailc-store/brand/source/
