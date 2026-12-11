@@ -500,8 +500,6 @@ button { font: inherit; }
 .shapes__h { margin-bottom: var(--space-5); }
 .shapes__row { display: grid; gap: var(--space-6); }
 .shape { display: grid; gap: var(--space-3); align-content: start; }
-.shape--two { grid-template-columns: 1fr 1fr; }
-.shape--two .shape__txt { grid-column: 1 / -1; }
 .shape__n { color: var(--indigo); letter-spacing: .14em; }
 .shape__d { margin-top: 4px; font-size: 16px; line-height: 25px; }
 .facts { display: grid; gap: var(--space-5); margin-top: var(--space-8); }
@@ -680,8 +678,7 @@ button { font: inherit; }
   .revs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .capsline { font-size: 50px; line-height: 54px; }
   .ruler { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .shapes__row { grid-template-columns: calc((100% - 2 * var(--space-6)) / 3) minmax(0, 1fr); }   /* three equal photo columns: the captions line up */
-  .shape--two { grid-template-columns: 1fr 1fr; column-gap: var(--space-6); }
+  .shapes__row { grid-template-columns: repeat(2, minmax(0, 1fr)); }   /* v10: one photo per shape (the knee photo is out), the captions line up */
   .facts { grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); }
   .specs { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-6); }
   .gcard { grid-template-columns: 220px minmax(0, 1fr); text-align: left; justify-items: start; align-items: center; gap: var(--space-8); }
@@ -725,7 +722,6 @@ button { font: inherit; }
   .capsline { font-size: 60px; line-height: 62px; }
   .ruler span { font-size: 22px; line-height: 27px; }
   .shapes__row { gap: var(--space-7); grid-template-columns: calc((100% - 2 * var(--space-7)) / 3) minmax(0, 1fr); }
-  .shape--two { column-gap: var(--space-7); }
   .gcard__second { font-size: 26px; line-height: 33px; }
   .offer__grid { grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: 80px; }
   .offer__art { position: sticky; top: 32px; }
