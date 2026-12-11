@@ -100,6 +100,12 @@ sample on that… just put a small title… a small element with sample on it. F
 - **Any SAMPLE on the live store.** Testimonials, doctors, videos and customer photos show on review builds and the
   unpublished preview theme only, stamped SAMPLE, until real ones exist (docs/15).
 
+**Found in the live check (11 Dec 2026, fixed the same day).** The step 16 deal lines ("**Buy 1, get 1 free.** Two
+boxes, twenty plasters.") broke one word per line, in every build at every width: the list was a two-column grid (tick,
+text), and a grid turns the bold deal and the words after it into separate items, so the words fell into the 22 px
+tick column. The tick is now placed on its own and the line stays one line of text (two at 390 px). No words changed.
+A new test fails if any text in a grid or flex row is squeezed narrower than 80 px (`tools/test_page.mjs`).
+
 ## v9, the whole story in step 6, in nine acts (10 Dec 2026)
 
 **What Zed asked** (in order): "the whole story from Act 0 to the final act must be explained not as a small part,
