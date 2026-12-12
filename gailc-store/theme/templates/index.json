@@ -335,7 +335,8 @@
         "p9",
         "p10",
         "p11"
-      ]
+      ],
+      "disabled": true
     },
     "brand": {
       "type": "gailc-brand-band",
@@ -417,63 +418,108 @@
           "type": "review",
           "settings": {
             "product": "gailc-dog-odor-spray",
-            "review": 4
+            "review": 4,
+            "photo": "g-odor-ugc-dog-6",
+            "photo_alt": "Buyer photo: a hand holding the GAILC Mist Gun beside its box"
           }
         },
         "rev2": {
           "type": "review",
           "settings": {
-            "product": "gailc-cat-dental-water",
-            "review": 2
+            "product": "gailc-refillable-pet-odor-sprayer",
+            "review": 4,
+            "photo": "g-odor-ugc-cat-6",
+            "photo_alt": "Buyer photo: the GAILC Mist Gun misting a litter box, its blue light on"
           }
         },
         "rev3": {
           "type": "review",
           "settings": {
-            "product": "gailc-folding-litter-box",
-            "review": 4
+            "product": "gailc-dog-dental-water",
+            "review": 4,
+            "photo": "g-ddw-ugc-5",
+            "photo_alt": "Buyer photo: a brown poodle sitting beside a bottle of GAILC Dog Dental Water and a water bowl"
           }
         },
         "rev4": {
           "type": "review",
           "settings": {
-            "product": "gailc-dog-dental-water",
-            "review": 4
+            "product": "gailc-cat-dental-water",
+            "review": 2,
+            "photo": "g-cdw-ugc-4",
+            "photo_alt": "Buyer photo: a grey and white cat drinking from a bowl beside a bottle of GAILC Cat Dental Water"
           }
         },
         "rev5": {
           "type": "review",
           "settings": {
-            "product": "gailc-refillable-pet-odor-sprayer",
-            "review": 4
+            "product": "gailc-folding-litter-box",
+            "review": 4,
+            "photo": "g-flb-ugc-3",
+            "photo_alt": "Buyer photo: a long-haired kitten stepping into the yellow GAILC Folding Litter Box"
           }
         },
         "rev6": {
           "type": "review",
           "settings": {
-            "product": "gailc-pocket-grooming-wipes",
-            "review": 4
+            "product": "gailc-pet-toothpaste-and-brush-set",
+            "review": 4,
+            "photo": "g-tp-ugc-12",
+            "photo_alt": "Buyer photo: a white cat lying beside GAILC toothpaste and a finger brush"
           }
         },
         "rev7": {
           "type": "review",
           "settings": {
-            "product": "gailc-pet-toothpaste-and-brush-set",
-            "review": 4
+            "product": "gailc-pet-ear-cleaner",
+            "review": 2,
+            "photo": "g-ear-ugc-1",
+            "photo_alt": "Buyer photo: a small dog sitting behind a box of GAILC single-use ear cleaner vials"
           }
         },
         "rev8": {
           "type": "review",
           "settings": {
-            "product": "gailc-pet-bowl-cleaning-mousse",
-            "review": 1
+            "product": "gailc-pocket-grooming-wipes",
+            "review": 3,
+            "photo": "g-wipe-ugc-1",
+            "photo_alt": "Buyer photo: a long-haired cat resting beside a pack of GAILC grooming wipes"
           }
         },
         "rev9": {
           "type": "review",
           "settings": {
-            "product": "gailc-pet-ear-cleaner",
-            "review": 4
+            "product": "gailc-pet-odor-mist-sprayer",
+            "review": 1,
+            "photo": "g-odor-ugc-home-3",
+            "photo_alt": "Buyer photo: the GAILC Mist Gun with two refills on a table"
+          }
+        },
+        "rev10": {
+          "type": "review",
+          "settings": {
+            "product": "gailc-pet-dental-water",
+            "review": 6,
+            "photo": "g-pdw-ugc-15",
+            "photo_alt": "Buyer photo: a Shiba Inu sitting beside a bottle of GAILC dental water"
+          }
+        },
+        "rev11": {
+          "type": "review",
+          "settings": {
+            "product": "gailc-pet-bowl-cleaning-mousse",
+            "review": 1,
+            "photo": "g-mou-ugc-4",
+            "photo_alt": "Buyer photo: GAILC cleaning mousse foaming in a steel pet bowl"
+          }
+        },
+        "rev12": {
+          "type": "review",
+          "settings": {
+            "product": "gailc-dog-pee-pads",
+            "review": 1,
+            "photo": "g-pad-ugc",
+            "photo_alt": "Buyer photo: a Shih Tzu lying on the floor at home"
           }
         }
       },
@@ -486,13 +532,20 @@
         "rev6",
         "rev7",
         "rev8",
-        "rev9"
+        "rev9",
+        "rev10",
+        "rev11",
+        "rev12"
       ],
       "settings": {
         "eyebrow": "Across the range",
-        "heading": "What buyers say, product by product",
-        "text": "Nine products, nine buyers, including one who found the litter box a little shallow. Every review is real, dated and shown with where it was posted.",
-        "note": "Reviews posted by GAILC buyers on its stores in China, translated from Chinese. Each card names the store it came from.",
+        "heading": "Real homes, real reviews",
+        "text": "Twelve products, twelve buyer photos, and what buyers wrote, including one who found the litter box a little shallow. Every review is real, dated and shown with where it was posted.",
+        "rating": "4.9",
+        "rating_label": "GAILC overall rating",
+        "rating_todo": "where the 4.9 comes from (e.g. Tmall store rating) and its date. It shows on the live site once the source is filled in (Z-26)",
+        "photo_badge": "Buyer photo",
+        "note": "Photos and reviews from GAILC buyers in China; reviews translated from Chinese. Each card pairs a buyer photo and a buyer review of the same product, which may come from different buyers.",
         "surface": "mist"
       }
     },
