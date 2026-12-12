@@ -83,7 +83,10 @@ Live theme: `GAILC Brand v2 (build) — 2026-12-11` (ID 187774828621), published
 
 - [x] Part 8: the two odor pages (dog and cat), 13 fixes, `docs/ODOR_PAGES_CHANGELOG.md`. Banned-claim hits 47 → 0 (dog) and 104 → 0 (cat); invented names 40 → 0; unbacked star ratings 42 → 0
 - [x] Sales pages for the other 21 listings: 22 decks validate PASS, 22 templates on v3, template suffixes set (D-46)
-- [ ] Visual re-QA of the 21 new sales pages after the WebP media fix
+- [x] Visual re-QA of all 22 sales pages on v3 (`qa/sales-v3/log.txt`): every page 1 H1, sections 01 to 20 in order at 390 and 1440, 0 flags, 0 broken images, 0 JS errors
+- [x] Store pages re-shot (`qa/pages-v3/`): home, dogs, cats, oral care, all products, contact, cart, search pass. About, Help and Reviews return 404 because those pages are hidden (Z-14)
+- [x] Cat Litter Companion: clean sachet image on the page and the home card; flagged supplier photos (FDA / SGS marks, "Bacteria Control") held back from gallery, structured data, sticky bar and share image (D-52). Re-shot in `qa/fix-v3/`: home, litter companion, 3 treat pages, finger wipes all pass
+- [ ] Gate 3: remove the flagged litter companion photos from the product itself (Z-24, L-12)
 - [ ] Catalogue decisions table: dental water 8 → 2, odor family roles, bundles → **gate 3**
 - [x] `docs/PRICING.xlsx`: 61 variants, formulas for cost → rule price → charm price → margin → per-unit, SKU plan, 4 bundles. **Gate 2:** needs supplier costs (O-3)
 - [x] Collections fixed (D-41); missing tags added to Pet Dental Water
@@ -100,6 +103,7 @@ Live theme: `GAILC Brand v2 (build) — 2026-12-11` (ID 187774828621), published
 | Gate 2 | Prices: every variant is 0.00 | `PRICING.xlsx` ready: type supplier costs in column I, then approve |
 | Store setting | US shipping zone and rates. Today: Hong Kong only | Needs Zed |
 | Gate 3 | Remove 4 Chamomile variants; merge 5 legacy dental-water listings; redirects | Rows marked red in `PRICING.xlsx` |
+| Gate 3 | Cat Litter Companion: remove 3 flagged product photos, add the clean sachet first (Z-24) | Needs Zed |
 | Store setting | Publish the About, Help and Reviews pages | Needs Zed (changes the live site) |
 | Gate 5 | Ouyify script: remove or keep | Needs Zed |
 | Gate 1 | Publish the build theme | End of job |

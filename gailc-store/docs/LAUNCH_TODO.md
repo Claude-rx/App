@@ -1,6 +1,6 @@
 # Launch to-do
 
-Everything that is still a placeholder, grouped by who can close it. Updated 12 Dec 2026 (Part 8 and pricing sheet done).
+Everything that is still a placeholder, grouped by who can close it. Updated 12 Dec 2026 (Part 8, pricing sheet, all 22 sales pages and the litter companion image fix done).
 Placeholders show in yellow on the theme preview and are hidden automatically on a published theme.
 
 ## Zed
@@ -30,6 +30,7 @@ Placeholders show in yellow on the theme preview and are hidden automatically on
 | Z-21 | Bundles under the 80% rule: approve a lower margin for bundles only, or add a costed free item (refill, toothbrush) instead of a discount (D-47) | Bundle offers |
 | Z-22 | Pet Toothpaste & Brush Set: Shopify variants say "Cat toothpaste / Dog toothpaste / Toothpaste & brush", the labels show three kits (cat, small dog, medium-to-large dog). Which is right? | Variant names, SKUs, the page's pack picker |
 | Z-23 | `[CONFIRM]` Odor pages: "Free replacement", "Limited lifetime sprayer warranty" and "60-day kit guarantee". Keep only what the policy backs (goes with Z-3) | Odor page guarantee lines |
+| Z-24 | **Gate 3: Cat Litter Companion product photos (L-12).** Recommended: add the clean sachet image as the first product photo and remove the three current photos (two carry FDA / SGS / CE / ISO marks and "Bacteria Control", one is a grey placeholder). Shown nowhere on v3 already; this clears them from Shopify's own scripts, feeds and the live theme | Litter companion feeds, live theme |
 
 ## Ops / Supplier
 
@@ -67,6 +68,7 @@ Placeholders show in yellow on the theme preview and are hidden automatically on
 | L-9 | `[LEGAL CHECK]` Tea tree oil in Pet Ear Cleaner and Pet Bowl Cleaning Mousse; preservatives in the wipes; how the liquid probiotic is labelled in the US (supplement or feed) | Ingredient and safety blocks |
 | L-10 | `[LEGAL CHECK]` The Dog Pee Pads pack shows the brand "Shupo", not GAILC | Product photos, brand licence |
 | L-11 | `[PROOF NEEDED: an image of the report page with the ammonia result]` for the 94% figure, to show beside the lab-test line | Proof sections on both odor pages |
+| L-12 | `[LEGAL CHECK]` Cat Litter Companion supplier photos print certification marks (SGS, FDA, CE, ISO), "Bacteria Control", "Make Litter Cleaner*" with no footnote, and a "pet research center" badge. None may be shown in the US without proof. Held back on v3 (D-52); removing them from the product is gate 3 (Z-24) | Litter companion images, carton photos |
 
 ## Creative
 
@@ -85,7 +87,7 @@ Placeholders show in yellow on the theme preview and are hidden automatically on
 | C-11 | Dog Dental Water: real owner photos or a real before and after, if a result is to be shown in section 11. Today the section is a written routine comparison | Section 11 |
 | C-12 | Replace the "Dramatization" images with real GAILC photography when it exists (home hero; dental water problem and outcome; two scenes on each treat page and on Pet Finger Wipes, D-51) | Home, section 6, section 13 |
 | C-13 | Replace the older AI-made scenes on the two odor pages (21 on dog, 17 on cat, all labelled "Dramatization" today) with real GAILC photos | Odor pages |
-| C-14 | `[IMAGE NEEDED]` US-unit photos of Cat Litter Companion and Folding Litter Box. `[PROOF NEEDED]` pad absorbency and litter dust claims before any number is shown | Those sales pages |
+| C-14 | `[IMAGE NEEDED]` US-unit photos of Cat Litter Companion (a carton with no marks it cannot back, L-12; a sachet cut-out stands in today) and Folding Litter Box. `[PROOF NEEDED]` pad absorbency and litter dust claims before any number is shown | Those sales pages |
 
 ## Markers on the style guide today (15)
 

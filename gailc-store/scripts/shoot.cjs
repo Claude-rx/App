@@ -25,6 +25,9 @@ const url = /^https?:/.test(target) ? target : 'file://' + path.resolve(target);
     });
     await page.evaluate(() => Promise.race([new Promise((r) => setTimeout(r, 15000)),
       Promise.all([...document.images].filter((i) => !i.complete).map((i) => new Promise((r) => { i.addEventListener('load', r); i.addEventListener('error', r); })))]));   // wait for every image, max 15 s
+    // Decode every image before the capture: a full-page shot does not paint decoding="async" images that were off-screen.
+    await page.evaluate(() => Promise.race([new Promise((r) => setTimeout(r, 10000)),
+      Promise.all([...document.images].map((i) => (i.decode ? i.decode().catch(() => {}) : 0)))]));
     await page.waitForTimeout(800);
     const info = await page.evaluate(() => {
       const de = document.documentElement;

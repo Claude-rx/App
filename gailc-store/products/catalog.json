@@ -20,7 +20,7 @@
     {"handle": "gailc-dog-pee-pads", "cut": "g-pad-cut", "line": "Training pads", "short": "Dog Pee Pads", "pet": "dog", "system": "", "need": "home"},
     {"handle": "gailc-mineral-clumping-cat-litter", "cut": "g-lit-cut", "line": "Mineral clumping litter", "short": "Mineral Cat Litter", "pet": "cat", "system": "", "need": "litter"},
     {"handle": "gailc-folding-litter-box", "cut": "g-flb-cut", "line": "Folding litter box", "short": "Folding Litter Box", "pet": "cat", "system": "", "need": "litter"},
-    {"handle": "gailc-cat-litter-companion", "cut": "", "noimage": true, "line": "Litter companion", "short": "Litter Companion", "pet": "cat", "system": "", "need": "litter"},
+    {"handle": "gailc-cat-litter-companion", "cut": "g-clc-cut", "line": "Litter companion", "short": "Litter Companion", "pet": "cat", "system": "", "need": "litter"},
     {"handle": "gailc-liquid-probiotic-for-pets", "cut": "g-liq-cut", "line": "Liquid probiotic", "short": "Liquid Probiotic", "pet": "both", "system": "stomach", "need": "treats"},
     {"handle": "gailc-baked-chicken-dog-treats", "cut": "g-trc-cut", "line": "Baked original cut · chicken", "short": "Baked Chicken Treats", "pet": "dog", "system": "", "need": "treats"},
     {"handle": "gailc-baked-duck-dog-treats", "cut": "g-trd-cut", "line": "Baked original cut · duck", "short": "Baked Duck Treats", "pet": "dog", "system": "", "need": "treats"},

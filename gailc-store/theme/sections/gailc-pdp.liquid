@@ -244,7 +244,9 @@
 {%- endif -%}
 
 <div class="g-sticky-atc" data-g-sticky-atc aria-hidden="true" inert>
-  {%- if product.featured_image -%}<img class="g-sticky-atc__thumb" src="{{ product.featured_image | image_url: width: 96 }}" alt="" width="48" height="48" loading="lazy">{%- else -%}<span></span>{%- endif -%}
+  {%- assign g_first = '' -%}{%- for g_shot in g_shots -%}{%- assign g_stem = g_shot | strip -%}{%- if g_stem != blank -%}{%- assign g_first = g_stem -%}{%- break -%}{%- endif -%}{%- endfor -%}
+  {%- if g_first != blank -%}<img class="g-sticky-atc__thumb" src="{{ g_first | append: '.webp' | asset_url }}" alt="" width="48" height="48" loading="lazy"{% if g_first contains '-cut' %} style="object-fit:contain;padding:3px"{% endif %}>
+  {%- elsif product.featured_image -%}<img class="g-sticky-atc__thumb" src="{{ product.featured_image | image_url: width: 96 }}" alt="" width="48" height="48" loading="lazy">{%- else -%}<span></span>{%- endif -%}
   <div>
     <p class="g-sticky-atc__name">{{ product.title | escape }}</p>
     <div class="g-price g-price--sm" data-g-price-live>{% if v.price > 0 %}<span class="g-price__now">{{ v.price | money }}</span>{% endif %}</div>
@@ -259,7 +261,14 @@
   "name": {{ product.title | json }},
   "description": {{ product.description | strip_html | truncate: 480 | json }},
   "url": {{ shop.url | append: product.url | json }},
-  {%- if product.featured_image %}"image": [{% for media in images limit: 4 %}{{ media | image_url: width: 1200 | prepend: 'https:' | json }}{% unless forloop.last %},{% endunless %}{% endfor %}],{% endif %}
+  {%- comment -%} Same images as the gallery: the curated, checked theme images when the template lists them, else the product photos. {%- endcomment -%}
+  {%- if g_n > 0 -%}
+    {%- assign g_ld = '' -%}{%- assign g_c = 0 -%}
+    {%- for g_shot in g_shots -%}{%- assign g_stem = g_shot | strip -%}{%- if g_stem == blank or g_c >= 4 -%}{%- continue -%}{%- endif -%}
+      {%- assign g_url = g_stem | append: '.webp' | asset_url | prepend: 'https:' | json -%}{%- if g_c > 0 -%}{%- assign g_ld = g_ld | append: ',' -%}{%- endif -%}{%- assign g_ld = g_ld | append: g_url -%}{%- assign g_c = g_c | plus: 1 -%}
+    {%- endfor %}
+  "image": [{{ g_ld }}],
+  {%- elsif product.featured_image %}"image": [{% for media in images limit: 4 %}{{ media | image_url: width: 1200 | prepend: 'https:' | json }}{% unless forloop.last %},{% endunless %}{% endfor %}],{% endif %}
   "brand": { "@type": "Brand", "name": "GAILC" }
   {%- if v.price > 0 -%},
   "offers": {

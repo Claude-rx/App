@@ -25,9 +25,10 @@ accent_color: "#FFCC00"
 
 ## 01 · Hero Image or GIF
 
+<!-- @gallery g-clc-cut -->
 <!-- @badge environment -->
 
-[IMAGE: real GAILC product photos from the product library | the litter companion carton and sachet (product photos from the store)]
+[IMAGE: real GAILC product photo | the litter companion sachet on the GAILC plate, cropped from the supplier render. The carton shots are held back: they print certification marks and a claim the page cannot use (see LAUNCH_TODO L-12). IMAGE NEEDED: US-unit carton photo (C-14)]
 
 The gallery shows the real product: studio cut-outs on the GAILC plate first, then the pack details and buyer photos.
 

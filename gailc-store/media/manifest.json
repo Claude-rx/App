@@ -109,6 +109,16 @@
   "source": "LIB:GAILC_Library_by_Pet/1_CAT/Cat-Dental-Water/3_Reviews (21 photos)/Tmall-884932268959_review_010.jpg",
   "use": "ugc"
  },
+ "g-clc-cut.png": {
+  "op": "cut",
+  "product": "clc",
+  "size": [
+   388,
+   388
+  ],
+  "use": "cut",
+  "source": "SHOPIFY:product media gailc-pdp-20-2.jpg (Cat Litter Companion). Sachet cropped from the supplier render; the tiny certification-mark row (incl. an FDA mark) retouched out with nearby litter texture; background removed. No other change (12 Dec 2026)"
+ },
  "g-ddw-cut-duo.png": {
   "op": "kitcut",
   "product": "ddw",

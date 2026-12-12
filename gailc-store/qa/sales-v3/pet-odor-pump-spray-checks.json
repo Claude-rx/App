@@ -1,0 +1,53 @@
+{
+  "390": {
+    "height": 16850,
+    "hscroll": false,
+    "scrollWidth": 390,
+    "broken": [],
+    "liquidError": false,
+    "nan": false,
+    "zero": false,
+    "fonts": [
+      "Noto Sans SC 900",
+      "Noto Sans SC 300",
+      "Noto Sans 400",
+      "Noto Sans 500",
+      "Noto Sans 700",
+      "Noto Sans Fallback normal"
+    ],
+    "overflowing": [
+      "g-gallery__slide g-gallery__slide--cut g-dots",
+      "IMG"
+    ],
+    "h1": 1,
+    "theme": 187795144781,
+    "title": "Pet Odor Pump Spray | GAILC",
+    "todos": 23,
+    "sp": "01 02 03 04 05 06 07 08 09 10 11 12 13 14 15 16 17 18 19 20",
+    "jsErrors": []
+  },
+  "1440": {
+    "height": 12994,
+    "hscroll": false,
+    "scrollWidth": 1440,
+    "broken": [],
+    "liquidError": false,
+    "nan": false,
+    "zero": false,
+    "fonts": [
+      "Noto Sans SC 900",
+      "Noto Sans SC 300",
+      "Noto Sans 400",
+      "Noto Sans 500",
+      "Noto Sans 700",
+      "Noto Sans Fallback normal"
+    ],
+    "overflowing": [],
+    "h1": 1,
+    "theme": 187795144781,
+    "title": "Pet Odor Pump Spray | GAILC",
+    "todos": 23,
+    "sp": "01 02 03 04 05 06 07 08 09 10 11 12 13 14 15 16 17 18 19 20",
+    "jsErrors": []
+  }
+}

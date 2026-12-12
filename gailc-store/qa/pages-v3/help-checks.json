@@ -1,0 +1,48 @@
+{
+  "390": {
+    "height": 2568,
+    "hscroll": false,
+    "scrollWidth": 390,
+    "broken": [],
+    "liquidError": false,
+    "nan": false,
+    "zero": false,
+    "fonts": [
+      "Noto Sans SC 900",
+      "Noto Sans 400",
+      "Noto Sans 500",
+      "Noto Sans 700",
+      "Noto Sans Fallback normal"
+    ],
+    "overflowing": [],
+    "h1": 1,
+    "theme": 187795144781,
+    "title": "404 Not Found | GAILC",
+    "todos": 4,
+    "sp": "",
+    "jsErrors": []
+  },
+  "1440": {
+    "height": 1840,
+    "hscroll": false,
+    "scrollWidth": 1440,
+    "broken": [],
+    "liquidError": false,
+    "nan": false,
+    "zero": false,
+    "fonts": [
+      "Noto Sans SC 900",
+      "Noto Sans 400",
+      "Noto Sans 500",
+      "Noto Sans 700",
+      "Noto Sans Fallback normal"
+    ],
+    "overflowing": [],
+    "h1": 1,
+    "theme": 187795144781,
+    "title": "404 Not Found | GAILC",
+    "todos": 4,
+    "sp": "",
+    "jsErrors": []
+  }
+}
