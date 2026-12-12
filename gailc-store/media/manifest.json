@@ -1419,6 +1419,28 @@
   "source": "KIT:10_Packaging/Renders/pack-treat-canister-rooster.jpg",
   "use": "cut"
  },
+ "g-trc-life-1.jpg": {
+  "dramatization": true,
+  "op": "ai",
+  "product": "trc",
+  "size": [
+   1289,
+   1600
+  ],
+  "source": "KIE:nano-banana-2 task 22f0b719ff8272af34c58db0eb47feda (12 Dec 2026)",
+  "use": "life"
+ },
+ "g-trc-life-2.jpg": {
+  "dramatization": true,
+  "op": "ai",
+  "product": "trc",
+  "size": [
+   1289,
+   1600
+  ],
+  "source": "KIE:nano-banana-2 task 0bc0182a9443befdf006468a3e24b2bb (12 Dec 2026)",
+  "use": "life"
+ },
  "g-trd-cut.png": {
   "op": "cut",
   "product": "trd",
@@ -1429,6 +1451,28 @@
   "source": "KIT:10_Packaging/Renders/pack-treat-canister-duck.jpg",
   "use": "cut"
  },
+ "g-trd-life-1.jpg": {
+  "dramatization": true,
+  "op": "ai",
+  "product": "trd",
+  "size": [
+   1289,
+   1600
+  ],
+  "source": "KIE:nano-banana-2 task 72975bd8e1cec8065f54ff60584643e3 (12 Dec 2026)",
+  "use": "life"
+ },
+ "g-trd-life-2.jpg": {
+  "dramatization": true,
+  "op": "ai",
+  "product": "trd",
+  "size": [
+   1289,
+   1600
+  ],
+  "source": "KIE:nano-banana-2 task c3764edbbdcd4ba058f5f5e8f50eb0e4 (12 Dec 2026)",
+  "use": "life"
+ },
  "g-trs-cut.png": {
   "op": "cut",
   "product": "trs",
@@ -1438,6 +1482,28 @@
   ],
   "source": "KIT:10_Packaging/Renders/pack-treat-canister-bear-sweet-potato.jpg",
   "use": "cut"
+ },
+ "g-trs-life-1.jpg": {
+  "dramatization": true,
+  "op": "ai",
+  "product": "trs",
+  "size": [
+   1289,
+   1600
+  ],
+  "source": "KIE:nano-banana-2 task 0408e9923168a5e76bd7c0d53cca516d (12 Dec 2026)",
+  "use": "life"
+ },
+ "g-trs-life-2.jpg": {
+  "dramatization": true,
+  "op": "ai",
+  "product": "trs",
+  "size": [
+   1289,
+   1600
+  ],
+  "source": "KIE:nano-banana-2 task e286dc730577052a7a85670b3ac65b20 (12 Dec 2026)",
+  "use": "life"
  },
  "g-wb-cut.png": {
   "op": "cut",

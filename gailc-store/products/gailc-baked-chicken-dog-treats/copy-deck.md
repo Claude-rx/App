@@ -64,8 +64,9 @@ Offer treats alongside your dog's usual meals and keep fresh water available.
 <!-- @eyebrow The problem -->
 <!-- @surface page -->
 <!-- @layout points -->
-<!-- @asset g-trc-cut.webp -->
-<!-- @alt The GAILC chicken breast slices treat canister -->
+<!-- @asset g-trc-life-1.webp -->
+<!-- @alt A beagle in a kitchen looking up at three hands, each offering a treat (Dramatization) -->
+<!-- @dramatization yes -->
 <!-- @ratio 4 / 5 -->
 <!-- @media right -->
 
@@ -202,8 +203,9 @@ We only show what is on file. Where proof is still missing, we say nothing rathe
 <!-- @eyebrow The outcome -->
 <!-- @surface dark -->
 <!-- @layout promise -->
-<!-- @asset g-trc-cut.webp -->
-<!-- @alt The GAILC chicken breast slices treat canister -->
+<!-- @asset g-trc-life-2.webp -->
+<!-- @alt A beagle resting on a cream rug in a sunny living room (Dramatization) -->
+<!-- @dramatization yes -->
 <!-- @ratio 4 / 5 -->
 <!-- @media left -->
 

@@ -64,8 +64,9 @@ Offer treats alongside your dog's usual meals and keep fresh water available.
 <!-- @eyebrow The problem -->
 <!-- @surface page -->
 <!-- @layout points -->
-<!-- @asset g-trs-cut.webp -->
-<!-- @alt The GAILC duck wrapped around sweet potato treat canister -->
+<!-- @asset g-trs-life-1.webp -->
+<!-- @alt A golden retriever puppy on a patio looking up at a treat in an open hand (Dramatization) -->
+<!-- @dramatization yes -->
 <!-- @ratio 4 / 5 -->
 <!-- @media right -->
 
@@ -202,8 +203,9 @@ We only show what is on file. Where proof is still missing, we say nothing rathe
 <!-- @eyebrow The outcome -->
 <!-- @surface dark -->
 <!-- @layout promise -->
-<!-- @asset g-trs-cut.webp -->
-<!-- @alt The GAILC duck wrapped around sweet potato treat canister -->
+<!-- @asset g-trs-life-2.webp -->
+<!-- @alt A golden retriever puppy asleep on a knitted blanket (Dramatization) -->
+<!-- @dramatization yes -->
 <!-- @ratio 4 / 5 -->
 <!-- @media left -->
 

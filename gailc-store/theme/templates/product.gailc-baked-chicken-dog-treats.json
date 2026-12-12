@@ -56,9 +56,10 @@
         "lead": "A reward at the door, a few during training, one because they sat so nicely, another from someone else in the family.",
         "body": "<p>By evening nobody knows how many your dog has had. Big bags of mixed shapes and sizes make it impossible to keep track.</p><p>Treats are meant to sit alongside meals, not replace them. Without a simple count, the extras creep up day after day.</p>",
         "layout": "points",
-        "asset": "g-trc-cut.webp",
-        "alt": "The GAILC chicken breast slices treat canister",
+        "asset": "g-trc-life-1.webp",
+        "alt": "A beagle in a kitchen looking up at three hands, each offering a treat (Dramatization)",
         "ratio": "4 / 5",
+        "dramatization": true,
         "media_right": true
       },
       "blocks": {
@@ -411,9 +412,10 @@
         "lead": "Imagine rewarding as often as you like, and still knowing the total.",
         "body": "<p>Everyone in the house knows the number for the day. You break a slice into small pieces for training, count it as one, and stop at the total. Your dog gets their rewards, meals stay meals, and nobody has to guess.</p>",
         "layout": "promise",
-        "asset": "g-trc-cut.webp",
-        "alt": "The GAILC chicken breast slices treat canister",
+        "asset": "g-trc-life-2.webp",
+        "alt": "A beagle resting on a cream rug in a sunny living room (Dramatization)",
         "ratio": "4 / 5",
+        "dramatization": true,
         "media_right": false,
         "cta_label": "Add Baked Chicken Dog Treats"
       },

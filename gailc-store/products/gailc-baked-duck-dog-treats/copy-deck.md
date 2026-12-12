@@ -64,8 +64,9 @@ Offer treats alongside your dog's usual meals and keep fresh water available.
 <!-- @eyebrow The problem -->
 <!-- @surface page -->
 <!-- @layout points -->
-<!-- @asset g-trd-cut.webp -->
-<!-- @alt The GAILC duck breast slices treat canister -->
+<!-- @asset g-trd-life-1.webp -->
+<!-- @alt A border collie in a hallway watching a hand that holds up a treat (Dramatization) -->
+<!-- @dramatization yes -->
 <!-- @ratio 4 / 5 -->
 <!-- @media right -->
 
@@ -202,8 +203,9 @@ We only show what is on file. Where proof is still missing, we say nothing rathe
 <!-- @eyebrow The outcome -->
 <!-- @surface dark -->
 <!-- @layout promise -->
-<!-- @asset g-trd-cut.webp -->
-<!-- @alt The GAILC duck breast slices treat canister -->
+<!-- @asset g-trd-life-2.webp -->
+<!-- @alt A border collie resting on a dog bed after a walk (Dramatization) -->
+<!-- @dramatization yes -->
 <!-- @ratio 4 / 5 -->
 <!-- @media left -->
 
