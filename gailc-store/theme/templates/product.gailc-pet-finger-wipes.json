@@ -57,9 +57,10 @@
         "lead": "You can wipe a muddy leg with anything. The small places are another story.",
         "body": "<p>The fur under the eyes, the inside of the ear flap, the gaps between paw pads, the line along the teeth. A flat wipe is too big, a cotton bud is too small, and your pet will not sit still for long.</p><p>So those spots get skipped, week after week, until you notice them every time your pet looks up at you.</p>",
         "layout": "points",
-        "asset": "g-fw-cut.webp",
-        "alt": "The GAILC finger-wipe box and a sealed packet",
+        "asset": "g-fw-life-1.webp",
+        "alt": "A small white dog on a doormat after a walk, with dusty paws (Dramatization)",
         "ratio": "4 / 5",
+        "dramatization": true,
         "media_right": true
       },
       "blocks": {
@@ -400,9 +401,10 @@
         "lead": "Imagine the small spots getting the same care as the big ones.",
         "body": "<p>A packet in the drawer, a wipe on your finger, thirty seconds per area. The fur under the eyes stays tidy, the paw pads get a wipe after walks, and your pet is done before they have time to wriggle.</p>",
         "layout": "promise",
-        "asset": "g-fw-cut.webp",
-        "alt": "The GAILC finger-wipe box",
+        "asset": "g-fw-life-2.webp",
+        "alt": "A calm tabby cat resting on its owner's lap (Dramatization)",
         "ratio": "4 / 5",
+        "dramatization": true,
         "media_right": false,
         "cta_label": "Add Pet Finger Wipes"
       },

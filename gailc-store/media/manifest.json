@@ -449,6 +449,28 @@
   "source": "KIT:10_Packaging/Renders/pack-yellow-pentagon-box-sachet.jpg",
   "use": "cut"
  },
+ "g-fw-life-1.jpg": {
+  "dramatization": true,
+  "op": "ai",
+  "product": "fw",
+  "size": [
+   1289,
+   1600
+  ],
+  "source": "KIE:nano-banana-2 task 7b5f169dce313212db7e9f562ffc928d (12 Dec 2026)",
+  "use": "life"
+ },
+ "g-fw-life-2.jpg": {
+  "dramatization": true,
+  "op": "ai",
+  "product": "fw",
+  "size": [
+   1289,
+   1600
+  ],
+  "source": "KIE:nano-banana-2 task 38abc8658411fcffe353c872753ed3ed (12 Dec 2026)",
+  "use": "life"
+ },
  "g-liq-cut-cat.png": {
   "op": "kitcut",
   "product": "liq",

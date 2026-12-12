@@ -65,8 +65,9 @@ Use a fresh wipe for each area. Avoid the eye itself, the ear canal and broken s
 <!-- @eyebrow The problem -->
 <!-- @surface page -->
 <!-- @layout points -->
-<!-- @asset g-fw-cut.webp -->
-<!-- @alt The GAILC finger-wipe box and a sealed packet -->
+<!-- @asset g-fw-life-1.webp -->
+<!-- @alt A small white dog on a doormat after a walk, with dusty paws (Dramatization) -->
+<!-- @dramatization yes -->
 <!-- @ratio 4 / 5 -->
 <!-- @media right -->
 
@@ -202,8 +203,9 @@ We only show what is on file. Where proof is still missing, we say nothing rathe
 <!-- @eyebrow The outcome -->
 <!-- @surface dark -->
 <!-- @layout promise -->
-<!-- @asset g-fw-cut.webp -->
-<!-- @alt The GAILC finger-wipe box -->
+<!-- @asset g-fw-life-2.webp -->
+<!-- @alt A calm tabby cat resting on its owner's lap (Dramatization) -->
+<!-- @dramatization yes -->
 <!-- @ratio 4 / 5 -->
 <!-- @media left -->
 

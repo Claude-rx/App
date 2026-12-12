@@ -83,7 +83,7 @@ Placeholders show in yellow on the theme preview and are hidden automatically on
 | C-9 | Clean English pack shots for the first photo of: Folding Litter Box, Pet Toothpaste and Brush Set, Pet Toothbrush, Dog Pee Pads. Today the first photo is a supplier infographic with text baked in | Product cards, product pages |
 | C-10 | Dog Dental Water: higher-resolution label art (ingredient panel 790 px wide, pump guide 710 px wide) | Sections 8 and 14 |
 | C-11 | Dog Dental Water: real owner photos or a real before and after, if a result is to be shown in section 11. Today the section is a written routine comparison | Section 11 |
-| C-12 | Replace the "Dramatization" images with real GAILC photography when it exists (home hero; dental water problem and outcome; two scenes on each treat page, D-51) | Home, section 6, section 13 |
+| C-12 | Replace the "Dramatization" images with real GAILC photography when it exists (home hero; dental water problem and outcome; two scenes on each treat page and on Pet Finger Wipes, D-51) | Home, section 6, section 13 |
 | C-13 | Replace the older AI-made scenes on the two odor pages (21 on dog, 17 on cat, all labelled "Dramatization" today) with real GAILC photos | Odor pages |
 | C-14 | `[IMAGE NEEDED]` US-unit photos of Cat Litter Companion and Folding Litter Box. `[PROOF NEEDED]` pad absorbency and litter dust claims before any number is shown | Those sales pages |
 
