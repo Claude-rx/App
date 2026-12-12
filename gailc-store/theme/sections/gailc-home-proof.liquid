@@ -1,0 +1,125 @@
+{%- comment -%}
+  Home: tests and certificates (Part 6: no fabricated certifications, no FDA mark, every number with its source).
+  - "test" blocks: a lab result shown with its report number and what exactly was measured.
+  - "certificate" blocks: shown on the live theme ONLY when a certificate scan (image) AND its number are set.
+    Until then a preview theme shows a dashed [PROOF NEEDED] card naming the missing document; the live theme shows nothing.
+  The theme never draws a certification mark, logo or badge on its own.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign g_preview = false
+  if theme.role != 'main' or request.design_mode
+    assign g_preview = true
+  endif
+  assign g_live_certs = 0
+  for b in section.blocks
+    if b.type == 'certificate' and b.settings.image != blank and b.settings.number != blank
+      assign g_live_certs = g_live_certs | plus: 1
+    endif
+  endfor
+-%}
+<section class="g-v3-section" id="tests-and-certificates" aria-labelledby="hp-{{ section.id }}">
+  <div class="g-container">
+    <div class="g-head3">
+      {%- if s.eyebrow != blank -%}<p class="g-airy">{{ s.eyebrow | escape }}</p>{%- endif -%}
+      <h2 id="hp-{{ section.id }}">{{ s.heading | escape }}</h2>
+      {%- if s.text != blank -%}<p>{{ s.text | escape }}</p>{%- endif -%}
+    </div>
+    <div class="g-hproof">
+      {%- for b in section.blocks -%}
+        {%- if b.type != 'test' -%}{%- continue -%}{%- endif -%}
+        {%- assign t = b.settings -%}
+        <article class="g-hproof__test" {{ b.shopify_attributes }} aria-labelledby="hp-t-{{ b.id }}">
+          <p class="g-hproof__kicker">{{ t.kicker | escape }}</p>
+          <p class="g-hproof__fig" id="hp-t-{{ b.id }}">{{ t.figure | escape }} <span>{{ t.what | escape }}</span></p>
+          <dl class="g-hproof__facts">
+            {%- if t.measured != blank -%}<div><dt>Measured</dt><dd>{{ t.measured | escape }}</dd></div>{%- endif -%}
+            {%- if t.sample != blank -%}<div><dt>Sample</dt><dd>{{ t.sample | escape }}</dd></div>{%- endif -%}
+            {%- if t.product != blank -%}<div><dt>Product</dt><dd><a href="{{ t.product.url }}">{{ t.product.title | escape }}</a></dd></div>{%- endif -%}
+            {%- if t.report != blank -%}<div><dt>Report</dt><dd>{{ t.report | escape }}</dd></div>{%- endif -%}
+          </dl>
+          {%- if t.todo != blank -%}<p>{% render 'gailc-todo', kind: 'PROOF NEEDED', text: t.todo %}</p>{%- endif -%}
+        </article>
+      {%- endfor -%}
+      <div class="g-hproof__certs">
+        <h3 class="g-hproof__h3">{{ s.certs_heading | escape }}</h3>
+        {%- if g_live_certs > 0 or g_preview -%}
+          <ul class="g-hproof__list" role="list">
+            {%- for b in section.blocks -%}
+              {%- if b.type != 'certificate' -%}{%- continue -%}{%- endif -%}
+              {%- assign c = b.settings -%}
+              {%- if c.image != blank and c.number != blank -%}
+                <li class="g-hproof__cert" {{ b.shopify_attributes }}>
+                  {%- assign g_href = c.image | image_url: width: 1600 -%}
+                  {%- if c.file != blank -%}{%- assign g_href = c.file -%}{%- endif -%}
+                  <a class="g-hproof__scan" href="{{ g_href }}" target="_blank" rel="noopener">{{ c.image | image_url: width: 240 | image_tag: loading: 'lazy', alt: c.name, width: 120 }}</a>
+                  <div>
+                    <p class="g-hproof__cname">{{ c.name | escape }}</p>
+                    <p class="g-hproof__cmeta">{% if c.issuer != blank %}{{ c.issuer | escape }} · {% endif %}No. {{ c.number | escape }}</p>
+                    {%- if c.scope != blank -%}<p class="g-hproof__cmeta">{{ c.scope | escape }}</p>{%- endif -%}
+                    <p><a class="g-link g-small" href="{{ g_href }}" target="_blank" rel="noopener">View the document<span class="g-sr"> (opens in a new tab)</span></a></p>
+                  </div>
+                </li>
+              {%- elsif g_preview -%}
+                <li class="g-hproof__cert g-hproof__cert--pending" {{ b.shopify_attributes }}>
+                  <div>
+                    <p class="g-hproof__cname">{{ c.name | escape }}</p>
+                    <p>{% render 'gailc-todo', kind: 'PROOF NEEDED', text: c.needed %}</p>
+                  </div>
+                </li>
+              {%- endif -%}
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+        {%- if g_live_certs == 0 and s.empty_text != blank -%}<p class="g-hproof__empty">{{ s.empty_text | escape }}</p>{%- endif -%}
+        {%- if s.ask_text != blank -%}<p class="g-hproof__ask">{{ s.ask_text | escape }} <a href="mailto:support@gailcpet.com">support@gailcpet.com</a></p>{%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "GAILC tests and certs",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Tests and certificates" },
+    { "type": "textarea", "id": "text", "label": "Text" },
+    { "type": "text", "id": "certs_heading", "label": "Certificates heading", "default": "Certificates" },
+    { "type": "textarea", "id": "empty_text", "label": "Shown while no certificate is on file" },
+    { "type": "text", "id": "ask_text", "label": "Ask for a copy line" }
+  ],
+  "blocks": [
+    {
+      "type": "test",
+      "name": "Lab test",
+      "limit": 2,
+      "settings": [
+        { "type": "text", "id": "kicker", "label": "Small heading", "default": "Independent lab test" },
+        { "type": "text", "id": "figure", "label": "Result" },
+        { "type": "text", "id": "what", "label": "What the result means" },
+        { "type": "text", "id": "measured", "label": "Measured" },
+        { "type": "text", "id": "sample", "label": "Sample" },
+        { "type": "product", "id": "product", "label": "Product tested" },
+        { "type": "text", "id": "report", "label": "Report number" },
+        { "type": "text", "id": "todo", "label": "Missing proof (preview only)" }
+      ]
+    },
+    {
+      "type": "certificate",
+      "name": "Certificate",
+      "limit": 8,
+      "settings": [
+        { "type": "paragraph", "content": "Shows on the live site only when both the scan and the number are set. Never add a mark without the document." },
+        { "type": "text", "id": "name", "label": "Name, e.g. SGS test report" },
+        { "type": "text", "id": "issuer", "label": "Issued by" },
+        { "type": "text", "id": "number", "label": "Certificate or report number" },
+        { "type": "text", "id": "scope", "label": "What it covers" },
+        { "type": "image_picker", "id": "image", "label": "Scan of the certificate" },
+        { "type": "url", "id": "file", "label": "Link to the full document (PDF)" },
+        { "type": "text", "id": "needed", "label": "What is missing (preview only)" }
+      ]
+    }
+  ],
+  "presets": [ { "name": "GAILC tests and certs" } ]
+}
+{% endschema %}

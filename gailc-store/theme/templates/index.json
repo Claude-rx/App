@@ -232,10 +232,8 @@
       "settings": {
         "eyebrow": "From real homes",
         "heading": "Buyer photos, as posted",
-        "text": "GAILC sells in China first. These photos and words come from buyers on its Tmall store, translated. We show the source on everything.",
-        "product": "gailc-dog-odor-spray",
-        "product2": "gailc-refillable-pet-odor-sprayer",
-        "quotes": 3,
+        "text": "GAILC sells in China first. These photos come from buyers on its Tmall store. We show the source on everything.",
+        "quotes": 0,
         "link_label": "Read buyer reviews"
       },
       "blocks": {
@@ -411,6 +409,153 @@
     "email": {
       "type": "gailc-email",
       "settings": {}
+    },
+    "reviews": {
+      "type": "gailc-home-reviews",
+      "blocks": {
+        "rev1": {
+          "type": "review",
+          "settings": {
+            "product": "gailc-dog-odor-spray",
+            "review": 4
+          }
+        },
+        "rev2": {
+          "type": "review",
+          "settings": {
+            "product": "gailc-cat-dental-water",
+            "review": 2
+          }
+        },
+        "rev3": {
+          "type": "review",
+          "settings": {
+            "product": "gailc-folding-litter-box",
+            "review": 4
+          }
+        },
+        "rev4": {
+          "type": "review",
+          "settings": {
+            "product": "gailc-dog-dental-water",
+            "review": 4
+          }
+        },
+        "rev5": {
+          "type": "review",
+          "settings": {
+            "product": "gailc-refillable-pet-odor-sprayer",
+            "review": 4
+          }
+        },
+        "rev6": {
+          "type": "review",
+          "settings": {
+            "product": "gailc-pocket-grooming-wipes",
+            "review": 4
+          }
+        },
+        "rev7": {
+          "type": "review",
+          "settings": {
+            "product": "gailc-pet-toothpaste-and-brush-set",
+            "review": 4
+          }
+        },
+        "rev8": {
+          "type": "review",
+          "settings": {
+            "product": "gailc-pet-bowl-cleaning-mousse",
+            "review": 1
+          }
+        },
+        "rev9": {
+          "type": "review",
+          "settings": {
+            "product": "gailc-pet-ear-cleaner",
+            "review": 4
+          }
+        }
+      },
+      "block_order": [
+        "rev1",
+        "rev2",
+        "rev3",
+        "rev4",
+        "rev5",
+        "rev6",
+        "rev7",
+        "rev8",
+        "rev9"
+      ],
+      "settings": {
+        "eyebrow": "Across the range",
+        "heading": "What buyers say, product by product",
+        "text": "Nine products, nine buyers, including one who found the litter box a little shallow. Every review is real, dated and shown with where it was posted.",
+        "note": "Reviews posted by GAILC buyers on its stores in China, translated from Chinese. Each card names the store it came from.",
+        "surface": "mist"
+      }
+    },
+    "proof": {
+      "type": "gailc-home-proof",
+      "blocks": {
+        "lab": {
+          "type": "test",
+          "settings": {
+            "kicker": "Independent lab test",
+            "figure": "94%",
+            "what": "less ammonia in a lab gas sample after 24 hours",
+            "measured": "1.53 → 0.09 mg/m³ ammonia",
+            "sample": "Lab gas sample, 24 hours",
+            "product": "gailc-dog-odor-spray",
+            "report": "2024ZD01151R01",
+            "todo": "English copy of report 2024ZD01151R01 on file (L-1)"
+          }
+        },
+        "sgs": {
+          "type": "certificate",
+          "settings": {
+            "name": "SGS test report",
+            "needed": "SGS report scan and number for each formula sold in the US (Z-25)"
+          }
+        },
+        "iso": {
+          "type": "certificate",
+          "settings": {
+            "name": "ISO 9001, manufacturer",
+            "needed": "the factory's ISO 9001 certificate scan, number and expiry date (Z-25)"
+          }
+        },
+        "fcc": {
+          "type": "certificate",
+          "settings": {
+            "name": "Electrical safety, Mist Gun sprayer",
+            "needed": "FCC declaration (and CE if sold in the EU) for the electric sprayer (Z-25)"
+          }
+        },
+        "sds": {
+          "type": "certificate",
+          "settings": {
+            "name": "Safety Data Sheets",
+            "needed": "an SDS for each liquid: odor refills, dental water, ear cleaner, mousse, bath spray (O-4, Z-25)"
+          }
+        }
+      },
+      "block_order": [
+        "lab",
+        "sgs",
+        "iso",
+        "fcc",
+        "sds"
+      ],
+      "settings": {
+        "eyebrow": "Proof, not badges",
+        "heading": "Tests and certificates",
+        "text": "A result is shown here with its report number and exactly what was measured. A certificate is shown with its issuer and number. Nothing else.",
+        "certs_heading": "Certificates",
+        "empty_text": "No borrowed badges. A certificate appears here with its issuer and number as soon as the document is on file.",
+        "ask_text": "Want to see a report before you buy? Ask us:"
+      }
     }
   },
   "order": [
@@ -421,6 +566,8 @@
     "grid",
     "system",
     "ugc",
+    "reviews",
+    "proof",
     "brand",
     "faq",
     "marquee",

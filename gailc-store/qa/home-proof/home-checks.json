@@ -1,0 +1,66 @@
+{
+  "390": {
+    "height": 20347,
+    "hscroll": false,
+    "scrollWidth": 390,
+    "broken": [],
+    "liquidError": false,
+    "nan": false,
+    "zero": false,
+    "fonts": [
+      "Noto Sans SC 900",
+      "Noto Sans SC 300",
+      "Noto Sans 400",
+      "Noto Sans 500",
+      "Noto Sans 700",
+      "Noto Sans Fallback normal"
+    ],
+    "overflowing": [
+      "g-topo g-topo--tr",
+      "g-wm__word",
+      "IMG",
+      "g-hrev__item",
+      "g-hrev__product",
+      "g-hrev__meta",
+      "g-hrev__name",
+      "g-hrev__pet",
+      "g-review",
+      "g-review__quote",
+      "g-review__who",
+      "B"
+    ],
+    "h1": 1,
+    "theme": 187795144781,
+    "title": "The baby-grade standard for pets | GAILC",
+    "todos": 6,
+    "sp": "",
+    "jsErrors": []
+  },
+  "1440": {
+    "height": 12930,
+    "hscroll": false,
+    "scrollWidth": 1440,
+    "broken": [],
+    "liquidError": false,
+    "nan": false,
+    "zero": false,
+    "fonts": [
+      "Noto Sans SC 900",
+      "Noto Sans SC 300",
+      "Noto Sans 400",
+      "Noto Sans 500",
+      "Noto Sans 700",
+      "Noto Sans Fallback normal"
+    ],
+    "overflowing": [
+      "g-topo g-topo--tr",
+      "g-topo g-topo--br"
+    ],
+    "h1": 1,
+    "theme": 187795144781,
+    "title": "The baby-grade standard for pets | GAILC",
+    "todos": 6,
+    "sp": "",
+    "jsErrors": []
+  }
+}

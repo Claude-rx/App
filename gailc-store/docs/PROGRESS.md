@@ -1,6 +1,6 @@
 # Progress
 
-Updated 12 Dec 2026. **Part 8 (odor pages) done on the build theme. Pricing and SKU sheet ready for costs. Waiting on Zed for gates 1–3.**
+Updated 12 Dec 2026. **Part 8 (odor pages) done on the build theme. Home page now has reviews across 9 products and a tests-and-certificates section. Pricing and SKU sheet ready for costs. Waiting on Zed for gates 1–3 and certificate documents (Z-25).**
 
 Build theme: `GAILC Brand v3 (build) — 2026-12-12` (unpublished, ID 187795144781). Preview: `https://gailcpet.com/?preview_theme_id=187795144781`
 Template sales page: `https://gailcpet.com/products/gailc-dog-dental-water?preview_theme_id=187795144781`
@@ -89,6 +89,10 @@ Live theme: `GAILC Brand v2 (build) — 2026-12-11` (ID 187774828621), published
 - [ ] Gate 3: remove the flagged litter companion photos from the product itself (Z-24, L-12)
 - [x] Store-wide sweep on 33 pages (`qa/sweep-v3/`, D-55): axe at 390 and 1440 plus a banned-word / `$0.00` scan of text, alt text, meta tags and JSON-LD. The 22 sales pages and store pages had 0 banned words. Fixed: `$0.00` and "bacteria" on both odor pages, a dead banner link, 4 keyboard-unreachable scrollers, small grey text below AA, 3 landmark labels. Recheck: 0 axe findings, 0 banned words
 - [x] Lighthouse mobile on 6 v3 pages (`qa/lighthouse-v3/summary.md`, D-56): new pages 74–91, accessibility and SEO 100, layout shift 0. Cat odor page layout shift 0.496 → 0.000 (card decks now render in their final state)
+- [x] Home: "What buyers say, product by product": 9 real, dated reviews from 9 different products, read from each product's review list, including one critical review (D-57)
+- [x] Home: "Tests and certificates": the documented lab result plus 4 certificate slots that appear only when the document is uploaded. No certificate documents exist yet (D-58)
+- [x] Re-checked home on v3 (`qa/sweep-home-proof/`, `qa/home-proof/`, `qa/lighthouse-home-proof/`): axe 0, banned words 0, 1 H1, no horizontal scroll, 0 broken images, 0 JS errors; Lighthouse mobile 78, accessibility 100, SEO 100, layout shift 0.000, LCP 2.7 s
+- [ ] **Zed: certificate scans and numbers (Z-25)**
 - [ ] Catalogue decisions table: dental water 8 → 2, odor family roles, bundles → **gate 3**
 - [x] `docs/PRICING.xlsx`: 61 variants, formulas for cost → rule price → charm price → margin → per-unit, SKU plan, 4 bundles. **Gate 2:** needs supplier costs (O-3)
 - [x] Collections fixed (D-41); missing tags added to Pet Dental Water
@@ -107,5 +111,6 @@ Live theme: `GAILC Brand v2 (build) — 2026-12-11` (ID 187774828621), published
 | Gate 3 | Remove 4 Chamomile variants; merge 5 legacy dental-water listings; redirects | Rows marked red in `PRICING.xlsx` |
 | Gate 3 | Cat Litter Companion: remove 3 flagged product photos, add the clean sachet first (Z-24) | Needs Zed |
 | Store setting | Publish the About, Help and Reviews pages | Needs Zed (changes the live site) |
+| Documents | Certificate scans and numbers for the home page (Z-25) | Needs Zed |
 | Gate 5 | Ouyify script: remove or keep | Needs Zed |
 | Gate 1 | Publish the build theme | End of job |

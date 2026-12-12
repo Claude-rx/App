@@ -31,6 +31,7 @@ Placeholders show in yellow on the theme preview and are hidden automatically on
 | Z-22 | Pet Toothpaste & Brush Set: Shopify variants say "Cat toothpaste / Dog toothpaste / Toothpaste & brush", the labels show three kits (cat, small dog, medium-to-large dog). Which is right? | Variant names, SKUs, the page's pack picker |
 | Z-23 | `[CONFIRM]` Odor pages: "Free replacement", "Limited lifetime sprayer warranty" and "60-day kit guarantee". Keep only what the policy backs (goes with Z-3) | Odor page guarantee lines |
 | Z-24 | **Gate 3: Cat Litter Companion product photos (L-12).** Recommended: add the clean sachet image as the first product photo and remove the three current photos (two carry FDA / SGS / CE / ISO marks and "Bacteria Control", one is a grey placeholder). Shown nowhere on v3 already; this clears them from Shopify's own scripts, feeds and the live theme | Litter companion feeds, live theme |
+| Z-25 | **Certificates for the home page.** Send the scan and the number of each document GAILC actually holds, for the exact products sold: SGS test report per formula, the factory's ISO 9001 (with expiry), the FCC declaration for the electric Mist Gun sprayer (CE too if selling in the EU), an SDS per liquid (goes with O-4). To show one: theme editor → Home → "GAILC tests and certs" → certificate block → upload the scan, type the number and issuer, paste the PDF link. It appears on the live site only when scan and number are both set. No document, no card | Home "Tests and certificates", proof sections |
 
 ## Ops / Supplier
 
