@@ -1,4 +1,5 @@
-{%- comment -%} Shop by pet, with real buyer photos (source shown on each tile). Dog tile shows a dog, cat tile a cat. {%- endcomment -%}
+{%- comment -%} Shop by pet. Each tile shows either a brand illustration (kind: illustration, transparent WebP on a mist card, D-60)
+  or a real buyer photo (kind: photo, source shown on the tile). Dog tile shows a dog, cat tile a cat. {%- endcomment -%}
 {%- assign s = section.settings -%}
 <section class="g-v3-section g-v3-section--tight" aria-labelledby="pets-{{ section.id }}">
   <div class="g-container">
@@ -8,9 +9,9 @@
     </div>
     <div class="g-pets">
       {%- for b in section.blocks -%}
-        <a class="g-pet" href="{% render 'gailc-links', to: b.settings.to %}" {{ b.shopify_attributes }}>
+        <a class="g-pet{% if b.settings.kind == 'illustration' %} g-pet--art{% endif %}" href="{% render 'gailc-links', to: b.settings.to %}" {{ b.shopify_attributes }}>
           {%- render 'gailc-asset', name: b.settings.cut, alt: b.settings.alt -%}
-          <span class="g-pet__src">{{ b.settings.source | escape }}</span>
+          {%- if b.settings.source != blank -%}<span class="g-pet__src">{{ b.settings.source | escape }}</span>{%- endif -%}
           <span class="g-pet__in">
             <span class="g-pet__name">{{ b.settings.label | escape }}</span>
             <span class="g-pet__note">{{ b.settings.note | escape }}</span>
@@ -28,8 +29,9 @@
   "blocks": [ { "type": "pet", "name": "Pet", "limit": 2, "settings": [
     { "type": "text", "id": "label", "label": "Label" }, { "type": "text", "id": "note", "label": "Note" }, { "type": "text", "id": "cta", "label": "Button label" },
     { "type": "select", "id": "to", "label": "Goes to", "default": "dogs", "options": [ { "value": "dogs", "label": "Dogs" }, { "value": "cats", "label": "Cats" } ] },
-    { "type": "text", "id": "cut", "label": "Photo (theme asset name)" }, { "type": "text", "id": "alt", "label": "Image description" },
-    { "type": "text", "id": "source", "label": "Photo source", "default": "Buyer photo · Tmall, China" } ] } ],
+    { "type": "select", "id": "kind", "label": "Image type", "default": "photo", "options": [ { "value": "photo", "label": "Photo (fills the tile)" }, { "value": "illustration", "label": "Illustration (transparent, on a mist tile)" } ] },
+    { "type": "text", "id": "cut", "label": "Image (theme asset name)" }, { "type": "text", "id": "alt", "label": "Image description", "info": "Leave empty for a decorative illustration: the tile's text already names the link." },
+    { "type": "text", "id": "source", "label": "Photo source", "default": "Buyer photo · Tmall, China", "info": "Shown on photos. Leave empty for brand illustrations." } ] } ],
   "presets": [ { "name": "GAILC shop by pet" } ]
 }
 {% endschema %}

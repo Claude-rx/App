@@ -36,9 +36,10 @@
             "note": "Odor, oral care, coat and treats",
             "cta": "Shop dogs",
             "to": "dogs",
-            "cut": "g-odor-ugc-dog-2",
-            "alt": "A corgi on a grey pet bed, with the GAILC Mist Gun on the floor beside it",
-            "source": "Buyer photo · Tmall, China"
+            "cut": "gailc-pet-dog",
+            "alt": "",
+            "source": "",
+            "kind": "illustration"
           }
         },
         "cat": {
@@ -48,9 +49,10 @@
             "note": "Odor, oral care, litter and grooming",
             "cta": "Shop cats",
             "to": "cats",
-            "cut": "g-odor-ugc-cat-4",
-            "alt": "A white cat beside the GAILC Mist Gun on a shelf",
-            "source": "Buyer photo · Tmall, China"
+            "cut": "gailc-pet-cat",
+            "alt": "",
+            "source": "",
+            "kind": "illustration"
           }
         }
       },

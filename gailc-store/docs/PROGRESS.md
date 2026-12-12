@@ -1,6 +1,6 @@
 # Progress
 
-Updated 12 Dec 2026. **Part 8 (odor pages) done on the build theme. Home page now has photo reviews across 12 products under a 4.9 rating block, and a tests-and-certificates section. Pricing and SKU sheet ready for costs. Waiting on Zed for gates 1–3 and certificate documents (Z-25) and the source of the 4.9 (Z-26).**
+Updated 12 Dec 2026. **Part 8 (odor pages) done on the build theme. Home page now has brand dog and cat drawings on the Shop-by-pet tiles, photo reviews across 12 products under a 4.9 rating block, and a tests-and-certificates section. Pricing and SKU sheet ready for costs. Waiting on Zed for gates 1–3 and certificate documents (Z-25) and the source of the 4.9 (Z-26).**
 
 Build theme: `GAILC Brand v3 (build) — 2026-12-12` (unpublished, ID 187795144781). Preview: `https://gailcpet.com/?preview_theme_id=187795144781`
 Template sales page: `https://gailcpet.com/products/gailc-dog-dental-water?preview_theme_id=187795144781`
@@ -94,6 +94,7 @@ Live theme: `GAILC Brand v2 (build) — 2026-12-11` (ID 187774828621), published
 - [x] Re-checked home on v3 (`qa/sweep-home-proof/`, `qa/home-proof/`, `qa/lighthouse-home-proof/`): axe 0, banned words 0, 1 H1, no horizontal scroll, 0 broken images, 0 JS errors; Lighthouse mobile 78, accessibility 100, SEO 100, layout shift 0.000, LCP 2.7 s
 - [x] Home reviews rebuilt as photo reviews: 12 products, one real buyer photo + one curated review each, under a 4.9 overall-rating block; buyer-photo section above switched off to avoid repeats (D-59). Checked: axe 0, banned words 0, 1 H1, no horizontal scroll, 0 broken images, 0 JS errors; Lighthouse mobile 93, accessibility 100, SEO 100, layout shift 0.000 (`qa/home-reviews/`, `qa/sweep-home-reviews/`, `qa/lighthouse-home-reviews/`)
 - [ ] **Zed: certificate scans and numbers (Z-25)**
+- [x] Shop-by-pet tiles: buyer photos replaced by two brand drawings (dog, cat) in the sticker's doodle style, exact brand yellow and ink, on mist cards (D-60). Checked at 390, 820 and 1440: drawing and text never overlap, no horizontal scroll; home axe 0, banned words 0, 1 H1, 0 broken images, 0 JS errors; Lighthouse mobile 92, accessibility 100, SEO 100, layout shift 0.000 (`qa/home-pets/`, `qa/sweep-home-pets/`, `qa/lighthouse-home-pets/`)
 - [ ] **Zed: source and date of the 4.9 rating (Z-26)**
 - [ ] Catalogue decisions table: dental water 8 → 2, odor family roles, bundles → **gate 3**
 - [x] `docs/PRICING.xlsx`: 61 variants, formulas for cost → rule price → charm price → margin → per-unit, SKU plan, 4 bundles. **Gate 2:** needs supplier costs (O-3)

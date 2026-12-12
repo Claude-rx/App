@@ -17,7 +17,7 @@ cat = json.loads((ROOT / "products" / "catalog.json").read_text())["products"]
 # extra (non-media) assets that sections place with gailc-asset
 from PIL import Image
 for extra in ["gailc-badge-environment", "gailc-badge-skin", "gailc-badge-stomach", "gailc-sticker-discs", "gailc-smile-tray",
-              "gailc-botanical-01", "gailc-botanical-02"]:
+              "gailc-botanical-01", "gailc-botanical-02", "gailc-pet-dog", "gailc-pet-cat"]:
     dims[extra] = list(Image.open(T / "assets" / f"{extra}.webp").size)
 
 cases = "\n".join(f"    when '{k}'\n      assign w = {v[0]}\n      assign h = {v[1]}" for k, v in sorted(dims.items()))
