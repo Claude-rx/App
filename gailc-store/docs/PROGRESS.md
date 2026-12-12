@@ -1,10 +1,10 @@
 # Progress
 
-Updated 11 Dec 2026. **Current stop: CHECKPOINT 2 (first product sales page). Waiting for Zed.**
+Updated 12 Dec 2026. **Part 8 (odor pages) done on the build theme. Pricing and SKU sheet ready for costs. Waiting on Zed for gates 1–3.**
 
-Build theme: `GAILC Brand v2 (build) — 2026-12-11` (unpublished, ID 187774828621). Preview: `https://gailcpet.com/?preview_theme_id=187774828621`
-Template sales page: `https://gailcpet.com/products/gailc-dog-dental-water?preview_theme_id=187774828621`
-Live theme: `GAILC Brand v2 — 2026-12-11` (ID 187766734925), published in the admin on 11 Dec at 16:22 UTC, not by this job (D-25). No file on it has been written since.
+Build theme: `GAILC Brand v3 (build) — 2026-12-12` (unpublished, ID 187795144781). Preview: `https://gailcpet.com/?preview_theme_id=187795144781`
+Template sales page: `https://gailcpet.com/products/gailc-dog-dental-water?preview_theme_id=187795144781`
+Live theme: `GAILC Brand v2 (build) — 2026-12-11` (ID 187774828621), published in the admin on 12 Dec at about 04:58 UTC, not by this job (D-39). It still shows the old odor-page problems until v3 is published. No file on it has been written since.
 
 ## Phase plan
 
@@ -61,7 +61,7 @@ Live theme: `GAILC Brand v2 — 2026-12-11` (ID 187766734925), published in the 
 - [x] Cart page and drawer (no countdown timer), search, 404
 - [x] Reviews: `gailc_page.reviews` on 13 products, word for word, source and date on every card
 - [x] QA at 390 and 1440 on 15 page types: no horizontal scroll, no Liquid error, no `NaN`, no `$0.00`, no broken image, no script error on any rebuilt page; axe: 0 serious or critical
-- [ ] The two odor pages still use the old layout and still show `$0.00` and a script error (same as live). Fixed in Part 8
+- [x] The two odor pages: Part 8 fixes done on v3 (see `ODOR_PAGES_CHANGELOG.md`). Prices stay hidden until gate 2; the Ouyify script error stays until Z-7
 - [ ] SEO pass (titles, descriptions, alt text, JSON-LD) across all products: Part 9
 
 ## Phase 5 — Template product sales page ✅ (Checkpoint 2, awaiting approval)
@@ -81,23 +81,25 @@ Live theme: `GAILC Brand v2 — 2026-12-11` (ID 187766734925), published in the 
 
 ## Next, after approval
 
-- [ ] Part 8: the two odor pages (dog and cat), 13 fixes, `docs/ODOR_PAGES_CHANGELOG.md`
-- [ ] Sales pages for the other 21 listings, same system (deck → validate → compile → QA)
+- [x] Part 8: the two odor pages (dog and cat), 13 fixes, `docs/ODOR_PAGES_CHANGELOG.md`. Banned-claim hits 47 → 0 (dog) and 104 → 0 (cat); invented names 40 → 0; unbacked star ratings 42 → 0
+- [x] Sales pages for the other 21 listings: 22 decks validate PASS, 22 templates on v3, template suffixes set (D-46)
+- [ ] Visual re-QA of the 21 new sales pages after the WebP media fix
 - [ ] Catalogue decisions table: dental water 8 → 2, odor family roles, bundles → **gate 3**
-- [ ] `docs/PRICING.xlsx` → **gate 2** (blocked: needs supplier costs, A5)
-- [ ] SKUs, weights, HS codes, product types, media order, feeds
+- [x] `docs/PRICING.xlsx`: 61 variants, formulas for cost → rule price → charm price → margin → per-unit, SKU plan, 4 bundles. **Gate 2:** needs supplier costs (O-3)
+- [x] Collections fixed (D-41); missing tags added to Pet Dental Water
+- [ ] Write SKUs, weights, HS codes once the sheet is approved (D-40); media order, feeds
 - [ ] Full QA, final report → **gate 1**
 
 ## Open approvals
 
 | Gate | What | State |
 |---|---|---|
-| — | **Was the 16:22 UTC publish of `GAILC Brand v2 — 2026-12-11` intended?** | **Needs Zed** (D-25, Z-17) |
+| — | **Were the publishes of `GAILC Brand v2 — 2026-12-11` (11 Dec, 16:22 UTC) and `GAILC Brand v2 (build) — 2026-12-11` (12 Dec, about 04:58 UTC) intended?** | **Needs Zed** (D-25, D-39, Z-17, Z-19) |
 | Checkpoint 1 | Brand System | No answer yet; work continued on the recommended defaults |
 | Checkpoint 2 | Dog Dental Water sales page | **Waiting** |
-| Gate 2 | Prices: every variant is 0.00 | Needs A5 (costs) or Zed's prices |
+| Gate 2 | Prices: every variant is 0.00 | `PRICING.xlsx` ready: type supplier costs in column I, then approve |
 | Store setting | US shipping zone and rates. Today: Hong Kong only | Needs Zed |
-| Gate 3 | Remove Chamomile variants; merge dental-water listings; redirects | Proposal follows |
+| Gate 3 | Remove 4 Chamomile variants; merge 5 legacy dental-water listings; redirects | Rows marked red in `PRICING.xlsx` |
 | Store setting | Publish the About, Help and Reviews pages | Needs Zed (changes the live site) |
 | Gate 5 | Ouyify script: remove or keep | Needs Zed |
 | Gate 1 | Publish the build theme | End of job |

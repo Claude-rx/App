@@ -1,6 +1,6 @@
 # Launch to-do
 
-Everything that is still a placeholder, grouped by who can close it. Updated 11 Dec 2026 (Checkpoint 2).
+Everything that is still a placeholder, grouped by who can close it. Updated 12 Dec 2026 (Part 8 and pricing sheet done).
 Placeholders show in yellow on the theme preview and are hidden automatically on a published theme.
 
 ## Zed
@@ -11,7 +11,7 @@ Placeholders show in yellow on the theme preview and are hidden automatically on
 | Z-2 | **Share `/Users/user/Downloads/Gailc Pet/Gailc Products`** (Claude desktop app → Settings → Claude Code → Remote Control, or upload a zip) | Review photos, image details, product list |
 | Z-3 | `[CONFIRM: guarantee terms]` Name, number of days, what is refunded, who pays return shipping, how to claim | Guarantee badge (4 variants), sections 4, 15, 19 |
 | Z-4 | `[CONFIRM: free US shipping true at checkout]` and add a US shipping zone. Today the only zone is Hong Kong | Trust strip, cart message, every order |
-| Z-5 | `[CONFIRM: prices]` Approve the pricing sheet when it is ready (gate 2) | Everything that shows a price |
+| Z-5 | `[CONFIRM: prices]` Fill in supplier costs (column I) in `docs/PRICING.xlsx`, then approve the prices it gives (gate 2) | Everything that shows a price |
 | Z-6 | **Cat odor page and essential oils.** The Reed refill is reported to contain eucalyptus, clove leaf, lemon, tea tree and mugwort. Choose: pause the cat page, add a clear disclosure, or wait for a cat formula. No new cat-targeted claims until then | Part 8 item 9 |
 | Z-7 | **Ouyify subscription script:** remove, or finish the setup. It errors on every page and the page says both "Subscriptions are unavailable" and "Choose my starter-kit subscription" | Console errors, Best Practices score, subscription copy |
 | Z-8 | `[CONFIRM: launch-offer end date]` A real fixed date, or the "Launch week" and "Seven days only" copy is removed and the extras become a standing first-order bonus | Sections 16 and 17, Part 8 item 6 |
@@ -21,10 +21,15 @@ Placeholders show in yellow on the theme preview and are hidden automatically on
 | Z-12 | Approve page background warm white, the favicon on yellow, and the compact and stacked lockups (D-3, D-7, D-16) | Site-wide rollout |
 | Z-13 | Checkout logo: approve uploading it in checkout settings. This changes the live checkout (D-24) | Checkout branding |
 | Z-14 | Approve publishing the 10 collections and the About, Help and Reviews pages to the Online Store when v2 is ready | Navigation, SEO |
-| Z-15 | Gate 3: remove the Chamomile variants; merge the 8 dental-water listings (proposal follows) | Catalogue |
+| Z-15 | Gate 3: remove the 4 Chamomile variants (2 per odor listing); merge the 5 legacy dental-water listings (2 active, 3 draft) into Cat and Dog Dental Water. Rows marked red in `PRICING.xlsx` | Catalogue |
 | Z-16 | **Nothing can be bought today.** Every variant is priced 0.00, and a test add-to-cart was refused with "already sold out". The only active market is the United States; the only shipping zone is Hong Kong. Needed: prices (Z-5) and a US shipping zone with real rates (Z-4) | Every order; the cart-to-checkout test |
 | Z-17 | **Was publishing `GAILC Brand v2 — 2026-12-11` on 11 Dec at 16:22 UTC intended?** It is live now with the old pages plus the new logo and favicon. To undo: publish `Shrine Pro - Cats & Dogs | Home` again in Online Store → Themes | Which theme is live |
 | Z-18 | `[CONFIRM: US delivery time and daily dispatch cut-off]` | Section 16 urgency line on every sales page |
+| Z-19 | **Was publishing `GAILC Brand v2 (build) — 2026-12-11` on 12 Dec at about 04:58 UTC intended?** It is the live theme now, and it still shows the old odor-page problems (vets, banned claims, invented names). Publishing v3 (`GAILC Brand v3 (build) — 2026-12-12`) fixes them: gate 1, your call | Which theme is live; compliance of the live odor pages |
+| Z-20 | Approve the SKU scheme in `docs/PRICING.xlsx` (sheet "SKU plan"): separate DOG and CAT SKUs for the same odor kit, or one shared code | SKUs, weights and prices written to Shopify in one pass |
+| Z-21 | Bundles under the 80% rule: approve a lower margin for bundles only, or add a costed free item (refill, toothbrush) instead of a discount (D-47) | Bundle offers |
+| Z-22 | Pet Toothpaste & Brush Set: Shopify variants say "Cat toothpaste / Dog toothpaste / Toothpaste & brush", the labels show three kits (cat, small dog, medium-to-large dog). Which is right? | Variant names, SKUs, the page's pack picker |
+| Z-23 | `[CONFIRM]` Odor pages: "Free replacement", "Limited lifetime sprayer warranty" and "60-day kit guarantee". Keep only what the policy backs (goes with Z-3) | Odor page guarantee lines |
 
 ## Ops / Supplier
 
@@ -44,6 +49,8 @@ Placeholders show in yellow on the theme preview and are hidden automatically on
 | O-12 | Dog Dental Water: `[CONFIRM: how long a mixed bowl can stand]` and `[CONFIRM: mL per pump]` (to state how many bowls a bottle makes) | Sections 14 and 16 |
 | O-13 | Dog Dental Water: `[CONFIRM: batch size or restock lead time]`, if supply is limited in practice | Section 17 |
 | O-14 | Product list export from the Tmall and 1688 shops, or the Mac folder `Gailc Products`. Both links are behind a login wall | `docs/PRODUCTS.md`, every sales page |
+| O-15 | Mineral Clumping Cat Litter 20 kg: freight cost to US buyers. Free shipping on 20 kg may cost more than the margin covers | Litter price, shipping policy |
+| O-16 | Pack facts still open: Pet Odor Mist Sprayer US pack contents and specs; Dog Pee Pads US standard pack (40 M or 20 L); Duck & Sweet Potato treats net weight; Liquid Probiotic serving size (blocker for its page) | Pricing per unit, sales pages |
 
 ## Legal
 
@@ -57,6 +64,9 @@ Placeholders show in yellow on the theme preview and are hidden automatically on
 | L-6 | No vet agreements exist. The three named vets and their 17 photos come off every page unless a signed agreement arrives | Part 8 item 5 |
 | L-7 | Policies: returns, shipping, subscription terms must match what checkout does | Footer, sections 15 and 19 |
 | L-8 | Dog Dental Water: `[PROOF NEEDED: supplier or lab test of the effect on breath odor]`. Until then the page states no result of its own; fresh-breath statements appear only inside buyer reviews | Sections 8 and 12 |
+| L-9 | `[LEGAL CHECK]` Tea tree oil in Pet Ear Cleaner and Pet Bowl Cleaning Mousse; preservatives in the wipes; how the liquid probiotic is labelled in the US (supplement or feed) | Ingredient and safety blocks |
+| L-10 | `[LEGAL CHECK]` The Dog Pee Pads pack shows the brand "Shupo", not GAILC | Product photos, brand licence |
+| L-11 | `[PROOF NEEDED: an image of the report page with the ammonia result]` for the 94% figure, to show beside the lab-test line | Proof sections on both odor pages |
 
 ## Creative
 
@@ -74,6 +84,8 @@ Placeholders show in yellow on the theme preview and are hidden automatically on
 | C-10 | Dog Dental Water: higher-resolution label art (ingredient panel 790 px wide, pump guide 710 px wide) | Sections 8 and 14 |
 | C-11 | Dog Dental Water: real owner photos or a real before and after, if a result is to be shown in section 11. Today the section is a written routine comparison | Section 11 |
 | C-12 | Replace the three "Dramatization" images with real GAILC photography when it exists (home hero; dental water problem and outcome) | Home, section 6, section 13 |
+| C-13 | Replace the older AI-made scenes on the two odor pages (21 on dog, 17 on cat, all labelled "Dramatization" today) with real GAILC photos | Odor pages |
+| C-14 | `[IMAGE NEEDED]` US-unit photos of Cat Litter Companion and Folding Litter Box. `[PROOF NEEDED]` pad absorbency and litter dust claims before any number is shown | Those sales pages |
 
 ## Markers on the style guide today (15)
 

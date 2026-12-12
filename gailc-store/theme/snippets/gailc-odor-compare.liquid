@@ -1,0 +1,71 @@
+{% doc %}
+  Odor sprayer comparison against product categories, never brands.
+  @param {block} [block] - Product page block. Uses block.settings.heading when set.
+  @param {string} [pet] - 'dog' or 'cat'. Changes one example in the "Best for" row.
+  @example
+  {% render 'gailc-odor-compare', block: block, pet: 'cat' %}
+{% enddoc %}
+{%- liquid
+  assign g_heading = block.settings.heading | default: 'How GAILC compares'
+  if pet == 'cat'
+    assign g_spot = 'the litter-box area'
+  else
+    assign g_spot = 'the puppy-pad area'
+  endif
+-%}
+<section class="g-ocmp" id="compare-sprayers" aria-labelledby="g-ocmp-title">
+  <div class="g-ocmp__inner">
+    <h2 id="g-ocmp-title">{{ g_heading | escape }}</h2>
+    <p class="g-ocmp__intro">Common ways to deal with pet odor, side by side. We compare types of product, not brands.</p>
+    <figure class="g-ocmp__photo"><img src="{{ 'gailc-cat-reed-kit.webp' | asset_url }}" alt="The GAILC electric sprayer with two Reed refill bottles" width="725" height="473" loading="lazy"></figure>
+    <div class="g-ocmp__scroll" role="region" aria-labelledby="g-ocmp-title" tabindex="0">
+      <table class="g-ocmp__table">
+        <thead>
+          <tr>
+            <td></td>
+            <th scope="col" class="g-ocmp__us g-ocmp__brand"><img src="{{ 'us26-gailc-lockup-horizontal.png' | file_url }}" alt="GAILC" width="132" height="36" loading="lazy"><span>Odor Sprayer</span></th>
+            <th scope="col">Fragrance sprays</th>
+            <th scope="col">Vinegar &amp; DIY mixes</th>
+            <th scope="col">Carpet machines</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">How it handles odor</th><td class="g-ocmp__us"><span class="g-ocmp__tick" aria-hidden="true">✓</span>Protease breaks down protein residue, which neutralizes odor at the source</td><td>Adds a scent over the smell</td><td>An acidic rinse you mix and wipe</td><td>Washes and extracts carpet and upholstery</td></tr>
+          <tr><th scope="row">Scent</th><td class="g-ocmp__us"><span class="g-ocmp__tick" aria-hidden="true">✓</span>Light scent</td><td>Often a strong perfume</td><td>Vinegar smell until dry</td><td>Depends on the shampoo</td></tr>
+          <tr><th scope="row">Set-up</th><td class="g-ocmp__us"><span class="g-ocmp__tick" aria-hidden="true">✓</span>Twist on a bottle and press the button</td><td>None</td><td>Measure and mix each batch</td><td>Fill tanks, plug in, wait for it to dry</td></tr>
+          <tr><th scope="row">Best for</th><td class="g-ocmp__us"><span class="g-ocmp__tick" aria-hidden="true">✓</span>Quick spot care: {{ g_spot }}, sealed floors, washable fabrics, pet beds</td><td>Room air</td><td>Hard surfaces</td><td>Deep-cleaning whole carpets</td></tr>
+          <tr><th scope="row">Lab test</th><td class="g-ocmp__us"><span class="g-ocmp__tick" aria-hidden="true">✓</span>94% less ammonia in a lab gas sample after 24 hours</td><td>Varies by product</td><td>Varies by recipe</td><td>Varies by product</td></tr>
+          <tr><th scope="row">When it runs out</th><td class="g-ocmp__us"><span class="g-ocmp__tick" aria-hidden="true">✓</span>Fit a 150 mL refill and keep the sprayer</td><td>Buy a new can</td><td>Mix a new batch</td><td>Buy more solution</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="g-ocmp__note">Mist surfaces, not pets. Keep pets away until the area is dry. Lab result: ammonia 1.53 → 0.09 mg/m³ in a gas sample after 24 hours, report 2024ZD01151R01.</p>
+  </div>
+</section>
+<style>
+  .g-ocmp { padding: clamp(56px, 7vw, 104px) 0; background: #fff; color: #0e050b; }
+  .g-ocmp__inner { width: min(92%, 1160px); margin: 0 auto; }
+  section.g-ocmp .g-ocmp__inner > h2 { text-align: center; margin: 0 auto 10px; max-width: none; }
+  section.g-ocmp p.g-ocmp__intro { text-align: center; max-width: 56ch; margin: 0 auto 18px; font-size: 17px; opacity: .78; }
+  section.g-ocmp figure.g-ocmp__photo { margin: 0 auto 26px; max-width: 360px; }
+  section.g-ocmp figure.g-ocmp__photo img { display: block; width: 100%; height: auto; }
+  .g-ocmp__scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 24px; box-shadow: 0 0 0 1px #e6e2d6, 0 18px 40px rgba(14, 5, 11, .06); }
+  .g-ocmp__scroll:focus-visible { outline: 2px solid #0e050b; outline-offset: 3px; }
+  .g-ocmp__table { width: 100%; min-width: 820px; border-collapse: collapse; font-size: 16px; line-height: 1.45; background: #fff; }
+  .g-ocmp__table th, .g-ocmp__table td { padding: 18px 20px; text-align: left; vertical-align: top; border-bottom: 1px solid #efece3; }
+  .g-ocmp__table thead th { font-size: 15px; font-weight: 800; vertical-align: bottom; }
+  .g-ocmp__table tbody th { width: 16%; font-weight: 800; position: sticky; left: 0; z-index: 1; background: #fff; }
+  .g-ocmp__table thead td { position: sticky; left: 0; z-index: 1; background: #fff; }
+  .g-ocmp__us { background: #fff6d1; font-weight: 600; width: 27%; }
+  .g-ocmp__brand img { display: block; width: 116px; height: auto; margin-bottom: 6px; }
+  .g-ocmp__brand span { font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+  .g-ocmp__tick { display: inline-grid; place-items: center; width: 20px; height: 20px; margin: 0 8px 0 0; border-radius: 50%; background: #0e050b; color: #ffcc00; font-size: 12px; font-weight: 800; vertical-align: -3px; }
+  .g-ocmp__table td:not(.g-ocmp__us) { color: rgba(14, 5, 11, .72); }
+  .g-ocmp__table tbody tr:last-child > * { border-bottom: 0; }
+  section.g-ocmp p.g-ocmp__note { max-width: 72ch; margin: 18px auto 0; text-align: center; font-size: 13px; opacity: .7; }
+  @media (max-width: 749px) {
+    .g-ocmp__table { font-size: 15px; min-width: 760px; }
+    .g-ocmp__table th, .g-ocmp__table td { padding: 14px 14px; }
+    section.g-ocmp figure.g-ocmp__photo { max-width: 260px; }
+  }
+</style>

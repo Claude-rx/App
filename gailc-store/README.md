@@ -2,9 +2,9 @@
 
 Working repo for the GAILC Pet store overhaul (gailcpet.com, `tqb0nn-fy.myshopify.com`).
 
-**Build theme:** `GAILC Brand v2 (build) — 2026-12-11`, unpublished, ID `187774828621`. Preview: https://gailcpet.com/?preview_theme_id=187774828621
-**Live theme since 11 Dec 2026 16:22 UTC:** `GAILC Brand v2 — 2026-12-11`, ID `187766734925` (published in the Shopify admin, not by this job; see `docs/DECISIONS.md` D-25). This job never writes to it.
-**Style guide:** https://gailcpet.com/?preview_theme_id=187774828621&view=gailc-style-guide
+**Build theme:** `GAILC Brand v3 (build) — 2026-12-12`, unpublished, ID `187795144781`. Preview: https://gailcpet.com/?preview_theme_id=187795144781
+**Live theme since 12 Dec 2026 about 04:58 UTC:** `GAILC Brand v2 (build) — 2026-12-11`, ID `187774828621` (published in the Shopify admin, not by this job; see `docs/DECISIONS.md` D-25 and D-39). This job never writes to it.
+**Style guide:** https://gailcpet.com/?preview_theme_id=187795144781&view=gailc-style-guide
 **Product list:** `docs/PRODUCTS.md`.
 **Status and next steps:** `docs/PROGRESS.md`.
 

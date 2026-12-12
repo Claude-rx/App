@@ -1,0 +1,29 @@
+{% doc %}
+  Outputs review records as escaped JSON for the review widget, leaving out any review that
+  mentions a claim GAILC cannot make (germs, mites, safety, health). Keeps quoted buyers within the claims policy.
+  @param {array} reviews - Review records with a text field t and an optional variant field b.
+  @example
+  {% render 'gailc-rev-filter', reviews: detail_item.reviews %}
+{% enddoc %}
+{%- liquid
+  assign g_banned = 'bacteri,germ,mite,virus,fung,mold,mould,yeast,allerg,disinfect,steril,saniti,antibac,antimicro,antisept,toxic,harm,safe,health,vet,kill,inhibit,eliminat,cure,medic,disease,infect,parasit,flea' | split: ','
+  assign g_out = ''
+  assign g_sep = ''
+  for g_r in reviews
+    assign g_txt = g_r.t | append: ' ' | append: g_r.b | downcase
+    assign g_bad = false
+    for g_w in g_banned
+      if g_txt contains g_w
+        assign g_bad = true
+        break
+      endif
+    endfor
+    unless g_bad
+      assign g_one = g_r | json
+      assign g_out = g_out | append: g_sep | append: g_one
+      assign g_sep = ','
+    endunless
+  endfor
+  assign g_out = '[' | append: g_out | append: ']'
+  echo g_out | escape
+-%}

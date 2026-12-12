@@ -1,0 +1,31 @@
+{% doc %}
+  Labels AI-made scenes on the legacy odor pages with "Dramatization" (claims policy, Part 6).
+  Buyer photos (gailc-reed-review-*, g-odor-ugc-*, gailc-dog-story-*) and product shots are left unlabelled.
+  Gallery thumbnails inside buttons are skipped.
+  @example
+  {% render 'gailc-dramatization-labels' %}
+{% enddoc %}
+<style>
+  .g-dram { position: absolute; left: 10px; bottom: 10px; z-index: 3; padding: 3px 9px; border-radius: 999px; background: rgba(14, 5, 11, .74); color: #fff; font: 600 11px/1.35 system-ui, -apple-system, sans-serif; letter-spacing: .02em; pointer-events: none; }
+</style>
+<script>
+  (function () {
+    var ai = /\/(gailc-dog-pdp-|gailc-dog-scene-|gailc-brief-dog-|gailc-dog-pad-cleanup-pair|gailc-cat-pain-|gailc-cat-stuffy-home-|gailc-cat-fresh-home-|gailc-cat-timeline-|gailc-reed-reading-|gailc-reed-scent-pair|gailc-reed-gallery-cat-spaces|gailc-sprayer-benefits-grid|gailc-reed-square-kitten|gailc-reed-quiet-|gailc-tech-loop-|gailc-home-holiday-kit)/;
+    function label(el, src) {
+      if (el.dataset.gDram || !ai.test(src || '') || el.closest('button')) return;
+      el.dataset.gDram = '1';
+      var box = el.parentElement;
+      if (!box || box.querySelector(':scope > .g-dram')) return;
+      if (getComputedStyle(box).position === 'static') box.style.position = 'relative';
+      var tag = document.createElement('span');
+      tag.className = 'g-dram';
+      tag.textContent = 'Dramatization';
+      box.appendChild(tag);
+    }
+    function run() {
+      document.querySelectorAll('img').forEach(function (img) { label(img, img.getAttribute('src')); });
+      document.querySelectorAll('video[poster]').forEach(function (v) { label(v, v.getAttribute('poster')); });
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+  })();
+</script>
