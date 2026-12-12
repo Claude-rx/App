@@ -41,6 +41,14 @@ PART8_FILES = [
     "snippets/gailc-dog-hero.liquid",
     "snippets/gailc-pets-hero.liquid",
     "snippets/gailc-sprayer-quotes.liquid",
+    # QA sweep fixes, 12 Dec 2026 (D-55)
+    "sections/dgw15-home.liquid",
+    "sections/gcw23-home.liquid",
+    "templates/product.dog.json",
+    "templates/product.pets.json",
+    "snippets/gailc-dog-chapters.liquid",
+    "snippets/gailc-pets-chapters.liquid",
+    "sections/gailc-header.liquid",
 ]
 
 QUERY = """

@@ -13,7 +13,7 @@ Placeholders show in yellow on the theme preview and are hidden automatically on
 | Z-4 | `[CONFIRM: free US shipping true at checkout]` and add a US shipping zone. Today the only zone is Hong Kong | Trust strip, cart message, every order |
 | Z-5 | `[CONFIRM: prices]` Fill in supplier costs (column I) in `docs/PRICING.xlsx`, then approve the prices it gives (gate 2) | Everything that shows a price |
 | Z-6 | **Cat odor page and essential oils.** The Reed refill is reported to contain eucalyptus, clove leaf, lemon, tea tree and mugwort. Choose: pause the cat page, add a clear disclosure, or wait for a cat formula. No new cat-targeted claims until then | Part 8 item 9 |
-| Z-7 | **Ouyify subscription script:** remove, or finish the setup. It errors on every page and the page says both "Subscriptions are unavailable" and "Choose my starter-kit subscription" | Console errors, Best Practices score, subscription copy |
+| Z-7 | **Ouyify subscription script:** remove, or finish the setup. Lighthouse on v3 (12 Dec): 5 failed Ouyify calls (HTTP 422) plus a failed ipinfo.io location call (HTTP 403) on each odor page. It errors on every page and the page says both "Subscriptions are unavailable" and "Choose my starter-kit subscription" | Console errors, Best Practices score, subscription copy |
 | Z-8 | `[CONFIRM: launch-offer end date]` A real fixed date, or the "Launch week" and "Seven days only" copy is removed and the extras become a standing first-order bonus | Sections 16 and 17, Part 8 item 6 |
 | Z-9 | `[CONFIRM: real scarcity]` Bonus quantity or shipment allocation, if any | Section 17 |
 | Z-10 | `[CONFIRM: support hours and response time]` for support@GailcPet.com | Contact page, section 20 |

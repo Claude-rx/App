@@ -1,0 +1,299 @@
+[
+ {
+  "name": "home",
+  "path": "/",
+  "axe": {
+   "390": [],
+   "1440": []
+  },
+  "words": []
+ },
+ {
+  "name": "dogs",
+  "path": "/collections/dogs",
+  "axe": {
+   "390": [],
+   "1440": []
+  },
+  "words": []
+ },
+ {
+  "name": "cats",
+  "path": "/collections/cats",
+  "axe": {
+   "390": [],
+   "1440": []
+  },
+  "words": []
+ },
+ {
+  "name": "oral",
+  "path": "/collections/oral-care",
+  "axe": {
+   "390": [],
+   "1440": []
+  },
+  "words": []
+ },
+ {
+  "name": "allc",
+  "path": "/collections/all",
+  "axe": {
+   "390": [],
+   "1440": []
+  },
+  "words": []
+ },
+ {
+  "name": "contact",
+  "path": "/pages/contact",
+  "axe": {
+   "390": [],
+   "1440": []
+  },
+  "words": []
+ },
+ {
+  "name": "cart",
+  "path": "/cart",
+  "axe": {
+   "390": [],
+   "1440": []
+  },
+  "words": []
+ },
+ {
+  "name": "search",
+  "path": "/search?q=odor",
+  "axe": {
+   "390": [],
+   "1440": []
+  },
+  "words": []
+ },
+ {
+  "name": "e404",
+  "path": "/pages/does-not-exist",
+  "axe": {
+   "390": [],
+   "1440": []
+  },
+  "words": []
+ },
+ {
+  "name": "dog-odor-spray",
+  "path": "/products/gailc-dog-odor-spray",
+  "axe": {
+   "390": [],
+   "1440": []
+  },
+  "words": []
+ },
+ {
+  "name": "refillable-pet",
+  "path": "/products/gailc-refillable-pet-odor-sprayer",
+  "axe": {
+   "390": [],
+   "1440": []
+  },
+  "words": []
+ },
+ {
+  "name": "dog-dental-wat",
+  "path": "/products/gailc-dog-dental-water",
+  "axe": {
+   "390": [],
+   "1440": []
+  },
+  "words": []
+ },
+ {
+  "name": "cat-dental-wat",
+  "path": "/products/gailc-cat-dental-water",
+  "axe": {
+   "390": [],
+   "1440": []
+  },
+  "words": []
+ },
+ {
+  "name": "pet-dental-wat",
+  "path": "/products/gailc-pet-dental-water",
+  "axe": {
+   "390": [],
+   "1440": []
+  },
+  "words": []
+ },
+ {
+  "name": "pet-toothpaste",
+  "path": "/products/gailc-pet-toothpaste-and-brush-set",
+  "axe": {
+   "390": [],
+   "1440": []
+  },
+  "words": []
+ },
+ {
+  "name": "pet-oral-care-",
+  "path": "/products/gailc-pet-oral-care-spray",
+  "axe": {
+   "390": [],
+   "1440": []
+  },
+  "words": []
+ },
+ {
+  "name": "pet-toothbrush",
+  "path": "/products/gailc-pet-toothbrush",
+  "axe": {
+   "390": [],
+   "1440": []
+  },
+  "words": []
+ },
+ {
+  "name": "pet-ear-cleane",
+  "path": "/products/gailc-pet-ear-cleaner",
+  "axe": {
+   "390": [],
+   "1440": []
+  },
+  "words": []
+ },
+ {
+  "name": "waterless-bath",
+  "path": "/products/gailc-waterless-bath-spray",
+  "axe": {
+   "390": [],
+   "1440": []
+  },
+  "words": []
+ },
+ {
+  "name": "dog-shampoo-an",
+  "path": "/products/gailc-dog-shampoo-and-conditioner",
+  "axe": {
+   "390": [],
+   "1440": []
+  },
+  "words": []
+ },
+ {
+  "name": "pocket-groomin",
+  "path": "/products/gailc-pocket-grooming-wipes",
+  "axe": {
+   "390": [],
+   "1440": []
+  },
+  "words": []
+ },
+ {
+  "name": "pet-finger-wip",
+  "path": "/products/gailc-pet-finger-wipes",
+  "axe": {
+   "390": [],
+   "1440": []
+  },
+  "words": []
+ },
+ {
+  "name": "pet-bowl-clean",
+  "path": "/products/gailc-pet-bowl-cleaning-mousse",
+  "axe": {
+   "390": [],
+   "1440": []
+  },
+  "words": []
+ },
+ {
+  "name": "pet-odor-pump-",
+  "path": "/products/gailc-pet-odor-pump-spray",
+  "axe": {
+   "390": [],
+   "1440": []
+  },
+  "words": []
+ },
+ {
+  "name": "pet-odor-mist-",
+  "path": "/products/gailc-pet-odor-mist-sprayer",
+  "axe": {
+   "390": [],
+   "1440": []
+  },
+  "words": []
+ },
+ {
+  "name": "dog-pee-pads",
+  "path": "/products/gailc-dog-pee-pads",
+  "axe": {
+   "390": [],
+   "1440": []
+  },
+  "words": []
+ },
+ {
+  "name": "mineral-clumpi",
+  "path": "/products/gailc-mineral-clumping-cat-litter",
+  "axe": {
+   "390": [],
+   "1440": []
+  },
+  "words": []
+ },
+ {
+  "name": "folding-litter",
+  "path": "/products/gailc-folding-litter-box",
+  "axe": {
+   "390": [],
+   "1440": []
+  },
+  "words": []
+ },
+ {
+  "name": "cat-litter-com",
+  "path": "/products/gailc-cat-litter-companion",
+  "axe": {
+   "390": [],
+   "1440": []
+  },
+  "words": []
+ },
+ {
+  "name": "liquid-probiot",
+  "path": "/products/gailc-liquid-probiotic-for-pets",
+  "axe": {
+   "390": [],
+   "1440": []
+  },
+  "words": []
+ },
+ {
+  "name": "baked-chicken-",
+  "path": "/products/gailc-baked-chicken-dog-treats",
+  "axe": {
+   "390": [],
+   "1440": []
+  },
+  "words": []
+ },
+ {
+  "name": "baked-duck-dog",
+  "path": "/products/gailc-baked-duck-dog-treats",
+  "axe": {
+   "390": [],
+   "1440": []
+  },
+  "words": []
+ },
+ {
+  "name": "baked-duck-and",
+  "path": "/products/gailc-baked-duck-and-sweet-potato-dog-treats",
+  "axe": {
+   "390": [],
+   "1440": []
+  },
+  "words": []
+ }
+]

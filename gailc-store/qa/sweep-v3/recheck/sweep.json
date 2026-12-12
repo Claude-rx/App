@@ -1,0 +1,56 @@
+[
+ {
+  "name": "home",
+  "path": "/",
+  "axe": {
+   "390": [],
+   "1440": []
+  },
+  "words": []
+ },
+ {
+  "name": "dogodor",
+  "path": "/products/gailc-dog-odor-spray",
+  "axe": {
+   "390": [],
+   "1440": []
+  },
+  "words": []
+ },
+ {
+  "name": "catodor",
+  "path": "/products/gailc-refillable-pet-odor-sprayer",
+  "axe": {
+   "390": [],
+   "1440": []
+  },
+  "words": []
+ },
+ {
+  "name": "dental",
+  "path": "/products/gailc-dog-dental-water",
+  "axe": {
+   "390": [],
+   "1440": []
+  },
+  "words": []
+ },
+ {
+  "name": "pads",
+  "path": "/products/gailc-dog-pee-pads",
+  "axe": {
+   "390": [],
+   "1440": []
+  },
+  "words": []
+ },
+ {
+  "name": "ear",
+  "path": "/products/gailc-pet-ear-cleaner",
+  "axe": {
+   "390": [],
+   "1440": []
+  },
+  "words": []
+ }
+]

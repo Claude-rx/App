@@ -29,7 +29,7 @@ body.g-page { background: var(--g-color-white); color: var(--g-color-ink); }
 .g-stat-v3 { display: flex; align-items: baseline; gap: 2px; font-family: var(--g-font-display); font-weight: 300; font-size: clamp(44px, 5vw, 64px); line-height: 1; color: var(--g-color-ink); }
 .g-stat-v3 small { font-size: .42em; font-weight: 300; }
 .g-stat-v3 sup { font: 500 12px/1 var(--g-font-text); color: var(--g-color-ink-subtle); margin-left: 4px; align-self: flex-start; }
-.g-foot { font: 500 12px/1.5 var(--g-font-text); color: var(--g-color-ink-subtle); letter-spacing: .02em; }
+.g-foot { font: 500 12px/1.5 var(--g-font-text); color: var(--g-color-ink-muted); letter-spacing: .02em; }
 
 /* ---------- Buttons (Packaging: black bar button; one yellow CTA) ---------- */
 .g-scope .g-btn { border-radius: 2px; letter-spacing: .14em; text-transform: uppercase; font-size: 13px; font-weight: 700; }
@@ -68,7 +68,7 @@ body.g-page { background: var(--g-color-white); color: var(--g-color-ink); }
 .g-plate::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 26%; z-index: 0;  /* glossy floor */
   background: linear-gradient(180deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, .55)); }
 .g-round { border-radius: var(--g-v3-radius); overflow: hidden; }
-.g-src { font: 500 11px/1.4 var(--g-font-text); color: var(--g-color-ink-subtle); letter-spacing: .02em; }
+.g-src { font: 500 11px/1.4 var(--g-font-text); color: var(--g-color-ink-muted); letter-spacing: .02em; }
 
 /* ---------- Header and announcement: white, ink type, tape on top ---------- */
 .g-site-header { background: var(--g-color-white); border-bottom: 1px solid var(--g-color-mist); }
@@ -174,7 +174,7 @@ body.g-page { background: var(--g-color-white); color: var(--g-color-ink); }
 .g-spec__table { width: 100%; border-collapse: collapse; font-size: 14px; }
 .g-spec__table th, .g-spec__table td { text-align: left; padding: 11px 0; border-bottom: 1px solid var(--g-color-mist); vertical-align: top; }
 .g-spec__table th { width: 38%; font: 700 11px/1.5 var(--g-font-text); letter-spacing: .14em; text-transform: uppercase; color: var(--g-color-ink-muted); padding-right: 12px; }
-.g-spec__copy { font: 500 10px/1.4 var(--g-font-text); letter-spacing: .1em; text-transform: uppercase; color: var(--g-color-ink-subtle); }
+.g-spec__copy { font: 500 10px/1.4 var(--g-font-text); letter-spacing: .1em; text-transform: uppercase; color: var(--g-color-ink-muted); }
 .g-kits { display: grid; gap: 12px; }
 @media (min-width: 600px) { .g-kits { grid-template-columns: 1fr 1fr; } }
 .g-kit { position: relative; display: grid; grid-template-columns: 92px 1fr; gap: 14px; align-items: center; padding: 14px; border: 1.5px solid var(--g-color-mist);

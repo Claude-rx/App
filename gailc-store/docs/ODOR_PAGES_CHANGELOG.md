@@ -72,3 +72,18 @@ Hidden blocks are set to `"disabled": true`, so each one can be switched back on
 | Cat vets (removed) | ![](odor-shots/cat-vets-before.jpg) | Hidden |
 | Cat launch offer with $49.90 (removed) | ![](odor-shots/cat-offer-before.jpg) | Hidden |
 | Cat "People Approved" stats (removed) | ![](odor-shots/cat-approval-before.jpg) | Hidden |
+
+## Follow-up from the store-wide QA sweep (12 Dec 2026)
+
+The rendered-page scan (visible text, alt text, meta tags, JSON-LD) found five things the file-level scan missed, and Lighthouse found a sixth. All are fixed on the build theme (commits `4c27a17`, `d61045b`, `4f6e714` and `64371a5`):
+
+| # | Found | Fix |
+|---|---|---|
+| 1 | The pack picker in both heroes showed **$0.00** twice (every variant is priced 0.00) | `gailc-dog-hero`, `gailc-pets-hero`, `gailc-cat-subscribe`: a zero price shows "Coming soon", the same rule as the rest of the store (D-30). Real prices show again as soon as they are set |
+| 2 | The ammonia explainer said "As bacteria break it down" (dog) and "When bacteria in used litter break it down" (cat). "bacteria" is on the banned list | Now "As it breaks down, it releases ammonia" and "As it breaks down in used litter, it releases ammonia". Same meaning, no banned word. Also changed in the section default and the two legacy templates |
+| 3 | The story card scroller could not be reached by keyboard (axe: serious) | `dgw15-home`, `gcw23-home`, `gailc-dog-chapters`, `gailc-pets-chapters`, `gailc-cat-chapters`: each buyer-photo scroller has `tabindex="0"`, `role="region"` and a label. Nothing visible changes |
+| 4 | The yellow top line ("Starter kit: sprayer + 2 × 150 mL refills") linked to `#reed-launch-offer`, the launch-offer block hidden in Part 8, so the click went nowhere | `gailc-header`: it now jumps to the pack picker (`#reed-pack`), which exists on both pages. It also sits in a labelled landmark ("Announcement"); the look is unchanged |
+| 5 | The comparison scroller repeated its section's label, and the buyer-quote scroller on the cat page could not be reached by keyboard | `gailc-odor-compare`: own label "Comparison table, scroll sideways". `dgw15-home`, `gcw23-home`, `gailc-cat-chapters`: quote scroller focusable and labelled |
+| 6 | **Cat page layout shift 0.496** (Lighthouse mobile; the limit for "good" is 0.1). The "See the sprayer at home" card deck painted as a sideways scroller, then its script (running about 2.8 s in) switched it to one centred card, and everything moved | `gailc-cat-chapters`, `gailc-dog-chapters`, `gailc-pets-chapters`, `gcw23-home`, `dgw15-home`: each deck is rendered in its final state (`data-ready`, first card active, second next, the rest previous), which is exactly what the script sets. Same look; measured shift now 0.000 on both odor pages |
+
+Recheck: `qa/sweep-v3/recheck.txt`: home, both odor pages and three sales pages, 0 axe findings of any level and 0 banned words.

@@ -87,6 +87,8 @@ Live theme: `GAILC Brand v2 (build) — 2026-12-11` (ID 187774828621), published
 - [x] Store pages re-shot (`qa/pages-v3/`): home, dogs, cats, oral care, all products, contact, cart, search pass. About, Help and Reviews return 404 because those pages are hidden (Z-14)
 - [x] Cat Litter Companion: clean sachet image on the page and the home card; flagged supplier photos (FDA / SGS marks, "Bacteria Control") held back from gallery, structured data, sticky bar and share image (D-52). Re-shot in `qa/fix-v3/`: home, litter companion, 3 treat pages, finger wipes all pass
 - [ ] Gate 3: remove the flagged litter companion photos from the product itself (Z-24, L-12)
+- [x] Store-wide sweep on 33 pages (`qa/sweep-v3/`, D-55): axe at 390 and 1440 plus a banned-word / `$0.00` scan of text, alt text, meta tags and JSON-LD. The 22 sales pages and store pages had 0 banned words. Fixed: `$0.00` and "bacteria" on both odor pages, a dead banner link, 4 keyboard-unreachable scrollers, small grey text below AA, 3 landmark labels. Recheck: 0 axe findings, 0 banned words
+- [x] Lighthouse mobile on 6 v3 pages (`qa/lighthouse-v3/summary.md`, D-56): new pages 74–91, accessibility and SEO 100, layout shift 0. Cat odor page layout shift 0.496 → 0.000 (card decks now render in their final state)
 - [ ] Catalogue decisions table: dental water 8 → 2, odor family roles, bundles → **gate 3**
 - [x] `docs/PRICING.xlsx`: 61 variants, formulas for cost → rule price → charm price → margin → per-unit, SKU plan, 4 bundles. **Gate 2:** needs supplier costs (O-3)
 - [x] Collections fixed (D-41); missing tags added to Pet Dental Water

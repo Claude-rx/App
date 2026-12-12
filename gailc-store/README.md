@@ -89,6 +89,22 @@ Both tools also take a URL, so the same checks run against the theme preview. Cu
 python3 scripts/slices.py qa/style-guide/preview-1440.png qa/style-guide/slices 2400 1 jpg
 ```
 
+### Store-wide sweep and Lighthouse (theme preview)
+
+```bash
+node scripts/sweep.cjs 187795144781 qa/sweep-v3 home=/ dog=/products/gailc-dog-odor-spray
+```
+
+axe (WCAG 2.2 AA and best practice) at 390 and 1440, plus a scan of the visible text, alt text, meta tags and JSON-LD for banned words, `$0.00`, `NaN` and Liquid errors. Writes `sweep.json`; the console line per page is the summary.
+
+```bash
+scripts/lighthouse.sh qa/lighthouse-v3 home=/ dog=/products/gailc-dog-odor-spray
+```
+
+```bash
+python3 scripts/lh_summary.py qa/lighthouse-v3
+```
+
 Full-page PNGs are large, so git ignores them (`qa/**/*-390.png`, `qa/**/*-1440.png`). The JPEG slices and the check results are committed. Re-run `shoot.cjs` to regenerate the full pages.
 
 Claims scan of product data (reads `products/_snapshot/`):

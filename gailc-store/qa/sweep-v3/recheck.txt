@@ -1,0 +1,7 @@
+home     axe serious/critical=0 other=0 words=0
+dogodor  axe serious/critical=0 other=0 words=0
+catodor  axe serious/critical=0 other=0 words=0
+dental   axe serious/critical=0 other=0 words=0
+pads     axe serious/critical=0 other=0 words=0
+ear      axe serious/critical=0 other=0 words=0
+exit=0
