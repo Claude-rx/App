@@ -2,6 +2,8 @@
    Applies the GAILC Brand Kit v1 guide literally: "Rule zero: we do not redesign GAILC. We apply it."
    Loaded after gailc-store.css. Every rule below cites the guide page it applies.
    - White first (70% white, 15% ink, 10% yellow). Yellow is a spotlight: one CTA, ticket tag, badges.
+     Exception, home page only (D-61): Zed asked for bold yellow and ink bands, so the home alternates white, yellow and ink
+     sections (block at the end of this file). Brand colours, type and elements are unchanged.
    - Product renders sit on Studio #E1E1EB plates with a fine grey dot grid; images get 24px corners.
    - Elements: iridescent tape strip (top edge), topographic rings (max 3 per page), + ● ■ symbol,
      product stage card, wordmark breakthrough, spec card, RECOMMENDED chip, black bar button. */
@@ -328,3 +330,134 @@ body.g-page { background: var(--g-color-white); color: var(--g-color-ink); }
 .g-hproof__empty, .g-hproof__ask { margin: 0; color: var(--g-color-ink-strong); max-width: 52ch; }
 .g-hproof__ask a { font-weight: 700; color: var(--g-color-ink); }
 @media (min-width: 990px) { .g-hproof { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 32px; align-items: start; } }
+
+/* =====================================================================================================================
+   Home v4 (D-61): colour bands, ticker, scrolling wordmark, pop-in on scroll.
+   Zed's direction: less white, more yellow and ink, closer to the brand elements (reference: bold colour-blocked DTC homes).
+   Sequence on the home page: yellow hero · ink ticker · white pets · ink spec · yellow steps · white range · ink system ·
+   yellow reviews · white proof · ink brand · white FAQ · yellow wordmark + sign-up · ink footer.
+   ===================================================================================================================== */
+.g-band--yellow { background: var(--g-color-yellow); color: var(--g-color-ink); --g-v3-dot: rgba(14, 5, 11, .2); }
+.g-band--ink { background: var(--g-color-ink); color: var(--g-color-white); --g-v3-dot: rgba(255, 255, 255, .16); }
+.g-band--yellow .g-topo { mix-blend-mode: multiply; opacity: .32; }
+.g-band--ink .g-topo { filter: invert(1); opacity: .12; }
+/* section heads on a band */
+.g-band--ink .g-head3 h2, .g-band--ink .g-head3 .g-h2, .g-band--ink .g-h2 { color: var(--g-color-white); }
+.g-band--ink .g-head3 .g-airy { color: var(--g-color-yellow); }
+.g-band--ink .g-head3 p { color: rgba(255, 255, 255, .82); }
+.g-band--yellow .g-head3 p { color: var(--g-color-ink-strong); }
+/* cards keep ink text on any band */
+.g-band :is(.g-spec, .g-sys__card, .g-hrev__item, .g-stage, .g-hproof__cert, .g-quote) { color: var(--g-color-ink); }
+
+/* Heading emphasis: write [words] in a heading setting. White ground: yellow marker. Yellow band: ink block. Ink band: yellow type. */
+.g-head3 h2 em, .g-h2 em { font-style: normal; padding: 0 .08em; -webkit-box-decoration-break: clone; box-decoration-break: clone;
+  background: linear-gradient(transparent 56%, var(--g-color-yellow) 56%, var(--g-color-yellow) 94%, transparent 94%); }
+.g-band--yellow .g-head3 h2 em, .g-band--yellow .g-h2 em { display: inline-block; margin-top: .16em; padding: .03em .16em .07em; line-height: 1.02;
+  background: var(--g-color-ink); color: var(--g-color-yellow); }   /* inline-block: the ink plate never runs over the line above */
+.g-band--ink .g-head3 h2 em, .g-band--ink .g-h2 em { background: none; color: var(--g-color-yellow); padding: 0; }
+
+/* Hero on yellow: ink wordmark, white product, ink buttons, ink dot grid */
+.g-wm.g-band--yellow { background: var(--g-color-yellow); }
+.g-band--yellow .g-btn.g-btn--primary { background: var(--g-color-ink); color: var(--g-color-white); border-color: var(--g-color-ink); }
+.g-band--yellow .g-btn.g-btn--primary:hover { background: var(--g-color-ink-strong); }
+.g-band--yellow .g-btn.g-btn--outline { background: transparent; border-color: var(--g-color-ink); color: var(--g-color-ink); }
+.g-band--yellow .g-btn.g-btn--outline:hover { background: var(--g-color-ink); color: var(--g-color-yellow); }
+.g-band--yellow .g-btn:focus-visible { outline: 2px solid var(--g-color-ink); outline-offset: 3px; }
+.g-band--yellow .g-wm__proof { border-top-color: rgba(14, 5, 11, .22); }
+.g-wm.g-band--yellow { padding-bottom: clamp(8px, 1.4vw, 20px); }
+.g-wm__spin { position: absolute; z-index: 3; left: 0; top: 2%; width: clamp(84px, 9vw, 124px); line-height: 0; pointer-events: none; }
+.g-wm__spin svg { width: 100%; height: auto; font-family: var(--g-font-text); filter: drop-shadow(0 10px 16px rgba(14, 5, 11, .22));
+  animation: g-spin-in 1.2s var(--g-v3-ease) .35s both; }
+@keyframes g-spin-in { from { opacity: 0; transform: rotate(-160deg) scale(.5); } to { opacity: 1; transform: none; } }
+
+/* Ticker strip */
+.g-ticker { position: relative; display: flex; align-items: center; overflow: hidden; }
+.g-ticker__viewport { flex: 1; min-width: 0; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent); mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent); }
+.g-ticker__track { display: flex; width: max-content; animation: g-ticker var(--tick-dur, 40s) linear infinite; }
+.g-ticker__list { display: flex; flex: none; align-items: center; margin: 0; padding: 0; list-style: none; }
+.g-ticker__list li { display: flex; align-items: center; gap: 14px; padding: clamp(14px, 1.6vw, 20px) clamp(20px, 2.4vw, 32px); white-space: nowrap;
+  font: 700 clamp(12px, 1vw, 14px)/1.2 var(--g-font-text); letter-spacing: .16em; text-transform: uppercase; }
+.g-ticker__sym { flex: none; width: 34px; height: auto; color: currentColor; }   /* white on ink, ink on yellow: never yellow */
+.g-ticker:hover .g-ticker__track, .g-ticker:focus-within .g-ticker__track, .g-ticker.is-paused .g-ticker__track { animation-play-state: paused; }
+@keyframes g-ticker { to { transform: translateX(-50%); } }
+
+/* Pause / play button for moving bands (WCAG 2.2.2) */
+.g-pausebtn { position: relative; flex: none; width: 36px; height: 36px; margin: 0 clamp(12px, 2vw, 24px) 0 8px; padding: 0; border: 1.5px solid currentColor;
+  border-radius: 50%; background: transparent; color: inherit; cursor: pointer; }
+.g-pausebtn::before, .g-pausebtn::after { content: ""; position: absolute; top: 11px; width: 3px; height: 11px; background: currentColor; }
+.g-pausebtn::before { left: 12.5px; }
+.g-pausebtn::after { left: 18px; }
+.is-paused .g-pausebtn::before { left: 13px; top: 10.5px; width: 0; height: 0; background: none; border-style: solid; border-width: 6px 0 6px 10px; border-color: transparent transparent transparent currentColor; }
+.is-paused .g-pausebtn::after { content: none; }
+.g-pausebtn:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.g-band--ink .g-pausebtn:focus-visible { outline-color: var(--g-color-yellow); }
+
+/* Scrolling wordmark band (official SVG) */
+.g-wmq { position: relative; display: flex; align-items: center; overflow: hidden; padding: clamp(20px, 3vw, 40px) 0; }
+.g-wmq__viewport { flex: 1; min-width: 0; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, #000 94%, transparent); mask-image: linear-gradient(90deg, #000 94%, transparent); }
+.g-wmq__track { display: flex; align-items: center; width: max-content; animation: g-ticker var(--tick-dur, 36s) linear infinite; }
+.g-wmq__track > * { flex: none; margin-right: clamp(24px, 3vw, 48px); }
+.g-wmq__word { display: block; height: clamp(52px, 8vw, 112px); width: auto; }
+.g-wmq__sym { width: clamp(46px, 5vw, 76px); height: auto; color: var(--g-color-ink); }
+.g-wmq.g-band--ink .g-wmq__word { filter: invert(1); }
+.g-wmq.g-band--ink .g-wmq__sym { color: var(--g-color-white); }
+.g-wmq:hover .g-wmq__track, .g-wmq:focus-within .g-wmq__track, .g-wmq.is-paused .g-wmq__track { animation-play-state: paused; }
+.g-wmq + .shopify-section .g-surface-accent, .shopify-section:has(.g-wmq) + .shopify-section .g-surface-accent { padding-top: 8px; }
+
+/* Spec card on an ink band: dark dotted plate, white card */
+.g-band--ink .g-spec-wrap { background-color: rgba(255, 255, 255, .05); }
+.g-band--ink .g-spec .g-care { background: var(--g-color-white); }
+
+/* Steps on yellow */
+.g-band--yellow .g-step3__num { font-weight: 900; }
+.g-band--yellow .g-care { border-color: var(--g-color-ink); }
+
+/* Range cards and pet tiles pop on hover: brand offset shadow */
+.g-stage:hover { transform: translate(-3px, -3px); box-shadow: 6px 6px 0 var(--g-color-yellow); }
+.g-pet--art { transition: transform .3s var(--g-v3-ease), box-shadow .3s var(--g-v3-ease); }
+.g-pet--art:hover, .g-pet--art:focus-visible { transform: translate(-3px, -3px); box-shadow: 6px 6px 0 var(--g-color-yellow); }
+
+/* Probiotic System on ink */
+.g-band--ink .g-sys__card { transition: border-color .2s, box-shadow .3s var(--g-v3-ease), transform .3s var(--g-v3-ease); }
+.g-band--ink .g-sys__card:hover, .g-band--ink .g-sys__card:focus-visible { border-color: var(--g-color-yellow); transform: translate(-3px, -3px); box-shadow: 6px 6px 0 var(--g-color-yellow); }
+
+/* Reviews on yellow */
+.g-band--yellow .g-hrev__item { border-color: transparent; box-shadow: 0 2px 0 rgba(14, 5, 11, .1); }
+.g-band--yellow .g-hrev-note { color: var(--g-color-ink-strong); }
+.g-band--ink .g-hrev-note { color: rgba(255, 255, 255, .78); }
+
+/* Brand band on ink */
+.g-band--ink .g-brand__words, .g-band--ink .g-brand__words .g-labelcaps { color: var(--g-color-white); }
+.g-band--ink .g-brand__word span { color: rgba(255, 255, 255, .74); }
+.g-band--ink .g-brand__quote { color: var(--g-color-yellow); }
+.g-band--ink .g-brand .g-bar { background: var(--g-color-yellow); color: var(--g-color-ink); }
+.g-band--ink .g-brand .g-bar:hover, .g-band--ink .g-brand .g-bar:focus-visible { background: var(--g-color-white); color: var(--g-color-ink); }
+
+/* Range as a swipe row on phones (home grid, setting rail): six cards in one row instead of a 2,200px column. The top padding
+   leaves room for the product art that breaks above each card. */
+@media (max-width: 749px) {
+  .g-stage-grid--rail { grid-auto-flow: column; grid-auto-columns: minmax(280px, 87%); gap: 14px; margin-inline: calc(-1 * var(--g-gutter));
+    padding: 48px var(--g-gutter) 16px; scroll-padding-inline: var(--g-gutter); overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; }
+  .g-stage-grid--rail > * { scroll-snap-align: start; }
+  .g-stage-grid--rail .g-stage__foot { gap: 8px; }
+  .g-stage-grid--rail .g-stage__meta { white-space: nowrap; }
+  .g-stage-grid--rail .g-bar { padding-inline: 14px; letter-spacing: .14em; white-space: nowrap; }
+}
+/* Email field: the button follows the pill, so its corners stay inside the field. */
+.g-inline-form .g-btn { border-radius: var(--g-radius-pill); }
+
+/* Pop-in on scroll (snippet gailc-reveal). Uses translate/scale, not transform, and steps aside once arrived (.rv-done). */
+.g-rv-on [data-rv]:not([data-rv="stagger"]):not(.rv-done),
+.g-rv-on [data-rv="stagger"] > [data-rv-child]:not(.rv-done) { opacity: 0; translate: 0 28px; transition: opacity .7s var(--g-v3-ease), translate .7s var(--g-v3-ease), scale .7s var(--g-v3-ease); }
+.g-rv-on [data-rv="pop"]:not(.rv-done), .g-rv-on [data-rv="stagger"] > [data-rv-child]:not(.rv-done) { scale: .94; }
+.g-rv-on [data-rv].is-in:not(.rv-done), .g-rv-on [data-rv="stagger"] > .is-in:not(.rv-done) { opacity: 1; translate: none; scale: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .g-ticker__track, .g-wmq__track, .g-wm__spin svg { animation: none; }
+  .g-pausebtn { display: none; }
+  .g-ticker__viewport { -webkit-mask-image: none; mask-image: none; }
+  .g-ticker__track { width: auto; justify-content: center; }
+  .g-ticker__list { flex-wrap: wrap; justify-content: center; }
+  .g-ticker__list[aria-hidden], .g-ticker__list li[aria-hidden] { display: none; }
+  .g-stage:hover, .g-pet--art:hover, .g-band--ink .g-sys__card:hover { transform: none; }
+}

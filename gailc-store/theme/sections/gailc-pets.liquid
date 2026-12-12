@@ -1,13 +1,13 @@
 {%- comment -%} Shop by pet. Each tile shows either a brand illustration (kind: illustration, transparent WebP on a mist card, D-60)
   or a real buyer photo (kind: photo, source shown on the tile). Dog tile shows a dog, cat tile a cat. {%- endcomment -%}
 {%- assign s = section.settings -%}
-<section class="g-v3-section g-v3-section--tight" aria-labelledby="pets-{{ section.id }}">
+<section class="g-v3-section g-v3-section--tight{% if s.band == 'yellow' or s.band == 'ink' %} g-band g-band--{{ s.band }}{% endif %}" aria-labelledby="pets-{{ section.id }}">
   <div class="g-container">
-    <div class="g-head3">
+    <div class="g-head3" data-rv>
       <p class="g-airy">{{ s.eyebrow | escape }}</p>
-      <h2 id="pets-{{ section.id }}">{{ s.heading | escape }}</h2>
+      <h2 id="pets-{{ section.id }}">{{ s.heading | escape | replace: '[', '<em>' | replace: ']', '</em>' }}</h2>
     </div>
-    <div class="g-pets">
+    <div class="g-pets" data-rv="stagger">
       {%- for b in section.blocks -%}
         <a class="g-pet{% if b.settings.kind == 'illustration' %} g-pet--art{% endif %}" href="{% render 'gailc-links', to: b.settings.to %}" {{ b.shopify_attributes }}>
           {%- render 'gailc-asset', name: b.settings.cut, alt: b.settings.alt -%}
@@ -25,7 +25,7 @@
 {% schema %}
 {
   "name": "GAILC shop by pet",
-  "settings": [ { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Shop by pet" }, { "type": "text", "id": "heading", "label": "Heading" } ],
+  "settings": [ { "type": "select", "id": "band", "label": "Colour band", "default": "none", "info": "Home v4 (D-61): full-width yellow or ink band. None keeps the section's own background.", "options": [ { "value": "none", "label": "None" }, { "value": "yellow", "label": "Yellow" }, { "value": "ink", "label": "Ink" } ] }, { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Shop by pet" }, { "type": "text", "id": "heading", "label": "Heading" } ],
   "blocks": [ { "type": "pet", "name": "Pet", "limit": 2, "settings": [
     { "type": "text", "id": "label", "label": "Label" }, { "type": "text", "id": "note", "label": "Note" }, { "type": "text", "id": "cta", "label": "Button label" },
     { "type": "select", "id": "to", "label": "Goes to", "default": "dogs", "options": [ { "value": "dogs", "label": "Dogs" }, { "value": "cats", "label": "Cats" } ] },

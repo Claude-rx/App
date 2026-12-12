@@ -23,17 +23,17 @@
     endif
   endif
 -%}
-<section class="g-v3-section{% if s.surface == 'mist' %} g-v3-section--mist{% endif %}" id="buyer-reviews" aria-labelledby="hr-{{ section.id }}">
+<section class="g-v3-section{% if s.surface == 'mist' %} g-v3-section--mist{% endif %}{% if s.band == 'yellow' or s.band == 'ink' %} g-band g-band--{{ s.band }}{% endif %}" id="buyer-reviews" aria-labelledby="hr-{{ section.id }}">
   <div class="g-container">
     <div class="g-hrev-head{% if g_show_rating %} g-hrev-head--rated{% endif %}">
-      <div class="g-head3">
+      <div class="g-head3" data-rv>
         {%- if s.eyebrow != blank -%}<p class="g-airy">{{ s.eyebrow | escape }}</p>{%- endif -%}
-        <h2 id="hr-{{ section.id }}">{{ s.heading | escape }}</h2>
+        <h2 id="hr-{{ section.id }}">{{ s.heading | escape | replace: '[', '<em>' | replace: ']', '</em>' }}</h2>
         {%- if s.text != blank -%}<p>{{ s.text | escape }}</p>{%- endif -%}
       </div>
       {%- if g_show_rating -%}
         {%- assign g_pct = s.rating | times: 20 | at_most: 100 | at_least: 0 -%}
-        <div class="g-hrev-rating">
+        <div class="g-hrev-rating" data-rv="pop">
           <p class="g-hrev-rating__num">{{ s.rating | escape }}<span class="g-sr"> out of 5</span></p>
           <div class="g-hrev-rating__side">
             <div class="g-hrev-stars" role="img" aria-label="Rated {{ s.rating | escape }} out of 5">
@@ -50,8 +50,8 @@
         </div>
       {%- endif -%}
     </div>
-    <div class="g-hrev-wrap" role="region" aria-label="{{ s.heading | escape }}, scroll sideways on small screens" tabindex="0">
-      <ul class="g-hrev" role="list">
+    <div class="g-hrev-wrap" role="region" aria-label="{{ s.heading | remove: '[' | remove: ']' | escape }}, scroll sideways on small screens" tabindex="0">
+      <ul class="g-hrev" role="list" data-rv="stagger">
         {%- for b in section.blocks -%}
           {%- assign p = b.settings.product -%}
           {%- if p == blank or b.settings.photo == blank -%}{%- continue -%}{%- endif -%}
@@ -96,7 +96,7 @@
 {% schema %}
 {
   "name": "GAILC reviews by product",
-  "settings": [
+  "settings": [ { "type": "select", "id": "band", "label": "Colour band", "default": "none", "info": "Home v4 (D-61): full-width yellow or ink band. None keeps the section's own background.", "options": [ { "value": "none", "label": "None" }, { "value": "yellow", "label": "Yellow" }, { "value": "ink", "label": "Ink" } ] },
     { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
     { "type": "text", "id": "heading", "label": "Heading", "default": "Real homes, real reviews" },
     { "type": "textarea", "id": "text", "label": "Text" },

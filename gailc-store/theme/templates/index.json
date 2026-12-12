@@ -17,16 +17,18 @@
         "cut": "g-odor-cut-gun-refills",
         "alt": "The GAILC Mist Gun with two 150 ml probiotic refills",
         "badge": "gailc-badge-environment",
-        "tick1": "Mist surfaces, not pets",
-        "tick2": "Keep the gun, swap the refill",
-        "tick3": "Buyer reviews shown with their source"
+        "tick1": "",
+        "tick2": "",
+        "tick3": "",
+        "band": "yellow",
+        "spin_text": "The baby-grade standard · for pets ·"
       }
     },
     "pets": {
       "type": "gailc-pets",
       "settings": {
         "eyebrow": "Shop by pet",
-        "heading": "Who are you shopping for?"
+        "heading": "Who are you [shopping for?]"
       },
       "blocks": {
         "dog": {
@@ -69,7 +71,8 @@
         "text": "One powered sprayer you keep, and a hexagonal 150 ml probiotic refill that fits onto it. When the refill runs out, you replace the refill, not the gun.",
         "cut": "g-odor-cut-gun-refills",
         "alt": "The GAILC Mist Gun with two probiotic refills",
-        "care": "Mist surfaces, not pets. Keep pets away until the area is dry."
+        "care": "Mist surfaces, not pets. Keep pets away until the area is dry.",
+        "band": "ink"
       },
       "blocks": {
         "r1": {
@@ -132,8 +135,9 @@
       "type": "gailc-how",
       "settings": {
         "eyebrow": "How it works",
-        "heading": "Three steps. No pumping.",
-        "care": "Mist surfaces, not pets. Keep pets away until the area is dry."
+        "heading": "Three steps. [No pumping.]",
+        "care": "Mist surfaces, not pets. Keep pets away until the area is dry.",
+        "band": "yellow"
       },
       "blocks": {
         "s1": {
@@ -175,21 +179,25 @@
     "grid": {
       "type": "gailc-stage-grid",
       "settings": {
-        "eyebrow": "The full range",
-        "heading": "Every GAILC product",
-        "text": "Odor care first, then oral care, grooming, litter and treats. Filter by pet or by need.",
-        "limit": 24,
-        "filters": true,
+        "eyebrow": "The range",
+        "heading": "Start with [these six]",
+        "text": "Odor care for dogs and cats, oral care and grooming. Litter, treats and the rest of the range are one click away.",
+        "limit": 6,
+        "filters": false,
         "hero_first": false,
-        "surface": "white"
+        "surface": "white",
+        "order": "gailc-dog-odor-spray,gailc-refillable-pet-odor-sprayer,gailc-dog-dental-water,gailc-cat-dental-water,gailc-pet-toothpaste-and-brush-set,gailc-pocket-grooming-wipes",
+        "more_label": "See all products",
+        "rail": true
       }
     },
     "system": {
       "type": "gailc-system",
       "settings": {
         "eyebrow": "The Probiotic System",
-        "heading": "Three places care starts",
-        "text": "GAILC sorts its range the way its packs do: the home around your pet, the skin and coat, and the mouth."
+        "heading": "Three places [care starts]",
+        "text": "GAILC sorts its range the way its packs do: the home around your pet, the skin and coat, and the mouth.",
+        "band": "ink"
       },
       "blocks": {
         "c1": {
@@ -348,14 +356,15 @@
         "vitality": "Probiotic formulas for calm, fresh homes where pets and people live together.",
         "creativity": "Design as care: white, simple and easy to live with.",
         "quote": "Use your smile to change the world. Don't let the world change your smile.",
-        "link_label": "Our story"
+        "link_label": "Our story",
+        "band": "ink"
       }
     },
     "faq": {
       "type": "gailc-faq",
       "settings": {
         "eyebrow": "Good to know",
-        "heading": "Questions, answered",
+        "heading": "Questions, [answered]",
         "schema": true,
         "surface": "page"
       },
@@ -407,7 +416,11 @@
     },
     "marquee": {
       "type": "gailc-marquee",
-      "settings": {}
+      "settings": {
+        "style": "wordmark",
+        "band": "yellow",
+        "speed": 36
+      }
     },
     "email": {
       "type": "gailc-email",
@@ -541,14 +554,15 @@
       ],
       "settings": {
         "eyebrow": "Across the range",
-        "heading": "Real homes, real reviews",
+        "heading": "Real homes, [real reviews]",
         "text": "Twelve products, twelve buyer photos, and what buyers wrote, including one who found the litter box a little shallow. Every review is real, dated and shown with where it was posted.",
         "rating": "4.9",
         "rating_label": "GAILC overall rating",
         "rating_todo": "where the 4.9 comes from (e.g. Tmall store rating) and its date. It shows on the live site once the source is filled in (Z-26)",
         "photo_badge": "Buyer photo",
         "note": "Photos and reviews from GAILC buyers in China; reviews translated from Chinese. Each card pairs a buyer photo and a buyer review of the same product, which may come from different buyers.",
-        "surface": "mist"
+        "surface": "mist",
+        "band": "yellow"
       }
     },
     "proof": {
@@ -605,16 +619,71 @@
       ],
       "settings": {
         "eyebrow": "Proof, not badges",
-        "heading": "Tests and certificates",
+        "heading": "Tests and [certificates]",
         "text": "A result is shown here with its report number and exactly what was measured. A certificate is shown with its issuer and number. Nothing else.",
         "certs_heading": "Certificates",
         "empty_text": "No borrowed badges. A certificate appears here with its issuer and number as soon as the document is on file.",
         "ask_text": "Want to see a report before you buy? Ask us:"
       }
+    },
+    "ticker": {
+      "type": "gailc-ticker",
+      "settings": {
+        "band": "ink",
+        "label": "GAILC promises",
+        "speed": 45
+      },
+      "blocks": {
+        "t1": {
+          "type": "item",
+          "settings": {
+            "text": "Mist surfaces, not pets"
+          }
+        },
+        "t2": {
+          "type": "item",
+          "settings": {
+            "text": "Keep the gun, swap the refill"
+          }
+        },
+        "t3": {
+          "type": "item",
+          "settings": {
+            "text": "Buyer reviews shown with their source"
+          }
+        },
+        "t4": {
+          "type": "item",
+          "settings": {
+            "text": "Probiotic products for pets"
+          }
+        },
+        "t5": {
+          "type": "item",
+          "settings": {
+            "text": "Ranges for dogs and for cats"
+          }
+        },
+        "t6": {
+          "type": "item",
+          "settings": {
+            "text": "Odor, oral care, grooming and litter"
+          }
+        }
+      },
+      "block_order": [
+        "t1",
+        "t2",
+        "t3",
+        "t4",
+        "t5",
+        "t6"
+      ]
     }
   },
   "order": [
     "hero",
+    "ticker",
     "pets",
     "spec",
     "how",

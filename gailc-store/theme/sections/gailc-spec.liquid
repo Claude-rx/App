@@ -3,11 +3,11 @@
   spec table, copyright line"). Rows are blocks so every fact can be checked and edited in one place.
 {%- endcomment -%}
 {%- assign s = section.settings -%}
-<section class="g-v3-section" aria-labelledby="spec-{{ section.id }}">
+<section class="g-v3-section{% if s.band == 'yellow' or s.band == 'ink' %} g-band g-band--{{ s.band }}{% endif %}" aria-labelledby="spec-{{ section.id }}">
   <span class="g-topo g-topo--bl" aria-hidden="true"></span>
   <div class="g-container">
     <div class="g-spec-wrap g-dots">
-      <div class="g-spec">
+      <div class="g-spec" data-rv="pop">
         <div class="g-stack g-stack--6" style="display:grid;gap:18px;align-content:start">
           <p class="g-labelcaps">{{ s.eyebrow | escape }}</p>
           <h2 class="g-spec__name" id="spec-{{ section.id }}">{{ s.name | escape }}</h2>
@@ -42,7 +42,7 @@
 {% schema %}
 {
   "name": "GAILC spec card",
-  "settings": [
+  "settings": [ { "type": "select", "id": "band", "label": "Colour band", "default": "none", "info": "Home v4 (D-61): full-width yellow or ink band. None keeps the section's own background.", "options": [ { "value": "none", "label": "None" }, { "value": "yellow", "label": "Yellow" }, { "value": "ink", "label": "Ink" } ] },
     { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
     { "type": "text", "id": "name", "label": "Huge English name", "default": "Mist Gun" },
     { "type": "textarea", "id": "text", "label": "Text" },

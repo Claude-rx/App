@@ -3,10 +3,10 @@
   the manifesto is set in type here, word for word from the guide).
 {%- endcomment -%}
 {%- assign s = section.settings -%}
-<section class="g-v3-section" aria-labelledby="brand-{{ section.id }}">
+<section class="g-v3-section{% if s.band == 'yellow' or s.band == 'ink' %} g-band g-band--{{ s.band }}{% endif %}" aria-labelledby="brand-{{ section.id }}">
   <span class="g-topo g-topo--br" aria-hidden="true"></span>
   <div class="g-container g-brand">
-    <div class="g-brand__words">
+    <div class="g-brand__words" data-rv="stagger">
       <p class="g-labelcaps"><span class="g-dotted">GAILC</span>&nbsp; {{ s.eyebrow | escape }}</p>
       <h2 class="g-sr" id="brand-{{ section.id }}">Trust, vitality, creativity</h2>
       <p class="g-brand__word">TRUST<span>{{ s.trust | escape }}</span></p>
@@ -15,13 +15,13 @@
       <p class="g-brand__quote">{{ s.quote | escape }}</p>
       {%- if s.link_label != blank -%}<p><a class="g-bar" href="{% render 'gailc-links', to: 'about' %}">{{ s.link_label | escape }}</a></p>{%- endif -%}
     </div>
-    <div class="g-brand__tray">{%- render 'gailc-asset', name: 'gailc-smile-tray', alt: 'The GAILC smile tray: the plus, circle and square symbol on a mint tray' -%}</div>
+    <div class="g-brand__tray" data-rv="pop">{%- render 'gailc-asset', name: 'gailc-smile-tray', alt: 'The GAILC smile tray: the plus, circle and square symbol on a mint tray' -%}</div>
   </div>
 </section>
 {% schema %}
 {
   "name": "GAILC brand band",
-  "settings": [
+  "settings": [ { "type": "select", "id": "band", "label": "Colour band", "default": "none", "info": "Home v4 (D-61): full-width yellow or ink band. None keeps the section's own background.", "options": [ { "value": "none", "label": "None" }, { "value": "yellow", "label": "Yellow" }, { "value": "ink", "label": "Ink" } ] },
     { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Probiotic products for pets" },
     { "type": "text", "id": "trust", "label": "Trust line" },
     { "type": "text", "id": "vitality", "label": "Vitality line" },

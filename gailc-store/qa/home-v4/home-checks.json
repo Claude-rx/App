@@ -1,0 +1,73 @@
+{
+  "390": {
+    "height": 12178,
+    "hscroll": false,
+    "scrollWidth": 390,
+    "broken": [],
+    "liquidError": false,
+    "nan": false,
+    "zero": false,
+    "fonts": [
+      "Noto Sans SC 900",
+      "Noto Sans SC 300",
+      "Noto Sans 400",
+      "Noto Sans 500",
+      "Noto Sans 700",
+      "Noto Sans Fallback normal"
+    ],
+    "overflowing": [
+      "g-topo g-topo--tr",
+      "g-wm__word",
+      "IMG",
+      "g-ticker__track",
+      "g-ticker__list",
+      "LI",
+      "SPAN",
+      "[object SVGAnimatedString]",
+      "g-stage",
+      "g-stage__top",
+      "g-stage__line",
+      "g-stage__name"
+    ],
+    "h1": 1,
+    "theme": 187795144781,
+    "title": "The baby-grade standard for pets | GAILC",
+    "todos": 7,
+    "sp": "",
+    "jsErrors": []
+  },
+  "1440": {
+    "height": 11007,
+    "hscroll": false,
+    "scrollWidth": 1440,
+    "broken": [],
+    "liquidError": false,
+    "nan": false,
+    "zero": false,
+    "fonts": [
+      "Noto Sans SC 900",
+      "Noto Sans SC 300",
+      "Noto Sans 400",
+      "Noto Sans 500",
+      "Noto Sans 700",
+      "Noto Sans Fallback normal"
+    ],
+    "overflowing": [
+      "g-topo g-topo--tr",
+      "g-ticker__track",
+      "g-ticker__list",
+      "LI",
+      "SPAN",
+      "[object SVGAnimatedString]",
+      "g-topo g-topo--br",
+      "g-wmq__track",
+      "g-wmq__word"
+    ],
+    "h1": 1,
+    "theme": 187795144781,
+    "title": "The baby-grade standard for pets | GAILC",
+    "todos": 7,
+    "sp": "",
+    "jsErrors": []
+  }
+}

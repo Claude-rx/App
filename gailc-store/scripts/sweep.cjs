@@ -33,6 +33,14 @@ const DISCLAIMER = /diagnose, treat, cure or prevent/i;
       try {
         await page.goto(url, { waitUntil: 'load', timeout: 60000 });
         await page.waitForTimeout(1200);
+        // Scroll the whole page once so pop-in-on-scroll content (D-61) is shown before axe checks it.
+        await page.evaluate(async () => {
+          for (let y = 0; y < document.documentElement.scrollHeight; y += Math.round(innerHeight * 0.7)) {
+            scrollTo(0, y); await new Promise(r => setTimeout(r, 120));
+          }
+          scrollTo(0, 0);
+        });
+        await page.waitForTimeout(1200);
         const res = await new AxeBuilder({ page }).exclude('#PBarNextFrame')
           .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice']).analyze();
         row.axe[width] = res.violations.map(v => ({ id: v.id, impact: v.impact, nodes: v.nodes.length,

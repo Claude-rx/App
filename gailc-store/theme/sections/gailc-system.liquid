@@ -3,14 +3,14 @@
   Badges are the brand kit badges with the Chinese line removed. Each card links to the matching need collection.
 {%- endcomment -%}
 {%- assign s = section.settings -%}
-<section class="g-v3-section g-v3-section--mist" aria-labelledby="sys-{{ section.id }}">
+<section class="g-v3-section g-v3-section--mist{% if s.band == 'yellow' or s.band == 'ink' %} g-band g-band--{{ s.band }}{% endif %}" aria-labelledby="sys-{{ section.id }}">
   <div class="g-container">
-    <div class="g-head3 g-head3--center">
+    <div class="g-head3 g-head3--center" data-rv>
       <p class="g-airy">{{ s.eyebrow | escape }}</p>
-      <h2 id="sys-{{ section.id }}">{{ s.heading | escape }}</h2>
+      <h2 id="sys-{{ section.id }}">{{ s.heading | escape | replace: '[', '<em>' | replace: ']', '</em>' }}</h2>
       {%- if s.text != blank -%}<p>{{ s.text | escape }}</p>{%- endif -%}
     </div>
-    <div class="g-sys">
+    <div class="g-sys" data-rv="stagger">
       {%- for b in section.blocks -%}
         <a class="g-sys__card" href="{% render 'gailc-links', to: b.settings.to %}" {{ b.shopify_attributes }}>
           {%- render 'gailc-asset', name: b.settings.badge, alt: '' -%}
@@ -23,7 +23,7 @@
 {% schema %}
 {
   "name": "GAILC probiotic system",
-  "settings": [
+  "settings": [ { "type": "select", "id": "band", "label": "Colour band", "default": "none", "info": "Home v4 (D-61): full-width yellow or ink band. None keeps the section's own background.", "options": [ { "value": "none", "label": "None" }, { "value": "yellow", "label": "Yellow" }, { "value": "ink", "label": "Ink" } ] },
     { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "The Probiotic System" },
     { "type": "text", "id": "heading", "label": "Heading" },
     { "type": "textarea", "id": "text", "label": "Text" }

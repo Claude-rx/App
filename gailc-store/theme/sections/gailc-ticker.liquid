@@ -1,0 +1,36 @@
+{%- comment -%}
+  Ticker strip (home v4, D-61): brand promises scrolling on an ink or yellow band, + ● ■ between them.
+  Each promise is a block, so every line can be checked against Part 6 in one place. The first copy is read by
+  screen readers; the repeats that make the loop seamless are aria-hidden. A pause button stops it (WCAG 2.2.2),
+  and with reduced motion it does not move at all.
+{%- endcomment -%}
+{%- assign s = section.settings -%}
+{%- render 'gailc-reveal' -%}
+<section class="g-ticker g-band g-band--{{ s.band | default: 'ink' }}" aria-label="{{ s.label | escape }}" data-g-moving style="--tick-dur: {{ s.speed | default: 40 }}s">
+  <div class="g-ticker__viewport">
+    <div class="g-ticker__track">
+      {%- for copy in (1..2) -%}
+        <ul class="g-ticker__list"{% if copy == 2 %} aria-hidden="true"{% endif %} role="list">
+          {%- for r in (1..2) -%}
+            {%- for b in section.blocks -%}
+              <li{% if r == 2 %} aria-hidden="true"{% endif %}{% if copy == 1 and r == 1 %} {{ b.shopify_attributes }}{% endif %}>{% render 'gailc-sym', class: 'g-ticker__sym' %}<span>{{ b.settings.text | escape }}</span></li>
+            {%- endfor -%}
+          {%- endfor -%}
+        </ul>
+      {%- endfor -%}
+    </div>
+  </div>
+  <button class="g-pausebtn" type="button" data-g-pause aria-pressed="false" aria-label="Pause the scrolling promises" data-stop="Pause the scrolling promises" data-play="Play the scrolling promises"></button>
+</section>
+{% schema %}
+{
+  "name": "GAILC ticker",
+  "settings": [
+    { "type": "select", "id": "band", "label": "Colour band", "default": "ink", "options": [ { "value": "ink", "label": "Ink" }, { "value": "yellow", "label": "Yellow" } ] },
+    { "type": "text", "id": "label", "label": "Name for screen readers", "default": "GAILC promises" },
+    { "type": "range", "id": "speed", "label": "Seconds per loop", "min": 20, "max": 80, "step": 5, "default": 40 }
+  ],
+  "blocks": [ { "type": "item", "name": "Promise", "limit": 8, "settings": [ { "type": "text", "id": "text", "label": "Text", "info": "Only what is true for every product shown (Part 6)." } ] } ],
+  "presets": [ { "name": "GAILC ticker" } ]
+}
+{% endschema %}

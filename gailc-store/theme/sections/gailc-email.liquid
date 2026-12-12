@@ -1,7 +1,7 @@
 {%- comment -%} Email capture. No discount is promised unless a real one exists. {%- endcomment -%}
 {%- assign s = section.settings -%}
-<section class="g-section g-section--tight g-surface-{{ s.surface }}" aria-labelledby="news-{{ section.id }}">
-  <div class="g-container g-emailband">
+<section class="g-section g-section--tight g-surface-{{ s.surface }}{% if s.band == 'yellow' or s.band == 'ink' %} g-band g-band--{{ s.band }}{% endif %}" aria-labelledby="news-{{ section.id }}">
+  <div class="g-container g-emailband" data-rv="pop">
     <div class="g-stack g-stack--3">
       <h2 class="g-h2" id="news-{{ section.id }}">{{ s.heading | escape }}</h2>
       <p>{{ s.text | escape }}</p>
@@ -26,7 +26,7 @@
 {% schema %}
 {
   "name": "GAILC email sign-up",
-  "settings": [
+  "settings": [ { "type": "select", "id": "band", "label": "Colour band", "default": "none", "info": "Home v4 (D-61): full-width yellow or ink band. None keeps the section's own background.", "options": [ { "value": "none", "label": "None" }, { "value": "yellow", "label": "Yellow" }, { "value": "ink", "label": "Ink" } ] },
     { "type": "text", "id": "heading", "label": "Heading", "default": "Care notes, now and then" },
     { "type": "textarea", "id": "text", "label": "Text", "default": "New products and plain how-to notes for a home with pets. No made-up discounts, and you can leave any time." },
     { "type": "text", "id": "btn", "label": "Button label", "default": "Sign up" },

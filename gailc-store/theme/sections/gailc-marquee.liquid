@@ -1,10 +1,38 @@
-{%- comment -%} Motion #3: dotted marquee wordmark (brand kit file, muted loop; paused for reduced motion). {%- endcomment -%}
-<div class="g-marquee" role="presentation">
-  <video src="{{ 'gailc-marquee.mp4' | asset_url }}" muted loop playsinline autoplay preload="none" aria-hidden="true" width="599" height="150" data-g-motion></video>
-</div>
-<script>
-  (function () { if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { document.querySelectorAll('[data-g-motion]').forEach(function (v) { v.removeAttribute('autoplay'); v.pause(); }); } })();
-</script>
+{%- comment -%}
+  Closing band. style "wordmark" (home v4, D-61): the official GAILC wordmark SVG scrolling on a colour band, + ● ■
+  between, never retyped. Decorative, so hidden from screen readers; a pause button stops it (WCAG 2.2.2) and it does
+  not move with reduced motion. style "video": Motion #3, the dotted marquee from the brand kit (muted loop).
+{%- endcomment -%}
+{%- assign s = section.settings -%}
+{%- if s.style == 'wordmark' -%}
+  {%- render 'gailc-reveal' -%}
+  <div class="g-wmq g-band g-band--{{ s.band | default: 'yellow' }}" data-g-moving style="--tick-dur: {{ s.speed | default: 36 }}s">
+    <div class="g-wmq__viewport" aria-hidden="true">
+      <div class="g-wmq__track">
+        {%- for i in (1..10) -%}
+          <img class="g-wmq__word" src="{{ 'gailc-wordmark.svg' | asset_url }}" alt="" width="1200" height="300" loading="lazy" decoding="async">
+          {%- render 'gailc-sym', class: 'g-wmq__sym' -%}
+        {%- endfor -%}
+      </div>
+    </div>
+    <button class="g-pausebtn" type="button" data-g-pause aria-pressed="false" aria-label="Pause the scrolling GAILC wordmarks" data-stop="Pause the scrolling GAILC wordmarks" data-play="Play the scrolling GAILC wordmarks"></button>
+  </div>
+{%- else -%}
+  <div class="g-marquee" role="presentation">
+    <video src="{{ 'gailc-marquee.mp4' | asset_url }}" muted loop playsinline autoplay preload="none" aria-hidden="true" width="599" height="150" data-g-motion></video>
+  </div>
+  <script>
+    (function () { if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { document.querySelectorAll('[data-g-motion]').forEach(function (v) { v.removeAttribute('autoplay'); v.pause(); }); } })();
+  </script>
+{%- endif -%}
 {% schema %}
-{ "name": "GAILC marquee", "settings": [], "presets": [ { "name": "GAILC marquee" } ] }
+{
+  "name": "GAILC marquee",
+  "settings": [
+    { "type": "select", "id": "style", "label": "Style", "default": "video", "options": [ { "value": "video", "label": "Dotted wordmark video (brand kit)" }, { "value": "wordmark", "label": "Scrolling wordmark on a colour band" } ] },
+    { "type": "select", "id": "band", "label": "Colour band (scrolling wordmark)", "default": "yellow", "options": [ { "value": "yellow", "label": "Yellow (ink wordmark)" }, { "value": "ink", "label": "Ink (white wordmark)" } ] },
+    { "type": "range", "id": "speed", "label": "Seconds per loop", "min": 20, "max": 80, "step": 4, "default": 36 }
+  ],
+  "presets": [ { "name": "GAILC marquee" } ]
+}
 {% endschema %}

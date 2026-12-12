@@ -1,0 +1,44 @@
+{%- comment -%}
+  Pop-in on scroll (home v4, D-61). Rendered once, at the top of the home hero.
+  Mark an element with data-rv (rise), data-rv="pop" (rise + scale) or data-rv="stagger" (each child pops in turn,
+  in the order they enter the screen). Nothing is hidden without JavaScript, with reduced motion, or if this script
+  fails: the hiding class goes on <html> only here, and is taken off again if the observer never starts.
+  Moves use the `translate` and `scale` properties, so they never fight an element's own hover `transform`, and
+  each element drops the reveal rules (.rv-done) once it has arrived.
+  Also wires every [data-g-pause] button (ticker and wordmark bands): WCAG 2.2.2 pause for moving content.
+{%- endcomment -%}
+<script>
+  (function () {
+    if (window.__gRv) return; window.__gRv = 1;
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('[data-g-pause]'); if (!b) return;
+      var host = b.closest('[data-g-moving]'); if (!host) return;
+      var paused = host.classList.toggle('is-paused');
+      b.setAttribute('aria-pressed', paused ? 'true' : 'false');
+      b.setAttribute('aria-label', (paused ? b.getAttribute('data-play') : b.getAttribute('data-stop')) || '');
+    });
+    if ({{ request.design_mode | json }} || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;   // never hide content in the theme editor
+    var root = document.documentElement, started = false;
+    root.classList.add('g-rv-on');
+    setTimeout(function () { if (!started) root.classList.remove('g-rv-on'); }, 3000);
+    function settle(el, delay) { setTimeout(function () { el.classList.add('rv-done'); el.style.transitionDelay = ''; }, 900 + delay); }
+    var io = new IntersectionObserver(function (entries) {
+      var k = 0;
+      entries.filter(function (e) { return e.isIntersecting; })
+        .sort(function (a, b) { return (a.boundingClientRect.top - b.boundingClientRect.top) || (a.boundingClientRect.left - b.boundingClientRect.left); })
+        .forEach(function (e) {
+          var el = e.target, delay = 0; io.unobserve(el);
+          if (el.hasAttribute('data-rv-child')) { delay = Math.min(k++, 8) * 80; el.style.transitionDelay = delay + 'ms'; }
+          el.classList.add('is-in'); settle(el, delay);
+        });
+    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.1 });
+    function init() {
+      document.querySelectorAll('[data-rv]').forEach(function (el) {
+        if (el.getAttribute('data-rv') === 'stagger') { Array.prototype.forEach.call(el.children, function (c) { if (c.classList.contains('g-sr')) return; c.setAttribute('data-rv-child', ''); io.observe(c); }); }
+        else io.observe(el);
+      });
+      started = true;
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+  })();
+</script>
