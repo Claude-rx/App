@@ -25,9 +25,12 @@ accent_color: "#FFCC00"
 
 ## 01 · Hero Image or GIF
 
-[IMAGE: product photos from Shopify | Dog Dental Water bottle, 102 mL and 305 mL]
+<!-- @gallery g-ddw-cut, g-ddw-cut-duo, g-ddw-ugc-5, g-ddw-ugc-3, g-ddw-ugc-6 -->
+<!-- @badge stomach -->
 
-The gallery shows the live product photos: both bottle sizes, the ingredient panel and the pump guide.
+[IMAGE: real GAILC product photos from the product library | the dog-formula bottle on the GAILC plate, then buyer photos with their dogs]
+
+The gallery shows the real product: studio cut-outs on the GAILC plate first, then buyer photos.
 
 ## 02 · Headline
 
@@ -62,9 +65,8 @@ For dogs only. Dilute as shown on the label and keep a bowl of plain fresh water
 
 <!-- @eyebrow The problem -->
 <!-- @surface page -->
-<!-- @asset gailc-ddw-problem.jpg -->
-<!-- @alt A dog turning its head away from a toothbrush -->
-<!-- @dramatization yes -->
+<!-- @asset g-ddw-ugc-4.webp -->
+<!-- @alt A shiba inu with its mouth open, photographed by a GAILC buyer -->
 <!-- @ratio 4 / 5 -->
 <!-- @media right -->
 
@@ -115,7 +117,7 @@ Your dog already drinks many times a day. Dog Dental Water puts the routine ther
 
 You pump the formula into fresh drinking water. Your dog drinks as usual, and each drink carries the formula across the teeth and the tongue. Nothing to hold, nothing to chew, nothing to chase.
 
-**What the label lists:** four named cultures (Lactobacillus reuteri LR108, Lactobacillus plantarum LP194, Pediococcus acidilactici PA153 and Lactobacillus acidophilus LA71), at least 7.7 million CFU per mL on the production date. Three enzymes: neutral protease, lipase and cellulase, the enzyme types that act on protein, fat and plant fibre. Plus vitamin B2, prebiotics and purified water.
+**What the label lists:** four named cultures: Lactobacillus reuteri LR108, Lactobacillus plantarum LP194, Pediococcus acidilactici PA153 and Lactobacillus acidophilus LA71. The label states at least 7.7 million CFU per mL on the production date. Three enzymes: neutral protease, lipase and cellulase, the enzyme types that act on protein, fat and plant fibre. Plus vitamin B2, prebiotics and purified water.
 
 1. **Pump** — 3 to 6 pumps for every 100 mL of fresh water.
 2. **Drink** — Your dog drinks as usual.
@@ -202,9 +204,8 @@ We only show what is on file. Where proof is still missing, we say nothing rathe
 
 <!-- @eyebrow The outcome -->
 <!-- @surface dark -->
-<!-- @asset gailc-ddw-outcome.jpg -->
-<!-- @alt A dog drinking from a water bowl at home -->
-<!-- @dramatization yes -->
+<!-- @asset g-ddw-ugc-5.webp -->
+<!-- @alt A toy poodle beside a GAILC dental water bottle and its water bowl -->
 <!-- @ratio 4 / 5 -->
 <!-- @media left -->
 
@@ -289,12 +290,15 @@ We do not run countdown timers or fake low-stock warnings. If a size is out of s
 
 <!-- @eyebrow Real buyers -->
 <!-- @surface soft -->
+<!-- @photos g-ddw-ugc-1, g-ddw-ugc-3, g-ddw-ugc-4, g-ddw-ugc-5, g-ddw-ugc-6, g-ddw-ugc-7, g-ddw-ugc-9, g-ddw-ugc-11 -->
+<!-- @photo_alts A corgi smiling at home | A buyer holds the bottle beside a samoyed | A shiba inu with its mouth open | A toy poodle beside the bottle and its bowl | A poodle on a scooter beside the bottle | A buyer holds the bottle beside a bichon | A poodle in a knitted jumper | A small dog on a mat beside its water bowl -->
+<!-- @photo_heading From dog owners' homes -->
 
 ### What dog owners say
 
 Real buyers, in their own words. Each review shows where it came from and when it was written. One of them is critical, because that is what real reviews look like.
 
-<!-- Build note: the page renders these live from the product metafield gailc_page.reviews (six reviews copied word for word from the A9 review sheet). The quotes below are the same six, kept here for reference. No stars and no names exist in the source. Review photos were not received. -->
+<!-- Build note: the page renders these live from the product metafield gailc_page.reviews (six reviews copied word for word from the A9 review sheet). The quotes below are the same six, kept here for reference. No stars and no names exist in the source. Buyer photos come from GAILC's Tmall store and are never paired with a quote. Three photos with overlay text or an AI-generation watermark are excluded. -->
 
 > "My dog has hated brushing since he was little — every time is like a battle. This dental water makes it so much easier! Just drop it in water and he cleans his mouth while drinking. After a while his bad breath is clearly reduced and his teeth are much cleaner. Highly recommend!" (Dog owner, Tmall, 2025-02-11)
 > "My dog girl loves drinking water now — I add the dental water to boiled water, it must taste good. Fresh breath." (Dog owner, Tmall, 2026-09-25)

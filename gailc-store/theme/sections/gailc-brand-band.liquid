@@ -1,0 +1,34 @@
+{%- comment -%}
+  GAILC = Trust · Vitality · Creativity (Brand guide p.4). Smile tray from the brand kit (printed lines removed;
+  the manifesto is set in type here, word for word from the guide).
+{%- endcomment -%}
+{%- assign s = section.settings -%}
+<section class="g-v3-section" aria-labelledby="brand-{{ section.id }}">
+  <span class="g-topo g-topo--br" aria-hidden="true"></span>
+  <div class="g-container g-brand">
+    <div class="g-brand__words">
+      <p class="g-labelcaps"><span class="g-dotted">GAILC</span>&nbsp; {{ s.eyebrow | escape }}</p>
+      <h2 class="g-sr" id="brand-{{ section.id }}">Trust, vitality, creativity</h2>
+      <p class="g-brand__word">TRUST<span>{{ s.trust | escape }}</span></p>
+      <p class="g-brand__word">VITALITY<span>{{ s.vitality | escape }}</span></p>
+      <p class="g-brand__word">CREATIVITY<span>{{ s.creativity | escape }}</span></p>
+      <p class="g-brand__quote">{{ s.quote | escape }}</p>
+      {%- if s.link_label != blank -%}<p><a class="g-bar" href="{% render 'gailc-links', to: 'about' %}">{{ s.link_label | escape }}</a></p>{%- endif -%}
+    </div>
+    <div class="g-brand__tray">{%- render 'gailc-asset', name: 'gailc-smile-tray', alt: 'The GAILC smile tray: the plus, circle and square symbol on a mint tray' -%}</div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "GAILC brand band",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Probiotic products for pets" },
+    { "type": "text", "id": "trust", "label": "Trust line" },
+    { "type": "text", "id": "vitality", "label": "Vitality line" },
+    { "type": "text", "id": "creativity", "label": "Creativity line" },
+    { "type": "text", "id": "quote", "label": "Manifesto", "default": "Use your smile to change the world. Don't let the world change your smile." },
+    { "type": "text", "id": "link_label", "label": "Link label" }
+  ],
+  "presets": [ { "name": "GAILC brand band" } ]
+}
+{% endschema %}

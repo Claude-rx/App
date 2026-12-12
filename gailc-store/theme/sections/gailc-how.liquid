@@ -1,0 +1,42 @@
+{%- comment -%} Three steps with real images. Care line is mandatory for sprays (Part 6). {%- endcomment -%}
+{%- assign s = section.settings -%}
+<section class="g-v3-section g-v3-section--mist" aria-labelledby="how-{{ section.id }}">
+  <div class="g-container">
+    <div class="g-head3 g-head3--center">
+      <p class="g-airy">{{ s.eyebrow | escape }}</p>
+      <h2 id="how-{{ section.id }}">{{ s.heading | escape }}</h2>
+    </div>
+    <ol class="g-steps3" style="list-style:none;padding:0;margin:0">
+      {%- for b in section.blocks -%}
+        <li class="g-step3" {{ b.shopify_attributes }}>
+          <div class="g-step3__media g-plate g-plate--white g-dots" style="display:grid;place-items:center">
+            {%- if b.settings.photo -%}
+              <span class="g-round" style="display:block;width:100%;height:100%">{%- render 'gailc-asset', name: b.settings.cut, alt: b.settings.alt -%}</span>
+            {%- else -%}
+              {%- render 'gailc-asset', name: b.settings.cut, alt: b.settings.alt, class: 'g-plate__img' -%}
+            {%- endif -%}
+          </div>
+          <span class="g-step3__num">0{{ forloop.index }}</span>
+          <h3>{{ b.settings.title | escape }}</h3>
+          <p>{{ b.settings.text | escape }}</p>
+        </li>
+      {%- endfor -%}
+    </ol>
+    {%- if s.care != blank -%}<p class="g-care" style="margin:32px auto 0;max-width:640px;background:#fff">{% render 'gailc-icon', name: 'paw' %}<span>{{ s.care | escape }}</span></p>{%- endif -%}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "GAILC how it works",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "How it works" },
+    { "type": "text", "id": "heading", "label": "Heading" },
+    { "type": "text", "id": "care", "label": "Care line" }
+  ],
+  "blocks": [ { "type": "step", "name": "Step", "limit": 3, "settings": [
+    { "type": "text", "id": "title", "label": "Title" }, { "type": "textarea", "id": "text", "label": "Text" },
+    { "type": "text", "id": "cut", "label": "Image (theme asset name)" }, { "type": "checkbox", "id": "photo", "label": "Image is a photo (fill the frame)", "default": false },
+    { "type": "text", "id": "alt", "label": "Image description" } ] } ],
+  "presets": [ { "name": "GAILC how it works" } ]
+}
+{% endschema %}

@@ -1,0 +1,56 @@
+{%- comment -%}
+  Product stage card (Brand guide, Packaging: "rounded outline card, product in front of a giant + ● ■,
+  name top-left, cert row and button along the bottom"). The cert row is left out: no mark is documented for the US yet.
+  Media and descriptor come from products/catalog.json via gailc-catalog; title and price are live Shopify data.
+  {% render 'gailc-stage-card', product: product, hero: false, eager: false %}
+{%- endcomment -%}
+{%- capture g_cut -%}{%- render 'gailc-catalog', handle: product.handle, field: 'cut' -%}{%- endcapture -%}
+{%- capture g_line -%}{%- render 'gailc-catalog', handle: product.handle, field: 'line' -%}{%- endcapture -%}
+{%- capture g_pet -%}{%- render 'gailc-catalog', handle: product.handle, field: 'pet' -%}{%- endcapture -%}
+{%- capture g_need -%}{%- render 'gailc-catalog', handle: product.handle, field: 'need' -%}{%- endcapture -%}
+{%- capture g_photo -%}{%- render 'gailc-catalog', handle: product.handle, field: 'photo' -%}{%- endcapture -%}
+{%- liquid
+  assign g_pet = g_pet | strip
+  assign g_cut = g_cut | strip
+  if g_line == blank
+    assign g_line = product.type
+  endif
+  case g_pet
+    when 'dog'
+      assign g_petlabel = 'For dogs'
+    when 'cat'
+      assign g_petlabel = 'For cats'
+    when 'both'
+      assign g_petlabel = 'For dogs and cats'
+    else
+      assign g_petlabel = ''
+  endcase
+-%}
+<article class="g-stage{% if hero %} g-stage--hero{% endif %}" data-pet="{{ g_pet | default: 'both' }}" data-need="{{ g_need | strip }}">
+  <div class="g-stage__top">
+    <p class="g-stage__line">{{ g_line | strip | escape }}</p>
+    <h3 class="g-stage__name"><a href="{{ product.url | within: collection }}">{{ product.title | escape }}</a></h3>
+    {%- if g_petlabel != blank -%}<p class="g-stage__pet">{{ g_petlabel }}</p>{%- endif -%}
+  </div>
+  <div class="g-stage__art" aria-hidden="true">
+    {%- render 'gailc-sym', class: 'g-stage__sym' -%}
+    {%- if g_cut != blank -%}
+      {%- if g_photo contains 'true' -%}
+        {%- render 'gailc-asset', name: g_cut, alt: '', class: 'g-stage__img g-stage__img--photo', eager: eager -%}
+      {%- else -%}
+        {%- render 'gailc-asset', name: g_cut, alt: '', class: 'g-stage__img', eager: eager -%}
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+  <div class="g-stage__foot">
+    <div class="g-stage__meta">
+      {%- render 'gailc-sparkle' -%}
+      {%- if product.price_min > 0 -%}
+        <span class="g-stage__price">{%- if product.price_varies -%}From {% endif -%}{{ product.price_min | money }}</span>
+      {%- else -%}
+        <span>Coming soon</span>
+      {%- endif -%}
+    </div>
+    <span class="g-bar">View details</span>
+  </div>
+</article>

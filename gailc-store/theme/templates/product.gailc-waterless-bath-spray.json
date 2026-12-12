@@ -1,0 +1,708 @@
+{
+  "layout": "gailc",
+  "sections": {
+    "main": {
+      "type": "gailc-pdp",
+      "settings": {
+        "headline": "A coat refresh for the days between baths",
+        "cta_label": "Add to cart",
+        "pack_notes": true,
+        "show_details": false,
+        "guarantee_days": 0,
+        "gallery": "g-wb-cut\ng-wb-life-2\ng-wb-life-1\ng-wb-life-3",
+        "badge": "gailc-badge-skin",
+        "subhead": "A 200 mL no-rinse spray. Apply to the coat, leave it on, no towel marathon.",
+        "summary": "A full bath is a big job: the tub, the towels, the drying, and a pet who would rather be anywhere else. So the gaps between baths get long. GAILC Waterless Bath Spray is a no-rinse coat spray for the days in between. Apply it to the coat as the can directs, keep it away from the eyes and mouth, and leave it on.",
+        "benefits": "No rinsing: apply to the coat and leave it on\nA 200 mL can for the days between baths\nFor cats and dogs\nKeep it away from the eyes and mouth",
+        "packs": "One 200 mL pressurized can of coat spray.",
+        "safety": "Follow the coat-care directions on the can. Keep the spray away from the eyes and mouth."
+      },
+      "blocks": {
+        "assure-1": {
+          "type": "assure",
+          "settings": {
+            "icon": "lock",
+            "text": "Secure checkout"
+          }
+        },
+        "assure-2": {
+          "type": "assure",
+          "settings": {
+            "icon": "mail",
+            "text": "Questions? Email support@gailcpet.com"
+          }
+        },
+        "assure-3": {
+          "type": "assure",
+          "settings": {
+            "icon": "truck",
+            "text": "Shipping cost is shown at checkout before you pay",
+            "todo": "US shipping zone, cost and delivery time"
+          }
+        }
+      },
+      "block_order": [
+        "assure-1",
+        "assure-2",
+        "assure-3"
+      ]
+    },
+    "sp06": {
+      "type": "gailc-sp-story",
+      "settings": {
+        "sp": "06",
+        "heading": "Bath day is a battle. So it waits.",
+        "surface": "page",
+        "eyebrow": "The problem",
+        "lead": "You know the routine. Fill the tub, find the old towels, catch the pet, and brace for the shake that soaks the bathroom.",
+        "body": "<p>Then comes the drying, which takes longer than the bath. For a cat, the whole idea may be off the table.</p><p>So bath day gets pushed back. Meanwhile the coat picks up the walk, the sofa and the garden, and you notice it every time they jump on your lap.</p>",
+        "layout": "points",
+        "asset": "g-wb-life-2.webp",
+        "alt": "The GAILC no-rinse bath spray on a wooden table",
+        "ratio": "4 / 5",
+        "media_right": true
+      },
+      "blocks": {
+        "point-1": {
+          "type": "point",
+          "settings": {
+            "icon": "bath",
+            "title": "A big job",
+            "text": "Tub, towels, drying."
+          }
+        },
+        "point-2": {
+          "type": "point",
+          "settings": {
+            "icon": "cat",
+            "title": "Some pets refuse",
+            "text": "Especially cats."
+          }
+        },
+        "point-3": {
+          "type": "point",
+          "settings": {
+            "icon": "calendar",
+            "title": "Baths get spaced out",
+            "text": "And the coat shows it."
+          }
+        }
+      },
+      "block_order": [
+        "point-1",
+        "point-2",
+        "point-3"
+      ]
+    },
+    "sp07": {
+      "type": "gailc-sp-story",
+      "settings": {
+        "sp": "07",
+        "heading": "Why the gaps between baths grow",
+        "surface": "soft",
+        "eyebrow": "Why it happens",
+        "lead": "A full bath is the right tool for a dirty pet. It is a heavy tool for an everyday refresh.",
+        "body": "<p>Because a bath takes time and effort, most owners save it for when it is truly needed. The days in between get nothing.</p><p>Bathing too often is not the answer either. What fills the gap is a quick step that needs no tub, no rinse and no drying marathon.</p>",
+        "layout": "flow"
+      },
+      "blocks": {
+        "point-1": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "A bath is a big job",
+            "text": "So it waits."
+          }
+        },
+        "point-2": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Days in between",
+            "text": "Get nothing."
+          }
+        },
+        "point-3": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "The coat shows it",
+            "text": "Walks, sofas, gardens."
+          }
+        },
+        "point-4": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "The next bath",
+            "text": "Feels even bigger."
+          }
+        }
+      },
+      "block_order": [
+        "point-1",
+        "point-2",
+        "point-3",
+        "point-4"
+      ]
+    },
+    "sp08": {
+      "type": "gailc-sp-story",
+      "settings": {
+        "sp": "08",
+        "heading": "Spray, leave it on, done",
+        "surface": "card",
+        "eyebrow": "How it works",
+        "lead": "That is why this is a no-rinse coat spray in a single can.",
+        "body": "<p>Apply it to the coat according to the can directions, keeping it away from the eyes and mouth. Then leave it on: no rinsing is needed.</p><p>It does not replace a bath when your pet truly needs one. It covers the days in between, so bath day can stay a once-in-a-while job.</p>",
+        "layout": "flow",
+        "asset": "g-wb-cut.webp",
+        "alt": "The GAILC 200 mL no-rinse bath spray can",
+        "ratio": "1 / 1",
+        "todo_kind": "CONFIRM",
+        "todo": "English ingredient panel and scent for the US can; essential oils or fragrance in a spray used on cats"
+      },
+      "blocks": {
+        "point-1": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Shake and spray",
+            "text": "Onto the coat, as the can directs."
+          }
+        },
+        "point-2": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Avoid the face",
+            "text": "Keep it from the eyes and mouth."
+          }
+        },
+        "point-3": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Leave it on",
+            "text": "No rinsing needed."
+          }
+        }
+      },
+      "block_order": [
+        "point-1",
+        "point-2",
+        "point-3"
+      ]
+    },
+    "sp09": {
+      "type": "gailc-sp-compare",
+      "settings": {
+        "sp": "09",
+        "heading": "Why other options fall short",
+        "surface": "soft",
+        "eyebrow": "How it compares",
+        "lead": "Each of these has its place. None of them is quick enough for an ordinary Tuesday.",
+        "note": "Categories only, no brands. Use a full bath when your pet truly needs one.",
+        "us": "No-rinse spray",
+        "col1": "Full bath",
+        "col2": "Damp towel",
+        "col3": "Leave it"
+      },
+      "blocks": {
+        "row-1": {
+          "type": "row",
+          "settings": {
+            "label": "No rinsing or drying",
+            "us": "yes",
+            "c1": "no",
+            "c2": "text",
+            "c2_note": "Coat stays damp",
+            "c3": "yes"
+          }
+        },
+        "row-2": {
+          "type": "row",
+          "settings": {
+            "label": "Ready in a minute",
+            "us": "yes",
+            "c1": "no",
+            "c2": "yes",
+            "c3": "yes"
+          }
+        },
+        "row-3": {
+          "type": "row",
+          "settings": {
+            "label": "For the days between baths",
+            "us": "yes",
+            "c1": "text",
+            "c1_note": "Too much",
+            "c2": "yes",
+            "c3": "no"
+          }
+        },
+        "row-4": {
+          "type": "row",
+          "settings": {
+            "label": "Made for a pet's coat",
+            "us": "yes",
+            "c1": "yes",
+            "c1_note": "with shampoo",
+            "c2": "no",
+            "c3": "no"
+          }
+        }
+      },
+      "block_order": [
+        "row-1",
+        "row-2",
+        "row-3",
+        "row-4"
+      ]
+    },
+    "sp10": {
+      "type": "gailc-sp-story",
+      "settings": {
+        "sp": "10",
+        "heading": "Why it fits real life",
+        "surface": "page",
+        "eyebrow": "Why it works",
+        "lead": "The best grooming step is the one you will actually do.",
+        "layout": "points"
+      },
+      "blocks": {
+        "point-1": {
+          "type": "point",
+          "settings": {
+            "icon": "spray",
+            "title": "One can",
+            "text": "No tub, no towels."
+          }
+        },
+        "point-2": {
+          "type": "point",
+          "settings": {
+            "icon": "timer",
+            "title": "A minute",
+            "text": "Spray and leave it on."
+          }
+        },
+        "point-3": {
+          "type": "point",
+          "settings": {
+            "icon": "paw",
+            "title": "Cats and dogs",
+            "text": "For both coats."
+          }
+        },
+        "point-4": {
+          "type": "point",
+          "settings": {
+            "icon": "ban",
+            "title": "Not on the face",
+            "text": "Keep it from the eyes and mouth."
+          }
+        },
+        "point-5": {
+          "type": "point",
+          "settings": {
+            "icon": "calendar",
+            "title": "Between baths",
+            "text": "Not a replacement for one."
+          }
+        },
+        "point-6": {
+          "type": "point",
+          "settings": {
+            "icon": "sun",
+            "title": "Store it right",
+            "text": "Below 50°C, out of the sun."
+          }
+        }
+      },
+      "block_order": [
+        "point-1",
+        "point-2",
+        "point-3",
+        "point-4",
+        "point-5",
+        "point-6"
+      ]
+    },
+    "sp11": {
+      "type": "gailc-sp-ba",
+      "settings": {
+        "sp": "11",
+        "heading": "The same fortnight, two ways",
+        "surface": "card",
+        "eyebrow": "A week at home",
+        "lead": "A written picture of the routine, not a photo of a result.",
+        "before": "Bath day pushed back again\nA coat that shows the week\nTowels and a soaked bathroom\nA cat who will not go near the tub",
+        "after": "A quick spray between baths\nNo rinsing, no drying marathon\nBath day once in a while\nA calmer routine for both of you",
+        "note": "A typical routine, described in words. Every pet is different.",
+        "todo_kind": "IMAGE NEEDED",
+        "todo": "real owner photos taken in the same place, if GAILC wants to show a result here"
+      }
+    },
+    "sp12": {
+      "type": "gailc-sp-proof",
+      "settings": {
+        "sp": "12",
+        "heading": "Proof you can check",
+        "surface": "soft",
+        "eyebrow": "What we can show you",
+        "lead": "We only show what is on file. Where proof is still missing, we say nothing rather than guess."
+      },
+      "blocks": {
+        "card-1": {
+          "type": "card",
+          "settings": {
+            "kind": "fact",
+            "label": "pressurized can",
+            "text": "A no-rinse coat spray.",
+            "figure": "200 mL",
+            "source": "Source: product pack"
+          }
+        },
+        "card-2": {
+          "type": "card",
+          "settings": {
+            "kind": "fact",
+            "label": "leave it on the coat",
+            "text": "No rinsing is needed.",
+            "figure": "No rinse",
+            "source": "Source: can directions"
+          }
+        },
+        "card-3": {
+          "type": "card",
+          "settings": {
+            "kind": "fact",
+            "label": "storage",
+            "text": "Out of direct sunlight and away from flames.",
+            "figure": "Below 50°C",
+            "source": "Source: can label"
+          }
+        },
+        "card-4": {
+          "type": "card",
+          "settings": {
+            "kind": "pending",
+            "label": "Proof still needed",
+            "text": "two buyer reviews are counted on file but their text is not; add them word for word"
+          }
+        }
+      },
+      "block_order": [
+        "card-1",
+        "card-2",
+        "card-3",
+        "card-4"
+      ]
+    },
+    "sp13": {
+      "type": "gailc-sp-story",
+      "settings": {
+        "sp": "13",
+        "heading": "A fresh coat, any day of the week",
+        "surface": "dark",
+        "eyebrow": "The outcome",
+        "lead": "Imagine a coat refresh that fits into an ordinary evening.",
+        "body": "<p>No tub to fill, no towels on the radiator, no wet pet sprinting through the house. A minute with the can, and the evening goes on. Bath day comes round when it is actually needed, not because the coat cannot wait.</p>",
+        "layout": "promise",
+        "asset": "g-wb-life-1.webp",
+        "alt": "The GAILC no-rinse spray in morning light",
+        "ratio": "4 / 5",
+        "media_right": false,
+        "cta_label": "Add Waterless Bath Spray"
+      },
+      "blocks": {
+        "point-1": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Quick",
+            "text": "A minute, start to finish."
+          }
+        },
+        "point-2": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Dry",
+            "text": "No rinsing, no drying."
+          }
+        },
+        "point-3": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Calm",
+            "text": "No battle in the bathroom."
+          }
+        }
+      },
+      "block_order": [
+        "point-1",
+        "point-2",
+        "point-3"
+      ]
+    },
+    "sp14": {
+      "type": "gailc-sp-steps",
+      "settings": {
+        "sp": "14",
+        "heading": "How to use it",
+        "surface": "card",
+        "eyebrow": "How to use it",
+        "care": "<p>Keep the pressurized can intact after use. Do not puncture or burn it, even when empty.</p>",
+        "ratio": "auto",
+        "todo_kind": "CONFIRM",
+        "todo": "spray distance and amount from the US can label"
+      },
+      "blocks": {
+        "step-1": {
+          "type": "step",
+          "settings": {
+            "title": "Shake the can",
+            "text": "Follow the directions printed on it."
+          }
+        },
+        "step-2": {
+          "type": "step",
+          "settings": {
+            "title": "Apply to the coat",
+            "text": "Keep the spray away from the eyes and mouth."
+          }
+        },
+        "step-3": {
+          "type": "step",
+          "settings": {
+            "title": "Leave it on",
+            "text": "No rinsing is needed."
+          }
+        },
+        "step-4": {
+          "type": "step",
+          "settings": {
+            "title": "Store it safely",
+            "text": "Below 50°C (122°F), out of direct sunlight and away from flames."
+          }
+        }
+      },
+      "block_order": [
+        "step-1",
+        "step-2",
+        "step-3",
+        "step-4"
+      ]
+    },
+    "sp15": {
+      "type": "gailc-sp-guarantee",
+      "settings": {
+        "sp": "15",
+        "surface": "soft",
+        "heading": "Try it at home. If it is not right, you get your money back.",
+        "days": 0,
+        "eyebrow": "Our promise",
+        "heading_pending": "If it is not right for your pet, write to us",
+        "body_pending": "<p>Every home and every pet is different, and some take a few days to settle into something new. If Waterless Bath Spray is not right for your pet, email support@gailcpet.com with your order number. A person reads every message and will put it right. We would rather fix a problem than keep a sale.</p>",
+        "body": "<p>Every home and every pet is different, and some take a few days to settle into something new. If Waterless Bath Spray is not right for your pet, email support@gailcpet.com with your order number. A person reads every message and will put it right. We would rather fix a problem than keep a sale.</p>",
+        "cta_label": "Add Waterless Bath Spray"
+      }
+    },
+    "sp16": {
+      "type": "gailc-sp-offer",
+      "settings": {
+        "sp": "16",
+        "heading": "Keep a can for the days between",
+        "surface": "page",
+        "eyebrow": "The offer",
+        "lead": "One 200 mL can, ready on the shelf.",
+        "body": "<p>Keep it where you keep the lead or the brush, so the refresh happens when you notice the coat, not on bath day. The price you see is the price you pay, with no made-up discount.</p>",
+        "packs": "One 200 mL pressurized can of coat spray.",
+        "urgency": "The next muddy walk is never far away. Order today and the can can be on the shelf the day it arrives.",
+        "urgency_todo": "US delivery time and daily dispatch cut-off",
+        "reassure": "Secure checkout. Questions go to support@gailcpet.com.",
+        "cta_label": "Add the spray",
+        "scarcity": "We do not run countdown timers or fake low-stock warnings. If an option is out of stock, this page says so and the button switches off. When stock is tracked and running low, the real number shows here, and nothing else.",
+        "scarcity_todo": "batch size or restock lead time, if supply is limited in practice",
+        "show_stock": true
+      }
+    },
+    "sp18": {
+      "type": "gailc-reviews",
+      "settings": {
+        "sp": "18",
+        "heading": "What owners say",
+        "mode": "product",
+        "per_product": 6,
+        "surface": "soft",
+        "btn_label": "Read reviews for every product",
+        "eyebrow": "Real buyers",
+        "text": "Two buyer reviews are counted on file. Their text appears here, with source and date, once it is copied in."
+      }
+    },
+    "sp19": {
+      "type": "gailc-faq",
+      "settings": {
+        "sp": "19",
+        "heading": "Questions, answered",
+        "schema": true,
+        "surface": "card",
+        "btn_label": "More help",
+        "eyebrow": "Good to know"
+      },
+      "blocks": {
+        "qa-1": {
+          "type": "qa",
+          "settings": {
+            "q": "Do I need to rinse it off?",
+            "a": "<p>No. Apply it to the coat and leave it on.</p>"
+          }
+        },
+        "qa-2": {
+          "type": "qa",
+          "settings": {
+            "q": "Is it for cats and dogs?",
+            "a": "<p>Yes, it is listed for both.</p>",
+            "todo": "ingredient panel for use on cats"
+          }
+        },
+        "qa-3": {
+          "type": "qa",
+          "settings": {
+            "q": "Does it replace a bath?",
+            "a": "<p>No. It is for the days between baths. Give a full bath when your pet truly needs one.</p>"
+          }
+        },
+        "qa-4": {
+          "type": "qa",
+          "settings": {
+            "q": "How do I keep it away from the face?",
+            "a": "<p>Spray onto the coat away from the head. Keep it away from the eyes and mouth.</p>"
+          }
+        },
+        "qa-5": {
+          "type": "qa",
+          "settings": {
+            "q": "How should I store it?",
+            "a": "<p>Below 50°C (122°F), out of direct sunlight and away from flames. Keep the can intact after use.</p>"
+          }
+        },
+        "qa-6": {
+          "type": "qa",
+          "settings": {
+            "q": "What is in it?",
+            "todo": "English ingredient panel for the US can"
+          }
+        },
+        "qa-7": {
+          "type": "qa",
+          "settings": {
+            "q": "Where do the reviews come from?",
+            "a": "<p>They are real reviews from buyers on GAILC's own store listings in China, translated into English. Each one shows its source and date. The source has no star ratings, so we show none.</p>"
+          }
+        },
+        "qa-8": {
+          "type": "qa",
+          "settings": {
+            "q": "How do I get help with an order?",
+            "a": "<p>Email support@gailcpet.com with your order number. A person reads every message.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "qa-1",
+        "qa-2",
+        "qa-3",
+        "qa-4",
+        "qa-5",
+        "qa-6",
+        "qa-7",
+        "qa-8"
+      ]
+    },
+    "sp20": {
+      "type": "gailc-sp-service",
+      "settings": {
+        "sp": "20",
+        "heading": "A person answers your email",
+        "surface": "soft",
+        "eyebrow": "Help",
+        "lead": "Questions before you order and help after it go to the same inbox: support@gailcpet.com. A person reads every message, and pet owners get a straight answer."
+      },
+      "blocks": {
+        "card-1": {
+          "type": "card",
+          "settings": {
+            "icon": "mail",
+            "title": "Email us",
+            "text": "Write to support@gailcpet.com before or after you order.",
+            "todo": "reply time and support hours",
+            "link_label": "Write to support",
+            "email": "support@gailcpet.com"
+          }
+        },
+        "card-2": {
+          "type": "card",
+          "settings": {
+            "icon": "package-check",
+            "title": "Orders and delivery",
+            "text": "Shipping cost is shown at checkout before you pay.",
+            "todo": "US shipping zone, cost and delivery time",
+            "link_label": "Care and order help",
+            "to": "help"
+          }
+        },
+        "card-3": {
+          "type": "card",
+          "settings": {
+            "icon": "returns",
+            "title": "If it is not right",
+            "text": "Tell us your order number and what went wrong, and we will sort it out.",
+            "todo": "refund policy text",
+            "link_label": "Contact us",
+            "to": "contact"
+          }
+        }
+      },
+      "block_order": [
+        "card-1",
+        "card-2",
+        "card-3"
+      ]
+    },
+    "related": {
+      "type": "gailc-product-grid",
+      "settings": {
+        "eyebrow": "Goes well with",
+        "heading": "More from GAILC",
+        "collection_handle": "shop-all",
+        "limit": 4,
+        "cols": "4",
+        "chips": false,
+        "skip_current": true,
+        "surface": "page"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "sp06",
+    "sp07",
+    "sp08",
+    "sp09",
+    "sp10",
+    "sp11",
+    "sp12",
+    "sp13",
+    "sp14",
+    "sp15",
+    "sp16",
+    "sp18",
+    "sp19",
+    "sp20",
+    "related"
+  ]
+}

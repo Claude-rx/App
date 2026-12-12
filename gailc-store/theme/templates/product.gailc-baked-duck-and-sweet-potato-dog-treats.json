@@ -1,0 +1,714 @@
+{
+  "layout": "gailc",
+  "sections": {
+    "main": {
+      "type": "gailc-pdp",
+      "settings": {
+        "headline": "Duck-wrapped sweet potato sticks, one count at a time",
+        "cta_label": "Add to cart",
+        "pack_notes": true,
+        "show_details": false,
+        "guarantee_days": 0,
+        "gallery": "g-trs-cut",
+        "subhead": "A sweet potato stick wrapped in duck breast, slow-baked for dogs aged 3 months and up.",
+        "summary": "A chew-length reward is easy to give and hard to keep count of. GAILC Baked Duck & Sweet Potato Dog Treats are slow-baked duck wrapped around sweet potato for dogs aged 3 months and up. The manufacturer's chart gives a daily total by weight, so you can count every reward across training and between meals. Break a stick into smaller rewards if you like; it still counts as one.",
+        "benefits": "Slow-baked duck wrapped around sweet potato\nFor dogs aged 3 months and up\nA daily total by weight, counted in sticks\nBreak a stick into smaller rewards; it still counts as one",
+        "packs": "One canister of duck and sweet potato sticks.",
+        "safety": "Offer treats alongside your dog's usual meals and keep fresh water available."
+      },
+      "blocks": {
+        "assure-1": {
+          "type": "assure",
+          "settings": {
+            "icon": "lock",
+            "text": "Secure checkout"
+          }
+        },
+        "assure-2": {
+          "type": "assure",
+          "settings": {
+            "icon": "mail",
+            "text": "Questions? Email support@gailcpet.com"
+          }
+        },
+        "assure-3": {
+          "type": "assure",
+          "settings": {
+            "icon": "truck",
+            "text": "Shipping cost is shown at checkout before you pay",
+            "todo": "US shipping zone, cost and delivery time"
+          }
+        }
+      },
+      "block_order": [
+        "assure-1",
+        "assure-2",
+        "assure-3"
+      ]
+    },
+    "sp06": {
+      "type": "gailc-sp-story",
+      "settings": {
+        "sp": "06",
+        "heading": "How many was that today?",
+        "surface": "page",
+        "eyebrow": "The problem",
+        "lead": "A reward at the door, a few during training, one because they sat so nicely, another from someone else in the family.",
+        "body": "<p>By evening nobody knows how many your dog has had. Big bags of mixed shapes and sizes make it impossible to keep track.</p><p>Treats are meant to sit alongside meals, not replace them. Without a simple count, the extras creep up day after day.</p>",
+        "layout": "points",
+        "asset": "g-trs-cut.webp",
+        "alt": "The GAILC duck wrapped around sweet potato treat canister",
+        "ratio": "4 / 5",
+        "media_right": true
+      },
+      "blocks": {
+        "point-1": {
+          "type": "point",
+          "settings": {
+            "icon": "hand",
+            "title": "Everyone gives one",
+            "text": "Nobody counts."
+          }
+        },
+        "point-2": {
+          "type": "point",
+          "settings": {
+            "icon": "package",
+            "title": "Big mixed bags",
+            "text": "Hard to portion."
+          }
+        },
+        "point-3": {
+          "type": "point",
+          "settings": {
+            "icon": "calendar",
+            "title": "Extras creep up",
+            "text": "Day after day."
+          }
+        }
+      },
+      "block_order": [
+        "point-1",
+        "point-2",
+        "point-3"
+      ]
+    },
+    "sp07": {
+      "type": "gailc-sp-story",
+      "settings": {
+        "sp": "07",
+        "heading": "Why treats are hard to track",
+        "surface": "soft",
+        "eyebrow": "Why it happens",
+        "lead": "It is not the treat. It is the counting.",
+        "body": "<p>Rewards happen all day, from different hands. Shapes and sizes vary, so a 'few' means something different every time.</p><p>A single recipe with one stick shape, and a clear daily total for your dog's weight, turns guessing into counting.</p>",
+        "layout": "flow"
+      },
+      "blocks": {
+        "point-1": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Rewards all day",
+            "text": "From different hands."
+          }
+        },
+        "point-2": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Mixed sizes",
+            "text": "A 'few' is anyone's guess."
+          }
+        },
+        "point-3": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "No daily total",
+            "text": "So nobody stops."
+          }
+        },
+        "point-4": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Extras creep up",
+            "text": "Alongside meals."
+          }
+        }
+      },
+      "block_order": [
+        "point-1",
+        "point-2",
+        "point-3",
+        "point-4"
+      ]
+    },
+    "sp08": {
+      "type": "gailc-sp-story",
+      "settings": {
+        "sp": "08",
+        "heading": "One stick, one count",
+        "surface": "card",
+        "eyebrow": "How it works",
+        "lead": "That is why the guide counts whole sticks of one recipe over the whole day.",
+        "body": "<p>Find your dog's weight on the chart and note the daily total. Count every stick you offer, across training sessions and between meals.</p><p>If you break a stick into smaller rewards, it still counts as one. Offer treats alongside your dog's usual meals and keep fresh water available.</p>",
+        "layout": "flow",
+        "asset": "g-trs-cut.webp",
+        "alt": "The GAILC duck wrapped around sweet potato treat canister",
+        "ratio": "1 / 1",
+        "todo_kind": "CONFIRM",
+        "todo": "full English ingredient list and guaranteed analysis for the US label; country of manufacture wording for the US label, if required"
+      },
+      "blocks": {
+        "point-1": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Find the weight",
+            "text": "On the manufacturer's chart."
+          }
+        },
+        "point-2": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Note the daily total",
+            "text": "Counted in whole sticks."
+          }
+        },
+        "point-3": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Count every reward",
+            "text": "Broken sticks still count as one."
+          }
+        }
+      },
+      "block_order": [
+        "point-1",
+        "point-2",
+        "point-3"
+      ]
+    },
+    "sp09": {
+      "type": "gailc-sp-compare",
+      "settings": {
+        "sp": "09",
+        "heading": "Why the usual options fall short",
+        "surface": "soft",
+        "eyebrow": "How it compares",
+        "lead": "Any treat rewards. Not every treat is easy to count.",
+        "note": "Categories only, no brands.",
+        "us": "Duck & Sweet Potato (baked)",
+        "col1": "Mixed biscuit bags",
+        "col2": "Table scraps",
+        "col3": "Soft pouches"
+      },
+      "blocks": {
+        "row-1": {
+          "type": "row",
+          "settings": {
+            "label": "One recipe, one shape",
+            "us": "yes",
+            "c1": "no",
+            "c2": "no",
+            "c3": "text",
+            "c3_note": "Varies"
+          }
+        },
+        "row-2": {
+          "type": "row",
+          "settings": {
+            "label": "Daily total by weight",
+            "us": "yes",
+            "c1": "text",
+            "c1_note": "Varies",
+            "c2": "no",
+            "c3": "text",
+            "c3_note": "Varies"
+          }
+        },
+        "row-3": {
+          "type": "row",
+          "settings": {
+            "label": "Easy to break into small rewards",
+            "us": "yes",
+            "c1": "text",
+            "c1_note": "Varies",
+            "c2": "text",
+            "c2_note": "Varies",
+            "c3": "yes"
+          }
+        },
+        "row-4": {
+          "type": "row",
+          "settings": {
+            "label": "Made for dogs",
+            "us": "yes",
+            "c1": "yes",
+            "c2": "no",
+            "c3": "yes"
+          }
+        }
+      },
+      "block_order": [
+        "row-1",
+        "row-2",
+        "row-3",
+        "row-4"
+      ]
+    },
+    "sp10": {
+      "type": "gailc-sp-story",
+      "settings": {
+        "sp": "10",
+        "heading": "Why it makes rewarding simple",
+        "surface": "page",
+        "eyebrow": "Why it works",
+        "lead": "A reward you can count is a reward you can keep giving.",
+        "layout": "points"
+      },
+      "blocks": {
+        "point-1": {
+          "type": "point",
+          "settings": {
+            "icon": "cookie",
+            "title": "Slow-baked duck wrapped around sweet potato",
+            "text": "One recipe per canister."
+          }
+        },
+        "point-2": {
+          "type": "point",
+          "settings": {
+            "icon": "ruler",
+            "title": "A chart by weight",
+            "text": "From the manufacturer."
+          }
+        },
+        "point-3": {
+          "type": "point",
+          "settings": {
+            "icon": "hand",
+            "title": "Break it up",
+            "text": "A broken stick counts as one."
+          }
+        },
+        "point-4": {
+          "type": "point",
+          "settings": {
+            "icon": "award",
+            "title": "Training rewards",
+            "text": "Count them through the day."
+          }
+        },
+        "point-5": {
+          "type": "point",
+          "settings": {
+            "icon": "dog",
+            "title": "3 months and up",
+            "text": "From puppyhood."
+          }
+        },
+        "point-6": {
+          "type": "point",
+          "settings": {
+            "icon": "package",
+            "title": "A canister",
+            "text": "Easy to keep on the shelf."
+          }
+        }
+      },
+      "block_order": [
+        "point-1",
+        "point-2",
+        "point-3",
+        "point-4",
+        "point-5",
+        "point-6"
+      ]
+    },
+    "sp11": {
+      "type": "gailc-sp-ba",
+      "settings": {
+        "sp": "11",
+        "heading": "The same day, two ways",
+        "surface": "card",
+        "eyebrow": "A week at home",
+        "lead": "A written picture of the routine, not a photo of a result.",
+        "before": "A reward from every family member\nA big bag of mixed shapes\nNobody knows the total\nExtras creeping up",
+        "after": "One recipe, one stick shape\nA daily total by weight\nEvery reward counted\nTreats alongside meals, as intended",
+        "note": "A typical routine, described in words. Every pet is different.",
+        "todo_kind": "IMAGE NEEDED",
+        "todo": "real owner photos taken in the same place, if GAILC wants to show a result here"
+      }
+    },
+    "sp12": {
+      "type": "gailc-sp-proof",
+      "settings": {
+        "sp": "12",
+        "heading": "Proof you can check",
+        "surface": "soft",
+        "eyebrow": "What we can show you",
+        "lead": "We only show what is on file. Where proof is still missing, we say nothing rather than guess."
+      },
+      "blocks": {
+        "card-1": {
+          "type": "card",
+          "settings": {
+            "kind": "fact",
+            "label": "age",
+            "text": "For dogs aged 3 months and up.",
+            "figure": "3 mo+",
+            "source": "Source: product pack"
+          }
+        },
+        "card-2": {
+          "type": "card",
+          "settings": {
+            "kind": "fact",
+            "label": "smaller dogs, per day",
+            "text": "Whole sticks per day by weight.",
+            "figure": "2–5 kg: ½–1 · 5–11 kg: 1–3",
+            "source": "Source: manufacturer's chart"
+          }
+        },
+        "card-3": {
+          "type": "card",
+          "settings": {
+            "kind": "fact",
+            "label": "larger dogs, per day",
+            "text": "Whole sticks per day by weight.",
+            "figure": "11–22 kg: 3–5 · over 22 kg: 5–8",
+            "source": "Source: manufacturer's chart"
+          }
+        },
+        "card-4": {
+          "type": "card",
+          "settings": {
+            "kind": "pending",
+            "label": "Proof still needed",
+            "text": "buyer reviews for this recipe"
+          }
+        }
+      },
+      "block_order": [
+        "card-1",
+        "card-2",
+        "card-3",
+        "card-4"
+      ]
+    },
+    "sp13": {
+      "type": "gailc-sp-story",
+      "settings": {
+        "sp": "13",
+        "heading": "A stick to reward with, and a total to stop at",
+        "surface": "dark",
+        "eyebrow": "The outcome",
+        "lead": "Imagine rewarding as often as you like, and still knowing the total.",
+        "body": "<p>Everyone in the house knows the number for the day. You break a stick into small pieces for training, count it as one, and stop at the total. Your dog gets their rewards, meals stay meals, and nobody has to guess.</p>",
+        "layout": "promise",
+        "asset": "g-trs-cut.webp",
+        "alt": "The GAILC duck wrapped around sweet potato treat canister",
+        "ratio": "4 / 5",
+        "media_right": false,
+        "cta_label": "Add Baked Duck & Sweet Potato Dog Treats"
+      },
+      "blocks": {
+        "point-1": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Counted",
+            "text": "A clear daily total."
+          }
+        },
+        "point-2": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Flexible",
+            "text": "Break a stick into small rewards."
+          }
+        },
+        "point-3": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Simple",
+            "text": "One recipe, one shape."
+          }
+        }
+      },
+      "block_order": [
+        "point-1",
+        "point-2",
+        "point-3"
+      ]
+    },
+    "sp14": {
+      "type": "gailc-sp-steps",
+      "settings": {
+        "sp": "14",
+        "heading": "How to feed them",
+        "surface": "card",
+        "eyebrow": "How to use it",
+        "care": "<p>Offer treats alongside your dog's usual meals and keep fresh water available. The manufacturer's chart gives no serving below 2 kg. Supervise your dog while they eat.</p>",
+        "ratio": "auto"
+      },
+      "blocks": {
+        "step-1": {
+          "type": "step",
+          "settings": {
+            "title": "Weigh your dog",
+            "text": "The chart starts at 2 kg."
+          }
+        },
+        "step-2": {
+          "type": "step",
+          "settings": {
+            "title": "Find the daily total",
+            "text": "Smaller dogs: 2–5 kg: ½–1 · 5–11 kg: 1–3."
+          }
+        },
+        "step-3": {
+          "type": "step",
+          "settings": {
+            "title": "Larger dogs",
+            "text": "11–22 kg: 3–5 · over 22 kg: 5–8"
+          }
+        },
+        "step-4": {
+          "type": "step",
+          "settings": {
+            "title": "Count every reward",
+            "text": "A broken stick still counts as one."
+          }
+        }
+      },
+      "block_order": [
+        "step-1",
+        "step-2",
+        "step-3",
+        "step-4"
+      ]
+    },
+    "sp15": {
+      "type": "gailc-sp-guarantee",
+      "settings": {
+        "sp": "15",
+        "surface": "soft",
+        "heading": "Try it at home. If it is not right, you get your money back.",
+        "days": 0,
+        "eyebrow": "Our promise",
+        "heading_pending": "If it is not right for your dog, write to us",
+        "body_pending": "<p>Every home and every pet is different, and some take a few days to settle into something new. If Baked Duck &amp; Sweet Potato Dog Treats is not right for your dog, email support@gailcpet.com with your order number. A person reads every message and will put it right. We would rather fix a problem than keep a sale.</p>",
+        "body": "<p>Every home and every pet is different, and some take a few days to settle into something new. If Baked Duck &amp; Sweet Potato Dog Treats is not right for your dog, email support@gailcpet.com with your order number. A person reads every message and will put it right. We would rather fix a problem than keep a sale.</p>",
+        "cta_label": "Add Baked Duck & Sweet Potato Dog Treats"
+      }
+    },
+    "sp16": {
+      "type": "gailc-sp-offer",
+      "settings": {
+        "sp": "16",
+        "heading": "Add a canister",
+        "surface": "page",
+        "eyebrow": "The offer",
+        "lead": "Slow-baked duck wrapped around sweet potato, with a chart you can follow.",
+        "body": "<p>Keep the canister by the lead or the training pouch, and put the daily number on the fridge so the whole family counts the same way. The price you see is the price you pay, with no made-up discount.</p>",
+        "packs": "One canister of duck and sweet potato sticks.",
+        "urgency": "Training goes better with rewards on hand. Order today and the canister can be on the shelf the day it arrives.",
+        "urgency_todo": "US delivery time and daily dispatch cut-off",
+        "reassure": "Secure checkout. Questions go to support@gailcpet.com.",
+        "cta_label": "Add a canister",
+        "scarcity": "We do not run countdown timers or fake low-stock warnings. If an option is out of stock, this page says so and the button switches off. When stock is tracked and running low, the real number shows here, and nothing else.",
+        "scarcity_todo": "batch size or restock lead time, if supply is limited in practice",
+        "show_stock": true
+      }
+    },
+    "sp18": {
+      "type": "gailc-reviews",
+      "settings": {
+        "sp": "18",
+        "heading": "What owners say",
+        "mode": "product",
+        "per_product": 6,
+        "surface": "soft",
+        "btn_label": "Read reviews for every product",
+        "eyebrow": "Real buyers",
+        "text": "No buyer reviews for this recipe are on file yet. When real reviews arrive, they appear here with source and date."
+      }
+    },
+    "sp19": {
+      "type": "gailc-faq",
+      "settings": {
+        "sp": "19",
+        "heading": "Questions, answered",
+        "schema": true,
+        "surface": "card",
+        "btn_label": "More help",
+        "eyebrow": "Good to know"
+      },
+      "blocks": {
+        "qa-1": {
+          "type": "qa",
+          "settings": {
+            "q": "How many can my dog have per day?",
+            "a": "<p>Smaller dogs: 2–5 kg: ½–1 · 5–11 kg: 1–3. Larger dogs: 11–22 kg: 3–5 · over 22 kg: 5–8. Count every stick across the whole day.</p>"
+          }
+        },
+        "qa-2": {
+          "type": "qa",
+          "settings": {
+            "q": "Do I count whole sticks or broken pieces?",
+            "a": "<p>Whole sticks. If you break one into smaller rewards, it still counts as one.</p>"
+          }
+        },
+        "qa-3": {
+          "type": "qa",
+          "settings": {
+            "q": "What age are they for?",
+            "a": "<p>Dogs aged 3 months and up.</p>"
+          }
+        },
+        "qa-4": {
+          "type": "qa",
+          "settings": {
+            "q": "My dog weighs less than the chart shows. What then?",
+            "a": "<p>The manufacturer's chart starts at 2 kg and gives no serving below that. Ask your veterinarian.</p>"
+          }
+        },
+        "qa-5": {
+          "type": "qa",
+          "settings": {
+            "q": "Do they replace a meal?",
+            "a": "<p>No. Offer them alongside your dog's usual meals and keep fresh water available.</p>"
+          }
+        },
+        "qa-6": {
+          "type": "qa",
+          "settings": {
+            "q": "How big is the canister?",
+            "todo": "canister weight for the US pack"
+          }
+        },
+        "qa-7": {
+          "type": "qa",
+          "settings": {
+            "q": "What is in them?",
+            "todo": "full English ingredient list and guaranteed analysis"
+          }
+        },
+        "qa-8": {
+          "type": "qa",
+          "settings": {
+            "q": "Where do the reviews come from?",
+            "a": "<p>They are real reviews from buyers on GAILC's own store listings in China, translated into English. Each one shows its source and date. The source has no star ratings, so we show none.</p>"
+          }
+        },
+        "qa-9": {
+          "type": "qa",
+          "settings": {
+            "q": "How do I get help with an order?",
+            "a": "<p>Email support@gailcpet.com with your order number. A person reads every message.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "qa-1",
+        "qa-2",
+        "qa-3",
+        "qa-4",
+        "qa-5",
+        "qa-6",
+        "qa-7",
+        "qa-8",
+        "qa-9"
+      ]
+    },
+    "sp20": {
+      "type": "gailc-sp-service",
+      "settings": {
+        "sp": "20",
+        "heading": "A person answers your email",
+        "surface": "soft",
+        "eyebrow": "Help",
+        "lead": "Questions before you order and help after it go to the same inbox: support@gailcpet.com. A person reads every message, and dog owners get a straight answer."
+      },
+      "blocks": {
+        "card-1": {
+          "type": "card",
+          "settings": {
+            "icon": "mail",
+            "title": "Email us",
+            "text": "Write to support@gailcpet.com before or after you order.",
+            "todo": "reply time and support hours",
+            "link_label": "Write to support",
+            "email": "support@gailcpet.com"
+          }
+        },
+        "card-2": {
+          "type": "card",
+          "settings": {
+            "icon": "package-check",
+            "title": "Orders and delivery",
+            "text": "Shipping cost is shown at checkout before you pay.",
+            "todo": "US shipping zone, cost and delivery time",
+            "link_label": "Care and order help",
+            "to": "help"
+          }
+        },
+        "card-3": {
+          "type": "card",
+          "settings": {
+            "icon": "returns",
+            "title": "If it is not right",
+            "text": "Tell us your order number and what went wrong, and we will sort it out.",
+            "todo": "refund policy text",
+            "link_label": "Contact us",
+            "to": "contact"
+          }
+        }
+      },
+      "block_order": [
+        "card-1",
+        "card-2",
+        "card-3"
+      ]
+    },
+    "related": {
+      "type": "gailc-product-grid",
+      "settings": {
+        "eyebrow": "Goes well with",
+        "heading": "More from GAILC",
+        "collection_handle": "shop-all",
+        "limit": 4,
+        "cols": "4",
+        "chips": false,
+        "skip_current": true,
+        "surface": "page"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "sp06",
+    "sp07",
+    "sp08",
+    "sp09",
+    "sp10",
+    "sp11",
+    "sp12",
+    "sp13",
+    "sp14",
+    "sp15",
+    "sp16",
+    "sp18",
+    "sp19",
+    "sp20",
+    "related"
+  ]
+}

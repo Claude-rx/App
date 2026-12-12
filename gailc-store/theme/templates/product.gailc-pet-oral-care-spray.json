@@ -1,0 +1,774 @@
+{
+  "layout": "gailc",
+  "sections": {
+    "main": {
+      "type": "gailc-pdp",
+      "settings": {
+        "headline": "Two presses for fresher moments, wherever you are",
+        "cta_label": "Add to cart",
+        "pack_notes": true,
+        "show_details": false,
+        "guarantee_days": 0,
+        "gallery": "g-oral-cut\ng-oral-cut-duo\ng-oral-how\ng-oral-when\ng-oral-ugc-5",
+        "badge": "gailc-badge-stomach",
+        "subhead": "A 10 mL twist-and-press oral spray for dogs and cats, small enough for a pocket.",
+        "summary": "Pet Oral Care Spray is a 10 mL dispenser for the moments you notice your pet's breath: after meals, when breath smells and before bed. Twist it open, aim toward the mouth and press two to three times, then twist it closed. It fits in a pocket or a bag, so it is there when you need it.",
+        "benefits": "Twist to open, press to spray, twist to close\nTwo to three presses per use, as shown in the guide\nA 10 mL dispenser that fits a pocket\nFor dogs and cats",
+        "packs": "One 10 mL twist-and-press oral spray.",
+        "safety": "Aim toward your pet's mouth and press two to three times. Close the dispenser after use."
+      },
+      "blocks": {
+        "assure-1": {
+          "type": "assure",
+          "settings": {
+            "icon": "lock",
+            "text": "Secure checkout"
+          }
+        },
+        "assure-2": {
+          "type": "assure",
+          "settings": {
+            "icon": "mail",
+            "text": "Questions? Email support@gailcpet.com"
+          }
+        },
+        "assure-3": {
+          "type": "assure",
+          "settings": {
+            "icon": "truck",
+            "text": "Shipping cost is shown at checkout before you pay",
+            "todo": "US shipping zone, cost and delivery time"
+          }
+        }
+      },
+      "block_order": [
+        "assure-1",
+        "assure-2",
+        "assure-3"
+      ]
+    },
+    "sp06": {
+      "type": "gailc-sp-story",
+      "settings": {
+        "sp": "06",
+        "heading": "You notice it at the worst moments",
+        "surface": "page",
+        "eyebrow": "The problem",
+        "lead": "Breath is not a constant problem. It shows up at particular moments, and you have nothing at hand.",
+        "body": "<p>Right after dinner. When your pet climbs onto the sofa. When visitors lean in to say hello. In the car with the windows up.</p><p>Brushing is a home routine, and it is not happening in the middle of the evening or on a day out. So you just put up with it until the next time you remember to do something.</p>",
+        "layout": "points",
+        "asset": "g-oral-ugc-1.webp",
+        "alt": "A buyer holds the yellow oral spray in front of a small white dog",
+        "ratio": "4 / 5",
+        "media_right": true
+      },
+      "blocks": {
+        "point-1": {
+          "type": "point",
+          "settings": {
+            "icon": "bone",
+            "title": "After meals",
+            "text": "When breath is strongest."
+          }
+        },
+        "point-2": {
+          "type": "point",
+          "settings": {
+            "icon": "home",
+            "title": "When guests lean in",
+            "text": "At face level."
+          }
+        },
+        "point-3": {
+          "type": "point",
+          "settings": {
+            "icon": "clock",
+            "title": "Before bed",
+            "text": "When your pet settles next to you."
+          }
+        }
+      },
+      "block_order": [
+        "point-1",
+        "point-2",
+        "point-3"
+      ]
+    },
+    "sp07": {
+      "type": "gailc-sp-story",
+      "settings": {
+        "sp": "07",
+        "heading": "Why breath shows up at certain moments",
+        "surface": "soft",
+        "eyebrow": "Why it happens",
+        "lead": "Breath is strongest when residue is fresh and nothing has moved it.",
+        "body": "<p>After a meal, traces of food sit on the teeth and tongue. Later in the day and before bed, they have had time to build up.</p><p>The fixes most people own, a brush or a water additive, work at home and on a schedule. They do nothing for the moment you are in right now.</p>",
+        "layout": "flow"
+      },
+      "blocks": {
+        "point-1": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "A meal",
+            "text": "Leaves fresh traces."
+          }
+        },
+        "point-2": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Time passes",
+            "text": "Traces build up."
+          }
+        },
+        "point-3": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "You notice",
+            "text": "At close range."
+          }
+        },
+        "point-4": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Nothing at hand",
+            "text": "So nothing happens."
+          }
+        }
+      },
+      "block_order": [
+        "point-1",
+        "point-2",
+        "point-3",
+        "point-4"
+      ]
+    },
+    "sp08": {
+      "type": "gailc-sp-story",
+      "settings": {
+        "sp": "08",
+        "heading": "A twist, a few presses, done",
+        "surface": "card",
+        "eyebrow": "How it works",
+        "lead": "That is why the spray is small, quick and always closed until you need it.",
+        "body": "<p>Twist the dispenser into its open position. Aim toward your pet's mouth and press two to three times. Twist it closed again and put it back in your pocket.</p><p>There is no cap to lose and nothing to measure. The guide names three moments for it: after meals, when breath smells and before bedtime.</p>",
+        "layout": "flow",
+        "note": "Not intended to diagnose, treat, cure or prevent any disease. Ask your veterinarian about health concerns.",
+        "asset": "g-oral-how.webp",
+        "alt": "Guide showing the oral spray: step 1 twist, step 2 press",
+        "caption": "The two-step use guide.",
+        "ratio": "1 / 1",
+        "todo_kind": "CONFIRM",
+        "todo": "English ingredient list for the oral spray; supplier test of the breath effect"
+      },
+      "blocks": {
+        "point-1": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Twist",
+            "text": "Open the dispenser."
+          }
+        },
+        "point-2": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Press",
+            "text": "Two to three times toward the mouth."
+          }
+        },
+        "point-3": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Close",
+            "text": "Twist it shut for storage."
+          }
+        }
+      },
+      "block_order": [
+        "point-1",
+        "point-2",
+        "point-3"
+      ]
+    },
+    "sp09": {
+      "type": "gailc-sp-compare",
+      "settings": {
+        "sp": "09",
+        "heading": "Why other options fall short in the moment",
+        "surface": "soft",
+        "eyebrow": "How it compares",
+        "lead": "Each of these has its place. None is in your pocket at the right moment.",
+        "note": "Categories only, no brands. A spray is a quick step, not a replacement for brushing.",
+        "us": "Oral spray",
+        "col1": "Brush and paste",
+        "col2": "Water additive",
+        "col3": "Breath chews"
+      },
+      "blocks": {
+        "row-1": {
+          "type": "row",
+          "settings": {
+            "label": "Works away from home",
+            "us": "yes",
+            "c1": "no",
+            "c2": "no",
+            "c3": "yes"
+          }
+        },
+        "row-2": {
+          "type": "row",
+          "settings": {
+            "label": "Takes seconds",
+            "us": "yes",
+            "c1": "no",
+            "c2": "text",
+            "c2_note": "Works over time",
+            "c3": "yes"
+          }
+        },
+        "row-3": {
+          "type": "row",
+          "settings": {
+            "label": "No handling of the mouth",
+            "us": "text",
+            "us_note": "Aim and press",
+            "c1": "no",
+            "c2": "yes",
+            "c3": "yes"
+          }
+        },
+        "row-4": {
+          "type": "row",
+          "settings": {
+            "label": "Fits a pocket",
+            "us": "yes",
+            "us_note": "10 mL",
+            "c1": "no",
+            "c2": "no",
+            "c3": "text",
+            "c3_note": "Sometimes"
+          }
+        }
+      },
+      "block_order": [
+        "row-1",
+        "row-2",
+        "row-3",
+        "row-4"
+      ]
+    },
+    "sp10": {
+      "type": "gailc-sp-story",
+      "settings": {
+        "sp": "10",
+        "heading": "Why it is easy to keep using",
+        "surface": "page",
+        "eyebrow": "Why it works",
+        "lead": "A quick routine only works if it is always within reach.",
+        "layout": "points"
+      },
+      "blocks": {
+        "point-1": {
+          "type": "point",
+          "settings": {
+            "icon": "spray",
+            "title": "Twist and press",
+            "text": "Two steps, one hand."
+          }
+        },
+        "point-2": {
+          "type": "point",
+          "settings": {
+            "icon": "package",
+            "title": "Pocket size",
+            "text": "A 10 mL dispenser for a bag or coat."
+          }
+        },
+        "point-3": {
+          "type": "point",
+          "settings": {
+            "icon": "lock",
+            "title": "Closes for storage",
+            "text": "Twist it shut, no cap to lose."
+          }
+        },
+        "point-4": {
+          "type": "point",
+          "settings": {
+            "icon": "clock",
+            "title": "Three clear moments",
+            "text": "After meals, when breath smells, before bed."
+          }
+        },
+        "point-5": {
+          "type": "point",
+          "settings": {
+            "icon": "paw",
+            "title": "Dogs and cats",
+            "text": "One spray for both."
+          }
+        },
+        "point-6": {
+          "type": "point",
+          "settings": {
+            "icon": "smile",
+            "title": "Small dose",
+            "text": "Two to three presses per use."
+          }
+        }
+      },
+      "block_order": [
+        "point-1",
+        "point-2",
+        "point-3",
+        "point-4",
+        "point-5",
+        "point-6"
+      ]
+    },
+    "sp11": {
+      "type": "gailc-sp-ba",
+      "settings": {
+        "sp": "11",
+        "heading": "The same evening, two ways",
+        "surface": "card",
+        "eyebrow": "A week at home",
+        "lead": "A written picture of the routine, not a photo of a result.",
+        "before": "You notice breath after dinner and do nothing\nGuests lean in and you apologise\nYour pet settles next to you at bedtime and you turn away\nThe brush is upstairs",
+        "after": "Two presses after dinner\nA quick step before guests arrive\nA press before bed, then cuddles\nThe spray is already in your pocket",
+        "note": "A typical routine, described in words. Every pet is different.",
+        "todo_kind": "IMAGE NEEDED",
+        "todo": "real owner photos taken in the same place, if GAILC wants to show a result here"
+      }
+    },
+    "sp12": {
+      "type": "gailc-sp-proof",
+      "settings": {
+        "sp": "12",
+        "heading": "Proof you can check",
+        "surface": "soft",
+        "eyebrow": "What we can show you",
+        "lead": "We only show what is on file. Where proof is still missing, we say nothing rather than guess."
+      },
+      "blocks": {
+        "card-1": {
+          "type": "card",
+          "settings": {
+            "kind": "reviews",
+            "label": "written buyer reviews on file",
+            "text": "From GAILC's own store listings in China, translated into English.",
+            "figure": "10"
+          }
+        },
+        "card-2": {
+          "type": "card",
+          "settings": {
+            "kind": "fact",
+            "label": "twist-and-press dispenser",
+            "text": "Sized to carry.",
+            "figure": "10 mL",
+            "source": "Source: product pack"
+          }
+        },
+        "card-3": {
+          "type": "card",
+          "settings": {
+            "kind": "fact",
+            "label": "presses per use",
+            "text": "As shown in the GAILC oral-spray directions.",
+            "figure": "2–3",
+            "source": "Source: use guide"
+          }
+        },
+        "card-4": {
+          "type": "card",
+          "settings": {
+            "kind": "pending",
+            "label": "Proof still needed",
+            "text": "supplier or lab test of the breath effect"
+          }
+        }
+      },
+      "block_order": [
+        "card-1",
+        "card-2",
+        "card-3",
+        "card-4"
+      ]
+    },
+    "sp13": {
+      "type": "gailc-sp-story",
+      "settings": {
+        "sp": "13",
+        "heading": "Close moments, without turning away",
+        "surface": "dark",
+        "eyebrow": "The outcome",
+        "lead": "Imagine a quick press after dinner and nothing to think about for the rest of the evening.",
+        "body": "<p>Your pet jumps up next to you. Visitors lean in to say hello. You go to bed with your pet curled up nearby. None of it comes with a flinch, because the spray was in your pocket all along.</p>",
+        "layout": "promise",
+        "asset": "g-oral-ugc-5.webp",
+        "alt": "A buyer offers the oral spray to a white cat",
+        "ratio": "4 / 5",
+        "media_right": false,
+        "cta_label": "Add Pet Oral Care Spray"
+      },
+      "blocks": {
+        "point-1": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Always at hand",
+            "text": "In a pocket or a bag."
+          }
+        },
+        "point-2": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Seconds",
+            "text": "Twist, press, close."
+          }
+        },
+        "point-3": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Calmer evenings",
+            "text": "One less thing on your mind."
+          }
+        }
+      },
+      "block_order": [
+        "point-1",
+        "point-2",
+        "point-3"
+      ]
+    },
+    "sp14": {
+      "type": "gailc-sp-steps",
+      "settings": {
+        "sp": "14",
+        "heading": "How to use it",
+        "surface": "card",
+        "eyebrow": "How to use it",
+        "care": "<p>Use it after meals, when breath smells and before bedtime. It is a pet oral spray, not a water additive.</p><p>Not intended to diagnose, treat, cure or prevent any disease. Ask your veterinarian about health concerns.</p>",
+        "asset": "g-oral-when.webp",
+        "alt": "When to use it: after meals, when breath smells, before bedtime",
+        "caption": "When to use it, from the GAILC guide.",
+        "ratio": "auto",
+        "todo_kind": "CONFIRM",
+        "todo": "maximum uses per day and shelf life from the label"
+      },
+      "blocks": {
+        "step-1": {
+          "type": "step",
+          "settings": {
+            "title": "Twist the dispenser open",
+            "text": "Turn it into the open position."
+          }
+        },
+        "step-2": {
+          "type": "step",
+          "settings": {
+            "title": "Aim toward your pet's mouth",
+            "text": "Hold it close and steady."
+          }
+        },
+        "step-3": {
+          "type": "step",
+          "settings": {
+            "title": "Press two to three times",
+            "text": "As shown in the GAILC directions."
+          }
+        },
+        "step-4": {
+          "type": "step",
+          "settings": {
+            "title": "Twist it closed",
+            "text": "Store it closed, out of direct sunlight."
+          }
+        }
+      },
+      "block_order": [
+        "step-1",
+        "step-2",
+        "step-3",
+        "step-4"
+      ]
+    },
+    "sp15": {
+      "type": "gailc-sp-guarantee",
+      "settings": {
+        "sp": "15",
+        "surface": "soft",
+        "heading": "Try it at home. If it is not right, you get your money back.",
+        "days": 0,
+        "eyebrow": "Our promise",
+        "heading_pending": "If it is not right for your pet, write to us",
+        "body_pending": "<p>Every home and every pet is different, and some take a few days to settle into something new. If Pet Oral Care Spray is not right for your pet, email support@gailcpet.com with your order number. A person reads every message and will put it right. We would rather fix a problem than keep a sale.</p>",
+        "body": "<p>Every home and every pet is different, and some take a few days to settle into something new. If Pet Oral Care Spray is not right for your pet, email support@gailcpet.com with your order number. A person reads every message and will put it right. We would rather fix a problem than keep a sale.</p>",
+        "cta_label": "Add Pet Oral Care Spray"
+      }
+    },
+    "sp16": {
+      "type": "gailc-sp-offer",
+      "settings": {
+        "sp": "16",
+        "heading": "Keep one where you need it",
+        "surface": "page",
+        "eyebrow": "The offer",
+        "lead": "One 10 mL spray. One in the bag, one by the sofa, if you like.",
+        "body": "<p>The spray is small on purpose, so it can live where the moments happen: by the door, in the car or in your coat pocket. The price you see is the price you pay, with no made-up discount.</p>",
+        "packs": "One 10 mL twist-and-press oral spray.",
+        "urgency": "The next \"after dinner\" is tonight. Order today and the spray can be in your pocket the day it arrives.",
+        "urgency_todo": "US delivery time and daily dispatch cut-off",
+        "reassure": "Secure checkout. Questions go to support@gailcpet.com.",
+        "cta_label": "Add the spray",
+        "scarcity": "We do not run countdown timers or fake low-stock warnings. If an option is out of stock, this page says so and the button switches off. When stock is tracked and running low, the real number shows here, and nothing else.",
+        "scarcity_todo": "batch size or restock lead time, if supply is limited in practice",
+        "show_stock": true
+      }
+    },
+    "sp18": {
+      "type": "gailc-reviews",
+      "settings": {
+        "sp": "18",
+        "heading": "What owners say",
+        "mode": "product",
+        "per_product": 6,
+        "surface": "soft",
+        "btn_label": "Read reviews for every product",
+        "eyebrow": "Real buyers",
+        "text": "Real buyers, in their own words. Each review shows where it came from and when it was written. The source has no star ratings, so we show none."
+      }
+    },
+    "sp18p": {
+      "type": "gailc-ugc",
+      "settings": {
+        "eyebrow": "Buyer photos",
+        "heading": "From buyers' homes",
+        "photo_source": "Buyer photos from GAILC's Tmall store, China. Shown as posted; not paired with the reviews above.",
+        "quotes": 0
+      },
+      "blocks": {
+        "photo-1": {
+          "type": "photo",
+          "settings": {
+            "cut": "g-oral-ugc-2",
+            "alt": "A schnauzer on a sofa beside the boxed spray set"
+          }
+        },
+        "photo-2": {
+          "type": "photo",
+          "settings": {
+            "cut": "g-oral-ugc-3",
+            "alt": "A buyer holds the boxed spray set"
+          }
+        },
+        "photo-3": {
+          "type": "photo",
+          "settings": {
+            "cut": "g-oral-ugc-4",
+            "alt": "A cat beside the boxed set"
+          }
+        },
+        "photo-4": {
+          "type": "photo",
+          "settings": {
+            "cut": "g-oral-ugc-6",
+            "alt": "The boxed spray set with a plush toy"
+          }
+        },
+        "photo-5": {
+          "type": "photo",
+          "settings": {
+            "cut": "g-oral-ugc-7",
+            "alt": "The spray set open on a table"
+          }
+        },
+        "photo-6": {
+          "type": "photo",
+          "settings": {
+            "cut": "g-oral-ugc-8",
+            "alt": "A cat beside the spray set"
+          }
+        }
+      },
+      "block_order": [
+        "photo-1",
+        "photo-2",
+        "photo-3",
+        "photo-4",
+        "photo-5",
+        "photo-6"
+      ]
+    },
+    "sp19": {
+      "type": "gailc-faq",
+      "settings": {
+        "sp": "19",
+        "heading": "Questions, answered",
+        "schema": true,
+        "surface": "card",
+        "btn_label": "More help",
+        "eyebrow": "Good to know"
+      },
+      "blocks": {
+        "qa-1": {
+          "type": "qa",
+          "settings": {
+            "q": "How do I use it?",
+            "a": "<p>Twist the dispenser open, aim toward your pet's mouth, press two to three times, then twist it closed.</p>"
+          }
+        },
+        "qa-2": {
+          "type": "qa",
+          "settings": {
+            "q": "When should I use it?",
+            "a": "<p>The guide names three moments: after meals, when breath smells and before bedtime.</p>"
+          }
+        },
+        "qa-3": {
+          "type": "qa",
+          "settings": {
+            "q": "Is this the same as dental water?",
+            "a": "<p>No. This is a pet oral spray. Dental water is a separate product that you dilute in the drinking bowl.</p>"
+          }
+        },
+        "qa-4": {
+          "type": "qa",
+          "settings": {
+            "q": "Is it for dogs and cats?",
+            "a": "<p>Yes, it is made for both.</p>"
+          }
+        },
+        "qa-5": {
+          "type": "qa",
+          "settings": {
+            "q": "Will my pet mind the spray?",
+            "a": "<p>Some pets need a moment to get used to it. Hold it close, press gently and reward your pet afterwards.</p>"
+          }
+        },
+        "qa-6": {
+          "type": "qa",
+          "settings": {
+            "q": "Can I use it instead of brushing?",
+            "a": "<p>No. Brushing is still the most direct way to clean teeth. The spray is a quick step for the moments in between.</p>"
+          }
+        },
+        "qa-7": {
+          "type": "qa",
+          "settings": {
+            "q": "Where do the reviews come from?",
+            "a": "<p>They are real reviews from buyers on GAILC's own store listings in China, translated into English. Each one shows its source and date. The source has no star ratings, so we show none.</p>"
+          }
+        },
+        "qa-8": {
+          "type": "qa",
+          "settings": {
+            "q": "How do I get help with an order?",
+            "a": "<p>Email support@gailcpet.com with your order number. A person reads every message.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "qa-1",
+        "qa-2",
+        "qa-3",
+        "qa-4",
+        "qa-5",
+        "qa-6",
+        "qa-7",
+        "qa-8"
+      ]
+    },
+    "sp20": {
+      "type": "gailc-sp-service",
+      "settings": {
+        "sp": "20",
+        "heading": "A person answers your email",
+        "surface": "soft",
+        "eyebrow": "Help",
+        "lead": "Questions before you order and help after it go to the same inbox: support@gailcpet.com. A person reads every message, and pet owners get a straight answer."
+      },
+      "blocks": {
+        "card-1": {
+          "type": "card",
+          "settings": {
+            "icon": "mail",
+            "title": "Email us",
+            "text": "Write to support@gailcpet.com before or after you order.",
+            "todo": "reply time and support hours",
+            "link_label": "Write to support",
+            "email": "support@gailcpet.com"
+          }
+        },
+        "card-2": {
+          "type": "card",
+          "settings": {
+            "icon": "package-check",
+            "title": "Orders and delivery",
+            "text": "Shipping cost is shown at checkout before you pay.",
+            "todo": "US shipping zone, cost and delivery time",
+            "link_label": "Care and order help",
+            "to": "help"
+          }
+        },
+        "card-3": {
+          "type": "card",
+          "settings": {
+            "icon": "returns",
+            "title": "If it is not right",
+            "text": "Tell us your order number and what went wrong, and we will sort it out.",
+            "todo": "refund policy text",
+            "link_label": "Contact us",
+            "to": "contact"
+          }
+        }
+      },
+      "block_order": [
+        "card-1",
+        "card-2",
+        "card-3"
+      ]
+    },
+    "related": {
+      "type": "gailc-product-grid",
+      "settings": {
+        "eyebrow": "Goes well with",
+        "heading": "More from GAILC",
+        "collection_handle": "shop-all",
+        "limit": 4,
+        "cols": "4",
+        "chips": false,
+        "skip_current": true,
+        "surface": "page"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "sp06",
+    "sp07",
+    "sp08",
+    "sp09",
+    "sp10",
+    "sp11",
+    "sp12",
+    "sp13",
+    "sp14",
+    "sp15",
+    "sp16",
+    "sp18",
+    "sp18p",
+    "sp19",
+    "sp20",
+    "related"
+  ]
+}

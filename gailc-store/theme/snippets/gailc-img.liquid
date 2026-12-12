@@ -13,6 +13,10 @@
   <img src="{{ image | image_url: width: 1100 }}"
     srcset="{{ image | image_url: width: 480 }} 480w, {{ image | image_url: width: 750 }} 750w, {{ image | image_url: width: 1100 }} 1100w, {{ image | image_url: width: 1600 }} 1600w"
     sizes="{{ g_sizes }}" alt="{{ alt | default: image.alt | escape }}" width="{{ image.width }}" height="{{ image.height }}" loading="{{ g_load }}"{% if eager %} fetchpriority="high"{% endif %}{% if class %} class="{{ class }}"{% endif %}>
+{%- elsif asset != blank and asset contains '.webp' -%}
+  {%- comment -%} WebP theme assets cannot go through asset_img_url: serve the file as is, with its real size. {%- endcomment -%}
+  {%- assign g_name = asset | remove: '.webp' -%}
+  {%- render 'gailc-asset', name: g_name, alt: alt, class: class, eager: eager -%}
 {%- elsif asset != blank -%}
   <img src="{{ asset | asset_img_url: '1100x' }}"
     srcset="{{ asset | asset_img_url: '480x' }} 480w, {{ asset | asset_img_url: '750x' }} 750w, {{ asset | asset_img_url: '1100x' }} 1100w"

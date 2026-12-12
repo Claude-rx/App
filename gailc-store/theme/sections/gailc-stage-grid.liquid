@@ -1,0 +1,95 @@
+{%- comment -%}
+  Product stage cards for every product in a collection, with pet and need filters (client side, no reload).
+  Card media from products/catalog.json (gailc-catalog); titles and prices are live Shopify data.
+{%- endcomment -%}
+{%- assign s = section.settings -%}
+{%- liquid
+  assign pool = s.collection
+  if pool == blank
+    assign pool = collections['gailc-all']
+  endif
+  if pool == blank or pool.products_count == 0
+    assign pool = collections['shop-all']
+  endif
+  assign order = s.order | default: 'gailc-dog-odor-spray,gailc-refillable-pet-odor-sprayer,gailc-dog-dental-water,gailc-cat-dental-water,gailc-pet-dental-water,gailc-pet-toothpaste-and-brush-set,gailc-pet-oral-care-spray,gailc-pet-toothbrush,gailc-pet-ear-cleaner,gailc-waterless-bath-spray,gailc-dog-shampoo-and-conditioner,gailc-pocket-grooming-wipes,gailc-pet-finger-wipes,gailc-pet-bowl-cleaning-mousse,gailc-pet-odor-pump-spray,gailc-pet-odor-mist-sprayer,gailc-dog-pee-pads,gailc-mineral-clumping-cat-litter,gailc-folding-litter-box,gailc-cat-litter-companion,gailc-liquid-probiotic-for-pets,gailc-baked-chicken-dog-treats,gailc-baked-duck-dog-treats,gailc-baked-duck-and-sweet-potato-dog-treats' | split: ','
+-%}
+<section class="g-v3-section{% if s.surface == 'mist' %} g-v3-section--mist{% endif %}" aria-labelledby="sg-{{ section.id }}">
+  <div class="g-container">
+    <div class="g-head3">
+      {%- if s.eyebrow != blank -%}<p class="g-airy">{{ s.eyebrow | escape }}</p>{%- endif -%}
+      <h2 id="sg-{{ section.id }}">{{ s.heading | escape }}</h2>
+      {%- if s.text != blank -%}<p>{{ s.text | escape }}</p>{%- endif -%}
+    </div>
+    {%- if s.filters -%}
+      <ul class="g-chips3" role="group" aria-label="Filter products" data-g-stage-filter>
+        <li><button type="button" aria-pressed="true" data-k="all">All</button></li>
+        <li><button type="button" aria-pressed="false" data-k="pet:dog">Dogs</button></li>
+        <li><button type="button" aria-pressed="false" data-k="pet:cat">Cats</button></li>
+        <li><button type="button" aria-pressed="false" data-k="need:home">Home &amp; odor</button></li>
+        <li><button type="button" aria-pressed="false" data-k="need:oral">Oral care</button></li>
+        <li><button type="button" aria-pressed="false" data-k="need:grooming">Grooming</button></li>
+        <li><button type="button" aria-pressed="false" data-k="need:litter">Litter</button></li>
+        <li><button type="button" aria-pressed="false" data-k="need:treats">Treats &amp; wellness</button></li>
+      </ul>
+    {%- endif -%}
+    <div class="g-stage-grid" data-g-stage-grid>
+      {%- comment -%} catalog order first (lead product first), then anything else in the collection {%- endcomment -%}
+      {%- assign seen = ',' -%}{%- assign n = 0 -%}
+      {%- for h in order -%}
+        {%- for p in pool.products -%}
+          {%- if p.handle == h and n < s.limit -%}
+            {%- assign is_hero = false -%}
+            {%- if s.hero_first and n == 0 -%}{%- assign is_hero = true -%}{%- endif -%}
+            {%- render 'gailc-stage-card', product: p, hero: is_hero, eager: false, collection: pool -%}
+            {%- assign seen = seen | append: p.handle | append: ',' -%}{%- assign n = n | plus: 1 -%}
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endfor -%}
+      {%- for p in pool.products -%}
+        {%- capture key %},{{ p.handle }},{% endcapture -%}
+        {%- unless seen contains key or n >= s.limit -%}
+          {%- render 'gailc-stage-card', product: p, hero: false, eager: false, collection: pool -%}{%- assign n = n | plus: 1 -%}
+        {%- endunless -%}
+      {%- endfor -%}
+      {%- if n == 0 -%}<p>No products yet.</p>{%- endif -%}
+    </div>
+    <p class="g-sr" aria-live="polite" data-g-stage-count></p>
+    {%- if s.more_label != blank -%}<p class="g-center" style="margin-top:40px"><a class="g-bar" href="{% render 'gailc-links', to: 'all' %}">{{ s.more_label | escape }}</a></p>{%- endif -%}
+  </div>
+</section>
+<script>
+  (function () {
+    var bar = document.querySelector('#shopify-section-{{ section.id }} [data-g-stage-filter]');
+    if (!bar) return;
+    var cards = document.querySelectorAll('#shopify-section-{{ section.id }} .g-stage');
+    var live = document.querySelector('#shopify-section-{{ section.id }} [data-g-stage-count]');
+    bar.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      bar.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      var k = b.dataset.k.split(':'), n = 0;
+      cards.forEach(function (c) {
+        var on = k[0] === 'all' || (k[0] === 'pet' && (c.dataset.pet === k[1] || c.dataset.pet === 'both')) || (k[0] === 'need' && c.dataset.need === k[1]);
+        c.hidden = !on; if (on) n++;
+      });
+      live.textContent = n + ' products shown';
+    });
+  })();
+</script>
+{% schema %}
+{
+  "name": "GAILC stage grid",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow (wide caps)" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Every GAILC product" },
+    { "type": "textarea", "id": "text", "label": "Text" },
+    { "type": "collection", "id": "collection", "label": "Collection", "info": "Defaults to Shop all (gailc-all)" },
+    { "type": "textarea", "id": "order", "label": "Order (product handles, comma separated)", "info": "Leave empty for the catalog order in products/catalog.json" },
+    { "type": "range", "id": "limit", "label": "Products shown", "min": 2, "max": 50, "step": 1, "default": 24 },
+    { "type": "checkbox", "id": "filters", "label": "Show filters", "default": true },
+    { "type": "checkbox", "id": "hero_first", "label": "First product spans the row", "default": false },
+    { "type": "text", "id": "more_label", "label": "Button below the grid" },
+    { "type": "select", "id": "surface", "label": "Background", "default": "white", "options": [ { "value": "white", "label": "White" }, { "value": "mist", "label": "Mist" } ] }
+  ],
+  "presets": [ { "name": "GAILC stage grid" } ]
+}
+{% endschema %}

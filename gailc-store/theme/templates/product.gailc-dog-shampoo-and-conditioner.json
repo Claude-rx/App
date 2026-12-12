@@ -1,0 +1,708 @@
+{
+  "layout": "gailc",
+  "sections": {
+    "main": {
+      "type": "gailc-pdp",
+      "settings": {
+        "headline": "Bath day in two proper steps",
+        "cta_label": "Add to cart",
+        "pack_notes": true,
+        "show_details": false,
+        "guarantee_days": 0,
+        "gallery": "g-sh-cut\ng-sh-cut-shampoo\ng-sh-cut-conditioner",
+        "badge": "gailc-badge-skin",
+        "subhead": "A wash, then a conditioner. A matching pair in pump bottles for your dog's coat.",
+        "summary": "A quick wash with whatever is under the sink leaves the coat hard to brush and bath day feeling rushed. GAILC Dog Shampoo & Conditioner gives bath day two clear steps. Lather the shampoo and massage for 3 to 5 minutes, then rinse. Work the conditioner through the coat for 5 minutes, then rinse and dry.",
+        "benefits": "Two clear steps: wash, then condition\nPump bottles: 350 mL shampoo, 250 mL conditioner\nA matching pair, or either bottle on its own\nSeparate formulas for different coat types in the GAILC range",
+        "packs": "One 350 mL shampoo and one 250 mL conditioner. The photos show the long-coat pair.\n350 mL shampoo. The photos show the long-coat formula.\n250 mL conditioner. The photos show the long-coat formula.",
+        "safety": "Rinse thoroughly after each step. Keep it away from your dog's eyes."
+      },
+      "blocks": {
+        "assure-1": {
+          "type": "assure",
+          "settings": {
+            "icon": "lock",
+            "text": "Secure checkout"
+          }
+        },
+        "assure-2": {
+          "type": "assure",
+          "settings": {
+            "icon": "mail",
+            "text": "Questions? Email support@gailcpet.com"
+          }
+        },
+        "assure-3": {
+          "type": "assure",
+          "settings": {
+            "icon": "truck",
+            "text": "Shipping cost is shown at checkout before you pay",
+            "todo": "US shipping zone, cost and delivery time"
+          }
+        }
+      },
+      "block_order": [
+        "assure-1",
+        "assure-2",
+        "assure-3"
+      ]
+    },
+    "sp06": {
+      "type": "gailc-sp-story",
+      "settings": {
+        "sp": "06",
+        "heading": "Bath day, rushed",
+        "surface": "page",
+        "eyebrow": "The problem",
+        "lead": "Your dog is in the bath, the clock is running, and you grab whatever is closest.",
+        "body": "<p>A quick lather, a quick rinse, a towel, done. Then you pick up the brush and it catches in every second stroke.</p><p>The coat dries flat in some places and tangled in others. Next time you wonder whether the bath was worth the effort at all.</p>",
+        "layout": "points",
+        "asset": "g-sh-cut-shampoo.webp",
+        "alt": "The GAILC dog shampoo pump bottle",
+        "ratio": "4 / 5",
+        "media_right": true
+      },
+      "blocks": {
+        "point-1": {
+          "type": "point",
+          "settings": {
+            "icon": "timer",
+            "title": "Rushed washing",
+            "text": "A quick lather and out."
+          }
+        },
+        "point-2": {
+          "type": "point",
+          "settings": {
+            "icon": "scissors",
+            "title": "Hard to brush",
+            "text": "The brush catches."
+          }
+        },
+        "point-3": {
+          "type": "point",
+          "settings": {
+            "icon": "bath",
+            "title": "Bath day dread",
+            "text": "For both of you."
+          }
+        }
+      },
+      "block_order": [
+        "point-1",
+        "point-2",
+        "point-3"
+      ]
+    },
+    "sp07": {
+      "type": "gailc-sp-story",
+      "settings": {
+        "sp": "07",
+        "heading": "Why a quick wash is not enough",
+        "surface": "soft",
+        "eyebrow": "Why it happens",
+        "lead": "Washing and conditioning are two different jobs.",
+        "body": "<p>Shampoo lifts dirt from the coat, and it needs time to work and a thorough rinse to leave. Rushing either step leaves it half done.</p><p>Conditioner is the step most dogs never get. Without it, a freshly washed coat can be harder to brush, especially when it is long.</p>",
+        "layout": "flow"
+      },
+      "blocks": {
+        "point-1": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "A rushed lather",
+            "text": "Too little time on the coat."
+          }
+        },
+        "point-2": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "A quick rinse",
+            "text": "Product left behind."
+          }
+        },
+        "point-3": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "No conditioner",
+            "text": "The coat is harder to brush."
+          }
+        },
+        "point-4": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Bath day feels wasted",
+            "text": "So it waits."
+          }
+        }
+      },
+      "block_order": [
+        "point-1",
+        "point-2",
+        "point-3",
+        "point-4"
+      ]
+    },
+    "sp08": {
+      "type": "gailc-sp-story",
+      "settings": {
+        "sp": "08",
+        "heading": "Wash, rinse, condition, rinse",
+        "surface": "card",
+        "eyebrow": "How it works",
+        "lead": "That is why the range is a matching pair with clear timings.",
+        "body": "<p>Wet the coat with warm water, work the shampoo into a lather and massage for 3 to 5 minutes. Rinse thoroughly.</p><p>Then work the conditioner through the coat and massage for 5 minutes. Rinse and dry. Two steps, each with its own time, so neither gets rushed.</p>",
+        "layout": "flow",
+        "asset": "g-sh-cut.webp",
+        "alt": "The GAILC shampoo and conditioner pump bottles side by side",
+        "ratio": "1 / 1",
+        "todo_kind": "CONFIRM",
+        "todo": "which coat formula ships to the US. GAILC makes long-coat, short-to-medium and puppy or sensitive-skin formulas; English ingredient lists"
+      },
+      "blocks": {
+        "point-1": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Shampoo",
+            "text": "Lather and massage, 3 to 5 minutes."
+          }
+        },
+        "point-2": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Rinse",
+            "text": "Thoroughly, with warm water."
+          }
+        },
+        "point-3": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Condition",
+            "text": "Massage for 5 minutes, then rinse and dry."
+          }
+        }
+      },
+      "block_order": [
+        "point-1",
+        "point-2",
+        "point-3"
+      ]
+    },
+    "sp09": {
+      "type": "gailc-sp-compare",
+      "settings": {
+        "sp": "09",
+        "heading": "Why the usual options fall short",
+        "surface": "soft",
+        "eyebrow": "How it compares",
+        "lead": "Any shampoo washes. The routine around it is what makes bath day work.",
+        "note": "Categories only, no brands.",
+        "us": "The GAILC pair",
+        "col1": "Human shampoo",
+        "col2": "Shampoo alone",
+        "col3": "Water only"
+      },
+      "blocks": {
+        "row-1": {
+          "type": "row",
+          "settings": {
+            "label": "Made for dogs",
+            "us": "yes",
+            "c1": "no",
+            "c2": "yes",
+            "c3": "text",
+            "c3_note": "Not a cleaner"
+          }
+        },
+        "row-2": {
+          "type": "row",
+          "settings": {
+            "label": "A conditioner step",
+            "us": "yes",
+            "c1": "no",
+            "c2": "no",
+            "c3": "no"
+          }
+        },
+        "row-3": {
+          "type": "row",
+          "settings": {
+            "label": "Clear timings for each step",
+            "us": "yes",
+            "c1": "no",
+            "c2": "text",
+            "c2_note": "Varies",
+            "c3": "no"
+          }
+        },
+        "row-4": {
+          "type": "row",
+          "settings": {
+            "label": "Pump bottles",
+            "us": "yes",
+            "c1": "text",
+            "c1_note": "Varies",
+            "c2": "text",
+            "c2_note": "Varies",
+            "c3": "text",
+            "c3_note": "Not needed"
+          }
+        }
+      },
+      "block_order": [
+        "row-1",
+        "row-2",
+        "row-3",
+        "row-4"
+      ]
+    },
+    "sp10": {
+      "type": "gailc-sp-story",
+      "settings": {
+        "sp": "10",
+        "heading": "Why it makes bath day easier",
+        "surface": "page",
+        "eyebrow": "Why it works",
+        "lead": "A clear routine takes the guesswork out.",
+        "layout": "points"
+      },
+      "blocks": {
+        "point-1": {
+          "type": "point",
+          "settings": {
+            "icon": "bath",
+            "title": "Two steps",
+            "text": "Wash, then condition."
+          }
+        },
+        "point-2": {
+          "type": "point",
+          "settings": {
+            "icon": "timer",
+            "title": "Clear timings",
+            "text": "3 to 5 minutes, then 5 minutes."
+          }
+        },
+        "point-3": {
+          "type": "point",
+          "settings": {
+            "icon": "hand",
+            "title": "Pump bottles",
+            "text": "One hand stays on your dog."
+          }
+        },
+        "point-4": {
+          "type": "point",
+          "settings": {
+            "icon": "layers",
+            "title": "A coat-type range",
+            "text": "GAILC makes formulas for different coats."
+          }
+        },
+        "point-5": {
+          "type": "point",
+          "settings": {
+            "icon": "package",
+            "title": "Pair or single",
+            "text": "Buy both or one bottle."
+          }
+        },
+        "point-6": {
+          "type": "point",
+          "settings": {
+            "icon": "dog",
+            "title": "Made for dogs",
+            "text": "Not a borrowed human shampoo."
+          }
+        }
+      },
+      "block_order": [
+        "point-1",
+        "point-2",
+        "point-3",
+        "point-4",
+        "point-5",
+        "point-6"
+      ]
+    },
+    "sp11": {
+      "type": "gailc-sp-ba",
+      "settings": {
+        "sp": "11",
+        "heading": "The same bath day, two ways",
+        "surface": "card",
+        "eyebrow": "A week at home",
+        "lead": "A written picture of the routine, not a photo of a result.",
+        "before": "Whatever is under the sink\nA rushed lather\nNo conditioner\nA brush that catches",
+        "after": "A shampoo made for dogs\n3 to 5 minutes of lather\nA 5 minute conditioner step\nA routine you can repeat",
+        "note": "A typical routine, described in words. Every pet is different.",
+        "todo_kind": "IMAGE NEEDED",
+        "todo": "real owner photos taken in the same place, if GAILC wants to show a result here"
+      }
+    },
+    "sp12": {
+      "type": "gailc-sp-proof",
+      "settings": {
+        "sp": "12",
+        "heading": "Proof you can check",
+        "surface": "soft",
+        "eyebrow": "What we can show you",
+        "lead": "We only show what is on file. Where proof is still missing, we say nothing rather than guess."
+      },
+      "blocks": {
+        "card-1": {
+          "type": "card",
+          "settings": {
+            "kind": "fact",
+            "label": "shampoo pump bottle",
+            "text": "The photos show the long-coat formula.",
+            "figure": "350 mL",
+            "source": "Source: product pack"
+          }
+        },
+        "card-2": {
+          "type": "card",
+          "settings": {
+            "kind": "fact",
+            "label": "conditioner pump bottle",
+            "text": "The photos show the long-coat formula.",
+            "figure": "250 mL",
+            "source": "Source: product pack"
+          }
+        },
+        "card-3": {
+          "type": "card",
+          "settings": {
+            "kind": "fact",
+            "label": "shampoo massage time",
+            "text": "Then a 5 minute conditioner step.",
+            "figure": "3–5 min",
+            "source": "Source: bottle directions"
+          }
+        },
+        "card-4": {
+          "type": "card",
+          "settings": {
+            "kind": "pending",
+            "label": "Proof still needed",
+            "text": "one buyer review is counted on file but its text is not; add it word for word"
+          }
+        }
+      },
+      "block_order": [
+        "card-1",
+        "card-2",
+        "card-3",
+        "card-4"
+      ]
+    },
+    "sp13": {
+      "type": "gailc-sp-story",
+      "settings": {
+        "sp": "13",
+        "heading": "A bath day you do not dread",
+        "surface": "dark",
+        "eyebrow": "The outcome",
+        "lead": "Imagine bath day as a routine, not a race.",
+        "body": "<p>You know what to do and how long each step takes. The shampoo gets its few minutes, the conditioner gets its five, and the rinse is thorough. Afterwards the brush glides through instead of catching, and the next bath does not feel like a mountain.</p>",
+        "layout": "promise",
+        "asset": "g-sh-cut-conditioner.webp",
+        "alt": "The GAILC dog conditioner pump bottle",
+        "ratio": "4 / 5",
+        "media_right": false,
+        "cta_label": "Add Dog Shampoo & Conditioner"
+      },
+      "blocks": {
+        "point-1": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Clear",
+            "text": "Two steps, two timings."
+          }
+        },
+        "point-2": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Unrushed",
+            "text": "Each step gets its time."
+          }
+        },
+        "point-3": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Repeatable",
+            "text": "A routine you keep."
+          }
+        }
+      },
+      "block_order": [
+        "point-1",
+        "point-2",
+        "point-3"
+      ]
+    },
+    "sp14": {
+      "type": "gailc-sp-steps",
+      "settings": {
+        "sp": "14",
+        "heading": "How to use them",
+        "surface": "card",
+        "eyebrow": "How to use it",
+        "care": "<p>Keep both products away from your dog's eyes. If your dog has a skin concern, ask your veterinarian which products to use.</p>",
+        "ratio": "auto"
+      },
+      "blocks": {
+        "step-1": {
+          "type": "step",
+          "settings": {
+            "title": "Wet the coat",
+            "text": "With warm water."
+          }
+        },
+        "step-2": {
+          "type": "step",
+          "settings": {
+            "title": "Shampoo",
+            "text": "Work into a lather and massage for 3 to 5 minutes. Rinse thoroughly."
+          }
+        },
+        "step-3": {
+          "type": "step",
+          "settings": {
+            "title": "Condition",
+            "text": "Work through the coat and massage for 5 minutes."
+          }
+        },
+        "step-4": {
+          "type": "step",
+          "settings": {
+            "title": "Rinse and dry",
+            "text": "Rinse thoroughly, then towel or blow-dry on a low setting."
+          }
+        }
+      },
+      "block_order": [
+        "step-1",
+        "step-2",
+        "step-3",
+        "step-4"
+      ]
+    },
+    "sp15": {
+      "type": "gailc-sp-guarantee",
+      "settings": {
+        "sp": "15",
+        "surface": "soft",
+        "heading": "Try it at home. If it is not right, you get your money back.",
+        "days": 0,
+        "eyebrow": "Our promise",
+        "heading_pending": "If it is not right for your dog, write to us",
+        "body_pending": "<p>Every home and every pet is different, and some take a few days to settle into something new. If Dog Shampoo &amp; Conditioner is not right for your dog, email support@gailcpet.com with your order number. A person reads every message and will put it right. We would rather fix a problem than keep a sale.</p>",
+        "body": "<p>Every home and every pet is different, and some take a few days to settle into something new. If Dog Shampoo &amp; Conditioner is not right for your dog, email support@gailcpet.com with your order number. A person reads every message and will put it right. We would rather fix a problem than keep a sale.</p>",
+        "cta_label": "Add Dog Shampoo & Conditioner"
+      }
+    },
+    "sp16": {
+      "type": "gailc-sp-offer",
+      "settings": {
+        "sp": "16",
+        "heading": "Choose your bath-day kit",
+        "surface": "page",
+        "eyebrow": "The offer",
+        "lead": "The matching pair, or either bottle on its own.",
+        "body": "<p>The pair gives you both steps in one order. If you already have one, add the other on its own. The price you see is the price you pay, with no made-up discount.</p>",
+        "packs": "One 350 mL shampoo and one 250 mL conditioner. The photos show the long-coat pair.\n350 mL shampoo. The photos show the long-coat formula.\n250 mL conditioner. The photos show the long-coat formula.",
+        "urgency": "The next bath is probably closer than you think. Order today and the bottles can be by the tub the day they arrive.",
+        "urgency_todo": "US delivery time and daily dispatch cut-off",
+        "reassure": "Secure checkout. Questions go to support@gailcpet.com.",
+        "cta_label": "Choose your kit",
+        "scarcity": "We do not run countdown timers or fake low-stock warnings. If an option is out of stock, this page says so and the button switches off. When stock is tracked and running low, the real number shows here, and nothing else.",
+        "scarcity_todo": "batch size or restock lead time, if supply is limited in practice",
+        "show_stock": true
+      }
+    },
+    "sp18": {
+      "type": "gailc-reviews",
+      "settings": {
+        "sp": "18",
+        "heading": "What owners say",
+        "mode": "product",
+        "per_product": 6,
+        "surface": "soft",
+        "btn_label": "Read reviews for every product",
+        "eyebrow": "Real buyers",
+        "text": "One buyer review is counted on file. Its text appears here, with source and date, once it is copied in."
+      }
+    },
+    "sp19": {
+      "type": "gailc-faq",
+      "settings": {
+        "sp": "19",
+        "heading": "Questions, answered",
+        "schema": true,
+        "surface": "card",
+        "btn_label": "More help",
+        "eyebrow": "Good to know"
+      },
+      "blocks": {
+        "qa-1": {
+          "type": "qa",
+          "settings": {
+            "q": "Which coat type is this for?",
+            "a": "<p>GAILC makes separate formulas for long coats, short to medium coats, and puppies or dogs with sensitive skin. The long-coat bottles are pictured.</p>",
+            "todo": "US formula"
+          }
+        },
+        "qa-2": {
+          "type": "qa",
+          "settings": {
+            "q": "Do I need both?",
+            "a": "<p>Shampoo is the wash step. Conditioner follows it to care for the coat. The pair gives you both.</p>"
+          }
+        },
+        "qa-3": {
+          "type": "qa",
+          "settings": {
+            "q": "How long do I leave the shampoo on?",
+            "a": "<p>Massage the lather for 3 to 5 minutes, then rinse thoroughly.</p>"
+          }
+        },
+        "qa-4": {
+          "type": "qa",
+          "settings": {
+            "q": "How long do I leave the conditioner on?",
+            "a": "<p>Massage it through the coat for 5 minutes, then rinse and dry.</p>"
+          }
+        },
+        "qa-5": {
+          "type": "qa",
+          "settings": {
+            "q": "Is it for cats?",
+            "a": "<p>No. This range is made for dogs.</p>"
+          }
+        },
+        "qa-6": {
+          "type": "qa",
+          "settings": {
+            "q": "How big are the bottles?",
+            "a": "<p>The shampoo is 350 mL and the conditioner is 250 mL, both with pumps.</p>"
+          }
+        },
+        "qa-7": {
+          "type": "qa",
+          "settings": {
+            "q": "Where do the reviews come from?",
+            "a": "<p>They are real reviews from buyers on GAILC's own store listings in China, translated into English. Each one shows its source and date. The source has no star ratings, so we show none.</p>"
+          }
+        },
+        "qa-8": {
+          "type": "qa",
+          "settings": {
+            "q": "How do I get help with an order?",
+            "a": "<p>Email support@gailcpet.com with your order number. A person reads every message.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "qa-1",
+        "qa-2",
+        "qa-3",
+        "qa-4",
+        "qa-5",
+        "qa-6",
+        "qa-7",
+        "qa-8"
+      ]
+    },
+    "sp20": {
+      "type": "gailc-sp-service",
+      "settings": {
+        "sp": "20",
+        "heading": "A person answers your email",
+        "surface": "soft",
+        "eyebrow": "Help",
+        "lead": "Questions before you order and help after it go to the same inbox: support@gailcpet.com. A person reads every message, and dog owners get a straight answer."
+      },
+      "blocks": {
+        "card-1": {
+          "type": "card",
+          "settings": {
+            "icon": "mail",
+            "title": "Email us",
+            "text": "Write to support@gailcpet.com before or after you order.",
+            "todo": "reply time and support hours",
+            "link_label": "Write to support",
+            "email": "support@gailcpet.com"
+          }
+        },
+        "card-2": {
+          "type": "card",
+          "settings": {
+            "icon": "package-check",
+            "title": "Orders and delivery",
+            "text": "Shipping cost is shown at checkout before you pay.",
+            "todo": "US shipping zone, cost and delivery time",
+            "link_label": "Care and order help",
+            "to": "help"
+          }
+        },
+        "card-3": {
+          "type": "card",
+          "settings": {
+            "icon": "returns",
+            "title": "If it is not right",
+            "text": "Tell us your order number and what went wrong, and we will sort it out.",
+            "todo": "refund policy text",
+            "link_label": "Contact us",
+            "to": "contact"
+          }
+        }
+      },
+      "block_order": [
+        "card-1",
+        "card-2",
+        "card-3"
+      ]
+    },
+    "related": {
+      "type": "gailc-product-grid",
+      "settings": {
+        "eyebrow": "Goes well with",
+        "heading": "More from GAILC",
+        "collection_handle": "shop-all",
+        "limit": 4,
+        "cols": "4",
+        "chips": false,
+        "skip_current": true,
+        "surface": "page"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "sp06",
+    "sp07",
+    "sp08",
+    "sp09",
+    "sp10",
+    "sp11",
+    "sp12",
+    "sp13",
+    "sp14",
+    "sp15",
+    "sp16",
+    "sp18",
+    "sp19",
+    "sp20",
+    "related"
+  ]
+}

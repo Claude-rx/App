@@ -46,27 +46,74 @@
       <span aria-current="page">{{ product.title | escape }}</span>
     </nav>
     <div class="g-pdp__grid">
+      {%- liquid
+        assign g_shots = s.gallery | newline_to_br | replace: '<br />', ',' | split: ','
+        assign g_n = 0
+        for g_shot in g_shots
+          assign g_stem = g_shot | strip
+          if g_stem != blank
+            assign g_n = g_n | plus: 1
+          endif
+        endfor
+        assign g_total = images.size
+        if g_n > 0
+          assign g_total = g_n
+        endif
+      -%}
       <div class="g-pdp__gallery" data-g-sp="01">
-        <div class="g-gallery{% if images.size < 2 %} g-gallery--single{% endif %}">
+        <div class="g-gallery g-gallery--v3{% if g_total < 2 %} g-gallery--single{% endif %}">
           <div class="g-gallery__track" data-g-gallery-track tabindex="0" role="group" aria-label="Product photos">
-            {%- for media in images -%}
-              <figure class="g-gallery__slide" data-g-media-id="{{ media.id }}">
-                <img src="{{ media | image_url: width: 1100 }}"
-                  srcset="{{ media | image_url: width: 480 }} 480w, {{ media | image_url: width: 750 }} 750w, {{ media | image_url: width: 1100 }} 1100w, {{ media | image_url: width: 1500 }} 1500w"
-                  sizes="(min-width: 990px) 46vw, 100vw" alt="{{ media.alt | default: product.title | escape }}"
-                  width="1100" height="1100" {% if forloop.first %}loading="eager" fetchpriority="high"{% else %}loading="lazy"{% endif %}>
-              </figure>
-            {%- else -%}
-              <figure class="g-gallery__slide"><span class="g-center">{% render 'gailc-todo', kind: 'IMAGE NEEDED', text: 'product photo' %}</span></figure>
-            {%- endfor -%}
-          </div>
-          {%- if images.size > 1 -%}
-            <div class="g-gallery__thumbs" role="group" aria-label="Choose a photo">
-              {%- for media in images -%}
-                <button class="g-gallery__thumb" type="button" data-g-thumb="{{ media.id }}" aria-current="{% if forloop.first %}true{% else %}false{% endif %}" aria-label="Photo {{ forloop.index }} of {{ images.size }}">
-                  <img src="{{ media | image_url: width: 160 }}" alt="" width="80" height="80" loading="lazy">
-                </button>
+            {%- if g_n > 0 -%}
+              {%- assign g_i = 0 -%}
+              {%- for g_shot in g_shots -%}
+                {%- assign g_stem = g_shot | strip -%}
+                {%- if g_stem == blank -%}{%- continue -%}{%- endif -%}
+                {%- assign g_i = g_i | plus: 1 -%}
+                {%- assign g_alt = product.title | append: ', photo ' | append: g_i -%}
+                <figure class="g-gallery__slide{% if g_stem contains '-cut' %} g-gallery__slide--cut g-dots{% endif %}" data-g-media-id="a{{ g_i }}">
+                  {%- if g_i == 1 -%}
+                    {%- render 'gailc-asset', name: g_stem, alt: g_alt, eager: true -%}
+                  {%- else -%}
+                    {%- render 'gailc-asset', name: g_stem, alt: g_alt -%}
+                  {%- endif -%}
+                  {%- if g_stem contains '-ugc' -%}<span class="g-gallery__src">Buyer photo · Tmall, China</span>{%- endif -%}
+                </figure>
               {%- endfor -%}
+            {%- else -%}
+              {%- for media in images -%}
+                <figure class="g-gallery__slide" data-g-media-id="{{ media.id }}">
+                  <img src="{{ media | image_url: width: 1100 }}"
+                    srcset="{{ media | image_url: width: 480 }} 480w, {{ media | image_url: width: 750 }} 750w, {{ media | image_url: width: 1100 }} 1100w, {{ media | image_url: width: 1500 }} 1500w"
+                    sizes="(min-width: 990px) 46vw, 100vw" alt="{{ media.alt | default: product.title | escape }}"
+                    width="1100" height="1100" {% if forloop.first %}loading="eager" fetchpriority="high"{% else %}loading="lazy"{% endif %}>
+                </figure>
+              {%- else -%}
+                <figure class="g-gallery__slide"><span class="g-center">{% render 'gailc-todo', kind: 'IMAGE NEEDED', text: 'product photo' %}</span></figure>
+              {%- endfor -%}
+            {%- endif -%}
+          </div>
+          {%- if s.badge != blank and s.badge != 'none' -%}
+            <span class="g-gallery__badge">{%- render 'gailc-asset', name: s.badge, alt: '' -%}</span>
+          {%- endif -%}
+          {%- if g_total > 1 -%}
+            <div class="g-gallery__thumbs" role="group" aria-label="Choose a photo">
+              {%- if g_n > 0 -%}
+                {%- assign g_i = 0 -%}
+                {%- for g_shot in g_shots -%}
+                  {%- assign g_stem = g_shot | strip -%}
+                  {%- if g_stem == blank -%}{%- continue -%}{%- endif -%}
+                  {%- assign g_i = g_i | plus: 1 -%}
+                  <button class="g-gallery__thumb{% if g_stem contains '-cut' %} g-gallery__thumb--cut{% endif %}" type="button" data-g-thumb="a{{ g_i }}" aria-current="{% if g_i == 1 %}true{% else %}false{% endif %}" aria-label="Photo {{ g_i }} of {{ g_n }}">
+                    <img src="{{ g_stem | append: '.webp' | asset_url }}" alt="" width="80" height="80" loading="lazy">
+                  </button>
+                {%- endfor -%}
+              {%- else -%}
+                {%- for media in images -%}
+                  <button class="g-gallery__thumb" type="button" data-g-thumb="{{ media.id }}" aria-current="{% if forloop.first %}true{% else %}false{% endif %}" aria-label="Photo {{ forloop.index }} of {{ images.size }}">
+                    <img src="{{ media | image_url: width: 160 }}" alt="" width="80" height="80" loading="lazy">
+                  </button>
+                {%- endfor -%}
+              {%- endif -%}
             </div>
           {%- endif -%}
         </div>
@@ -233,6 +280,10 @@
   "tag": "div",
   "settings": [
     { "type": "header", "content": "02 Headline and 03 summary" },
+    { "type": "textarea", "id": "gallery", "label": "Gallery (theme image names)", "info": "One per line or comma separated, e.g. g-ddw-cut. Names with -cut sit on the studio plate; -ugc shows the buyer-photo source. Blank: the product photos." },
+    { "type": "select", "id": "badge", "label": "Probiotic System badge", "default": "none", "options": [
+      { "value": "none", "label": "None" }, { "value": "gailc-badge-environment", "label": "Environment" },
+      { "value": "gailc-badge-skin", "label": "Skin" }, { "value": "gailc-badge-stomach", "label": "Stomach" } ] },
     { "type": "text", "id": "headline", "label": "Headline", "info": "Blank: the product title." },
     { "type": "text", "id": "subhead", "label": "Sub-headline" },
     { "type": "textarea", "id": "summary", "label": "Summary", "info": "Blank: the product intro on file." },

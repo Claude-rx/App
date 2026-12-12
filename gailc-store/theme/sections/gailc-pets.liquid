@@ -1,0 +1,35 @@
+{%- comment -%} Shop by pet, with real buyer photos (source shown on each tile). Dog tile shows a dog, cat tile a cat. {%- endcomment -%}
+{%- assign s = section.settings -%}
+<section class="g-v3-section g-v3-section--tight" aria-labelledby="pets-{{ section.id }}">
+  <div class="g-container">
+    <div class="g-head3">
+      <p class="g-airy">{{ s.eyebrow | escape }}</p>
+      <h2 id="pets-{{ section.id }}">{{ s.heading | escape }}</h2>
+    </div>
+    <div class="g-pets">
+      {%- for b in section.blocks -%}
+        <a class="g-pet" href="{% render 'gailc-links', to: b.settings.to %}" {{ b.shopify_attributes }}>
+          {%- render 'gailc-asset', name: b.settings.cut, alt: b.settings.alt -%}
+          <span class="g-pet__src">{{ b.settings.source | escape }}</span>
+          <span class="g-pet__in">
+            <span class="g-pet__name">{{ b.settings.label | escape }}</span>
+            <span class="g-pet__note">{{ b.settings.note | escape }}</span>
+            <span class="g-bar">{{ b.settings.cta | escape }}</span>
+          </span>
+        </a>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "GAILC shop by pet",
+  "settings": [ { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Shop by pet" }, { "type": "text", "id": "heading", "label": "Heading" } ],
+  "blocks": [ { "type": "pet", "name": "Pet", "limit": 2, "settings": [
+    { "type": "text", "id": "label", "label": "Label" }, { "type": "text", "id": "note", "label": "Note" }, { "type": "text", "id": "cta", "label": "Button label" },
+    { "type": "select", "id": "to", "label": "Goes to", "default": "dogs", "options": [ { "value": "dogs", "label": "Dogs" }, { "value": "cats", "label": "Cats" } ] },
+    { "type": "text", "id": "cut", "label": "Photo (theme asset name)" }, { "type": "text", "id": "alt", "label": "Image description" },
+    { "type": "text", "id": "source", "label": "Photo source", "default": "Buyer photo · Tmall, China" } ] } ],
+  "presets": [ { "name": "GAILC shop by pet" } ]
+}
+{% endschema %}

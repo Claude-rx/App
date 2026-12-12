@@ -19,7 +19,7 @@
 -%}
 {%- if g_img != blank or s.asset != blank -%}
   <figure class="g-media g-sp__media">
-    <div class="g-media__frame" style="--g-media-ratio: {{ g_ratio }}">
+    <div class="g-media__frame{% if g_img == blank and s.asset contains '-cut' %} g-media__frame--cut g-dots{% endif %}" style="--g-media-ratio: {{ g_ratio }}">
       {%- render 'gailc-img', image: g_img, asset: s.asset, alt: s.alt, sizes: '(min-width: 990px) 46vw, 100vw' -%}
       {%- if s.dramatization -%}<span class="g-media__flag g-badge g-badge--ink">Dramatization</span>{%- endif -%}
     </div>

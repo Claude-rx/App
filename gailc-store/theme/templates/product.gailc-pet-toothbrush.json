@@ -1,0 +1,698 @@
+{
+  "layout": "gailc",
+  "sections": {
+    "main": {
+      "type": "gailc-pdp",
+      "settings": {
+        "headline": "A small brush head, so you can see what you are brushing",
+        "cta_label": "Add to cart",
+        "pack_notes": true,
+        "show_details": false,
+        "guarantee_days": 0,
+        "gallery": "g-tb-cut\ng-tb-replaceable",
+        "subhead": "A slim-handled pet toothbrush with a replaceable head, for dogs and cats.",
+        "summary": "A big brush fills a small mouth, hides the teeth and makes every session longer. The GAILC Pet Toothbrush has a small, shaped head on a slim handle, so you can see the teeth you are working on and keep sessions short. The head comes off, and the brush guide recommends a fresh one every month.",
+        "benefits": "A small, shaped head for small mouths\nA slim handle that keeps the teeth in view\nA replaceable head: the guide recommends a new one monthly\nFor dogs and cats",
+        "packs": "A slim handle with a removable brush head.",
+        "safety": "Introduce the brush briefly before your first session. Check that the head is secure."
+      },
+      "blocks": {
+        "assure-1": {
+          "type": "assure",
+          "settings": {
+            "icon": "lock",
+            "text": "Secure checkout"
+          }
+        },
+        "assure-2": {
+          "type": "assure",
+          "settings": {
+            "icon": "mail",
+            "text": "Questions? Email support@gailcpet.com"
+          }
+        },
+        "assure-3": {
+          "type": "assure",
+          "settings": {
+            "icon": "truck",
+            "text": "Shipping cost is shown at checkout before you pay",
+            "todo": "US shipping zone, cost and delivery time"
+          }
+        }
+      },
+      "block_order": [
+        "assure-1",
+        "assure-2",
+        "assure-3"
+      ]
+    },
+    "sp06": {
+      "type": "gailc-sp-story",
+      "settings": {
+        "sp": "06",
+        "heading": "The brush is too big for the mouth",
+        "surface": "page",
+        "eyebrow": "The problem",
+        "lead": "Many pet owners use a brush that suits a person, or a worn one they never replaced.",
+        "body": "<p>A big head fills your pet's mouth. You cannot see which teeth you have reached, so you scrub longer and your pet pulls away sooner.</p><p>A worn brush is no better. Splayed bristles poke instead of glide, and your pet remembers. Soon brushing is the thing your pet hides from.</p>",
+        "layout": "points",
+        "asset": "g-tb-replaceable.webp",
+        "alt": "The GAILC toothbrush with its replaceable tapered and flat heads",
+        "ratio": "4 / 5",
+        "media_right": true
+      },
+      "blocks": {
+        "point-1": {
+          "type": "point",
+          "settings": {
+            "icon": "ruler",
+            "title": "Head too big",
+            "text": "You cannot see the teeth."
+          }
+        },
+        "point-2": {
+          "type": "point",
+          "settings": {
+            "icon": "timer",
+            "title": "Sessions run long",
+            "text": "Your pet runs out of patience."
+          }
+        },
+        "point-3": {
+          "type": "point",
+          "settings": {
+            "icon": "refill",
+            "title": "Worn bristles",
+            "text": "Never replaced, never comfortable."
+          }
+        }
+      },
+      "block_order": [
+        "point-1",
+        "point-2",
+        "point-3"
+      ]
+    },
+    "sp07": {
+      "type": "gailc-sp-story",
+      "settings": {
+        "sp": "07",
+        "heading": "Why a big brush makes brushing harder",
+        "surface": "soft",
+        "eyebrow": "Why it happens",
+        "lead": "Brushing goes well when it is short and you can see what you are doing.",
+        "body": "<p>Small mouths leave little room. A large head blocks your view, so you repeat strokes and the session drags on.</p><p>Old bristles lose their shape and feel rough. The longer and less comfortable the session, the faster a pet learns to avoid it.</p>",
+        "layout": "flow"
+      },
+      "blocks": {
+        "point-1": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "A large head",
+            "text": "Blocks your view."
+          }
+        },
+        "point-2": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Repeated strokes",
+            "text": "The session drags."
+          }
+        },
+        "point-3": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Worn bristles",
+            "text": "Feel rough."
+          }
+        },
+        "point-4": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Avoidance",
+            "text": "The routine stops."
+          }
+        }
+      },
+      "block_order": [
+        "point-1",
+        "point-2",
+        "point-3",
+        "point-4"
+      ]
+    },
+    "sp08": {
+      "type": "gailc-sp-story",
+      "settings": {
+        "sp": "08",
+        "heading": "Small head, slim handle, fresh every month",
+        "surface": "card",
+        "eyebrow": "How it works",
+        "lead": "That is why this brush puts a small head on a slim handle and makes the head replaceable.",
+        "body": "<p>The shaped head reaches the outer teeth without filling the mouth, and the slim handle keeps the area in view. You see where you have been and finish sooner.</p><p>The head is designed to come off the handle. The brush guide recommends replacing it monthly, and sooner if the bristles look misshapen.</p>",
+        "layout": "flow",
+        "note": "Not intended to diagnose, treat, cure or prevent any disease. Ask your veterinarian about health concerns.",
+        "asset": "g-tb-cut.webp",
+        "alt": "The GAILC Pet Toothbrush, white, with a small head",
+        "ratio": "1 / 1",
+        "todo_kind": "CONFIRM",
+        "todo": "bristle material and diameter for the US batch, and where to buy replacement heads"
+      },
+      "blocks": {
+        "point-1": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "See",
+            "text": "A small head keeps teeth in view."
+          }
+        },
+        "point-2": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Brush",
+            "text": "Gentle strokes on the outer teeth."
+          }
+        },
+        "point-3": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Replace",
+            "text": "A fresh head every month."
+          }
+        }
+      },
+      "block_order": [
+        "point-1",
+        "point-2",
+        "point-3"
+      ]
+    },
+    "sp09": {
+      "type": "gailc-sp-compare",
+      "settings": {
+        "sp": "09",
+        "heading": "Why other brushes fall short",
+        "surface": "soft",
+        "eyebrow": "How it compares",
+        "lead": "The best brush is the one that keeps sessions short and comfortable.",
+        "note": "Categories only, no brands. A finger brush can help a nervous pet get used to touch first.",
+        "us": "GAILC Pet Toothbrush",
+        "col1": "A person's toothbrush",
+        "col2": "Finger brush",
+        "col3": "Old pet brush"
+      },
+      "blocks": {
+        "row-1": {
+          "type": "row",
+          "settings": {
+            "label": "Head sized for a pet",
+            "us": "yes",
+            "c1": "no",
+            "c2": "text",
+            "c2_note": "Varies",
+            "c3": "text",
+            "c3_note": "Varies"
+          }
+        },
+        "row-2": {
+          "type": "row",
+          "settings": {
+            "label": "Teeth stay in view",
+            "us": "yes",
+            "c1": "no",
+            "c2": "text",
+            "c2_note": "Your finger blocks the view",
+            "c3": "text",
+            "c3_note": "Varies"
+          }
+        },
+        "row-3": {
+          "type": "row",
+          "settings": {
+            "label": "Replaceable head",
+            "us": "yes",
+            "c1": "no",
+            "c2": "no",
+            "c3": "no"
+          }
+        },
+        "row-4": {
+          "type": "row",
+          "settings": {
+            "label": "Fresh bristles each month",
+            "us": "yes",
+            "us_note": "per the guide",
+            "c1": "no",
+            "c2": "no",
+            "c3": "no"
+          }
+        }
+      },
+      "block_order": [
+        "row-1",
+        "row-2",
+        "row-3",
+        "row-4"
+      ]
+    },
+    "sp10": {
+      "type": "gailc-sp-story",
+      "settings": {
+        "sp": "10",
+        "heading": "Why it works in real homes",
+        "surface": "page",
+        "eyebrow": "Why it works",
+        "lead": "Small design choices make brushing quicker for you and calmer for your pet.",
+        "layout": "points"
+      },
+      "blocks": {
+        "point-1": {
+          "type": "point",
+          "settings": {
+            "icon": "ruler",
+            "title": "Small, shaped head",
+            "text": "Fits small mouths."
+          }
+        },
+        "point-2": {
+          "type": "point",
+          "settings": {
+            "icon": "eye",
+            "title": "Slim handle",
+            "text": "Keeps the teeth in view."
+          }
+        },
+        "point-3": {
+          "type": "point",
+          "settings": {
+            "icon": "refill",
+            "title": "Replaceable head",
+            "text": "Swap it monthly."
+          }
+        },
+        "point-4": {
+          "type": "point",
+          "settings": {
+            "icon": "timer",
+            "title": "Shorter sessions",
+            "text": "You see where you have been."
+          }
+        },
+        "point-5": {
+          "type": "point",
+          "settings": {
+            "icon": "paw",
+            "title": "Dogs and cats",
+            "text": "One brush for both."
+          }
+        },
+        "point-6": {
+          "type": "point",
+          "settings": {
+            "icon": "hand",
+            "title": "Gentle strokes",
+            "text": "No scrubbing needed."
+          }
+        }
+      },
+      "block_order": [
+        "point-1",
+        "point-2",
+        "point-3",
+        "point-4",
+        "point-5",
+        "point-6"
+      ]
+    },
+    "sp11": {
+      "type": "gailc-sp-ba",
+      "settings": {
+        "sp": "11",
+        "heading": "The same week, two ways",
+        "surface": "card",
+        "eyebrow": "A week at home",
+        "lead": "A written picture of the routine, not a photo of a result.",
+        "before": "A big brush and a struggle\nYou cannot see which teeth you reached\nSplayed bristles from months ago\nYour pet hides when the brush appears",
+        "after": "A small head that fits\nTeeth in view, session done sooner\nA fresh head this month\nBrushing becomes routine",
+        "note": "A typical routine, described in words. Every pet is different.",
+        "todo_kind": "IMAGE NEEDED",
+        "todo": "real owner photos taken in the same place, if GAILC wants to show a result here"
+      }
+    },
+    "sp12": {
+      "type": "gailc-sp-proof",
+      "settings": {
+        "sp": "12",
+        "heading": "Proof you can check",
+        "surface": "soft",
+        "eyebrow": "What we can show you",
+        "lead": "We only show what is on file. Where proof is still missing, we say nothing rather than guess."
+      },
+      "blocks": {
+        "card-1": {
+          "type": "card",
+          "settings": {
+            "kind": "fact",
+            "label": "removable brush head",
+            "text": "Designed to come off the handle.",
+            "figure": "1",
+            "source": "Source: brush guide"
+          }
+        },
+        "card-2": {
+          "type": "card",
+          "settings": {
+            "kind": "fact",
+            "label": "head replacement",
+            "text": "The brush guide recommends a new head every month.",
+            "figure": "Monthly",
+            "source": "Source: brush guide"
+          }
+        },
+        "card-3": {
+          "type": "card",
+          "settings": {
+            "kind": "pending",
+            "label": "Proof still needed",
+            "text": "bristle specification from the supplier"
+          }
+        }
+      },
+      "block_order": [
+        "card-1",
+        "card-2",
+        "card-3"
+      ]
+    },
+    "sp13": {
+      "type": "gailc-sp-story",
+      "settings": {
+        "sp": "13",
+        "heading": "Brushing that is over before your pet minds",
+        "surface": "dark",
+        "eyebrow": "The outcome",
+        "lead": "Imagine a session short enough that your pet barely notices it.",
+        "body": "<p>You can see the teeth, the strokes are gentle and the brush is fresh. A few seconds per side, a word of praise, and you are done. Repeat it often enough and brushing stops being an event.</p>",
+        "layout": "promise",
+        "asset": "g-tb-replaceable.webp",
+        "alt": "Close-up of the replaceable brush heads",
+        "ratio": "4 / 5",
+        "media_right": false,
+        "cta_label": "Add Pet Toothbrush"
+      },
+      "blocks": {
+        "point-1": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Quicker",
+            "text": "A small head shows you where you are."
+          }
+        },
+        "point-2": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Gentler",
+            "text": "Fresh bristles each month."
+          }
+        },
+        "point-3": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Calmer",
+            "text": "Short sessions your pet accepts."
+          }
+        }
+      },
+      "block_order": [
+        "point-1",
+        "point-2",
+        "point-3"
+      ]
+    },
+    "sp14": {
+      "type": "gailc-sp-steps",
+      "settings": {
+        "sp": "14",
+        "heading": "How to use it",
+        "surface": "card",
+        "eyebrow": "How to use it",
+        "care": "<p>Use it with a toothpaste made for pets. Check the bristles sooner than monthly if they look misshapen.</p><p>Not intended to diagnose, treat, cure or prevent any disease. Ask your veterinarian about health concerns.</p>",
+        "ratio": "auto",
+        "todo_kind": "CONFIRM",
+        "todo": "matching replacement head type"
+      },
+      "blocks": {
+        "step-1": {
+          "type": "step",
+          "settings": {
+            "title": "Check the head is secure",
+            "text": "Click it onto the handle before use."
+          }
+        },
+        "step-2": {
+          "type": "step",
+          "settings": {
+            "title": "Introduce the brush",
+            "text": "Let your pet see and sniff it first."
+          }
+        },
+        "step-3": {
+          "type": "step",
+          "settings": {
+            "title": "Brush the outer teeth gently",
+            "text": "Short strokes on accessible surfaces."
+          }
+        },
+        "step-4": {
+          "type": "step",
+          "settings": {
+            "title": "Rinse and store",
+            "text": "Let it dry; replace the head monthly."
+          }
+        }
+      },
+      "block_order": [
+        "step-1",
+        "step-2",
+        "step-3",
+        "step-4"
+      ]
+    },
+    "sp15": {
+      "type": "gailc-sp-guarantee",
+      "settings": {
+        "sp": "15",
+        "surface": "soft",
+        "heading": "Try it at home. If it is not right, you get your money back.",
+        "days": 0,
+        "eyebrow": "Our promise",
+        "heading_pending": "If it is not right for your pet, write to us",
+        "body_pending": "<p>Every home and every pet is different, and some take a few days to settle into something new. If Pet Toothbrush is not right for your pet, email support@gailcpet.com with your order number. A person reads every message and will put it right. We would rather fix a problem than keep a sale.</p>",
+        "body": "<p>Every home and every pet is different, and some take a few days to settle into something new. If Pet Toothbrush is not right for your pet, email support@gailcpet.com with your order number. A person reads every message and will put it right. We would rather fix a problem than keep a sale.</p>",
+        "cta_label": "Add Pet Toothbrush"
+      }
+    },
+    "sp16": {
+      "type": "gailc-sp-offer",
+      "settings": {
+        "sp": "16",
+        "heading": "One brush, made to last",
+        "surface": "page",
+        "eyebrow": "The offer",
+        "lead": "A slim handle you keep, with a head you refresh.",
+        "body": "<p>Pair it with GAILC Pet Toothpaste for a complete routine. The handle stays; the head is the part you replace. The price you see is the price you pay, with no made-up discount.</p>",
+        "packs": "A slim handle with a removable brush head.",
+        "urgency": "Habits start small. Order today and your first short session can happen the day it arrives.",
+        "urgency_todo": "US delivery time and daily dispatch cut-off",
+        "reassure": "Secure checkout. Questions go to support@gailcpet.com.",
+        "cta_label": "Add the toothbrush",
+        "scarcity": "We do not run countdown timers or fake low-stock warnings. If an option is out of stock, this page says so and the button switches off. When stock is tracked and running low, the real number shows here, and nothing else.",
+        "scarcity_todo": "batch size or restock lead time, if supply is limited in practice",
+        "show_stock": true
+      }
+    },
+    "sp18": {
+      "type": "gailc-reviews",
+      "settings": {
+        "sp": "18",
+        "heading": "What owners say",
+        "mode": "product",
+        "per_product": 6,
+        "surface": "soft",
+        "btn_label": "Read reviews for every product",
+        "eyebrow": "Real buyers",
+        "text": "No buyer reviews for this brush are on file yet. When real reviews arrive, they will appear here with their source and date."
+      }
+    },
+    "sp19": {
+      "type": "gailc-faq",
+      "settings": {
+        "sp": "19",
+        "heading": "Questions, answered",
+        "schema": true,
+        "surface": "card",
+        "btn_label": "More help",
+        "eyebrow": "Good to know"
+      },
+      "blocks": {
+        "qa-1": {
+          "type": "qa",
+          "settings": {
+            "q": "What does replaceable mean?",
+            "a": "<p>The head is designed to come off the handle. Confirm the matching head type before buying replacements.</p>"
+          }
+        },
+        "qa-2": {
+          "type": "qa",
+          "settings": {
+            "q": "How often should I replace the head?",
+            "a": "<p>The brush guide recommends monthly, and sooner if the bristles look misshapen.</p>"
+          }
+        },
+        "qa-3": {
+          "type": "qa",
+          "settings": {
+            "q": "Is it for dogs and cats?",
+            "a": "<p>Yes. The small head is sized for small mouths.</p>"
+          }
+        },
+        "qa-4": {
+          "type": "qa",
+          "settings": {
+            "q": "Which toothpaste should I use?",
+            "a": "<p>Use a toothpaste made for pets, such as GAILC Pet Toothpaste. Never use human toothpaste.</p>"
+          }
+        },
+        "qa-5": {
+          "type": "qa",
+          "settings": {
+            "q": "My pet hates brushing. Where do I start?",
+            "a": "<p>Let your pet sniff the brush, then try a few seconds on the outer teeth and stop with praise. Build up slowly.</p>"
+          }
+        },
+        "qa-6": {
+          "type": "qa",
+          "settings": {
+            "q": "How do I clean it?",
+            "a": "<p>Rinse it after use and let it air dry.</p>"
+          }
+        },
+        "qa-7": {
+          "type": "qa",
+          "settings": {
+            "q": "Where do the reviews come from?",
+            "a": "<p>They are real reviews from buyers on GAILC's own store listings in China, translated into English. Each one shows its source and date. The source has no star ratings, so we show none.</p>"
+          }
+        },
+        "qa-8": {
+          "type": "qa",
+          "settings": {
+            "q": "How do I get help with an order?",
+            "a": "<p>Email support@gailcpet.com with your order number. A person reads every message.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "qa-1",
+        "qa-2",
+        "qa-3",
+        "qa-4",
+        "qa-5",
+        "qa-6",
+        "qa-7",
+        "qa-8"
+      ]
+    },
+    "sp20": {
+      "type": "gailc-sp-service",
+      "settings": {
+        "sp": "20",
+        "heading": "A person answers your email",
+        "surface": "soft",
+        "eyebrow": "Help",
+        "lead": "Questions before you order and help after it go to the same inbox: support@gailcpet.com. A person reads every message, and pet owners get a straight answer."
+      },
+      "blocks": {
+        "card-1": {
+          "type": "card",
+          "settings": {
+            "icon": "mail",
+            "title": "Email us",
+            "text": "Write to support@gailcpet.com before or after you order.",
+            "todo": "reply time and support hours",
+            "link_label": "Write to support",
+            "email": "support@gailcpet.com"
+          }
+        },
+        "card-2": {
+          "type": "card",
+          "settings": {
+            "icon": "package-check",
+            "title": "Orders and delivery",
+            "text": "Shipping cost is shown at checkout before you pay.",
+            "todo": "US shipping zone, cost and delivery time",
+            "link_label": "Care and order help",
+            "to": "help"
+          }
+        },
+        "card-3": {
+          "type": "card",
+          "settings": {
+            "icon": "returns",
+            "title": "If it is not right",
+            "text": "Tell us your order number and what went wrong, and we will sort it out.",
+            "todo": "refund policy text",
+            "link_label": "Contact us",
+            "to": "contact"
+          }
+        }
+      },
+      "block_order": [
+        "card-1",
+        "card-2",
+        "card-3"
+      ]
+    },
+    "related": {
+      "type": "gailc-product-grid",
+      "settings": {
+        "eyebrow": "Goes well with",
+        "heading": "More from GAILC",
+        "collection_handle": "shop-all",
+        "limit": 4,
+        "cols": "4",
+        "chips": false,
+        "skip_current": true,
+        "surface": "page"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "sp06",
+    "sp07",
+    "sp08",
+    "sp09",
+    "sp10",
+    "sp11",
+    "sp12",
+    "sp13",
+    "sp14",
+    "sp15",
+    "sp16",
+    "sp18",
+    "sp19",
+    "sp20",
+    "related"
+  ]
+}

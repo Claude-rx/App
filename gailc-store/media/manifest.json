@@ -509,6 +509,16 @@
   "source": "LIB:GAILC_Library_by_Pet/1_CAT/Cat-Litter_Probiotic/1_1688/English_Images/A_gallery_002.jpg",
   "use": "texture"
  },
+ "g-mist-cut.png": {
+  "op": "cut",
+  "product": "mist",
+  "size": [
+   294,
+   259
+  ],
+  "source": "SHOP:gailc-pet-odor-mist-sprayer__1.jpg",
+  "use": "cut"
+ },
  "g-mou-botanicals.jpg": {
   "op": "box",
   "product": "mou",
@@ -1158,6 +1168,16 @@
   ],
   "source": "LIB:GAILC_Library_by_Pet 3/3_CAT_and_DOG/Dental-Water_Cat-and-Dog/3_Reviews (108 photos)/Tmall-972137175878_review_053.jpg",
   "use": "ugc"
+ },
+ "g-ps-cut-hd.png": {
+  "op": "cut",
+  "product": "ps",
+  "size": [
+   220,
+   901
+  ],
+  "source": "LIB:GAILC_Library_by_Pet 2/3_CAT_and_DOG/Odor-Eliminator-Spray_Probiotic-BioEnzyme/1_1688/Odor-Spray-C_830836602233/English_Images/A_gallery_002.jpg",
+  "use": "cut-hd"
  },
  "g-ps-cut.png": {
   "op": "cut",

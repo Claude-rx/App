@@ -1,0 +1,777 @@
+{
+  "layout": "gailc",
+  "sections": {
+    "main": {
+      "type": "gailc-pdp",
+      "settings": {
+        "headline": "Ear care, one sealed vial at a time",
+        "cta_label": "Add to cart",
+        "pack_notes": true,
+        "show_details": false,
+        "guarantee_days": 0,
+        "gallery": "g-ear-plate\ng-ear-plate-grid\ng-ear-how\ng-ear-ugc-2\ng-ear-ugc-5\ng-ear-ugc-4",
+        "badge": "gailc-badge-skin",
+        "subhead": "Individually portioned ear-care applicators. Ten 3 mL vials for cats, ten 5 mL vials for dogs.",
+        "summary": "Ear care often gets put off because the bottle is messy and the routine feels like a struggle. GAILC Pet Ear Cleaner comes in sealed single vials. Apply 2 to 5 drops to the ear, gently massage the base for 10 to 20 seconds, let your pet shake, then wipe the visible outer ear. Cats and dogs get their own vial size.",
+        "benefits": "One sealed vial per session: open, use, done\nSeparate packs: 3 mL vials for cats, 5 mL vials for dogs\nA simple routine: drops, massage, shake, wipe\nBuyers describe a very mild scent",
+        "packs": "Ten 3 mL ear-care vials for cats.\nTen 5 mL ear-care vials for dogs.",
+        "safety": "Choose the pack for your pet. The vial size is its capacity, not a single dose: follow the drops on the pack."
+      },
+      "blocks": {
+        "assure-1": {
+          "type": "assure",
+          "settings": {
+            "icon": "lock",
+            "text": "Secure checkout"
+          }
+        },
+        "assure-2": {
+          "type": "assure",
+          "settings": {
+            "icon": "mail",
+            "text": "Questions? Email support@gailcpet.com"
+          }
+        },
+        "assure-3": {
+          "type": "assure",
+          "settings": {
+            "icon": "truck",
+            "text": "Shipping cost is shown at checkout before you pay",
+            "todo": "US shipping zone, cost and delivery time"
+          }
+        }
+      },
+      "block_order": [
+        "assure-1",
+        "assure-2",
+        "assure-3"
+      ]
+    },
+    "sp06": {
+      "type": "gailc-sp-story",
+      "settings": {
+        "sp": "06",
+        "heading": "The ears you keep meaning to clean",
+        "surface": "page",
+        "eyebrow": "The problem",
+        "lead": "Floppy ears, fluffy ears, ears that fold over. They hide dirt, and you notice it when your pet scratches or shakes.",
+        "body": "<p>Then comes the routine. A big bottle, a damp cotton ball, a pet that wriggles away, and drops that end up on the floor instead of in the ear.</p><p>It is easy to put it off for another week. One buyer summed it up: their cat's ears \"easily hide dirt\". The longer it waits, the bigger the job feels.</p>",
+        "layout": "points",
+        "asset": "g-ear-ugc-1.webp",
+        "alt": "A Yorkshire terrier on a sofa beside a box of GAILC ear-care vials",
+        "ratio": "4 / 5",
+        "media_right": true
+      },
+      "blocks": {
+        "point-1": {
+          "type": "point",
+          "settings": {
+            "icon": "eye",
+            "title": "Dirt hides in folds",
+            "text": "You see it when they shake."
+          }
+        },
+        "point-2": {
+          "type": "point",
+          "settings": {
+            "icon": "droplet",
+            "title": "Messy bottles",
+            "text": "Drops end up everywhere."
+          }
+        },
+        "point-3": {
+          "type": "point",
+          "settings": {
+            "icon": "clock",
+            "title": "Put off again",
+            "text": "Because it feels like a struggle."
+          }
+        }
+      },
+      "block_order": [
+        "point-1",
+        "point-2",
+        "point-3"
+      ]
+    },
+    "sp07": {
+      "type": "gailc-sp-story",
+      "settings": {
+        "sp": "07",
+        "heading": "Why ear care gets skipped",
+        "surface": "soft",
+        "eyebrow": "Why it happens",
+        "lead": "The problem is rarely the ears. It is the routine.",
+        "body": "<p>A shared bottle is hard to aim and easy to over-pour. It sits in the cupboard half used, and you are never sure it is still fresh.</p><p>When the routine is fiddly, both of you start to dread it. Your pet learns to slip away, and the gaps between sessions grow.</p>",
+        "layout": "flow"
+      },
+      "blocks": {
+        "point-1": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "A big bottle",
+            "text": "Hard to aim, easy to spill."
+          }
+        },
+        "point-2": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "A wriggling pet",
+            "text": "The session drags on."
+          }
+        },
+        "point-3": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Both of you dread it",
+            "text": "So it gets skipped."
+          }
+        },
+        "point-4": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Dirt builds up",
+            "text": "And the next session is harder."
+          }
+        }
+      },
+      "block_order": [
+        "point-1",
+        "point-2",
+        "point-3",
+        "point-4"
+      ]
+    },
+    "sp08": {
+      "type": "gailc-sp-story",
+      "settings": {
+        "sp": "08",
+        "heading": "A sealed vial for every session",
+        "surface": "card",
+        "eyebrow": "How it works",
+        "lead": "That is why each session gets its own applicator, opened fresh.",
+        "body": "<p>Twist open one vial and apply 2 to 5 drops to the ear, as the pack directs. Gently massage the base of the ear for 10 to 20 seconds, then let your pet shake.</p><p>Finish by wiping the visible outer ear with a clean cotton ball. Nothing goes into the ear canal, and there is no bottle to store afterwards.</p>",
+        "layout": "flow",
+        "note": "Not intended to diagnose, treat, cure or prevent any disease. Ask your veterinarian about health concerns.",
+        "asset": "g-ear-how.webp",
+        "alt": "GAILC ear-care guide: apply drops, massage the base of the ear, let your pet shake and wipe",
+        "ratio": "1 / 1",
+        "todo_kind": "CONFIRM",
+        "todo": "English ingredient list for the US cat and dog formulas; the supplier card lists tea tree oil among five botanicals. Confirm the cat formula before selling it for cats"
+      },
+      "blocks": {
+        "point-1": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Drops",
+            "text": "2 to 5 drops from one vial."
+          }
+        },
+        "point-2": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Massage",
+            "text": "The base of the ear, 10 to 20 seconds."
+          }
+        },
+        "point-3": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Shake and wipe",
+            "text": "A clean cotton ball on the outer ear."
+          }
+        }
+      },
+      "block_order": [
+        "point-1",
+        "point-2",
+        "point-3"
+      ]
+    },
+    "sp09": {
+      "type": "gailc-sp-compare",
+      "settings": {
+        "sp": "09",
+        "heading": "Why the usual options fall short",
+        "surface": "soft",
+        "eyebrow": "How it compares",
+        "lead": "Every option can work. The question is whether you will keep doing it.",
+        "note": "Categories only, no brands. Never insert tools into the ear canal.",
+        "us": "Single vials",
+        "col1": "Big bottles",
+        "col2": "Wipes only",
+        "col3": "Cotton buds"
+      },
+      "blocks": {
+        "row-1": {
+          "type": "row",
+          "settings": {
+            "label": "Opened fresh each time",
+            "us": "yes",
+            "c1": "no",
+            "c2": "yes",
+            "c3": "text",
+            "c3_note": "Not a cleaner"
+          }
+        },
+        "row-2": {
+          "type": "row",
+          "settings": {
+            "label": "Sized for cats or dogs",
+            "us": "yes",
+            "c1": "text",
+            "c1_note": "Varies",
+            "c2": "text",
+            "c2_note": "Varies",
+            "c3": "no"
+          }
+        },
+        "row-3": {
+          "type": "row",
+          "settings": {
+            "label": "Nothing inserted in the ear",
+            "us": "yes",
+            "c1": "yes",
+            "c2": "yes",
+            "c3": "no"
+          }
+        },
+        "row-4": {
+          "type": "row",
+          "settings": {
+            "label": "Easy to take travelling",
+            "us": "yes",
+            "c1": "no",
+            "c2": "yes",
+            "c3": "yes"
+          }
+        }
+      },
+      "block_order": [
+        "row-1",
+        "row-2",
+        "row-3",
+        "row-4"
+      ]
+    },
+    "sp10": {
+      "type": "gailc-sp-story",
+      "settings": {
+        "sp": "10",
+        "heading": "Why owners keep using it",
+        "surface": "page",
+        "eyebrow": "Why it works",
+        "lead": "A routine that takes a minute is one you can keep.",
+        "layout": "points"
+      },
+      "blocks": {
+        "point-1": {
+          "type": "point",
+          "settings": {
+            "icon": "package",
+            "title": "Sealed single vials",
+            "text": "One per session, opened fresh."
+          }
+        },
+        "point-2": {
+          "type": "point",
+          "settings": {
+            "icon": "paw",
+            "title": "Cat or dog size",
+            "text": "3 mL vials for cats, 5 mL for dogs."
+          }
+        },
+        "point-3": {
+          "type": "point",
+          "settings": {
+            "icon": "timer",
+            "title": "About a minute",
+            "text": "Drops, massage, shake, wipe."
+          }
+        },
+        "point-4": {
+          "type": "point",
+          "settings": {
+            "icon": "smile",
+            "title": "Calm sessions",
+            "text": "One buyer says their dog does not resist the drops."
+          }
+        },
+        "point-5": {
+          "type": "point",
+          "settings": {
+            "icon": "leaf",
+            "title": "Mild scent",
+            "text": "Buyers describe it as very mild."
+          }
+        },
+        "point-6": {
+          "type": "point",
+          "settings": {
+            "icon": "hand",
+            "title": "Easy alone",
+            "text": "One buyer cleans their cat's ears on their own."
+          }
+        }
+      },
+      "block_order": [
+        "point-1",
+        "point-2",
+        "point-3",
+        "point-4",
+        "point-5",
+        "point-6"
+      ]
+    },
+    "sp11": {
+      "type": "gailc-sp-ba",
+      "settings": {
+        "sp": "11",
+        "heading": "The same week, two ways",
+        "surface": "card",
+        "eyebrow": "A week at home",
+        "lead": "A written picture of the routine, not a photo of a result.",
+        "before": "A big bottle in the cupboard\nDrops on the floor\nA pet that slips away\nEar care put off again",
+        "after": "One sealed vial per session\nDrops where they belong\nA minute, then a shake\nEar care that actually happens",
+        "note": "A typical routine, described in words. Every pet is different.",
+        "todo_kind": "IMAGE NEEDED",
+        "todo": "real owner photos taken in the same place, if GAILC wants to show a result here"
+      }
+    },
+    "sp12": {
+      "type": "gailc-sp-proof",
+      "settings": {
+        "sp": "12",
+        "heading": "Proof you can check",
+        "surface": "soft",
+        "eyebrow": "What we can show you",
+        "lead": "We only show what is on file. Where proof is still missing, we say nothing rather than guess."
+      },
+      "blocks": {
+        "card-1": {
+          "type": "card",
+          "settings": {
+            "kind": "reviews",
+            "label": "buyer reviews on file",
+            "text": "From GAILC's own store listings in China, translated into English.",
+            "figure": "77"
+          }
+        },
+        "card-2": {
+          "type": "card",
+          "settings": {
+            "kind": "fact",
+            "label": "vials per box",
+            "text": "3 mL vials for cats, 5 mL vials for dogs.",
+            "figure": "10",
+            "source": "Source: product pack"
+          }
+        },
+        "card-3": {
+          "type": "card",
+          "settings": {
+            "kind": "fact",
+            "label": "gentle massage",
+            "text": "At the base of the ear, after the drops.",
+            "figure": "10–20 s",
+            "source": "Source: pack directions"
+          }
+        },
+        "card-4": {
+          "type": "card",
+          "settings": {
+            "kind": "pending",
+            "label": "Proof still needed",
+            "text": "any supplier test, before making a cleaning claim in GAILC's own words"
+          }
+        }
+      },
+      "block_order": [
+        "card-1",
+        "card-2",
+        "card-3",
+        "card-4"
+      ]
+    },
+    "sp13": {
+      "type": "gailc-sp-story",
+      "settings": {
+        "sp": "13",
+        "heading": "Clean outer ears, without the struggle",
+        "surface": "dark",
+        "eyebrow": "The outcome",
+        "lead": "Imagine ear care that takes a minute and ends with a shake.",
+        "body": "<p>You open one vial, apply the drops, massage, and your pet shakes it out. A wipe of the outer ear and it is over. No bottle to put away, no drops on the floor, and a pet that does not run when they see the box.</p>",
+        "layout": "promise",
+        "asset": "g-ear-ugc-5.webp",
+        "alt": "A white poodle beside an open box of GAILC ear-care vials",
+        "ratio": "4 / 5",
+        "media_right": false,
+        "cta_label": "Add Pet Ear Cleaner"
+      },
+      "blocks": {
+        "point-1": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "A minute",
+            "text": "Start to finish."
+          }
+        },
+        "point-2": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Fresh every time",
+            "text": "One sealed vial."
+          }
+        },
+        "point-3": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Calmer",
+            "text": "For both of you."
+          }
+        }
+      },
+      "block_order": [
+        "point-1",
+        "point-2",
+        "point-3"
+      ]
+    },
+    "sp14": {
+      "type": "gailc-sp-steps",
+      "settings": {
+        "sp": "14",
+        "heading": "How to use it",
+        "surface": "card",
+        "eyebrow": "How to use it",
+        "care": "<p>Use drops from the vial; its capacity is not a single dose. Avoid inserting tools into the ear. If your pet's ears look red or sore, ask your veterinarian before using any ear product.</p><p>Not intended to diagnose, treat, cure or prevent any disease. Ask your veterinarian about health concerns.</p>",
+        "asset": "g-ear-how.webp",
+        "alt": "The GAILC ear-care steps",
+        "ratio": "auto"
+      },
+      "blocks": {
+        "step-1": {
+          "type": "step",
+          "settings": {
+            "title": "Choose the right pack",
+            "text": "Cat vials are 3 mL, dog vials 5 mL."
+          }
+        },
+        "step-2": {
+          "type": "step",
+          "settings": {
+            "title": "Apply 2 to 5 drops",
+            "text": "As directed on the pack, to the ear."
+          }
+        },
+        "step-3": {
+          "type": "step",
+          "settings": {
+            "title": "Massage the base of the ear",
+            "text": "Gently, for 10 to 20 seconds."
+          }
+        },
+        "step-4": {
+          "type": "step",
+          "settings": {
+            "title": "Let your pet shake, then wipe",
+            "text": "Use a clean cotton ball on the visible outer ear."
+          }
+        }
+      },
+      "block_order": [
+        "step-1",
+        "step-2",
+        "step-3",
+        "step-4"
+      ]
+    },
+    "sp15": {
+      "type": "gailc-sp-guarantee",
+      "settings": {
+        "sp": "15",
+        "surface": "soft",
+        "heading": "Try it at home. If it is not right, you get your money back.",
+        "days": 0,
+        "eyebrow": "Our promise",
+        "heading_pending": "If it is not right for your pet, write to us",
+        "body_pending": "<p>Every home and every pet is different, and some take a few days to settle into something new. If Pet Ear Cleaner is not right for your pet, email support@gailcpet.com with your order number. A person reads every message and will put it right. We would rather fix a problem than keep a sale.</p>",
+        "body": "<p>Every home and every pet is different, and some take a few days to settle into something new. If Pet Ear Cleaner is not right for your pet, email support@gailcpet.com with your order number. A person reads every message and will put it right. We would rather fix a problem than keep a sale.</p>",
+        "cta_label": "Add Pet Ear Cleaner"
+      }
+    },
+    "sp16": {
+      "type": "gailc-sp-offer",
+      "settings": {
+        "sp": "16",
+        "heading": "Choose your pack",
+        "surface": "page",
+        "eyebrow": "The offer",
+        "lead": "Ten sealed vials, sized for a cat or a dog.",
+        "body": "<p>Pick the cat pack of ten 3 mL vials or the dog pack of ten 5 mL vials. Each session uses drops from one fresh vial. The price you see is the price you pay, with no made-up discount.</p>",
+        "packs": "Ten 3 mL ear-care vials for cats.\nTen 5 mL ear-care vials for dogs.",
+        "urgency": "The next session is easier if the box is already in the drawer. Order today and it can be there the day it arrives.",
+        "urgency_todo": "US delivery time and daily dispatch cut-off",
+        "reassure": "Secure checkout. Questions go to support@gailcpet.com.",
+        "cta_label": "Choose your pack",
+        "scarcity": "We do not run countdown timers or fake low-stock warnings. If an option is out of stock, this page says so and the button switches off. When stock is tracked and running low, the real number shows here, and nothing else.",
+        "scarcity_todo": "batch size or restock lead time, if supply is limited in practice",
+        "show_stock": true
+      }
+    },
+    "sp18": {
+      "type": "gailc-reviews",
+      "settings": {
+        "sp": "18",
+        "heading": "What owners say",
+        "mode": "product",
+        "per_product": 6,
+        "surface": "soft",
+        "btn_label": "Read reviews for every product",
+        "eyebrow": "Real buyers",
+        "text": "Real buyers, in their own words. Each review shows where it came from and when it was written. The source has no star ratings, so we show none."
+      }
+    },
+    "sp18p": {
+      "type": "gailc-ugc",
+      "settings": {
+        "eyebrow": "Buyer photos",
+        "heading": "From buyers' homes",
+        "photo_source": "Buyer photos from GAILC's Tmall store, China. Shown as posted; not paired with the reviews above.",
+        "quotes": 0
+      },
+      "blocks": {
+        "photo-1": {
+          "type": "photo",
+          "settings": {
+            "cut": "g-ear-ugc-1",
+            "alt": "A Yorkshire terrier beside the GAILC ear-care box"
+          }
+        },
+        "photo-2": {
+          "type": "photo",
+          "settings": {
+            "cut": "g-ear-ugc-2",
+            "alt": "A buyer holds a single vial beside a Yorkshire terrier"
+          }
+        },
+        "photo-3": {
+          "type": "photo",
+          "settings": {
+            "cut": "g-ear-ugc-3",
+            "alt": "An open box of ear-care vials"
+          }
+        },
+        "photo-4": {
+          "type": "photo",
+          "settings": {
+            "cut": "g-ear-ugc-4",
+            "alt": "A buyer opens the box beside a white cat"
+          }
+        },
+        "photo-5": {
+          "type": "photo",
+          "settings": {
+            "cut": "g-ear-ugc-5",
+            "alt": "A white poodle with an open box of vials"
+          }
+        },
+        "photo-6": {
+          "type": "photo",
+          "settings": {
+            "cut": "g-ear-ugc-6",
+            "alt": "A Yorkshire terrier with the vial tray"
+          }
+        }
+      },
+      "block_order": [
+        "photo-1",
+        "photo-2",
+        "photo-3",
+        "photo-4",
+        "photo-5",
+        "photo-6"
+      ]
+    },
+    "sp19": {
+      "type": "gailc-faq",
+      "settings": {
+        "sp": "19",
+        "heading": "Questions, answered",
+        "schema": true,
+        "surface": "card",
+        "btn_label": "More help",
+        "eyebrow": "Good to know"
+      },
+      "blocks": {
+        "qa-1": {
+          "type": "qa",
+          "settings": {
+            "q": "Does one vial mean one full dose?",
+            "a": "<p>No. The mL figure is the vial capacity. Apply 2 to 5 drops as directed on the pack.</p>"
+          }
+        },
+        "qa-2": {
+          "type": "qa",
+          "settings": {
+            "q": "Which pack do I need?",
+            "a": "<p>The cat pack has ten 3 mL vials. The dog pack has ten 5 mL vials. Choose the one for your pet before opening.</p>"
+          }
+        },
+        "qa-3": {
+          "type": "qa",
+          "settings": {
+            "q": "Do I put anything in the ear canal?",
+            "a": "<p>No. Apply the drops, massage the base of the ear, then wipe only the visible outer ear. Never insert tools into the ear.</p>"
+          }
+        },
+        "qa-4": {
+          "type": "qa",
+          "settings": {
+            "q": "Will my pet resist?",
+            "a": "<p>Every pet is different. One buyer says their dog did not resist the drops. Go slowly and keep the session short.</p>"
+          }
+        },
+        "qa-5": {
+          "type": "qa",
+          "settings": {
+            "q": "What does it smell like?",
+            "a": "<p>Buyers describe the scent as very mild.</p>"
+          }
+        },
+        "qa-6": {
+          "type": "qa",
+          "settings": {
+            "q": "My pet's ears look sore. Should I use it?",
+            "a": "<p>Ask your veterinarian first about any redness, soreness or discharge.</p>"
+          }
+        },
+        "qa-7": {
+          "type": "qa",
+          "settings": {
+            "q": "What is in it?",
+            "todo": "the English ingredient list for the US formulas"
+          }
+        },
+        "qa-8": {
+          "type": "qa",
+          "settings": {
+            "q": "Where do the reviews come from?",
+            "a": "<p>They are real reviews from buyers on GAILC's own store listings in China, translated into English. Each one shows its source and date. The source has no star ratings, so we show none.</p>"
+          }
+        },
+        "qa-9": {
+          "type": "qa",
+          "settings": {
+            "q": "How do I get help with an order?",
+            "a": "<p>Email support@gailcpet.com with your order number. A person reads every message.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "qa-1",
+        "qa-2",
+        "qa-3",
+        "qa-4",
+        "qa-5",
+        "qa-6",
+        "qa-7",
+        "qa-8",
+        "qa-9"
+      ]
+    },
+    "sp20": {
+      "type": "gailc-sp-service",
+      "settings": {
+        "sp": "20",
+        "heading": "A person answers your email",
+        "surface": "soft",
+        "eyebrow": "Help",
+        "lead": "Questions before you order and help after it go to the same inbox: support@gailcpet.com. A person reads every message, and pet owners get a straight answer."
+      },
+      "blocks": {
+        "card-1": {
+          "type": "card",
+          "settings": {
+            "icon": "mail",
+            "title": "Email us",
+            "text": "Write to support@gailcpet.com before or after you order.",
+            "todo": "reply time and support hours",
+            "link_label": "Write to support",
+            "email": "support@gailcpet.com"
+          }
+        },
+        "card-2": {
+          "type": "card",
+          "settings": {
+            "icon": "package-check",
+            "title": "Orders and delivery",
+            "text": "Shipping cost is shown at checkout before you pay.",
+            "todo": "US shipping zone, cost and delivery time",
+            "link_label": "Care and order help",
+            "to": "help"
+          }
+        },
+        "card-3": {
+          "type": "card",
+          "settings": {
+            "icon": "returns",
+            "title": "If it is not right",
+            "text": "Tell us your order number and what went wrong, and we will sort it out.",
+            "todo": "refund policy text",
+            "link_label": "Contact us",
+            "to": "contact"
+          }
+        }
+      },
+      "block_order": [
+        "card-1",
+        "card-2",
+        "card-3"
+      ]
+    },
+    "related": {
+      "type": "gailc-product-grid",
+      "settings": {
+        "eyebrow": "Goes well with",
+        "heading": "More from GAILC",
+        "collection_handle": "shop-all",
+        "limit": 4,
+        "cols": "4",
+        "chips": false,
+        "skip_current": true,
+        "surface": "page"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "sp06",
+    "sp07",
+    "sp08",
+    "sp09",
+    "sp10",
+    "sp11",
+    "sp12",
+    "sp13",
+    "sp14",
+    "sp15",
+    "sp16",
+    "sp18",
+    "sp18p",
+    "sp19",
+    "sp20",
+    "related"
+  ]
+}

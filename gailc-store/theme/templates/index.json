@@ -2,268 +2,352 @@
   "layout": "gailc",
   "sections": {
     "hero": {
-      "type": "gailc-hero",
+      "type": "gailc-wm-hero",
       "settings": {
-        "eyebrow": "Probiotic care for pets",
+        "eyebrow": "Probiotic products for pets",
         "heading": "The baby-grade standard for pets.",
-        "text": "Odor care for your home, plus oral care, grooming and litter for dogs and cats. One standard for all of it: plain formulas, clear labels and proof you can check.",
-        "btn_label": "Shop the Dog Odor Sprayer",
+        "text": "Start with the GAILC Mist Gun: a powered sprayer and 150 ml probiotic refills for the places pet smells settle. Floors, beds, sofas, litter corners. Press, mist the surface, let it dry.",
+        "btn_label": "Shop the Mist Gun for dogs",
         "btn_to": "dog-odor",
-        "btn2_label": "Shop all products",
-        "btn2_to": "all",
-        "tick1": "Independent lab test, report number shown",
-        "tick2": "One sprayer to keep, refills after that",
-        "tick3": "Real buyer reviews with the source named",
-        "asset": "gailc-life-home.jpg",
-        "alt": "A dog and a cat resting on a rug in a bright living room",
-        "dramatization": true,
-        "ratio": "1 / 1",
-        "surface": "soft"
+        "btn2_label": "For cats",
+        "btn2_to": "cat-odor",
+        "stat": "94",
+        "stat_text": "less ammonia in a lab gas sample after 24 hours.",
+        "stat_note": "Independent lab test, report 2024ZD01151R01",
+        "cut": "g-odor-cut-gun-refills",
+        "alt": "The GAILC Mist Gun with two 150 ml probiotic refills",
+        "badge": "gailc-badge-environment",
+        "tick1": "Mist surfaces, not pets",
+        "tick2": "Keep the gun, swap the refill",
+        "tick3": "Buyer reviews shown with their source"
       }
-    },
-    "trust": {
-      "type": "gailc-trust",
-      "settings": {},
-      "blocks": {
-        "item-1": {
-          "type": "item",
-          "settings": {
-            "icon": "flask",
-            "text": "Independent lab test, report number shown"
-          }
-        },
-        "item-2": {
-          "type": "item",
-          "settings": {
-            "icon": "refill",
-            "text": "Refills for the sprayer"
-          }
-        },
-        "item-3": {
-          "type": "item",
-          "settings": {
-            "icon": "lock",
-            "text": "Secure checkout"
-          }
-        },
-        "item-4": {
-          "type": "item",
-          "settings": {
-            "icon": "mail",
-            "text": "Help by email"
-          }
-        }
-      },
-      "block_order": [
-        "item-1",
-        "item-2",
-        "item-3",
-        "item-4"
-      ]
     },
     "pets": {
-      "type": "gailc-tiles",
+      "type": "gailc-pets",
       "settings": {
         "eyebrow": "Shop by pet",
-        "heading": "Who are you shopping for?",
-        "layout": "pet",
-        "surface": "page"
+        "heading": "Who are you shopping for?"
       },
       "blocks": {
-        "tile-1": {
-          "type": "tile",
+        "dog": {
+          "type": "pet",
           "settings": {
-            "label": "Shop dogs",
+            "label": "Dogs",
             "note": "Odor, oral care, coat and treats",
+            "cta": "Shop dogs",
             "to": "dogs",
-            "asset": "gailc-life-dog.jpg",
-            "alt": "A golden retriever resting on a sofa",
-            "dramatization": true,
-            "color": "soft"
+            "cut": "g-odor-ugc-dog-2",
+            "alt": "A corgi on a grey pet bed, with the GAILC Mist Gun on the floor beside it",
+            "source": "Buyer photo · Tmall, China"
           }
         },
-        "tile-2": {
-          "type": "tile",
+        "cat": {
+          "type": "pet",
           "settings": {
-            "label": "Shop cats",
+            "label": "Cats",
             "note": "Odor, oral care, litter and grooming",
+            "cta": "Shop cats",
             "to": "cats",
-            "asset": "gailc-life-cat.jpg",
-            "alt": "A tabby cat sitting on a cushion by a window",
-            "dramatization": true,
-            "color": "soft"
+            "cut": "g-odor-ugc-cat-4",
+            "alt": "A white cat beside the GAILC Mist Gun on a shelf",
+            "source": "Buyer photo · Tmall, China"
           }
         }
       },
       "block_order": [
-        "tile-1",
-        "tile-2"
+        "dog",
+        "cat"
       ]
     },
-    "feature": {
-      "type": "gailc-feature-product",
+    "spec": {
+      "type": "gailc-spec",
       "settings": {
-        "product": "gailc-dog-odor-spray",
-        "eyebrow": "Where most homes start",
-        "heading": "The Dog Odor Sprayer",
-        "text": "A powered handheld sprayer with refills. Press the button and it lays a fine mist on the places dog smells settle: floors, beds, sofas and the car.",
-        "bullets": "Fine mist for floors, fabric and pet beds\nNo pumping: one button\nKeep the sprayer, replace the refill",
-        "show_lab": true,
-        "btn_label": "Shop the Dog Odor Sprayer",
-        "safety": "Mist surfaces, not pets. Keep pets away until the area is dry.",
-        "product2": "gailc-refillable-pet-odor-sprayer",
-        "link2_label": "Have a cat? See the Cat Odor Sprayer",
-        "surface": "card"
-      }
-    },
-    "needs": {
-      "type": "gailc-tiles",
-      "settings": {
-        "eyebrow": "Shop by need",
-        "heading": "What do you need today?",
-        "layout": "need",
-        "surface": "page"
+        "eyebrow": "The hero product",
+        "name": "Mist Gun",
+        "text": "One powered sprayer you keep, and a hexagonal 150 ml probiotic refill that fits onto it. When the refill runs out, you replace the refill, not the gun.",
+        "cut": "g-odor-cut-gun-refills",
+        "alt": "The GAILC Mist Gun with two probiotic refills",
+        "care": "Mist surfaces, not pets. Keep pets away until the area is dry."
       },
       "blocks": {
-        "tile-1": {
-          "type": "tile",
+        "r1": {
+          "type": "row",
           "settings": {
-            "label": "Home and odor care",
-            "to": "home",
-            "product": "gailc-dog-odor-spray",
-            "color": "accent"
+            "k": "What it is",
+            "v": "Powered mist gun with a probiotic refill"
           }
         },
-        "tile-2": {
-          "type": "tile",
+        "r2": {
+          "type": "row",
           "settings": {
-            "label": "Oral care",
-            "to": "oral",
-            "product": "gailc-dog-dental-water",
-            "color": "mint"
+            "k": "Refill",
+            "v": "150 ml (5 fl oz) probiotic refill, hexagonal bottle. Ingredients on each product page."
           }
         },
-        "tile-3": {
-          "type": "tile",
+        "r4": {
+          "type": "row",
           "settings": {
-            "label": "Grooming and coat",
-            "to": "grooming",
-            "product": "gailc-waterless-bath-spray",
-            "color": "studio"
+            "k": "Use on",
+            "v": "Floors, pet beds, sofas, litter areas, car seats"
           }
         },
-        "tile-4": {
-          "type": "tile",
+        "r5": {
+          "type": "row",
           "settings": {
-            "label": "Litter",
-            "to": "litter",
-            "product": "gailc-mineral-clumping-cat-litter",
-            "color": "soft"
+            "k": "Lab result",
+            "v": "94% less ammonia in a lab gas sample after 24 hours (report 2024ZD01151R01)"
           }
         },
-        "tile-5": {
-          "type": "tile",
+        "k1": {
+          "type": "kit",
           "settings": {
-            "label": "Treats and nutrition",
-            "to": "treats",
-            "product": "gailc-baked-chicken-dog-treats",
-            "color": "mint"
+            "name": "For dogs",
+            "note": "Dog Odor Sprayer: gun and refills",
+            "cut": "g-odor-cut-kit4",
+            "to": "dog-odor"
+          }
+        },
+        "k2": {
+          "type": "kit",
+          "settings": {
+            "name": "For cats",
+            "note": "Cat Odor Sprayer: gun and refills",
+            "cut": "g-odor-cut-kit6",
+            "to": "cat-odor"
           }
         }
       },
       "block_order": [
-        "tile-1",
-        "tile-2",
-        "tile-3",
-        "tile-4",
-        "tile-5"
+        "r1",
+        "r2",
+        "r4",
+        "r5",
+        "k1",
+        "k2"
       ]
     },
-    "all": {
-      "type": "gailc-product-grid",
+    "how": {
+      "type": "gailc-how",
+      "settings": {
+        "eyebrow": "How it works",
+        "heading": "Three steps. No pumping.",
+        "care": "Mist surfaces, not pets. Keep pets away until the area is dry."
+      },
+      "blocks": {
+        "s1": {
+          "type": "step",
+          "settings": {
+            "title": "Fit a refill",
+            "text": "Put a 150 ml probiotic refill on the gun.",
+            "cut": "g-odor-cut-refill",
+            "alt": "One GAILC probiotic refill"
+          }
+        },
+        "s2": {
+          "type": "step",
+          "settings": {
+            "title": "Press and mist",
+            "text": "Point at the surface and press. A fine mist settles on floors, fabric and litter corners.",
+            "cut": "g-odor-ugc-cat-8",
+            "photo": true,
+            "alt": "A buyer misting a litter tray with the GAILC Mist Gun"
+          }
+        },
+        "s3": {
+          "type": "step",
+          "settings": {
+            "title": "Let it dry",
+            "text": "Keep pets off the area until it is dry. Repeat where smells come back.",
+            "cut": "g-odor-ugc-dog-1",
+            "photo": true,
+            "alt": "A white poodle on a raised pet bed, with the GAILC Mist Gun on the floor"
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3"
+      ]
+    },
+    "grid": {
+      "type": "gailc-stage-grid",
       "settings": {
         "eyebrow": "The full range",
-        "heading": "Everything GAILC makes",
-        "text": "Filter by what you need today.",
-        "collection_handle": "shop-all",
+        "heading": "Every GAILC product",
+        "text": "Odor care first, then oral care, grooming, litter and treats. Filter by pet or by need.",
         "limit": 24,
-        "cols": "4",
-        "chips": true,
-        "skip_current": false,
-        "surface": "soft"
+        "filters": true,
+        "hero_first": false,
+        "surface": "white"
       }
     },
-    "why": {
-      "type": "gailc-icon-cols",
+    "system": {
+      "type": "gailc-system",
       "settings": {
-        "eyebrow": "Why GAILC",
-        "heading": "One standard, on every product",
-        "surface": "dark",
-        "btn_label": "Read our story",
-        "btn_to": "about"
+        "eyebrow": "The Probiotic System",
+        "heading": "Three places care starts",
+        "text": "GAILC sorts its range the way its packs do: the home around your pet, the skin and coat, and the mouth."
       },
       "blocks": {
-        "col-1": {
-          "type": "col",
+        "c1": {
+          "type": "card",
           "settings": {
-            "icon": "award",
-            "title": "One standard",
-            "text": "Every product is held to the same bar, whether it goes on your floor or in a water bowl."
+            "badge": "gailc-badge-environment",
+            "title": "Environment",
+            "text": "Odor sprays, bowl mousse and pads for the home.",
+            "cta": "Home and odor care",
+            "to": "home"
           }
         },
-        "col-2": {
-          "type": "col",
+        "c2": {
+          "type": "card",
           "settings": {
-            "icon": "flask",
-            "title": "Proof with a number",
-            "text": "When we quote a lab test we give the report number and say exactly what was measured."
+            "badge": "gailc-badge-skin",
+            "title": "Skin",
+            "text": "Wipes, no-rinse bath, shampoo and ear care.",
+            "cta": "Grooming and coat",
+            "to": "grooming"
           }
         },
-        "col-3": {
-          "type": "col",
+        "c3": {
+          "type": "card",
           "settings": {
-            "icon": "refill",
-            "title": "Refill, not rebuy",
-            "text": "The sprayer is made to keep. When a bottle runs out, a refill takes its place."
-          }
-        },
-        "col-4": {
-          "type": "col",
-          "settings": {
-            "icon": "eye",
-            "title": "Plain words",
-            "text": "We tell you what a product does, how to use it and where it does not belong."
+            "badge": "gailc-badge-stomach",
+            "title": "Stomach",
+            "text": "Dental water, toothpaste and oral spray.",
+            "cta": "Oral care",
+            "to": "oral"
           }
         }
       },
       "block_order": [
-        "col-1",
-        "col-2",
-        "col-3",
-        "col-4"
+        "c1",
+        "c2",
+        "c3"
       ]
     },
-    "reviews": {
-      "type": "gailc-reviews",
+    "ugc": {
+      "type": "gailc-ugc",
       "settings": {
-        "eyebrow": "Real buyers",
-        "heading": "What buyers say",
-        "text": "Translated reviews from GAILC's stores in China, each with its source. No star ratings exist in the source, so we show none.",
-        "mode": "picked",
-        "products": [
-          "gailc-dog-odor-spray",
-          "gailc-dog-dental-water",
-          "gailc-pet-toothpaste-and-brush-set"
-        ],
-        "per_product": 2,
-        "btn_label": "Read more buyer reviews",
-        "surface": "page"
-      }
+        "eyebrow": "From real homes",
+        "heading": "Buyer photos, as posted",
+        "text": "GAILC sells in China first. These photos and words come from buyers on its Tmall store, translated. We show the source on everything.",
+        "product": "gailc-dog-odor-spray",
+        "product2": "gailc-refillable-pet-odor-sprayer",
+        "quotes": 3,
+        "link_label": "Read buyer reviews"
+      },
+      "blocks": {
+        "p0": {
+          "type": "photo",
+          "settings": {
+            "cut": "g-odor-ugc-dog-1",
+            "alt": "A white poodle on a raised pet bed, with the GAILC Mist Gun on the floor beside it"
+          }
+        },
+        "p1": {
+          "type": "photo",
+          "settings": {
+            "cut": "g-odor-ugc-cat-1",
+            "alt": "A white long-haired cat resting in a cage"
+          }
+        },
+        "p2": {
+          "type": "photo",
+          "settings": {
+            "cut": "g-odor-ugc-home-3",
+            "alt": "The GAILC Mist Gun with two refills on a table"
+          }
+        },
+        "p3": {
+          "type": "photo",
+          "settings": {
+            "cut": "g-odor-ugc-dog-7",
+            "alt": "A curly-coated dog standing on a rug"
+          }
+        },
+        "p4": {
+          "type": "photo",
+          "settings": {
+            "cut": "g-odor-ugc-cat-5",
+            "alt": "A cat sitting in a covered litter box"
+          }
+        },
+        "p5": {
+          "type": "photo",
+          "settings": {
+            "cut": "g-odor-ugc-cat-8",
+            "alt": "A hand misting a litter tray with the GAILC Mist Gun"
+          }
+        },
+        "p6": {
+          "type": "photo",
+          "settings": {
+            "cut": "g-odor-ugc-dog-4",
+            "alt": "A white poodle on a sofa"
+          }
+        },
+        "p7": {
+          "type": "photo",
+          "settings": {
+            "cut": "g-odor-ugc-cat-3",
+            "alt": "A grey and white cat lying on a sofa"
+          }
+        },
+        "p8": {
+          "type": "photo",
+          "settings": {
+            "cut": "g-odor-ugc-home-2",
+            "alt": "The GAILC Mist Gun and a refill on a counter"
+          }
+        },
+        "p9": {
+          "type": "photo",
+          "settings": {
+            "cut": "g-odor-ugc-dog-6",
+            "alt": "A hand holding the GAILC Mist Gun beside its box"
+          }
+        },
+        "p10": {
+          "type": "photo",
+          "settings": {
+            "cut": "g-odor-ugc-cat-2",
+            "alt": "Two long-haired cats in a cat tower"
+          }
+        },
+        "p11": {
+          "type": "photo",
+          "settings": {
+            "cut": "g-odor-ugc-cat-7",
+            "alt": "The GAILC Mist Gun's blue light shining over a litter tray"
+          }
+        }
+      },
+      "block_order": [
+        "p0",
+        "p1",
+        "p2",
+        "p3",
+        "p4",
+        "p5",
+        "p6",
+        "p7",
+        "p8",
+        "p9",
+        "p10",
+        "p11"
+      ]
     },
-    "guarantee": {
-      "type": "gailc-guarantee-band",
+    "brand": {
+      "type": "gailc-brand-band",
       "settings": {
-        "surface": "card"
+        "eyebrow": "Probiotic products for pets",
+        "trust": "Clear labels, report numbers you can look up, and the source on every review.",
+        "vitality": "Probiotic formulas for calm, fresh homes where pets and people live together.",
+        "creativity": "Design as care: white, simple and easy to live with.",
+        "quote": "Use your smile to change the world. Don't let the world change your smile.",
+        "link_label": "Our story"
       }
     },
     "faq": {
@@ -320,6 +404,10 @@
         "qa-5"
       ]
     },
+    "marquee": {
+      "type": "gailc-marquee",
+      "settings": {}
+    },
     "email": {
       "type": "gailc-email",
       "settings": {}
@@ -327,15 +415,15 @@
   },
   "order": [
     "hero",
-    "trust",
     "pets",
-    "feature",
-    "needs",
-    "all",
-    "why",
-    "reviews",
-    "guarantee",
+    "spec",
+    "how",
+    "grid",
+    "system",
+    "ugc",
+    "brand",
     "faq",
+    "marquee",
     "email"
   ]
 }

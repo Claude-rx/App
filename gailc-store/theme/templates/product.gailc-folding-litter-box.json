@@ -1,0 +1,708 @@
+{
+  "layout": "gailc",
+  "sections": {
+    "main": {
+      "type": "gailc-pdp",
+      "settings": {
+        "headline": "A familiar litter tray that folds flat",
+        "cta_label": "Add to cart",
+        "pack_notes": true,
+        "show_details": false,
+        "guarantee_days": 0,
+        "gallery": "g-flb-cut\ng-flb-pour",
+        "subhead": "Opens into a freestanding tray, folds away between uses. Two sizes, 15 cm sides.",
+        "summary": "Travelling with a cat, visiting family or setting up a spare room means a second litter tray, and rigid trays are bulky to carry and store. GAILC Folding Litter Box opens into a freestanding tray and folds flat again. Handles give you a grip on the empty box. Choose 40 × 40 cm or 45 × 45 cm, both with 15 cm sides.",
+        "benefits": "Sides fold inward for storage, open into a freestanding tray\nHandles to grip the empty box\nTwo sizes: 40 × 40 cm or 45 × 45 cm, 15 cm sides\nBuyers use it for trips home and as a second tray",
+        "packs": "Small tray, 40 × 40 cm open with 15 cm sides (about 15¾ × 15¾ × 6 in).\nLarge tray, 45 × 45 cm open with 15 cm sides (about 17¾ × 17¾ × 6 in).",
+        "safety": "Measure where you plan to set the tray. Empty and clean it before folding it away."
+      },
+      "blocks": {
+        "assure-1": {
+          "type": "assure",
+          "settings": {
+            "icon": "lock",
+            "text": "Secure checkout"
+          }
+        },
+        "assure-2": {
+          "type": "assure",
+          "settings": {
+            "icon": "mail",
+            "text": "Questions? Email support@gailcpet.com"
+          }
+        },
+        "assure-3": {
+          "type": "assure",
+          "settings": {
+            "icon": "truck",
+            "text": "Shipping cost is shown at checkout before you pay",
+            "todo": "US shipping zone, cost and delivery time"
+          }
+        }
+      },
+      "block_order": [
+        "assure-1",
+        "assure-2",
+        "assure-3"
+      ]
+    },
+    "sp06": {
+      "type": "gailc-sp-story",
+      "settings": {
+        "sp": "06",
+        "heading": "The tray that will not fit in the car",
+        "surface": "page",
+        "eyebrow": "The problem",
+        "lead": "Your cat is coming with you for the holidays. The carrier fits. The food fits. The litter tray does not.",
+        "body": "<p>A rigid tray is awkward to carry and takes up a whole corner of the boot. A disposable cardboard one feels flimsy, and some cats will not use something that unfamiliar.</p><p>At home it is the same story: a spare tray for visitors or the second floor sits in a cupboard taking up space. Buyers bought this for exactly that, \"going home for the New Year\".</p>",
+        "layout": "points",
+        "asset": "g-flb-cut.webp",
+        "alt": "The open yellow GAILC folding litter box",
+        "ratio": "4 / 5",
+        "media_right": true
+      },
+      "blocks": {
+        "point-1": {
+          "type": "point",
+          "settings": {
+            "icon": "package",
+            "title": "Bulky to carry",
+            "text": "A rigid tray fills the boot."
+          }
+        },
+        "point-2": {
+          "type": "point",
+          "settings": {
+            "icon": "home",
+            "title": "Bulky to store",
+            "text": "The spare tray sits in a cupboard."
+          }
+        },
+        "point-3": {
+          "type": "point",
+          "settings": {
+            "icon": "cat",
+            "title": "Unfamiliar options",
+            "text": "Some cats refuse flimsy trays."
+          }
+        }
+      },
+      "block_order": [
+        "point-1",
+        "point-2",
+        "point-3"
+      ]
+    },
+    "sp07": {
+      "type": "gailc-sp-story",
+      "settings": {
+        "sp": "07",
+        "heading": "Why travel trays let you down",
+        "surface": "soft",
+        "eyebrow": "Why it happens",
+        "lead": "Cats like a familiar spot. Travel makes that hard.",
+        "body": "<p>A tray that is the wrong size or feels unstable can put a cat off using it, at the very moment they are already unsettled by a new place.</p><p>So owners end up choosing between a bulky rigid tray they carry everywhere and a flimsy one they hope their cat accepts.</p>",
+        "layout": "flow"
+      },
+      "blocks": {
+        "point-1": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "A new place",
+            "text": "Your cat is unsettled."
+          }
+        },
+        "point-2": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "An unfamiliar tray",
+            "text": "Wrong size or wobbly."
+          }
+        },
+        "point-3": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Accidents or refusal",
+            "text": "At the worst moment."
+          }
+        },
+        "point-4": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Bulky trays",
+            "text": "The only reliable option."
+          }
+        }
+      },
+      "block_order": [
+        "point-1",
+        "point-2",
+        "point-3",
+        "point-4"
+      ]
+    },
+    "sp08": {
+      "type": "gailc-sp-story",
+      "settings": {
+        "sp": "08",
+        "heading": "Opens into a tray, folds into a flat pack",
+        "surface": "card",
+        "eyebrow": "How it works",
+        "lead": "That is why the sides fold.",
+        "body": "<p>Open the sides fully and set the tray on a level surface. It stands on its own, and the 15 cm sides keep the litter in a familiar square tray.</p><p>When you are done, empty and clean it, let it dry, and fold the sides inward. The handles give you a grip on the empty box.</p>",
+        "layout": "flow",
+        "asset": "g-flb-pour.webp",
+        "alt": "The folding litter box carried by its two handles",
+        "ratio": "1 / 1",
+        "todo_kind": "CONFIRM",
+        "todo": "tray material and whether the US unit has any print on the sides; folded dimensions"
+      },
+      "blocks": {
+        "point-1": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Open",
+            "text": "Unfold the sides fully on a level surface."
+          }
+        },
+        "point-2": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Fill",
+            "text": "Add your usual litter."
+          }
+        },
+        "point-3": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Fold",
+            "text": "Empty, clean, dry, then fold flat."
+          }
+        }
+      },
+      "block_order": [
+        "point-1",
+        "point-2",
+        "point-3"
+      ]
+    },
+    "sp09": {
+      "type": "gailc-sp-compare",
+      "settings": {
+        "sp": "09",
+        "heading": "Why other options fall short",
+        "surface": "soft",
+        "eyebrow": "How it compares",
+        "lead": "A travel tray has to be easy to carry and easy for your cat to accept.",
+        "note": "Categories only, no brands.",
+        "us": "Folding box",
+        "col1": "Rigid tray",
+        "col2": "Disposable tray",
+        "col3": "Shoe-box lid"
+      },
+      "blocks": {
+        "row-1": {
+          "type": "row",
+          "settings": {
+            "label": "Folds flat",
+            "us": "yes",
+            "c1": "no",
+            "c2": "text",
+            "c2_note": "Single use",
+            "c3": "no"
+          }
+        },
+        "row-2": {
+          "type": "row",
+          "settings": {
+            "label": "Stands on its own",
+            "us": "yes",
+            "c1": "yes",
+            "c2": "text",
+            "c2_note": "Varies",
+            "c3": "text",
+            "c3_note": "Barely"
+          }
+        },
+        "row-3": {
+          "type": "row",
+          "settings": {
+            "label": "15 cm sides",
+            "us": "yes",
+            "c1": "text",
+            "c1_note": "Varies",
+            "c2": "text",
+            "c2_note": "Often lower",
+            "c3": "no"
+          }
+        },
+        "row-4": {
+          "type": "row",
+          "settings": {
+            "label": "Reusable",
+            "us": "yes",
+            "c1": "yes",
+            "c2": "no",
+            "c3": "no"
+          }
+        }
+      },
+      "block_order": [
+        "row-1",
+        "row-2",
+        "row-3",
+        "row-4"
+      ]
+    },
+    "sp10": {
+      "type": "gailc-sp-story",
+      "settings": {
+        "sp": "10",
+        "heading": "Why owners pack it",
+        "surface": "page",
+        "eyebrow": "Why it works",
+        "lead": "A tray that travels well is one you will actually take.",
+        "layout": "points"
+      },
+      "blocks": {
+        "point-1": {
+          "type": "point",
+          "settings": {
+            "icon": "layers",
+            "title": "Folds flat",
+            "text": "Sides fold inward for storage."
+          }
+        },
+        "point-2": {
+          "type": "point",
+          "settings": {
+            "icon": "hand",
+            "title": "Handles",
+            "text": "Grip the empty box easily."
+          }
+        },
+        "point-3": {
+          "type": "point",
+          "settings": {
+            "icon": "ruler",
+            "title": "Two sizes",
+            "text": "40 × 40 or 45 × 45 cm."
+          }
+        },
+        "point-4": {
+          "type": "point",
+          "settings": {
+            "icon": "home",
+            "title": "Stands on its own",
+            "text": "Freestanding when open."
+          }
+        },
+        "point-5": {
+          "type": "point",
+          "settings": {
+            "icon": "cat",
+            "title": "Familiar shape",
+            "text": "A square tray with 15 cm sides."
+          }
+        },
+        "point-6": {
+          "type": "point",
+          "settings": {
+            "icon": "package",
+            "title": "Second tray",
+            "text": "For the spare room or visits."
+          }
+        }
+      },
+      "block_order": [
+        "point-1",
+        "point-2",
+        "point-3",
+        "point-4",
+        "point-5",
+        "point-6"
+      ]
+    },
+    "sp11": {
+      "type": "gailc-sp-ba",
+      "settings": {
+        "sp": "11",
+        "heading": "The same trip, two ways",
+        "surface": "card",
+        "eyebrow": "A week at home",
+        "lead": "A written picture of the routine, not a photo of a result.",
+        "before": "A rigid tray wedged in the boot\nA flimsy disposable tray\nA cat who will not use it\nA spare tray filling a cupboard",
+        "after": "A flat pack beside the carrier\nA sturdy tray that stands on its own\nA familiar square tray\nFolded away when not in use",
+        "note": "A typical routine, described in words. Every pet is different.",
+        "todo_kind": "IMAGE NEEDED",
+        "todo": "real owner photos taken in the same place, if GAILC wants to show a result here"
+      }
+    },
+    "sp12": {
+      "type": "gailc-sp-proof",
+      "settings": {
+        "sp": "12",
+        "heading": "Proof you can check",
+        "surface": "soft",
+        "eyebrow": "What we can show you",
+        "lead": "We only show what is on file. Where proof is still missing, we say nothing rather than guess."
+      },
+      "blocks": {
+        "card-1": {
+          "type": "card",
+          "settings": {
+            "kind": "reviews",
+            "label": "buyer reviews on file",
+            "text": "Shown with source and date, including the critical ones.",
+            "figure": "40"
+          }
+        },
+        "card-2": {
+          "type": "card",
+          "settings": {
+            "kind": "fact",
+            "label": "side height",
+            "text": "On both sizes.",
+            "figure": "15 cm",
+            "source": "Source: product pack"
+          }
+        },
+        "card-3": {
+          "type": "card",
+          "settings": {
+            "kind": "fact",
+            "label": "square sizes",
+            "text": "Small 40 × 40 cm, large 45 × 45 cm, open.",
+            "figure": "40 / 45 cm",
+            "source": "Source: product pack"
+          }
+        },
+        "card-4": {
+          "type": "card",
+          "settings": {
+            "kind": "pending",
+            "label": "Proof still needed",
+            "text": "buyer or studio photos of the US unit with a cat; current buyer photos show non-English print on the tray"
+          }
+        }
+      },
+      "block_order": [
+        "card-1",
+        "card-2",
+        "card-3",
+        "card-4"
+      ]
+    },
+    "sp13": {
+      "type": "gailc-sp-story",
+      "settings": {
+        "sp": "13",
+        "heading": "Your cat's spot, wherever you are",
+        "surface": "dark",
+        "eyebrow": "The outcome",
+        "lead": "Imagine arriving somewhere new and setting up your cat's corner in a minute.",
+        "body": "<p>You unfold the tray, add litter, and your cat has a familiar square spot before you have unpacked your own bag. When you leave, it empties, dries and folds flat beside the carrier. At home it slides behind a door until the next trip.</p>",
+        "layout": "promise",
+        "asset": "g-flb-cut.webp",
+        "alt": "The open GAILC folding litter box",
+        "ratio": "4 / 5",
+        "media_right": false,
+        "cta_label": "Add Folding Litter Box"
+      },
+      "blocks": {
+        "point-1": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "A minute",
+            "text": "From flat to ready."
+          }
+        },
+        "point-2": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Familiar",
+            "text": "A proper square tray."
+          }
+        },
+        "point-3": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Out of the way",
+            "text": "Folded when not in use."
+          }
+        }
+      },
+      "block_order": [
+        "point-1",
+        "point-2",
+        "point-3"
+      ]
+    },
+    "sp14": {
+      "type": "gailc-sp-steps",
+      "settings": {
+        "sp": "14",
+        "heading": "How to use it",
+        "surface": "card",
+        "eyebrow": "How to use it",
+        "care": "<p>One buyer noticed a plastic smell from a new tray.</p>",
+        "ratio": "auto",
+        "todo_kind": "CONFIRM",
+        "todo": "supplier advice on airing a new tray before first use"
+      },
+      "blocks": {
+        "step-1": {
+          "type": "step",
+          "settings": {
+            "title": "Measure the spot",
+            "text": "Small opens to 40 × 40 cm, large to 45 × 45 cm."
+          }
+        },
+        "step-2": {
+          "type": "step",
+          "settings": {
+            "title": "Open the sides fully",
+            "text": "Set the tray on a level surface."
+          }
+        },
+        "step-3": {
+          "type": "step",
+          "settings": {
+            "title": "Add your usual litter",
+            "text": "Keep the depth sensible for the 15 cm sides."
+          }
+        },
+        "step-4": {
+          "type": "step",
+          "settings": {
+            "title": "Empty, clean and dry before folding",
+            "text": "Wait until it is dry before storing it."
+          }
+        }
+      },
+      "block_order": [
+        "step-1",
+        "step-2",
+        "step-3",
+        "step-4"
+      ]
+    },
+    "sp15": {
+      "type": "gailc-sp-guarantee",
+      "settings": {
+        "sp": "15",
+        "surface": "soft",
+        "heading": "Try it at home. If it is not right, you get your money back.",
+        "days": 0,
+        "eyebrow": "Our promise",
+        "heading_pending": "If it is not right for your cat, write to us",
+        "body_pending": "<p>Every home and every pet is different, and some take a few days to settle into something new. If Folding Litter Box is not right for your cat, email support@gailcpet.com with your order number. A person reads every message and will put it right. We would rather fix a problem than keep a sale.</p>",
+        "body": "<p>Every home and every pet is different, and some take a few days to settle into something new. If Folding Litter Box is not right for your cat, email support@gailcpet.com with your order number. A person reads every message and will put it right. We would rather fix a problem than keep a sale.</p>",
+        "cta_label": "Add Folding Litter Box"
+      }
+    },
+    "sp16": {
+      "type": "gailc-sp-offer",
+      "settings": {
+        "sp": "16",
+        "heading": "Choose your size",
+        "surface": "page",
+        "eyebrow": "The offer",
+        "lead": "Small for most cats and trips, large for more room.",
+        "body": "<p>Measure your cat and the spot first. One buyer said the small was just right for a 5 kg cat; another with a larger cat wanted more length. The price you see is the price you pay, with no made-up discount.</p>",
+        "packs": "Small tray, 40 × 40 cm open with 15 cm sides (about 15¾ × 15¾ × 6 in).\nLarge tray, 45 × 45 cm open with 15 cm sides (about 17¾ × 17¾ × 6 in).",
+        "urgency": "The next trip is easier when the tray is already packed. Order today and it can fold into your bag the day it arrives.",
+        "urgency_todo": "US delivery time and daily dispatch cut-off",
+        "reassure": "Secure checkout. Questions go to support@gailcpet.com.",
+        "cta_label": "Choose your size",
+        "scarcity": "We do not run countdown timers or fake low-stock warnings. If an option is out of stock, this page says so and the button switches off. When stock is tracked and running low, the real number shows here, and nothing else.",
+        "scarcity_todo": "batch size or restock lead time, if supply is limited in practice",
+        "show_stock": true
+      }
+    },
+    "sp18": {
+      "type": "gailc-reviews",
+      "settings": {
+        "sp": "18",
+        "heading": "What owners say",
+        "mode": "product",
+        "per_product": 6,
+        "surface": "soft",
+        "btn_label": "Read reviews for every product",
+        "eyebrow": "Real buyers",
+        "text": "Real buyers, in their own words, including the critical ones. Each review shows where it came from and when it was written. The source has no star ratings, so we show none."
+      }
+    },
+    "sp19": {
+      "type": "gailc-faq",
+      "settings": {
+        "sp": "19",
+        "heading": "Questions, answered",
+        "schema": true,
+        "surface": "card",
+        "btn_label": "More help",
+        "eyebrow": "Good to know"
+      },
+      "blocks": {
+        "qa-1": {
+          "type": "qa",
+          "settings": {
+            "q": "Which size should I choose?",
+            "a": "<p>Measure where you plan to set the tray. The small size opens to 40 × 40 cm and the large to 45 × 45 cm. Both have 15 cm sides.</p>"
+          }
+        },
+        "qa-2": {
+          "type": "qa",
+          "settings": {
+            "q": "Is it deep enough?",
+            "a": "<p>The sides are 15 cm. One buyer found litter flew out when their cat dug, so keep the litter depth moderate for an enthusiastic digger.</p>"
+          }
+        },
+        "qa-3": {
+          "type": "qa",
+          "settings": {
+            "q": "Does a new tray smell?",
+            "a": "<p>One buyer noticed a plastic smell when it was new.</p>",
+            "todo": "airing advice"
+          }
+        },
+        "qa-4": {
+          "type": "qa",
+          "settings": {
+            "q": "Is it sturdy?",
+            "a": "<p>It stands on its own when fully open. Buyers describe it as good and sturdy.</p>"
+          }
+        },
+        "qa-5": {
+          "type": "qa",
+          "settings": {
+            "q": "How do I store it?",
+            "a": "<p>Empty and clean it, wait until it is dry, then fold the sides inward.</p>"
+          }
+        },
+        "qa-6": {
+          "type": "qa",
+          "settings": {
+            "q": "Is it waterproof?",
+            "todo": "tray material and liquid resistance for the US unit"
+          }
+        },
+        "qa-7": {
+          "type": "qa",
+          "settings": {
+            "q": "Where do the reviews come from?",
+            "a": "<p>They are real reviews from buyers on GAILC's own store listings in China, translated into English. Each one shows its source and date. The source has no star ratings, so we show none.</p>"
+          }
+        },
+        "qa-8": {
+          "type": "qa",
+          "settings": {
+            "q": "How do I get help with an order?",
+            "a": "<p>Email support@gailcpet.com with your order number. A person reads every message.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "qa-1",
+        "qa-2",
+        "qa-3",
+        "qa-4",
+        "qa-5",
+        "qa-6",
+        "qa-7",
+        "qa-8"
+      ]
+    },
+    "sp20": {
+      "type": "gailc-sp-service",
+      "settings": {
+        "sp": "20",
+        "heading": "A person answers your email",
+        "surface": "soft",
+        "eyebrow": "Help",
+        "lead": "Questions before you order and help after it go to the same inbox: support@gailcpet.com. A person reads every message, and cat owners get a straight answer."
+      },
+      "blocks": {
+        "card-1": {
+          "type": "card",
+          "settings": {
+            "icon": "mail",
+            "title": "Email us",
+            "text": "Write to support@gailcpet.com before or after you order.",
+            "todo": "reply time and support hours",
+            "link_label": "Write to support",
+            "email": "support@gailcpet.com"
+          }
+        },
+        "card-2": {
+          "type": "card",
+          "settings": {
+            "icon": "package-check",
+            "title": "Orders and delivery",
+            "text": "Shipping cost is shown at checkout before you pay.",
+            "todo": "US shipping zone, cost and delivery time",
+            "link_label": "Care and order help",
+            "to": "help"
+          }
+        },
+        "card-3": {
+          "type": "card",
+          "settings": {
+            "icon": "returns",
+            "title": "If it is not right",
+            "text": "Tell us your order number and what went wrong, and we will sort it out.",
+            "todo": "refund policy text",
+            "link_label": "Contact us",
+            "to": "contact"
+          }
+        }
+      },
+      "block_order": [
+        "card-1",
+        "card-2",
+        "card-3"
+      ]
+    },
+    "related": {
+      "type": "gailc-product-grid",
+      "settings": {
+        "eyebrow": "Goes well with",
+        "heading": "More from GAILC",
+        "collection_handle": "shop-all",
+        "limit": 4,
+        "cols": "4",
+        "chips": false,
+        "skip_current": true,
+        "surface": "page"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "sp06",
+    "sp07",
+    "sp08",
+    "sp09",
+    "sp10",
+    "sp11",
+    "sp12",
+    "sp13",
+    "sp14",
+    "sp15",
+    "sp16",
+    "sp18",
+    "sp19",
+    "sp20",
+    "related"
+  ]
+}

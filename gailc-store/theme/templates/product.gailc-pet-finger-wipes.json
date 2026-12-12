@@ -1,0 +1,695 @@
+{
+  "layout": "gailc",
+  "sections": {
+    "main": {
+      "type": "gailc-pdp",
+      "settings": {
+        "headline": "For the small spots a flat wipe cannot reach",
+        "cta_label": "Add to cart",
+        "pack_notes": true,
+        "show_details": false,
+        "guarantee_days": 0,
+        "gallery": "g-fw-cut",
+        "badge": "gailc-badge-skin",
+        "subhead": "A wipe that slips over your finger. 40 wipes in 20 sealed packets.",
+        "summary": "Some areas are too small for a flat wipe: around the eyes, the ear flap, between the paw pads, along the teeth. GAILC Pet Finger Wipes slip over one finger, so you can wipe exactly where you mean to. Each sealed packet holds two. Use a fresh wipe for each area, and keep away from the eye itself, the ear canal and broken skin.",
+        "benefits": "Slips over one finger for small, fiddly areas\nFour areas listed: teeth, fur around the eyes, ear flaps, paw pads\nTwo wipes per sealed packet\n40 wipes in a box of 20 packets",
+        "packs": "One box of 20 sealed packets, with two finger wipes per packet (40 wipes total).",
+        "safety": "Use a fresh wipe for each area. Avoid the eye itself, the ear canal and broken skin."
+      },
+      "blocks": {
+        "assure-1": {
+          "type": "assure",
+          "settings": {
+            "icon": "lock",
+            "text": "Secure checkout"
+          }
+        },
+        "assure-2": {
+          "type": "assure",
+          "settings": {
+            "icon": "mail",
+            "text": "Questions? Email support@gailcpet.com"
+          }
+        },
+        "assure-3": {
+          "type": "assure",
+          "settings": {
+            "icon": "truck",
+            "text": "Shipping cost is shown at checkout before you pay",
+            "todo": "US shipping zone, cost and delivery time"
+          }
+        }
+      },
+      "block_order": [
+        "assure-1",
+        "assure-2",
+        "assure-3"
+      ]
+    },
+    "sp06": {
+      "type": "gailc-sp-story",
+      "settings": {
+        "sp": "06",
+        "heading": "The fiddly spots that get skipped",
+        "surface": "page",
+        "eyebrow": "The problem",
+        "lead": "You can wipe a muddy leg with anything. The small places are another story.",
+        "body": "<p>The fur under the eyes, the inside of the ear flap, the gaps between paw pads, the line along the teeth. A flat wipe is too big, a cotton bud is too small, and your pet will not sit still for long.</p><p>So those spots get skipped, week after week, until you notice them every time your pet looks up at you.</p>",
+        "layout": "points",
+        "asset": "g-fw-cut.webp",
+        "alt": "The GAILC finger-wipe box and a sealed packet",
+        "ratio": "4 / 5",
+        "media_right": true
+      },
+      "blocks": {
+        "point-1": {
+          "type": "point",
+          "settings": {
+            "icon": "eye",
+            "title": "Around the eyes",
+            "text": "The fur, not the eye."
+          }
+        },
+        "point-2": {
+          "type": "point",
+          "settings": {
+            "icon": "paw",
+            "title": "Between paw pads",
+            "text": "Hard to reach."
+          }
+        },
+        "point-3": {
+          "type": "point",
+          "settings": {
+            "icon": "smile",
+            "title": "Along the teeth",
+            "text": "Too small for a flat wipe."
+          }
+        }
+      },
+      "block_order": [
+        "point-1",
+        "point-2",
+        "point-3"
+      ]
+    },
+    "sp07": {
+      "type": "gailc-sp-story",
+      "settings": {
+        "sp": "07",
+        "heading": "Why small areas are hard",
+        "surface": "soft",
+        "eyebrow": "Why it happens",
+        "lead": "It is about control, not effort.",
+        "body": "<p>A flat wipe bunches up in your hand. You cannot feel where its edge is, so you wipe too much or too little, and your pet pulls away.</p><p>Small areas need a small tool you can guide precisely, and one that is fresh for each area so you are not moving dirt from paw to face.</p>",
+        "layout": "flow"
+      },
+      "blocks": {
+        "point-1": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "A flat wipe bunches",
+            "text": "No precision."
+          }
+        },
+        "point-2": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Your pet pulls away",
+            "text": "The session ends early."
+          }
+        },
+        "point-3": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Small spots are skipped",
+            "text": "Week after week."
+          }
+        },
+        "point-4": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "You notice them",
+            "text": "Every time they look up."
+          }
+        }
+      },
+      "block_order": [
+        "point-1",
+        "point-2",
+        "point-3",
+        "point-4"
+      ]
+    },
+    "sp08": {
+      "type": "gailc-sp-story",
+      "settings": {
+        "sp": "08",
+        "heading": "A wipe on your fingertip",
+        "surface": "card",
+        "eyebrow": "How it works",
+        "lead": "That is why this wipe slips over one finger.",
+        "body": "<p>Open a packet, slip a wipe over your finger and gently wipe the area you want to clean. Your fingertip guides it, so you feel exactly where it goes.</p><p>Use a fresh wipe when moving to another area. For the face, stick to the fur around the eyes and the visible ear flap.</p>",
+        "layout": "flow",
+        "asset": "g-fw-cut.webp",
+        "alt": "The GAILC finger-wipe box",
+        "ratio": "1 / 1",
+        "todo_kind": "CONFIRM",
+        "todo": "English ingredient list for the wipe liquid; wipe liquid near the mouth and eyes"
+      },
+      "blocks": {
+        "point-1": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Open a packet",
+            "text": "Two wipes inside."
+          }
+        },
+        "point-2": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Slip one on",
+            "text": "Over your finger."
+          }
+        },
+        "point-3": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Wipe one area",
+            "text": "Then use a fresh wipe for the next."
+          }
+        }
+      },
+      "block_order": [
+        "point-1",
+        "point-2",
+        "point-3"
+      ]
+    },
+    "sp09": {
+      "type": "gailc-sp-compare",
+      "settings": {
+        "sp": "09",
+        "heading": "Why the usual options fall short",
+        "surface": "soft",
+        "eyebrow": "How it compares",
+        "lead": "Small areas need a small, controllable tool.",
+        "note": "Categories only, no brands. Never insert anything into the ear canal.",
+        "us": "Finger wipes",
+        "col1": "Flat wipes",
+        "col2": "Cotton buds",
+        "col3": "Damp cloth"
+      },
+      "blocks": {
+        "row-1": {
+          "type": "row",
+          "settings": {
+            "label": "Fits small areas",
+            "us": "yes",
+            "c1": "no",
+            "c2": "yes",
+            "c3": "no"
+          }
+        },
+        "row-2": {
+          "type": "row",
+          "settings": {
+            "label": "You feel where it goes",
+            "us": "yes",
+            "c1": "no",
+            "c2": "no",
+            "c3": "text",
+            "c3_note": "Partly"
+          }
+        },
+        "row-3": {
+          "type": "row",
+          "settings": {
+            "label": "Nothing goes into the ear canal",
+            "us": "yes",
+            "c1": "yes",
+            "c2": "text",
+            "c2_note": "Risky",
+            "c3": "yes"
+          }
+        },
+        "row-4": {
+          "type": "row",
+          "settings": {
+            "label": "Fresh for each area",
+            "us": "yes",
+            "us_note": "sealed packets",
+            "c1": "text",
+            "c1_note": "Varies",
+            "c2": "yes",
+            "c3": "no"
+          }
+        }
+      },
+      "block_order": [
+        "row-1",
+        "row-2",
+        "row-3",
+        "row-4"
+      ]
+    },
+    "sp10": {
+      "type": "gailc-sp-story",
+      "settings": {
+        "sp": "10",
+        "heading": "Why it makes the small jobs easy",
+        "surface": "page",
+        "eyebrow": "Why it works",
+        "lead": "Precision turns a fiddly job into a quick one.",
+        "layout": "points"
+      },
+      "blocks": {
+        "point-1": {
+          "type": "point",
+          "settings": {
+            "icon": "hand",
+            "title": "On your finger",
+            "text": "You guide it exactly."
+          }
+        },
+        "point-2": {
+          "type": "point",
+          "settings": {
+            "icon": "package",
+            "title": "Sealed packets",
+            "text": "Two fresh wipes each."
+          }
+        },
+        "point-3": {
+          "type": "point",
+          "settings": {
+            "icon": "eye",
+            "title": "Four listed areas",
+            "text": "Teeth, eye fur, ear flaps, paw pads."
+          }
+        },
+        "point-4": {
+          "type": "point",
+          "settings": {
+            "icon": "timer",
+            "title": "Quick",
+            "text": "One area, one wipe."
+          }
+        },
+        "point-5": {
+          "type": "point",
+          "settings": {
+            "icon": "ban",
+            "title": "Clear limits",
+            "text": "Not the eye, canal or broken skin."
+          }
+        },
+        "point-6": {
+          "type": "point",
+          "settings": {
+            "icon": "paw",
+            "title": "Cats and dogs",
+            "text": "For both."
+          }
+        }
+      },
+      "block_order": [
+        "point-1",
+        "point-2",
+        "point-3",
+        "point-4",
+        "point-5",
+        "point-6"
+      ]
+    },
+    "sp11": {
+      "type": "gailc-sp-ba",
+      "settings": {
+        "sp": "11",
+        "heading": "The same week, two ways",
+        "surface": "card",
+        "eyebrow": "A week at home",
+        "lead": "A written picture of the routine, not a photo of a result.",
+        "before": "Eye fur that never gets done\nA flat wipe bunched in your hand\nA pet that pulls away\nPaw pads skipped again",
+        "after": "A wipe on your fingertip\nOne area, one fresh wipe\nA short, calm session\nSmall spots done every week",
+        "note": "A typical routine, described in words. Every pet is different.",
+        "todo_kind": "IMAGE NEEDED",
+        "todo": "real owner photos taken in the same place, if GAILC wants to show a result here"
+      }
+    },
+    "sp12": {
+      "type": "gailc-sp-proof",
+      "settings": {
+        "sp": "12",
+        "heading": "Proof you can check",
+        "surface": "soft",
+        "eyebrow": "What we can show you",
+        "lead": "We only show what is on file. Where proof is still missing, we say nothing rather than guess."
+      },
+      "blocks": {
+        "card-1": {
+          "type": "card",
+          "settings": {
+            "kind": "fact",
+            "label": "wipes per box",
+            "text": "20 sealed packets, two wipes each.",
+            "figure": "40",
+            "source": "Source: product pack"
+          }
+        },
+        "card-2": {
+          "type": "card",
+          "settings": {
+            "kind": "fact",
+            "label": "listed areas",
+            "text": "Teeth, fur around the eyes, outer ear flaps and paw pads.",
+            "figure": "4",
+            "source": "Source: GAILC product guide"
+          }
+        },
+        "card-3": {
+          "type": "card",
+          "settings": {
+            "kind": "pending",
+            "label": "Proof still needed",
+            "text": "finger wipe buyer reviews"
+          }
+        }
+      },
+      "block_order": [
+        "card-1",
+        "card-2",
+        "card-3"
+      ]
+    },
+    "sp13": {
+      "type": "gailc-sp-story",
+      "settings": {
+        "sp": "13",
+        "heading": "The little things, done",
+        "surface": "dark",
+        "eyebrow": "The outcome",
+        "lead": "Imagine the small spots getting the same care as the big ones.",
+        "body": "<p>A packet in the drawer, a wipe on your finger, thirty seconds per area. The fur under the eyes stays tidy, the paw pads get a wipe after walks, and your pet is done before they have time to wriggle.</p>",
+        "layout": "promise",
+        "asset": "g-fw-cut.webp",
+        "alt": "The GAILC finger-wipe box",
+        "ratio": "4 / 5",
+        "media_right": false,
+        "cta_label": "Add Pet Finger Wipes"
+      },
+      "blocks": {
+        "point-1": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Precise",
+            "text": "Exactly where you mean."
+          }
+        },
+        "point-2": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Fresh",
+            "text": "A new wipe per area."
+          }
+        },
+        "point-3": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Quick",
+            "text": "Done before the wriggling starts."
+          }
+        }
+      },
+      "block_order": [
+        "point-1",
+        "point-2",
+        "point-3"
+      ]
+    },
+    "sp14": {
+      "type": "gailc-sp-steps",
+      "settings": {
+        "sp": "14",
+        "heading": "How to use them",
+        "surface": "card",
+        "eyebrow": "How to use it",
+        "care": "<p>Store the packets in a cool, dry place away from heat and direct sunlight. GAILC's guide gives no fixed number of uses per day or week.</p>",
+        "ratio": "auto"
+      },
+      "blocks": {
+        "step-1": {
+          "type": "step",
+          "settings": {
+            "title": "Open a packet",
+            "text": "Each holds two wipes."
+          }
+        },
+        "step-2": {
+          "type": "step",
+          "settings": {
+            "title": "Slip a wipe over your finger",
+            "text": "Gently wipe one area."
+          }
+        },
+        "step-3": {
+          "type": "step",
+          "settings": {
+            "title": "Use a fresh wipe for the next area",
+            "text": "Do not move from paws to face with one wipe."
+          }
+        },
+        "step-4": {
+          "type": "step",
+          "settings": {
+            "title": "Stay outside sensitive spots",
+            "text": "Avoid the eye itself, the ear canal and broken skin."
+          }
+        }
+      },
+      "block_order": [
+        "step-1",
+        "step-2",
+        "step-3",
+        "step-4"
+      ]
+    },
+    "sp15": {
+      "type": "gailc-sp-guarantee",
+      "settings": {
+        "sp": "15",
+        "surface": "soft",
+        "heading": "Try it at home. If it is not right, you get your money back.",
+        "days": 0,
+        "eyebrow": "Our promise",
+        "heading_pending": "If it is not right for your pet, write to us",
+        "body_pending": "<p>Every home and every pet is different, and some take a few days to settle into something new. If Pet Finger Wipes is not right for your pet, email support@gailcpet.com with your order number. A person reads every message and will put it right. We would rather fix a problem than keep a sale.</p>",
+        "body": "<p>Every home and every pet is different, and some take a few days to settle into something new. If Pet Finger Wipes is not right for your pet, email support@gailcpet.com with your order number. A person reads every message and will put it right. We would rather fix a problem than keep a sale.</p>",
+        "cta_label": "Add Pet Finger Wipes"
+      }
+    },
+    "sp16": {
+      "type": "gailc-sp-offer",
+      "settings": {
+        "sp": "16",
+        "heading": "A box for the drawer",
+        "surface": "page",
+        "eyebrow": "The offer",
+        "lead": "40 wipes in 20 sealed packets.",
+        "body": "<p>Keep the box with the brush and the lead, and slip a packet into your bag for days out. The price you see is the price you pay, with no made-up discount.</p>",
+        "packs": "One box of 20 sealed packets, with two finger wipes per packet (40 wipes total).",
+        "urgency": "The small spots will not do themselves. Order today and the box can be in the drawer the day it arrives.",
+        "urgency_todo": "US delivery time and daily dispatch cut-off",
+        "reassure": "Secure checkout. Questions go to support@gailcpet.com.",
+        "cta_label": "Add the finger wipes",
+        "scarcity": "We do not run countdown timers or fake low-stock warnings. If an option is out of stock, this page says so and the button switches off. When stock is tracked and running low, the real number shows here, and nothing else.",
+        "scarcity_todo": "batch size or restock lead time, if supply is limited in practice",
+        "show_stock": true
+      }
+    },
+    "sp18": {
+      "type": "gailc-reviews",
+      "settings": {
+        "sp": "18",
+        "heading": "What owners say",
+        "mode": "product",
+        "per_product": 6,
+        "surface": "soft",
+        "btn_label": "Read reviews for every product",
+        "eyebrow": "Real buyers",
+        "text": "No buyer reviews for the finger wipes are on file yet. When real reviews arrive, they appear here with source and date."
+      }
+    },
+    "sp19": {
+      "type": "gailc-faq",
+      "settings": {
+        "sp": "19",
+        "heading": "Questions, answered",
+        "schema": true,
+        "surface": "card",
+        "btn_label": "More help",
+        "eyebrow": "Good to know"
+      },
+      "blocks": {
+        "qa-1": {
+          "type": "qa",
+          "settings": {
+            "q": "Where can I use them?",
+            "a": "<p>GAILC lists four areas for cats and dogs: teeth, fur around the eyes, outer ear flaps and paw pads.</p>"
+          }
+        },
+        "qa-2": {
+          "type": "qa",
+          "settings": {
+            "q": "Can I wipe the eye itself?",
+            "a": "<p>No. Wipe only the fur around the eyes. Avoid the eye, the ear canal and broken skin.</p>"
+          }
+        },
+        "qa-3": {
+          "type": "qa",
+          "settings": {
+            "q": "How often should I use them?",
+            "a": "<p>GAILC describes them as wipes for routine cleaning. Its guide gives no fixed number of uses.</p>"
+          }
+        },
+        "qa-4": {
+          "type": "qa",
+          "settings": {
+            "q": "How many are in a box?",
+            "a": "<p>20 sealed packets with two wipes each: 40 wipes in total.</p>"
+          }
+        },
+        "qa-5": {
+          "type": "qa",
+          "settings": {
+            "q": "Is this the pocket glove wipe?",
+            "a": "<p>No. Pocket Grooming Wipes are a separate, glove-shaped item for larger areas.</p>"
+          }
+        },
+        "qa-6": {
+          "type": "qa",
+          "settings": {
+            "q": "How should I store them?",
+            "a": "<p>In a cool, dry place away from heat and direct sunlight.</p>"
+          }
+        },
+        "qa-7": {
+          "type": "qa",
+          "settings": {
+            "q": "Where do the reviews come from?",
+            "a": "<p>They are real reviews from buyers on GAILC's own store listings in China, translated into English. Each one shows its source and date. The source has no star ratings, so we show none.</p>"
+          }
+        },
+        "qa-8": {
+          "type": "qa",
+          "settings": {
+            "q": "How do I get help with an order?",
+            "a": "<p>Email support@gailcpet.com with your order number. A person reads every message.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "qa-1",
+        "qa-2",
+        "qa-3",
+        "qa-4",
+        "qa-5",
+        "qa-6",
+        "qa-7",
+        "qa-8"
+      ]
+    },
+    "sp20": {
+      "type": "gailc-sp-service",
+      "settings": {
+        "sp": "20",
+        "heading": "A person answers your email",
+        "surface": "soft",
+        "eyebrow": "Help",
+        "lead": "Questions before you order and help after it go to the same inbox: support@gailcpet.com. A person reads every message, and pet owners get a straight answer."
+      },
+      "blocks": {
+        "card-1": {
+          "type": "card",
+          "settings": {
+            "icon": "mail",
+            "title": "Email us",
+            "text": "Write to support@gailcpet.com before or after you order.",
+            "todo": "reply time and support hours",
+            "link_label": "Write to support",
+            "email": "support@gailcpet.com"
+          }
+        },
+        "card-2": {
+          "type": "card",
+          "settings": {
+            "icon": "package-check",
+            "title": "Orders and delivery",
+            "text": "Shipping cost is shown at checkout before you pay.",
+            "todo": "US shipping zone, cost and delivery time",
+            "link_label": "Care and order help",
+            "to": "help"
+          }
+        },
+        "card-3": {
+          "type": "card",
+          "settings": {
+            "icon": "returns",
+            "title": "If it is not right",
+            "text": "Tell us your order number and what went wrong, and we will sort it out.",
+            "todo": "refund policy text",
+            "link_label": "Contact us",
+            "to": "contact"
+          }
+        }
+      },
+      "block_order": [
+        "card-1",
+        "card-2",
+        "card-3"
+      ]
+    },
+    "related": {
+      "type": "gailc-product-grid",
+      "settings": {
+        "eyebrow": "Goes well with",
+        "heading": "More from GAILC",
+        "collection_handle": "shop-all",
+        "limit": 4,
+        "cols": "4",
+        "chips": false,
+        "skip_current": true,
+        "surface": "page"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "sp06",
+    "sp07",
+    "sp08",
+    "sp09",
+    "sp10",
+    "sp11",
+    "sp12",
+    "sp13",
+    "sp14",
+    "sp15",
+    "sp16",
+    "sp18",
+    "sp19",
+    "sp20",
+    "related"
+  ]
+}

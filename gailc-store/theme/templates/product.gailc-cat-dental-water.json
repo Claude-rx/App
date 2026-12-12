@@ -1,0 +1,784 @@
+{
+  "layout": "gailc",
+  "sections": {
+    "main": {
+      "type": "gailc-pdp",
+      "settings": {
+        "headline": "Mouth care for cats, mixed into the water bowl",
+        "cta_label": "Add to cart",
+        "pack_notes": true,
+        "show_details": false,
+        "guarantee_days": 0,
+        "gallery": "g-cdw-cut\ng-cdw-cut-duo\ng-cdw-ugc-4\ng-cdw-ugc-1\ng-cdw-ugc-8",
+        "badge": "gailc-badge-stomach",
+        "subhead": "A cat-only water additive for cats who will never sit still for a toothbrush.",
+        "summary": "Cat Dental Water is a water additive made for cats only. Add 3 to 6 pumps to every 100 mL of fresh drinking water, and your cat's mouth-care routine happens while they drink. Nothing to hold, no brush, no scratches. Start at 3 pumps while your cat gets used to the taste, and keep a bowl of plain water nearby.",
+        "benefits": "Made for cats only, in 102 mL and 305 mL bottles\nA pump, not guesswork: 3 to 6 pumps per 100 mL of water\nRides on drinking, so there is nothing to hold or brush\nBoth bottle sizes use the same mixing ratio",
+        "packs": "One 102 mL bottle of the cat formula. Use 3 to 6 pumps per 100 mL of water.\nOne 305 mL bottle of the cat formula. Use 3 to 6 pumps per 100 mL of water.",
+        "safety": "For cats only. Dilute as shown on the label and keep a bowl of plain fresh water available."
+      },
+      "blocks": {
+        "assure-1": {
+          "type": "assure",
+          "settings": {
+            "icon": "lock",
+            "text": "Secure checkout"
+          }
+        },
+        "assure-2": {
+          "type": "assure",
+          "settings": {
+            "icon": "mail",
+            "text": "Questions? Email support@gailcpet.com"
+          }
+        },
+        "assure-3": {
+          "type": "assure",
+          "settings": {
+            "icon": "truck",
+            "text": "Shipping cost is shown at checkout before you pay",
+            "todo": "US shipping zone, cost and delivery time"
+          }
+        }
+      },
+      "block_order": [
+        "assure-1",
+        "assure-2",
+        "assure-3"
+      ]
+    },
+    "sp06": {
+      "type": "gailc-sp-story",
+      "settings": {
+        "sp": "06",
+        "heading": "You cannot brush a cat's teeth. Most owners stop trying.",
+        "surface": "page",
+        "eyebrow": "The problem",
+        "lead": "Cats need mouth care too. Very few cats agree to the brush, and they make that clear.",
+        "body": "<p>You buy a finger brush. Your cat twists, kicks and disappears under the bed for an hour. You try once more, then the brush joins the drawer of things that did not work.</p><p>The breath stays. You notice it when your cat sleeps on your pillow, yawns in your face or asks for a kiss. One buyer called their cat's mouth simply stinky, which is what most owners say.</p>",
+        "layout": "points",
+        "asset": "g-cdw-ugc-5.webp",
+        "alt": "A buyer holds a bottle of Cat Dental Water next to their cat",
+        "ratio": "4 / 5",
+        "media_right": true
+      },
+      "blocks": {
+        "point-1": {
+          "type": "point",
+          "settings": {
+            "icon": "hand",
+            "title": "Brushing ends in scratches",
+            "text": "So it happens once, or never."
+          }
+        },
+        "point-2": {
+          "type": "point",
+          "settings": {
+            "icon": "cookie",
+            "title": "Chews do not make a routine",
+            "text": "Gone in seconds, and not every day."
+          }
+        },
+        "point-3": {
+          "type": "point",
+          "settings": {
+            "icon": "wind",
+            "title": "You notice it up close",
+            "text": "On the pillow, the sofa, at face level."
+          }
+        }
+      },
+      "block_order": [
+        "point-1",
+        "point-2",
+        "point-3"
+      ]
+    },
+    "sp07": {
+      "type": "gailc-sp-story",
+      "settings": {
+        "sp": "07",
+        "heading": "Why cat breath builds up between meals",
+        "surface": "soft",
+        "eyebrow": "Why it happens",
+        "lead": "A cat cannot rinse or brush. Whatever a meal leaves behind stays where it is.",
+        "body": "<p>Every meal leaves traces on the teeth, the tongue and along the gum line. Those traces sit there until the next meal adds another layer, and as they break down, they smell.</p><p>The routine designed for this is brushing, and brushing depends on a cat holding still. So the real gap is not care. It is a routine a cat will actually accept.</p>",
+        "layout": "flow"
+      },
+      "blocks": {
+        "point-1": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "A meal leaves residue",
+            "text": "Traces stay on teeth and tongue."
+          }
+        },
+        "point-2": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Residue sits between meals",
+            "text": "A cat has no way to rinse it off."
+          }
+        },
+        "point-3": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "The smell builds",
+            "text": "Layer on layer, day after day."
+          }
+        },
+        "point-4": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Brushing gets skipped",
+            "text": "Because the cat will not allow it."
+          }
+        }
+      },
+      "block_order": [
+        "point-1",
+        "point-2",
+        "point-3",
+        "point-4"
+      ]
+    },
+    "sp08": {
+      "type": "gailc-sp-story",
+      "settings": {
+        "sp": "08",
+        "heading": "A routine that rides on the water bowl",
+        "surface": "card",
+        "eyebrow": "How it works",
+        "lead": "Your cat drinks several times a day. Cat Dental Water puts the routine there.",
+        "body": "<p>You measure the water, then pump the formula into the bowl. Your cat drinks as usual, and each drink carries the formula across the teeth and tongue.</p><p>Nothing to hold and nothing to chase. The pump on the bottle keeps the amount the same every time, so the routine does not depend on guesswork or on your cat's mood.</p>",
+        "layout": "flow",
+        "note": "Not intended to diagnose, treat, cure or prevent any disease. Ask your veterinarian about health concerns.",
+        "asset": "g-cdw-ugc-4.webp",
+        "alt": "A cat drinking from a raised water bowl next to a bottle of Cat Dental Water",
+        "caption": "A buyer's cat at the bowl. Photo from GAILC's Tmall store.",
+        "ratio": "1 / 1",
+        "todo_kind": "CONFIRM",
+        "todo": "cat formula ingredient panel in English, to list the named cultures and enzymes as on the dog label; supplier or lab test of the effect on breath odor"
+      },
+      "blocks": {
+        "point-1": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Measure",
+            "text": "Check how much fresh water is in the bowl."
+          }
+        },
+        "point-2": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Pump",
+            "text": "3 to 6 pumps for every 100 mL."
+          }
+        },
+        "point-3": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Drink",
+            "text": "Your cat drinks as usual."
+          }
+        }
+      },
+      "block_order": [
+        "point-1",
+        "point-2",
+        "point-3"
+      ]
+    },
+    "sp09": {
+      "type": "gailc-sp-compare",
+      "settings": {
+        "sp": "09",
+        "heading": "Why the usual fixes get dropped",
+        "surface": "soft",
+        "eyebrow": "How it compares",
+        "lead": "Each of these can work. The trouble is how often it really happens with a cat.",
+        "note": "Categories only, no brands. Brushing is still the most direct way to clean teeth. Dental water is for the days, and the cats, where brushing does not happen.",
+        "us": "Cat Dental Water",
+        "col1": "Brush and paste",
+        "col2": "Dental chews",
+        "col3": "Mouth sprays and gels"
+      },
+      "blocks": {
+        "row-1": {
+          "type": "row",
+          "settings": {
+            "label": "No handling of your cat's mouth",
+            "us": "yes",
+            "c1": "no",
+            "c2": "yes",
+            "c3": "no"
+          }
+        },
+        "row-2": {
+          "type": "row",
+          "settings": {
+            "label": "Rides on something your cat does every day",
+            "us": "yes",
+            "us_note": "drinking",
+            "c1": "no",
+            "c2": "text",
+            "c2_note": "Given as a snack",
+            "c3": "no"
+          }
+        },
+        "row-3": {
+          "type": "row",
+          "settings": {
+            "label": "A measured amount each time",
+            "us": "yes",
+            "us_note": "3 to 6 pumps per 100 mL",
+            "c1": "text",
+            "c1_note": "Judged by eye",
+            "c2": "yes",
+            "c2_note": "one treat",
+            "c3": "text",
+            "c3_note": "Judged by eye"
+          }
+        },
+        "row-4": {
+          "type": "row",
+          "settings": {
+            "label": "Takes seconds",
+            "us": "yes",
+            "c1": "no",
+            "c2": "yes",
+            "c3": "text",
+            "c3_note": "Depends on the cat"
+          }
+        }
+      },
+      "block_order": [
+        "row-1",
+        "row-2",
+        "row-3",
+        "row-4"
+      ]
+    },
+    "sp10": {
+      "type": "gailc-sp-story",
+      "settings": {
+        "sp": "10",
+        "heading": "Built for cats, and for the person holding the bottle",
+        "surface": "page",
+        "eyebrow": "Why it works",
+        "lead": "A routine only works if it survives a busy week. These details keep this one easy.",
+        "layout": "points"
+      },
+      "blocks": {
+        "point-1": {
+          "type": "point",
+          "settings": {
+            "icon": "cat",
+            "title": "Made for cats only",
+            "text": "A cat formula with cat directions. Dogs have their own Dog Dental Water."
+          }
+        },
+        "point-2": {
+          "type": "point",
+          "settings": {
+            "icon": "droplets",
+            "title": "A pump, not guesswork",
+            "text": "3 to 6 pumps per 100 mL of water, the same for both sizes."
+          }
+        },
+        "point-3": {
+          "type": "point",
+          "settings": {
+            "icon": "hand",
+            "title": "Nothing to hold",
+            "text": "No brush, no towel wrap, no second person."
+          }
+        },
+        "point-4": {
+          "type": "point",
+          "settings": {
+            "icon": "smile",
+            "title": "An easy start",
+            "text": "Begin at 3 pumps and raise it as your cat gets used to the taste."
+          }
+        },
+        "point-5": {
+          "type": "point",
+          "settings": {
+            "icon": "droplet",
+            "title": "Plain water stays on offer",
+            "text": "Keep a bowl of plain fresh water beside the mixed bowl."
+          }
+        },
+        "point-6": {
+          "type": "point",
+          "settings": {
+            "icon": "layers",
+            "title": "Two sizes, one ratio",
+            "text": "The 102 mL bottle to try it, the 305 mL bottle for daily use."
+          }
+        }
+      },
+      "block_order": [
+        "point-1",
+        "point-2",
+        "point-3",
+        "point-4",
+        "point-5",
+        "point-6"
+      ]
+    },
+    "sp11": {
+      "type": "gailc-sp-ba",
+      "settings": {
+        "sp": "11",
+        "heading": "The same week, two ways",
+        "surface": "card",
+        "eyebrow": "A week at home",
+        "lead": "A written picture of the routine, not a photo of a result.",
+        "before": "The brush comes out and your cat vanishes under the bed\nYou give up on brushing, again\nYou turn away when your cat yawns on your pillow\nYou are not sure you are doing anything about it",
+        "after": "Mouth care happens at the water bowl, at every refill\nNo holding, no scratches, no hiding\nA measured amount you can see: 3 to 6 pumps per 100 mL\nA routine you can keep up on a busy week",
+        "note": "A typical routine, described in words. Every pet is different.",
+        "todo_kind": "IMAGE NEEDED",
+        "todo": "real owner photos taken in the same place, if GAILC wants to show a result here"
+      }
+    },
+    "sp12": {
+      "type": "gailc-sp-proof",
+      "settings": {
+        "sp": "12",
+        "heading": "Proof you can check",
+        "surface": "soft",
+        "eyebrow": "What we can show you",
+        "lead": "We only show what is on file. Where proof is still missing, we say nothing rather than guess."
+      },
+      "blocks": {
+        "card-1": {
+          "type": "card",
+          "settings": {
+            "kind": "reviews",
+            "label": "written buyer reviews on file",
+            "text": "From GAILC's own store listings in China, translated into English. A selection is shown below.",
+            "figure": "16"
+          }
+        },
+        "card-2": {
+          "type": "card",
+          "settings": {
+            "kind": "fact",
+            "label": "pumps per 100 mL of water",
+            "text": "The mixing ratio printed for both cat bottles.",
+            "figure": "3–6",
+            "source": "Source: product label"
+          }
+        },
+        "card-3": {
+          "type": "card",
+          "settings": {
+            "kind": "fact",
+            "label": "bottle sizes, one ratio",
+            "text": "102 mL and 305 mL, mixed exactly the same way.",
+            "figure": "2",
+            "source": "Source: product label"
+          }
+        },
+        "card-4": {
+          "type": "card",
+          "settings": {
+            "kind": "pending",
+            "label": "Proof still needed",
+            "text": "English lab report or supplier test for the breath effect"
+          }
+        }
+      },
+      "block_order": [
+        "card-1",
+        "card-2",
+        "card-3",
+        "card-4"
+      ]
+    },
+    "sp13": {
+      "type": "gailc-sp-story",
+      "settings": {
+        "sp": "13",
+        "heading": "Mouth care that actually happens",
+        "surface": "dark",
+        "eyebrow": "The outcome",
+        "lead": "Picture the routine at its simplest. You fill the bowl, press the pump a few times and walk away.",
+        "body": "<p>No brush to find, no cat to catch, no scratches on your arms. The job is done at the bowl, every day, by the cat. What you get back is the good part of living with a cat: the slow blink, the pillow, the face-to-face moments.</p>",
+        "layout": "promise",
+        "asset": "g-cdw-ugc-9.webp",
+        "alt": "A grey cat relaxing on a cushion beside its water bowl and a bottle of Cat Dental Water",
+        "ratio": "4 / 5",
+        "media_right": false,
+        "cta_label": "Add Cat Dental Water"
+      },
+      "blocks": {
+        "point-1": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Seconds, not a struggle",
+            "text": "Measure, pump, done."
+          }
+        },
+        "point-2": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Every bowl, every day",
+            "text": "No longer up to your cat's mood."
+          }
+        },
+        "point-3": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "One less thing to feel bad about",
+            "text": "Mouth care is finally on the done list."
+          }
+        }
+      },
+      "block_order": [
+        "point-1",
+        "point-2",
+        "point-3"
+      ]
+    },
+    "sp14": {
+      "type": "gailc-sp-steps",
+      "settings": {
+        "sp": "14",
+        "heading": "Three pumps to start",
+        "surface": "card",
+        "eyebrow": "How to use it",
+        "care": "<p>Store the bottle closed in a cool, dry place away from direct sunlight. For cats only.</p><p>One buyer suggests the small bottle if you have one cat: \"they get used fast and don't spoil.\"</p><p>Not intended to diagnose, treat, cure or prevent any disease. Ask your veterinarian about health concerns.</p>",
+        "ratio": "auto",
+        "todo_kind": "CONFIRM",
+        "todo": "shelf life after opening and how long a mixed bowl can stand; minimum age for kittens from the supplier spec"
+      },
+      "blocks": {
+        "step-1": {
+          "type": "step",
+          "settings": {
+            "title": "Measure fresh water into the bowl",
+            "text": "The amount of water decides how much to add."
+          }
+        },
+        "step-2": {
+          "type": "step",
+          "settings": {
+            "title": "Add 3 to 6 pumps for every 100 mL",
+            "text": "Start at 3 pumps and increase slowly."
+          }
+        },
+        "step-3": {
+          "type": "step",
+          "settings": {
+            "title": "Let your cat drink as usual",
+            "text": "Keep a separate bowl of plain fresh water available."
+          }
+        },
+        "step-4": {
+          "type": "step",
+          "settings": {
+            "title": "Mix a fresh bowl at every refill",
+            "text": "Both bottle sizes use the same ratio."
+          }
+        }
+      },
+      "block_order": [
+        "step-1",
+        "step-2",
+        "step-3",
+        "step-4"
+      ]
+    },
+    "sp15": {
+      "type": "gailc-sp-guarantee",
+      "settings": {
+        "sp": "15",
+        "surface": "soft",
+        "heading": "Try it at home. If it is not right, you get your money back.",
+        "days": 0,
+        "eyebrow": "Our promise",
+        "heading_pending": "If it is not right for your cat, write to us",
+        "body_pending": "<p>Every home and every pet is different, and some take a few days to settle into something new. If Cat Dental Water is not right for your cat, email support@gailcpet.com with your order number. A person reads every message and will put it right. We would rather fix a problem than keep a sale.</p>",
+        "body": "<p>Every home and every pet is different, and some take a few days to settle into something new. If Cat Dental Water is not right for your cat, email support@gailcpet.com with your order number. A person reads every message and will put it right. We would rather fix a problem than keep a sale.</p>",
+        "cta_label": "Add Cat Dental Water"
+      }
+    },
+    "sp16": {
+      "type": "gailc-sp-offer",
+      "settings": {
+        "sp": "16",
+        "heading": "Pick your bottle",
+        "surface": "page",
+        "eyebrow": "The offer",
+        "lead": "Two sizes, one cat formula, one mixing ratio.",
+        "body": "<p>The 102 mL bottle is the simple way to find out whether your cat takes to it. Buyers with one cat often prefer it, because it is used up while fresh. The 305 mL bottle suits a multi-cat home. The price you see is the price you pay, with no made-up discount.</p>",
+        "packs": "One 102 mL bottle of the cat formula. Use 3 to 6 pumps per 100 mL of water.\nOne 305 mL bottle of the cat formula. Use 3 to 6 pumps per 100 mL of water.",
+        "urgency": "A routine only works once it starts. Order today and the first bowl can be down the day your bottle arrives.",
+        "urgency_todo": "US delivery time and daily dispatch cut-off",
+        "reassure": "Secure checkout. Questions go to support@gailcpet.com.",
+        "cta_label": "Choose your bottle",
+        "scarcity": "We do not run countdown timers or fake low-stock warnings. If an option is out of stock, this page says so and the button switches off. When stock is tracked and running low, the real number shows here, and nothing else.",
+        "scarcity_todo": "batch size or restock lead time, if supply is limited in practice",
+        "show_stock": true
+      }
+    },
+    "sp18": {
+      "type": "gailc-reviews",
+      "settings": {
+        "sp": "18",
+        "heading": "What cat owners say",
+        "mode": "product",
+        "per_product": 6,
+        "surface": "soft",
+        "btn_label": "Read reviews for every product",
+        "eyebrow": "Real buyers",
+        "text": "Real buyers, in their own words. Each review shows where it came from and when it was written. The source has no star ratings, so we show none."
+      }
+    },
+    "sp18p": {
+      "type": "gailc-ugc",
+      "settings": {
+        "eyebrow": "Buyer photos",
+        "heading": "From buyers' homes",
+        "photo_source": "Buyer photos from GAILC's Tmall store, China. Shown as posted; not paired with the reviews above.",
+        "quotes": 0
+      },
+      "blocks": {
+        "photo-1": {
+          "type": "photo",
+          "settings": {
+            "cut": "g-cdw-ugc-1",
+            "alt": "A grey and white cat sitting next to a bottle of Cat Dental Water"
+          }
+        },
+        "photo-2": {
+          "type": "photo",
+          "settings": {
+            "cut": "g-cdw-ugc-2",
+            "alt": "A buyer holds the bottle in front of their cat"
+          }
+        },
+        "photo-3": {
+          "type": "photo",
+          "settings": {
+            "cut": "g-cdw-ugc-3",
+            "alt": "A cat beside the bottle and a measuring cup"
+          }
+        },
+        "photo-4": {
+          "type": "photo",
+          "settings": {
+            "cut": "g-cdw-ugc-6",
+            "alt": "A ginger cat sniffing the bottle"
+          }
+        },
+        "photo-5": {
+          "type": "photo",
+          "settings": {
+            "cut": "g-cdw-ugc-7",
+            "alt": "A ginger cat looking up at the bottle"
+          }
+        },
+        "photo-6": {
+          "type": "photo",
+          "settings": {
+            "cut": "g-cdw-ugc-8",
+            "alt": "A grey cat next to its water bowl and the bottle"
+          }
+        }
+      },
+      "block_order": [
+        "photo-1",
+        "photo-2",
+        "photo-3",
+        "photo-4",
+        "photo-5",
+        "photo-6"
+      ]
+    },
+    "sp19": {
+      "type": "gailc-faq",
+      "settings": {
+        "sp": "19",
+        "heading": "Questions, answered",
+        "schema": true,
+        "surface": "card",
+        "btn_label": "More help",
+        "eyebrow": "Good to know"
+      },
+      "blocks": {
+        "qa-1": {
+          "type": "qa",
+          "settings": {
+            "q": "Is it for cats only?",
+            "a": "<p>Yes. This is the cat formula. Dogs have their own Dog Dental Water, with its own label.</p>"
+          }
+        },
+        "qa-2": {
+          "type": "qa",
+          "settings": {
+            "q": "How much do I add?",
+            "a": "<p>Add 3 to 6 pumps for every 100 mL of fresh drinking water, using the pump supplied with your bottle. Start at 3 pumps.</p>"
+          }
+        },
+        "qa-3": {
+          "type": "qa",
+          "settings": {
+            "q": "My cat is fussy. Will they drink it?",
+            "a": "<p>Start at the low end and increase slowly, and keep a separate bowl of plain fresh water available. Most cats are curious about a new bowl; some need a few days.</p>"
+          }
+        },
+        "qa-4": {
+          "type": "qa",
+          "settings": {
+            "q": "Which size should I buy?",
+            "a": "<p>For one cat, many buyers prefer the 102 mL bottle so it is used up while fresh. The 305 mL bottle suits homes with more than one cat.</p>"
+          }
+        },
+        "qa-5": {
+          "type": "qa",
+          "settings": {
+            "q": "Does it replace brushing?",
+            "a": "<p>No. Brushing is still the most direct way to clean teeth. Dental water is an everyday addition for cats who refuse the brush.</p>"
+          }
+        },
+        "qa-6": {
+          "type": "qa",
+          "settings": {
+            "q": "Can kittens, or cats with a health condition, use it?",
+            "a": "<p>Ask your veterinarian first. This product is not intended to diagnose, treat, cure or prevent any disease.</p>",
+            "todo": "minimum age from the supplier spec"
+          }
+        },
+        "qa-7": {
+          "type": "qa",
+          "settings": {
+            "q": "How do I store it?",
+            "a": "<p>Keep the bottle closed in a cool, dry place away from direct sunlight.</p>",
+            "todo": "shelf life on the cat label"
+          }
+        },
+        "qa-8": {
+          "type": "qa",
+          "settings": {
+            "q": "Where do the reviews come from?",
+            "a": "<p>They are real reviews from buyers on GAILC's own store listings in China, translated into English. Each one shows its source and date. The source has no star ratings, so we show none.</p>"
+          }
+        },
+        "qa-9": {
+          "type": "qa",
+          "settings": {
+            "q": "How do I get help with an order?",
+            "a": "<p>Email support@gailcpet.com with your order number. A person reads every message.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "qa-1",
+        "qa-2",
+        "qa-3",
+        "qa-4",
+        "qa-5",
+        "qa-6",
+        "qa-7",
+        "qa-8",
+        "qa-9"
+      ]
+    },
+    "sp20": {
+      "type": "gailc-sp-service",
+      "settings": {
+        "sp": "20",
+        "heading": "A person answers your email",
+        "surface": "soft",
+        "eyebrow": "Help",
+        "lead": "Questions before you order and help after it go to the same inbox: support@gailcpet.com. A person reads every message, and cat owners get a straight answer."
+      },
+      "blocks": {
+        "card-1": {
+          "type": "card",
+          "settings": {
+            "icon": "mail",
+            "title": "Email us",
+            "text": "Write to support@gailcpet.com before or after you order.",
+            "todo": "reply time and support hours",
+            "link_label": "Write to support",
+            "email": "support@gailcpet.com"
+          }
+        },
+        "card-2": {
+          "type": "card",
+          "settings": {
+            "icon": "package-check",
+            "title": "Orders and delivery",
+            "text": "Shipping cost is shown at checkout before you pay.",
+            "todo": "US shipping zone, cost and delivery time",
+            "link_label": "Care and order help",
+            "to": "help"
+          }
+        },
+        "card-3": {
+          "type": "card",
+          "settings": {
+            "icon": "returns",
+            "title": "If it is not right",
+            "text": "Tell us your order number and what went wrong, and we will sort it out.",
+            "todo": "refund policy text",
+            "link_label": "Contact us",
+            "to": "contact"
+          }
+        }
+      },
+      "block_order": [
+        "card-1",
+        "card-2",
+        "card-3"
+      ]
+    },
+    "related": {
+      "type": "gailc-product-grid",
+      "settings": {
+        "eyebrow": "Goes well with",
+        "heading": "More from GAILC",
+        "collection_handle": "shop-all",
+        "limit": 4,
+        "cols": "4",
+        "chips": false,
+        "skip_current": true,
+        "surface": "page"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "sp06",
+    "sp07",
+    "sp08",
+    "sp09",
+    "sp10",
+    "sp11",
+    "sp12",
+    "sp13",
+    "sp14",
+    "sp15",
+    "sp16",
+    "sp18",
+    "sp18p",
+    "sp19",
+    "sp20",
+    "related"
+  ]
+}

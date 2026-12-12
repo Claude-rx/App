@@ -1,0 +1,46 @@
+{%- comment -%}
+  Buyer photos and buyer words (Part 6.1). Photos are real buyer uploads from GAILC's Tmall store (metadata stripped);
+  the library de-duplicates photos, so a photo is never paired with a quote. Quotes come from the curated
+  gailc_page.reviews metafield (word for word, source and date shown).
+{%- endcomment -%}
+{%- assign s = section.settings -%}
+<section class="g-v3-section" aria-labelledby="ugc-{{ section.id }}">
+  <div class="g-container">
+    <div class="g-head3">
+      <p class="g-airy">{{ s.eyebrow | escape }}</p>
+      <h2 id="ugc-{{ section.id }}">{{ s.heading | escape }}</h2>
+      {%- if s.text != blank -%}<p>{{ s.text | escape }}</p>{%- endif -%}
+    </div>
+    <div class="g-ugc{% if section.blocks.size > 8 %} g-ugc--6{% endif %}">
+      {%- for b in section.blocks -%}
+        <figure {{ b.shopify_attributes }}>{%- render 'gailc-asset', name: b.settings.cut, alt: b.settings.alt -%}</figure>
+      {%- endfor -%}
+    </div>
+    <p class="g-src" style="margin-top:12px">{{ s.photo_source | escape }}</p>
+    {%- if s.product != blank or s.product2 != blank -%}
+      <ul class="g-quotes" style="list-style:none;padding:0">
+        {%- assign half = s.quotes | divided_by: 2 -%}{%- assign rest = s.quotes | minus: half -%}
+        {%- if s.product != blank -%}{%- render 'gailc-reviews-list', product: s.product, limit: rest -%}{%- endif -%}
+        {%- if s.product2 != blank -%}{%- render 'gailc-reviews-list', product: s.product2, limit: half -%}{%- endif -%}
+      </ul>
+    {%- endif -%}
+    {%- if s.link_label != blank -%}<p style="margin-top:28px"><a class="g-bar" href="{% render 'gailc-links', to: 'reviews' %}">{{ s.link_label | escape }}</a></p>{%- endif -%}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "GAILC buyer photos",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "text", "id": "heading", "label": "Heading" },
+    { "type": "textarea", "id": "text", "label": "Text" },
+    { "type": "text", "id": "photo_source", "label": "Photo source line", "default": "Buyer photos from GAILC's Tmall store, China. Shown as posted; not paired with the quotes below." },
+    { "type": "product", "id": "product", "label": "Quotes from product" },
+    { "type": "product", "id": "product2", "label": "And from product" },
+    { "type": "range", "id": "quotes", "label": "Quotes shown", "min": 0, "max": 6, "step": 1, "default": 3 },
+    { "type": "text", "id": "link_label", "label": "Link to all reviews" }
+  ],
+  "blocks": [ { "type": "photo", "name": "Buyer photo", "limit": 12, "settings": [ { "type": "text", "id": "cut", "label": "Photo (theme asset name)" }, { "type": "text", "id": "alt", "label": "Image description" } ] } ],
+  "presets": [ { "name": "GAILC buyer photos" } ]
+}
+{% endschema %}

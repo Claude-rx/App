@@ -15,8 +15,13 @@
   assign g_tag = heading | default: 'h3'
 -%}
 <article class="g-pcard">
-  <div class="g-pcard__media">
-    {%- if product.featured_image -%}
+  {%- capture g_cut -%}{%- render 'gailc-catalog', handle: product.handle, field: 'cut' -%}{%- endcapture -%}
+  {%- assign g_cut = g_cut | strip -%}
+  <div class="g-pcard__media{% if g_cut != blank %} g-pcard__media--cut g-dots{% endif %}">
+    {%- if g_cut != blank -%}
+      {%- comment -%} The GAILC studio cut-out from the Drive library, not the supplier listing photo. {%- endcomment -%}
+      {%- render 'gailc-asset', name: g_cut, alt: product.title, eager: eager -%}
+    {%- elsif product.featured_image -%}
       <img src="{{ product.featured_image | image_url: width: 600 }}"
         srcset="{{ product.featured_image | image_url: width: 360 }} 360w, {{ product.featured_image | image_url: width: 600 }} 600w, {{ product.featured_image | image_url: width: 900 }} 900w"
         sizes="(min-width: 990px) 300px, (min-width: 750px) 30vw, 46vw"

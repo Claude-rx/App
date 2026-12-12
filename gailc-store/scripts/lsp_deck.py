@@ -47,7 +47,7 @@ TODO_TOKENS = {"REAL REVIEW NEEDED", "PROOF NEEDED", "REAL B/A NEEDED", "CONFIRM
 
 SECTION_RE = re.compile(r"^##\s+(\d{1,2})\s*[·\-–—.|:]\s*(.+?)\s*$")
 TOKEN_LINE_RE = re.compile(r"^\[([A-Z][A-Z /]*?)\s*:\s*(.*)\]\s*$")
-TODO_INLINE_RE = re.compile(r"\[(REAL REVIEW NEEDED|PROOF NEEDED|REAL B/A NEEDED|CONFIRM)\s*:\s*([^\[\]]*)\]")
+TODO_INLINE_RE = re.compile(r"\[(REAL REVIEW NEEDED|PROOF NEEDED|REAL B/A NEEDED|IMAGE NEEDED|LEGAL CHECK|CONFIRM)\s*:\s*([^\[\]]*)\]")
 COMMENT_RE = re.compile(r"<!--.*?-->", re.S)
 
 

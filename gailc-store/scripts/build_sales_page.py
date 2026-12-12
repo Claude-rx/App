@@ -11,6 +11,8 @@ Deck conventions
   <!-- @key value -->        builder directive for the section it sits in.  Keys: eyebrow, surface (page|soft|card|dark),
                              layout (points|flow|promise), photo (product photo number), asset, alt, caption, dramatization,
                              media (left|right), ratio, us, cols (Category 1 | Category 2 | Category 3), icon defaults.
+                             01: gallery (theme image names, comma separated), badge (environment|skin|stomach).
+                             18: photos (buyer photo names, comma separated), photo_alts (| separated), photo_heading.
   ### Heading                the section heading (section 02: the headline).
   first paragraph            the lead (02: sub-headline, 03: summary).  Later paragraphs: the body.
   "Note: ..."                small print under the block.     "Reassure: ..." (16) line under the button.
@@ -22,7 +24,7 @@ Deck conventions
   [BEFORE: ...] [AFTER: ...] one line each (11).               [CTA: label] the button of that section.
   [OFFER: name | price | compare | note | badge]  (05, 16)     only the note is used: prices come live from Shopify.
   **Q: ...** + answer        an FAQ (19).
-  [CONFIRM: ...] [PROOF NEEDED: ...] [REAL B/A NEEDED: ...]    never shown to shoppers: they become preview-only markers.
+  [CONFIRM: ...] [PROOF NEEDED: ...] [REAL B/A NEEDED: ...] [IMAGE NEEDED: ...] [LEGAL CHECK: ...]    never shown to shoppers: they become preview-only markers.
 """
 import html
 import json
@@ -38,7 +40,8 @@ DISCLAIMER = "Not intended to diagnose, treat, cure or prevent any disease. Ask 
 DIRECTIVE_RE = re.compile(r"<!--\s*@(\w+)\s+(.*?)\s*-->")
 SECTION_RE = re.compile(r"^##\s+(\d{1,2})\s*[·\-–—.|:]")
 ICON_RE = re.compile(r"^\{([a-z-]+)\}\s*")
-KIND = {"CONFIRM": "CONFIRM", "PROOF NEEDED": "PROOF NEEDED", "REAL B/A NEEDED": "IMAGE NEEDED", "REAL REVIEW NEEDED": "REAL REVIEW NEEDED"}
+KIND = {"CONFIRM": "CONFIRM", "PROOF NEEDED": "PROOF NEEDED", "REAL B/A NEEDED": "IMAGE NEEDED", "IMAGE NEEDED": "IMAGE NEEDED",
+        "REAL REVIEW NEEDED": "REAL REVIEW NEEDED", "LEGAL CHECK": "LEGAL CHECK"}
 
 
 def directives(raw):
@@ -398,6 +401,11 @@ def build(deck_path):
     # 01-05: the buy box.  01 is the product gallery (live product photos); prices and options are live product data.
     main = {"headline": S[2].heading, "cta_label": (S[5].cta().get("cta_label") or fm.get("cta_label") or "Add to cart"),
             "pack_notes": True, "show_details": False, "guarantee_days": int(D.get(4, {}).get("days", 0))}
+    d1 = D.get(1, {})
+    if d1.get("gallery"):
+        main["gallery"] = "\n".join(x.strip() for x in d1["gallery"].split(",") if x.strip())
+    if d1.get("badge"):
+        main["badge"] = "gailc-badge-" + d1["badge"].strip()
     if S[2].paras:
         main["subhead"] = plain(S[2].paras[0])
     if S[3].paras:
@@ -431,6 +439,16 @@ def build(deck_path):
         ("sp15",) + guarantee(S[15]),
         ("sp16",) + offer(S[16], S[17]),
         ("sp18",) + reviews(S[18]),
+    ]
+    d18 = D.get(18, {})
+    if d18.get("photos"):
+        stems = [x.strip() for x in d18["photos"].split(",") if x.strip()]
+        alts = [x.strip() for x in d18.get("photo_alts", "").split("|")]
+        sections.append(("sp18p", "gailc-ugc", {"eyebrow": "Buyer photos", "heading": d18.get("photo_heading", "From buyers' homes"),
+                         "photo_source": "Buyer photos from GAILC's Tmall store, China. Shown as posted; not paired with the reviews above.",
+                         "quotes": 0}, [("photo", {"cut": st, "alt": (alts[i] if i < len(alts) and alts[i] else f"A buyer's photo, {i + 1} of {len(stems)}")})
+                                         for i, st in enumerate(stems[:12])]))
+    sections += [
         ("sp19",) + faq(S[19]),
         ("sp20",) + service(S[20]),
         ("related", "gailc-product-grid", {"eyebrow": "Goes well with", "heading": "More from GAILC", "collection_handle": "shop-all",

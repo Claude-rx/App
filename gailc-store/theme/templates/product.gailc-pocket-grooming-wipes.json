@@ -1,0 +1,732 @@
+{
+  "layout": "gailc",
+  "sections": {
+    "main": {
+      "type": "gailc-pdp",
+      "settings": {
+        "headline": "A wipe-down that stays on your hand",
+        "cta_label": "Add to cart",
+        "pack_notes": true,
+        "show_details": false,
+        "guarantee_days": 0,
+        "gallery": "g-wipe-cut\ng-wipe-ugc-3\ng-wipe-ugc-2",
+        "badge": "gailc-badge-skin",
+        "subhead": "Glove-shaped grooming wipes in a pocket pack. Ten per pack, for quick cleanups between baths.",
+        "summary": "After a walk or a roll in the garden, a full wash is too much and a flat wipe slips and tears. GAILC Pocket Grooming Wipes are glove-shaped. Slip one over your hand, gently wipe the coat, and discard it. Reseal the pack to keep the rest moist. Buyers use them on dogs after walks and on cats who refuse a bath.",
+        "benefits": "A glove shape that stays on your hand\nTen wipes in a pocket-sized pack\nReseal to keep the rest moist\nBuyers say there is plenty of moisture and a light fragrance",
+        "packs": "One pocket pack containing ten glove wipes.",
+        "safety": "Reseal the pack after each use. Store it in a cool place out of direct sunlight."
+      },
+      "blocks": {
+        "assure-1": {
+          "type": "assure",
+          "settings": {
+            "icon": "lock",
+            "text": "Secure checkout"
+          }
+        },
+        "assure-2": {
+          "type": "assure",
+          "settings": {
+            "icon": "mail",
+            "text": "Questions? Email support@gailcpet.com"
+          }
+        },
+        "assure-3": {
+          "type": "assure",
+          "settings": {
+            "icon": "truck",
+            "text": "Shipping cost is shown at checkout before you pay",
+            "todo": "US shipping zone, cost and delivery time"
+          }
+        }
+      },
+      "block_order": [
+        "assure-1",
+        "assure-2",
+        "assure-3"
+      ]
+    },
+    "sp06": {
+      "type": "gailc-sp-story",
+      "settings": {
+        "sp": "06",
+        "heading": "Muddy paws. A cat who will not be bathed.",
+        "surface": "page",
+        "eyebrow": "The problem",
+        "lead": "Your dog comes back from the park with half of it on his legs. Your cat has something in her coat and has made it clear there will be no bath.",
+        "body": "<p>A full wash is too much for an ordinary walk, and a towel just moves the dirt around. Flat wipes slip off your fingers and tear halfway down a leg.</p><p>So you either skip it or start a battle. One buyer called it what it is: bath-time battles.</p>",
+        "layout": "points",
+        "asset": "g-wipe-ugc-1.webp",
+        "alt": "A white cat sniffing a GAILC pocket wipe pack",
+        "ratio": "4 / 5",
+        "media_right": true
+      },
+      "blocks": {
+        "point-1": {
+          "type": "point",
+          "settings": {
+            "icon": "paw",
+            "title": "After every walk",
+            "text": "Paws, legs and belly."
+          }
+        },
+        "point-2": {
+          "type": "point",
+          "settings": {
+            "icon": "cat",
+            "title": "Bath refusers",
+            "text": "Cats who will not go near water."
+          }
+        },
+        "point-3": {
+          "type": "point",
+          "settings": {
+            "icon": "hand",
+            "title": "Flat wipes slip",
+            "text": "And tear halfway."
+          }
+        }
+      },
+      "block_order": [
+        "point-1",
+        "point-2",
+        "point-3"
+      ]
+    },
+    "sp07": {
+      "type": "gailc-sp-story",
+      "settings": {
+        "sp": "07",
+        "heading": "Why quick cleanups go wrong",
+        "surface": "soft",
+        "eyebrow": "Why it happens",
+        "lead": "The tool matters more than the effort.",
+        "body": "<p>A flat wipe is held by your fingertips. It slides, bunches and tears, so you need three for one leg and still miss spots.</p><p>A full bath fixes everything but costs half an hour and a lot of goodwill. For everyday dirt, the gap between the two is where most owners give up.</p>",
+        "layout": "flow"
+      },
+      "blocks": {
+        "point-1": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Everyday dirt",
+            "text": "Walks, gardens, play."
+          }
+        },
+        "point-2": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Flat wipes slip",
+            "text": "Bunched and torn."
+          }
+        },
+        "point-3": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "A bath is too much",
+            "text": "For an ordinary day."
+          }
+        },
+        "point-4": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "So it gets skipped",
+            "text": "And the dirt comes indoors."
+          }
+        }
+      },
+      "block_order": [
+        "point-1",
+        "point-2",
+        "point-3",
+        "point-4"
+      ]
+    },
+    "sp08": {
+      "type": "gailc-sp-story",
+      "settings": {
+        "sp": "08",
+        "heading": "A glove you wipe with",
+        "surface": "card",
+        "eyebrow": "How it works",
+        "lead": "That is why the wipe is shaped like a mitt.",
+        "body": "<p>Open the pack, take out one mitt and slip it over your hand. Your whole palm does the work, so you control where you wipe and the wipe stays put.</p><p>Gently wipe the coat, then discard the used mitt. Reseal the pack straight away so the other wipes stay moist for next time.</p>",
+        "layout": "flow",
+        "asset": "g-wipe-ugc-2.webp",
+        "alt": "A buyer's hand in a glove wipe over a white cat's coat",
+        "ratio": "1 / 1",
+        "todo_kind": "CONFIRM",
+        "todo": "English ingredient list for the wipe liquid; preservative in the wipe liquid before any use near the face"
+      },
+      "blocks": {
+        "point-1": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Slip it on",
+            "text": "One mitt over your hand."
+          }
+        },
+        "point-2": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Wipe gently",
+            "text": "Coat, legs and paws."
+          }
+        },
+        "point-3": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Reseal",
+            "text": "Keep the rest moist."
+          }
+        }
+      },
+      "block_order": [
+        "point-1",
+        "point-2",
+        "point-3"
+      ]
+    },
+    "sp09": {
+      "type": "gailc-sp-compare",
+      "settings": {
+        "sp": "09",
+        "heading": "Why the usual options fall short",
+        "surface": "soft",
+        "eyebrow": "How it compares",
+        "lead": "Every option cleans something. Few of them fit a busy doorway.",
+        "note": "Categories only, no brands.",
+        "us": "Glove wipes",
+        "col1": "Flat wipes",
+        "col2": "Old towel",
+        "col3": "Full bath"
+      },
+      "blocks": {
+        "row-1": {
+          "type": "row",
+          "settings": {
+            "label": "Stays on your hand",
+            "us": "yes",
+            "c1": "no",
+            "c2": "no",
+            "c3": "text",
+            "c3_note": "Not needed"
+          }
+        },
+        "row-2": {
+          "type": "row",
+          "settings": {
+            "label": "Ready at the door",
+            "us": "yes",
+            "c1": "yes",
+            "c2": "yes",
+            "c3": "no"
+          }
+        },
+        "row-3": {
+          "type": "row",
+          "settings": {
+            "label": "Pocket-sized",
+            "us": "yes",
+            "c1": "text",
+            "c1_note": "Varies",
+            "c2": "no",
+            "c3": "no"
+          }
+        },
+        "row-4": {
+          "type": "row",
+          "settings": {
+            "label": "No drying afterwards",
+            "us": "yes",
+            "c1": "yes",
+            "c2": "text",
+            "c2_note": "Damp coat",
+            "c3": "no"
+          }
+        }
+      },
+      "block_order": [
+        "row-1",
+        "row-2",
+        "row-3",
+        "row-4"
+      ]
+    },
+    "sp10": {
+      "type": "gailc-sp-story",
+      "settings": {
+        "sp": "10",
+        "heading": "Why owners keep a pack nearby",
+        "surface": "page",
+        "eyebrow": "Why it works",
+        "lead": "The best cleanup is the one you can do in the doorway.",
+        "layout": "points"
+      },
+      "blocks": {
+        "point-1": {
+          "type": "point",
+          "settings": {
+            "icon": "hand",
+            "title": "Glove shape",
+            "text": "It stays on your hand."
+          }
+        },
+        "point-2": {
+          "type": "point",
+          "settings": {
+            "icon": "droplets",
+            "title": "Plenty of moisture",
+            "text": "Enough for a big cat, says one buyer."
+          }
+        },
+        "point-3": {
+          "type": "point",
+          "settings": {
+            "icon": "leaf",
+            "title": "Light fragrance",
+            "text": "Buyers describe a light scent."
+          }
+        },
+        "point-4": {
+          "type": "point",
+          "settings": {
+            "icon": "package",
+            "title": "Pocket pack",
+            "text": "Ten wipes, easy to carry."
+          }
+        },
+        "point-5": {
+          "type": "point",
+          "settings": {
+            "icon": "cat",
+            "title": "Kittens too",
+            "text": "One buyer says their kitten does not reject it."
+          }
+        },
+        "point-6": {
+          "type": "point",
+          "settings": {
+            "icon": "paw",
+            "title": "Dogs and cats",
+            "text": "After walks and play."
+          }
+        }
+      },
+      "block_order": [
+        "point-1",
+        "point-2",
+        "point-3",
+        "point-4",
+        "point-5",
+        "point-6"
+      ]
+    },
+    "sp11": {
+      "type": "gailc-sp-ba",
+      "settings": {
+        "sp": "11",
+        "heading": "The same walk, two ways",
+        "surface": "card",
+        "eyebrow": "A week at home",
+        "lead": "A written picture of the routine, not a photo of a result.",
+        "before": "Mud through the hallway\nA towel that smears it around\nA torn flat wipe\nA cat who hides at bath time",
+        "after": "A mitt at the door\nOne wipe for legs and paws\nNo drying needed\nA cleanup that takes a minute",
+        "note": "A typical routine, described in words. Every pet is different.",
+        "todo_kind": "IMAGE NEEDED",
+        "todo": "real owner photos taken in the same place, if GAILC wants to show a result here"
+      }
+    },
+    "sp12": {
+      "type": "gailc-sp-proof",
+      "settings": {
+        "sp": "12",
+        "heading": "Proof you can check",
+        "surface": "soft",
+        "eyebrow": "What we can show you",
+        "lead": "We only show what is on file. Where proof is still missing, we say nothing rather than guess."
+      },
+      "blocks": {
+        "card-1": {
+          "type": "card",
+          "settings": {
+            "kind": "reviews",
+            "label": "buyer reviews on file",
+            "text": "From GAILC's own store listings in China, translated into English.",
+            "figure": "12"
+          }
+        },
+        "card-2": {
+          "type": "card",
+          "settings": {
+            "kind": "fact",
+            "label": "glove wipes per pack",
+            "text": "In a pocket-sized resealable pack.",
+            "figure": "10",
+            "source": "Source: product pack"
+          }
+        },
+        "card-3": {
+          "type": "card",
+          "settings": {
+            "kind": "pending",
+            "label": "Proof still needed",
+            "text": "wipe size"
+          }
+        }
+      },
+      "block_order": [
+        "card-1",
+        "card-2",
+        "card-3"
+      ]
+    },
+    "sp13": {
+      "type": "gailc-sp-story",
+      "settings": {
+        "sp": "13",
+        "heading": "Clean enough to come inside",
+        "surface": "dark",
+        "eyebrow": "The outcome",
+        "lead": "Imagine the walk ending at the door, not in the bathroom.",
+        "body": "<p>You slip on a mitt, wipe the legs and paws, and your dog trots in. Your cat gets a gentle wipe-down without a single drop of bath water. A minute, a mitt in the bin, and the house stays clean.</p>",
+        "layout": "promise",
+        "asset": "g-wipe-ugc-3.webp",
+        "alt": "A white cat sitting on a cushion beside a glove wipe",
+        "ratio": "4 / 5",
+        "media_right": false,
+        "cta_label": "Add Pocket Grooming Wipes"
+      },
+      "blocks": {
+        "point-1": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "A minute",
+            "text": "At the door."
+          }
+        },
+        "point-2": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "No battle",
+            "text": "No bath, no drying."
+          }
+        },
+        "point-3": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Clean floors",
+            "text": "The dirt stays outside."
+          }
+        }
+      },
+      "block_order": [
+        "point-1",
+        "point-2",
+        "point-3"
+      ]
+    },
+    "sp14": {
+      "type": "gailc-sp-steps",
+      "settings": {
+        "sp": "14",
+        "heading": "How to use them",
+        "surface": "card",
+        "eyebrow": "How to use it",
+        "care": "<p>Avoid the eyes and any broken skin. Store the sealed pack in a cool place out of direct sunlight.</p>",
+        "ratio": "auto"
+      },
+      "blocks": {
+        "step-1": {
+          "type": "step",
+          "settings": {
+            "title": "Open the pack",
+            "text": "Take out one mitt."
+          }
+        },
+        "step-2": {
+          "type": "step",
+          "settings": {
+            "title": "Slip it over your hand",
+            "text": "Your palm does the work."
+          }
+        },
+        "step-3": {
+          "type": "step",
+          "settings": {
+            "title": "Gently wipe the coat",
+            "text": "Legs, paws and body."
+          }
+        },
+        "step-4": {
+          "type": "step",
+          "settings": {
+            "title": "Discard and reseal",
+            "text": "Close the pack to keep the others moist."
+          }
+        }
+      },
+      "block_order": [
+        "step-1",
+        "step-2",
+        "step-3",
+        "step-4"
+      ]
+    },
+    "sp15": {
+      "type": "gailc-sp-guarantee",
+      "settings": {
+        "sp": "15",
+        "surface": "soft",
+        "heading": "Try it at home. If it is not right, you get your money back.",
+        "days": 0,
+        "eyebrow": "Our promise",
+        "heading_pending": "If it is not right for your pet, write to us",
+        "body_pending": "<p>Every home and every pet is different, and some take a few days to settle into something new. If Pocket Grooming Wipes is not right for your pet, email support@gailcpet.com with your order number. A person reads every message and will put it right. We would rather fix a problem than keep a sale.</p>",
+        "body": "<p>Every home and every pet is different, and some take a few days to settle into something new. If Pocket Grooming Wipes is not right for your pet, email support@gailcpet.com with your order number. A person reads every message and will put it right. We would rather fix a problem than keep a sale.</p>",
+        "cta_label": "Add Pocket Grooming Wipes"
+      }
+    },
+    "sp16": {
+      "type": "gailc-sp-offer",
+      "settings": {
+        "sp": "16",
+        "heading": "Keep a pack by the door",
+        "surface": "page",
+        "eyebrow": "The offer",
+        "lead": "Ten glove wipes in a pocket pack.",
+        "body": "<p>Keep one by the lead and one in the car or your bag. A quick wipe-down is there whenever your pet needs it. The price you see is the price you pay, with no made-up discount.</p>",
+        "packs": "One pocket pack containing ten glove wipes.",
+        "urgency": "The next muddy walk is coming. Order today and the pack can be by the door the day it arrives.",
+        "urgency_todo": "US delivery time and daily dispatch cut-off",
+        "reassure": "Secure checkout. Questions go to support@gailcpet.com.",
+        "cta_label": "Add the wipes",
+        "scarcity": "We do not run countdown timers or fake low-stock warnings. If an option is out of stock, this page says so and the button switches off. When stock is tracked and running low, the real number shows here, and nothing else.",
+        "scarcity_todo": "batch size or restock lead time, if supply is limited in practice",
+        "show_stock": true
+      }
+    },
+    "sp18": {
+      "type": "gailc-reviews",
+      "settings": {
+        "sp": "18",
+        "heading": "What owners say",
+        "mode": "product",
+        "per_product": 6,
+        "surface": "soft",
+        "btn_label": "Read reviews for every product",
+        "eyebrow": "Real buyers",
+        "text": "Real buyers, in their own words. Each review shows where it came from and when it was written. The source has no star ratings, so we show none."
+      }
+    },
+    "sp18p": {
+      "type": "gailc-ugc",
+      "settings": {
+        "eyebrow": "Buyer photos",
+        "heading": "From buyers' homes",
+        "photo_source": "Buyer photos from GAILC's Tmall store, China. Shown as posted; not paired with the reviews above.",
+        "quotes": 0
+      },
+      "blocks": {
+        "photo-1": {
+          "type": "photo",
+          "settings": {
+            "cut": "g-wipe-ugc-1",
+            "alt": "A white cat sniffs the pocket wipe pack"
+          }
+        },
+        "photo-2": {
+          "type": "photo",
+          "settings": {
+            "cut": "g-wipe-ugc-2",
+            "alt": "A glove wipe on a buyer's hand above a white cat"
+          }
+        },
+        "photo-3": {
+          "type": "photo",
+          "settings": {
+            "cut": "g-wipe-ugc-3",
+            "alt": "A white cat on a cushion beside a used glove wipe"
+          }
+        }
+      },
+      "block_order": [
+        "photo-1",
+        "photo-2",
+        "photo-3"
+      ]
+    },
+    "sp19": {
+      "type": "gailc-faq",
+      "settings": {
+        "sp": "19",
+        "heading": "Questions, answered",
+        "schema": true,
+        "surface": "card",
+        "btn_label": "More help",
+        "eyebrow": "Good to know"
+      },
+      "blocks": {
+        "qa-1": {
+          "type": "qa",
+          "settings": {
+            "q": "Is this the finger wipe?",
+            "a": "<p>No. This is the pocket glove-wipe pack. GAILC Finger Wipes are a separate, smaller format.</p>"
+          }
+        },
+        "qa-2": {
+          "type": "qa",
+          "settings": {
+            "q": "How many wipes are in a pack?",
+            "a": "<p>Ten glove wipes per pocket pack.</p>"
+          }
+        },
+        "qa-3": {
+          "type": "qa",
+          "settings": {
+            "q": "How do I keep them moist?",
+            "a": "<p>Reseal the pack after each use and store it in a cool place out of direct sunlight.</p>"
+          }
+        },
+        "qa-4": {
+          "type": "qa",
+          "settings": {
+            "q": "Does it have a scent?",
+            "a": "<p>Buyers describe a light fragrance.</p>"
+          }
+        },
+        "qa-5": {
+          "type": "qa",
+          "settings": {
+            "q": "Can I use it on my cat?",
+            "a": "<p>Buyers use it on cats and kittens. Avoid the eyes and any broken skin.</p>"
+          }
+        },
+        "qa-6": {
+          "type": "qa",
+          "settings": {
+            "q": "Can I use it on the face?",
+            "a": "<p>Avoid the eyes.</p>",
+            "todo": "face use, pending the ingredient review"
+          }
+        },
+        "qa-7": {
+          "type": "qa",
+          "settings": {
+            "q": "Where do the reviews come from?",
+            "a": "<p>They are real reviews from buyers on GAILC's own store listings in China, translated into English. Each one shows its source and date. The source has no star ratings, so we show none.</p>"
+          }
+        },
+        "qa-8": {
+          "type": "qa",
+          "settings": {
+            "q": "How do I get help with an order?",
+            "a": "<p>Email support@gailcpet.com with your order number. A person reads every message.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "qa-1",
+        "qa-2",
+        "qa-3",
+        "qa-4",
+        "qa-5",
+        "qa-6",
+        "qa-7",
+        "qa-8"
+      ]
+    },
+    "sp20": {
+      "type": "gailc-sp-service",
+      "settings": {
+        "sp": "20",
+        "heading": "A person answers your email",
+        "surface": "soft",
+        "eyebrow": "Help",
+        "lead": "Questions before you order and help after it go to the same inbox: support@gailcpet.com. A person reads every message, and pet owners get a straight answer."
+      },
+      "blocks": {
+        "card-1": {
+          "type": "card",
+          "settings": {
+            "icon": "mail",
+            "title": "Email us",
+            "text": "Write to support@gailcpet.com before or after you order.",
+            "todo": "reply time and support hours",
+            "link_label": "Write to support",
+            "email": "support@gailcpet.com"
+          }
+        },
+        "card-2": {
+          "type": "card",
+          "settings": {
+            "icon": "package-check",
+            "title": "Orders and delivery",
+            "text": "Shipping cost is shown at checkout before you pay.",
+            "todo": "US shipping zone, cost and delivery time",
+            "link_label": "Care and order help",
+            "to": "help"
+          }
+        },
+        "card-3": {
+          "type": "card",
+          "settings": {
+            "icon": "returns",
+            "title": "If it is not right",
+            "text": "Tell us your order number and what went wrong, and we will sort it out.",
+            "todo": "refund policy text",
+            "link_label": "Contact us",
+            "to": "contact"
+          }
+        }
+      },
+      "block_order": [
+        "card-1",
+        "card-2",
+        "card-3"
+      ]
+    },
+    "related": {
+      "type": "gailc-product-grid",
+      "settings": {
+        "eyebrow": "Goes well with",
+        "heading": "More from GAILC",
+        "collection_handle": "shop-all",
+        "limit": 4,
+        "cols": "4",
+        "chips": false,
+        "skip_current": true,
+        "surface": "page"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "sp06",
+    "sp07",
+    "sp08",
+    "sp09",
+    "sp10",
+    "sp11",
+    "sp12",
+    "sp13",
+    "sp14",
+    "sp15",
+    "sp16",
+    "sp18",
+    "sp18p",
+    "sp19",
+    "sp20",
+    "related"
+  ]
+}

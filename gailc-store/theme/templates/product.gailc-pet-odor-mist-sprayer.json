@@ -1,0 +1,709 @@
+{
+  "layout": "gailc",
+  "sections": {
+    "main": {
+      "type": "gailc-pdp",
+      "settings": {
+        "headline": "A handheld mist for every spot in the house",
+        "cta_label": "Add to cart",
+        "pack_notes": true,
+        "show_details": false,
+        "guarantee_days": 0,
+        "gallery": "g-mist-cut",
+        "badge": "gailc-badge-environment",
+        "subhead": "A powered sprayer in the GAILC odor range. Mist surfaces, not pets.",
+        "summary": "When a home has several problem spots, a hand pump gets tiring and spots get skipped. The Pet Odor Mist Sprayer is a handheld powered head with a matching liquid bottle. Point it at the surface and press. On tile or sealed wood, mist once or twice, wait 1 to 2 minutes and wipe. On carpet, mist a little and blot.",
+        "benefits": "A powered head: press to mist, no pumping\nMatching 150 mL bottles fit the head\nClear directions for hard floors and carpet\nMist surfaces, not pets. Keep pets away until the area is dry",
+        "packs": "The mist sprayer with matching bottles. [CONFIRM: US pack contents and scent]",
+        "safety": "Use only on suitable household surfaces. Keep pets away until the area is dry."
+      },
+      "blocks": {
+        "assure-1": {
+          "type": "assure",
+          "settings": {
+            "icon": "lock",
+            "text": "Secure checkout"
+          }
+        },
+        "assure-2": {
+          "type": "assure",
+          "settings": {
+            "icon": "mail",
+            "text": "Questions? Email support@gailcpet.com"
+          }
+        },
+        "assure-3": {
+          "type": "assure",
+          "settings": {
+            "icon": "truck",
+            "text": "Shipping cost is shown at checkout before you pay",
+            "todo": "US shipping zone, cost and delivery time"
+          }
+        }
+      },
+      "block_order": [
+        "assure-1",
+        "assure-2",
+        "assure-3"
+      ]
+    },
+    "sp06": {
+      "type": "gailc-sp-story",
+      "settings": {
+        "sp": "06",
+        "heading": "Three spots, one tired hand",
+        "surface": "page",
+        "eyebrow": "The problem",
+        "lead": "In a pet home the smell is rarely in one place.",
+        "body": "<p>There is the corner by the litter box, the rug by the back door and the dog bed. Each needs a few sprays, and by the third your hand has had enough of pumping.</p><p>So the last spot gets skipped, and that is the one your pet goes back to. The smell lingers, and you end up opening windows instead.</p>",
+        "layout": "points",
+        "ratio": "4 / 5",
+        "media_right": true
+      },
+      "blocks": {
+        "point-1": {
+          "type": "point",
+          "settings": {
+            "icon": "home",
+            "title": "Several spots",
+            "text": "Not just one corner."
+          }
+        },
+        "point-2": {
+          "type": "point",
+          "settings": {
+            "icon": "hand",
+            "title": "Pumping gets tiring",
+            "text": "So spots get skipped."
+          }
+        },
+        "point-3": {
+          "type": "point",
+          "settings": {
+            "icon": "wind",
+            "title": "The smell lingers",
+            "text": "Where you stopped."
+          }
+        }
+      },
+      "block_order": [
+        "point-1",
+        "point-2",
+        "point-3"
+      ]
+    },
+    "sp07": {
+      "type": "gailc-sp-story",
+      "settings": {
+        "sp": "07",
+        "heading": "Why smells linger in a pet home",
+        "surface": "soft",
+        "eyebrow": "Why it happens",
+        "lead": "Odor sits in the surface, spot by spot.",
+        "body": "<p>Accidents leave residue in grout, wood grain and carpet fibres. Each spot needs its own treatment, and fragrance in the air does not reach any of them.</p><p>When the tool is tiring, coverage drops. Fewer spots get treated, and the ones left behind keep smelling.</p>",
+        "layout": "flow"
+      },
+      "blocks": {
+        "point-1": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Residue in the surface",
+            "text": "Spot by spot."
+          }
+        },
+        "point-2": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Fragrance misses it",
+            "text": "It stays in the air."
+          }
+        },
+        "point-3": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Tiring tools",
+            "text": "Mean skipped spots."
+          }
+        },
+        "point-4": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Smells linger",
+            "text": "Where you stopped."
+          }
+        }
+      },
+      "block_order": [
+        "point-1",
+        "point-2",
+        "point-3",
+        "point-4"
+      ]
+    },
+    "sp08": {
+      "type": "gailc-sp-story",
+      "settings": {
+        "sp": "08",
+        "heading": "Press, mist, move on",
+        "surface": "card",
+        "eyebrow": "How it works",
+        "lead": "That is why this sprayer is powered: you press, it mists, you move to the next spot.",
+        "body": "<p>Fit a matching bottle to the head. Point at the surface, press and let it mist. On hard floors, wait 1 to 2 minutes and wipe; on carpet, mist a little, wait and blot.</p><p>When a bottle runs out, fit another matching bottle. The head stays.</p>",
+        "layout": "flow",
+        "asset": "g-mist-cut.webp",
+        "alt": "The GAILC handheld mist sprayer with an orange bottle",
+        "ratio": "1 / 1",
+        "todo_kind": "CONFIRM",
+        "todo": "US scent. The chamomile option is not offered in the US while its ingredient review is open; battery or charging details"
+      },
+      "blocks": {
+        "point-1": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Fit",
+            "text": "A matching bottle on the head."
+          }
+        },
+        "point-2": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Mist",
+            "text": "Once or twice on the spot."
+          }
+        },
+        "point-3": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Wipe or blot",
+            "text": "After 1 to 2 minutes."
+          }
+        }
+      },
+      "block_order": [
+        "point-1",
+        "point-2",
+        "point-3"
+      ]
+    },
+    "sp09": {
+      "type": "gailc-sp-compare",
+      "settings": {
+        "sp": "09",
+        "heading": "Why other tools fall short",
+        "surface": "soft",
+        "eyebrow": "How it compares",
+        "lead": "The right tool is the one you will use on every spot.",
+        "note": "Categories only, no brands. Test a hidden spot first.",
+        "us": "Mist sprayer",
+        "col1": "Hand pump bottles",
+        "col2": "Fragrance sprays",
+        "col3": "Carpet machines"
+      },
+      "blocks": {
+        "row-1": {
+          "type": "row",
+          "settings": {
+            "label": "No pumping by hand",
+            "us": "yes",
+            "c1": "no",
+            "c2": "text",
+            "c2_note": "Aerosol",
+            "c3": "text",
+            "c3_note": "Machine"
+          }
+        },
+        "row-2": {
+          "type": "row",
+          "settings": {
+            "label": "Goes on the surface",
+            "us": "yes",
+            "c1": "yes",
+            "c2": "no",
+            "c2_note": "into the air",
+            "c3": "yes"
+          }
+        },
+        "row-3": {
+          "type": "row",
+          "settings": {
+            "label": "Ready in seconds",
+            "us": "yes",
+            "c1": "yes",
+            "c2": "yes",
+            "c3": "no"
+          }
+        },
+        "row-4": {
+          "type": "row",
+          "settings": {
+            "label": "Refill bottles",
+            "us": "yes",
+            "c1": "text",
+            "c1_note": "Varies",
+            "c2": "no",
+            "c3": "text",
+            "c3_note": "Varies"
+          }
+        }
+      },
+      "block_order": [
+        "row-1",
+        "row-2",
+        "row-3",
+        "row-4"
+      ]
+    },
+    "sp10": {
+      "type": "gailc-sp-story",
+      "settings": {
+        "sp": "10",
+        "heading": "Why it is easy to keep using",
+        "surface": "page",
+        "eyebrow": "Why it works",
+        "lead": "The best odor routine is the one that covers every spot.",
+        "layout": "points"
+      },
+      "blocks": {
+        "point-1": {
+          "type": "point",
+          "settings": {
+            "icon": "spray",
+            "title": "Powered mist",
+            "text": "Press, no pumping."
+          }
+        },
+        "point-2": {
+          "type": "point",
+          "settings": {
+            "icon": "refill",
+            "title": "Swap the bottle",
+            "text": "The head stays."
+          }
+        },
+        "point-3": {
+          "type": "point",
+          "settings": {
+            "icon": "home",
+            "title": "Surface directions",
+            "text": "Hard floors and carpet."
+          }
+        },
+        "point-4": {
+          "type": "point",
+          "settings": {
+            "icon": "timer",
+            "title": "Short wait",
+            "text": "1 to 2 minutes."
+          }
+        },
+        "point-5": {
+          "type": "point",
+          "settings": {
+            "icon": "hand",
+            "title": "Handheld",
+            "text": "Move between rooms easily."
+          }
+        },
+        "point-6": {
+          "type": "point",
+          "settings": {
+            "icon": "ban",
+            "title": "Not for pets",
+            "text": "Mist surfaces, not pets."
+          }
+        }
+      },
+      "block_order": [
+        "point-1",
+        "point-2",
+        "point-3",
+        "point-4",
+        "point-5",
+        "point-6"
+      ]
+    },
+    "sp11": {
+      "type": "gailc-sp-ba",
+      "settings": {
+        "sp": "11",
+        "heading": "The same week, two ways",
+        "surface": "card",
+        "eyebrow": "A week at home",
+        "lead": "A written picture of the routine, not a photo of a result.",
+        "before": "The third spot gets skipped\nPumping by hand\nWindows open all evening\nYour pet returns to the skipped spot",
+        "after": "Every spot gets a mist\nPress and move on\nA short wait, then wipe\nA home that smells like home",
+        "note": "A typical routine, described in words. Every pet is different.",
+        "todo_kind": "IMAGE NEEDED",
+        "todo": "real owner photos taken in the same place, if GAILC wants to show a result here"
+      }
+    },
+    "sp12": {
+      "type": "gailc-sp-proof",
+      "settings": {
+        "sp": "12",
+        "heading": "Proof you can check",
+        "surface": "soft",
+        "eyebrow": "What we can show you",
+        "lead": "We only show what is on file. Where proof is still missing, we say nothing rather than guess."
+      },
+      "blocks": {
+        "card-1": {
+          "type": "card",
+          "settings": {
+            "kind": "reviews",
+            "label": "buyer reviews on file",
+            "text": "From GAILC's store listings in China.",
+            "figure": "6"
+          }
+        },
+        "card-2": {
+          "type": "card",
+          "settings": {
+            "kind": "fact",
+            "label": "matching bottles",
+            "text": "GAILC shows six-bottle kits and refill packs for this model.",
+            "figure": "150 mL",
+            "source": "Source: GAILC product guide"
+          }
+        },
+        "card-3": {
+          "type": "card",
+          "settings": {
+            "kind": "fact",
+            "label": "wait on hard floors",
+            "text": "Then wipe with a damp cloth.",
+            "figure": "1–2 min",
+            "source": "Source: surface directions"
+          }
+        },
+        "card-4": {
+          "type": "card",
+          "settings": {
+            "kind": "pending",
+            "label": "Proof still needed",
+            "text": "lab result for this model's formula"
+          }
+        }
+      },
+      "block_order": [
+        "card-1",
+        "card-2",
+        "card-3",
+        "card-4"
+      ]
+    },
+    "sp13": {
+      "type": "gailc-sp-story",
+      "settings": {
+        "sp": "13",
+        "heading": "Every spot covered, in one walk round",
+        "surface": "dark",
+        "eyebrow": "The outcome",
+        "lead": "Imagine one walk round the house, and every spot done.",
+        "body": "<p>The litter corner, the back-door rug, the dog bed: press, mist, move on. A couple of minutes later you wipe and the job is finished. No sore hand, no skipped spot, no window open in January.</p>",
+        "layout": "promise",
+        "asset": "g-mist-cut.webp",
+        "alt": "The GAILC mist sprayer",
+        "ratio": "4 / 5",
+        "media_right": false,
+        "cta_label": "Add Pet Odor Mist Sprayer"
+      },
+      "blocks": {
+        "point-1": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Every spot",
+            "text": "Nothing skipped."
+          }
+        },
+        "point-2": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Easy on the hand",
+            "text": "Press, no pumping."
+          }
+        },
+        "point-3": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Done",
+            "text": "In one walk round."
+          }
+        }
+      },
+      "block_order": [
+        "point-1",
+        "point-2",
+        "point-3"
+      ]
+    },
+    "sp14": {
+      "type": "gailc-sp-steps",
+      "settings": {
+        "sp": "14",
+        "heading": "How to use it",
+        "surface": "card",
+        "eyebrow": "How to use it",
+        "care": "<p>Mist surfaces, not pets. Keep pets away until the area is dry. Store the sprayer upright.</p>",
+        "ratio": "auto",
+        "todo_kind": "CONFIRM",
+        "todo": "charging and storage directions"
+      },
+      "blocks": {
+        "step-1": {
+          "type": "step",
+          "settings": {
+            "title": "Fit a matching bottle",
+            "text": "Follow the pack for the head."
+          }
+        },
+        "step-2": {
+          "type": "step",
+          "settings": {
+            "title": "Test a hidden spot",
+            "text": "Check the surface care label."
+          }
+        },
+        "step-3": {
+          "type": "step",
+          "settings": {
+            "title": "Hard floors: mist 1 to 2 times, wait 1 to 2 minutes, wipe",
+            "text": "Use a damp cloth."
+          }
+        },
+        "step-4": {
+          "type": "step",
+          "settings": {
+            "title": "Carpet: mist a little, wait about 2 minutes, blot",
+            "text": "Do not soak the backing."
+          }
+        }
+      },
+      "block_order": [
+        "step-1",
+        "step-2",
+        "step-3",
+        "step-4"
+      ]
+    },
+    "sp15": {
+      "type": "gailc-sp-guarantee",
+      "settings": {
+        "sp": "15",
+        "surface": "soft",
+        "heading": "Try it at home. If it is not right, you get your money back.",
+        "days": 0,
+        "eyebrow": "Our promise",
+        "heading_pending": "If it is not right for your pet, write to us",
+        "body_pending": "<p>Every home and every pet is different, and some take a few days to settle into something new. If Pet Odor Mist Sprayer is not right for your pet, email support@gailcpet.com with your order number. A person reads every message and will put it right. We would rather fix a problem than keep a sale.</p>",
+        "body": "<p>Every home and every pet is different, and some take a few days to settle into something new. If Pet Odor Mist Sprayer is not right for your pet, email support@gailcpet.com with your order number. A person reads every message and will put it right. We would rather fix a problem than keep a sale.</p>",
+        "cta_label": "Add Pet Odor Mist Sprayer"
+      }
+    },
+    "sp16": {
+      "type": "gailc-sp-offer",
+      "settings": {
+        "sp": "16",
+        "heading": "The sprayer, with bottles to start",
+        "surface": "page",
+        "eyebrow": "The offer",
+        "lead": "One head you keep, bottles you swap.",
+        "body": "<p>GAILC lists the mist sprayer with matching 150 mL bottles. The US pack is being confirmed, and this page will show exactly what is in the box before anything ships. The price you see is the price you pay, with no made-up discount.</p>",
+        "packs": "The mist sprayer with matching bottles. [CONFIRM: US pack contents and scent]",
+        "urgency": "The spots are there today. Order now and the first walk round can happen the day it arrives.",
+        "urgency_todo": "US delivery time and daily dispatch cut-off",
+        "reassure": "Secure checkout. Questions go to support@gailcpet.com.",
+        "cta_label": "Add the sprayer",
+        "scarcity": "We do not run countdown timers or fake low-stock warnings. If an option is out of stock, this page says so and the button switches off. When stock is tracked and running low, the real number shows here, and nothing else.",
+        "scarcity_todo": "batch size or restock lead time, if supply is limited in practice",
+        "show_stock": true
+      }
+    },
+    "sp18": {
+      "type": "gailc-reviews",
+      "settings": {
+        "sp": "18",
+        "heading": "What owners say",
+        "mode": "product",
+        "per_product": 6,
+        "surface": "soft",
+        "btn_label": "Read reviews for every product",
+        "eyebrow": "Real buyers",
+        "text": "Real buyers, in their own words. Each review shows where it came from and when it was written. The source has no star ratings, so we show none."
+      }
+    },
+    "sp19": {
+      "type": "gailc-faq",
+      "settings": {
+        "sp": "19",
+        "heading": "Questions, answered",
+        "schema": true,
+        "surface": "card",
+        "btn_label": "More help",
+        "eyebrow": "Good to know"
+      },
+      "blocks": {
+        "qa-1": {
+          "type": "qa",
+          "settings": {
+            "q": "Do I spray it on my pet?",
+            "a": "<p>No. Mist surfaces, not pets. Keep pets away until the area is dry.</p>"
+          }
+        },
+        "qa-2": {
+          "type": "qa",
+          "settings": {
+            "q": "What is in the box?",
+            "a": "<p>GAILC shows the mist sprayer with six 150 mL bottles.</p>",
+            "todo": "US pack contents and scent"
+          }
+        },
+        "qa-3": {
+          "type": "qa",
+          "settings": {
+            "q": "How is it different from the Mist Gun kits?",
+            "a": "<p>Both are powered sprayers with refill bottles.</p>",
+            "todo": "the role of this model next to the Dog and Cat Mist Gun kits"
+          }
+        },
+        "qa-4": {
+          "type": "qa",
+          "settings": {
+            "q": "How do I use it on carpet?",
+            "a": "<p>Mist a small amount onto the spot, wait about 2 minutes, then blot with a paper towel. Do not soak the backing.</p>"
+          }
+        },
+        "qa-5": {
+          "type": "qa",
+          "settings": {
+            "q": "How do I refill it?",
+            "a": "<p>Remove the empty bottle and fit a matching GAILC bottle to the head.</p>"
+          }
+        },
+        "qa-6": {
+          "type": "qa",
+          "settings": {
+            "q": "Which scent is it?",
+            "a": "<p>The chamomile option is not offered in the US while its ingredient review is open.</p>",
+            "todo": "US scent"
+          }
+        },
+        "qa-7": {
+          "type": "qa",
+          "settings": {
+            "q": "Where do the reviews come from?",
+            "a": "<p>They are real reviews from buyers on GAILC's own store listings in China, translated into English. Each one shows its source and date. The source has no star ratings, so we show none.</p>"
+          }
+        },
+        "qa-8": {
+          "type": "qa",
+          "settings": {
+            "q": "How do I get help with an order?",
+            "a": "<p>Email support@gailcpet.com with your order number. A person reads every message.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "qa-1",
+        "qa-2",
+        "qa-3",
+        "qa-4",
+        "qa-5",
+        "qa-6",
+        "qa-7",
+        "qa-8"
+      ]
+    },
+    "sp20": {
+      "type": "gailc-sp-service",
+      "settings": {
+        "sp": "20",
+        "heading": "A person answers your email",
+        "surface": "soft",
+        "eyebrow": "Help",
+        "lead": "Questions before you order and help after it go to the same inbox: support@gailcpet.com. A person reads every message, and pet owners get a straight answer."
+      },
+      "blocks": {
+        "card-1": {
+          "type": "card",
+          "settings": {
+            "icon": "mail",
+            "title": "Email us",
+            "text": "Write to support@gailcpet.com before or after you order.",
+            "todo": "reply time and support hours",
+            "link_label": "Write to support",
+            "email": "support@gailcpet.com"
+          }
+        },
+        "card-2": {
+          "type": "card",
+          "settings": {
+            "icon": "package-check",
+            "title": "Orders and delivery",
+            "text": "Shipping cost is shown at checkout before you pay.",
+            "todo": "US shipping zone, cost and delivery time",
+            "link_label": "Care and order help",
+            "to": "help"
+          }
+        },
+        "card-3": {
+          "type": "card",
+          "settings": {
+            "icon": "returns",
+            "title": "If it is not right",
+            "text": "Tell us your order number and what went wrong, and we will sort it out.",
+            "todo": "refund policy text",
+            "link_label": "Contact us",
+            "to": "contact"
+          }
+        }
+      },
+      "block_order": [
+        "card-1",
+        "card-2",
+        "card-3"
+      ]
+    },
+    "related": {
+      "type": "gailc-product-grid",
+      "settings": {
+        "eyebrow": "Goes well with",
+        "heading": "More from GAILC",
+        "collection_handle": "shop-all",
+        "limit": 4,
+        "cols": "4",
+        "chips": false,
+        "skip_current": true,
+        "surface": "page"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "sp06",
+    "sp07",
+    "sp08",
+    "sp09",
+    "sp10",
+    "sp11",
+    "sp12",
+    "sp13",
+    "sp14",
+    "sp15",
+    "sp16",
+    "sp18",
+    "sp19",
+    "sp20",
+    "related"
+  ]
+}

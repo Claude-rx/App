@@ -1,0 +1,775 @@
+{
+  "layout": "gailc",
+  "sections": {
+    "main": {
+      "type": "gailc-pdp",
+      "settings": {
+        "headline": "Brushing that starts with a taste they like",
+        "cta_label": "Add to cart",
+        "pack_notes": true,
+        "show_details": false,
+        "guarantee_days": 0,
+        "gallery": "g-tp-cut-set\ng-tp-cut\ng-tp-ugc-7\ng-tp-ugc-12\ng-tp-ugc-5",
+        "badge": "gailc-badge-stomach",
+        "subhead": "Chicken-flavoured pet toothpaste in a pump bottle, with a brush sized for your pet.",
+        "summary": "Most brushing fails in the first minute: a strange taste, a big brush and a long session. This set starts with the taste. A pea-sized pump of chicken-flavoured paste comes first, then a brush sized for your pet, in short sessions. Pick the cat, small-dog or medium-to-large-dog kit, each with 80 g of paste.",
+        "benefits": "Chicken-flavoured paste, 80 g, in a pump bottle\nA brush matched to your pet: small for cats and small dogs, large for bigger dogs\nA pump doses a pea-sized amount without waste\nSeparate cat and dog formulas",
+        "packs": "Cat toothpaste, 80 g, with a small brush.\nDog toothpaste, 80 g, with a small brush.\nDog toothpaste, 80 g, with a large brush.",
+        "safety": "Start with a pea-sized amount and keep the first sessions short."
+      },
+      "blocks": {
+        "assure-1": {
+          "type": "assure",
+          "settings": {
+            "icon": "lock",
+            "text": "Secure checkout"
+          }
+        },
+        "assure-2": {
+          "type": "assure",
+          "settings": {
+            "icon": "mail",
+            "text": "Questions? Email support@gailcpet.com"
+          }
+        },
+        "assure-3": {
+          "type": "assure",
+          "settings": {
+            "icon": "truck",
+            "text": "Shipping cost is shown at checkout before you pay",
+            "todo": "US shipping zone, cost and delivery time"
+          }
+        }
+      },
+      "block_order": [
+        "assure-1",
+        "assure-2",
+        "assure-3"
+      ]
+    },
+    "sp06": {
+      "type": "gailc-sp-story",
+      "settings": {
+        "sp": "06",
+        "heading": "Brushing goes wrong in the first minute",
+        "surface": "page",
+        "eyebrow": "The problem",
+        "lead": "You want to brush. Your pet has other ideas, and they usually win.",
+        "body": "<p>You squeeze out a blob of paste, pry open a mouth and go in with a brush that is too big. Your pet tastes something odd, feels something strange and decides this is a fight.</p><p>After that, every session starts with your pet already braced. Two weeks later the brush is in a drawer, the tube is half full, and you are back to hoping breath sorts itself out.</p>",
+        "layout": "points",
+        "asset": "g-tp-ugc-2.webp",
+        "alt": "A black poodle lying on a buyer's lap next to the toothpaste bottle",
+        "ratio": "4 / 5",
+        "media_right": true
+      },
+      "blocks": {
+        "point-1": {
+          "type": "point",
+          "settings": {
+            "icon": "ban",
+            "title": "The first taste puts them off",
+            "text": "And they remember it next time."
+          }
+        },
+        "point-2": {
+          "type": "point",
+          "settings": {
+            "icon": "ruler",
+            "title": "The brush is the wrong size",
+            "text": "Too big for a small mouth."
+          }
+        },
+        "point-3": {
+          "type": "point",
+          "settings": {
+            "icon": "timer",
+            "title": "Sessions run too long",
+            "text": "So your pet learns to resist."
+          }
+        }
+      },
+      "block_order": [
+        "point-1",
+        "point-2",
+        "point-3"
+      ]
+    },
+    "sp07": {
+      "type": "gailc-sp-story",
+      "settings": {
+        "sp": "07",
+        "heading": "Why pets learn to hate the toothbrush",
+        "surface": "soft",
+        "eyebrow": "Why it happens",
+        "lead": "Pets do not resist brushing. They resist a bad first experience.",
+        "body": "<p>A pet judges something new in seconds. An unfamiliar taste, a brush that fills the mouth and a long hold all add up to one lesson: avoid this.</p><p>Each failed session makes the next one harder. The fix is not more force. It is a first session your pet can actually accept.</p>",
+        "layout": "flow"
+      },
+      "blocks": {
+        "point-1": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "A strange taste",
+            "text": "Unfamiliar paste on the first try."
+          }
+        },
+        "point-2": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "A brush that does not fit",
+            "text": "Too big for the mouth."
+          }
+        },
+        "point-3": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "A long hold",
+            "text": "Your pet feels trapped."
+          }
+        },
+        "point-4": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Resistance next time",
+            "text": "The routine stops."
+          }
+        }
+      },
+      "block_order": [
+        "point-1",
+        "point-2",
+        "point-3",
+        "point-4"
+      ]
+    },
+    "sp08": {
+      "type": "gailc-sp-story",
+      "settings": {
+        "sp": "08",
+        "heading": "Taste first, then the brush, then the habit",
+        "surface": "card",
+        "eyebrow": "How it works",
+        "lead": "That is why this set starts with the taste and keeps the first sessions small.",
+        "body": "<p>The paste is chicken-flavoured, so the first contact is a taste your pet likes. A pump gives a pea-sized amount, with no squeezing and no waste.</p><p>Then the brush. The kit pairs the paste with a brush sized for your pet, so it reaches the outer teeth without filling the mouth. Short, calm sessions build the habit.</p>",
+        "layout": "flow",
+        "note": "Not intended to diagnose, treat, cure or prevent any disease. Ask your veterinarian about health concerns.",
+        "asset": "g-tp-ugc-5.webp",
+        "alt": "A buyer holds the toothpaste bottle and a finger brush",
+        "caption": "Toothpaste and finger brush. Photo from GAILC's Tmall store.",
+        "ratio": "1 / 1",
+        "todo_kind": "CONFIRM",
+        "todo": "English formula panels for the 80 g cat and dog pastes"
+      },
+      "blocks": {
+        "point-1": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Taste",
+            "text": "Let your pet lick a pea-sized amount."
+          }
+        },
+        "point-2": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Touch",
+            "text": "Lift the lip and brush the outer teeth briefly."
+          }
+        },
+        "point-3": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Praise",
+            "text": "End early and on a good note."
+          }
+        }
+      },
+      "block_order": [
+        "point-1",
+        "point-2",
+        "point-3"
+      ]
+    },
+    "sp09": {
+      "type": "gailc-sp-compare",
+      "settings": {
+        "sp": "09",
+        "heading": "Why other options fall short",
+        "surface": "soft",
+        "eyebrow": "How it compares",
+        "lead": "The aim is a routine that lasts, not one heroic session.",
+        "note": "Categories only, no brands. Never use human toothpaste on pets.",
+        "us": "Paste and matched brush",
+        "col1": "Human toothpaste",
+        "col2": "One-size pet brush",
+        "col3": "Chews only"
+      },
+      "blocks": {
+        "row-1": {
+          "type": "row",
+          "settings": {
+            "label": "Made for pets",
+            "us": "yes",
+            "c1": "no",
+            "c1_note": "not for pets",
+            "c2": "yes",
+            "c3": "yes"
+          }
+        },
+        "row-2": {
+          "type": "row",
+          "settings": {
+            "label": "Brush sized for your pet",
+            "us": "yes",
+            "c1": "no",
+            "c2": "no",
+            "c3": "text",
+            "c3_note": "Not a brush"
+          }
+        },
+        "row-3": {
+          "type": "row",
+          "settings": {
+            "label": "Measured dose",
+            "us": "yes",
+            "us_note": "pump",
+            "c1": "no",
+            "c2": "text",
+            "c2_note": "Judged by eye",
+            "c3": "text",
+            "c3_note": "One chew"
+          }
+        },
+        "row-4": {
+          "type": "row",
+          "settings": {
+            "label": "Builds a brushing habit",
+            "us": "yes",
+            "c1": "no",
+            "c2": "text",
+            "c2_note": "Sometimes",
+            "c3": "no"
+          }
+        }
+      },
+      "block_order": [
+        "row-1",
+        "row-2",
+        "row-3",
+        "row-4"
+      ]
+    },
+    "sp10": {
+      "type": "gailc-sp-story",
+      "settings": {
+        "sp": "10",
+        "heading": "Details that make brushing easier",
+        "surface": "page",
+        "eyebrow": "Why it works",
+        "lead": "Every choice in the set is there to make the first week go well.",
+        "layout": "points"
+      },
+      "blocks": {
+        "point-1": {
+          "type": "point",
+          "settings": {
+            "icon": "cookie",
+            "title": "Chicken flavour",
+            "text": "Buyers say their pets lick it willingly."
+          }
+        },
+        "point-2": {
+          "type": "point",
+          "settings": {
+            "icon": "droplet",
+            "title": "A pump bottle",
+            "text": "A pea-sized dose with no mess, and it seals well."
+          }
+        },
+        "point-3": {
+          "type": "point",
+          "settings": {
+            "icon": "ruler",
+            "title": "A brush that fits",
+            "text": "Small for cats and small dogs, large for bigger dogs."
+          }
+        },
+        "point-4": {
+          "type": "point",
+          "settings": {
+            "icon": "paw",
+            "title": "Separate formulas",
+            "text": "Cat paste for cats, dog paste for dogs."
+          }
+        },
+        "point-5": {
+          "type": "point",
+          "settings": {
+            "icon": "timer",
+            "title": "Short sessions",
+            "text": "The directions keep first sessions brief."
+          }
+        },
+        "point-6": {
+          "type": "point",
+          "settings": {
+            "icon": "smile",
+            "title": "End on praise",
+            "text": "Finish while your pet is still relaxed."
+          }
+        }
+      },
+      "block_order": [
+        "point-1",
+        "point-2",
+        "point-3",
+        "point-4",
+        "point-5",
+        "point-6"
+      ]
+    },
+    "sp11": {
+      "type": "gailc-sp-ba",
+      "settings": {
+        "sp": "11",
+        "heading": "The same week, two ways",
+        "surface": "card",
+        "eyebrow": "A week at home",
+        "lead": "A written picture of the routine, not a photo of a result.",
+        "before": "Your pet braces as soon as the brush appears\nA squeezed tube, a mess and a fight\nYou give up after a few days\nThe brush ends up in a drawer",
+        "after": "Your pet comes for the chicken-flavoured paste\nOne pump, a short brush, done\nA brief session you can repeat\nBrushing becomes part of the week",
+        "note": "A typical routine, described in words. Every pet is different.",
+        "todo_kind": "IMAGE NEEDED",
+        "todo": "real owner photos taken in the same place, if GAILC wants to show a result here"
+      }
+    },
+    "sp12": {
+      "type": "gailc-sp-proof",
+      "settings": {
+        "sp": "12",
+        "heading": "Proof you can check",
+        "surface": "soft",
+        "eyebrow": "What we can show you",
+        "lead": "We only show what is on file. Where proof is still missing, we say nothing rather than guess."
+      },
+      "blocks": {
+        "card-1": {
+          "type": "card",
+          "settings": {
+            "kind": "reviews",
+            "label": "written buyer reviews on file",
+            "text": "From GAILC's own store listings in China, translated into English.",
+            "figure": "171"
+          }
+        },
+        "card-2": {
+          "type": "card",
+          "settings": {
+            "kind": "fact",
+            "label": "of paste in every kit",
+            "text": "Chicken-flavoured, in a pump bottle.",
+            "figure": "80 g",
+            "source": "Source: formula panel"
+          }
+        },
+        "card-3": {
+          "type": "card",
+          "settings": {
+            "kind": "fact",
+            "label": "kits, matched by pet size",
+            "text": "Cat, small dog, medium and large dog.",
+            "figure": "3",
+            "source": "Source: GAILC kit guide"
+          }
+        },
+        "card-4": {
+          "type": "card",
+          "settings": {
+            "kind": "pending",
+            "label": "Proof still needed",
+            "text": "any supplier test of the paste, to state results as a GAILC claim"
+          }
+        }
+      },
+      "block_order": [
+        "card-1",
+        "card-2",
+        "card-3",
+        "card-4"
+      ]
+    },
+    "sp13": {
+      "type": "gailc-sp-story",
+      "settings": {
+        "sp": "13",
+        "heading": "A pet who waits for brushing time",
+        "surface": "dark",
+        "eyebrow": "The outcome",
+        "lead": "Imagine reaching for the pump and your pet coming over instead of running off.",
+        "body": "<p>A pump, a taste, a few calm strokes on the outer teeth and a word of praise. It takes a minute, and it is a minute you both get through without a fight. Over a few weeks it simply becomes what you do.</p>",
+        "layout": "promise",
+        "asset": "g-tp-ugc-7.webp",
+        "alt": "A corgi in a red bandana sitting beside the toothpaste bottle and brush",
+        "ratio": "4 / 5",
+        "media_right": false,
+        "cta_label": "Add Pet Toothpaste & Brush Set"
+      },
+      "blocks": {
+        "point-1": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "No fight",
+            "text": "A taste they like comes first."
+          }
+        },
+        "point-2": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "No waste",
+            "text": "One pump, every time."
+          }
+        },
+        "point-3": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "No guesswork",
+            "text": "A brush sized for your pet."
+          }
+        }
+      },
+      "block_order": [
+        "point-1",
+        "point-2",
+        "point-3"
+      ]
+    },
+    "sp14": {
+      "type": "gailc-sp-steps",
+      "settings": {
+        "sp": "14",
+        "heading": "Your first sessions",
+        "surface": "card",
+        "eyebrow": "How to use it",
+        "care": "<p>Rinse the brush after use and let it dry. Use a fresh brush head when the bristles look worn.</p><p>Not intended to diagnose, treat, cure or prevent any disease. Ask your veterinarian about health concerns.</p>",
+        "ratio": "auto",
+        "todo_kind": "CONFIRM",
+        "todo": "how often the label recommends brushing"
+      },
+      "blocks": {
+        "step-1": {
+          "type": "step",
+          "settings": {
+            "title": "Let your pet taste a pea-sized amount",
+            "text": "Use the matching cat or dog formula."
+          }
+        },
+        "step-2": {
+          "type": "step",
+          "settings": {
+            "title": "Lift the lip gently",
+            "text": "Show the brush before you use it."
+          }
+        },
+        "step-3": {
+          "type": "step",
+          "settings": {
+            "title": "Brush the outer teeth with short strokes",
+            "text": "Keep the first sessions brief."
+          }
+        },
+        "step-4": {
+          "type": "step",
+          "settings": {
+            "title": "Finish with praise",
+            "text": "Give your pet time to get used to it."
+          }
+        }
+      },
+      "block_order": [
+        "step-1",
+        "step-2",
+        "step-3",
+        "step-4"
+      ]
+    },
+    "sp15": {
+      "type": "gailc-sp-guarantee",
+      "settings": {
+        "sp": "15",
+        "surface": "soft",
+        "heading": "Try it at home. If it is not right, you get your money back.",
+        "days": 0,
+        "eyebrow": "Our promise",
+        "heading_pending": "If it is not right for your pet, write to us",
+        "body_pending": "<p>Every home and every pet is different, and some take a few days to settle into something new. If Pet Toothpaste &amp; Brush Set is not right for your pet, email support@gailcpet.com with your order number. A person reads every message and will put it right. We would rather fix a problem than keep a sale.</p>",
+        "body": "<p>Every home and every pet is different, and some take a few days to settle into something new. If Pet Toothpaste &amp; Brush Set is not right for your pet, email support@gailcpet.com with your order number. A person reads every message and will put it right. We would rather fix a problem than keep a sale.</p>",
+        "cta_label": "Add Pet Toothpaste & Brush Set"
+      }
+    },
+    "sp16": {
+      "type": "gailc-sp-offer",
+      "settings": {
+        "sp": "16",
+        "heading": "Pick the kit for your pet",
+        "surface": "page",
+        "eyebrow": "The offer",
+        "lead": "Three kits, one chicken-flavoured paste, a brush that fits.",
+        "body": "<p>Choose the cat kit, the small-dog kit or the medium- and large-dog kit. Each has 80 g of paste in a pump bottle, enough for many weeks of short sessions. The price you see is the price you pay, with no made-up discount.</p>",
+        "packs": "Cat toothpaste, 80 g, with a small brush.\nDog toothpaste, 80 g, with a small brush.\nDog toothpaste, 80 g, with a large brush.",
+        "urgency": "Habits start small. Order today and your first two-minute session can happen the day the kit arrives.",
+        "urgency_todo": "US delivery time and daily dispatch cut-off",
+        "reassure": "Secure checkout. Questions go to support@gailcpet.com.",
+        "cta_label": "Choose your kit",
+        "scarcity": "We do not run countdown timers or fake low-stock warnings. If an option is out of stock, this page says so and the button switches off. When stock is tracked and running low, the real number shows here, and nothing else.",
+        "scarcity_todo": "batch size or restock lead time, if supply is limited in practice",
+        "show_stock": true
+      }
+    },
+    "sp18": {
+      "type": "gailc-reviews",
+      "settings": {
+        "sp": "18",
+        "heading": "What owners say",
+        "mode": "product",
+        "per_product": 6,
+        "surface": "soft",
+        "btn_label": "Read reviews for every product",
+        "eyebrow": "Real buyers",
+        "text": "Real buyers, in their own words. Each review shows where it came from and when it was written. The source has no star ratings, so we show none."
+      }
+    },
+    "sp18p": {
+      "type": "gailc-ugc",
+      "settings": {
+        "eyebrow": "Buyer photos",
+        "heading": "From buyers' homes",
+        "photo_source": "Buyer photos from GAILC's Tmall store, China. Shown as posted; not paired with the reviews above.",
+        "quotes": 0
+      },
+      "blocks": {
+        "photo-1": {
+          "type": "photo",
+          "settings": {
+            "cut": "g-tp-ugc-10",
+            "alt": "A white Maltese with the toothpaste bottle"
+          }
+        },
+        "photo-2": {
+          "type": "photo",
+          "settings": {
+            "cut": "g-tp-ugc-11",
+            "alt": "A poodle with the toothpaste bottle"
+          }
+        },
+        "photo-3": {
+          "type": "photo",
+          "settings": {
+            "cut": "g-tp-ugc-12",
+            "alt": "A white cat lying beside the bottle and a finger brush"
+          }
+        },
+        "photo-4": {
+          "type": "photo",
+          "settings": {
+            "cut": "g-tp-ugc-4",
+            "alt": "A terrier with the bottle and a finger brush"
+          }
+        },
+        "photo-5": {
+          "type": "photo",
+          "settings": {
+            "cut": "g-tp-ugc-8",
+            "alt": "A bichon with the toothpaste bottle"
+          }
+        },
+        "photo-6": {
+          "type": "photo",
+          "settings": {
+            "cut": "g-tp-ugc-14",
+            "alt": "A black poodle with the bottle"
+          }
+        }
+      },
+      "block_order": [
+        "photo-1",
+        "photo-2",
+        "photo-3",
+        "photo-4",
+        "photo-5",
+        "photo-6"
+      ]
+    },
+    "sp19": {
+      "type": "gailc-faq",
+      "settings": {
+        "sp": "19",
+        "heading": "Questions, answered",
+        "schema": true,
+        "surface": "card",
+        "btn_label": "More help",
+        "eyebrow": "Good to know"
+      },
+      "blocks": {
+        "qa-1": {
+          "type": "qa",
+          "settings": {
+            "q": "Which kit do I need?",
+            "a": "<p>The cat kit pairs cat toothpaste with a small brush. The small-dog kit pairs dog toothpaste with a small brush. The medium- and large-dog kit pairs dog toothpaste with a large brush.</p>"
+          }
+        },
+        "qa-2": {
+          "type": "qa",
+          "settings": {
+            "q": "How much paste do I use?",
+            "a": "<p>Start with a pea-sized amount of the matching formula, from one pump.</p>"
+          }
+        },
+        "qa-3": {
+          "type": "qa",
+          "settings": {
+            "q": "My pet hates brushing. Will this help?",
+            "a": "<p>Start with the taste only, then add the brush in short sessions. Many buyers say their pet accepts the chicken flavour without resistance.</p>"
+          }
+        },
+        "qa-4": {
+          "type": "qa",
+          "settings": {
+            "q": "Can I use human toothpaste instead?",
+            "a": "<p>No. Use toothpaste made for pets.</p>"
+          }
+        },
+        "qa-5": {
+          "type": "qa",
+          "settings": {
+            "q": "How long does 80 g last?",
+            "a": "<p>It depends on your pet and how often you brush. A pea-sized pump per session lasts many sessions.</p>",
+            "todo": "approximate sessions per bottle"
+          }
+        },
+        "qa-6": {
+          "type": "qa",
+          "settings": {
+            "q": "Is it safe to swallow?",
+            "a": "<p>Ask your veterinarian about your pet's health. This product is not intended to diagnose, treat, cure or prevent any disease.</p>",
+            "todo": "label statement on swallowing"
+          }
+        },
+        "qa-7": {
+          "type": "qa",
+          "settings": {
+            "q": "Where do the reviews come from?",
+            "a": "<p>They are real reviews from buyers on GAILC's own store listings in China, translated into English. Each one shows its source and date. The source has no star ratings, so we show none.</p>"
+          }
+        },
+        "qa-8": {
+          "type": "qa",
+          "settings": {
+            "q": "How do I get help with an order?",
+            "a": "<p>Email support@gailcpet.com with your order number. A person reads every message.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "qa-1",
+        "qa-2",
+        "qa-3",
+        "qa-4",
+        "qa-5",
+        "qa-6",
+        "qa-7",
+        "qa-8"
+      ]
+    },
+    "sp20": {
+      "type": "gailc-sp-service",
+      "settings": {
+        "sp": "20",
+        "heading": "A person answers your email",
+        "surface": "soft",
+        "eyebrow": "Help",
+        "lead": "Questions before you order and help after it go to the same inbox: support@gailcpet.com. A person reads every message, and pet owners get a straight answer."
+      },
+      "blocks": {
+        "card-1": {
+          "type": "card",
+          "settings": {
+            "icon": "mail",
+            "title": "Email us",
+            "text": "Write to support@gailcpet.com before or after you order.",
+            "todo": "reply time and support hours",
+            "link_label": "Write to support",
+            "email": "support@gailcpet.com"
+          }
+        },
+        "card-2": {
+          "type": "card",
+          "settings": {
+            "icon": "package-check",
+            "title": "Orders and delivery",
+            "text": "Shipping cost is shown at checkout before you pay.",
+            "todo": "US shipping zone, cost and delivery time",
+            "link_label": "Care and order help",
+            "to": "help"
+          }
+        },
+        "card-3": {
+          "type": "card",
+          "settings": {
+            "icon": "returns",
+            "title": "If it is not right",
+            "text": "Tell us your order number and what went wrong, and we will sort it out.",
+            "todo": "refund policy text",
+            "link_label": "Contact us",
+            "to": "contact"
+          }
+        }
+      },
+      "block_order": [
+        "card-1",
+        "card-2",
+        "card-3"
+      ]
+    },
+    "related": {
+      "type": "gailc-product-grid",
+      "settings": {
+        "eyebrow": "Goes well with",
+        "heading": "More from GAILC",
+        "collection_handle": "shop-all",
+        "limit": 4,
+        "cols": "4",
+        "chips": false,
+        "skip_current": true,
+        "surface": "page"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "sp06",
+    "sp07",
+    "sp08",
+    "sp09",
+    "sp10",
+    "sp11",
+    "sp12",
+    "sp13",
+    "sp14",
+    "sp15",
+    "sp16",
+    "sp18",
+    "sp18p",
+    "sp19",
+    "sp20",
+    "related"
+  ]
+}

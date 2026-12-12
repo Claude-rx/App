@@ -9,6 +9,8 @@
         "pack_notes": true,
         "show_details": false,
         "guarantee_days": 0,
+        "gallery": "g-ddw-cut\ng-ddw-cut-duo\ng-ddw-ugc-5\ng-ddw-ugc-3\ng-ddw-ugc-6",
+        "badge": "gailc-badge-stomach",
         "subhead": "A probiotic water additive for dogs who will not sit still for a toothbrush.",
         "summary": "Dog Dental Water is a water additive made for dogs only. Add 3 to 6 pumps to every 100 mL of fresh drinking water, and your dog's mouth-care routine happens while they drink. No toothbrush and no wrestling. The label lists four named cultures, three enzymes, vitamin B2, prebiotics and purified water.",
         "benefits": "Made for dogs only, in 102 mL and 305 mL bottles\nDosing pump included: 3 to 6 pumps per 100 mL of water\nFour named cultures and three enzymes, listed on the label\nShelf life of 18 months, printed on the label",
@@ -55,10 +57,9 @@
         "lead": "Everyone agrees that dogs need mouth care. Very few dogs agree to the toothbrush.",
         "body": "<p>You buy the brush and the paste. Your dog clamps their jaw, backs under the table, and looks at you as if you have broken a promise. You try again on Sunday. By the second week the brush is in a drawer.</p><p>The breath does not go away because the routine did. You notice it at close range: the face lick in the morning, the yawn on the sofa, the car ride with the windows up. One buyer put it this way: \"every time is like a battle.\"</p>",
         "layout": "points",
-        "asset": "gailc-ddw-problem.jpg",
-        "alt": "A dog turning its head away from a toothbrush",
+        "asset": "g-ddw-ugc-4.webp",
+        "alt": "A shiba inu with its mouth open, photographed by a GAILC buyer",
         "ratio": "4 / 5",
-        "dramatization": true,
         "media_right": true
       },
       "blocks": {
@@ -153,7 +154,7 @@
         "surface": "card",
         "eyebrow": "How it works",
         "lead": "Your dog already drinks many times a day. Dog Dental Water puts the routine there.",
-        "body": "<p>You pump the formula into fresh drinking water. Your dog drinks as usual, and each drink carries the formula across the teeth and the tongue. Nothing to hold, nothing to chew, nothing to chase.</p><p><strong>What the label lists:</strong> four named cultures (Lactobacillus reuteri LR108, Lactobacillus plantarum LP194, Pediococcus acidilactici PA153 and Lactobacillus acidophilus LA71), at least 7.7 million CFU per mL on the production date. Three enzymes: neutral protease, lipase and cellulase, the enzyme types that act on protein, fat and plant fibre. Plus vitamin B2, prebiotics and purified water.</p>",
+        "body": "<p>You pump the formula into fresh drinking water. Your dog drinks as usual, and each drink carries the formula across the teeth and the tongue. Nothing to hold, nothing to chew, nothing to chase.</p><p><strong>What the label lists:</strong> four named cultures: Lactobacillus reuteri LR108, Lactobacillus plantarum LP194, Pediococcus acidilactici PA153 and Lactobacillus acidophilus LA71. The label states at least 7.7 million CFU per mL on the production date. Three enzymes: neutral protease, lipase and cellulase, the enzyme types that act on protein, fat and plant fibre. Plus vitamin B2, prebiotics and purified water.</p>",
         "layout": "flow",
         "note": "Not intended to diagnose, treat, cure or prevent any disease. Ask your veterinarian about health concerns.",
         "photo": 4,
@@ -433,10 +434,9 @@
         "lead": "Picture the routine at its simplest. You fill the bowl, press the pump a few times, and walk away.",
         "body": "<p>No brush to find, no dog to catch, no guilt about another skipped week. The job is done at the bowl, every day, by the dog. What you get back is the easy part of having a dog: the close moments, without the daily battle before them.</p>",
         "layout": "promise",
-        "asset": "gailc-ddw-outcome.jpg",
-        "alt": "A dog drinking from a water bowl at home",
+        "asset": "g-ddw-ugc-5.webp",
+        "alt": "A toy poodle beside a GAILC dental water bottle and its water bowl",
         "ratio": "4 / 5",
-        "dramatization": true,
         "media_right": false,
         "cta_label": "Add Dog Dental Water"
       },
@@ -570,6 +570,83 @@
         "eyebrow": "Real buyers",
         "text": "Real buyers, in their own words. Each review shows where it came from and when it was written. One of them is critical, because that is what real reviews look like."
       }
+    },
+    "sp18p": {
+      "type": "gailc-ugc",
+      "settings": {
+        "eyebrow": "Buyer photos",
+        "heading": "From dog owners' homes",
+        "photo_source": "Buyer photos from GAILC's Tmall store, China. Shown as posted; not paired with the reviews above.",
+        "quotes": 0
+      },
+      "blocks": {
+        "photo-1": {
+          "type": "photo",
+          "settings": {
+            "cut": "g-ddw-ugc-1",
+            "alt": "A corgi smiling at home"
+          }
+        },
+        "photo-2": {
+          "type": "photo",
+          "settings": {
+            "cut": "g-ddw-ugc-3",
+            "alt": "A buyer holds the bottle beside a samoyed"
+          }
+        },
+        "photo-3": {
+          "type": "photo",
+          "settings": {
+            "cut": "g-ddw-ugc-4",
+            "alt": "A shiba inu with its mouth open"
+          }
+        },
+        "photo-4": {
+          "type": "photo",
+          "settings": {
+            "cut": "g-ddw-ugc-5",
+            "alt": "A toy poodle beside the bottle and its bowl"
+          }
+        },
+        "photo-5": {
+          "type": "photo",
+          "settings": {
+            "cut": "g-ddw-ugc-6",
+            "alt": "A poodle on a scooter beside the bottle"
+          }
+        },
+        "photo-6": {
+          "type": "photo",
+          "settings": {
+            "cut": "g-ddw-ugc-7",
+            "alt": "A buyer holds the bottle beside a bichon"
+          }
+        },
+        "photo-7": {
+          "type": "photo",
+          "settings": {
+            "cut": "g-ddw-ugc-9",
+            "alt": "A poodle in a knitted jumper"
+          }
+        },
+        "photo-8": {
+          "type": "photo",
+          "settings": {
+            "cut": "g-ddw-ugc-11",
+            "alt": "A small dog on a mat beside its water bowl"
+          }
+        }
+      },
+      "block_order": [
+        "photo-1",
+        "photo-2",
+        "photo-3",
+        "photo-4",
+        "photo-5",
+        "photo-6",
+        "photo-7",
+        "photo-8"
+      ]
     },
     "sp19": {
       "type": "gailc-faq",
@@ -745,6 +822,7 @@
     "sp15",
     "sp16",
     "sp18",
+    "sp18p",
     "sp19",
     "sp20",
     "related"

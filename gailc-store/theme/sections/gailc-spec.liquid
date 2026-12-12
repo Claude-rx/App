@@ -1,0 +1,63 @@
+{%- comment -%}
+  Spec card (Brand guide, Packaging: "rounded white card on dot grid, huge English name in Black, bottle overlapping,
+  spec table, copyright line"). Rows are blocks so every fact can be checked and edited in one place.
+{%- endcomment -%}
+{%- assign s = section.settings -%}
+<section class="g-v3-section" aria-labelledby="spec-{{ section.id }}">
+  <span class="g-topo g-topo--bl" aria-hidden="true"></span>
+  <div class="g-container">
+    <div class="g-spec-wrap g-dots">
+      <div class="g-spec">
+        <div class="g-stack g-stack--6" style="display:grid;gap:18px;align-content:start">
+          <p class="g-labelcaps">{{ s.eyebrow | escape }}</p>
+          <h2 class="g-spec__name" id="spec-{{ section.id }}">{{ s.name | escape }}</h2>
+          {%- if s.text != blank -%}<p class="g-wm__lead">{{ s.text | escape }}</p>{%- endif -%}
+          <table class="g-spec__table">
+            <caption class="g-sr">{{ s.name | escape }}: specification</caption>
+            <tbody>
+              {%- for b in section.blocks -%}{%- if b.type == 'row' -%}
+                <tr {{ b.shopify_attributes }}><th scope="row">{{ b.settings.k | escape }}</th><td>{{ b.settings.v | escape }}</td></tr>
+              {%- endif -%}{%- endfor -%}
+            </tbody>
+          </table>
+          {%- if s.care != blank -%}<p class="g-care">{% render 'gailc-icon', name: 'paw' %}<span>{{ s.care | escape }}</span></p>{%- endif -%}
+          <p class="g-spec__copy">Copyright © GAILC. All rights reserved</p>
+        </div>
+        <div class="g-stack" style="display:grid;gap:22px;align-content:start">
+          <div class="g-spec__media">{%- render 'gailc-asset', name: s.cut, alt: s.alt -%}</div>
+          <div class="g-kits">
+            {%- for b in section.blocks -%}{%- if b.type == 'kit' -%}
+              <a class="g-kit" href="{% render 'gailc-links', to: b.settings.to %}" {{ b.shopify_attributes }}>
+                {%- if b.settings.chip != blank -%}<span class="g-chip-rec">{{ b.settings.chip | escape }}</span>{%- endif -%}
+                <span class="g-kit__img">{%- render 'gailc-asset', name: b.settings.cut, alt: '' -%}</span>
+                <span><span class="g-kit__name" style="display:block">{{ b.settings.name | escape }}</span><span class="g-kit__note" style="display:block">{{ b.settings.note | escape }}</span></span>
+              </a>
+            {%- endif -%}{%- endfor -%}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "GAILC spec card",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "text", "id": "name", "label": "Huge English name", "default": "Mist Gun" },
+    { "type": "textarea", "id": "text", "label": "Text" },
+    { "type": "text", "id": "cut", "label": "Product cutout (theme asset name)", "default": "g-odor-cut-gun-refills" },
+    { "type": "text", "id": "alt", "label": "Image description" },
+    { "type": "text", "id": "care", "label": "Care line", "default": "Mist surfaces, not pets. Keep pets away until the area is dry." }
+  ],
+  "blocks": [
+    { "type": "row", "name": "Spec row", "settings": [ { "type": "text", "id": "k", "label": "Label" }, { "type": "text", "id": "v", "label": "Value" } ] },
+    { "type": "kit", "name": "Kit link", "limit": 4, "settings": [
+      { "type": "text", "id": "name", "label": "Name" }, { "type": "text", "id": "note", "label": "Note" },
+      { "type": "text", "id": "cut", "label": "Image (theme asset name)" },
+      { "type": "text", "id": "chip", "label": "Chip (e.g. RECOMMENDED: only above a kit that is truly best value)" },
+      { "type": "select", "id": "to", "label": "Goes to", "default": "dog-odor", "options": [ { "value": "dog-odor", "label": "Dog Odor Sprayer" }, { "value": "cat-odor", "label": "Cat Odor Sprayer" }, { "value": "home", "label": "Home and odor care" } ] } ] }
+  ],
+  "presets": [ { "name": "GAILC spec card" } ]
+}
+{% endschema %}

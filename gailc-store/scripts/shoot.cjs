@@ -23,6 +23,8 @@ const url = /^https?:/.test(target) ? target : 'file://' + path.resolve(target);
       document.querySelectorAll('img[loading="lazy"]').forEach((i) => { i.loading = 'eager'; });
       await new Promise((r) => { let y = 0; const t = setInterval(() => { window.scrollTo(0, y += 900); if (y > document.documentElement.scrollHeight) { clearInterval(t); window.scrollTo(0, 0); r(); } }, 40); });
     });
+    await page.evaluate(() => Promise.race([new Promise((r) => setTimeout(r, 15000)),
+      Promise.all([...document.images].filter((i) => !i.complete).map((i) => new Promise((r) => { i.addEventListener('load', r); i.addEventListener('error', r); })))]));   // wait for every image, max 15 s
     await page.waitForTimeout(800);
     const info = await page.evaluate(() => {
       const de = document.documentElement;

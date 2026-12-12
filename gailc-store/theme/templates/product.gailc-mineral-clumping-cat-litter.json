@@ -1,0 +1,713 @@
+{
+  "layout": "gailc",
+  "sections": {
+    "main": {
+      "type": "gailc-pdp",
+      "settings": {
+        "headline": "Clumps that come out whole on the scoop",
+        "cta_label": "Add to cart",
+        "pack_notes": true,
+        "show_details": false,
+        "guarantee_days": 0,
+        "gallery": "g-lit-cut\ng-lit-cut-trio\ng-lit-texture",
+        "subhead": "Sodium bentonite clay litter for the tray your cat already knows.",
+        "summary": "When a clump breaks apart on the scoop, the wet part stays in the tray and the whole box goes off sooner. GAILC Mineral Clumping Cat Litter is sodium bentonite clay. It gathers wet granules into a clump you can lift out. Fill a clean, dry tray 8 to 10 cm deep, scoop clumps out and top up to keep at least 8 cm.",
+        "benefits": "Sodium bentonite clay that forms scoopable clumps\nA clear fill depth: 8 to 10 cm (about 3 to 4 in)\nScoop clumps, top up, keep at least 8 cm\n4 kg in two bags, or a 20 kg supply",
+        "packs": "Two 2 kg bags of sodium bentonite clay litter (4 kg total).\n20 kg (about 44 lb) of litter in total. The number of bags in the US pack is awaiting confirmation.",
+        "safety": "Fill a clean, dry tray 8 to 10 cm deep. Wash and dry the tray when you replace all the litter."
+      },
+      "blocks": {
+        "assure-1": {
+          "type": "assure",
+          "settings": {
+            "icon": "lock",
+            "text": "Secure checkout"
+          }
+        },
+        "assure-2": {
+          "type": "assure",
+          "settings": {
+            "icon": "mail",
+            "text": "Questions? Email support@gailcpet.com"
+          }
+        },
+        "assure-3": {
+          "type": "assure",
+          "settings": {
+            "icon": "truck",
+            "text": "Shipping cost is shown at checkout before you pay",
+            "todo": "US shipping zone, cost and delivery time"
+          }
+        }
+      },
+      "block_order": [
+        "assure-1",
+        "assure-2",
+        "assure-3"
+      ]
+    },
+    "sp06": {
+      "type": "gailc-sp-story",
+      "settings": {
+        "sp": "06",
+        "heading": "The clump that falls apart on the scoop",
+        "surface": "page",
+        "eyebrow": "The problem",
+        "lead": "You lift the scoop, and half the clump slides back into the tray.",
+        "body": "<p>Now the wet litter is mixed through the dry. You dig around for the pieces, and the tray never quite feels fresh, even straight after scooping.</p><p>Within days the whole box needs changing. More litter, more lugging heavy bags, more money, and a cat who is picky about where they go.</p>",
+        "layout": "points",
+        "asset": "g-lit-texture.webp",
+        "alt": "A white cat's paw on grey clay litter granules",
+        "ratio": "4 / 5",
+        "media_right": true
+      },
+      "blocks": {
+        "point-1": {
+          "type": "point",
+          "settings": {
+            "icon": "cat",
+            "title": "Crumbling clumps",
+            "text": "Wet litter stays behind."
+          }
+        },
+        "point-2": {
+          "type": "point",
+          "settings": {
+            "icon": "calendar",
+            "title": "Early changes",
+            "text": "The whole box goes sooner."
+          }
+        },
+        "point-3": {
+          "type": "point",
+          "settings": {
+            "icon": "package",
+            "title": "Heavy bags",
+            "text": "Bought more often."
+          }
+        }
+      },
+      "block_order": [
+        "point-1",
+        "point-2",
+        "point-3"
+      ]
+    },
+    "sp07": {
+      "type": "gailc-sp-story",
+      "settings": {
+        "sp": "07",
+        "heading": "Why clumps crumble",
+        "surface": "soft",
+        "eyebrow": "Why it happens",
+        "lead": "It comes down to the clay and the depth.",
+        "body": "<p>Clumping litter works when wet granules bind together before the liquid reaches the bottom of the tray. If the layer is too thin, liquid hits the tray floor and the clump sticks and breaks.</p><p>Then wet pieces stay behind each time you scoop, and the clean litter around them does not stay clean for long.</p>",
+        "layout": "flow"
+      },
+      "blocks": {
+        "point-1": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "A thin layer",
+            "text": "Liquid reaches the tray floor."
+          }
+        },
+        "point-2": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "The clump sticks",
+            "text": "And breaks on the scoop."
+          }
+        },
+        "point-3": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Wet pieces stay",
+            "text": "Mixed through the clean litter."
+          }
+        },
+        "point-4": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "The box goes off",
+            "text": "And needs a full change."
+          }
+        }
+      },
+      "block_order": [
+        "point-1",
+        "point-2",
+        "point-3",
+        "point-4"
+      ]
+    },
+    "sp08": {
+      "type": "gailc-sp-story",
+      "settings": {
+        "sp": "08",
+        "heading": "Clay that clumps, at the right depth",
+        "surface": "card",
+        "eyebrow": "How it works",
+        "lead": "That is why this is sodium bentonite clay, with a clear fill depth.",
+        "body": "<p>Bentonite clay gathers wet granules into a clump you can lift out. Filled 8 to 10 cm deep, there is enough litter for the clump to form before liquid reaches the tray floor.</p><p>Scoop out clumps and solid waste, then top up so there is always at least 8 cm. When you replace all the litter, wash and dry the tray first.</p>",
+        "layout": "flow",
+        "asset": "g-lit-cut.webp",
+        "alt": "A white GAILC cat litter bag",
+        "ratio": "1 / 1",
+        "todo_kind": "PROOF NEEDED",
+        "todo": "any dust or clumping test before claiming either; scent or additives, if any, in the US litter"
+      },
+      "blocks": {
+        "point-1": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Fill",
+            "text": "8 to 10 cm into a clean, dry tray."
+          }
+        },
+        "point-2": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Scoop",
+            "text": "Clumps and solid waste."
+          }
+        },
+        "point-3": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Top up",
+            "text": "Keep at least 8 cm in the tray."
+          }
+        }
+      },
+      "block_order": [
+        "point-1",
+        "point-2",
+        "point-3"
+      ]
+    },
+    "sp09": {
+      "type": "gailc-sp-compare",
+      "settings": {
+        "sp": "09",
+        "heading": "Why other litters may fall short",
+        "surface": "soft",
+        "eyebrow": "How it compares",
+        "lead": "Every litter type has its fans. These are the trade-offs.",
+        "note": "Categories only, no brands. Change your cat's litter type gradually.",
+        "us": "Clumping clay",
+        "col1": "Non-clumping clay",
+        "col2": "Paper pellets",
+        "col3": "Silica crystals"
+      },
+      "blocks": {
+        "row-1": {
+          "type": "row",
+          "settings": {
+            "label": "Clumps you can lift out",
+            "us": "yes",
+            "c1": "no",
+            "c2": "text",
+            "c2_note": "Varies",
+            "c3": "no"
+          }
+        },
+        "row-2": {
+          "type": "row",
+          "settings": {
+            "label": "Feels like sand under paw",
+            "us": "yes",
+            "c1": "yes",
+            "c2": "no",
+            "c3": "no"
+          }
+        },
+        "row-3": {
+          "type": "row",
+          "settings": {
+            "label": "Scoop-and-top-up routine",
+            "us": "yes",
+            "c1": "text",
+            "c1_note": "Full changes",
+            "c2": "text",
+            "c2_note": "Varies",
+            "c3": "text",
+            "c3_note": "Stir and change"
+          }
+        },
+        "row-4": {
+          "type": "row",
+          "settings": {
+            "label": "Clear fill depth",
+            "us": "yes",
+            "us_note": "8 to 10 cm",
+            "c1": "text",
+            "c1_note": "Varies",
+            "c2": "text",
+            "c2_note": "Varies",
+            "c3": "text",
+            "c3_note": "Varies"
+          }
+        }
+      },
+      "block_order": [
+        "row-1",
+        "row-2",
+        "row-3",
+        "row-4"
+      ]
+    },
+    "sp10": {
+      "type": "gailc-sp-story",
+      "settings": {
+        "sp": "10",
+        "heading": "Why it works in a real home",
+        "surface": "page",
+        "eyebrow": "Why it works",
+        "lead": "A litter that clumps well keeps the routine simple.",
+        "layout": "points"
+      },
+      "blocks": {
+        "point-1": {
+          "type": "point",
+          "settings": {
+            "icon": "layers",
+            "title": "Bentonite clay",
+            "text": "Wet granules bind into a clump."
+          }
+        },
+        "point-2": {
+          "type": "point",
+          "settings": {
+            "icon": "ruler",
+            "title": "8 to 10 cm",
+            "text": "A clear fill depth."
+          }
+        },
+        "point-3": {
+          "type": "point",
+          "settings": {
+            "icon": "hand",
+            "title": "Scoop and top up",
+            "text": "No guesswork."
+          }
+        },
+        "point-4": {
+          "type": "point",
+          "settings": {
+            "icon": "cat",
+            "title": "Familiar texture",
+            "text": "Granules like sand under paw."
+          }
+        },
+        "point-5": {
+          "type": "point",
+          "settings": {
+            "icon": "package",
+            "title": "Two pack sizes",
+            "text": "4 kg or 20 kg."
+          }
+        },
+        "point-6": {
+          "type": "point",
+          "settings": {
+            "icon": "home",
+            "title": "Any standard tray",
+            "text": "Including the GAILC folding box."
+          }
+        }
+      },
+      "block_order": [
+        "point-1",
+        "point-2",
+        "point-3",
+        "point-4",
+        "point-5",
+        "point-6"
+      ]
+    },
+    "sp11": {
+      "type": "gailc-sp-ba",
+      "settings": {
+        "sp": "11",
+        "heading": "The same week, two ways",
+        "surface": "card",
+        "eyebrow": "A week at home",
+        "lead": "A written picture of the routine, not a photo of a result.",
+        "before": "Clumps crumbling on the scoop\nWet bits left in the tray\nA full change every few days\nHeavy bags bought more often",
+        "after": "Clumps that lift out whole\nA clean layer after scooping\nTop up instead of starting over\nA routine that stays simple",
+        "note": "A typical routine, described in words. Every pet is different.",
+        "todo_kind": "IMAGE NEEDED",
+        "todo": "real owner photos taken in the same place, if GAILC wants to show a result here"
+      }
+    },
+    "sp12": {
+      "type": "gailc-sp-proof",
+      "settings": {
+        "sp": "12",
+        "heading": "Proof you can check",
+        "surface": "soft",
+        "eyebrow": "What we can show you",
+        "lead": "We only show what is on file. Where proof is still missing, we say nothing rather than guess."
+      },
+      "blocks": {
+        "card-1": {
+          "type": "card",
+          "settings": {
+            "kind": "fact",
+            "label": "fill depth",
+            "text": "About 3 to 4 in, in a clean, dry tray.",
+            "figure": "8–10 cm",
+            "source": "Source: pack directions"
+          }
+        },
+        "card-2": {
+          "type": "card",
+          "settings": {
+            "kind": "fact",
+            "label": "two 2 kg bags",
+            "text": "Or a 20 kg supply.",
+            "figure": "4 kg",
+            "source": "Source: product pack"
+          }
+        },
+        "card-3": {
+          "type": "card",
+          "settings": {
+            "kind": "fact",
+            "label": "sodium bentonite clay",
+            "text": "The clay that forms the clumps.",
+            "figure": "Bentonite",
+            "source": "Source: product pack"
+          }
+        },
+        "card-4": {
+          "type": "card",
+          "settings": {
+            "kind": "pending",
+            "label": "Proof still needed",
+            "text": "one buyer review is counted on file but its text is not; add it word for word"
+          }
+        }
+      },
+      "block_order": [
+        "card-1",
+        "card-2",
+        "card-3",
+        "card-4"
+      ]
+    },
+    "sp13": {
+      "type": "gailc-sp-story",
+      "settings": {
+        "sp": "13",
+        "heading": "A tray that stays clean between changes",
+        "surface": "dark",
+        "eyebrow": "The outcome",
+        "lead": "Imagine scooping once and being done.",
+        "body": "<p>The clump comes out whole, the litter around it stays dry, and the tray looks like it did this morning. You top up instead of starting over, the bags last longer, and your cat keeps using the same familiar spot without fuss.</p>",
+        "layout": "promise",
+        "asset": "g-lit-cut-trio.webp",
+        "alt": "Two white GAILC cat litter bags",
+        "ratio": "4 / 5",
+        "media_right": false,
+        "cta_label": "Add Mineral Clumping Cat Litter"
+      },
+      "blocks": {
+        "point-1": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Whole clumps",
+            "text": "Out in one scoop."
+          }
+        },
+        "point-2": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Longer between changes",
+            "text": "Top up instead."
+          }
+        },
+        "point-3": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Familiar",
+            "text": "Your cat's usual texture."
+          }
+        }
+      },
+      "block_order": [
+        "point-1",
+        "point-2",
+        "point-3"
+      ]
+    },
+    "sp14": {
+      "type": "gailc-sp-steps",
+      "settings": {
+        "sp": "14",
+        "heading": "How to use it",
+        "surface": "card",
+        "eyebrow": "How to use it",
+        "care": "<p>When you replace all the litter, wash and dry the tray. If you are switching litter types, mix the new litter in gradually over a week.</p>",
+        "ratio": "auto",
+        "todo_kind": "CONFIRM",
+        "todo": "disposal guidance from the US bag. Clay litter should not be flushed"
+      },
+      "blocks": {
+        "step-1": {
+          "type": "step",
+          "settings": {
+            "title": "Start with a clean, dry tray",
+            "text": "Wash and dry it first."
+          }
+        },
+        "step-2": {
+          "type": "step",
+          "settings": {
+            "title": "Fill 8 to 10 cm deep",
+            "text": "About 3 to 4 in."
+          }
+        },
+        "step-3": {
+          "type": "step",
+          "settings": {
+            "title": "Scoop daily",
+            "text": "Remove clumps and solid waste."
+          }
+        },
+        "step-4": {
+          "type": "step",
+          "settings": {
+            "title": "Top up",
+            "text": "Keep at least 8 cm in the tray."
+          }
+        }
+      },
+      "block_order": [
+        "step-1",
+        "step-2",
+        "step-3",
+        "step-4"
+      ]
+    },
+    "sp15": {
+      "type": "gailc-sp-guarantee",
+      "settings": {
+        "sp": "15",
+        "surface": "soft",
+        "heading": "Try it at home. If it is not right, you get your money back.",
+        "days": 0,
+        "eyebrow": "Our promise",
+        "heading_pending": "If it is not right for your cat, write to us",
+        "body_pending": "<p>Every home and every pet is different, and some take a few days to settle into something new. If Mineral Clumping Cat Litter is not right for your cat, email support@gailcpet.com with your order number. A person reads every message and will put it right. We would rather fix a problem than keep a sale.</p>",
+        "body": "<p>Every home and every pet is different, and some take a few days to settle into something new. If Mineral Clumping Cat Litter is not right for your cat, email support@gailcpet.com with your order number. A person reads every message and will put it right. We would rather fix a problem than keep a sale.</p>",
+        "cta_label": "Add Mineral Clumping Cat Litter"
+      }
+    },
+    "sp16": {
+      "type": "gailc-sp-offer",
+      "settings": {
+        "sp": "16",
+        "heading": "Choose your supply",
+        "surface": "page",
+        "eyebrow": "The offer",
+        "lead": "4 kg to try, or 20 kg to stay stocked.",
+        "body": "<p>Start with the 4 kg pack of two bags to see how your cat takes to it. The 20 kg supply means fewer orders and fewer runs to the shop. The price you see is the price you pay, with no made-up discount.</p>",
+        "packs": "Two 2 kg bags of sodium bentonite clay litter (4 kg total).\n20 kg (about 44 lb) of litter in total. The number of bags in the US pack is awaiting confirmation.",
+        "urgency": "Running low on litter is never convenient. Order today and the next bags can be at your door before the tray runs dry.",
+        "urgency_todo": "US delivery time and daily dispatch cut-off",
+        "reassure": "Secure checkout. Questions go to support@gailcpet.com.",
+        "cta_label": "Choose your supply",
+        "scarcity": "We do not run countdown timers or fake low-stock warnings. If an option is out of stock, this page says so and the button switches off. When stock is tracked and running low, the real number shows here, and nothing else.",
+        "scarcity_todo": "batch size or restock lead time, if supply is limited in practice",
+        "show_stock": true
+      }
+    },
+    "sp18": {
+      "type": "gailc-reviews",
+      "settings": {
+        "sp": "18",
+        "heading": "What owners say",
+        "mode": "product",
+        "per_product": 6,
+        "surface": "soft",
+        "btn_label": "Read reviews for every product",
+        "eyebrow": "Real buyers",
+        "text": "One buyer review is counted on file. Its text appears here, with source and date, once it is copied in."
+      }
+    },
+    "sp19": {
+      "type": "gailc-faq",
+      "settings": {
+        "sp": "19",
+        "heading": "Questions, answered",
+        "schema": true,
+        "surface": "card",
+        "btn_label": "More help",
+        "eyebrow": "Good to know"
+      },
+      "blocks": {
+        "qa-1": {
+          "type": "qa",
+          "settings": {
+            "q": "How deep should I fill the tray?",
+            "a": "<p>8 to 10 cm (about 3 to 4 in) in a clean, dry tray. Keep at least 8 cm as you top up.</p>"
+          }
+        },
+        "qa-2": {
+          "type": "qa",
+          "settings": {
+            "q": "What is it made of?",
+            "a": "<p>Sodium bentonite clay, which forms scoopable clumps.</p>"
+          }
+        },
+        "qa-3": {
+          "type": "qa",
+          "settings": {
+            "q": "How is the 20 kg option packed?",
+            "a": "<p>A buyer photo shows individual 2 kg bags. The full carton and bag count for the US pack are awaiting confirmation.</p>"
+          }
+        },
+        "qa-4": {
+          "type": "qa",
+          "settings": {
+            "q": "Is it dusty?",
+            "a": "<p>We do not claim low dust until a test is on file.</p>",
+            "todo": "dust test"
+          }
+        },
+        "qa-5": {
+          "type": "qa",
+          "settings": {
+            "q": "Can I flush it?",
+            "a": "<p>No. Clay litter should not be flushed.</p>",
+            "todo": "disposal guidance on the US bag"
+          }
+        },
+        "qa-6": {
+          "type": "qa",
+          "settings": {
+            "q": "How do I switch my cat to it?",
+            "a": "<p>Mix it into your current litter gradually over about a week.</p>"
+          }
+        },
+        "qa-7": {
+          "type": "qa",
+          "settings": {
+            "q": "Where do the reviews come from?",
+            "a": "<p>They are real reviews from buyers on GAILC's own store listings in China, translated into English. Each one shows its source and date. The source has no star ratings, so we show none.</p>"
+          }
+        },
+        "qa-8": {
+          "type": "qa",
+          "settings": {
+            "q": "How do I get help with an order?",
+            "a": "<p>Email support@gailcpet.com with your order number. A person reads every message.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "qa-1",
+        "qa-2",
+        "qa-3",
+        "qa-4",
+        "qa-5",
+        "qa-6",
+        "qa-7",
+        "qa-8"
+      ]
+    },
+    "sp20": {
+      "type": "gailc-sp-service",
+      "settings": {
+        "sp": "20",
+        "heading": "A person answers your email",
+        "surface": "soft",
+        "eyebrow": "Help",
+        "lead": "Questions before you order and help after it go to the same inbox: support@gailcpet.com. A person reads every message, and cat owners get a straight answer."
+      },
+      "blocks": {
+        "card-1": {
+          "type": "card",
+          "settings": {
+            "icon": "mail",
+            "title": "Email us",
+            "text": "Write to support@gailcpet.com before or after you order.",
+            "todo": "reply time and support hours",
+            "link_label": "Write to support",
+            "email": "support@gailcpet.com"
+          }
+        },
+        "card-2": {
+          "type": "card",
+          "settings": {
+            "icon": "package-check",
+            "title": "Orders and delivery",
+            "text": "Shipping cost is shown at checkout before you pay.",
+            "todo": "US shipping zone, cost and delivery time",
+            "link_label": "Care and order help",
+            "to": "help"
+          }
+        },
+        "card-3": {
+          "type": "card",
+          "settings": {
+            "icon": "returns",
+            "title": "If it is not right",
+            "text": "Tell us your order number and what went wrong, and we will sort it out.",
+            "todo": "refund policy text",
+            "link_label": "Contact us",
+            "to": "contact"
+          }
+        }
+      },
+      "block_order": [
+        "card-1",
+        "card-2",
+        "card-3"
+      ]
+    },
+    "related": {
+      "type": "gailc-product-grid",
+      "settings": {
+        "eyebrow": "Goes well with",
+        "heading": "More from GAILC",
+        "collection_handle": "shop-all",
+        "limit": 4,
+        "cols": "4",
+        "chips": false,
+        "skip_current": true,
+        "surface": "page"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "sp06",
+    "sp07",
+    "sp08",
+    "sp09",
+    "sp10",
+    "sp11",
+    "sp12",
+    "sp13",
+    "sp14",
+    "sp15",
+    "sp16",
+    "sp18",
+    "sp19",
+    "sp20",
+    "related"
+  ]
+}

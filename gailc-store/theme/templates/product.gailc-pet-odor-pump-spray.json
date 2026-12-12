@@ -1,0 +1,719 @@
+{
+  "layout": "gailc",
+  "sections": {
+    "main": {
+      "type": "gailc-pdp",
+      "settings": {
+        "headline": "Odor care for floors and carpet, no batteries needed",
+        "cta_label": "Add to cart",
+        "pack_notes": true,
+        "show_details": false,
+        "guarantee_days": 0,
+        "gallery": "g-ps-cut-hd\ng-ps-cut",
+        "badge": "gailc-badge-environment",
+        "subhead": "A 300 mL pump bottle for the spots pets keep coming back to. Mist surfaces, not pets.",
+        "summary": "Pet accidents soak into floors and carpet, and a fragrance spray only covers them for a while. Pet Odor Pump Spray goes on the spot itself. On tile or sealed wood, pump once or twice, wait 1 to 2 minutes and wipe. On carpet, apply a little, wait about 2 minutes and blot. Choose the cat-home or dog-home bottle.",
+        "benefits": "A 300 mL hand pump: no batteries, no charging\nClear surface directions for hard floors and carpet\nSeparate cat-home and dog-home bottles\nMist surfaces, not pets. Keep pets away until the area is dry",
+        "packs": "One 300 mL pump bottle of the cat-home formula for household surfaces.\nOne 300 mL pump bottle of the dog-home formula for household surfaces.",
+        "safety": "For household surfaces. Keep it away from pets and from food and water bowls."
+      },
+      "blocks": {
+        "assure-1": {
+          "type": "assure",
+          "settings": {
+            "icon": "lock",
+            "text": "Secure checkout"
+          }
+        },
+        "assure-2": {
+          "type": "assure",
+          "settings": {
+            "icon": "mail",
+            "text": "Questions? Email support@gailcpet.com"
+          }
+        },
+        "assure-3": {
+          "type": "assure",
+          "settings": {
+            "icon": "truck",
+            "text": "Shipping cost is shown at checkout before you pay",
+            "todo": "US shipping zone, cost and delivery time"
+          }
+        }
+      },
+      "block_order": [
+        "assure-1",
+        "assure-2",
+        "assure-3"
+      ]
+    },
+    "sp06": {
+      "type": "gailc-sp-story",
+      "settings": {
+        "sp": "06",
+        "heading": "You cleaned the spot. The smell came back.",
+        "surface": "page",
+        "eyebrow": "The problem",
+        "lead": "Every pet home has a spot. The corner by the litter box, the patch of rug, the floor by the door.",
+        "body": "<p>You wipe it, spray something that smells of flowers and move on. By evening, or the next warm day, the old smell is back, and so is your pet, sniffing the same place.</p><p>Guests notice before you do. You start keeping the windows open and lighting candles, and the spot is still there under it all.</p>",
+        "layout": "points",
+        "ratio": "4 / 5",
+        "media_right": true
+      },
+      "blocks": {
+        "point-1": {
+          "type": "point",
+          "settings": {
+            "icon": "home",
+            "title": "The same spot, again",
+            "text": "Your pet keeps returning to it."
+          }
+        },
+        "point-2": {
+          "type": "point",
+          "settings": {
+            "icon": "wind",
+            "title": "Fragrance fades",
+            "text": "The old smell comes back."
+          }
+        },
+        "point-3": {
+          "type": "point",
+          "settings": {
+            "icon": "eye",
+            "title": "Guests notice",
+            "text": "Before you do."
+          }
+        }
+      },
+      "block_order": [
+        "point-1",
+        "point-2",
+        "point-3"
+      ]
+    },
+    "sp07": {
+      "type": "gailc-sp-story",
+      "settings": {
+        "sp": "07",
+        "heading": "Why pet smells come back",
+        "surface": "soft",
+        "eyebrow": "Why it happens",
+        "lead": "The smell is not in the air. It is in the surface.",
+        "body": "<p>Urine and other accidents leave protein residue in grout, wood grain and carpet fibres. As long as the residue is there, the smell keeps rising from it.</p><p>A fragrance spray sits on top. It covers the smell for a while and then fades, while the residue underneath stays exactly where it was.</p>",
+        "layout": "flow"
+      },
+      "blocks": {
+        "point-1": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "An accident",
+            "text": "Soaks into the surface."
+          }
+        },
+        "point-2": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Residue stays",
+            "text": "In grout, grain and fibres."
+          }
+        },
+        "point-3": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Fragrance covers it",
+            "text": "For a while."
+          }
+        },
+        "point-4": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "The smell returns",
+            "text": "And your pet returns to the spot."
+          }
+        }
+      },
+      "block_order": [
+        "point-1",
+        "point-2",
+        "point-3",
+        "point-4"
+      ]
+    },
+    "sp08": {
+      "type": "gailc-sp-story",
+      "settings": {
+        "sp": "08",
+        "heading": "Treat the spot, not the air",
+        "surface": "card",
+        "eyebrow": "How it works",
+        "lead": "That is why the pump spray goes on the surface and is given time to work.",
+        "body": "<p>Pump the liquid onto the spot, not into the room. Leave it for 1 to 2 minutes so it reaches the residue, then wipe hard floors with a damp cloth or blot carpet with a paper towel.</p><p>The directions are different for each surface, because a tile floor and a rug are not the same. Check the surface care label and test a hidden spot first.</p>",
+        "layout": "flow",
+        "asset": "g-ps-cut-hd.webp",
+        "alt": "The GAILC 300 mL hexagonal pump bottle",
+        "ratio": "1 / 1",
+        "todo_kind": "CONFIRM",
+        "todo": "English ingredient panel and scent for the cat-home and dog-home formulas; lab result for this formula; the Mist Gun refill report does not cover it"
+      },
+      "blocks": {
+        "point-1": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Pump",
+            "text": "Once or twice onto the spot."
+          }
+        },
+        "point-2": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Wait",
+            "text": "1 to 2 minutes, about 2 on carpet."
+          }
+        },
+        "point-3": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Wipe or blot",
+            "text": "Damp cloth on floors, paper towel on carpet."
+          }
+        }
+      },
+      "block_order": [
+        "point-1",
+        "point-2",
+        "point-3"
+      ]
+    },
+    "sp09": {
+      "type": "gailc-sp-compare",
+      "settings": {
+        "sp": "09",
+        "heading": "Why the usual fixes fall short",
+        "surface": "soft",
+        "eyebrow": "How it compares",
+        "lead": "Most odor products work on the air. The smell lives in the surface.",
+        "note": "Categories only, no brands. Always test a hidden spot first.",
+        "us": "Pump spray",
+        "col1": "Fragrance sprays",
+        "col2": "Vinegar and DIY mixes",
+        "col3": "Carpet machines"
+      },
+      "blocks": {
+        "row-1": {
+          "type": "row",
+          "settings": {
+            "label": "Goes on the surface where the residue is",
+            "us": "yes",
+            "c1": "no",
+            "c1_note": "into the air",
+            "c2": "yes",
+            "c3": "yes"
+          }
+        },
+        "row-2": {
+          "type": "row",
+          "settings": {
+            "label": "Clear directions per surface",
+            "us": "yes",
+            "c1": "no",
+            "c2": "no",
+            "c3": "text",
+            "c3_note": "Varies"
+          }
+        },
+        "row-3": {
+          "type": "row",
+          "settings": {
+            "label": "Ready in seconds",
+            "us": "yes",
+            "c1": "yes",
+            "c2": "text",
+            "c2_note": "Mix first",
+            "c3": "no",
+            "c3_note": "set-up and drying"
+          }
+        },
+        "row-4": {
+          "type": "row",
+          "settings": {
+            "label": "No heavy perfume",
+            "us": "text",
+            "us_note": "yes [CONFIRM: scent panel]",
+            "c1": "no",
+            "c2": "text",
+            "c2_note": "Smells of vinegar",
+            "c3": "text",
+            "c3_note": "Varies"
+          }
+        }
+      },
+      "block_order": [
+        "row-1",
+        "row-2",
+        "row-3",
+        "row-4"
+      ]
+    },
+    "sp10": {
+      "type": "gailc-sp-story",
+      "settings": {
+        "sp": "10",
+        "heading": "Why it works in a real home",
+        "surface": "page",
+        "eyebrow": "Why it works",
+        "lead": "Odor care only works when it is quick enough to use every time.",
+        "layout": "points"
+      },
+      "blocks": {
+        "point-1": {
+          "type": "point",
+          "settings": {
+            "icon": "spray",
+            "title": "A hand pump",
+            "text": "No batteries, no charging, no set-up."
+          }
+        },
+        "point-2": {
+          "type": "point",
+          "settings": {
+            "icon": "home",
+            "title": "Directions per surface",
+            "text": "Hard floors and carpet each have their own steps."
+          }
+        },
+        "point-3": {
+          "type": "point",
+          "settings": {
+            "icon": "timer",
+            "title": "A short wait",
+            "text": "1 to 2 minutes, then wipe or blot."
+          }
+        },
+        "point-4": {
+          "type": "point",
+          "settings": {
+            "icon": "paw",
+            "title": "Cat-home or dog-home",
+            "text": "Pick the bottle for your home."
+          }
+        },
+        "point-5": {
+          "type": "point",
+          "settings": {
+            "icon": "refill",
+            "title": "A step up when you want it",
+            "text": "The electric Mist Gun kits use refill bottles."
+          }
+        },
+        "point-6": {
+          "type": "point",
+          "settings": {
+            "icon": "ban",
+            "title": "Not for pets",
+            "text": "Mist surfaces, not pets."
+          }
+        }
+      },
+      "block_order": [
+        "point-1",
+        "point-2",
+        "point-3",
+        "point-4",
+        "point-5",
+        "point-6"
+      ]
+    },
+    "sp11": {
+      "type": "gailc-sp-ba",
+      "settings": {
+        "sp": "11",
+        "heading": "The same week, two ways",
+        "surface": "card",
+        "eyebrow": "A week at home",
+        "lead": "A written picture of the routine, not a photo of a result.",
+        "before": "Candles and open windows\nWipe, spray perfume, repeat\nYour pet returns to the same spot\nGuests notice",
+        "after": "Pump onto the spot itself\nWait a minute, wipe or blot\nOne routine per surface\nA home that smells like home",
+        "note": "A typical routine, described in words. Every pet is different.",
+        "todo_kind": "IMAGE NEEDED",
+        "todo": "real owner photos taken in the same place, if GAILC wants to show a result here"
+      }
+    },
+    "sp12": {
+      "type": "gailc-sp-proof",
+      "settings": {
+        "sp": "12",
+        "heading": "Proof you can check",
+        "surface": "soft",
+        "eyebrow": "What we can show you",
+        "lead": "We only show what is on file. Where proof is still missing, we say nothing rather than guess."
+      },
+      "blocks": {
+        "card-1": {
+          "type": "card",
+          "settings": {
+            "kind": "fact",
+            "label": "pump bottle",
+            "text": "For household surfaces.",
+            "figure": "300 mL",
+            "source": "Source: product pack"
+          }
+        },
+        "card-2": {
+          "type": "card",
+          "settings": {
+            "kind": "fact",
+            "label": "wait on hard floors",
+            "text": "Then wipe with a damp cloth.",
+            "figure": "1–2 min",
+            "source": "Source: surface directions"
+          }
+        },
+        "card-3": {
+          "type": "card",
+          "settings": {
+            "kind": "fact",
+            "label": "wait on carpet",
+            "text": "Then blot with a paper towel.",
+            "figure": "About 2 min",
+            "source": "Source: surface directions"
+          }
+        },
+        "card-4": {
+          "type": "card",
+          "settings": {
+            "kind": "pending",
+            "label": "Proof still needed",
+            "text": "lab or supplier test for this formula"
+          }
+        },
+        "card-5": {
+          "type": "card",
+          "settings": {
+            "kind": "pending",
+            "label": "Proof still needed",
+            "text": "buyer reviews of the pump spray"
+          }
+        }
+      },
+      "block_order": [
+        "card-1",
+        "card-2",
+        "card-3",
+        "card-4",
+        "card-5"
+      ]
+    },
+    "sp13": {
+      "type": "gailc-sp-story",
+      "settings": {
+        "sp": "13",
+        "heading": "Come home to a home that smells like home",
+        "surface": "dark",
+        "eyebrow": "The outcome",
+        "lead": "Imagine opening the door and smelling nothing in particular.",
+        "body": "<p>No candle working overtime, no window open in winter, no apology when friends come round. The spot by the door is just floor again, and your pet has found somewhere better to sit.</p>",
+        "layout": "promise",
+        "asset": "g-ps-cut.webp",
+        "alt": "The GAILC pump spray bottle",
+        "ratio": "4 / 5",
+        "media_right": false,
+        "cta_label": "Add Pet Odor Pump Spray"
+      },
+      "blocks": {
+        "point-1": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Quick",
+            "text": "Pump, wait, wipe."
+          }
+        },
+        "point-2": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Simple",
+            "text": "One bottle, clear directions."
+          }
+        },
+        "point-3": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Calm",
+            "text": "No more guessing where the smell is coming from."
+          }
+        }
+      },
+      "block_order": [
+        "point-1",
+        "point-2",
+        "point-3"
+      ]
+    },
+    "sp14": {
+      "type": "gailc-sp-steps",
+      "settings": {
+        "sp": "14",
+        "heading": "How to use it",
+        "surface": "card",
+        "eyebrow": "How to use it",
+        "care": "<p>Mist surfaces, not pets. Keep pets away until the area is dry. Keep it away from food and water bowls.</p>",
+        "ratio": "auto",
+        "todo_kind": "CONFIRM",
+        "todo": "label warnings and storage"
+      },
+      "blocks": {
+        "step-1": {
+          "type": "step",
+          "settings": {
+            "title": "Pick the right bottle",
+            "text": "Cat home or dog home."
+          }
+        },
+        "step-2": {
+          "type": "step",
+          "settings": {
+            "title": "Test a hidden spot first",
+            "text": "Check the surface care label."
+          }
+        },
+        "step-3": {
+          "type": "step",
+          "settings": {
+            "title": "Hard floors: pump 1 to 2 times, wait 1 to 2 minutes, wipe",
+            "text": "Use a damp cloth on tile or sealed wood."
+          }
+        },
+        "step-4": {
+          "type": "step",
+          "settings": {
+            "title": "Carpet: apply a little, wait about 2 minutes, blot",
+            "text": "Use a paper towel. Do not soak the backing."
+          }
+        }
+      },
+      "block_order": [
+        "step-1",
+        "step-2",
+        "step-3",
+        "step-4"
+      ]
+    },
+    "sp15": {
+      "type": "gailc-sp-guarantee",
+      "settings": {
+        "sp": "15",
+        "surface": "soft",
+        "heading": "Try it at home. If it is not right, you get your money back.",
+        "days": 0,
+        "eyebrow": "Our promise",
+        "heading_pending": "If it is not right for your pet, write to us",
+        "body_pending": "<p>Every home and every pet is different, and some take a few days to settle into something new. If Pet Odor Pump Spray is not right for your pet, email support@gailcpet.com with your order number. A person reads every message and will put it right. We would rather fix a problem than keep a sale.</p>",
+        "body": "<p>Every home and every pet is different, and some take a few days to settle into something new. If Pet Odor Pump Spray is not right for your pet, email support@gailcpet.com with your order number. A person reads every message and will put it right. We would rather fix a problem than keep a sale.</p>",
+        "cta_label": "Add Pet Odor Pump Spray"
+      }
+    },
+    "sp16": {
+      "type": "gailc-sp-offer",
+      "settings": {
+        "sp": "16",
+        "heading": "Choose your bottle",
+        "surface": "page",
+        "eyebrow": "The offer",
+        "lead": "One 300 mL pump bottle, for a cat home or a dog home.",
+        "body": "<p>Start here if you want odor care without batteries. If you treat spots every day, the electric Mist Gun kits are the step up, with refill bottles you swap in. The price you see is the price you pay, with no made-up discount.</p>",
+        "packs": "One 300 mL pump bottle of the cat-home formula for household surfaces.\nOne 300 mL pump bottle of the dog-home formula for household surfaces.",
+        "urgency": "The spot is there today. Order now and the bottle can be by the door the day it arrives.",
+        "urgency_todo": "US delivery time and daily dispatch cut-off",
+        "reassure": "Secure checkout. Questions go to support@gailcpet.com.",
+        "cta_label": "Choose your bottle",
+        "scarcity": "We do not run countdown timers or fake low-stock warnings. If an option is out of stock, this page says so and the button switches off. When stock is tracked and running low, the real number shows here, and nothing else.",
+        "scarcity_todo": "batch size or restock lead time, if supply is limited in practice",
+        "show_stock": true
+      }
+    },
+    "sp18": {
+      "type": "gailc-reviews",
+      "settings": {
+        "sp": "18",
+        "heading": "What owners say",
+        "mode": "product",
+        "per_product": 6,
+        "surface": "soft",
+        "btn_label": "Read reviews for every product",
+        "eyebrow": "Real buyers",
+        "text": "No buyer reviews for the pump spray are on file yet. When real reviews arrive, they appear here with source and date."
+      }
+    },
+    "sp19": {
+      "type": "gailc-faq",
+      "settings": {
+        "sp": "19",
+        "heading": "Questions, answered",
+        "schema": true,
+        "surface": "card",
+        "btn_label": "More help",
+        "eyebrow": "Good to know"
+      },
+      "blocks": {
+        "qa-1": {
+          "type": "qa",
+          "settings": {
+            "q": "Do I spray it on my pet?",
+            "a": "<p>No. This range is for household surfaces. Keep it away from your pet and from food and water bowls. Keep pets away until the area is dry.</p>"
+          }
+        },
+        "qa-2": {
+          "type": "qa",
+          "settings": {
+            "q": "How do I use it on hard floors?",
+            "a": "<p>On suitable tile or sealed wood, pump once or twice, wait 1 to 2 minutes, then wipe with a damp cloth.</p>"
+          }
+        },
+        "qa-3": {
+          "type": "qa",
+          "settings": {
+            "q": "How do I use it on carpet?",
+            "a": "<p>Apply a small amount to the spot, wait about 2 minutes, then blot with a paper towel. Do not soak the backing.</p>"
+          }
+        },
+        "qa-4": {
+          "type": "qa",
+          "settings": {
+            "q": "What is the difference between the cat-home and dog-home bottles?",
+            "a": "<p>Each is labelled for its home.</p>",
+            "todo": "formula and scent differences from the supplier"
+          }
+        },
+        "qa-5": {
+          "type": "qa",
+          "settings": {
+            "q": "How is it different from the Mist Gun?",
+            "a": "<p>The pump spray is a hand pump with no battery. The Mist Gun is a powered sprayer with refill bottles, for homes that treat spots often.</p>"
+          }
+        },
+        "qa-6": {
+          "type": "qa",
+          "settings": {
+            "q": "Will it mark my floor?",
+            "a": "<p>Check the surface care label and test a hidden spot first.</p>"
+          }
+        },
+        "qa-7": {
+          "type": "qa",
+          "settings": {
+            "q": "Where do the reviews come from?",
+            "a": "<p>They are real reviews from buyers on GAILC's own store listings in China, translated into English. Each one shows its source and date. The source has no star ratings, so we show none.</p>"
+          }
+        },
+        "qa-8": {
+          "type": "qa",
+          "settings": {
+            "q": "How do I get help with an order?",
+            "a": "<p>Email support@gailcpet.com with your order number. A person reads every message.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "qa-1",
+        "qa-2",
+        "qa-3",
+        "qa-4",
+        "qa-5",
+        "qa-6",
+        "qa-7",
+        "qa-8"
+      ]
+    },
+    "sp20": {
+      "type": "gailc-sp-service",
+      "settings": {
+        "sp": "20",
+        "heading": "A person answers your email",
+        "surface": "soft",
+        "eyebrow": "Help",
+        "lead": "Questions before you order and help after it go to the same inbox: support@gailcpet.com. A person reads every message, and pet owners get a straight answer."
+      },
+      "blocks": {
+        "card-1": {
+          "type": "card",
+          "settings": {
+            "icon": "mail",
+            "title": "Email us",
+            "text": "Write to support@gailcpet.com before or after you order.",
+            "todo": "reply time and support hours",
+            "link_label": "Write to support",
+            "email": "support@gailcpet.com"
+          }
+        },
+        "card-2": {
+          "type": "card",
+          "settings": {
+            "icon": "package-check",
+            "title": "Orders and delivery",
+            "text": "Shipping cost is shown at checkout before you pay.",
+            "todo": "US shipping zone, cost and delivery time",
+            "link_label": "Care and order help",
+            "to": "help"
+          }
+        },
+        "card-3": {
+          "type": "card",
+          "settings": {
+            "icon": "returns",
+            "title": "If it is not right",
+            "text": "Tell us your order number and what went wrong, and we will sort it out.",
+            "todo": "refund policy text",
+            "link_label": "Contact us",
+            "to": "contact"
+          }
+        }
+      },
+      "block_order": [
+        "card-1",
+        "card-2",
+        "card-3"
+      ]
+    },
+    "related": {
+      "type": "gailc-product-grid",
+      "settings": {
+        "eyebrow": "Goes well with",
+        "heading": "More from GAILC",
+        "collection_handle": "shop-all",
+        "limit": 4,
+        "cols": "4",
+        "chips": false,
+        "skip_current": true,
+        "surface": "page"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "sp06",
+    "sp07",
+    "sp08",
+    "sp09",
+    "sp10",
+    "sp11",
+    "sp12",
+    "sp13",
+    "sp14",
+    "sp15",
+    "sp16",
+    "sp18",
+    "sp19",
+    "sp20",
+    "related"
+  ]
+}

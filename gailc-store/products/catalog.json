@@ -1,0 +1,29 @@
+{
+  "_doc": "One record per storefront product. cut = curated media name (theme asset, no extension); photo = true when the media is a studio plate, not a cutout; system = Probiotic System badge (Brand guide p.15: odor = Environment, wipes/shampoo = Skin, dental/gut = Stomach); line = label-caps descriptor for stage cards. Order = home grid order.",
+  "products": [
+    {"handle": "gailc-dog-odor-spray", "cut": "g-odor-cut-gun-refills", "line": "Probiotic odor spray · Mist Gun", "short": "Dog Odor Sprayer", "pet": "dog", "system": "environment", "need": "home", "hero": true},
+    {"handle": "gailc-refillable-pet-odor-sprayer", "cut": "g-odor-cut-kit6", "line": "Probiotic odor spray · Mist Gun", "short": "Cat Odor Sprayer", "pet": "cat", "system": "environment", "need": "home", "hero": true},
+    {"handle": "gailc-dog-dental-water", "cut": "g-ddw-cut", "line": "Probiotic teeth cleaning water", "short": "Dog Dental Water", "pet": "dog", "system": "stomach", "need": "oral"},
+    {"handle": "gailc-cat-dental-water", "cut": "g-cdw-cut", "line": "Probiotic teeth cleaning water", "short": "Cat Dental Water", "pet": "cat", "system": "stomach", "need": "oral"},
+    {"handle": "gailc-pet-dental-water", "cut": "g-pdw-cut-dog", "line": "Probiotic teeth cleaning water", "short": "Pet Dental Water", "pet": "both", "system": "stomach", "need": "oral"},
+    {"handle": "gailc-pet-toothpaste-and-brush-set", "cut": "g-tp-cut-set", "line": "Toothpaste and brush", "short": "Toothpaste & Brush Set", "pet": "both", "system": "stomach", "need": "oral"},
+    {"handle": "gailc-pet-oral-care-spray", "cut": "g-oral-cut", "line": "Oral spray", "short": "Oral Care Spray", "pet": "both", "system": "stomach", "need": "oral"},
+    {"handle": "gailc-pet-toothbrush", "cut": "g-tb-cut", "line": "Replaceable-head toothbrush", "short": "Pet Toothbrush", "pet": "both", "system": "", "need": "oral"},
+    {"handle": "gailc-pet-ear-cleaner", "cut": "g-ear-plate", "photo": true, "line": "Single-use ear drops", "short": "Ear Cleaner", "pet": "both", "system": "skin", "need": "grooming"},
+    {"handle": "gailc-waterless-bath-spray", "cut": "g-wb-cut", "line": "No-rinse bath spray", "short": "Waterless Bath Spray", "pet": "both", "system": "skin", "need": "grooming"},
+    {"handle": "gailc-dog-shampoo-and-conditioner", "cut": "g-sh-cut", "line": "Shampoo and conditioner", "short": "Shampoo & Conditioner", "pet": "dog", "system": "skin", "need": "grooming"},
+    {"handle": "gailc-pocket-grooming-wipes", "cut": "g-wipe-cut", "line": "Pocket wipe mitts", "short": "Pocket Grooming Wipes", "pet": "both", "system": "skin", "need": "grooming"},
+    {"handle": "gailc-pet-finger-wipes", "cut": "g-fw-cut", "line": "Finger wipes", "short": "Finger Wipes", "pet": "both", "system": "skin", "need": "grooming"},
+    {"handle": "gailc-pet-bowl-cleaning-mousse", "cut": "g-mou-cut", "line": "Bowl cleaning mousse", "short": "Bowl Cleaning Mousse", "pet": "both", "system": "environment", "need": "home"},
+    {"handle": "gailc-pet-odor-pump-spray", "cut": "g-ps-cut", "line": "Odor pump spray", "short": "Odor Pump Spray", "pet": "cat", "system": "environment", "need": "home"},
+    {"handle": "gailc-pet-odor-mist-sprayer", "cut": "g-mist-cut", "line": "Odor mist sprayer", "short": "Odor Mist Sprayer", "pet": "both", "system": "environment", "need": "home"},
+    {"handle": "gailc-dog-pee-pads", "cut": "g-pad-cut", "line": "Training pads", "short": "Dog Pee Pads", "pet": "dog", "system": "", "need": "home"},
+    {"handle": "gailc-mineral-clumping-cat-litter", "cut": "g-lit-cut", "line": "Mineral clumping litter", "short": "Mineral Cat Litter", "pet": "cat", "system": "", "need": "litter"},
+    {"handle": "gailc-folding-litter-box", "cut": "g-flb-cut", "line": "Folding litter box", "short": "Folding Litter Box", "pet": "cat", "system": "", "need": "litter"},
+    {"handle": "gailc-cat-litter-companion", "cut": "", "noimage": true, "line": "Litter companion", "short": "Litter Companion", "pet": "cat", "system": "", "need": "litter"},
+    {"handle": "gailc-liquid-probiotic-for-pets", "cut": "g-liq-cut", "line": "Liquid probiotic", "short": "Liquid Probiotic", "pet": "both", "system": "stomach", "need": "treats"},
+    {"handle": "gailc-baked-chicken-dog-treats", "cut": "g-trc-cut", "line": "Baked original cut · chicken", "short": "Baked Chicken Treats", "pet": "dog", "system": "", "need": "treats"},
+    {"handle": "gailc-baked-duck-dog-treats", "cut": "g-trd-cut", "line": "Baked original cut · duck", "short": "Baked Duck Treats", "pet": "dog", "system": "", "need": "treats"},
+    {"handle": "gailc-baked-duck-and-sweet-potato-dog-treats", "cut": "g-trs-cut", "line": "Baked original cut · duck & sweet potato", "short": "Duck & Sweet Potato Treats", "pet": "dog", "system": "", "need": "treats"}
+  ]
+}

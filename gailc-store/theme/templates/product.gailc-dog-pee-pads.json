@@ -1,0 +1,729 @@
+{
+  "layout": "gailc",
+  "sections": {
+    "main": {
+      "type": "gailc-pdp",
+      "settings": {
+        "headline": "One spot for your dog, not the whole floor",
+        "cta_label": "Add to cart",
+        "pack_notes": true,
+        "show_details": false,
+        "guarantee_days": 0,
+        "gallery": "g-pad-cut\ng-pad-cut-stack\ng-pad-ugc",
+        "subhead": "Absorbent indoor potty pads that lie flat and lift away.",
+        "summary": "A puppy, a small dog or an older dog without a set spot will choose its own, and the floor pays for it. Dog Pee Pads give your dog one consistent place. Lay a pad flat where your dog can reach it, guide them to it, reward them, and lift the used pad away. Start with the five-pad trial pack.",
+        "benefits": "An absorbent top over a backing that lies flat\nA defined spot your dog can learn\nLift the used pad away and lay a fresh one\nA five-pad trial pack to start",
+        "packs": "Five medium pads. Labelled size 45 × 60 cm (about 18 × 24 in). US measurements pending.\nGAILC lists 40 medium pads or 20 large pads. [CONFIRM: US pack size]",
+        "safety": "Lay the pad flat in a consistent spot. Reward your dog promptly after they use it."
+      },
+      "blocks": {
+        "assure-1": {
+          "type": "assure",
+          "settings": {
+            "icon": "lock",
+            "text": "Secure checkout"
+          }
+        },
+        "assure-2": {
+          "type": "assure",
+          "settings": {
+            "icon": "mail",
+            "text": "Questions? Email support@gailcpet.com"
+          }
+        },
+        "assure-3": {
+          "type": "assure",
+          "settings": {
+            "icon": "truck",
+            "text": "Shipping cost is shown at checkout before you pay",
+            "todo": "US shipping zone, cost and delivery time"
+          }
+        }
+      },
+      "block_order": [
+        "assure-1",
+        "assure-2",
+        "assure-3"
+      ]
+    },
+    "sp06": {
+      "type": "gailc-sp-story",
+      "settings": {
+        "sp": "06",
+        "heading": "Your dog picked a spot. It was the rug.",
+        "surface": "page",
+        "eyebrow": "The problem",
+        "lead": "New puppies, small dogs in flats and older dogs all need somewhere to go indoors.",
+        "body": "<p>Without a set place, your dog chooses one. The rug, the corner behind the sofa, the bath mat. You find it hours later and spend the evening scrubbing.</p><p>Newspaper slides around and soaks through. Towels go in the wash every day. Training feels like guesswork, and every accident sets it back.</p>",
+        "layout": "points",
+        "asset": "g-pad-ugc.webp",
+        "alt": "A shih tzu lying on a floor at home",
+        "ratio": "4 / 5",
+        "media_right": true
+      },
+      "blocks": {
+        "point-1": {
+          "type": "point",
+          "settings": {
+            "icon": "home",
+            "title": "No set spot",
+            "text": "So your dog picks one."
+          }
+        },
+        "point-2": {
+          "type": "point",
+          "settings": {
+            "icon": "droplet",
+            "title": "Soak-through",
+            "text": "Newspaper and towels do not hold up."
+          }
+        },
+        "point-3": {
+          "type": "point",
+          "settings": {
+            "icon": "calendar",
+            "title": "Training stalls",
+            "text": "Every accident sets it back."
+          }
+        }
+      },
+      "block_order": [
+        "point-1",
+        "point-2",
+        "point-3"
+      ]
+    },
+    "sp07": {
+      "type": "gailc-sp-story",
+      "settings": {
+        "sp": "07",
+        "heading": "Why indoor accidents keep happening",
+        "surface": "soft",
+        "eyebrow": "Why it happens",
+        "lead": "Dogs repeat what they have done before, in the place they did it.",
+        "body": "<p>A dog that goes somewhere once is likely to go there again, especially if a smell lingers. Without a consistent spot, each accident teaches the wrong place.</p><p>A fixed, recognisable spot changes that. Same place, same surface, reward every time, and the habit forms there instead.</p>",
+        "layout": "flow"
+      },
+      "blocks": {
+        "point-1": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "No fixed spot",
+            "text": "Your dog chooses."
+          }
+        },
+        "point-2": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "An accident",
+            "text": "In the wrong place."
+          }
+        },
+        "point-3": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "A lingering smell",
+            "text": "Draws them back."
+          }
+        },
+        "point-4": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "The habit forms",
+            "text": "In the wrong place."
+          }
+        }
+      },
+      "block_order": [
+        "point-1",
+        "point-2",
+        "point-3",
+        "point-4"
+      ]
+    },
+    "sp08": {
+      "type": "gailc-sp-story",
+      "settings": {
+        "sp": "08",
+        "heading": "A defined spot that lifts away",
+        "surface": "card",
+        "eyebrow": "How it works",
+        "lead": "That is why the pad is built around one place and one simple routine.",
+        "body": "<p>An absorbent top sits over a backing. You lay the pad flat in a consistent spot, so your dog has a clear place to use.</p><p>When it is used, you lift the pad away, clean the floor and put down a fresh one. Guide your dog to the pad when they start looking for a spot, and reward them promptly.</p>",
+        "layout": "flow",
+        "asset": "g-pad-cut.webp",
+        "alt": "A pack of GAILC dog pee pads",
+        "ratio": "1 / 1",
+        "todo_kind": "PROOF NEEDED",
+        "todo": "absorbency test before any capacity claim; the brand name printed on the pack art for the US batch"
+      },
+      "blocks": {
+        "point-1": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Lay it flat",
+            "text": "Backing down, in one spot."
+          }
+        },
+        "point-2": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Guide and reward",
+            "text": "Every time they use it."
+          }
+        },
+        "point-3": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Lift and replace",
+            "text": "Clean the floor, lay a fresh pad."
+          }
+        }
+      },
+      "block_order": [
+        "point-1",
+        "point-2",
+        "point-3"
+      ]
+    },
+    "sp09": {
+      "type": "gailc-sp-compare",
+      "settings": {
+        "sp": "09",
+        "heading": "Why the usual fixes fall short",
+        "surface": "soft",
+        "eyebrow": "How it compares",
+        "lead": "A training spot only works if it holds up and stays put.",
+        "note": "Categories only, no brands.",
+        "us": "Dog Pee Pads",
+        "col1": "Newspaper",
+        "col2": "Old towels",
+        "col3": "Outdoors only"
+      },
+      "blocks": {
+        "row-1": {
+          "type": "row",
+          "settings": {
+            "label": "A consistent indoor spot",
+            "us": "yes",
+            "c1": "yes",
+            "c2": "yes",
+            "c3": "no"
+          }
+        },
+        "row-2": {
+          "type": "row",
+          "settings": {
+            "label": "Backing under the absorbent layer",
+            "us": "yes",
+            "c1": "no",
+            "c2": "no",
+            "c3": "text",
+            "c3_note": "Not indoor"
+          }
+        },
+        "row-3": {
+          "type": "row",
+          "settings": {
+            "label": "Lift away after use",
+            "us": "yes",
+            "c1": "text",
+            "c1_note": "Messy",
+            "c2": "text",
+            "c2_note": "Into the wash",
+            "c3": "text",
+            "c3_note": "Not indoor"
+          }
+        },
+        "row-4": {
+          "type": "row",
+          "settings": {
+            "label": "Labelled size",
+            "us": "yes",
+            "us_note": "45 × 60 cm",
+            "c1": "no",
+            "c2": "no",
+            "c3": "text",
+            "c3_note": "Not indoor"
+          }
+        }
+      },
+      "block_order": [
+        "row-1",
+        "row-2",
+        "row-3",
+        "row-4"
+      ]
+    },
+    "sp10": {
+      "type": "gailc-sp-story",
+      "settings": {
+        "sp": "10",
+        "heading": "Why it helps training stick",
+        "surface": "page",
+        "eyebrow": "Why it works",
+        "lead": "Consistency is what teaches a dog where to go.",
+        "layout": "points"
+      },
+      "blocks": {
+        "point-1": {
+          "type": "point",
+          "settings": {
+            "icon": "home",
+            "title": "Same place",
+            "text": "A pad in one consistent spot."
+          }
+        },
+        "point-2": {
+          "type": "point",
+          "settings": {
+            "icon": "layers",
+            "title": "Absorbent top, backing below",
+            "text": "Built for the job."
+          }
+        },
+        "point-3": {
+          "type": "point",
+          "settings": {
+            "icon": "hand",
+            "title": "Lift and replace",
+            "text": "No scrubbing a towel."
+          }
+        },
+        "point-4": {
+          "type": "point",
+          "settings": {
+            "icon": "ruler",
+            "title": "Clear sizes",
+            "text": "Medium 45 × 60 cm; large in the standard range."
+          }
+        },
+        "point-5": {
+          "type": "point",
+          "settings": {
+            "icon": "award",
+            "title": "Reward routine",
+            "text": "Guide, reward, repeat."
+          }
+        },
+        "point-6": {
+          "type": "point",
+          "settings": {
+            "icon": "package",
+            "title": "Trial pack",
+            "text": "Five pads to start."
+          }
+        }
+      },
+      "block_order": [
+        "point-1",
+        "point-2",
+        "point-3",
+        "point-4",
+        "point-5",
+        "point-6"
+      ]
+    },
+    "sp11": {
+      "type": "gailc-sp-ba",
+      "settings": {
+        "sp": "11",
+        "heading": "The same week, two ways",
+        "surface": "card",
+        "eyebrow": "A week at home",
+        "lead": "A written picture of the routine, not a photo of a result.",
+        "before": "Accidents on the rug\nNewspaper sliding around\nA towel in the wash every day\nTraining that feels like guesswork",
+        "after": "One pad in one spot\nA backing that lies flat\nLift it away, lay a fresh one\nA routine your dog can learn",
+        "note": "A typical routine, described in words. Every pet is different.",
+        "todo_kind": "IMAGE NEEDED",
+        "todo": "real owner photos taken in the same place, if GAILC wants to show a result here"
+      }
+    },
+    "sp12": {
+      "type": "gailc-sp-proof",
+      "settings": {
+        "sp": "12",
+        "heading": "Proof you can check",
+        "surface": "soft",
+        "eyebrow": "What we can show you",
+        "lead": "We only show what is on file. Where proof is still missing, we say nothing rather than guess."
+      },
+      "blocks": {
+        "card-1": {
+          "type": "card",
+          "settings": {
+            "kind": "reviews",
+            "label": "buyer reviews on file",
+            "text": "From GAILC's store listings in China.",
+            "figure": "3"
+          }
+        },
+        "card-2": {
+          "type": "card",
+          "settings": {
+            "kind": "fact",
+            "label": "medium pad, labelled size",
+            "text": "About 18 × 24 in. US batch measurement pending.",
+            "figure": "45 × 60 cm",
+            "source": "Source: pack and size chart"
+          }
+        },
+        "card-3": {
+          "type": "card",
+          "settings": {
+            "kind": "fact",
+            "label": "pads in the trial pack",
+            "text": "Medium size.",
+            "figure": "5",
+            "source": "Source: pack"
+          }
+        },
+        "card-4": {
+          "type": "card",
+          "settings": {
+            "kind": "pending",
+            "label": "Proof still needed",
+            "text": "absorbency test"
+          }
+        }
+      },
+      "block_order": [
+        "card-1",
+        "card-2",
+        "card-3",
+        "card-4"
+      ]
+    },
+    "sp13": {
+      "type": "gailc-sp-story",
+      "settings": {
+        "sp": "13",
+        "heading": "Floors you do not have to check",
+        "surface": "dark",
+        "eyebrow": "The outcome",
+        "lead": "Imagine coming home and not looking at the floor first.",
+        "body": "<p>Your dog has a place, and uses it. You lift the pad, lay a fresh one and get on with your evening. The rug stays a rug, and training moves forward instead of back.</p>",
+        "layout": "promise",
+        "asset": "g-pad-cut-stack.webp",
+        "alt": "Two packs of GAILC dog pee pads",
+        "ratio": "4 / 5",
+        "media_right": false,
+        "cta_label": "Add Dog Pee Pads"
+      },
+      "blocks": {
+        "point-1": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "One spot",
+            "text": "Learned, not guessed."
+          }
+        },
+        "point-2": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Easy change",
+            "text": "Lift and replace."
+          }
+        },
+        "point-3": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Calmer evenings",
+            "text": "No more scrubbing."
+          }
+        }
+      },
+      "block_order": [
+        "point-1",
+        "point-2",
+        "point-3"
+      ]
+    },
+    "sp14": {
+      "type": "gailc-sp-steps",
+      "settings": {
+        "sp": "14",
+        "heading": "How to use them",
+        "surface": "card",
+        "eyebrow": "How to use it",
+        "care": "<p>The five-pad bag and GAILC's size chart say 45 × 60 cm. If you need an exact fit for a holder, wait for the US batch measurement.</p>",
+        "ratio": "auto"
+      },
+      "blocks": {
+        "step-1": {
+          "type": "step",
+          "settings": {
+            "title": "Open one pad",
+            "text": "Place the backing against the floor."
+          }
+        },
+        "step-2": {
+          "type": "step",
+          "settings": {
+            "title": "Smooth it flat",
+            "text": "In a consistent spot your dog can reach."
+          }
+        },
+        "step-3": {
+          "type": "step",
+          "settings": {
+            "title": "Guide and reward",
+            "text": "Lead your dog to the pad when they start looking for a spot."
+          }
+        },
+        "step-4": {
+          "type": "step",
+          "settings": {
+            "title": "Lift and replace",
+            "text": "Remove a soiled pad, clean the floor, lay a fresh one."
+          }
+        }
+      },
+      "block_order": [
+        "step-1",
+        "step-2",
+        "step-3",
+        "step-4"
+      ]
+    },
+    "sp15": {
+      "type": "gailc-sp-guarantee",
+      "settings": {
+        "sp": "15",
+        "surface": "soft",
+        "heading": "Try it at home. If it is not right, you get your money back.",
+        "days": 0,
+        "eyebrow": "Our promise",
+        "heading_pending": "If it is not right for your dog, write to us",
+        "body_pending": "<p>Every home and every pet is different, and some take a few days to settle into something new. If Dog Pee Pads is not right for your dog, email support@gailcpet.com with your order number. A person reads every message and will put it right. We would rather fix a problem than keep a sale.</p>",
+        "body": "<p>Every home and every pet is different, and some take a few days to settle into something new. If Dog Pee Pads is not right for your dog, email support@gailcpet.com with your order number. A person reads every message and will put it right. We would rather fix a problem than keep a sale.</p>",
+        "cta_label": "Add Dog Pee Pads"
+      }
+    },
+    "sp16": {
+      "type": "gailc-sp-offer",
+      "settings": {
+        "sp": "16",
+        "heading": "Start with the trial pack",
+        "surface": "page",
+        "eyebrow": "The offer",
+        "lead": "Five pads to see how your dog takes to them.",
+        "body": "<p>The trial pack is the low-commitment way to begin. When the routine sticks, the standard pack keeps you stocked. The price you see is the price you pay, with no made-up discount.</p>",
+        "packs": "Five medium pads. Labelled size 45 × 60 cm (about 18 × 24 in). US measurements pending.\nGAILC lists 40 medium pads or 20 large pads. [CONFIRM: US pack size]",
+        "urgency": "Training works best from day one. Order today and the first pad can be down the day it arrives.",
+        "urgency_todo": "US delivery time and daily dispatch cut-off",
+        "reassure": "Secure checkout. Questions go to support@gailcpet.com.",
+        "cta_label": "Choose your pack",
+        "scarcity": "We do not run countdown timers or fake low-stock warnings. If an option is out of stock, this page says so and the button switches off. When stock is tracked and running low, the real number shows here, and nothing else.",
+        "scarcity_todo": "batch size or restock lead time, if supply is limited in practice",
+        "show_stock": true
+      }
+    },
+    "sp18": {
+      "type": "gailc-reviews",
+      "settings": {
+        "sp": "18",
+        "heading": "What owners say",
+        "mode": "product",
+        "per_product": 6,
+        "surface": "soft",
+        "btn_label": "Read reviews for every product",
+        "eyebrow": "Real buyers",
+        "text": "Real buyers, in their own words. Each review shows where it came from and when it was written. The source has no star ratings, so we show none."
+      }
+    },
+    "sp18p": {
+      "type": "gailc-ugc",
+      "settings": {
+        "eyebrow": "Buyer photos",
+        "heading": "From buyers' homes",
+        "photo_source": "Buyer photos from GAILC's Tmall store, China. Shown as posted; not paired with the reviews above.",
+        "quotes": 0
+      },
+      "blocks": {
+        "photo-1": {
+          "type": "photo",
+          "settings": {
+            "cut": "g-pad-ugc",
+            "alt": "A shih tzu lying on the floor at home"
+          }
+        }
+      },
+      "block_order": [
+        "photo-1"
+      ]
+    },
+    "sp19": {
+      "type": "gailc-faq",
+      "settings": {
+        "sp": "19",
+        "heading": "Questions, answered",
+        "schema": true,
+        "surface": "card",
+        "btn_label": "More help",
+        "eyebrow": "Good to know"
+      },
+      "blocks": {
+        "qa-1": {
+          "type": "qa",
+          "settings": {
+            "q": "What size are the pads?",
+            "a": "<p>The medium pad is labelled 45 × 60 cm (about 18 × 24 in). The standard range also lists large pads at 60 × 90 cm. US batch measurements are pending.</p>"
+          }
+        },
+        "qa-2": {
+          "type": "qa",
+          "settings": {
+            "q": "How many are in a pack?",
+            "a": "<p>The trial pack has five medium pads. GAILC lists standard packs of 40 medium or 20 large pads.</p>",
+            "todo": "US pack size"
+          }
+        },
+        "qa-3": {
+          "type": "qa",
+          "settings": {
+            "q": "How do I get my dog to use it?",
+            "a": "<p>Keep the pad in one spot, guide your dog to it when they start looking for a place, and reward them promptly after they use it.</p>"
+          }
+        },
+        "qa-4": {
+          "type": "qa",
+          "settings": {
+            "q": "How absorbent are they?",
+            "a": "<p>One buyer wrote that absorption is better than their previous pads. We do not state a capacity until a test is on file.</p>"
+          }
+        },
+        "qa-5": {
+          "type": "qa",
+          "settings": {
+            "q": "Can I use them for an older dog?",
+            "a": "<p>Yes, as an indoor spot. Ask your veterinarian about any change in your dog's toilet habits.</p>"
+          }
+        },
+        "qa-6": {
+          "type": "qa",
+          "settings": {
+            "q": "How do I dispose of them?",
+            "a": "<p>Fold the used pad inward and put it in the household waste.</p>"
+          }
+        },
+        "qa-7": {
+          "type": "qa",
+          "settings": {
+            "q": "Where do the reviews come from?",
+            "a": "<p>They are real reviews from buyers on GAILC's own store listings in China, translated into English. Each one shows its source and date. The source has no star ratings, so we show none.</p>"
+          }
+        },
+        "qa-8": {
+          "type": "qa",
+          "settings": {
+            "q": "How do I get help with an order?",
+            "a": "<p>Email support@gailcpet.com with your order number. A person reads every message.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "qa-1",
+        "qa-2",
+        "qa-3",
+        "qa-4",
+        "qa-5",
+        "qa-6",
+        "qa-7",
+        "qa-8"
+      ]
+    },
+    "sp20": {
+      "type": "gailc-sp-service",
+      "settings": {
+        "sp": "20",
+        "heading": "A person answers your email",
+        "surface": "soft",
+        "eyebrow": "Help",
+        "lead": "Questions before you order and help after it go to the same inbox: support@gailcpet.com. A person reads every message, and dog owners get a straight answer."
+      },
+      "blocks": {
+        "card-1": {
+          "type": "card",
+          "settings": {
+            "icon": "mail",
+            "title": "Email us",
+            "text": "Write to support@gailcpet.com before or after you order.",
+            "todo": "reply time and support hours",
+            "link_label": "Write to support",
+            "email": "support@gailcpet.com"
+          }
+        },
+        "card-2": {
+          "type": "card",
+          "settings": {
+            "icon": "package-check",
+            "title": "Orders and delivery",
+            "text": "Shipping cost is shown at checkout before you pay.",
+            "todo": "US shipping zone, cost and delivery time",
+            "link_label": "Care and order help",
+            "to": "help"
+          }
+        },
+        "card-3": {
+          "type": "card",
+          "settings": {
+            "icon": "returns",
+            "title": "If it is not right",
+            "text": "Tell us your order number and what went wrong, and we will sort it out.",
+            "todo": "refund policy text",
+            "link_label": "Contact us",
+            "to": "contact"
+          }
+        }
+      },
+      "block_order": [
+        "card-1",
+        "card-2",
+        "card-3"
+      ]
+    },
+    "related": {
+      "type": "gailc-product-grid",
+      "settings": {
+        "eyebrow": "Goes well with",
+        "heading": "More from GAILC",
+        "collection_handle": "shop-all",
+        "limit": 4,
+        "cols": "4",
+        "chips": false,
+        "skip_current": true,
+        "surface": "page"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "sp06",
+    "sp07",
+    "sp08",
+    "sp09",
+    "sp10",
+    "sp11",
+    "sp12",
+    "sp13",
+    "sp14",
+    "sp15",
+    "sp16",
+    "sp18",
+    "sp18p",
+    "sp19",
+    "sp20",
+    "related"
+  ]
+}

@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="theme-color" content="#FFCC00">
+    <meta name="theme-color" content="#FFFFFF">
     <link rel="canonical" href="{{ canonical_url }}">
     <link rel="preconnect" href="https://cdn.shopify.com" crossorigin>
     {%- render 'gailc-head' -%}
@@ -12,10 +12,12 @@
     {{ 'gailc-tokens.css' | asset_url | stylesheet_tag }}
     {{ 'gailc-components.css' | asset_url | stylesheet_tag }}
     {{ 'gailc-store.css' | asset_url | stylesheet_tag }}
+    {{ 'gailc-v3.css' | asset_url | stylesheet_tag }}
     {{ content_for_header }}
   </head>
   <body class="g-scope g-page g-t-{{ template.name }}{% if template.suffix != blank %} g-t-{{ template.name }}-{{ template.suffix | handleize }}{% endif %}">
     <a class="g-skip g-btn g-btn--ink g-btn--sm" href="#MainContent">Skip to content</a>
+    <span class="g-tape" aria-hidden="true"></span>
     {% section 'gailc-site-header' %}
     <main id="MainContent" tabindex="-1">
       {{ content_for_layout }}

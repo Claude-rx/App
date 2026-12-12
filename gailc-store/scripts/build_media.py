@@ -4,7 +4,8 @@
   LIB=/path/to/gdrive/files KIT=/path/to/GAILC_Brand_Kit_v1 python3 scripts/build_media.py [--only key,...]
 
 Writes media/<name> (committed) and media/manifest.json (name -> source, op, product, use).
-Sources: LIB = the shared "GAILC product library" Drive folder, KIT = GAILC_Brand_Kit_v1 (brand zip).
+Sources: LIB = the shared "GAILC product library" Drive folder, KIT = GAILC_Brand_Kit_v1 (brand zip),
+SHOP = product images exported from the Shopify store (<handle>__<n>.jpg).
 Rules applied (see docs/DECISIONS.md D-38..):
   * only images with no Chinese text, no banned claims, no CNY prices and no "Made in China";
   * supplier kit shots are cut out (background removed) rather than shown with their text block;
@@ -19,7 +20,7 @@ import media_ops as M
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "media"
-LIB = Path(os.environ.get("LIB", "")); KIT = Path(os.environ.get("KIT", ""))
+LIB = Path(os.environ.get("LIB", "")); KIT = Path(os.environ.get("KIT", "")); SHOP = Path(os.environ.get("SHOP", ""))
 L1 = "GAILC_Library_by_Pet"
 L2 = "GAILC_Library_by_Pet 2/3_CAT_and_DOG/Odor-Eliminator-Spray_Probiotic-BioEnzyme"
 L3 = "GAILC_Library_by_Pet 3/3_CAT_and_DOG"
@@ -120,6 +121,9 @@ add("lit", "cut", "cut", f"10_Packaging/{R}/pack-litter-bag-yellow-cross.jpg", b
 add("lit", "cut-trio", "kitcut", f"{LIT}/2_Tmall/English_Images/listing_013.jpg",
     patch=[(0.07, 0.815, 0.25, 0.885)])  # Chinese + "Made in China" badge
 add("lit", "texture", "img", f"{LIT}/1_1688/English_Images/A_gallery_002.jpg")
+# odor mist sprayer: the store's own clean product photo (Shopify product media, SHOP = export folder)
+add("ps", "cut-hd", "cut", f"{L2}/1_1688/Odor-Spray-C_830836602233/English_Images/A_gallery_002.jpg", extra=(0.545, 0.19, 0.69, 0.72))   # 1920 px studio shot: the pump bottle with its pump fitted
+add("mist", "cut", "cut", "gailc-pet-odor-mist-sprayer__1.jpg", base="SHOP")
 # litter companion: the only pack render carries large Chinese type -> [IMAGE NEEDED] (docs/LAUNCH_TODO.md)
 # --- Brand-kit renders for products with no Drive folder ---------------------------------------------
 add("trc", "cut", "cut", f"10_Packaging/{R}/pack-treat-canister-rooster.jpg", base="KIT")
@@ -135,7 +139,7 @@ def run(only=None):
     mf = OUT / "manifest.json"
     if mf.exists(): man = json.loads(mf.read_text())
     for j in jobs:
-        src = (LIB if j["base"] == "LIB" else KIT) / j["src"]
+        src = {"LIB": LIB, "KIT": KIT, "SHOP": SHOP}[j["base"]] / j["src"]
         if not src.exists():
             print("MISSING", j["name"], src); continue
         dst = OUT / j["name"]

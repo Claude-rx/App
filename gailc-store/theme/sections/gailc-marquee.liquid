@@ -1,0 +1,10 @@
+{%- comment -%} Motion #3: dotted marquee wordmark (brand kit file, muted loop; paused for reduced motion). {%- endcomment -%}
+<div class="g-marquee" role="presentation">
+  <video src="{{ 'gailc-marquee.mp4' | asset_url }}" muted loop playsinline autoplay preload="none" aria-hidden="true" width="599" height="150" data-g-motion></video>
+</div>
+<script>
+  (function () { if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { document.querySelectorAll('[data-g-motion]').forEach(function (v) { v.removeAttribute('autoplay'); v.pause(); }); } })();
+</script>
+{% schema %}
+{ "name": "GAILC marquee", "settings": [], "presets": [ { "name": "GAILC marquee" } ] }
+{% endschema %}
