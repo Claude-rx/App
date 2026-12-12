@@ -1,0 +1,1502 @@
+{
+ "g-cdw-cut-duo.png": {
+  "op": "kitcut",
+  "product": "cdw",
+  "size": [
+   267,
+   427
+  ],
+  "source": "LIB:GAILC_Library_by_Pet/1_CAT/Cat-Dental-Water/2_Tmall/English_Images/listing_019.jpg",
+  "use": "cut-duo"
+ },
+ "g-cdw-cut.png": {
+  "op": "kitcut",
+  "product": "cdw",
+  "size": [
+   122,
+   423
+  ],
+  "source": "LIB:GAILC_Library_by_Pet/1_CAT/Cat-Dental-Water/2_Tmall/English_Images/listing_016.jpg",
+  "use": "cut"
+ },
+ "g-cdw-ugc-1.jpg": {
+  "op": "ugc",
+  "product": "cdw",
+  "size": [
+   1050,
+   1400
+  ],
+  "source": "LIB:GAILC_Library_by_Pet/2_DOG/Dog-Dental-Water/3_Reviews (448 photos)/Tmall-663629100403_review_062.jpg",
+  "use": "ugc"
+ },
+ "g-cdw-ugc-2.jpg": {
+  "op": "ugc",
+  "product": "cdw",
+  "size": [
+   1051,
+   1400
+  ],
+  "source": "LIB:GAILC_Library_by_Pet/2_DOG/Dog-Dental-Water/3_Reviews (448 photos)/Tmall-663629100403_review_063.jpg",
+  "use": "ugc"
+ },
+ "g-cdw-ugc-3.jpg": {
+  "op": "ugc",
+  "product": "cdw",
+  "size": [
+   1050,
+   1400
+  ],
+  "source": "LIB:GAILC_Library_by_Pet/2_DOG/Dog-Dental-Water/3_Reviews (448 photos)/Tmall-663629100403_review_064.jpg",
+  "use": "ugc"
+ },
+ "g-cdw-ugc-4.jpg": {
+  "op": "ugc",
+  "product": "cdw",
+  "size": [
+   1050,
+   1400
+  ],
+  "source": "LIB:GAILC_Library_by_Pet/2_DOG/Dog-Dental-Water/3_Reviews (448 photos)/Tmall-663629100403_review_066.jpg",
+  "use": "ugc"
+ },
+ "g-cdw-ugc-5.jpg": {
+  "op": "ugc",
+  "product": "cdw",
+  "size": [
+   1050,
+   1400
+  ],
+  "source": "LIB:GAILC_Library_by_Pet/1_CAT/Cat-Dental-Water/3_Reviews (21 photos)/Tmall-884932268959_review_004.jpg",
+  "use": "ugc"
+ },
+ "g-cdw-ugc-6.jpg": {
+  "op": "ugc",
+  "product": "cdw",
+  "size": [
+   1050,
+   1400
+  ],
+  "source": "LIB:GAILC_Library_by_Pet/1_CAT/Cat-Dental-Water/3_Reviews (21 photos)/Tmall-884932268959_review_005.jpg",
+  "use": "ugc"
+ },
+ "g-cdw-ugc-7.jpg": {
+  "op": "ugc",
+  "product": "cdw",
+  "size": [
+   1050,
+   1400
+  ],
+  "source": "LIB:GAILC_Library_by_Pet/1_CAT/Cat-Dental-Water/3_Reviews (21 photos)/Tmall-884932268959_review_007.jpg",
+  "use": "ugc"
+ },
+ "g-cdw-ugc-8.jpg": {
+  "op": "ugc",
+  "product": "cdw",
+  "size": [
+   1055,
+   1400
+  ],
+  "source": "LIB:GAILC_Library_by_Pet/1_CAT/Cat-Dental-Water/3_Reviews (21 photos)/Tmall-884932268959_review_009.jpg",
+  "use": "ugc"
+ },
+ "g-cdw-ugc-9.jpg": {
+  "op": "ugc",
+  "product": "cdw",
+  "size": [
+   1053,
+   1400
+  ],
+  "source": "LIB:GAILC_Library_by_Pet/1_CAT/Cat-Dental-Water/3_Reviews (21 photos)/Tmall-884932268959_review_010.jpg",
+  "use": "ugc"
+ },
+ "g-ddw-cut-duo.png": {
+  "op": "kitcut",
+  "product": "ddw",
+  "size": [
+   271,
+   423
+  ],
+  "source": "LIB:GAILC_Library_by_Pet/2_DOG/Dog-Dental-Water/2_Tmall/English_Images/listing_024.jpg",
+  "use": "cut-duo"
+ },
+ "g-ddw-cut-trio.png": {
+  "op": "kitcut",
+  "product": "ddw",
+  "size": [
+   398,
+   424
+  ],
+  "source": "LIB:GAILC_Library_by_Pet/2_DOG/Dog-Dental-Water/2_Tmall/English_Images/listing_027.jpg",
+  "use": "cut-trio"
+ },
+ "g-ddw-cut.png": {
+  "op": "kitcut",
+  "product": "ddw",
+  "size": [
+   124,
+   423
+  ],
+  "source": "LIB:GAILC_Library_by_Pet/2_DOG/Dog-Dental-Water/2_Tmall/English_Images/listing_022.jpg",
+  "use": "cut"
+ },
+ "g-ddw-ugc-1.jpg": {
+  "op": "ugc",
+  "product": "ddw",
+  "size": [
+   1071,
+   1400
+  ],
+  "source": "LIB:GAILC_Library_by_Pet/2_DOG/Dog-Dental-Water/3_Reviews (448 photos)/Tmall-663629100403_review_019.jpg",
+  "use": "ugc"
+ },
+ "g-ddw-ugc-10.jpg": {
+  "op": "ugc",
+  "product": "ddw",
+  "size": [
+   1085,
+   1400
+  ],
+  "source": "LIB:GAILC_Library_by_Pet/2_DOG/Dog-Dental-Water/3_Reviews (448 photos)/Tmall-663629100403_review_022.jpg",
+  "use": "ugc"
+ },
+ "g-ddw-ugc-11.jpg": {
+  "op": "ugc",
+  "product": "ddw",
+  "size": [
+   1050,
+   1400
+  ],
+  "source": "LIB:GAILC_Library_by_Pet/2_DOG/Dog-Dental-Water/3_Reviews (448 photos)/Tmall-663629100403_review_041.jpg",
+  "use": "ugc"
+ },
+ "g-ddw-ugc-12.jpg": {
+  "op": "ugc",
+  "product": "ddw",
+  "size": [
+   1400,
+   1400
+  ],
+  "source": "LIB:GAILC_Library_by_Pet/2_DOG/Dog-Dental-Water/3_Reviews (448 photos)/Tmall-663629100403_review_026.jpg",
+  "use": "ugc"
+ },
+ "g-ddw-ugc-2.jpg": {
+  "op": "ugc",
+  "product": "ddw",
+  "size": [
+   1050,
+   1400
+  ],
+  "source": "LIB:GAILC_Library_by_Pet/2_DOG/Dog-Dental-Water/3_Reviews (448 photos)/Tmall-663629100403_review_031.jpg",
+  "use": "ugc"
+ },
+ "g-ddw-ugc-3.jpg": {
+  "op": "ugc",
+  "product": "ddw",
+  "size": [
+   1050,
+   1400
+  ],
+  "source": "LIB:GAILC_Library_by_Pet/2_DOG/Dog-Dental-Water/3_Reviews (448 photos)/Tmall-663629100403_review_045.jpg",
+  "use": "ugc"
+ },
+ "g-ddw-ugc-4.jpg": {
+  "op": "ugc",
+  "product": "ddw",
+  "size": [
+   787,
+   1400
+  ],
+  "source": "LIB:GAILC_Library_by_Pet/2_DOG/Dog-Dental-Water/3_Reviews (448 photos)/Tmall-663629100403_review_048.jpg",
+  "use": "ugc"
+ },
+ "g-ddw-ugc-5.jpg": {
+  "op": "ugc",
+  "product": "ddw",
+  "size": [
+   1050,
+   1400
+  ],
+  "source": "LIB:GAILC_Library_by_Pet/2_DOG/Dog-Dental-Water/3_Reviews (448 photos)/Tmall-663629100403_review_069.jpg",
+  "use": "ugc"
+ },
+ "g-ddw-ugc-6.jpg": {
+  "op": "ugc",
+  "product": "ddw",
+  "size": [
+   1050,
+   1400
+  ],
+  "source": "LIB:GAILC_Library_by_Pet/2_DOG/Dog-Dental-Water/3_Reviews (448 photos)/Tmall-663629100403_review_080.jpg",
+  "use": "ugc"
+ },
+ "g-ddw-ugc-7.jpg": {
+  "op": "ugc",
+  "product": "ddw",
+  "size": [
+   1050,
+   1400
+  ],
+  "source": "LIB:GAILC_Library_by_Pet/2_DOG/Dog-Dental-Water/3_Reviews (448 photos)/Tmall-663629100403_review_083.jpg",
+  "use": "ugc"
+ },
+ "g-ddw-ugc-8.jpg": {
+  "op": "ugc",
+  "product": "ddw",
+  "size": [
+   1400,
+   1200
+  ],
+  "source": "LIB:GAILC_Library_by_Pet/2_DOG/Dog-Dental-Water/3_Reviews (448 photos)/Tmall-663629100403_review_099.jpg",
+  "use": "ugc"
+ },
+ "g-ddw-ugc-9.jpg": {
+  "op": "ugc",
+  "product": "ddw",
+  "size": [
+   787,
+   1400
+  ],
+  "source": "LIB:GAILC_Library_by_Pet/2_DOG/Dog-Dental-Water/3_Reviews (448 photos)/Tmall-663629100403_review_010.jpg",
+  "use": "ugc"
+ },
+ "g-ear-botanicals.jpg": {
+  "op": "box",
+  "product": "ear",
+  "size": [
+   800,
+   760
+  ],
+  "source": "LIB:GAILC_Library_by_Pet 3/3_CAT_and_DOG/Ear-Cleaner/2_Tmall/English_Images/listing_003.jpg",
+  "use": "botanicals"
+ },
+ "g-ear-how.jpg": {
+  "op": "img",
+  "product": "ear",
+  "size": [
+   790,
+   1038
+  ],
+  "source": "LIB:GAILC_Library_by_Pet 3/3_CAT_and_DOG/Ear-Cleaner/2_Tmall/English_Images/listing_012.jpg",
+  "use": "how"
+ },
+ "g-ear-plate-grid.jpg": {
+  "op": "box",
+  "product": "ear",
+  "size": [
+   480,
+   532
+  ],
+  "source": "LIB:GAILC_Library_by_Pet 3/3_CAT_and_DOG/Ear-Cleaner/2_Tmall/English_Images/listing_018.jpg",
+  "use": "plate-grid"
+ },
+ "g-ear-plate.jpg": {
+  "op": "box",
+  "product": "ear",
+  "size": [
+   484,
+   316
+  ],
+  "source": "LIB:GAILC_Library_by_Pet 3/3_CAT_and_DOG/Ear-Cleaner/2_Tmall/English_Images/listing_015.jpg",
+  "use": "plate"
+ },
+ "g-ear-ugc-1.jpg": {
+  "op": "ugc",
+  "product": "ear",
+  "size": [
+   1050,
+   1400
+  ],
+  "source": "LIB:GAILC_Library_by_Pet 3/3_CAT_and_DOG/Ear-Cleaner/3_Reviews (46 photos)/Tmall-809885582436_review_011.jpg",
+  "use": "ugc"
+ },
+ "g-ear-ugc-2.jpg": {
+  "op": "ugc",
+  "product": "ear",
+  "size": [
+   1050,
+   1400
+  ],
+  "source": "LIB:GAILC_Library_by_Pet 3/3_CAT_and_DOG/Ear-Cleaner/3_Reviews (46 photos)/Tmall-809885582436_review_013.jpg",
+  "use": "ugc"
+ },
+ "g-ear-ugc-3.jpg": {
+  "op": "ugc",
+  "product": "ear",
+  "size": [
+   1050,
+   1400
+  ],
+  "source": "LIB:GAILC_Library_by_Pet 3/3_CAT_and_DOG/Ear-Cleaner/3_Reviews (46 photos)/Tmall-809885582436_review_016.jpg",
+  "use": "ugc"
+ },
+ "g-ear-ugc-4.jpg": {
+  "op": "ugc",
+  "product": "ear",
+  "size": [
+   1050,
+   1400
+  ],
+  "source": "LIB:GAILC_Library_by_Pet 3/3_CAT_and_DOG/Ear-Cleaner/3_Reviews (46 photos)/Tmall-809885582436_review_031.jpg",
+  "use": "ugc"
+ },
+ "g-ear-ugc-5.jpg": {
+  "op": "ugc",
+  "product": "ear",
+  "size": [
+   1050,
+   1400
+  ],
+  "source": "LIB:GAILC_Library_by_Pet 3/3_CAT_and_DOG/Ear-Cleaner/3_Reviews (46 photos)/Tmall-809885582436_review_039.jpg",
+  "use": "ugc"
+ },
+ "g-ear-ugc-6.jpg": {
+  "op": "ugc",
+  "product": "ear",
+  "size": [
+   1050,
+   1400
+  ],
+  "source": "LIB:GAILC_Library_by_Pet 3/3_CAT_and_DOG/Ear-Cleaner/3_Reviews (46 photos)/Tmall-809885582436_review_012.jpg",
+  "use": "ugc"
+ },
+ "g-flb-cut.png": {
+  "op": "cut",
+  "product": "flb",
+  "size": [
+   492,
+   324
+  ],
+  "source": "KIT:10_Packaging/Renders/pack-folding-litter-box-yellow.jpg",
+  "use": "cut"
+ },
+ "g-flb-folds.jpg": {
+  "op": "img",
+  "product": "flb",
+  "size": [
+   750,
+   1300
+  ],
+  "source": "LIB:GAILC_Library_by_Pet/1_CAT/Folding-Litter-Box/2_Tmall/English_Images/listing_009.jpg",
+  "use": "folds"
+ },
+ "g-flb-interior.jpg": {
+  "op": "img",
+  "product": "flb",
+  "size": [
+   800,
+   800
+  ],
+  "source": "LIB:GAILC_Library_by_Pet/1_CAT/Folding-Litter-Box/2_Tmall/English_Images/listing_003.jpg",
+  "use": "interior"
+ },
+ "g-flb-pour.jpg": {
+  "op": "img",
+  "product": "flb",
+  "size": [
+   750,
+   1242
+  ],
+  "source": "LIB:GAILC_Library_by_Pet/1_CAT/Folding-Litter-Box/2_Tmall/English_Images/listing_011.jpg",
+  "use": "pour"
+ },
+ "g-flb-ugc-1.jpg": {
+  "op": "ugc",
+  "product": "flb",
+  "size": [
+   787,
+   1400
+  ],
+  "source": "LIB:GAILC_Library_by_Pet/1_CAT/Folding-Litter-Box/3_Reviews (7 photos)/Tmall-694162454342_review_003.jpg",
+  "use": "ugc"
+ },
+ "g-flb-ugc-2.jpg": {
+  "op": "ugc",
+  "product": "flb",
+  "size": [
+   1400,
+   1050
+  ],
+  "source": "LIB:GAILC_Library_by_Pet/1_CAT/Folding-Litter-Box/3_Reviews (7 photos)/Tmall-694162454342_review_004.jpg",
+  "use": "ugc"
+ },
+ "g-flb-ugc-3.jpg": {
+  "op": "ugc",
+  "product": "flb",
+  "size": [
+   1050,
+   1400
+  ],
+  "source": "LIB:GAILC_Library_by_Pet/1_CAT/Folding-Litter-Box/3_Reviews (7 photos)/Tmall-694162454342_review_006.jpg",
+  "use": "ugc"
+ },
+ "g-flb-ugc-4.jpg": {
+  "op": "ugc",
+  "product": "flb",
+  "size": [
+   1050,
+   1400
+  ],
+  "source": "LIB:GAILC_Library_by_Pet/1_CAT/Folding-Litter-Box/3_Reviews (7 photos)/Tmall-694162454342_review_007.jpg",
+  "use": "ugc"
+ },
+ "g-fw-cut.png": {
+  "op": "cut",
+  "product": "fw",
+  "size": [
+   350,
+   339
+  ],
+  "source": "KIT:10_Packaging/Renders/pack-yellow-pentagon-box-sachet.jpg",
+  "use": "cut"
+ },
+ "g-liq-cut-cat.png": {
+  "op": "kitcut",
+  "product": "liq",
+  "size": [
+   383,
+   258
+  ],
+  "source": "LIB:GAILC_Library_by_Pet 3/3_CAT_and_DOG/Liquid-Probiotic/2_Tmall/English_Images/listing_017.jpg",
+  "use": "cut-cat"
+ },
+ "g-liq-cut-dog.png": {
+  "op": "kitcut",
+  "product": "liq",
+  "size": [
+   352,
+   268
+  ],
+  "source": "LIB:GAILC_Library_by_Pet 3/3_CAT_and_DOG/Liquid-Probiotic/2_Tmall/English_Images/listing_018.jpg",
+  "use": "cut-dog"
+ },
+ "g-liq-cut.png": {
+  "op": "cut",
+  "product": "liq",
+  "size": [
+   116,
+   647
+  ],
+  "source": "LIB:GAILC_Library_by_Pet 3/3_CAT_and_DOG/Liquid-Probiotic/2_Tmall/English_Images/listing_003.jpg",
+  "use": "cut"
+ },
+ "g-lit-cut-trio.png": {
+  "op": "kitcut",
+  "product": "lit",
+  "size": [
+   248,
+   372
+  ],
+  "source": "LIB:GAILC_Library_by_Pet/1_CAT/Cat-Litter_Probiotic/2_Tmall/English_Images/listing_013.jpg",
+  "use": "cut-trio"
+ },
+ "g-lit-cut.png": {
+  "op": "cut",
+  "product": "lit",
+  "size": [
+   207,
+   472
+  ],
+  "source": "KIT:10_Packaging/Renders/pack-litter-bag-yellow-cross.jpg",
+  "use": "cut"
+ },
+ "g-lit-texture.jpg": {
+  "op": "img",
+  "product": "lit",
+  "size": [
+   800,
+   800
+  ],
+  "source": "LIB:GAILC_Library_by_Pet/1_CAT/Cat-Litter_Probiotic/1_1688/English_Images/A_gallery_002.jpg",
+  "use": "texture"
+ },
+ "g-mou-botanicals.jpg": {
+  "op": "box",
+  "product": "mou",
+  "size": [
+   800,
+   760
+  ],
+  "source": "LIB:GAILC_Library_by_Pet 3/3_CAT_and_DOG/Pet-Bowl-Cleaning-Mousse/2_Tmall/English_Images/listing_003.jpg",
+  "use": "botanicals"
+ },
+ "g-mou-cut-trio.png": {
+  "op": "kitcut",
+  "product": "mou",
+  "size": [
+   467,
+   427
+  ],
+  "source": "LIB:GAILC_Library_by_Pet 3/3_CAT_and_DOG/Pet-Bowl-Cleaning-Mousse/2_Tmall/English_Images/listing_013.jpg",
+  "use": "cut-trio"
+ },
+ "g-mou-cut.png": {
+  "op": "kitcut",
+  "product": "mou",
+  "size": [
+   220,
+   425
+  ],
+  "source": "LIB:GAILC_Library_by_Pet 3/3_CAT_and_DOG/Pet-Bowl-Cleaning-Mousse/2_Tmall/English_Images/listing_011.jpg",
+  "use": "cut"
+ },
+ "g-mou-ugc-1.jpg": {
+  "op": "ugc",
+  "product": "mou",
+  "size": [
+   1050,
+   1400
+  ],
+  "source": "LIB:GAILC_Library_by_Pet 3/3_CAT_and_DOG/Pet-Bowl-Cleaning-Mousse/3_Reviews (8 photos)/Tmall-987048189659_review_002.jpg",
+  "use": "ugc"
+ },
+ "g-mou-ugc-2.jpg": {
+  "op": "ugc",
+  "product": "mou",
+  "size": [
+   1050,
+   1400
+  ],
+  "source": "LIB:GAILC_Library_by_Pet 3/3_CAT_and_DOG/Pet-Bowl-Cleaning-Mousse/3_Reviews (8 photos)/Tmall-987048189659_review_004.jpg",
+  "use": "ugc"
+ },
+ "g-mou-ugc-3.jpg": {
+  "op": "ugc",
+  "product": "mou",
+  "size": [
+   1050,
+   1400
+  ],
+  "source": "LIB:GAILC_Library_by_Pet 3/3_CAT_and_DOG/Pet-Bowl-Cleaning-Mousse/3_Reviews (8 photos)/Tmall-987048189659_review_008.jpg",
+  "use": "ugc"
+ },
+ "g-mou-ugc-4.jpg": {
+  "op": "ugc",
+  "product": "mou",
+  "size": [
+   1050,
+   1400
+  ],
+  "source": "LIB:GAILC_Library_by_Pet 3/3_CAT_and_DOG/Pet-Bowl-Cleaning-Mousse/3_Reviews (8 photos)/Tmall-987048189659_review_005.jpg",
+  "use": "ugc"
+ },
+ "g-odor-cut-gun-refills.png": {
+  "op": "cut",
+  "product": "odor",
+  "size": [
+   700,
+   480
+  ],
+  "source": "LIB:GAILC_Library_by_Pet 2/3_CAT_and_DOG/Odor-Eliminator-Spray_Probiotic-BioEnzyme/1_1688/Bioenzyme-Deodorizer-HERO_1048964009635/English_Images/A_gallery_005.jpg",
+  "use": "cut-gun-refills"
+ },
+ "g-odor-cut-kit4.png": {
+  "op": "kitcut",
+  "product": "odor",
+  "size": [
+   458,
+   352
+  ],
+  "source": "LIB:GAILC_Library_by_Pet 2/3_CAT_and_DOG/Odor-Eliminator-Spray_Probiotic-BioEnzyme/1_1688/Bioenzyme-Deodorizer-HERO_1048964009635/English_Images/A_gallery_007.jpg",
+  "use": "cut-kit4"
+ },
+ "g-odor-cut-kit6.png": {
+  "op": "kitcut",
+  "product": "odor",
+  "size": [
+   459,
+   352
+  ],
+  "source": "LIB:GAILC_Library_by_Pet 2/3_CAT_and_DOG/Odor-Eliminator-Spray_Probiotic-BioEnzyme/1_1688/Bioenzyme-Deodorizer-HERO_1048964009635/English_Images/A_gallery_008.jpg",
+  "use": "cut-kit6"
+ },
+ "g-odor-cut-refill.png": {
+  "op": "cut",
+  "product": "odor",
+  "size": [
+   188,
+   511
+  ],
+  "source": "LIB:GAILC_Library_by_Pet 2/3_CAT_and_DOG/Odor-Eliminator-Spray_Probiotic-BioEnzyme/1_1688/Bioenzyme-Deodorizer-HERO_1048964009635/English_Images/A_gallery_009.jpg",
+  "use": "cut-refill"
+ },
+ "g-odor-cut-refills.png": {
+  "op": "cut",
+  "product": "odor",
+  "size": [
+   661,
+   512
+  ],
+  "source": "LIB:GAILC_Library_by_Pet 2/3_CAT_and_DOG/Odor-Eliminator-Spray_Probiotic-BioEnzyme/1_1688/Bioenzyme-Deodorizer-HERO_1048964009635/English_Images/A_gallery_010.jpg",
+  "use": "cut-refills"
+ },
+ "g-odor-scenes.jpg": {
+  "op": "img",
+  "product": "odor",
+  "size": [
+   800,
+   800
+  ],
+  "source": "LIB:GAILC_Library_by_Pet 2/3_CAT_and_DOG/Odor-Eliminator-Spray_Probiotic-BioEnzyme/2_Tmall/Odor-Eliminator-HERO-99_655893022160/English_Images/listing_004.jpg",
+  "use": "scenes"
+ },
+ "g-odor-ugc-cat-1.jpg": {
+  "op": "ugc",
+  "product": "odor",
+  "size": [
+   1050,
+   1400
+  ],
+  "source": "LIB:GAILC_Library_by_Pet 2/3_CAT_and_DOG/Odor-Eliminator-Spray_Probiotic-BioEnzyme/3_Reviews (364 photos)/Tmall-655893022160_review_045.jpg",
+  "use": "ugc-cat"
+ },
+ "g-odor-ugc-cat-2.jpg": {
+  "op": "ugc",
+  "product": "odor",
+  "size": [
+   1050,
+   1400
+  ],
+  "source": "LIB:GAILC_Library_by_Pet 2/3_CAT_and_DOG/Odor-Eliminator-Spray_Probiotic-BioEnzyme/3_Reviews (364 photos)/Tmall-655893022160_review_044.jpg",
+  "use": "ugc-cat"
+ },
+ "g-odor-ugc-cat-3.jpg": {
+  "op": "ugc",
+  "product": "odor",
+  "size": [
+   1050,
+   1400
+  ],
+  "source": "LIB:GAILC_Library_by_Pet 2/3_CAT_and_DOG/Odor-Eliminator-Spray_Probiotic-BioEnzyme/3_Reviews (364 photos)/Tmall-655893022160_review_053.jpg",
+  "use": "ugc-cat"
+ },
+ "g-odor-ugc-cat-4.jpg": {
+  "op": "ugc",
+  "product": "odor",
+  "size": [
+   1050,
+   1400
+  ],
+  "source": "LIB:GAILC_Library_by_Pet 2/3_CAT_and_DOG/Odor-Eliminator-Spray_Probiotic-BioEnzyme/3_Reviews (364 photos)/Tmall-655893022160_review_074.jpg",
+  "use": "ugc-cat"
+ },
+ "g-odor-ugc-cat-5.jpg": {
+  "op": "ugc",
+  "product": "odor",
+  "size": [
+   1050,
+   1400
+  ],
+  "source": "LIB:GAILC_Library_by_Pet 2/3_CAT_and_DOG/Odor-Eliminator-Spray_Probiotic-BioEnzyme/3_Reviews (364 photos)/Tmall-655893022160_review_183.jpg",
+  "use": "ugc-cat"
+ },
+ "g-odor-ugc-cat-6.jpg": {
+  "op": "ugc",
+  "product": "odor",
+  "size": [
+   1050,
+   1400
+  ],
+  "source": "LIB:GAILC_Library_by_Pet 2/3_CAT_and_DOG/Odor-Eliminator-Spray_Probiotic-BioEnzyme/3_Reviews (364 photos)/Tmall-655893022160_review_013.jpg",
+  "use": "ugc-cat"
+ },
+ "g-odor-ugc-cat-7.jpg": {
+  "op": "ugc",
+  "product": "odor",
+  "size": [
+   1050,
+   1400
+  ],
+  "source": "LIB:GAILC_Library_by_Pet 2/3_CAT_and_DOG/Odor-Eliminator-Spray_Probiotic-BioEnzyme/3_Reviews (364 photos)/Tmall-655893022160_review_036.jpg",
+  "use": "ugc-cat"
+ },
+ "g-odor-ugc-cat-8.jpg": {
+  "op": "ugc",
+  "product": "odor",
+  "size": [
+   1050,
+   1400
+  ],
+  "source": "LIB:GAILC_Library_by_Pet 2/3_CAT_and_DOG/Odor-Eliminator-Spray_Probiotic-BioEnzyme/3_Reviews (364 photos)/Tmall-655893022160_review_026.jpg",
+  "use": "ugc-cat"
+ },
+ "g-odor-ugc-dog-1.jpg": {
+  "op": "ugc",
+  "product": "odor",
+  "size": [
+   1050,
+   1400
+  ],
+  "source": "LIB:GAILC_Library_by_Pet 2/3_CAT_and_DOG/Odor-Eliminator-Spray_Probiotic-BioEnzyme/3_Reviews (364 photos)/Tmall-655893022160_review_024.jpg",
+  "use": "ugc-dog"
+ },
+ "g-odor-ugc-dog-2.jpg": {
+  "op": "ugc",
+  "product": "odor",
+  "size": [
+   1050,
+   1400
+  ],
+  "source": "LIB:GAILC_Library_by_Pet 2/3_CAT_and_DOG/Odor-Eliminator-Spray_Probiotic-BioEnzyme/3_Reviews (364 photos)/Tmall-655893022160_review_040.jpg",
+  "use": "ugc-dog"
+ },
+ "g-odor-ugc-dog-3.jpg": {
+  "op": "ugc",
+  "product": "odor",
+  "size": [
+   1050,
+   1400
+  ],
+  "source": "LIB:GAILC_Library_by_Pet 2/3_CAT_and_DOG/Odor-Eliminator-Spray_Probiotic-BioEnzyme/3_Reviews (364 photos)/Tmall-655893022160_review_125.jpg",
+  "use": "ugc-dog"
+ },
+ "g-odor-ugc-dog-4.jpg": {
+  "op": "ugc",
+  "product": "odor",
+  "size": [
+   1050,
+   1400
+  ],
+  "source": "LIB:GAILC_Library_by_Pet 2/3_CAT_and_DOG/Odor-Eliminator-Spray_Probiotic-BioEnzyme/3_Reviews (364 photos)/Tmall-655893022160_review_162.jpg",
+  "use": "ugc-dog"
+ },
+ "g-odor-ugc-dog-5.jpg": {
+  "op": "ugc",
+  "product": "odor",
+  "size": [
+   1050,
+   1400
+  ],
+  "source": "LIB:GAILC_Library_by_Pet 2/3_CAT_and_DOG/Odor-Eliminator-Spray_Probiotic-BioEnzyme/3_Reviews (364 photos)/Tmall-655893022160_review_034.jpg",
+  "use": "ugc-dog"
+ },
+ "g-odor-ugc-dog-6.jpg": {
+  "op": "ugc",
+  "product": "odor",
+  "size": [
+   1050,
+   1400
+  ],
+  "source": "LIB:GAILC_Library_by_Pet 2/3_CAT_and_DOG/Odor-Eliminator-Spray_Probiotic-BioEnzyme/3_Reviews (364 photos)/Tmall-655893022160_review_078.jpg",
+  "use": "ugc-dog"
+ },
+ "g-odor-ugc-dog-7.jpg": {
+  "op": "ugc",
+  "product": "odor",
+  "size": [
+   1050,
+   1400
+  ],
+  "source": "LIB:GAILC_Library_by_Pet 2/3_CAT_and_DOG/Odor-Eliminator-Spray_Probiotic-BioEnzyme/3_Reviews (364 photos)/1688-808441580448_review_004.jpg",
+  "use": "ugc-dog"
+ },
+ "g-odor-ugc-home-1.jpg": {
+  "op": "ugc",
+  "product": "odor",
+  "size": [
+   1050,
+   1400
+  ],
+  "source": "LIB:GAILC_Library_by_Pet 2/3_CAT_and_DOG/Odor-Eliminator-Spray_Probiotic-BioEnzyme/3_Reviews (364 photos)/Tmall-655893022160_review_090.jpg",
+  "use": "ugc-home"
+ },
+ "g-odor-ugc-home-2.jpg": {
+  "op": "ugc",
+  "product": "odor",
+  "size": [
+   1050,
+   1400
+  ],
+  "source": "LIB:GAILC_Library_by_Pet 2/3_CAT_and_DOG/Odor-Eliminator-Spray_Probiotic-BioEnzyme/3_Reviews (364 photos)/Tmall-655893022160_review_143.jpg",
+  "use": "ugc-home"
+ },
+ "g-odor-ugc-home-3.jpg": {
+  "op": "ugc",
+  "product": "odor",
+  "size": [
+   1050,
+   1400
+  ],
+  "source": "LIB:GAILC_Library_by_Pet 2/3_CAT_and_DOG/Odor-Eliminator-Spray_Probiotic-BioEnzyme/3_Reviews (364 photos)/Tmall-655893022160_review_172.jpg",
+  "use": "ugc-home"
+ },
+ "g-odor-ugc-home-4.jpg": {
+  "op": "ugc",
+  "product": "odor",
+  "size": [
+   1050,
+   1400
+  ],
+  "source": "LIB:GAILC_Library_by_Pet 2/3_CAT_and_DOG/Odor-Eliminator-Spray_Probiotic-BioEnzyme/3_Reviews (364 photos)/Tmall-655893022160_review_020.jpg",
+  "use": "ugc-home"
+ },
+ "g-oral-cut-duo.png": {
+  "op": "kitcut",
+  "product": "oral",
+  "size": [
+   210,
+   345
+  ],
+  "source": "LIB:GAILC_Library_by_Pet 3/3_CAT_and_DOG/Oral-Care-Spray/2_Tmall/English_Images/listing_014.jpg",
+  "use": "cut-duo"
+ },
+ "g-oral-cut.png": {
+  "op": "cut",
+  "product": "oral",
+  "size": [
+   139,
+   628
+  ],
+  "source": "LIB:GAILC_Library_by_Pet 3/3_CAT_and_DOG/Oral-Care-Spray/2_Tmall/English_Images/listing_010.jpg",
+  "use": "cut"
+ },
+ "g-oral-how.jpg": {
+  "op": "img",
+  "product": "oral",
+  "size": [
+   800,
+   800
+  ],
+  "source": "LIB:GAILC_Library_by_Pet 3/3_CAT_and_DOG/Oral-Care-Spray/2_Tmall/English_Images/listing_001.jpg",
+  "use": "how"
+ },
+ "g-oral-ugc-1.jpg": {
+  "op": "ugc",
+  "product": "oral",
+  "size": [
+   1050,
+   1400
+  ],
+  "source": "LIB:GAILC_Library_by_Pet 3/3_CAT_and_DOG/Oral-Care-Spray/3_Reviews (33 photos)/Tmall-1008698773065_review_003.jpg",
+  "use": "ugc"
+ },
+ "g-oral-ugc-2.jpg": {
+  "op": "ugc",
+  "product": "oral",
+  "size": [
+   1050,
+   1400
+  ],
+  "source": "LIB:GAILC_Library_by_Pet 3/3_CAT_and_DOG/Oral-Care-Spray/3_Reviews (33 photos)/Tmall-1008698773065_review_005.jpg",
+  "use": "ugc"
+ },
+ "g-oral-ugc-3.jpg": {
+  "op": "ugc",
+  "product": "oral",
+  "size": [
+   1050,
+   1400
+  ],
+  "source": "LIB:GAILC_Library_by_Pet 3/3_CAT_and_DOG/Oral-Care-Spray/3_Reviews (33 photos)/Tmall-1008698773065_review_007.jpg",
+  "use": "ugc"
+ },
+ "g-oral-ugc-4.jpg": {
+  "op": "ugc",
+  "product": "oral",
+  "size": [
+   1050,
+   1400
+  ],
+  "source": "LIB:GAILC_Library_by_Pet 3/3_CAT_and_DOG/Oral-Care-Spray/3_Reviews (33 photos)/Tmall-1008698773065_review_011.jpg",
+  "use": "ugc"
+ },
+ "g-oral-ugc-5.jpg": {
+  "op": "ugc",
+  "product": "oral",
+  "size": [
+   1050,
+   1400
+  ],
+  "source": "LIB:GAILC_Library_by_Pet 3/3_CAT_and_DOG/Oral-Care-Spray/3_Reviews (33 photos)/Tmall-1008698773065_review_012.jpg",
+  "use": "ugc"
+ },
+ "g-oral-ugc-6.jpg": {
+  "op": "ugc",
+  "product": "oral",
+  "size": [
+   1050,
+   1400
+  ],
+  "source": "LIB:GAILC_Library_by_Pet 3/3_CAT_and_DOG/Oral-Care-Spray/3_Reviews (33 photos)/Tmall-1008698773065_review_016.jpg",
+  "use": "ugc"
+ },
+ "g-oral-ugc-7.jpg": {
+  "op": "ugc",
+  "product": "oral",
+  "size": [
+   1400,
+   1400
+  ],
+  "source": "LIB:GAILC_Library_by_Pet 3/3_CAT_and_DOG/Oral-Care-Spray/3_Reviews (33 photos)/Tmall-1008698773065_review_024.jpg",
+  "use": "ugc"
+ },
+ "g-oral-ugc-8.jpg": {
+  "op": "ugc",
+  "product": "oral",
+  "size": [
+   1050,
+   1400
+  ],
+  "source": "LIB:GAILC_Library_by_Pet 3/3_CAT_and_DOG/Oral-Care-Spray/3_Reviews (33 photos)/Tmall-1008698773065_review_027.jpg",
+  "use": "ugc"
+ },
+ "g-oral-when.jpg": {
+  "op": "img",
+  "product": "oral",
+  "size": [
+   800,
+   800
+  ],
+  "source": "LIB:GAILC_Library_by_Pet 3/3_CAT_and_DOG/Oral-Care-Spray/2_Tmall/English_Images/listing_003.jpg",
+  "use": "when"
+ },
+ "g-pad-cut-stack.png": {
+  "op": "kitcut",
+  "product": "pad",
+  "size": [
+   429,
+   433
+  ],
+  "source": "LIB:GAILC_Library_by_Pet/2_DOG/Dog-Pee-Pads/2_Tmall/Pee-Pads_736072176452/English_Images/listing_012.jpg",
+  "use": "cut-stack"
+ },
+ "g-pad-cut.png": {
+  "op": "cut",
+  "product": "pad",
+  "size": [
+   435,
+   630
+  ],
+  "source": "LIB:GAILC_Library_by_Pet/2_DOG/Dog-Pee-Pads/2_Tmall/Pee-Pads_736072176452/English_Images/listing_004.jpg",
+  "use": "cut"
+ },
+ "g-pad-ugc.jpg": {
+  "op": "ugc",
+  "product": "pad",
+  "size": [
+   1050,
+   1400
+  ],
+  "source": "LIB:GAILC_Library_by_Pet/2_DOG/Dog-Pee-Pads/3_Reviews (1 photos)/Tmall-736072176452_review_001.jpg",
+  "use": "ugc"
+ },
+ "g-pdw-cut-cat.png": {
+  "op": "kitcut",
+  "product": "pdw",
+  "size": [
+   122,
+   424
+  ],
+  "source": "LIB:GAILC_Library_by_Pet 3/3_CAT_and_DOG/Dental-Water_Cat-and-Dog/2_Tmall/Dental-Water_972137175878/English_Images/listing_023.jpg",
+  "use": "cut-cat"
+ },
+ "g-pdw-cut-dog.png": {
+  "op": "kitcut",
+  "product": "pdw",
+  "size": [
+   121,
+   420
+  ],
+  "source": "LIB:GAILC_Library_by_Pet 3/3_CAT_and_DOG/Dental-Water_Cat-and-Dog/2_Tmall/Dental-Water_972137175878/English_Images/listing_022.jpg",
+  "use": "cut-dog"
+ },
+ "g-pdw-ugc-1.jpg": {
+  "op": "ugc",
+  "product": "pdw",
+  "size": [
+   1050,
+   1400
+  ],
+  "source": "LIB:GAILC_Library_by_Pet 3/3_CAT_and_DOG/Dental-Water_Cat-and-Dog/3_Reviews (108 photos)/Tmall-972137175878_review_015.jpg",
+  "use": "ugc"
+ },
+ "g-pdw-ugc-10.jpg": {
+  "op": "ugc",
+  "product": "pdw",
+  "size": [
+   1050,
+   1400
+  ],
+  "source": "LIB:GAILC_Library_by_Pet 3/3_CAT_and_DOG/Dental-Water_Cat-and-Dog/3_Reviews (108 photos)/Tmall-1041956868164_review_011.jpg",
+  "use": "ugc"
+ },
+ "g-pdw-ugc-11.jpg": {
+  "op": "ugc",
+  "product": "pdw",
+  "size": [
+   1050,
+   1400
+  ],
+  "source": "LIB:GAILC_Library_by_Pet 3/3_CAT_and_DOG/Dental-Water_Cat-and-Dog/3_Reviews (108 photos)/Tmall-1041956868164_review_012.jpg",
+  "use": "ugc"
+ },
+ "g-pdw-ugc-12.jpg": {
+  "op": "ugc",
+  "product": "pdw",
+  "size": [
+   1050,
+   1400
+  ],
+  "source": "LIB:GAILC_Library_by_Pet 3/3_CAT_and_DOG/Dental-Water_Cat-and-Dog/3_Reviews (108 photos)/Tmall-1041956868164_review_014.jpg",
+  "use": "ugc"
+ },
+ "g-pdw-ugc-13.jpg": {
+  "op": "ugc",
+  "product": "pdw",
+  "size": [
+   1400,
+   1400
+  ],
+  "source": "LIB:GAILC_Library_by_Pet 3/3_CAT_and_DOG/Dental-Water_Cat-and-Dog/3_Reviews (108 photos)/Tmall-1041956868164_review_020.jpg",
+  "use": "ugc"
+ },
+ "g-pdw-ugc-14.jpg": {
+  "op": "ugc",
+  "product": "pdw",
+  "size": [
+   1050,
+   1400
+  ],
+  "source": "LIB:GAILC_Library_by_Pet 3/3_CAT_and_DOG/Dental-Water_Cat-and-Dog/3_Reviews (108 photos)/Tmall-1041956868164_review_025.jpg",
+  "use": "ugc"
+ },
+ "g-pdw-ugc-15.jpg": {
+  "op": "ugc",
+  "product": "pdw",
+  "size": [
+   1050,
+   1400
+  ],
+  "source": "LIB:GAILC_Library_by_Pet 3/3_CAT_and_DOG/Dental-Water_Cat-and-Dog/3_Reviews (108 photos)/Tmall-1041956868164_review_041.jpg",
+  "use": "ugc"
+ },
+ "g-pdw-ugc-16.jpg": {
+  "op": "ugc",
+  "product": "pdw",
+  "size": [
+   1050,
+   1400
+  ],
+  "source": "LIB:GAILC_Library_by_Pet 3/3_CAT_and_DOG/Dental-Water_Cat-and-Dog/3_Reviews (108 photos)/Tmall-1041956868164_review_042.jpg",
+  "use": "ugc"
+ },
+ "g-pdw-ugc-2.jpg": {
+  "op": "ugc",
+  "product": "pdw",
+  "size": [
+   979,
+   979
+  ],
+  "source": "LIB:GAILC_Library_by_Pet 3/3_CAT_and_DOG/Dental-Water_Cat-and-Dog/3_Reviews (108 photos)/Tmall-972137175878_review_020.jpg",
+  "use": "ugc"
+ },
+ "g-pdw-ugc-3.jpg": {
+  "op": "ugc",
+  "product": "pdw",
+  "size": [
+   1050,
+   1400
+  ],
+  "source": "LIB:GAILC_Library_by_Pet 3/3_CAT_and_DOG/Dental-Water_Cat-and-Dog/3_Reviews (108 photos)/Tmall-972137175878_review_022.jpg",
+  "use": "ugc"
+ },
+ "g-pdw-ugc-4.jpg": {
+  "op": "ugc",
+  "product": "pdw",
+  "size": [
+   1050,
+   1400
+  ],
+  "source": "LIB:GAILC_Library_by_Pet 3/3_CAT_and_DOG/Dental-Water_Cat-and-Dog/3_Reviews (108 photos)/Tmall-972137175878_review_024.jpg",
+  "use": "ugc"
+ },
+ "g-pdw-ugc-5.jpg": {
+  "op": "ugc",
+  "product": "pdw",
+  "size": [
+   1050,
+   1400
+  ],
+  "source": "LIB:GAILC_Library_by_Pet 3/3_CAT_and_DOG/Dental-Water_Cat-and-Dog/3_Reviews (108 photos)/Tmall-972137175878_review_029.jpg",
+  "use": "ugc"
+ },
+ "g-pdw-ugc-6.jpg": {
+  "op": "ugc",
+  "product": "pdw",
+  "size": [
+   1050,
+   1400
+  ],
+  "source": "LIB:GAILC_Library_by_Pet 3/3_CAT_and_DOG/Dental-Water_Cat-and-Dog/3_Reviews (108 photos)/Tmall-972137175878_review_034.jpg",
+  "use": "ugc"
+ },
+ "g-pdw-ugc-7.jpg": {
+  "op": "ugc",
+  "product": "pdw",
+  "size": [
+   1050,
+   1400
+  ],
+  "source": "LIB:GAILC_Library_by_Pet 3/3_CAT_and_DOG/Dental-Water_Cat-and-Dog/3_Reviews (108 photos)/Tmall-972137175878_review_040.jpg",
+  "use": "ugc"
+ },
+ "g-pdw-ugc-8.jpg": {
+  "op": "ugc",
+  "product": "pdw",
+  "size": [
+   1050,
+   1400
+  ],
+  "source": "LIB:GAILC_Library_by_Pet 3/3_CAT_and_DOG/Dental-Water_Cat-and-Dog/3_Reviews (108 photos)/Tmall-972137175878_review_041.jpg",
+  "use": "ugc"
+ },
+ "g-pdw-ugc-9.jpg": {
+  "op": "ugc",
+  "product": "pdw",
+  "size": [
+   1050,
+   1400
+  ],
+  "source": "LIB:GAILC_Library_by_Pet 3/3_CAT_and_DOG/Dental-Water_Cat-and-Dog/3_Reviews (108 photos)/Tmall-972137175878_review_053.jpg",
+  "use": "ugc"
+ },
+ "g-ps-cut.png": {
+  "op": "cut",
+  "product": "ps",
+  "size": [
+   116,
+   518
+  ],
+  "source": "KIT:10_Packaging/Renders/pack-gold-pump-bottle-slim.jpg",
+  "use": "cut"
+ },
+ "g-sh-cut-conditioner.png": {
+  "op": "kitcut",
+  "product": "sh",
+  "size": [
+   129,
+   426
+  ],
+  "source": "LIB:GAILC_Library_by_Pet/2_DOG/Dog-Shampoo-and-Conditioner/2_Tmall/English_Images/listing_025.jpg",
+  "use": "cut-conditioner"
+ },
+ "g-sh-cut-shampoo.png": {
+  "op": "kitcut",
+  "product": "sh",
+  "size": [
+   140,
+   428
+  ],
+  "source": "LIB:GAILC_Library_by_Pet/2_DOG/Dog-Shampoo-and-Conditioner/2_Tmall/English_Images/listing_021.jpg",
+  "use": "cut-shampoo"
+ },
+ "g-sh-cut.png": {
+  "op": "kitcut",
+  "product": "sh",
+  "size": [
+   294,
+   427
+  ],
+  "source": "LIB:GAILC_Library_by_Pet/2_DOG/Dog-Shampoo-and-Conditioner/2_Tmall/English_Images/listing_027.jpg",
+  "use": "cut"
+ },
+ "g-tb-bristles.jpg": {
+  "op": "box",
+  "product": "tb",
+  "size": [
+   800,
+   760
+  ],
+  "source": "LIB:GAILC_Library_by_Pet 3/3_CAT_and_DOG/Toothbrush/2_Tmall/English_Images/listing_003.jpg",
+  "use": "bristles"
+ },
+ "g-tb-cut.png": {
+  "op": "kitcut",
+  "product": "tb",
+  "size": [
+   122,
+   480
+  ],
+  "source": "LIB:GAILC_Library_by_Pet 3/3_CAT_and_DOG/Toothbrush/2_Tmall/English_Images/listing_005.jpg",
+  "use": "cut"
+ },
+ "g-tb-replaceable.jpg": {
+  "op": "box",
+  "product": "tb",
+  "size": [
+   800,
+   760
+  ],
+  "source": "LIB:GAILC_Library_by_Pet 3/3_CAT_and_DOG/Toothbrush/2_Tmall/English_Images/listing_002.jpg",
+  "use": "replaceable"
+ },
+ "g-tp-cut-set.png": {
+  "op": "kitcut",
+  "product": "tp",
+  "size": [
+   256,
+   485
+  ],
+  "source": "LIB:GAILC_Library_by_Pet 3/3_CAT_and_DOG/Toothpaste-and-Toothbrush-Set/2_Tmall/English_Images/listing_018.jpg",
+  "use": "cut-set"
+ },
+ "g-tp-cut.png": {
+  "op": "cut",
+  "product": "tp",
+  "size": [
+   369,
+   729
+  ],
+  "source": "LIB:GAILC_Library_by_Pet 3/3_CAT_and_DOG/Toothpaste-and-Toothbrush-Set/2_Tmall/English_Images/listing_004.jpg",
+  "use": "cut"
+ },
+ "g-tp-ugc-1.jpg": {
+  "op": "ugc",
+  "product": "tp",
+  "size": [
+   1050,
+   1400
+  ],
+  "source": "LIB:GAILC_Library_by_Pet 3/3_CAT_and_DOG/Toothpaste-and-Toothbrush-Set/3_Reviews (235 photos)/Tmall-728120404479_review_010.jpg",
+  "use": "ugc"
+ },
+ "g-tp-ugc-10.jpg": {
+  "op": "ugc",
+  "product": "tp",
+  "size": [
+   1050,
+   1400
+  ],
+  "source": "LIB:GAILC_Library_by_Pet 3/3_CAT_and_DOG/Toothpaste-and-Toothbrush-Set/3_Reviews (235 photos)/Tmall-728120404479_review_071.jpg",
+  "use": "ugc"
+ },
+ "g-tp-ugc-11.jpg": {
+  "op": "ugc",
+  "product": "tp",
+  "size": [
+   1050,
+   1400
+  ],
+  "source": "LIB:GAILC_Library_by_Pet 3/3_CAT_and_DOG/Toothpaste-and-Toothbrush-Set/3_Reviews (235 photos)/Tmall-728120404479_review_086.jpg",
+  "use": "ugc"
+ },
+ "g-tp-ugc-12.jpg": {
+  "op": "ugc",
+  "product": "tp",
+  "size": [
+   1050,
+   1400
+  ],
+  "source": "LIB:GAILC_Library_by_Pet 3/3_CAT_and_DOG/Toothpaste-and-Toothbrush-Set/3_Reviews (235 photos)/Tmall-728120404479_review_092.jpg",
+  "use": "ugc"
+ },
+ "g-tp-ugc-13.jpg": {
+  "op": "ugc",
+  "product": "tp",
+  "size": [
+   720,
+   960
+  ],
+  "source": "LIB:GAILC_Library_by_Pet 3/3_CAT_and_DOG/Toothpaste-and-Toothbrush-Set/3_Reviews (235 photos)/Tmall-728120404479_review_044.jpg",
+  "use": "ugc"
+ },
+ "g-tp-ugc-14.jpg": {
+  "op": "ugc",
+  "product": "tp",
+  "size": [
+   1050,
+   1400
+  ],
+  "source": "LIB:GAILC_Library_by_Pet 3/3_CAT_and_DOG/Toothpaste-and-Toothbrush-Set/3_Reviews (235 photos)/Tmall-728120404479_review_026.jpg",
+  "use": "ugc"
+ },
+ "g-tp-ugc-2.jpg": {
+  "op": "ugc",
+  "product": "tp",
+  "size": [
+   1050,
+   1400
+  ],
+  "source": "LIB:GAILC_Library_by_Pet 3/3_CAT_and_DOG/Toothpaste-and-Toothbrush-Set/3_Reviews (235 photos)/Tmall-728120404479_review_025.jpg",
+  "use": "ugc"
+ },
+ "g-tp-ugc-3.jpg": {
+  "op": "ugc",
+  "product": "tp",
+  "size": [
+   1050,
+   1400
+  ],
+  "source": "LIB:GAILC_Library_by_Pet 3/3_CAT_and_DOG/Toothpaste-and-Toothbrush-Set/3_Reviews (235 photos)/Tmall-728120404479_review_032.jpg",
+  "use": "ugc"
+ },
+ "g-tp-ugc-4.jpg": {
+  "op": "ugc",
+  "product": "tp",
+  "size": [
+   1051,
+   1400
+  ],
+  "source": "LIB:GAILC_Library_by_Pet 3/3_CAT_and_DOG/Toothpaste-and-Toothbrush-Set/3_Reviews (235 photos)/Tmall-728120404479_review_052.jpg",
+  "use": "ugc"
+ },
+ "g-tp-ugc-5.jpg": {
+  "op": "ugc",
+  "product": "tp",
+  "size": [
+   1051,
+   1400
+  ],
+  "source": "LIB:GAILC_Library_by_Pet 3/3_CAT_and_DOG/Toothpaste-and-Toothbrush-Set/3_Reviews (235 photos)/Tmall-728120404479_review_053.jpg",
+  "use": "ugc"
+ },
+ "g-tp-ugc-6.jpg": {
+  "op": "ugc",
+  "product": "tp",
+  "size": [
+   1050,
+   1400
+  ],
+  "source": "LIB:GAILC_Library_by_Pet 3/3_CAT_and_DOG/Toothpaste-and-Toothbrush-Set/3_Reviews (235 photos)/Tmall-728120404479_review_057.jpg",
+  "use": "ugc"
+ },
+ "g-tp-ugc-7.jpg": {
+  "op": "ugc",
+  "product": "tp",
+  "size": [
+   1050,
+   1400
+  ],
+  "source": "LIB:GAILC_Library_by_Pet 3/3_CAT_and_DOG/Toothpaste-and-Toothbrush-Set/3_Reviews (235 photos)/Tmall-728120404479_review_058.jpg",
+  "use": "ugc"
+ },
+ "g-tp-ugc-8.jpg": {
+  "op": "ugc",
+  "product": "tp",
+  "size": [
+   1050,
+   1400
+  ],
+  "source": "LIB:GAILC_Library_by_Pet 3/3_CAT_and_DOG/Toothpaste-and-Toothbrush-Set/3_Reviews (235 photos)/Tmall-728120404479_review_065.jpg",
+  "use": "ugc"
+ },
+ "g-tp-ugc-9.jpg": {
+  "op": "ugc",
+  "product": "tp",
+  "size": [
+   1050,
+   1400
+  ],
+  "source": "LIB:GAILC_Library_by_Pet 3/3_CAT_and_DOG/Toothpaste-and-Toothbrush-Set/3_Reviews (235 photos)/Tmall-728120404479_review_070.jpg",
+  "use": "ugc"
+ },
+ "g-trc-cut.png": {
+  "op": "cut",
+  "product": "trc",
+  "size": [
+   208,
+   458
+  ],
+  "source": "KIT:10_Packaging/Renders/pack-treat-canister-rooster.jpg",
+  "use": "cut"
+ },
+ "g-trd-cut.png": {
+  "op": "cut",
+  "product": "trd",
+  "size": [
+   212,
+   466
+  ],
+  "source": "KIT:10_Packaging/Renders/pack-treat-canister-duck.jpg",
+  "use": "cut"
+ },
+ "g-trs-cut.png": {
+  "op": "cut",
+  "product": "trs",
+  "size": [
+   207,
+   456
+  ],
+  "source": "KIT:10_Packaging/Renders/pack-treat-canister-bear-sweet-potato.jpg",
+  "use": "cut"
+ },
+ "g-wb-cut.png": {
+  "op": "cut",
+  "product": "wb",
+  "size": [
+   164,
+   622
+  ],
+  "source": "LIB:GAILC_Library_by_Pet 3/3_CAT_and_DOG/Waterless-Bath-Spray/2_Tmall/English_Images/listing_005.jpg",
+  "use": "cut"
+ },
+ "g-wb-life-1.jpg": {
+  "op": "img",
+  "product": "wb",
+  "size": [
+   800,
+   800
+  ],
+  "source": "LIB:GAILC_Library_by_Pet 3/3_CAT_and_DOG/Waterless-Bath-Spray/2_Tmall/English_Images/listing_002.jpg",
+  "use": "life"
+ },
+ "g-wb-life-2.jpg": {
+  "op": "img",
+  "product": "wb",
+  "size": [
+   800,
+   800
+  ],
+  "source": "LIB:GAILC_Library_by_Pet 3/3_CAT_and_DOG/Waterless-Bath-Spray/2_Tmall/English_Images/listing_003.jpg",
+  "use": "life"
+ },
+ "g-wb-life-3.jpg": {
+  "op": "img",
+  "product": "wb",
+  "size": [
+   800,
+   800
+  ],
+  "source": "LIB:GAILC_Library_by_Pet 3/3_CAT_and_DOG/Waterless-Bath-Spray/2_Tmall/English_Images/listing_004.jpg",
+  "use": "life"
+ },
+ "g-wipe-cut.png": {
+  "op": "cut",
+  "product": "wipe",
+  "size": [
+   267,
+   396
+  ],
+  "source": "LIB:GAILC_Library_by_Pet 3/3_CAT_and_DOG/Pocket-Wipes/2_Tmall/English_Images/listing_012.jpg",
+  "use": "cut"
+ },
+ "g-wipe-ugc-1.jpg": {
+  "op": "ugc",
+  "product": "wipe",
+  "size": [
+   1050,
+   1400
+  ],
+  "source": "LIB:GAILC_Library_by_Pet 3/3_CAT_and_DOG/Pocket-Wipes/3_Reviews (7 photos)/Tmall-669887848572_review_001.jpg",
+  "use": "ugc"
+ },
+ "g-wipe-ugc-2.jpg": {
+  "op": "ugc",
+  "product": "wipe",
+  "size": [
+   1050,
+   1400
+  ],
+  "source": "LIB:GAILC_Library_by_Pet 3/3_CAT_and_DOG/Pocket-Wipes/3_Reviews (7 photos)/Tmall-669887848572_review_003.jpg",
+  "use": "ugc"
+ },
+ "g-wipe-ugc-3.jpg": {
+  "op": "ugc",
+  "product": "wipe",
+  "size": [
+   1400,
+   1400
+  ],
+  "source": "LIB:GAILC_Library_by_Pet 3/3_CAT_and_DOG/Pocket-Wipes/3_Reviews (7 photos)/Tmall-669887848572_review_007.jpg",
+  "use": "ugc"
+ }
+}
