@@ -136,3 +136,13 @@ Live theme: `GAILC Brand v2 (build) — 2026-12-11` (ID 187774828621), published
 - [x] Theme: plan picker hides on variants without a plan and falls back to one-time; skip list for kits, trial pack, 102 mL bottles (`gailc-plan-skip`). Pushed to v3, md5 4/4; browser test of the picker PASS; 5 pages re-shot at 390 and 1440 with no errors
 - [ ] Zed: install Shopify Subscriptions, create the plans (Z-27)
 - [ ] Zed: refill pack three or six (Z-34); US shipping zone (Z-4); $0 variants (Z-35)
+
+## 13 Dec: final version on v3
+
+- [x] Launch audit: policies (privacy only), shipping (Hong Kong only), pixels (Shopify only), payments (not readable), legacy pages (Ouyify block, "2,000+ reviews")
+- [x] v3 fixes: $0 prices never shown, unpriced products off the grids (D-73); legacy odor pages cleaned (D-74); auto-renewal line (D-75). 10 files pushed, md5 10/10
+- [x] Policy drafts (D-76); go-live runbook `docs/LAUNCH_READY.md` with the six approvals
+- [x] Final sweep, 36 pages (`qa/sweep-final/`)
+- [ ] Zed: payments, pixels, Shopify Subscriptions, policy facts (LAUNCH_READY A)
+- [ ] Zed: approvals 1 to 6 (LAUNCH_READY B), then publish
+

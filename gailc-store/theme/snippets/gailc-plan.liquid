@@ -52,6 +52,7 @@
           </label>
         {%- endfor -%}
       {%- endfor -%}
+      <p class="g-small g-muted g-plan__terms">A plan renews automatically at the price shown, on the schedule you pick, until you cancel. Skip, pause or cancel any time from your account before the next order date. <a class="g-link" href="{% render 'gailc-links', to: 'terms' %}">Terms</a></p>
       <input type="hidden" name="selling_plan" value="{% if product.requires_selling_plan %}{{ product.selling_plan_groups.first.selling_plans.first.id }}{% endif %}" data-g-plan-input>
       <ul class="g-plan__perks" role="list">
         {%- for perk in perks -%}{%- assign pk = perk | strip -%}{%- if pk != blank -%}<li>{% render 'gailc-icon', name: 'check', class: 'g-icon--sm' %}<span>{{ pk | escape }}</span></li>{%- endif -%}{%- endfor -%}

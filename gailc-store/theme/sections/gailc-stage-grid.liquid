@@ -33,11 +33,11 @@
       </ul>
     {%- endif -%}
     <div class="g-stage-grid{% if s.rail %} g-stage-grid--rail{% endif %}" data-g-stage-grid data-rv="stagger">
-      {%- comment -%} catalog order first (lead product first), then anything else in the collection {%- endcomment -%}
+      {%- comment -%} catalog order first (lead product first), then anything else in the collection. Unpriced products stay off the grid until they have a price (D-73). {%- endcomment -%}
       {%- assign seen = ',' -%}{%- assign n = 0 -%}
       {%- for h in order -%}
         {%- for p in pool.products -%}
-          {%- if p.handle == h and n < s.limit -%}
+          {%- if p.handle == h and n < s.limit and p.price_max > 0 -%}
             {%- assign is_hero = false -%}
             {%- if s.hero_first and n == 0 -%}{%- assign is_hero = true -%}{%- endif -%}
             {%- render 'gailc-stage-card', product: p, hero: is_hero, eager: false, collection: pool -%}
@@ -47,7 +47,7 @@
       {%- endfor -%}
       {%- for p in pool.products -%}
         {%- capture key %},{{ p.handle }},{% endcapture -%}
-        {%- unless seen contains key or n >= s.limit -%}
+        {%- unless seen contains key or n >= s.limit or p.price_max == 0 -%}
           {%- render 'gailc-stage-card', product: p, hero: false, eager: false, collection: pool -%}{%- assign n = n | plus: 1 -%}
         {%- endunless -%}
       {%- endfor -%}

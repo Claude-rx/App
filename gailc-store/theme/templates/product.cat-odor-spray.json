@@ -1,0 +1,529 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "title": {
+          "type": "product_title",
+          "settings": {
+            "uppercase_title": false,
+            "desktop_size": 39,
+            "alignment": "left",
+            "mobile_size": 28,
+            "mobile_alignment": "mobile-left",
+            "margin_top": 15,
+            "margin_bottom": 15
+          },
+          "blocks": {}
+        },
+        "price": {
+          "type": "product_price",
+          "settings": {
+            "price_layout": "price-first",
+            "price_color": "accent-1",
+            "compare_price_color": "text",
+            "regular_price_size": 25,
+            "sale_price_size": 20,
+            "compare_price_size": 16,
+            "displayed_badge": "sale",
+            "sale_badge_color": "accent-2",
+            "custom_badge_text": "[icon_1] SPECIAL OFFER",
+            "icon_scale": 140,
+            "icon_1": "redeem",
+            "filled_icon_1": false,
+            "icon_2": "check_circle",
+            "filled_icon_2": false,
+            "margin_top": 15,
+            "margin_bottom": 15
+          },
+          "blocks": {}
+        },
+        "variants": {
+          "type": "product_product-variant-picker-block",
+          "settings": {
+            "picker_types": "pills, pills, pills",
+            "custom_labels": "",
+            "skip_unavailable": false,
+            "append": "option_1_label_container",
+            "swatches_size": "medium",
+            "swatches_custom_colors": "disabled",
+            "swatches_custom_colors_list": "#000000, #FFFFFF",
+            "full_width_dropdowns": false,
+            "breaks_style": "normal",
+            "breaks_headline": "BUNDLE & SAVE",
+            "breaks_prices_layout": "price-first-vertical",
+            "breaks_display_selected_indicator": true,
+            "breaks_border_radius": 10,
+            "breaks_border_width": 2,
+            "breaks_color_scheme": "accent-1",
+            "breaks_vertical_items_align": "flex-start",
+            "breaks_badges": "[empty], Most popular, [empty]",
+            "breaks_badge_style": "1",
+            "breaks_badge_color": "accent-1",
+            "breaks_displayed_images": "none",
+            "breaks_custom_images": "",
+            "breaks_image_width": 70,
+            "breaks_space_images": true,
+            "breaks_vertical_images_position": "top",
+            "breaks_labels": "[name], [name], [name]",
+            "breaks_benefits": "",
+            "breaks_benefit_position": "top",
+            "breaks_benefit_style": "outlined",
+            "breaks_benefit_color": "accent-1",
+            "breaks_captions": "Variant 1 caption, Variant 2 caption, Variant 3 caption",
+            "breaks_price_texts": "[price], [price], [price]",
+            "breaks_compare_price_texts": "[compare_price], [compare_price], [compare_price]",
+            "margin_top": 15,
+            "margin_bottom": 15
+          },
+          "blocks": {}
+        },
+        "buy": {
+          "type": "product_buy-buttons",
+          "settings": {
+            "show_dynamic_checkout": true,
+            "skip_cart": false,
+            "atc_append": "left",
+            "atc_append_heights": "stretch-quantity",
+            "uppercase_text": true,
+            "icon_scale": 120,
+            "icon_spacing": 10,
+            "atc_custom_label": "",
+            "display_price": false,
+            "price_position": "left",
+            "price_separator": "•",
+            "enable_custom_color": true,
+            "custom_color": "#ffcc00",
+            "custom_text_color": "#0e050b",
+            "enable_secondary_btn": false,
+            "secondary_btn_label": "Buy It Now",
+            "secondary_btn_enable_custom_color": false,
+            "secondary_btn_custom_color": "#dd1d1d",
+            "margin_top": 24,
+            "margin_bottom": 24
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "title",
+        "price",
+        "variants",
+        "buy"
+      ],
+      "settings": {
+        "separate_offer_product": "gailc-refillable-pet-odor-sprayer",
+        "display_id": false,
+        "enable_sticky_info": true,
+        "color_scheme": "background-1",
+        "pattern_bg": "none",
+        "pattern_color": "#6d388b",
+        "pattern_size": 20,
+        "pattern_thickness": 2,
+        "pattern_angle": 45,
+        "pattern_opacity_mode": "low",
+        "pattern_opacity_low": 7,
+        "pattern_opacity_normal": 80,
+        "display_variant_image_first": false,
+        "disable_prepend": false,
+        "hide_variants": false,
+        "variant_image_filtering": "none",
+        "image_zoom": "none",
+        "thumbnails_ratio": "square",
+        "arrows_color_scheme": "inverse",
+        "transparent_arrows": false,
+        "dots_color_scheme": "inverse",
+        "video_player": "play_btn",
+        "enable_video_looping": false,
+        "autoplay_videos_pause_btn": false,
+        "video_sound_btn": false,
+        "video_timeline": false,
+        "play_btn_color_scheme": "accent-1",
+        "sound_btn_color_scheme": "inverse",
+        "timeline_color": "accent-1",
+        "media_size": "medium",
+        "media_position": "left",
+        "gallery_layout": "thumbnail_slider",
+        "desktop_thumbnails_position": "bottom",
+        "desktop_thumbnails_count": 5,
+        "desktop_vertical_thumbnails_width": 16,
+        "desktop_vertical_thumbnails_hide_arrows": false,
+        "constrain_to_viewport": true,
+        "media_fit": "contain",
+        "desktop_arrows_position": "hidden",
+        "mobile_media_corner_radius": 12,
+        "mobile_spacing_pixels": 0,
+        "mobile_arrows_position": "sides",
+        "mobile_pagination": "dots_overlay",
+        "mobile_thumbnails_position": "hidden",
+        "mobile_thumbnails_count": 5,
+        "mobile_vertical_thumbnails_width": 22,
+        "mobile_vertical_thumbnails_hide_arrows": true,
+        "mobile_scroll_padding_percentage": 0,
+        "mobile_scroll_padding_pixels": 16,
+        "enable_mobile_outher_spacing": false,
+        "mobile_slides_container_width": 100,
+        "mobile_slides_inner_width": 100,
+        "trust_badge_position": "top-right",
+        "trust_badge_size": "medium",
+        "mobile_padding_top": 0,
+        "mobile_padding_bottom": 16,
+        "desktop_padding_top": 36,
+        "desktop_padding_bottom": 36
+      }
+    },
+    "details": {
+      "type": "gailc-product",
+      "settings": {}
+    },
+    "sprayer": {
+      "type": "gailc-reed-care",
+      "blocks": {
+        "hero": {
+          "type": "hero",
+          "settings": {
+            "title_first": "Advanced Cat",
+            "title_last": "Odor Sprayer",
+            "badge_label": "For cat homes",
+            "show_rating": false,
+            "rating": 4.8,
+            "review_count": "539 reviews",
+            "star_color": "#ffcc00",
+            "photo_review_link": "Cat-owner photo reviews",
+            "rating_source": "custom",
+            "actual_score": "4.9",
+            "actual_count": 539,
+            "benefit_1": "Breaks down protein residue",
+            "benefit_2": "Neutralizes odor at the source",
+            "benefit_3": "Light scent, no heavy perfume",
+            "benefit_4": "Refillable, keep the sprayer",
+            "heading": "Our spray",
+            "copy": "helps break down the residue your cat left behind and leaves a light scent where you spray.",
+            "how_title": "How it works",
+            "how_text": "The GAILC sprayer turns the refill into a fine mist. Protease in the formula breaks down protein residue, which neutralizes odor at the source. Twist on a refill bottle, press the button and sweep the mist over the spot. Wait a few minutes, then let the surface dry. Mist surfaces, not pets.",
+            "where_title": "Where to use it",
+            "where_text": "Sealed tile or sealed wood, like the area around the litter box, plus washable fabrics, rugs, cat-bed covers and car interiors. Test a hidden spot first. Essential-oil notice: the Reed refill contains essential oils (eucalyptus, clove leaf, lemon, tea tree and mugwort), and many cats are sensitive to them. Mist surfaces, never your cat. Keep your cat out of the room while you mist and until the surface is dry, and open a window. Ask your veterinarian before using it in a cat household."
+          }
+        },
+        "ribbon": {
+          "type": "ribbon",
+          "settings": {
+            "label_1": "Independent lab",
+            "label_2": "Gmicro, Guangdong",
+            "label_3": "94% less ammonia",
+            "label_4": "Lab gas sample, 24 hours",
+            "label_5": "1.53 → 0.09 mg/m³",
+            "label_6": "Report 2024ZD01151R01"
+          }
+        },
+        "odor_scenes": {
+          "type": "odor_scenes",
+          "settings": {
+            "heading": "Where’s that sharp smell coming from?",
+            "title_1": "Around the litter box",
+            "body_1": "You put in fresh litter this morning. So why is there still a sharp smell when you walk past the box?",
+            "title_2": "On the couch",
+            "body_2": "You pull your favorite blanket over your knees and catch that sharp smell again.",
+            "title_3": "On the bed",
+            "body_3": "You pull the covers up and there’s that sharp smell again. “Didn’t I just wash these?” You sniff the corner where your cat sleeps. Yep, that’s the spot."
+          }
+        },
+        "odor_causes": {
+          "type": "odor_causes",
+          "settings": {
+            "heading": "It’s hard to relax when the house smells bad.",
+            "title_1": "Why litter box area smells so sharp",
+            "body_1": "Your cat’s urine contains urea. As it breaks down in used litter, it releases ammonia. That’s the sharp smell that can hit you when you scoop.",
+            "title_2": "Why does it still smell after you clean?",
+            "body_2": "You can wipe the floor and miss a little urine under the litter mat. On the couch, it can soak through a throw into the cushion. The top feels dry, but the spot underneath still smells.",
+            "title_3": "Why do some odor sprays only help for a while?",
+            "body_3": "If a spray just adds fragrance, the room may smell better at first. Once that scent fades, you can smell whatever’s still on the floor or in the fabric."
+          }
+        },
+        "odor_solution": {
+          "type": "odor_solution",
+          "settings": {
+            "heading": "How GAILC tackles that sharp smell at the source",
+            "title_1": "A fine mist covers the smelly spot",
+            "body_1": "The electric sprayer turns the refill into tiny droplets. They land right on the tile beside the litter box or the patch of rug that still smells.",
+            "title_2": "An enzyme breaks down what’s left behind",
+            "body_2": "The refill contains two probiotics and an enzyme called protease. Protease cuts leftover proteins into smaller pieces, which helps neutralize odor at the source.",
+            "title_3": "What the odor tests found",
+            "body_3": "Ammonia is what makes old litter smell sharp. In an independent lab test, a gas sample treated with GAILC spray held 94% less ammonia after 24 hours: 1.53 to 0.09 mg/m³ (report 2024ZD01151R01).",
+            "cta": "Try the sprayer"
+          }
+        },
+        "odor_demo": {
+          "type": "odor_demo",
+          "settings": {
+            "heading": "See what happens when you spray",
+            "body": "Take a closer look at how the mist reaches a smelly spot and how protease breaks up protein residue."
+          }
+        },
+        "spotlight": {
+          "type": "spotlight",
+          "settings": {
+            "editor_heading": "That sharp smell has a source.",
+            "body": "Sometimes your cat misses the edge of the box, has an accident on the floor, or sprays a wall to mark their territory. Even a little urine left in one of those spots can leave a sharp smell, and ammonia is part of it. So we made our cat odor sprayer for exactly that. In an independent 24-hour lab test, ammonia in a treated gas sample fell by 94%.",
+            "cta": "Try now"
+          }
+        },
+        "problem": {
+          "type": "problem",
+          "settings": {
+            "heading": "Cat People Approved",
+            "percent_1": 99,
+            "caption_1": "said the litter-box smell was gone",
+            "percent_2": 95,
+            "caption_2": "liked the light scent and felt their cat did too",
+            "percent_3": 97,
+            "caption_3": "would recommend it to a friend",
+            "cta_label": "Try now",
+            "metric_source": "original",
+            "source_note": "Topics mentioned in the selected Reed photo reviews. A review can mention more than one.",
+            "actual_pct_1": "99",
+            "actual_label_1": "said the litter-box smell was gone",
+            "actual_pct_2": "95",
+            "actual_label_2": "liked the light scent and felt their cat did too",
+            "actual_pct_3": "97",
+            "actual_label_3": "would recommend it to a friend"
+          },
+          "disabled": true
+        },
+        "mechanism": {
+          "type": "mechanism",
+          "settings": {
+            "heading": "Benefits",
+            "benefit_1": "Breaks down protein residue",
+            "detail_1": "Protease in the refill breaks down the residue your cat left behind, with a light scent, not a heavy perfume.",
+            "benefit_2": "Refillable, keep the sprayer",
+            "detail_2": "When a bottle runs out, twist on a fresh 150 mL refill. The electric sprayer stays.",
+            "benefit_3": "Mist surfaces, not pets",
+            "detail_3": "Mist the litter-box area, floors and fabrics, not your cat. Keep your cat out of the room until the area is dry.",
+            "benefit_4": "Enjoy your fresh air",
+            "detail_4": "Freshen the spot by the litter box, then settle back on the couch with your cat."
+          }
+        },
+        "buyerstrip": {
+          "type": "buyerstrip",
+          "settings": {
+            "body": "“I hardly notice a smell around the litter box now.”"
+          }
+        },
+        "timeline": {
+          "type": "timeline",
+          "settings": {
+            "editor_heading": "Your spot-cleaning timeline",
+            "step_1": "Find the source of the smell",
+            "step_2": "Press the button",
+            "step_3": "Wait for a few minutes",
+            "step_4": "Enjoy your fresh air"
+          }
+        },
+        "pack": {
+          "type": "pack",
+          "settings": {
+            "heading": "Where to Spray"
+          }
+        },
+        "story": {
+          "type": "story",
+          "settings": {
+            "editor_heading": "One buyer’s litter-box corner"
+          }
+        },
+        "results": {
+          "type": "results",
+          "settings": {
+            "editor_heading": "Real cats. Real homes."
+          }
+        },
+        "film": {
+          "type": "film",
+          "settings": {
+            "editor_heading": "See the sprayer at home"
+          }
+        },
+        "scenes": {
+          "type": "scenes",
+          "settings": {
+            "editor_heading": "A fresher life"
+          }
+        },
+        "charts": {
+          "type": "charts",
+          "settings": {
+            "editor_heading": "The GAILC Standard"
+          },
+          "disabled": true
+        },
+        "inside": {
+          "type": "inside",
+          "settings": {
+            "editor_heading": "What’s inside?"
+          }
+        },
+        "compare": {
+          "type": "compare",
+          "settings": {
+            "heading": "How does GAILC compare?"
+          }
+        },
+        "records": {
+          "type": "records",
+          "settings": {
+            "editor_heading": "Inside the lab reports"
+          },
+          "disabled": true
+        },
+        "standards": {
+          "type": "standards",
+          "settings": {
+            "editor_heading": "Behind the test reports"
+          },
+          "disabled": true
+        },
+        "methods": {
+          "type": "methods",
+          "settings": {
+            "editor_heading": "What did the lab measure?"
+          },
+          "disabled": true
+        },
+        "vet_guide": {
+          "type": "vet_guide",
+          "settings": {
+            "editor_heading": ""
+          },
+          "disabled": true
+        },
+        "kit_standards": {
+          "type": "kit_standards",
+          "settings": {
+            "editor_heading": "The standards behind our product"
+          }
+        },
+        "buyer_voices": {
+          "type": "buyer_voices",
+          "settings": {
+            "editor_heading": "What our buyers say"
+          }
+        },
+        "use": {
+          "type": "use",
+          "settings": {
+            "heading": "Sprayer instructions"
+          }
+        },
+        "reviews": {
+          "type": "reviews",
+          "settings": {
+            "heading": "Our starter kit guarantee"
+          }
+        },
+        "offer": {
+          "type": "offer",
+          "settings": {
+            "editor_heading": ""
+          },
+          "disabled": true
+        },
+        "reviewbar": {
+          "type": "reviewbar",
+          "settings": {
+            "body": "What cat owners say"
+          }
+        },
+        "buyers": {
+          "type": "buyers",
+          "settings": {
+            "editor_heading": "Customer reviews",
+            "star_color": "#ffcc00",
+            "show_stars": false,
+            "preview_sample_stars": false
+          }
+        },
+        "helpchoose": {
+          "type": "helpchoose",
+          "settings": {
+            "editor_heading": "New to GAILC, or already have the sprayer?",
+            "body": "Start with the kit if you need the head. Choose three refills if you already have it."
+          }
+        },
+        "faq": {
+          "type": "faq",
+          "settings": {
+            "heading": "Sprayer FAQs",
+            "question_1": "I wiped up the pee. Why does that spot still smell?",
+            "answer_1": "Urine can run under a litter mat or soak into the backing of a rug. Lift the edge and check underneath. Blot up any moisture, then treat the spot the urine actually reached. If it soaked into a rug pad, clean the pad according to its care label.",
+            "question_2": "Is it okay to use around my cat?",
+            "answer_2": "Use it with care. Essential-oil notice: the Reed refill contains essential oils (eucalyptus, clove leaf, lemon, tea tree and mugwort), and many cats are sensitive to them. Mist surfaces, never your cat. Keep your cat out of the room while you mist and until the surface is dry, and open a window. Ask your veterinarian before using it in a cat household. Your cat can walk on the floor again once it is completely dry.",
+            "question_3": "Do I wipe the floor or let it dry?",
+            "answer_3": "On tile or sealed wood, blot up fresh urine first. Spray the spot once or twice, wait 1–2 minutes, then wipe with a clean, damp cloth. Let the floor dry. Skip unsealed wood.",
+            "question_4": "What about a rug or my cat’s bed?",
+            "answer_4": "For a washable rug, test a hidden corner first. If the color holds, mist the spot lightly, wait about two minutes, then blot with a paper towel. Finish with a damp cloth and let it air-dry. For a removable cat-bed cover, follow its washing instructions.",
+            "question_5": "Do I need to add water?",
+            "answer_5": "No. The Reed bottles are ready to use. Keep the bottle upright, guide the tube inside, and twist it onto the sprayer until snug. Press the button to mist.",
+            "question_6": "Which pack should I buy?",
+            "answer_6": "New to GAILC? Choose the sprayer with two reed-scent refills: the electric sprayer plus two 150 mL bottles. Already have the sprayer? Choose three reed-scent refills.",
+            "question_7": "How long will one bottle last?",
+            "answer_7": "Each bottle holds 150 mL. A small spot on tile takes just one or two sprays. A larger rug or a higher mist setting uses more, so how long a bottle lasts depends on where and how often you use it.",
+            "question_8": "How should I store it?",
+            "answer_8": "Keep bottles upright, dry and out of sunlight. Keep away from children and pets. Check the date on the label.",
+            "question_9": "What if the sprayer leaks or sputters?",
+            "answer_9": "Stop if it leaks. Hold the sprayer upright and check that the tube sits inside the bottle and the bottle is twisted on until snug. If a charged sprayer still sputters, contact us with your order number."
+          }
+        }
+      },
+      "block_order": [
+        "hero",
+        "ribbon",
+        "odor_scenes",
+        "odor_causes",
+        "odor_solution",
+        "odor_demo",
+        "spotlight",
+        "problem",
+        "mechanism",
+        "buyerstrip",
+        "timeline",
+        "pack",
+        "story",
+        "results",
+        "film",
+        "scenes",
+        "charts",
+        "inside",
+        "compare",
+        "records",
+        "standards",
+        "methods",
+        "vet_guide",
+        "kit_standards",
+        "buyer_voices",
+        "use",
+        "reviews",
+        "offer",
+        "reviewbar",
+        "buyers",
+        "helpchoose",
+        "faq"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "main",
+    "sprayer",
+    "details"
+  ]
+}

@@ -14,6 +14,21 @@
   assign g_sub = product.metafields.gailc_page.card_line.value | default: product.type
   assign g_tag = heading | default: 'h3'
 -%}
+{%- liquid
+  # Lowest and highest price among variants that are on sale; a $0 variant (not priced yet) never sets the card price.
+  assign g_from = 0
+  assign g_hi = 0
+  for va in product.variants
+    if va.price > 0
+      if g_from == 0 or va.price < g_from
+        assign g_from = va.price
+      endif
+      if va.price > g_hi
+        assign g_hi = va.price
+      endif
+    endif
+  endfor
+-%}
 <article class="g-pcard">
   {%- capture g_cut -%}{%- render 'gailc-catalog', handle: product.handle, field: 'cut' -%}{%- endcapture -%}
   {%- assign g_cut = g_cut | strip -%}
@@ -29,13 +44,13 @@
     {%- endif -%}
     <div class="g-pcard__flags">
       {%- if g_pet != blank -%}<span class="g-badge g-badge--line">{{ g_pet }}</span>{%- endif -%}
-      {%- if product.price_min == 0 -%}<span class="g-badge g-badge--muted">Coming soon</span>{%- elsif product.available == false -%}<span class="g-badge g-badge--muted">Sold out</span>{%- endif -%}
+      {%- if g_from == 0 -%}<span class="g-badge g-badge--muted">Coming soon</span>{%- elsif product.available == false -%}<span class="g-badge g-badge--muted">Sold out</span>{%- endif -%}
     </div>
   </div>
   <{{ g_tag }} class="g-pcard__title"><a href="{{ product.url | within: collection }}">{{ product.title | escape }}</a></{{ g_tag }}>
   {%- if g_sub != blank -%}<p class="g-pcard__sub">{{ g_sub | escape }}</p>{%- endif -%}
   <div class="g-pcard__price">
-    {%- if product.price_varies and product.price_min > 0 -%}<span class="g-small g-muted">From</span>{%- endif -%}
-    {%- render 'gailc-price', price: product.price_min, compare_at_price: product.compare_at_price_min, class: 'g-price--sm', show_save: false -%}
+    {%- if g_hi > g_from and g_from > 0 -%}<span class="g-small g-muted">From</span>{%- endif -%}
+    {%- if g_from > 0 -%}{%- render 'gailc-price', price: g_from, compare_at_price: product.compare_at_price_min, class: 'g-price--sm', show_save: false -%}{%- endif -%}
   </div>
 </article>

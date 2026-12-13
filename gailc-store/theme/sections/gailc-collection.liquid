@@ -36,7 +36,8 @@
           {%- endfor -%}
         </div>
         <div class="g-toolbar__sort">
-          <p class="g-small g-muted" aria-live="polite">{{ collection.products_count }} {% if collection.products_count == 1 %}product{% else %}products{% endif %}</p>
+          {%- assign g_shown = 0 -%}{%- for p in collection.products -%}{%- if p.price_max > 0 -%}{%- assign g_shown = g_shown | plus: 1 -%}{%- endif -%}{%- endfor -%}
+          <p class="g-small g-muted" aria-live="polite">{{ g_shown }} {% if g_shown == 1 %}product{% else %}products{% endif %}</p>
           <label class="g-sr" for="g-sort">Sort by</label>
           <select class="g-input g-select" id="g-sort" data-g-sort>
             {%- assign sort_by = collection.sort_by | default: collection.default_sort_by -%}
@@ -55,6 +56,7 @@
       {%- else -%}
         <ul class="g-pgrid g-pgrid--4" role="list">
           {%- for p in collection.products -%}
+            {%- if p.price_max == 0 -%}{%- continue -%}{%- endif -%}
             <li>{%- if forloop.index <= 2 -%}{% render 'gailc-product-card', product: p, eager: true, heading: 'h2' %}{%- else -%}{% render 'gailc-product-card', product: p, heading: 'h2' %}{%- endif -%}</li>
           {%- endfor -%}
         </ul>

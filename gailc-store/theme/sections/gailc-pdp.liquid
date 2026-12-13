@@ -178,7 +178,7 @@
                 <legend class="g-pdp__legend">{{ product.options_with_values.first.name | escape }}{% if product.options.size > 1 %} and {{ product.options_with_values.last.name | downcase | escape }}{% endif %} <span data-g-variant-name>{{ v.title | escape }}</span></legend>
                 <div class="g-packs">
                   {%- for va in product.variants -%}
-                    {%- if hide_v != blank and va.title contains hide_v -%}{%- continue -%}{%- endif -%}
+                    {%- if hide_v != blank and va.title contains hide_v -%}{%- continue -%}{%- endif -%}{%- if va.price == 0 and product.price_max > 0 -%}{%- continue -%}{%- endif -%}
                     {%- assign pack_note = pack_list[forloop.index0] | strip -%}
                     <label class="g-pack">
                       <input class="g-pack__input" type="radio" name="g-variant-{{ section.id }}" value="{{ va.id }}" data-g-variant-input{% if va.id == v.id %} checked{% endif %}{% unless va.available %} disabled{% endunless %}>
@@ -197,7 +197,7 @@
               <noscript>
                 <label class="g-field__label" for="g-ns-{{ section.id }}">Choose an option</label>
                 <select class="g-input g-select" id="g-ns-{{ section.id }}" name="id">
-                  {%- for va in product.variants -%}{%- if hide_v != blank and va.title contains hide_v -%}{%- continue -%}{%- endif -%}<option value="{{ va.id }}"{% if va.id == v.id %} selected{% endif %}{% unless va.available %} disabled{% endunless %}>{{ va.title | escape }}</option>{%- endfor -%}
+                  {%- for va in product.variants -%}{%- if hide_v != blank and va.title contains hide_v -%}{%- continue -%}{%- endif -%}{%- if va.price == 0 and product.price_max > 0 -%}{%- continue -%}{%- endif -%}<option value="{{ va.id }}"{% if va.id == v.id %} selected{% endif %}{% unless va.available %} disabled{% endunless %}>{{ va.title | escape }}</option>{%- endfor -%}
                 </select>
               </noscript>
             {%- endif -%}
@@ -268,6 +268,22 @@
   <button class="g-btn g-btn--primary g-btn--sm" type="button" data-g-sticky-submit data-g-atc data-label="{{ s.cta_label | escape }}"{% if v.available == false or live_block %} disabled{% endif %}><span data-g-atc-label>{% if v.price == 0 and v.available == false %}Available soon{% elsif v.available == false %}Sold out{% elsif live_block %}Available soon{% else %}{{ s.cta_label | escape }}{% endif %}</span></button>
 </div>
 
+{%- liquid
+  assign ld_lo = 0
+  assign ld_hi = 0
+  assign ld_n = 0
+  for va in product.variants
+    if va.price > 0
+      assign ld_n = ld_n | plus: 1
+      if ld_lo == 0 or va.price < ld_lo
+        assign ld_lo = va.price
+      endif
+      if va.price > ld_hi
+        assign ld_hi = va.price
+      endif
+    endif
+  endfor
+-%}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -284,13 +300,13 @@
   "image": [{{ g_ld }}],
   {%- elsif product.featured_image %}"image": [{% for media in images limit: 4 %}{{ media | image_url: width: 1200 | prepend: 'https:' | json }}{% unless forloop.last %},{% endunless %}{% endfor %}],{% endif %}
   "brand": { "@type": "Brand", "name": "GAILC" }
-  {%- if v.price > 0 -%},
+  {%- if ld_n > 0 -%},
   "offers": {
     "@type": "AggregateOffer",
     "priceCurrency": {{ cart.currency.iso_code | json }},
-    "lowPrice": {{ product.price_min | divided_by: 100.0 | json }},
-    "highPrice": {{ product.price_max | divided_by: 100.0 | json }},
-    "offerCount": {{ product.variants.size }},
+    "lowPrice": {{ ld_lo | divided_by: 100.0 | json }},
+    "highPrice": {{ ld_hi | divided_by: 100.0 | json }},
+    "offerCount": {{ ld_n }},
     "availability": "https://schema.org/{% if product.available %}InStock{% else %}OutOfStock{% endif %}"
   }
   {%- endif %}

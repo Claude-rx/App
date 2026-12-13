@@ -23,6 +23,7 @@
           <ul class="g-pgrid g-pgrid--4" role="list">
             {%- for item in search.results -%}
               {%- if item.object_type == 'product' -%}
+                {%- if item.price_max == 0 -%}{%- continue -%}{%- endif -%}
                 <li>{% render 'gailc-product-card', product: item, heading: 'h2' %}</li>
               {%- else -%}
                 <li><article class="g-card g-card--line g-stack g-stack--2"><h2 class="g-h3"><a class="g-link" href="{{ item.url }}">{{ item.title | escape }}</a></h2><p class="g-small g-muted">{{ item.content | strip_html | truncatewords: 24 }}</p></article></li>

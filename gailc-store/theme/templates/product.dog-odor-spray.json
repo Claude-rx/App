@@ -1,0 +1,374 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "dog": {
+      "type": "gailc-dog-pdp",
+      "blocks": {
+        "hero": {
+          "type": "hero",
+          "settings": {
+            "title_first": "Advanced Dog",
+            "title_last": "Odor Sprayer",
+            "badge_label": "FOR DOG HOMES",
+            "heading": "Our spray helps break down the residue your dog left behind and leaves a light scent where you spray.",
+            "copy": "",
+            "how_text": "The GAILC sprayer turns the refill into a fine mist. Protease in the formula breaks down protein residue, which neutralizes odor at the source. Twist on a refill bottle, press the button and sweep the mist over the spot. Wait a few minutes, then let the surface dry. Mist surfaces, not pets.",
+            "where_text": "You can use it on sealed tile or sealed wood, like the area around the puppy pad. It also works on clothes, couches, carpets, dog beds, bed sheets, and car interiors.",
+            "photo_review_link": "Dog-owner photo reviews",
+            "benefit_1": "Breaks down protein residue",
+            "benefit_2": "Neutralizes odor at the source",
+            "benefit_3": "Light scent, no heavy perfume",
+            "benefit_4": "Refillable, keep the sprayer",
+            "show_rating": false,
+            "rating": 4.8,
+            "review_count": "539 reviews",
+            "star_color": "#ffcc00",
+            "rating_source": "custom",
+            "actual_score": "4.9",
+            "actual_count": 539
+          }
+        },
+        "ribbon": {
+          "type": "ribbon",
+          "settings": {
+            "label_1": "Independent lab",
+            "label_2": "Gmicro, Guangdong",
+            "label_3": "94% less ammonia",
+            "label_4": "Lab gas sample, 24 hours",
+            "label_5": "1.53 → 0.09 mg/m³",
+            "label_6": "Report 2024ZD01151R01"
+          }
+        },
+        "odor_scenes": {
+          "type": "odor_scenes",
+          "settings": {
+            "heading": "Where’s that sharp smell coming from?",
+            "title_1": "Around the puppy pad",
+            "body_1": "You put down a clean pad this morning. So why is there still a sharp smell when you walk past it?",
+            "title_2": "On the couch",
+            "body_2": "You pull your favorite blanket over your knees and catch that sharp smell again.",
+            "title_3": "On the dog bed",
+            "body_3": "You lean down to fluff the bed and catch that sharp smell again. Didn’t you just wash the cover? You check the corner where your dog curls up. Yep, that’s the spot."
+          }
+        },
+        "odor_causes": {
+          "type": "odor_causes",
+          "settings": {
+            "heading": "It’s hard to relax when the house smells bad.",
+            "title_1": "Why does the puppy pad smell so sharp?",
+            "body_1": "Your dog’s urine contains urea. As it breaks down, it releases ammonia. That’s the sharp smell you can catch when you pick up a used pad.",
+            "title_2": "Why does it still smell after you clean?",
+            "body_2": "You can wipe the floor and miss a little urine under the puppy pad. On the couch, it can soak through a throw into the cushion. The top feels dry, but the spot underneath still smells.",
+            "title_3": "Why do some odor sprays only help for a while?",
+            "body_3": "If a spray just adds fragrance, the room may smell better at first. Once that scent fades, you can smell whatever’s still on the floor or in the fabric."
+          }
+        },
+        "odor_solution": {
+          "type": "odor_solution",
+          "settings": {
+            "heading": "How GAILC tackles that sharp smell at the source",
+            "cta": "Try the sprayer",
+            "title_1": "A fine mist covers the smelly spot",
+            "body_1": "The electric sprayer turns the refill into tiny droplets. They land right on the tile beside the puppy pad or the patch of rug that still smells.",
+            "title_2": "An enzyme breaks down what’s left behind",
+            "body_2": "The refill contains two probiotics and an enzyme called protease. Protease cuts leftover proteins into smaller pieces, which helps neutralize odor at the source.",
+            "title_3": "What the odor tests found",
+            "body_3": "Ammonia is what makes old urine smell sharp. In an independent lab test, a gas sample treated with GAILC spray held 94% less ammonia after 24 hours: 1.53 to 0.09 mg/m³ (report 2024ZD01151R01)."
+          }
+        },
+        "odor_demo": {
+          "type": "odor_demo",
+          "settings": {
+            "heading": "See what happens when you spray",
+            "body": "Follow the mist from the refill to the fabric, then take a closer look at how protease breaks up leftover protein."
+          }
+        },
+        "spotlight": {
+          "type": "spotlight",
+          "settings": {
+            "heading": "94% less ammonia in the test sample",
+            "body": "A few drops can slip under a puppy pad or soak into a dog bed. As the urine sits, it can give off ammonia. We tested the spray against that sharp smell. After 24 hours, ammonia in the lab sample fell from 1.53 to 0.09 mg/m³.",
+            "cta": "Try now"
+          }
+        },
+        "benefits": {
+          "type": "benefits",
+          "settings": {
+            "heading": "Benefits",
+            "title_1": "Breaks down protein residue",
+            "body_1": "Protease in the refill breaks down the residue your dog left behind. You get a light scent, not a heavy perfume.",
+            "title_2": "Works on fabrics and floors",
+            "body_2": "Mist washable bedding, rugs, couch covers and sealed floors. Test a hidden spot first and follow the care label.",
+            "title_3": "Mist surfaces, not pets",
+            "body_3": "Mist the spot, not your dog, their paws or their bowls. Keep your dog away until the area is dry.",
+            "title_4": "Enjoy your fresh air",
+            "body_4": "Freshen the spot by the puppy pad, then settle back on the couch with your dog."
+          }
+        },
+        "buyerstrip": {
+          "type": "buyerstrip",
+          "settings": {
+            "heading": "“A few sprays and there’s basically no smell.”",
+            "copy": "Read the 29-day follow-up ↓"
+          }
+        },
+        "timeline": {
+          "type": "timeline",
+          "settings": {
+            "heading": "Your spot-cleaning timeline",
+            "title_1": "Find the source of the smell",
+            "title_2": "Press the button",
+            "title_3": "Wait for a few minutes",
+            "title_4": "Enjoy your fresh air"
+          }
+        },
+        "locations": {
+          "type": "locations",
+          "settings": {
+            "heading": "Where to Spray",
+            "title_1": "Beside the puppy pad",
+            "title_2": "The dog bed",
+            "title_3": "The bedroom",
+            "title_4": "The living room"
+          }
+        },
+        "before_after": {
+          "type": "before_after",
+          "settings": {
+            "heading": "A fresher life",
+            "before_label": "Before",
+            "after_label": "After"
+          }
+        },
+        "inside": {
+          "type": "inside",
+          "settings": {
+            "editor_heading": "What’s inside?"
+          }
+        },
+        "comparison": {
+          "type": "comparison",
+          "settings": {
+            "heading": "How does GAILC compare?"
+          }
+        },
+        "records": {
+          "type": "records",
+          "settings": {
+            "heading": "Inside the lab reports",
+            "copy": ""
+          },
+          "disabled": true
+        },
+        "guide": {
+          "type": "guide",
+          "settings": {
+            "heading": "The vets behind these dog care guides",
+            "copy": ""
+          },
+          "disabled": true
+        },
+        "kit_standards": {
+          "type": "kit_standards",
+          "settings": {}
+        },
+        "use": {
+          "type": "use",
+          "settings": {
+            "heading": "Sprayer instructions",
+            "title_1": "Fit the refill",
+            "body_1": "Guide the tube into the open bottle. Twist the bottle on until snug and keep the sprayer upright.",
+            "title_2": "Prep the surface",
+            "body_2": "Blot up fresh liquid. Check the fabric care label and test a hidden corner before treating a throw or bed cover.",
+            "title_3": "After spraying",
+            "body_3": "Wipe sealed floors with a damp cloth after one to two minutes. Blot washable rugs after about two minutes and let them air-dry.",
+            "title_4": "Store it upright",
+            "body_4": "Keep water out of the sprayer head. Store the sprayer upright and out of reach of dogs and children."
+          }
+        },
+        "guarantees": {
+          "type": "guarantees",
+          "settings": {
+            "heading": "Our starter kit guarantee"
+          }
+        },
+        "offer": {
+          "type": "offer",
+          "settings": {
+            "heading": "Three free extras.",
+            "copy": "Your first dog starter kit comes with three launch-week extras. One is for shipping, one is for your home and one is for your pet’s routine.",
+            "cta": "Choose my starter-kit subscription",
+            "accent": "Seven days only."
+          },
+          "disabled": true
+        },
+        "reviews": {
+          "type": "reviews",
+          "settings": {
+            "heading": "Customer reviews",
+            "show_stars": false,
+            "preview_sample_stars": false,
+            "star_color": "#ffcc00"
+          }
+        },
+        "faq": {
+          "type": "faq",
+          "settings": {
+            "heading": "Dog sprayer FAQs",
+            "title_1": "Can I use it on my dog or inside the crate?",
+            "body_1": "Keep the spray off your dog, their paws and their bowls. For a crate area, use it on compatible sealed flooring or a removable, washable mat. Let the surface dry before your dog returns.",
+            "title_2": "Can I use it on the couch itself?",
+            "body_2": "Check the care label first. Use it on washable, colorfast covers or throws and test a hidden corner. Follow the furniture maker’s care instructions for fixed upholstery.",
+            "title_3": "What if the dog bed smells again tomorrow?",
+            "body_3": "Take the cover off and check the insert for an old damp patch or a fresh accident. If urine reached the filling, clean it according to its care label. A light mist treats the surface.",
+            "title_4": "Does it have a strong scent?",
+            "body_4": "The Reed refill has a fragrance. Start with a light mist on a small area and let it dry before deciding whether you like the scent.",
+            "title_5": "Does the refill pack include the spray head?",
+            "body_5": "The head comes in the starter kit with two 150 mL bottles. The refill pack contains three 150 mL bottles for the head you already have. They’re ready to use without adding water.",
+            "title_6": "Will cleaning the spot stop repeat accidents?",
+            "body_6": "This is a household surface cleaner. A puppy can have a new accident in the same place even after you’ve cleaned it. Keep your usual training routine.",
+            "title_7": "Do I wipe the floor or let it dry?",
+            "body_7": "On sealed tile or wood, mist the spot, wait one to two minutes and wipe with a damp cloth. Let it dry before your dog walks over it.",
+            "title_8": "How far will one bottle go?",
+            "body_8": "Each bottle holds 150 mL. A patch beside the pad takes less than a whole dog-bed cover. Check the bottle level before and after your usual round to get a feel for how much you use.",
+            "title_9": "How should I store it?",
+            "body_9": "Keep the bottle upright, dry and away from direct sunlight. Store it out of reach of children and pets, and check the date on the bottle.",
+            "title_10": "What if the sprayer leaks or sputters?",
+            "body_10": "Stop if it leaks. Hold the head upright and check that the tube is inside and the bottle fits snugly. If a charged sprayer still sputters, contact us with your order number."
+          }
+        },
+        "owner_photos": {
+          "type": "owner_photos",
+          "settings": {
+            "heading": "Real dogs. Real homes.",
+            "card_title_1": "Around the tray",
+            "card_title_2": "A rug in the living room",
+            "card_title_3": "The dog bed",
+            "card_copy_1": "The urine smell from my dog’s accidents really disappears after spraying.",
+            "card_copy_2": "My dog has accidents now and then and the urine soaks into the carpet and is hard to clean.",
+            "card_copy_3": "Waited about three or four minutes after spraying and sniffed the dog bed specifically — that awful stench really had faded."
+          }
+        },
+        "approval": {
+          "type": "approval",
+          "settings": {
+            "heading": "Dog People Approved",
+            "metric_source": "original",
+            "source_note": "In 46 Reed starter-kit reviews that mention dogs, here’s what owners wrote about. One review can mention several topics.",
+            "percent_1": 39,
+            "caption_1": "mention the scent or fragrance (18 of 46)",
+            "actual_pct_1": "39",
+            "actual_label_1": "mention the scent or fragrance (18 of 46)",
+            "percent_2": 35,
+            "caption_2": "mention urine or a pee pad (16 of 46)",
+            "actual_pct_2": "35",
+            "actual_label_2": "mention urine or a pee pad (16 of 46)",
+            "percent_3": 26,
+            "caption_3": "mention a dog bed, crate or kennel (12 of 46)",
+            "actual_pct_3": "26",
+            "actual_label_3": "mention a dog bed, crate or kennel (12 of 46)"
+          },
+          "disabled": true
+        },
+        "owner_story": {
+          "type": "owner_story",
+          "settings": {
+            "heading": "Two dogs and their potty corner",
+            "card_title_1": "One shared space",
+            "card_copy_1": "Both dogs sleep and play in the same pen. Their potty tray sits just a few steps from their beds.",
+            "card_title_2": "When the smell builds up",
+            "card_copy_2": "“I have two dogs and sometimes the odor is overwhelming.”",
+            "card_title_3": "The owner’s update",
+            "card_copy_3": "“A few sprays and there’s basically no smell.”"
+          }
+        },
+        "home_film": {
+          "type": "home_film",
+          "settings": {
+            "heading": "See the sprayer at home"
+          }
+        },
+        "test_charts": {
+          "type": "test_charts",
+          "settings": {},
+          "disabled": true
+        },
+        "report_topics": {
+          "type": "report_topics",
+          "settings": {},
+          "disabled": true
+        },
+        "test_methods": {
+          "type": "test_methods",
+          "settings": {},
+          "disabled": true
+        },
+        "buyer_voices": {
+          "type": "buyer_voices",
+          "settings": {
+            "heading": "What our buyers say"
+          }
+        },
+        "review_heading": {
+          "type": "review_heading",
+          "settings": {
+            "heading": "What dog owners say"
+          }
+        },
+        "help_choose": {
+          "type": "help_choose",
+          "settings": {
+            "heading": "Need the sprayer or just the refill?",
+            "body": "The starter kit comes with one electric head and two 150 mL Reed bottles. If you already have the head, choose the three-bottle refill pack."
+          }
+        }
+      },
+      "block_order": [
+        "hero",
+        "ribbon",
+        "odor_scenes",
+        "odor_causes",
+        "odor_solution",
+        "odor_demo",
+        "spotlight",
+        "approval",
+        "benefits",
+        "buyerstrip",
+        "timeline",
+        "locations",
+        "owner_story",
+        "owner_photos",
+        "home_film",
+        "before_after",
+        "test_charts",
+        "inside",
+        "comparison",
+        "records",
+        "report_topics",
+        "test_methods",
+        "guide",
+        "kit_standards",
+        "buyer_voices",
+        "use",
+        "guarantees",
+        "offer",
+        "review_heading",
+        "reviews",
+        "help_choose",
+        "faq"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "dog"
+  ]
+}

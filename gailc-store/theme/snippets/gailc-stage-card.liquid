@@ -26,6 +26,21 @@
       assign g_petlabel = ''
   endcase
 -%}
+{%- liquid
+  # Lowest and highest price among variants that are on sale; a $0 variant (not priced yet) never sets the card price.
+  assign g_from = 0
+  assign g_hi = 0
+  for va in product.variants
+    if va.price > 0
+      if g_from == 0 or va.price < g_from
+        assign g_from = va.price
+      endif
+      if va.price > g_hi
+        assign g_hi = va.price
+      endif
+    endif
+  endfor
+-%}
 <article class="g-stage{% if hero %} g-stage--hero{% endif %}" data-pet="{{ g_pet | default: 'both' }}" data-need="{{ g_need | strip }}">
   <div class="g-stage__top">
     <p class="g-stage__line">{{ g_line | strip | escape }}</p>
@@ -45,8 +60,8 @@
   <div class="g-stage__foot">
     <div class="g-stage__meta">
       {%- render 'gailc-sparkle' -%}
-      {%- if product.price_min > 0 -%}
-        <span class="g-stage__price">{%- if product.price_varies -%}From {% endif -%}{{ product.price_min | money }}</span>
+      {%- if g_from > 0 -%}
+        <span class="g-stage__price">{%- if g_hi > g_from -%}From {% endif -%}{{ g_from | money }}</span>
       {%- else -%}
         <span>Coming soon</span>
       {%- endif -%}
