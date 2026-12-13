@@ -4,18 +4,24 @@
     "main": {
       "type": "gailc-pdp",
       "settings": {
-        "headline": "A handheld mist for every spot in the house",
+        "headline": "Every spot in the house, in one walk round",
         "cta_label": "Add to cart",
         "pack_notes": true,
         "show_details": false,
         "guarantee_days": 0,
         "gallery": "g-mist-cut",
         "badge": "gailc-badge-environment",
-        "subhead": "A powered sprayer in the GAILC odor range. Mist surfaces, not pets.",
+        "subhead": "A powered handheld mist. Point, press, move on. Mist surfaces, not pets.",
         "summary": "When a home has several problem spots, a hand pump gets tiring and spots get skipped. The Pet Odor Mist Sprayer is a handheld powered head with a matching liquid bottle. Point it at the surface and press. On tile or sealed wood, mist once or twice, wait 1 to 2 minutes and wipe. On carpet, mist a little and blot.",
         "benefits": "A powered head: press to mist, no pumping\nMatching 150 mL bottles fit the head\nClear directions for hard floors and carpet\nMist surfaces, not pets. Keep pets away until the area is dry",
         "packs": "The mist sprayer with matching bottles. [CONFIRM: US pack contents and scent]",
-        "safety": "Use only on suitable household surfaces. Keep pets away until the area is dry."
+        "safety": "Use only on suitable household surfaces. Keep pets away until the area is dry.",
+        "plan_name": "Fresh Home Refill Plan",
+        "plan_every": 8,
+        "plan_ships": "Refill bottles for your sprayer",
+        "plan_why": "The sprayer is only useful with liquid in it. Refills arrive before you run out.",
+        "plan_perks": "Subscriber price on every delivery\nSkip, pause, change or cancel from your account\nA reminder email before each delivery ships",
+        "plan_todo": "subscriptions app and selling plans (gate 5); account portal supports skip, pause and cancel"
       },
       "blocks": {
         "assure-1": {
@@ -514,11 +520,11 @@
       "type": "gailc-sp-offer",
       "settings": {
         "sp": "16",
-        "heading": "The sprayer, with bottles to start",
+        "heading": "The One-Walk Home Mist Kit",
         "surface": "page",
         "eyebrow": "The offer",
-        "lead": "One head you keep, bottles you swap.",
-        "body": "<p>GAILC lists the mist sprayer with matching 150 mL bottles. The US pack is being confirmed, and this page will show exactly what is in the box before anything ships. The price you see is the price you pay, with no made-up discount.</p>",
+        "lead": "The powered sprayer with matching bottles.",
+        "body": "<p>One walk round the house and every spot is done. The price you see is the price you pay, with no made-up discount.</p>",
         "packs": "The mist sprayer with matching bottles. [CONFIRM: US pack contents and scent]",
         "urgency": "The spots are there today. Order now and the first walk round can happen the day it arrives.",
         "urgency_todo": "US delivery time and daily dispatch cut-off",
@@ -526,8 +532,47 @@
         "cta_label": "Add the sprayer",
         "scarcity": "We do not run countdown timers or fake low-stock warnings. If an option is out of stock, this page says so and the button switches off. When stock is tracked and running low, the real number shows here, and nothing else.",
         "scarcity_todo": "batch size or restock lead time, if supply is limited in practice",
-        "show_stock": true
-      }
+        "show_stock": true,
+        "offer_name": "The One-Walk Home Mist Kit",
+        "plan_name": "Fresh Home Refill Plan",
+        "plan_every": 8,
+        "plan_ships": "Refill bottles for your sprayer",
+        "plan_why": "The sprayer is only useful with liquid in it. Refills arrive before you run out.",
+        "plan_perks": "Subscriber price on every delivery\nSkip, pause, change or cancel from your account\nA reminder email before each delivery ships",
+        "plan_todo": "subscriptions app and selling plans (gate 5); account portal supports skip, pause and cancel"
+      },
+      "blocks": {
+        "item-1": {
+          "type": "item",
+          "settings": {
+            "kind": "included",
+            "title": "Powered mist sprayer",
+            "text": "Press to mist. No pumping."
+          }
+        },
+        "item-2": {
+          "type": "item",
+          "settings": {
+            "kind": "included",
+            "title": "Matching 150 mL bottles",
+            "todo": "US pack contents and scent"
+          }
+        },
+        "item-3": {
+          "type": "item",
+          "settings": {
+            "kind": "perk",
+            "title": "The GAILC Promise",
+            "text": "If it is not right for your pet, email us within 30 days and we refund you. No need to send it back.",
+            "todo": "The GAILC Promise: 30 days, refund without a return (proposal, A10)"
+          }
+        }
+      },
+      "block_order": [
+        "item-1",
+        "item-2",
+        "item-3"
+      ]
     },
     "sp18": {
       "type": "gailc-reviews",
@@ -611,6 +656,13 @@
             "q": "How do I get help with an order?",
             "a": "<p>Email support@gailcpet.com with your order number. A person reads every message.</p>"
           }
+        },
+        "qa-9": {
+          "type": "qa",
+          "settings": {
+            "q": "Can I stop the subscription?",
+            "a": "<p>Yes. Skip, pause or cancel from your account before the next delivery ships.</p>"
+          }
         }
       },
       "block_order": [
@@ -621,7 +673,8 @@
         "qa-5",
         "qa-6",
         "qa-7",
-        "qa-8"
+        "qa-8",
+        "qa-9"
       ]
     },
     "sp20": {

@@ -34,9 +34,9 @@ The gallery shows the real product: studio cut-outs on the GAILC plate first, th
 
 ## 02 · Headline
 
-### A probiotic in sealed single vials
+### A daily routine with nothing to measure
 
-Six vials per box. 3 mL vials for cats, 6 mL vials for dogs.
+Sealed single-use vials: 3 mL for cats, 6 mL for dogs. Open one, follow the box, done.
 
 ## 03 · Summary
 
@@ -57,6 +57,7 @@ Open tubs and scoops are hard to portion and easy to leave open on the counter. 
 
 [OFFER: Cat · 6 × 3 mL | [CONFIRM: price] | | Six single-use 3 mL vials of the cat formula (18 mL total). | ]
 [OFFER: Dog · 6 × 6 mL | [CONFIRM: price] | | Six single-use 6 mL vials of the dog formula (36 mL total). | ]
+[PLAN: Daily Vial Plan | 4 | The box you choose | A routine only works if the next box is already in the fridge. [CONFIRM: serving size, which sets the delivery rhythm] | Subscriber price on every delivery; Skip, pause, change or cancel from your account; A reminder email before each delivery ships | [CONFIRM: subscriptions app and selling plans (gate 5); account portal supports skip, pause and cancel]]
 [CTA: Add to cart]
 
 Choose the formula labelled for your pet. Check the feeding directions on the box before opening a vial.
@@ -254,7 +255,7 @@ Not intended to diagnose, treat, cure or prevent any disease. Ask your veterinar
 
 Every home and every pet is different, and some take a few days to settle into something new. If Liquid Probiotic for Pets is not right for your pet, email support@gailcpet.com with your order number. A person reads every message and will put it right. We would rather fix a problem than keep a sale.
 
-[GUARANTEE: [CONFIRM: guarantee name, number of days and refund terms (A10). The money-back heading above switches on when the days are set]]
+[GUARANTEE: [CONFIRM: guarantee terms (A10). Proposal: The GAILC Promise, 30 days, refund without a return. The money-back heading above switches on when the days are set]]
 
 [CTA: Add Liquid Probiotic for Pets]
 
@@ -262,15 +263,21 @@ Every home and every pet is different, and some take a few days to settle into s
 
 <!-- @eyebrow The offer -->
 <!-- @surface page -->
+<!-- @offer_name The Daily Vial Routine -->
 
-### Choose the formula for your pet
+### The Daily Vial Routine
 
-Six sealed vials per box, for a cat or a dog.
+Sealed vials in the size made for your pet.
 
-Pick the cat box of six 3 mL vials or the dog box of six 6 mL vials. Homes with both can order one of each. The price you see is the price you pay, with no made-up discount.
+A routine that is obvious every day: one sealed vial, no measuring, no doubt. The price you see is the price you pay, with no made-up discount.
+
+[STACK: included | Sealed single-use vials | 3 mL for cats, 6 mL for dogs.]
+[STACK: perk | The GAILC Promise | If it is not right for your pet, email us within 30 days and we refund you. No need to send it back. [CONFIRM: The GAILC Promise: 30 days, refund without a return (proposal, A10)]]
 
 [OFFER: Cat · 6 × 3 mL | [CONFIRM: price] | | Six single-use 3 mL vials of the cat formula (18 mL total). | ]
 [OFFER: Dog · 6 × 6 mL | [CONFIRM: price] | | Six single-use 6 mL vials of the dog formula (36 mL total). | ]
+
+[PLAN: Daily Vial Plan | 4 | The box you choose | A routine only works if the next box is already in the fridge. [CONFIRM: serving size, which sets the delivery rhythm] | Subscriber price on every delivery; Skip, pause, change or cancel from your account; A reminder email before each delivery ships | [CONFIRM: subscriptions app and selling plans (gate 5); account portal supports skip, pause and cancel]]
 
 Urgency: Starting a routine is easier with the box already in the fridge. Order today and it can be there the day it arrives.
 
@@ -327,6 +334,9 @@ They are real reviews from buyers on GAILC's own store listings in China, transl
 
 **Q: How do I get help with an order?**
 Email support@gailcpet.com with your order number. A person reads every message.
+
+**Q: Can I stop the subscription?**
+Yes. Skip, pause or cancel from your account before the next delivery ships.
 
 ## 20 · Highlight Customer Service Options
 

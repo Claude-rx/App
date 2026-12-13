@@ -4,18 +4,24 @@
     "main": {
       "type": "gailc-pdp",
       "settings": {
-        "headline": "Brushing that starts with a taste they like",
+        "headline": "Brushing that starts with a taste they like, not a fight",
         "cta_label": "Add to cart",
         "pack_notes": true,
         "show_details": false,
         "guarantee_days": 0,
         "gallery": "g-tp-cut-set\ng-tp-cut\ng-tp-ugc-7\ng-tp-ugc-12\ng-tp-ugc-5",
         "badge": "gailc-badge-stomach",
-        "subhead": "Chicken-flavoured pet toothpaste in a pump bottle, with a brush sized for your pet.",
+        "subhead": "Chicken-flavoured paste in a pump and a brush sized for your pet. Short sessions, calm pets, a habit that sticks.",
         "summary": "Most brushing fails in the first minute: a strange taste, a big brush and a long session. This set starts with the taste. A pea-sized pump of chicken-flavoured paste comes first, then a brush sized for your pet, in short sessions. Pick the cat, small-dog or medium-to-large-dog kit, each with 80 g of paste.",
         "benefits": "Chicken-flavoured paste, 80 g, in a pump bottle\nA brush matched to your pet: small for cats and small dogs, large for bigger dogs\nA pump doses a pea-sized amount without waste\nSeparate cat and dog formulas",
         "packs": "Cat toothpaste, 80 g, with a small brush.\nDog toothpaste, 80 g, with a small brush.\nDog toothpaste, 80 g, with a large brush.",
-        "safety": "Start with a pea-sized amount and keep the first sessions short."
+        "safety": "Start with a pea-sized amount and keep the first sessions short.",
+        "plan_name": "Paste Refill Plan",
+        "plan_every": 8,
+        "plan_ships": "Your toothpaste",
+        "plan_why": "A fresh tube arrives as the last one runs low, so the habit you built does not stall.",
+        "plan_perks": "Subscriber price on every delivery\nSkip, pause, change or cancel from your account\nA reminder email before each delivery ships",
+        "plan_todo": "subscriptions app and selling plans (gate 5); account portal supports skip, pause and cancel"
       },
       "blocks": {
         "assure-1": {
@@ -408,10 +414,10 @@
       "type": "gailc-sp-story",
       "settings": {
         "sp": "13",
-        "heading": "A pet who waits for brushing time",
+        "heading": "From a fight to a habit, one short session at a time",
         "surface": "dark",
         "eyebrow": "The outcome",
-        "lead": "Imagine reaching for the pump and your pet coming over instead of running off.",
+        "lead": "Imagine reaching for the pump and your pet coming over to see what it is, because the first thing they meet is a taste they like.",
         "body": "<p>A pump, a taste, a few calm strokes on the outer teeth and a word of praise. It takes a minute, and it is a minute you both get through without a fight. Over a few weeks it simply becomes what you do.</p>",
         "layout": "promise",
         "asset": "g-tp-ugc-7.webp",
@@ -519,11 +525,11 @@
       "type": "gailc-sp-offer",
       "settings": {
         "sp": "16",
-        "heading": "Pick the kit for your pet",
+        "heading": "The Happy Brush Starter Kit",
         "surface": "page",
         "eyebrow": "The offer",
-        "lead": "Three kits, one chicken-flavoured paste, a brush that fits.",
-        "body": "<p>Choose the cat kit, the small-dog kit or the medium- and large-dog kit. Each has 80 g of paste in a pump bottle, enough for many weeks of short sessions. The price you see is the price you pay, with no made-up discount.</p>",
+        "lead": "The paste, the right-size brush, and a start that keeps the first sessions short and easy.",
+        "body": "<p>Short, calm sessions that start with a taste your pet likes, so brushing becomes a habit instead of a fight. The price you see is the price you pay, with no made-up discount.</p>",
         "packs": "Cat toothpaste, 80 g, with a small brush.\nDog toothpaste, 80 g, with a small brush.\nDog toothpaste, 80 g, with a large brush.",
         "urgency": "Habits start small. Order today and your first two-minute session can happen the day the kit arrives.",
         "urgency_todo": "US delivery time and daily dispatch cut-off",
@@ -531,8 +537,56 @@
         "cta_label": "Choose your kit",
         "scarcity": "We do not run countdown timers or fake low-stock warnings. If an option is out of stock, this page says so and the button switches off. When stock is tracked and running low, the real number shows here, and nothing else.",
         "scarcity_todo": "batch size or restock lead time, if supply is limited in practice",
-        "show_stock": true
-      }
+        "show_stock": true,
+        "offer_name": "The Happy Brush Starter Kit",
+        "plan_name": "Paste Refill Plan",
+        "plan_every": 8,
+        "plan_ships": "Your toothpaste",
+        "plan_why": "A fresh tube arrives as the last one runs low, so the habit you built does not stall.",
+        "plan_perks": "Subscriber price on every delivery\nSkip, pause, change or cancel from your account\nA reminder email before each delivery ships",
+        "plan_todo": "subscriptions app and selling plans (gate 5); account portal supports skip, pause and cancel"
+      },
+      "blocks": {
+        "item-1": {
+          "type": "item",
+          "settings": {
+            "kind": "included",
+            "title": "Toothpaste, 80 g",
+            "text": "Chicken flavour, in a pump that doses a pea-sized amount."
+          }
+        },
+        "item-2": {
+          "type": "item",
+          "settings": {
+            "kind": "included",
+            "title": "A brush sized for your pet",
+            "text": "Small for cats and small dogs, large for bigger dogs."
+          }
+        },
+        "item-3": {
+          "type": "item",
+          "settings": {
+            "kind": "bonus",
+            "title": "A finger cot in the paste-only pack",
+            "text": "The supplier packs one with every 80 g paste, for the first sessions before the brush."
+          }
+        },
+        "item-4": {
+          "type": "item",
+          "settings": {
+            "kind": "perk",
+            "title": "The GAILC Promise",
+            "text": "If it is not right for your pet, email us within 30 days and we refund you. No need to send it back.",
+            "todo": "The GAILC Promise: 30 days, refund without a return (proposal, A10)"
+          }
+        }
+      },
+      "block_order": [
+        "item-1",
+        "item-2",
+        "item-3",
+        "item-4"
+      ]
     },
     "sp18": {
       "type": "gailc-reviews",
@@ -676,6 +730,20 @@
             "q": "How do I get help with an order?",
             "a": "<p>Email support@gailcpet.com with your order number. A person reads every message.</p>"
           }
+        },
+        "qa-9": {
+          "type": "qa",
+          "settings": {
+            "q": "My pet clamps shut. Is this a waste of money?",
+            "a": "<p>Start with the paste alone on a finger: just the taste, no brush. Keep it under a minute. The GAILC Promise covers you if it does not suit your pet.</p>"
+          }
+        },
+        "qa-10": {
+          "type": "qa",
+          "settings": {
+            "q": "Can I stop the subscription?",
+            "a": "<p>Yes. Skip, pause or cancel from your account before the next delivery ships.</p>"
+          }
         }
       },
       "block_order": [
@@ -686,7 +754,9 @@
         "qa-5",
         "qa-6",
         "qa-7",
-        "qa-8"
+        "qa-8",
+        "qa-9",
+        "qa-10"
       ]
     },
     "sp20": {

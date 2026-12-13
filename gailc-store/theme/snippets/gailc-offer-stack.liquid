@@ -1,0 +1,50 @@
+{%- comment -%}
+  The offer, as a stack of what is really in the box (sales page 16). Items come from section blocks of type "item":
+  kind = included | bonus | perk. No dollar values: nothing here is priced except by Shopify.
+  {% render 'gailc-offer-stack', name: s.offer_name, heading: s.heading, blocks: section.blocks %}
+  When the section heading already is the offer name, the card says "Everything included" instead of repeating it.
+{%- endcomment -%}
+{%- liquid
+  assign n_items = 0
+  for b in blocks
+    if b.type == 'item'
+      assign n_items = n_items | plus: 1
+    endif
+  endfor
+-%}
+{%- if n_items > 0 -%}
+  <div class="g-ostack">
+    <div class="g-ostack__head">
+      <img class="g-ostack__mark" src="{{ 'gailc-symbol-white.svg' | asset_url }}" alt="" width="44" height="21" loading="lazy">
+      <div>
+        <p class="g-ostack__eyebrow">What you get</p>
+        {%- liquid
+          assign title = name
+          if title == blank or title == heading
+            assign title = 'Everything included'
+          endif
+        -%}
+        <p class="g-ostack__name">{{ title | escape }}</p>
+      </div>
+    </div>
+    <ul class="g-ostack__list" role="list">
+      {%- for b in blocks -%}
+        {%- if b.type != 'item' -%}{%- continue -%}{%- endif -%}
+        {%- case b.settings.kind -%}
+          {%- when 'bonus' -%}{%- assign ic = 'sparkles' -%}{%- assign tag = 'Also in the box' -%}
+          {%- when 'perk' -%}{%- assign ic = 'shield-check' -%}{%- assign tag = 'Our promise' -%}
+          {%- else -%}{%- assign ic = 'check-circle' -%}{%- assign tag = 'Included' -%}
+        {%- endcase -%}
+        <li class="g-ostack__item g-ostack__item--{{ b.settings.kind | default: 'included' }}" {{ b.shopify_attributes }}>
+          <span class="g-ostack__icon">{% render 'gailc-icon', name: ic %}</span>
+          <span class="g-ostack__copy">
+            <span class="g-ostack__tag">{{ tag }}</span>
+            <span class="g-ostack__title">{{ b.settings.title | escape }}</span>
+            {%- if b.settings.text != blank -%}<span class="g-ostack__text">{{ b.settings.text | escape }}</span>{%- endif -%}
+            {%- if b.settings.todo != blank -%} {% render 'gailc-todo', text: b.settings.todo %}{%- endif -%}
+          </span>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+{%- endif -%}

@@ -34,9 +34,9 @@ The gallery shows the real product: studio cut-outs on the GAILC plate first, th
 
 ## 02 · Headline
 
-### Brushing that starts with a taste they like
+### Brushing that starts with a taste they like, not a fight
 
-Chicken-flavoured pet toothpaste in a pump bottle, with a brush sized for your pet.
+Chicken-flavoured paste in a pump and a brush sized for your pet. Short sessions, calm pets, a habit that sticks.
 
 ## 03 · Summary
 
@@ -58,6 +58,7 @@ Most brushing fails in the first minute: a strange taste, a big brush and a long
 [OFFER: Cat kit | [CONFIRM: price] | | Cat toothpaste, 80 g, with a small brush. | ]
 [OFFER: Small-dog kit | [CONFIRM: price] | | Dog toothpaste, 80 g, with a small brush. | ]
 [OFFER: Medium- and large-dog kit | [CONFIRM: price] | | Dog toothpaste, 80 g, with a large brush. | ]
+[PLAN: Paste Refill Plan | 8 | Your toothpaste | A fresh tube arrives as the last one runs low, so the habit you built does not stall. | Subscriber price on every delivery; Skip, pause, change or cancel from your account; A reminder email before each delivery ships | [CONFIRM: subscriptions app and selling plans (gate 5); account portal supports skip, pause and cancel]]
 [CTA: Add to cart]
 
 Start with a pea-sized amount and keep the first sessions short. [CONFIRM: kit contents for the US listing]
@@ -211,9 +212,9 @@ We only show what is on file. Where proof is still missing, we say nothing rathe
 <!-- @ratio 4 / 5 -->
 <!-- @media left -->
 
-### A pet who waits for brushing time
+### From a fight to a habit, one short session at a time
 
-Imagine reaching for the pump and your pet coming over instead of running off.
+Imagine reaching for the pump and your pet coming over to see what it is, because the first thing they meet is a taste they like.
 
 A pump, a taste, a few calm strokes on the outer teeth and a word of praise. It takes a minute, and it is a minute you both get through without a fight. Over a few weeks it simply becomes what you do.
 
@@ -253,7 +254,7 @@ Not intended to diagnose, treat, cure or prevent any disease. Ask your veterinar
 
 Every home and every pet is different, and some take a few days to settle into something new. If Pet Toothpaste & Brush Set is not right for your pet, email support@gailcpet.com with your order number. A person reads every message and will put it right. We would rather fix a problem than keep a sale.
 
-[GUARANTEE: [CONFIRM: guarantee name, number of days and refund terms (A10). The money-back heading above switches on when the days are set]]
+[GUARANTEE: [CONFIRM: guarantee terms (A10). Proposal: The GAILC Promise, 30 days, refund without a return. The money-back heading above switches on when the days are set]]
 
 [CTA: Add Pet Toothpaste & Brush Set]
 
@@ -261,16 +262,24 @@ Every home and every pet is different, and some take a few days to settle into s
 
 <!-- @eyebrow The offer -->
 <!-- @surface page -->
+<!-- @offer_name The Happy Brush Starter Kit -->
 
-### Pick the kit for your pet
+### The Happy Brush Starter Kit
 
-Three kits, one chicken-flavoured paste, a brush that fits.
+The paste, the right-size brush, and a start that keeps the first sessions short and easy.
 
-Choose the cat kit, the small-dog kit or the medium- and large-dog kit. Each has 80 g of paste in a pump bottle, enough for many weeks of short sessions. The price you see is the price you pay, with no made-up discount.
+Short, calm sessions that start with a taste your pet likes, so brushing becomes a habit instead of a fight. The price you see is the price you pay, with no made-up discount.
+
+[STACK: included | Toothpaste, 80 g | Chicken flavour, in a pump that doses a pea-sized amount.]
+[STACK: included | A brush sized for your pet | Small for cats and small dogs, large for bigger dogs.]
+[STACK: bonus | A finger cot in the paste-only pack | The supplier packs one with every 80 g paste, for the first sessions before the brush.]
+[STACK: perk | The GAILC Promise | If it is not right for your pet, email us within 30 days and we refund you. No need to send it back. [CONFIRM: The GAILC Promise: 30 days, refund without a return (proposal, A10)]]
 
 [OFFER: Cat kit | [CONFIRM: price] | | Cat toothpaste, 80 g, with a small brush. | ]
 [OFFER: Small-dog kit | [CONFIRM: price] | | Dog toothpaste, 80 g, with a small brush. | ]
 [OFFER: Medium- and large-dog kit | [CONFIRM: price] | | Dog toothpaste, 80 g, with a large brush. | ]
+
+[PLAN: Paste Refill Plan | 8 | Your toothpaste | A fresh tube arrives as the last one runs low, so the habit you built does not stall. | Subscriber price on every delivery; Skip, pause, change or cancel from your account; A reminder email before each delivery ships | [CONFIRM: subscriptions app and selling plans (gate 5); account portal supports skip, pause and cancel]]
 
 Urgency: Habits start small. Order today and your first two-minute session can happen the day the kit arrives.
 
@@ -329,6 +338,12 @@ They are real reviews from buyers on GAILC's own store listings in China, transl
 
 **Q: How do I get help with an order?**
 Email support@gailcpet.com with your order number. A person reads every message.
+
+**Q: My pet clamps shut. Is this a waste of money?**
+Start with the paste alone on a finger: just the taste, no brush. Keep it under a minute. The GAILC Promise covers you if it does not suit your pet.
+
+**Q: Can I stop the subscription?**
+Yes. Skip, pause or cancel from your account before the next delivery ships.
 
 ## 20 · Highlight Customer Service Options
 

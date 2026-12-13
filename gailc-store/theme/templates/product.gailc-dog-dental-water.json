@@ -4,18 +4,24 @@
     "main": {
       "type": "gailc-pdp",
       "settings": {
-        "headline": "Daily mouth care for dogs, poured into the water bowl",
+        "headline": "Mouth care your dog never has to fight",
         "cta_label": "Add to cart",
         "pack_notes": true,
         "show_details": false,
         "guarantee_days": 0,
         "gallery": "g-ddw-cut\ng-ddw-cut-duo\ng-ddw-ugc-5\ng-ddw-ugc-3\ng-ddw-ugc-6",
         "badge": "gailc-badge-stomach",
-        "subhead": "A probiotic water additive for dogs who will not sit still for a toothbrush.",
+        "subhead": "A few pumps in the water bowl. No brush, no wrestle, no second person. A routine that finally happens.",
         "summary": "Dog Dental Water is a water additive made for dogs only. Add 3 to 6 pumps to every 100 mL of fresh drinking water, and your dog's mouth-care routine happens while they drink. No toothbrush and no wrestling. The label lists four named cultures, three enzymes, vitamin B2, prebiotics and purified water.",
         "benefits": "Made for dogs only, in 102 mL and 305 mL bottles\nDosing pump included: 3 to 6 pumps per 100 mL of water\nFour named cultures and three enzymes, listed on the label\nShelf life of 18 months, printed on the label",
         "packs": "One 102 mL bottle of the dog formula with a dosing pump.\nOne 305 mL bottle of the dog formula with a dosing pump.",
-        "safety": "For dogs only. Dilute as shown on the label and keep a bowl of plain fresh water available."
+        "safety": "For dogs only. Dilute as shown on the label and keep a bowl of plain fresh water available.",
+        "plan_name": "Fresh Bowl Plan",
+        "plan_every": 8,
+        "plan_ships": "The bottle size you choose",
+        "plan_why": "A new supply lands before the last bottle runs out, so the routine never breaks.",
+        "plan_perks": "Subscriber price on every delivery\nSkip, pause, change or cancel from your account\nA reminder email before each delivery ships",
+        "plan_todo": "subscriptions app and selling plans (gate 5); account portal supports skip, pause and cancel"
       },
       "blocks": {
         "assure-1": {
@@ -428,10 +434,10 @@
       "type": "gailc-sp-story",
       "settings": {
         "sp": "13",
-        "heading": "Mouth care that actually happens",
+        "heading": "The guilt goes. The routine stays.",
         "surface": "dark",
         "eyebrow": "The outcome",
-        "lead": "Picture the routine at its simplest. You fill the bowl, press the pump a few times, and walk away.",
+        "lead": "Picture it: you fill the bowl, press the pump and walk away. Your dog drinks. That is the whole routine.",
         "body": "<p>No brush to find, no dog to catch, no guilt about another skipped week. The job is done at the bowl, every day, by the dog. What you get back is the easy part of having a dog: the close moments, without the daily battle before them.</p>",
         "layout": "promise",
         "asset": "g-ddw-ugc-5.webp",
@@ -543,11 +549,11 @@
       "type": "gailc-sp-offer",
       "settings": {
         "sp": "16",
-        "heading": "Pick your bottle",
+        "heading": "The No-Fight Fresh Bowl Kit",
         "surface": "page",
         "eyebrow": "The offer",
-        "lead": "Two sizes, one formula, one mixing ratio.",
-        "body": "<p>The 102 mL bottle is the simple way to find out whether your dog takes to it. The 305 mL bottle is the one for daily use, a big drinker, or a home with more than one dog. Both come with the dosing pump, so there is nothing else to buy. The price you see is the price you pay, with no made-up discount.</p>",
+        "lead": "Everything you need to make mouth care part of the water bowl, starting with the first refill.",
+        "body": "<p>Mouth care that happens every day, at the water bowl, without a wrestle, and without the guilt. The price you see is the price you pay, with no made-up discount.</p>",
         "packs": "The try-it size, with a dosing pump.\nThe daily-use size, with a dosing pump.",
         "urgency": "A routine only works once it starts. Order today and the first bowl can be down the day your bottle arrives.",
         "urgency_todo": "US delivery time and daily dispatch cut-off; mL per pump, to state how many bowls each bottle makes",
@@ -555,8 +561,56 @@
         "cta_label": "Choose your bottle",
         "scarcity": "We do not run countdown timers or fake low-stock warnings. If a size is out of stock, this page says so and the button switches off. When stock is tracked and running low, the real number shows here.",
         "scarcity_todo": "batch size or restock lead time, if supply is limited in practice",
-        "show_stock": true
-      }
+        "show_stock": true,
+        "offer_name": "The No-Fight Fresh Bowl Kit",
+        "plan_name": "Fresh Bowl Plan",
+        "plan_every": 8,
+        "plan_ships": "The bottle size you choose",
+        "plan_why": "A new supply lands before the last bottle runs out, so the routine never breaks.",
+        "plan_perks": "Subscriber price on every delivery\nSkip, pause, change or cancel from your account\nA reminder email before each delivery ships",
+        "plan_todo": "subscriptions app and selling plans (gate 5); account portal supports skip, pause and cancel"
+      },
+      "blocks": {
+        "item-1": {
+          "type": "item",
+          "settings": {
+            "kind": "included",
+            "title": "Dog Dental Water",
+            "text": "A dog formula with a dosing pump, for the water bowl."
+          }
+        },
+        "item-2": {
+          "type": "item",
+          "settings": {
+            "kind": "included",
+            "title": "A start-slow plan",
+            "text": "Begin at the low end of the label's dose while your dog gets used to the taste, then raise it."
+          }
+        },
+        "item-3": {
+          "type": "item",
+          "settings": {
+            "kind": "perk",
+            "title": "The GAILC Promise",
+            "text": "If it is not right for your pet, email us within 30 days and we refund you. No need to send it back.",
+            "todo": "The GAILC Promise: 30 days, refund without a return (proposal, A10)"
+          }
+        },
+        "item-4": {
+          "type": "item",
+          "settings": {
+            "kind": "perk",
+            "title": "A person answers your email",
+            "text": "Questions about your dog go to support@gailcpet.com, and a person replies."
+          }
+        }
+      },
+      "block_order": [
+        "item-1",
+        "item-2",
+        "item-3",
+        "item-4"
+      ]
     },
     "sp18": {
       "type": "gailc-reviews",
@@ -729,6 +783,27 @@
             "q": "How do I get help with an order?",
             "a": "<p>Email support@gailcpet.com with your order number. A person reads every message.</p>"
           }
+        },
+        "qa-11": {
+          "type": "qa",
+          "settings": {
+            "q": "Why not just buy a cheaper bottle at the pet store?",
+            "a": "<p>You can. GAILC is for people who want a dog-only formula, a clear pump measure and a person to email. If it is not right for your dog, The GAILC Promise covers you.</p>"
+          }
+        },
+        "qa-12": {
+          "type": "qa",
+          "settings": {
+            "q": "What if my dog will not drink from the bowl?",
+            "a": "<p>Start at the low end of the dose and keep a bowl of plain water beside it. If it still does not suit your dog, email us.</p>"
+          }
+        },
+        "qa-13": {
+          "type": "qa",
+          "settings": {
+            "q": "Can I stop the subscription?",
+            "a": "<p>Yes. Skip, pause or cancel from your account before the next delivery ships.</p>"
+          }
         }
       },
       "block_order": [
@@ -741,7 +816,10 @@
         "qa-7",
         "qa-8",
         "qa-9",
-        "qa-10"
+        "qa-10",
+        "qa-11",
+        "qa-12",
+        "qa-13"
       ]
     },
     "sp20": {

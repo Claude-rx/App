@@ -33,9 +33,9 @@ The gallery shows the real product: studio cut-outs on the GAILC plate first, th
 
 ## 02 · Headline
 
-### A familiar litter tray that folds flat
+### Your cat's corner, set up anywhere in a minute
 
-Opens into a freestanding tray, folds away between uses. Two sizes, 15 cm sides.
+A litter tray that opens into a freestanding box and folds flat again, with a scoop included.
 
 ## 03 · Summary
 
@@ -246,7 +246,7 @@ One buyer noticed a plastic smell from a new tray. [CONFIRM: supplier advice on 
 
 Every home and every pet is different, and some take a few days to settle into something new. If Folding Litter Box is not right for your cat, email support@gailcpet.com with your order number. A person reads every message and will put it right. We would rather fix a problem than keep a sale.
 
-[GUARANTEE: [CONFIRM: guarantee name, number of days and refund terms (A10). The money-back heading above switches on when the days are set]]
+[GUARANTEE: [CONFIRM: guarantee terms (A10). Proposal: The GAILC Promise, 30 days, refund without a return. The money-back heading above switches on when the days are set]]
 
 [CTA: Add Folding Litter Box]
 
@@ -254,12 +254,17 @@ Every home and every pet is different, and some take a few days to settle into s
 
 <!-- @eyebrow The offer -->
 <!-- @surface page -->
+<!-- @offer_name The Anywhere Litter Corner -->
 
-### Choose your size
+### The Anywhere Litter Corner
 
-Small for most cats and trips, large for more room.
+The folding tray in your size, with the scoop.
 
-Measure your cat and the spot first. One buyer said the small was just right for a 5 kg cat; another with a larger cat wanted more length. The price you see is the price you pay, with no made-up discount.
+Arriving anywhere and setting up your cat's corner in a minute. The price you see is the price you pay, with no made-up discount.
+
+[STACK: included | Folding litter box | 40 × 40 cm or 45 × 45 cm, 15 cm sides.]
+[STACK: bonus | A litter scoop | Included in the box.]
+[STACK: perk | The GAILC Promise | If it is not right for your pet, email us within 30 days and we refund you. No need to send it back. [CONFIRM: The GAILC Promise: 30 days, refund without a return (proposal, A10)]]
 
 [OFFER: Small · 40 × 40 cm | [CONFIRM: price] | | Small tray, 40 × 40 cm open with 15 cm sides (about 15¾ × 15¾ × 6 in). | ]
 [OFFER: Large · 45 × 45 cm | [CONFIRM: price] | | Large tray, 45 × 45 cm open with 15 cm sides (about 17¾ × 17¾ × 6 in). | ]

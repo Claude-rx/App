@@ -4,17 +4,23 @@
     "main": {
       "type": "gailc-pdp",
       "settings": {
-        "headline": "One spot for your dog, not the whole floor",
+        "headline": "Come home and say hello before you check the floor",
         "cta_label": "Add to cart",
         "pack_notes": true,
         "show_details": false,
         "guarantee_days": 0,
         "gallery": "g-pad-cut\ng-pad-cut-stack\ng-pad-ugc",
-        "subhead": "Absorbent indoor potty pads that lie flat and lift away.",
+        "subhead": "Extra-thick pads that lie flat and give your dog one consistent spot to learn.",
         "summary": "A puppy, a small dog or an older dog without a set spot will choose its own, and the floor pays for it. Dog Pee Pads give your dog one consistent place. Lay a pad flat where your dog can reach it, guide them to it, reward them, and lift the used pad away. Start with the five-pad trial pack.",
         "benefits": "An absorbent top over a backing that lies flat\nA defined spot your dog can learn\nLift the used pad away and lay a fresh one\nA five-pad trial pack to start",
         "packs": "Five medium pads. Labelled size 45 × 60 cm (about 18 × 24 in). US measurements pending.\nGAILC lists 40 medium pads or 20 large pads. [CONFIRM: US pack size]",
-        "safety": "Lay the pad flat in a consistent spot. Reward your dog promptly after they use it."
+        "safety": "Lay the pad flat in a consistent spot. Reward your dog promptly after they use it.",
+        "plan_name": "Pad Drop",
+        "plan_every": 4,
+        "plan_ships": "Your pads",
+        "plan_why": "Running out is how accidents restart. Pads arrive every four weeks.",
+        "plan_perks": "Subscriber price on every delivery\nSkip, pause, change or cancel from your account\nA reminder email before each delivery ships",
+        "plan_todo": "subscriptions app and selling plans (gate 5); account portal supports skip, pause and cancel"
       },
       "blocks": {
         "assure-1": {
@@ -514,11 +520,11 @@
       "type": "gailc-sp-offer",
       "settings": {
         "sp": "16",
-        "heading": "Start with the trial pack",
+        "heading": "The New Puppy Floor-Saver Kit",
         "surface": "page",
         "eyebrow": "The offer",
-        "lead": "Five pads to see how your dog takes to them.",
-        "body": "<p>The trial pack is the low-commitment way to begin. When the routine sticks, the standard pack keeps you stocked. The price you see is the price you pay, with no made-up discount.</p>",
+        "lead": "A full pack of extra-thick pads, and a 5-pad trial pack if you want to test the spot first.",
+        "body": "<p>Coming home and greeting your dog first, because the floor is not a worry any more. The price you see is the price you pay, with no made-up discount.</p>",
         "packs": "Five medium pads. Labelled size 45 × 60 cm (about 18 × 24 in). US measurements pending.\nGAILC lists 40 medium pads or 20 large pads. [CONFIRM: US pack size]",
         "urgency": "Training works best from day one. Order today and the first pad can be down the day it arrives.",
         "urgency_todo": "US delivery time and daily dispatch cut-off",
@@ -526,8 +532,47 @@
         "cta_label": "Choose your pack",
         "scarcity": "We do not run countdown timers or fake low-stock warnings. If an option is out of stock, this page says so and the button switches off. When stock is tracked and running low, the real number shows here, and nothing else.",
         "scarcity_todo": "batch size or restock lead time, if supply is limited in practice",
-        "show_stock": true
-      }
+        "show_stock": true,
+        "offer_name": "The New Puppy Floor-Saver Kit",
+        "plan_name": "Pad Drop",
+        "plan_every": 4,
+        "plan_ships": "Your pads",
+        "plan_why": "Running out is how accidents restart. Pads arrive every four weeks.",
+        "plan_perks": "Subscriber price on every delivery\nSkip, pause, change or cancel from your account\nA reminder email before each delivery ships",
+        "plan_todo": "subscriptions app and selling plans (gate 5); account portal supports skip, pause and cancel"
+      },
+      "blocks": {
+        "item-1": {
+          "type": "item",
+          "settings": {
+            "kind": "included",
+            "title": "40 extra-thick pads, size M",
+            "text": "An absorbent top over a backing that lies flat."
+          }
+        },
+        "item-2": {
+          "type": "item",
+          "settings": {
+            "kind": "included",
+            "title": "A three-step training routine",
+            "text": "Lay it flat, guide your dog to it, reward straight away."
+          }
+        },
+        "item-3": {
+          "type": "item",
+          "settings": {
+            "kind": "perk",
+            "title": "The GAILC Promise",
+            "text": "If it is not right for your pet, email us within 30 days and we refund you. No need to send it back.",
+            "todo": "The GAILC Promise: 30 days, refund without a return (proposal, A10)"
+          }
+        }
+      },
+      "block_order": [
+        "item-1",
+        "item-2",
+        "item-3"
+      ]
     },
     "sp18": {
       "type": "gailc-reviews",
@@ -630,6 +675,20 @@
             "q": "How do I get help with an order?",
             "a": "<p>Email support@gailcpet.com with your order number. A person reads every message.</p>"
           }
+        },
+        "qa-9": {
+          "type": "qa",
+          "settings": {
+            "q": "Can I change the delivery rhythm as my dog learns?",
+            "a": "<p>Yes. Change, skip or pause from your account.</p>"
+          }
+        },
+        "qa-10": {
+          "type": "qa",
+          "settings": {
+            "q": "Can I stop the subscription?",
+            "a": "<p>Yes. Cancel from your account before the next delivery ships.</p>"
+          }
         }
       },
       "block_order": [
@@ -640,7 +699,9 @@
         "qa-5",
         "qa-6",
         "qa-7",
-        "qa-8"
+        "qa-8",
+        "qa-9",
+        "qa-10"
       ]
     },
     "sp20": {

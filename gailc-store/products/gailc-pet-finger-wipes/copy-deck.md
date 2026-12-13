@@ -34,9 +34,9 @@ The gallery shows the real product: studio cut-outs on the GAILC plate first, th
 
 ## 02 · Headline
 
-### For the small spots a flat wipe cannot reach
+### The small spots, finally cared for
 
-A wipe that slips over your finger. 40 wipes in 20 sealed packets.
+A wipe that slips over one finger, for around the eyes, the ear flaps, paw pads and teeth.
 
 ## 03 · Summary
 
@@ -56,6 +56,7 @@ Some areas are too small for a flat wipe: around the eyes, the ear flap, between
 ## 05 · Call to Action with Offer
 
 [OFFER: Box · 20 packets (40 wipes) | [CONFIRM: price] | | One box of 20 sealed packets, with two finger wipes per packet (40 wipes total). | ]
+[PLAN: Little Spots Plan | 6 | A box of 40 finger wipes | A fresh box lands before the last packet, so the small spots never wait. [CONFIRM: supplier cost, which sets the price] | Subscriber price on every delivery; Skip, pause, change or cancel from your account; A reminder email before each delivery ships | [CONFIRM: subscriptions app and selling plans (gate 5); account portal supports skip, pause and cancel]]
 [CTA: Add to cart]
 
 Use a fresh wipe for each area. Avoid the eye itself, the ear canal and broken skin.
@@ -65,9 +66,8 @@ Use a fresh wipe for each area. Avoid the eye itself, the ear canal and broken s
 <!-- @eyebrow The problem -->
 <!-- @surface page -->
 <!-- @layout points -->
-<!-- @asset g-fw-life-1.webp -->
-<!-- @alt A small white dog on a doormat after a walk, with dusty paws (Dramatization) -->
-<!-- @dramatization yes -->
+<!-- @asset g-fw-cut.webp -->
+<!-- @alt The GAILC finger-wipe box and a sealed packet -->
 <!-- @ratio 4 / 5 -->
 <!-- @media right -->
 
@@ -203,9 +203,8 @@ We only show what is on file. Where proof is still missing, we say nothing rathe
 <!-- @eyebrow The outcome -->
 <!-- @surface dark -->
 <!-- @layout promise -->
-<!-- @asset g-fw-life-2.webp -->
-<!-- @alt A calm tabby cat resting on its owner's lap (Dramatization) -->
-<!-- @dramatization yes -->
+<!-- @asset g-fw-cut.webp -->
+<!-- @alt The GAILC finger-wipe box -->
 <!-- @ratio 4 / 5 -->
 <!-- @media left -->
 
@@ -247,7 +246,7 @@ Store the packets in a cool, dry place away from heat and direct sunlight. GAILC
 
 Every home and every pet is different, and some take a few days to settle into something new. If Pet Finger Wipes is not right for your pet, email support@gailcpet.com with your order number. A person reads every message and will put it right. We would rather fix a problem than keep a sale.
 
-[GUARANTEE: [CONFIRM: guarantee name, number of days and refund terms (A10). The money-back heading above switches on when the days are set]]
+[GUARANTEE: [CONFIRM: guarantee terms (A10). Proposal: The GAILC Promise, 30 days, refund without a return. The money-back heading above switches on when the days are set]]
 
 [CTA: Add Pet Finger Wipes]
 
@@ -255,14 +254,20 @@ Every home and every pet is different, and some take a few days to settle into s
 
 <!-- @eyebrow The offer -->
 <!-- @surface page -->
+<!-- @offer_name The Little Spots Care Box -->
 
-### A box for the drawer
+### The Little Spots Care Box
 
-40 wipes in 20 sealed packets.
+40 finger wipes in 20 sealed packets.
 
-Keep the box with the brush and the lead, and slip a packet into your bag for days out. The price you see is the price you pay, with no made-up discount.
+The small spots get the same care as the big ones, in seconds. The price you see is the price you pay, with no made-up discount.
+
+[STACK: included | 40 finger wipes | Two per sealed packet, so each one is fresh.]
+[STACK: perk | The GAILC Promise | If it is not right for your pet, email us within 30 days and we refund you. No need to send it back. [CONFIRM: The GAILC Promise: 30 days, refund without a return (proposal, A10)]]
 
 [OFFER: Box · 20 packets (40 wipes) | [CONFIRM: price] | | One box of 20 sealed packets, with two finger wipes per packet (40 wipes total). | ]
+
+[PLAN: Little Spots Plan | 6 | A box of 40 finger wipes | A fresh box lands before the last packet, so the small spots never wait. [CONFIRM: supplier cost, which sets the price] | Subscriber price on every delivery; Skip, pause, change or cancel from your account; A reminder email before each delivery ships | [CONFIRM: subscriptions app and selling plans (gate 5); account portal supports skip, pause and cancel]]
 
 Urgency: The small spots will not do themselves. Order today and the box can be in the drawer the day it arrives.
 

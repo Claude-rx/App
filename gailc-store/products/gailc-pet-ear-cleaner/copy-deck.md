@@ -34,9 +34,9 @@ The gallery shows the real product: studio cut-outs on the GAILC plate first, th
 
 ## 02 · Headline
 
-### Ear care, one sealed vial at a time
+### Ear care in one minute, ending with a shake
 
-Individually portioned ear-care applicators. Ten 3 mL vials for cats, ten 5 mL vials for dogs.
+One sealed vial per session. A few drops, a short massage, a shake and a wipe. No messy bottle.
 
 ## 03 · Summary
 
@@ -57,6 +57,7 @@ Ear care often gets put off because the bottle is messy and the routine feels li
 
 [OFFER: Cat pack · 10 × 3 mL | [CONFIRM: price] | | Ten 3 mL ear-care vials for cats. | ]
 [OFFER: Dog pack · 10 × 5 mL | [CONFIRM: price] | | Ten 5 mL ear-care vials for dogs. | ]
+[PLAN: Ear Care Plan | 12 | The pack you choose | Regular ear care only happens if there is always a sealed vial in the drawer. | Subscriber price on every delivery; Skip, pause, change or cancel from your account; A reminder email before each delivery ships | [CONFIRM: subscriptions app and selling plans (gate 5); account portal supports skip, pause and cancel]]
 [CTA: Add to cart]
 
 Choose the pack for your pet. The vial size is its capacity, not a single dose: follow the drops on the pack.
@@ -211,9 +212,9 @@ We only show what is on file. Where proof is still missing, we say nothing rathe
 <!-- @ratio 4 / 5 -->
 <!-- @media left -->
 
-### Clean outer ears, without the struggle
+### Ear care that is over before anyone minds
 
-Imagine ear care that takes a minute and ends with a shake.
+Picture it: snap a vial, a few drops, a 20-second massage, and your pet does the rest with one good shake.
 
 You open one vial, apply the drops, massage, and your pet shakes it out. A wipe of the outer ear and it is over. No bottle to put away, no drops on the floor, and a pet that does not run when they see the box.
 
@@ -253,7 +254,7 @@ Not intended to diagnose, treat, cure or prevent any disease. Ask your veterinar
 
 Every home and every pet is different, and some take a few days to settle into something new. If Pet Ear Cleaner is not right for your pet, email support@gailcpet.com with your order number. A person reads every message and will put it right. We would rather fix a problem than keep a sale.
 
-[GUARANTEE: [CONFIRM: guarantee name, number of days and refund terms (A10). The money-back heading above switches on when the days are set]]
+[GUARANTEE: [CONFIRM: guarantee terms (A10). Proposal: The GAILC Promise, 30 days, refund without a return. The money-back heading above switches on when the days are set]]
 
 [CTA: Add Pet Ear Cleaner]
 
@@ -261,15 +262,22 @@ Every home and every pet is different, and some take a few days to settle into s
 
 <!-- @eyebrow The offer -->
 <!-- @surface page -->
+<!-- @offer_name The One-Minute Ear Routine -->
 
-### Choose your pack
+### The One-Minute Ear Routine
 
-Ten sealed vials, sized for a cat or a dog.
+Sealed single-use vials for the pet you have, so every session starts clean.
 
-Pick the cat pack of ten 3 mL vials or the dog pack of ten 5 mL vials. Each session uses drops from one fresh vial. The price you see is the price you pay, with no made-up discount.
+Ear care that takes a minute and ends with a shake: one sealed vial, a short massage, done. The price you see is the price you pay, with no made-up discount.
+
+[STACK: included | Sealed single-use vials | 3 mL vials for cats, 5 mL vials for dogs. Open one, use it, done.]
+[STACK: included | A four-step routine | Drops, massage, shake, wipe, printed so anyone in the house can do it.]
+[STACK: perk | The GAILC Promise | If it is not right for your pet, email us within 30 days and we refund you. No need to send it back. [CONFIRM: The GAILC Promise: 30 days, refund without a return (proposal, A10)]]
 
 [OFFER: Cat pack · 10 × 3 mL | [CONFIRM: price] | | Ten 3 mL ear-care vials for cats. | ]
 [OFFER: Dog pack · 10 × 5 mL | [CONFIRM: price] | | Ten 5 mL ear-care vials for dogs. | ]
+
+[PLAN: Ear Care Plan | 12 | The pack you choose | Regular ear care only happens if there is always a sealed vial in the drawer. | Subscriber price on every delivery; Skip, pause, change or cancel from your account; A reminder email before each delivery ships | [CONFIRM: subscriptions app and selling plans (gate 5); account portal supports skip, pause and cancel]]
 
 Urgency: The next session is easier if the box is already in the drawer. Order today and it can be there the day it arrives.
 
@@ -331,6 +339,15 @@ They are real reviews from buyers on GAILC's own store listings in China, transl
 
 **Q: How do I get help with an order?**
 Email support@gailcpet.com with your order number. A person reads every message.
+
+**Q: My pet hates having its ears touched. Will this work?**
+Keep the first sessions short: a few drops and a gentle massage, then let your pet shake. If it is not right for your pet, The GAILC Promise covers you.
+
+**Q: My pet's ear looks sore. Should I use it?**
+No. Ask your veterinarian first.
+
+**Q: Can I stop the subscription?**
+Yes. Skip, pause or cancel from your account before the next delivery ships.
 
 ## 20 · Highlight Customer Service Options
 

@@ -34,9 +34,9 @@ The gallery shows the real product: studio cut-outs on the GAILC plate first, th
 
 ## 02 · Headline
 
-### A wipe-down that stays on your hand
+### From the front door to the sofa, no bathroom detour
 
-Glove-shaped grooming wipes in a pocket pack. Ten per pack, for quick cleanups between baths.
+A glove-shaped wipe that stays on your hand. Wipe the coat, toss it, done.
 
 ## 03 · Summary
 
@@ -56,6 +56,7 @@ After a walk or a roll in the garden, a full wash is too much and a flat wipe sl
 ## 05 · Call to Action with Offer
 
 [OFFER: Pocket pack · 10 glove wipes | [CONFIRM: price] | | One pocket pack containing ten glove wipes. | ]
+[PLAN: Walk Wipes Plan | 4 | Your glove wipes | A pack by the door and one in the car, refilled every four weeks. | Subscriber price on every delivery; Skip, pause, change or cancel from your account; A reminder email before each delivery ships | [CONFIRM: subscriptions app and selling plans (gate 5); account portal supports skip, pause and cancel]]
 [CTA: Add to cart]
 
 Reseal the pack after each use. Store it in a cool place out of direct sunlight.
@@ -245,7 +246,7 @@ Avoid the eyes and any broken skin. Store the sealed pack in a cool place out of
 
 Every home and every pet is different, and some take a few days to settle into something new. If Pocket Grooming Wipes is not right for your pet, email support@gailcpet.com with your order number. A person reads every message and will put it right. We would rather fix a problem than keep a sale.
 
-[GUARANTEE: [CONFIRM: guarantee name, number of days and refund terms (A10). The money-back heading above switches on when the days are set]]
+[GUARANTEE: [CONFIRM: guarantee terms (A10). Proposal: The GAILC Promise, 30 days, refund without a return. The money-back heading above switches on when the days are set]]
 
 [CTA: Add Pocket Grooming Wipes]
 
@@ -253,14 +254,20 @@ Every home and every pet is different, and some take a few days to settle into s
 
 <!-- @eyebrow The offer -->
 <!-- @surface page -->
+<!-- @offer_name The Door-to-Sofa Wipe Pack -->
 
-### Keep a pack by the door
+### The Door-to-Sofa Wipe Pack
 
-Ten glove wipes in a pocket pack.
+Glove wipes in resealable pocket packs, so there is always one by the door and one in the car.
 
-Keep one by the lead and one in the car or your bag. A quick wipe-down is there whenever your pet needs it. The price you see is the price you pay, with no made-up discount.
+The walk ends at the door: one glove wipe, a quick wipe-down, and straight onto the sofa. The price you see is the price you pay, with no made-up discount.
+
+[STACK: included | Glove wipes, 10 per pack | Slip one on, wipe, discard. Reseal to keep the rest moist.]
+[STACK: perk | The GAILC Promise | If it is not right for your pet, email us within 30 days and we refund you. No need to send it back. [CONFIRM: The GAILC Promise: 30 days, refund without a return (proposal, A10)]]
 
 [OFFER: Pocket pack · 10 glove wipes | [CONFIRM: price] | | One pocket pack containing ten glove wipes. | ]
+
+[PLAN: Walk Wipes Plan | 4 | Your glove wipes | A pack by the door and one in the car, refilled every four weeks. | Subscriber price on every delivery; Skip, pause, change or cancel from your account; A reminder email before each delivery ships | [CONFIRM: subscriptions app and selling plans (gate 5); account portal supports skip, pause and cancel]]
 
 Urgency: The next muddy walk is coming. Order today and the pack can be by the door the day it arrives.
 
@@ -319,6 +326,12 @@ They are real reviews from buyers on GAILC's own store listings in China, transl
 
 **Q: How do I get help with an order?**
 Email support@gailcpet.com with your order number. A person reads every message.
+
+**Q: Why buy the 3-pack plan instead of one pack?**
+One pack covers about ten walks. Three packs a month keeps one by the door, one in the car and one spare, and a single parcel keeps the price per wipe down.
+
+**Q: Can I stop the subscription?**
+Yes. Skip, pause or cancel from your account before the next delivery ships.
 
 ## 20 · Highlight Customer Service Options
 

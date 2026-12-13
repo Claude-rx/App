@@ -336,7 +336,32 @@ def offer(sec, scarcity):
     if scarcity.todos:
         s["scarcity_todo"] = "; ".join(w for _, w in scarcity.todos)
     s["show_stock"] = True
-    return "gailc-sp-offer", s, None
+    if sec.d.get("offer_name"):
+        s["offer_name"] = sec.d["offer_name"]
+    s.update(plan_settings(sec))
+    blocks = []
+    for c in sec.tok("STACK"):
+        f = (split_fields(c) + ["", "", ""])[:3]
+        text, todos = split_todos(f[2])
+        b = {"kind": f[0] if f[0] in ("included", "bonus", "perk") else "included", "title": plain(f[1]), "text": plain(text)}
+        if todos:
+            b["todo"] = "; ".join(w for _, w in todos)
+        blocks.append(("item", b))
+    return "gailc-sp-offer", s, blocks or None
+
+
+def plan_settings(sec):
+    """[PLAN: name | every N weeks | what ships | why | perk; perk | todo] -> subscribe-and-save settings."""
+    p = sec.tok("PLAN")
+    if not p:
+        return {}
+    f = (split_fields(p[0]) + [""] * 6)[:6]
+    out = {"plan_name": plain(f[0]), "plan_every": int(f[1] or 0), "plan_ships": plain(f[2]), "plan_why": plain(split_todos(f[3])[0]),
+           "plan_perks": "\n".join(plain(x) for x in f[4].split(";") if x.strip())}
+    todos = [w for _, w in split_todos(f[3])[1]] + [w for _, w in split_todos(f[5])[1]]
+    if todos:
+        out["plan_todo"] = "; ".join(todos)
+    return out
 
 
 def reviews(sec):
@@ -420,6 +445,7 @@ def build(deck_path):
         main["packs"] = "\n".join(notes5)
     if S[5].paras:
         main["safety"] = " ".join(plain(p) for p in S[5].paras)
+    main.update(plan_settings(S[5]))
     assure = [("assure", {"icon": "lock", "text": "Secure checkout"}),
               ("assure", {"icon": "mail", "text": "Questions? Email support@gailcpet.com"}),
               ("assure", {"icon": "truck", "text": "Shipping cost is shown at checkout before you pay",

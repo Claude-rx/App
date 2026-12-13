@@ -33,9 +33,9 @@ The gallery shows the real product: studio cut-outs on the GAILC plate first, th
 
 ## 02 · Headline
 
-### Duck-wrapped sweet potato sticks, one count at a time
+### Reward every good moment, and still know the total
 
-A sweet potato stick wrapped in duck breast, slow-baked for dogs aged 3 months and up.
+Slow-baked duck and sweet potato, counted by the stick against the chart on the canister.
 
 ## 03 · Summary
 
@@ -55,6 +55,7 @@ A chew-length reward is easy to give and hard to keep count of. GAILC Baked Duck
 ## 05 · Call to Action with Offer
 
 [OFFER: Canister | [CONFIRM: price] | | One canister of duck and sweet potato sticks. | ]
+[PLAN: Reward Jar Plan | 4 | A pack of the flavour you choose | The jar is never empty on a training day. [CONFIRM: supplier cost and net weight, which set the price] | Subscriber price on every delivery; Skip, pause, change or cancel from your account; A reminder email before each delivery ships | [CONFIRM: subscriptions app and selling plans (gate 5); account portal supports skip, pause and cancel]]
 [CTA: Add to cart]
 
 Offer treats alongside your dog's usual meals and keep fresh water available.
@@ -64,9 +65,8 @@ Offer treats alongside your dog's usual meals and keep fresh water available.
 <!-- @eyebrow The problem -->
 <!-- @surface page -->
 <!-- @layout points -->
-<!-- @asset g-trs-life-1.webp -->
-<!-- @alt A golden retriever puppy on a patio looking up at a treat in an open hand (Dramatization) -->
-<!-- @dramatization yes -->
+<!-- @asset g-trs-cut.webp -->
+<!-- @alt The GAILC duck wrapped around sweet potato treat canister -->
 <!-- @ratio 4 / 5 -->
 <!-- @media right -->
 
@@ -203,9 +203,8 @@ We only show what is on file. Where proof is still missing, we say nothing rathe
 <!-- @eyebrow The outcome -->
 <!-- @surface dark -->
 <!-- @layout promise -->
-<!-- @asset g-trs-life-2.webp -->
-<!-- @alt A golden retriever puppy asleep on a knitted blanket (Dramatization) -->
-<!-- @dramatization yes -->
+<!-- @asset g-trs-cut.webp -->
+<!-- @alt The GAILC duck wrapped around sweet potato treat canister -->
 <!-- @ratio 4 / 5 -->
 <!-- @media left -->
 
@@ -247,7 +246,7 @@ Offer treats alongside your dog's usual meals and keep fresh water available. Th
 
 Every home and every pet is different, and some take a few days to settle into something new. If Baked Duck & Sweet Potato Dog Treats is not right for your dog, email support@gailcpet.com with your order number. A person reads every message and will put it right. We would rather fix a problem than keep a sale.
 
-[GUARANTEE: [CONFIRM: guarantee name, number of days and refund terms (A10). The money-back heading above switches on when the days are set]]
+[GUARANTEE: [CONFIRM: guarantee terms (A10). Proposal: The GAILC Promise, 30 days, refund without a return. The money-back heading above switches on when the days are set]]
 
 [CTA: Add Baked Duck & Sweet Potato Dog Treats]
 
@@ -255,14 +254,20 @@ Every home and every pet is different, and some take a few days to settle into s
 
 <!-- @eyebrow The offer -->
 <!-- @surface page -->
+<!-- @offer_name Counted Rewards Canister -->
 
-### Add a canister
+### Counted Rewards Canister
 
-Slow-baked duck wrapped around sweet potato, with a chart you can follow.
+One canister with a daily chart by weight.
 
-Keep the canister by the lead or the training pouch, and put the daily number on the fridge so the whole family counts the same way. The price you see is the price you pay, with no made-up discount.
+Reward every good moment and still know exactly where the day stands. The price you see is the price you pay, with no made-up discount.
+
+[STACK: included | Baked treats canister | [CONFIRM: supplier cost and net weight]]
+[STACK: perk | The GAILC Promise | If it is not right for your pet, email us within 30 days and we refund you. No need to send it back. [CONFIRM: The GAILC Promise: 30 days, refund without a return (proposal, A10)]]
 
 [OFFER: Canister | [CONFIRM: price] | | One canister of duck and sweet potato sticks. | ]
+
+[PLAN: Reward Jar Plan | 4 | A pack of the flavour you choose | The jar is never empty on a training day. [CONFIRM: supplier cost and net weight, which set the price] | Subscriber price on every delivery; Skip, pause, change or cancel from your account; A reminder email before each delivery ships | [CONFIRM: subscriptions app and selling plans (gate 5); account portal supports skip, pause and cancel]]
 
 Urgency: Training goes better with rewards on hand. Order today and the canister can be on the shelf the day it arrives.
 

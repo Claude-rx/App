@@ -35,7 +35,7 @@ The gallery shows the real product: studio cut-outs on the GAILC plate first, th
 
 ### Clumps that come out whole on the scoop
 
-Sodium bentonite clay litter for the tray your cat already knows.
+Sodium bentonite clay that gathers wet granules into a clump you can lift out in one go.
 
 ## 03 · Summary
 
@@ -248,7 +248,7 @@ When you replace all the litter, wash and dry the tray. If you are switching lit
 
 Every home and every pet is different, and some take a few days to settle into something new. If Mineral Clumping Cat Litter is not right for your cat, email support@gailcpet.com with your order number. A person reads every message and will put it right. We would rather fix a problem than keep a sale.
 
-[GUARANTEE: [CONFIRM: guarantee name, number of days and refund terms (A10). The money-back heading above switches on when the days are set]]
+[GUARANTEE: [CONFIRM: guarantee terms (A10). Proposal: The GAILC Promise, 30 days, refund without a return. The money-back heading above switches on when the days are set]]
 
 [CTA: Add Mineral Clumping Cat Litter]
 

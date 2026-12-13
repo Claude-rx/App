@@ -4,18 +4,24 @@
     "main": {
       "type": "gailc-pdp",
       "settings": {
-        "headline": "Ear care, one sealed vial at a time",
+        "headline": "Ear care in one minute, ending with a shake",
         "cta_label": "Add to cart",
         "pack_notes": true,
         "show_details": false,
         "guarantee_days": 0,
         "gallery": "g-ear-plate\ng-ear-plate-grid\ng-ear-how\ng-ear-ugc-2\ng-ear-ugc-5\ng-ear-ugc-4",
         "badge": "gailc-badge-skin",
-        "subhead": "Individually portioned ear-care applicators. Ten 3 mL vials for cats, ten 5 mL vials for dogs.",
+        "subhead": "One sealed vial per session. A few drops, a short massage, a shake and a wipe. No messy bottle.",
         "summary": "Ear care often gets put off because the bottle is messy and the routine feels like a struggle. GAILC Pet Ear Cleaner comes in sealed single vials. Apply 2 to 5 drops to the ear, gently massage the base for 10 to 20 seconds, let your pet shake, then wipe the visible outer ear. Cats and dogs get their own vial size.",
         "benefits": "One sealed vial per session: open, use, done\nSeparate packs: 3 mL vials for cats, 5 mL vials for dogs\nA simple routine: drops, massage, shake, wipe\nBuyers describe a very mild scent",
         "packs": "Ten 3 mL ear-care vials for cats.\nTen 5 mL ear-care vials for dogs.",
-        "safety": "Choose the pack for your pet. The vial size is its capacity, not a single dose: follow the drops on the pack."
+        "safety": "Choose the pack for your pet. The vial size is its capacity, not a single dose: follow the drops on the pack.",
+        "plan_name": "Ear Care Plan",
+        "plan_every": 12,
+        "plan_ships": "The pack you choose",
+        "plan_why": "Regular ear care only happens if there is always a sealed vial in the drawer.",
+        "plan_perks": "Subscriber price on every delivery\nSkip, pause, change or cancel from your account\nA reminder email before each delivery ships",
+        "plan_todo": "subscriptions app and selling plans (gate 5); account portal supports skip, pause and cancel"
       },
       "blocks": {
         "assure-1": {
@@ -404,10 +410,10 @@
       "type": "gailc-sp-story",
       "settings": {
         "sp": "13",
-        "heading": "Clean outer ears, without the struggle",
+        "heading": "Ear care that is over before anyone minds",
         "surface": "dark",
         "eyebrow": "The outcome",
-        "lead": "Imagine ear care that takes a minute and ends with a shake.",
+        "lead": "Picture it: snap a vial, a few drops, a 20-second massage, and your pet does the rest with one good shake.",
         "body": "<p>You open one vial, apply the drops, massage, and your pet shakes it out. A wipe of the outer ear and it is over. No bottle to put away, no drops on the floor, and a pet that does not run when they see the box.</p>",
         "layout": "promise",
         "asset": "g-ear-ugc-5.webp",
@@ -515,11 +521,11 @@
       "type": "gailc-sp-offer",
       "settings": {
         "sp": "16",
-        "heading": "Choose your pack",
+        "heading": "The One-Minute Ear Routine",
         "surface": "page",
         "eyebrow": "The offer",
-        "lead": "Ten sealed vials, sized for a cat or a dog.",
-        "body": "<p>Pick the cat pack of ten 3 mL vials or the dog pack of ten 5 mL vials. Each session uses drops from one fresh vial. The price you see is the price you pay, with no made-up discount.</p>",
+        "lead": "Sealed single-use vials for the pet you have, so every session starts clean.",
+        "body": "<p>Ear care that takes a minute and ends with a shake: one sealed vial, a short massage, done. The price you see is the price you pay, with no made-up discount.</p>",
         "packs": "Ten 3 mL ear-care vials for cats.\nTen 5 mL ear-care vials for dogs.",
         "urgency": "The next session is easier if the box is already in the drawer. Order today and it can be there the day it arrives.",
         "urgency_todo": "US delivery time and daily dispatch cut-off",
@@ -527,8 +533,47 @@
         "cta_label": "Choose your pack",
         "scarcity": "We do not run countdown timers or fake low-stock warnings. If an option is out of stock, this page says so and the button switches off. When stock is tracked and running low, the real number shows here, and nothing else.",
         "scarcity_todo": "batch size or restock lead time, if supply is limited in practice",
-        "show_stock": true
-      }
+        "show_stock": true,
+        "offer_name": "The One-Minute Ear Routine",
+        "plan_name": "Ear Care Plan",
+        "plan_every": 12,
+        "plan_ships": "The pack you choose",
+        "plan_why": "Regular ear care only happens if there is always a sealed vial in the drawer.",
+        "plan_perks": "Subscriber price on every delivery\nSkip, pause, change or cancel from your account\nA reminder email before each delivery ships",
+        "plan_todo": "subscriptions app and selling plans (gate 5); account portal supports skip, pause and cancel"
+      },
+      "blocks": {
+        "item-1": {
+          "type": "item",
+          "settings": {
+            "kind": "included",
+            "title": "Sealed single-use vials",
+            "text": "3 mL vials for cats, 5 mL vials for dogs. Open one, use it, done."
+          }
+        },
+        "item-2": {
+          "type": "item",
+          "settings": {
+            "kind": "included",
+            "title": "A four-step routine",
+            "text": "Drops, massage, shake, wipe, printed so anyone in the house can do it."
+          }
+        },
+        "item-3": {
+          "type": "item",
+          "settings": {
+            "kind": "perk",
+            "title": "The GAILC Promise",
+            "text": "If it is not right for your pet, email us within 30 days and we refund you. No need to send it back.",
+            "todo": "The GAILC Promise: 30 days, refund without a return (proposal, A10)"
+          }
+        }
+      },
+      "block_order": [
+        "item-1",
+        "item-2",
+        "item-3"
+      ]
     },
     "sp18": {
       "type": "gailc-reviews",
@@ -677,6 +722,27 @@
             "q": "How do I get help with an order?",
             "a": "<p>Email support@gailcpet.com with your order number. A person reads every message.</p>"
           }
+        },
+        "qa-10": {
+          "type": "qa",
+          "settings": {
+            "q": "My pet hates having its ears touched. Will this work?",
+            "a": "<p>Keep the first sessions short: a few drops and a gentle massage, then let your pet shake. If it is not right for your pet, The GAILC Promise covers you.</p>"
+          }
+        },
+        "qa-11": {
+          "type": "qa",
+          "settings": {
+            "q": "My pet's ear looks sore. Should I use it?",
+            "a": "<p>No. Ask your veterinarian first.</p>"
+          }
+        },
+        "qa-12": {
+          "type": "qa",
+          "settings": {
+            "q": "Can I stop the subscription?",
+            "a": "<p>Yes. Skip, pause or cancel from your account before the next delivery ships.</p>"
+          }
         }
       },
       "block_order": [
@@ -688,7 +754,10 @@
         "qa-6",
         "qa-7",
         "qa-8",
-        "qa-9"
+        "qa-9",
+        "qa-10",
+        "qa-11",
+        "qa-12"
       ]
     },
     "sp20": {

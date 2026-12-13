@@ -34,9 +34,9 @@ The gallery shows the real product: studio cut-outs on the GAILC plate first, th
 
 ## 02 · Headline
 
-### Two presses for fresher moments, wherever you are
+### Two presses after dinner, wherever you are
 
-A 10 mL twist-and-press oral spray for dogs and cats, small enough for a pocket.
+A 10 mL twist-and-press spray for dogs and cats. Small enough for a pocket, quick enough for every day.
 
 ## 03 · Summary
 
@@ -56,6 +56,7 @@ Pet Oral Care Spray is a 10 mL dispenser for the moments you notice your pet's b
 ## 05 · Call to Action with Offer
 
 [OFFER: 10 mL spray | [CONFIRM: price] | | One 10 mL twist-and-press oral spray. | ]
+[PLAN: Pocket Spray Plan | 4 | A fresh 10 mL spray | A spare is already in the drawer when the one in your pocket runs low. [CONFIRM: presses per bottle, which sets the rhythm; supplier cost, which sets the price] | Subscriber price on every delivery; Skip, pause, change or cancel from your account; A reminder email before each delivery ships | [CONFIRM: subscriptions app and selling plans (gate 5); account portal supports skip, pause and cancel]]
 [CTA: Add to cart]
 
 Aim toward your pet's mouth and press two to three times. Close the dispenser after use.
@@ -256,7 +257,7 @@ Not intended to diagnose, treat, cure or prevent any disease. Ask your veterinar
 
 Every home and every pet is different, and some take a few days to settle into something new. If Pet Oral Care Spray is not right for your pet, email support@gailcpet.com with your order number. A person reads every message and will put it right. We would rather fix a problem than keep a sale.
 
-[GUARANTEE: [CONFIRM: guarantee name, number of days and refund terms (A10). The money-back heading above switches on when the days are set]]
+[GUARANTEE: [CONFIRM: guarantee terms (A10). Proposal: The GAILC Promise, 30 days, refund without a return. The money-back heading above switches on when the days are set]]
 
 [CTA: Add Pet Oral Care Spray]
 
@@ -264,14 +265,20 @@ Every home and every pet is different, and some take a few days to settle into s
 
 <!-- @eyebrow The offer -->
 <!-- @surface page -->
+<!-- @offer_name The Pocket Fresh Spray -->
 
-### Keep one where you need it
+### The Pocket Fresh Spray
 
-One 10 mL spray. One in the bag, one by the sofa, if you like.
+One 10 mL spray that lives in your pocket or bag.
 
-The spray is small on purpose, so it can live where the moments happen: by the door, in the car or in your coat pocket. The price you see is the price you pay, with no made-up discount.
+A quick press after dinner, in your pocket wherever you go, so close moments stay easy. The price you see is the price you pay, with no made-up discount.
+
+[STACK: included | Pet Oral Care Spray, 10 mL | Twist, press two or three times, twist closed.]
+[STACK: perk | The GAILC Promise | If it is not right for your pet, email us within 30 days and we refund you. No need to send it back. [CONFIRM: The GAILC Promise: 30 days, refund without a return (proposal, A10)]]
 
 [OFFER: 10 mL spray | [CONFIRM: price] | | One 10 mL twist-and-press oral spray. | ]
+
+[PLAN: Pocket Spray Plan | 4 | A fresh 10 mL spray | A spare is already in the drawer when the one in your pocket runs low. [CONFIRM: presses per bottle, which sets the rhythm; supplier cost, which sets the price] | Subscriber price on every delivery; Skip, pause, change or cancel from your account; A reminder email before each delivery ships | [CONFIRM: subscriptions app and selling plans (gate 5); account portal supports skip, pause and cancel]]
 
 Urgency: The next "after dinner" is tonight. Order today and the spray can be in your pocket the day it arrives.
 
@@ -330,6 +337,9 @@ They are real reviews from buyers on GAILC's own store listings in China, transl
 
 **Q: How do I get help with an order?**
 Email support@gailcpet.com with your order number. A person reads every message.
+
+**Q: Is it a replacement for brushing or dental water?**
+No. It is a quick step for after meals. Brushing and dental water are separate routines in the GAILC range.
 
 ## 20 · Highlight Customer Service Options
 

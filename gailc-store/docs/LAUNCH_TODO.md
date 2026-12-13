@@ -1,6 +1,6 @@
 # Launch to-do
 
-Everything that is still a placeholder, grouped by who can close it. Updated 12 Dec 2026 (Part 8, pricing sheet, all 22 sales pages and the litter companion image fix done).
+Everything that is still a placeholder, grouped by who can close it. Updated 13 Dec 2026 (pricing from real supplier costs, offers and subscription plans on every page, calmer home).
 Placeholders show in yellow on the theme preview and are hidden automatically on a published theme.
 
 ## Zed
@@ -9,9 +9,9 @@ Placeholders show in yellow on the theme preview and are hidden automatically on
 |---|---|---|
 | Z-1 | **Send the missing attachments:** A5 product specs and supplier costs, A6 buyer personas and VOC banks, A8 lab reports, A10 offer rules | Pricing, SKUs, weights, ingredients, proof sections, guarantee and offer copy |
 | Z-2 | **Share `/Users/user/Downloads/Gailc Pet/Gailc Products`** (Claude desktop app → Settings → Claude Code → Remote Control, or upload a zip) | Review photos, image details, product list |
-| Z-3 | `[CONFIRM: guarantee terms]` Name, number of days, what is refunded, who pays return shipping, how to claim | Guarantee badge (4 variants), sections 4, 15, 19 |
+| Z-3 | `[CONFIRM: The GAILC Promise: 30 days, refund without a return (proposal, A10)]` Proposed in D-63 and shown on every offer card and in the home FAQ. Confirm or change the days and terms (what is refunded, how to claim) | Offer cards on 21 pages, sections 4, 15, 19, home FAQ |
 | Z-4 | `[CONFIRM: free US shipping true at checkout]` and add a US shipping zone. Today the only zone is Hong Kong | Trust strip, cart message, every order |
-| Z-5 | `[CONFIRM: prices]` Fill in supplier costs (column I) in `docs/PRICING.xlsx`, then approve the prices it gives (gate 2) | Everything that shows a price |
+| Z-5 | **Gate 2: approve prices.** Supplier costs are in `docs/PRICING.xlsx` (from the 1688 shop). Approve the launch prices (sheet "Shopify variants"), the 17 plan prices ("Subscriptions") and the 7 systems ("Systems"); summary in `docs/OFFERS.md` | Everything that shows a price |
 | Z-6 | **Cat odor page and essential oils.** The Reed refill is reported to contain eucalyptus, clove leaf, lemon, tea tree and mugwort. Choose: pause the cat page, add a clear disclosure, or wait for a cat formula. No new cat-targeted claims until then | Part 8 item 9 |
 | Z-7 | **Ouyify subscription script:** remove, or finish the setup. Lighthouse on v3 (12 Dec): 5 failed Ouyify calls (HTTP 422) plus a failed ipinfo.io location call (HTTP 403) on each odor page. It errors on every page and the page says both "Subscriptions are unavailable" and "Choose my starter-kit subscription" | Console errors, Best Practices score, subscription copy |
 | Z-8 | `[CONFIRM: launch-offer end date]` A real fixed date, or the "Launch week" and "Seven days only" copy is removed and the extras become a standing first-order bonus | Sections 16 and 17, Part 8 item 6 |
@@ -33,6 +33,11 @@ Placeholders show in yellow on the theme preview and are hidden automatically on
 | Z-24 | **Gate 3: Cat Litter Companion product photos (L-12).** Recommended: add the clean sachet image as the first product photo and remove the three current photos (two carry FDA / SGS / CE / ISO marks and "Bacteria Control", one is a grey placeholder). Shown nowhere on v3 already; this clears them from Shopify's own scripts, feeds and the live theme | Litter companion feeds, live theme |
 | Z-25 | **Certificates for the home page.** Send the scan and the number of each document GAILC actually holds, for the exact products sold: SGS test report per formula, the factory's ISO 9001 (with expiry), the FCC declaration for the electric Mist Gun sprayer (CE too if selling in the EU), an SDS per liquid (goes with O-4). To show one: theme editor → Home → "GAILC tests and certs" → certificate block → upload the scan, type the number and issuer, paste the PDF link. It appears on the live site only when scan and number are both set. No document, no card | Home "Tests and certificates", proof sections |
 | Z-26 | `[CONFIRM]` **Where does the 4.9 come from, and as of when?** (e.g. "GAILC store rating on Tmall, December 2026"). Type it in the theme editor → Home → "GAILC reviews by product" → "Where the rating comes from". The 4.9 block shows on the live site only once that field is filled. If 4.9 is a per-product or per-listing score rather than an overall one, say which, and the label changes to match | Home rating block |
+| Z-27 | **Gate 5: choose and install a subscriptions app** (Shopify Subscriptions, or finish the Ouyify setup, Z-7). It must create selling plans on each product (rhythms in `docs/OFFERS.md`) and offer skip, pause and cancel in the customer account. The theme already reads the plans (`snippets/gailc-plan.liquid`). Today the store has no selling plan groups | Subscribe-and-save on 19 pages, home FAQ |
+| Z-28 | **Gate 3: variant restructure so plans ship what the page says:** gun + 3 refills, 6-refill pack, dental water 4 × 150 mL, ear and probiotic 12 and 24 vials, glove wipes 3-pack (sheet "SKU plan") | Plans, systems, prices |
+| Z-29 | `[CONFIRM]` **Duties and DDP.** The US ended de minimis in Aug 2025: who pays duties on each parcel, and at what rate? Not in the price model yet | Every price |
+| Z-30 | `[CONFIRM]` **Real CPA** once ads run. The model uses $20 for a new buyer, $3 add-on, $1.50 renewal (sheet "Assumptions") | Every price |
+| Z-31 | **Lead offer for ads:** systems first (Fresh Home Starter $105 instead of $141.98), singles as add-ons. Single items are above premium US brands on price | Ad plan |
 
 ## Ops / Supplier
 
@@ -40,7 +45,7 @@ Placeholders show in yellow on the theme preview and are hidden automatically on
 |---|---|---|
 | O-1 | `[CONFIRM: master vector]` Supplier's original logo vectors. The kit's wordmark is a measured reconstruction | Final logo files |
 | O-2 | Per variant: SKU source data, net weight, shipping weight, pack contents, barcode, HS code | Shipping rates, feeds, Part 9 |
-| O-3 | Supplier cost per variant in ¥ | Pricing rule (price ≥ cost ÷ 0.20) |
+| O-3 | Supplier cost per variant in ¥. **Done for 38 of 43 sell units** (1688 shop, 13 Dec). Still missing: Pet Oral Care Spray, Pet Finger Wipes, the three baked treats | Prices for those five products and their plans |
 | O-4 | Full ingredient list (INCI) and SDS for every liquid, wipe, treat and the probiotic | Ingredients blocks, safety lines, Part 6.4 |
 | O-5 | Label feeding and dosing amounts for treats, probiotic and dental water | Usage sections |
 | O-6 | `[CONFIRM: sprays per refill]` and `[CONFIRM: spray distance and amount per use]` | Odor pages, value-per-use maths |
@@ -54,6 +59,11 @@ Placeholders show in yellow on the theme preview and are hidden automatically on
 | O-14 | Product list export from the Tmall and 1688 shops, or the Mac folder `Gailc Products`. Both links are behind a login wall | `docs/PRODUCTS.md`, every sales page |
 | O-15 | Mineral Clumping Cat Litter 20 kg: freight cost to US buyers. Free shipping on 20 kg may cost more than the margin covers | Litter price, shipping policy |
 | O-16 | Pack facts still open: Pet Odor Mist Sprayer US pack contents and specs; Dog Pee Pads US standard pack (40 M or 20 L); Duck & Sweet Potato treats net weight; Liquid Probiotic serving size (blocker for its page) | Pricing per unit, sales pages |
+| O-17 | `[CONFIRM]` Packed weights per sell unit. Several listing weights look light (gun + 3 refills listed at 650 g; 40 pads at 450 g); the sheet uses higher estimates, marked | Shipping cost in every price |
+| O-18 | `[CONFIRM]` Can the Waterless Bath Spray (aerosol) fly on this shipping line? | Bath spray price and plan |
+| O-19 | Pet Bowl Cleaning Mousse: the 1688 SKU showed 0 stock | Mousse page, SUB-MOUSSE |
+| O-20 | Pet Ear Cleaner: the 1688 listing has a minimum order of 2 | Ear prices |
+| O-21 | Plan rhythms: `[CONFIRM: presses per bottle]` (oral spray), `[CONFIRM: uses per can]` (bath spray), `[CONFIRM: serving size]` (probiotic), `[CONFIRM: rhythm]` (litter companion) | Plan delivery intervals |
 
 ## Legal
 

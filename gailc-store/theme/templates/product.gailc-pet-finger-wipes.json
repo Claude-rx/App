@@ -4,18 +4,24 @@
     "main": {
       "type": "gailc-pdp",
       "settings": {
-        "headline": "For the small spots a flat wipe cannot reach",
+        "headline": "The small spots, finally cared for",
         "cta_label": "Add to cart",
         "pack_notes": true,
         "show_details": false,
         "guarantee_days": 0,
         "gallery": "g-fw-cut",
         "badge": "gailc-badge-skin",
-        "subhead": "A wipe that slips over your finger. 40 wipes in 20 sealed packets.",
+        "subhead": "A wipe that slips over one finger, for around the eyes, the ear flaps, paw pads and teeth.",
         "summary": "Some areas are too small for a flat wipe: around the eyes, the ear flap, between the paw pads, along the teeth. GAILC Pet Finger Wipes slip over one finger, so you can wipe exactly where you mean to. Each sealed packet holds two. Use a fresh wipe for each area, and keep away from the eye itself, the ear canal and broken skin.",
         "benefits": "Slips over one finger for small, fiddly areas\nFour areas listed: teeth, fur around the eyes, ear flaps, paw pads\nTwo wipes per sealed packet\n40 wipes in a box of 20 packets",
         "packs": "One box of 20 sealed packets, with two finger wipes per packet (40 wipes total).",
-        "safety": "Use a fresh wipe for each area. Avoid the eye itself, the ear canal and broken skin."
+        "safety": "Use a fresh wipe for each area. Avoid the eye itself, the ear canal and broken skin.",
+        "plan_name": "Little Spots Plan",
+        "plan_every": 6,
+        "plan_ships": "A box of 40 finger wipes",
+        "plan_why": "A fresh box lands before the last packet, so the small spots never wait.",
+        "plan_perks": "Subscriber price on every delivery\nSkip, pause, change or cancel from your account\nA reminder email before each delivery ships",
+        "plan_todo": "supplier cost, which sets the price; subscriptions app and selling plans (gate 5); account portal supports skip, pause and cancel"
       },
       "blocks": {
         "assure-1": {
@@ -57,10 +63,9 @@
         "lead": "You can wipe a muddy leg with anything. The small places are another story.",
         "body": "<p>The fur under the eyes, the inside of the ear flap, the gaps between paw pads, the line along the teeth. A flat wipe is too big, a cotton bud is too small, and your pet will not sit still for long.</p><p>So those spots get skipped, week after week, until you notice them every time your pet looks up at you.</p>",
         "layout": "points",
-        "asset": "g-fw-life-1.webp",
-        "alt": "A small white dog on a doormat after a walk, with dusty paws (Dramatization)",
+        "asset": "g-fw-cut.webp",
+        "alt": "The GAILC finger-wipe box and a sealed packet",
         "ratio": "4 / 5",
-        "dramatization": true,
         "media_right": true
       },
       "blocks": {
@@ -401,10 +406,9 @@
         "lead": "Imagine the small spots getting the same care as the big ones.",
         "body": "<p>A packet in the drawer, a wipe on your finger, thirty seconds per area. The fur under the eyes stays tidy, the paw pads get a wipe after walks, and your pet is done before they have time to wriggle.</p>",
         "layout": "promise",
-        "asset": "g-fw-life-2.webp",
-        "alt": "A calm tabby cat resting on its owner's lap (Dramatization)",
+        "asset": "g-fw-cut.webp",
+        "alt": "The GAILC finger-wipe box",
         "ratio": "4 / 5",
-        "dramatization": true,
         "media_right": false,
         "cta_label": "Add Pet Finger Wipes"
       },
@@ -505,11 +509,11 @@
       "type": "gailc-sp-offer",
       "settings": {
         "sp": "16",
-        "heading": "A box for the drawer",
+        "heading": "The Little Spots Care Box",
         "surface": "page",
         "eyebrow": "The offer",
-        "lead": "40 wipes in 20 sealed packets.",
-        "body": "<p>Keep the box with the brush and the lead, and slip a packet into your bag for days out. The price you see is the price you pay, with no made-up discount.</p>",
+        "lead": "40 finger wipes in 20 sealed packets.",
+        "body": "<p>The small spots get the same care as the big ones, in seconds. The price you see is the price you pay, with no made-up discount.</p>",
         "packs": "One box of 20 sealed packets, with two finger wipes per packet (40 wipes total).",
         "urgency": "The small spots will not do themselves. Order today and the box can be in the drawer the day it arrives.",
         "urgency_todo": "US delivery time and daily dispatch cut-off",
@@ -517,8 +521,38 @@
         "cta_label": "Add the finger wipes",
         "scarcity": "We do not run countdown timers or fake low-stock warnings. If an option is out of stock, this page says so and the button switches off. When stock is tracked and running low, the real number shows here, and nothing else.",
         "scarcity_todo": "batch size or restock lead time, if supply is limited in practice",
-        "show_stock": true
-      }
+        "show_stock": true,
+        "offer_name": "The Little Spots Care Box",
+        "plan_name": "Little Spots Plan",
+        "plan_every": 6,
+        "plan_ships": "A box of 40 finger wipes",
+        "plan_why": "A fresh box lands before the last packet, so the small spots never wait.",
+        "plan_perks": "Subscriber price on every delivery\nSkip, pause, change or cancel from your account\nA reminder email before each delivery ships",
+        "plan_todo": "supplier cost, which sets the price; subscriptions app and selling plans (gate 5); account portal supports skip, pause and cancel"
+      },
+      "blocks": {
+        "item-1": {
+          "type": "item",
+          "settings": {
+            "kind": "included",
+            "title": "40 finger wipes",
+            "text": "Two per sealed packet, so each one is fresh."
+          }
+        },
+        "item-2": {
+          "type": "item",
+          "settings": {
+            "kind": "perk",
+            "title": "The GAILC Promise",
+            "text": "If it is not right for your pet, email us within 30 days and we refund you. No need to send it back.",
+            "todo": "The GAILC Promise: 30 days, refund without a return (proposal, A10)"
+          }
+        }
+      },
+      "block_order": [
+        "item-1",
+        "item-2"
+      ]
     },
     "sp18": {
       "type": "gailc-reviews",

@@ -34,9 +34,9 @@ The gallery shows the real product: studio cut-outs on the GAILC plate first, th
 
 ## 02 · Headline
 
-### A handheld mist for every spot in the house
+### Every spot in the house, in one walk round
 
-A powered sprayer in the GAILC odor range. Mist surfaces, not pets.
+A powered handheld mist. Point, press, move on. Mist surfaces, not pets.
 
 ## 03 · Summary
 
@@ -56,6 +56,7 @@ When a home has several problem spots, a hand pump gets tiring and spots get ski
 ## 05 · Call to Action with Offer
 
 [OFFER: Mist sprayer kit | [CONFIRM: price] | | The mist sprayer with matching bottles. [CONFIRM: US pack contents and scent] | ]
+[PLAN: Fresh Home Refill Plan | 8 | Refill bottles for your sprayer | The sprayer is only useful with liquid in it. Refills arrive before you run out. | Subscriber price on every delivery; Skip, pause, change or cancel from your account; A reminder email before each delivery ships | [CONFIRM: subscriptions app and selling plans (gate 5); account portal supports skip, pause and cancel]]
 [CTA: Add to cart]
 
 Use only on suitable household surfaces. Keep pets away until the area is dry.
@@ -246,7 +247,7 @@ Mist surfaces, not pets. Keep pets away until the area is dry. Store the sprayer
 
 Every home and every pet is different, and some take a few days to settle into something new. If Pet Odor Mist Sprayer is not right for your pet, email support@gailcpet.com with your order number. A person reads every message and will put it right. We would rather fix a problem than keep a sale.
 
-[GUARANTEE: [CONFIRM: guarantee name, number of days and refund terms (A10). The money-back heading above switches on when the days are set]]
+[GUARANTEE: [CONFIRM: guarantee terms (A10). Proposal: The GAILC Promise, 30 days, refund without a return. The money-back heading above switches on when the days are set]]
 
 [CTA: Add Pet Odor Mist Sprayer]
 
@@ -254,14 +255,21 @@ Every home and every pet is different, and some take a few days to settle into s
 
 <!-- @eyebrow The offer -->
 <!-- @surface page -->
+<!-- @offer_name The One-Walk Home Mist Kit -->
 
-### The sprayer, with bottles to start
+### The One-Walk Home Mist Kit
 
-One head you keep, bottles you swap.
+The powered sprayer with matching bottles.
 
-GAILC lists the mist sprayer with matching 150 mL bottles. The US pack is being confirmed, and this page will show exactly what is in the box before anything ships. The price you see is the price you pay, with no made-up discount.
+One walk round the house and every spot is done. The price you see is the price you pay, with no made-up discount.
+
+[STACK: included | Powered mist sprayer | Press to mist. No pumping.]
+[STACK: included | Matching 150 mL bottles | [CONFIRM: US pack contents and scent]]
+[STACK: perk | The GAILC Promise | If it is not right for your pet, email us within 30 days and we refund you. No need to send it back. [CONFIRM: The GAILC Promise: 30 days, refund without a return (proposal, A10)]]
 
 [OFFER: Mist sprayer kit | [CONFIRM: price] | | The mist sprayer with matching bottles. [CONFIRM: US pack contents and scent] | ]
+
+[PLAN: Fresh Home Refill Plan | 8 | Refill bottles for your sprayer | The sprayer is only useful with liquid in it. Refills arrive before you run out. | Subscriber price on every delivery; Skip, pause, change or cancel from your account; A reminder email before each delivery ships | [CONFIRM: subscriptions app and selling plans (gate 5); account portal supports skip, pause and cancel]]
 
 Urgency: The spots are there today. Order now and the first walk round can happen the day it arrives.
 
@@ -318,6 +326,9 @@ They are real reviews from buyers on GAILC's own store listings in China, transl
 
 **Q: How do I get help with an order?**
 Email support@gailcpet.com with your order number. A person reads every message.
+
+**Q: Can I stop the subscription?**
+Yes. Skip, pause or cancel from your account before the next delivery ships.
 
 ## 20 · Highlight Customer Service Options
 

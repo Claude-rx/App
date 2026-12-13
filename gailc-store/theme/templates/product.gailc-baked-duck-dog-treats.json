@@ -4,17 +4,23 @@
     "main": {
       "type": "gailc-pdp",
       "settings": {
-        "headline": "Baked duck slices for the walk and the training session",
+        "headline": "Reward every good moment, and still know the total",
         "cta_label": "Add to cart",
         "pack_notes": true,
         "show_details": false,
         "guarantee_days": 0,
         "gallery": "g-trd-cut",
-        "subhead": "Slow-baked duck breast slices for dogs aged 3 months and up. One 100 g canister.",
+        "subhead": "Slow-baked duck, counted by the slice against the chart on the canister.",
         "summary": "A reward after the walk, a few for training, one at bedtime: it adds up fast. GAILC Baked Duck Dog Treats are slow-baked duck breast slices for dogs aged 3 months and up. The manufacturer's chart gives a daily total by weight, so you can count every reward across training and between meals. Break a slice into smaller rewards if you like; it still counts as one.",
         "benefits": "Slow-baked duck breast slices\nFor dogs aged 3 months and up\nA daily total by weight, counted in slices\nBreak a slice into smaller rewards; it still counts as one",
         "packs": "One 100 g canister of baked duck slices.",
-        "safety": "Offer treats alongside your dog's usual meals and keep fresh water available."
+        "safety": "Offer treats alongside your dog's usual meals and keep fresh water available.",
+        "plan_name": "Reward Jar Plan",
+        "plan_every": 4,
+        "plan_ships": "A pack of the flavour you choose",
+        "plan_why": "The jar is never empty on a training day.",
+        "plan_perks": "Subscriber price on every delivery\nSkip, pause, change or cancel from your account\nA reminder email before each delivery ships",
+        "plan_todo": "supplier cost and net weight, which set the price; subscriptions app and selling plans (gate 5); account portal supports skip, pause and cancel"
       },
       "blocks": {
         "assure-1": {
@@ -56,10 +62,9 @@
         "lead": "A reward at the door, a few during training, one because they sat so nicely, another from someone else in the family.",
         "body": "<p>By evening nobody knows how many your dog has had. Big bags of mixed shapes and sizes make it impossible to keep track.</p><p>Treats are meant to sit alongside meals, not replace them. Without a simple count, the extras creep up day after day.</p>",
         "layout": "points",
-        "asset": "g-trd-life-1.webp",
-        "alt": "A border collie in a hallway watching a hand that holds up a treat (Dramatization)",
+        "asset": "g-trd-cut.webp",
+        "alt": "The GAILC duck breast slices treat canister",
         "ratio": "4 / 5",
-        "dramatization": true,
         "media_right": true
       },
       "blocks": {
@@ -412,10 +417,9 @@
         "lead": "Imagine rewarding as often as you like, and still knowing the total.",
         "body": "<p>Everyone in the house knows the number for the day. You break a slice into small pieces for training, count it as one, and stop at the total. Your dog gets their rewards, meals stay meals, and nobody has to guess.</p>",
         "layout": "promise",
-        "asset": "g-trd-life-2.webp",
-        "alt": "A border collie resting on a dog bed after a walk (Dramatization)",
+        "asset": "g-trd-cut.webp",
+        "alt": "The GAILC duck breast slices treat canister",
         "ratio": "4 / 5",
-        "dramatization": true,
         "media_right": false,
         "cta_label": "Add Baked Duck Dog Treats"
       },
@@ -516,11 +520,11 @@
       "type": "gailc-sp-offer",
       "settings": {
         "sp": "16",
-        "heading": "Add a canister",
+        "heading": "Counted Rewards Canister",
         "surface": "page",
         "eyebrow": "The offer",
-        "lead": "Slow-baked duck breast slices, with a chart you can follow.",
-        "body": "<p>Keep the canister by the lead or the training pouch, and put the daily number on the fridge so the whole family counts the same way. The price you see is the price you pay, with no made-up discount.</p>",
+        "lead": "One canister with a daily chart by weight.",
+        "body": "<p>Reward every good moment and still know exactly where the day stands. The price you see is the price you pay, with no made-up discount.</p>",
         "packs": "One 100 g canister of baked duck slices.",
         "urgency": "Training goes better with rewards on hand. Order today and the canister can be on the shelf the day it arrives.",
         "urgency_todo": "US delivery time and daily dispatch cut-off",
@@ -528,8 +532,38 @@
         "cta_label": "Add a canister",
         "scarcity": "We do not run countdown timers or fake low-stock warnings. If an option is out of stock, this page says so and the button switches off. When stock is tracked and running low, the real number shows here, and nothing else.",
         "scarcity_todo": "batch size or restock lead time, if supply is limited in practice",
-        "show_stock": true
-      }
+        "show_stock": true,
+        "offer_name": "Counted Rewards Canister",
+        "plan_name": "Reward Jar Plan",
+        "plan_every": 4,
+        "plan_ships": "A pack of the flavour you choose",
+        "plan_why": "The jar is never empty on a training day.",
+        "plan_perks": "Subscriber price on every delivery\nSkip, pause, change or cancel from your account\nA reminder email before each delivery ships",
+        "plan_todo": "supplier cost and net weight, which set the price; subscriptions app and selling plans (gate 5); account portal supports skip, pause and cancel"
+      },
+      "blocks": {
+        "item-1": {
+          "type": "item",
+          "settings": {
+            "kind": "included",
+            "title": "Baked treats canister",
+            "todo": "supplier cost and net weight"
+          }
+        },
+        "item-2": {
+          "type": "item",
+          "settings": {
+            "kind": "perk",
+            "title": "The GAILC Promise",
+            "text": "If it is not right for your pet, email us within 30 days and we refund you. No need to send it back.",
+            "todo": "The GAILC Promise: 30 days, refund without a return (proposal, A10)"
+          }
+        }
+      },
+      "block_order": [
+        "item-1",
+        "item-2"
+      ]
     },
     "sp18": {
       "type": "gailc-reviews",

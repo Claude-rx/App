@@ -4,18 +4,24 @@
     "main": {
       "type": "gailc-pdp",
       "settings": {
-        "headline": "A coat refresh for the days between baths",
+        "headline": "A fresh coat between baths. No tub, no towels.",
         "cta_label": "Add to cart",
         "pack_notes": true,
         "show_details": false,
         "guarantee_days": 0,
         "gallery": "g-wb-cut\ng-wb-life-2\ng-wb-life-1\ng-wb-life-3",
         "badge": "gailc-badge-skin",
-        "subhead": "A 200 mL no-rinse spray. Apply to the coat, leave it on, no towel marathon.",
+        "subhead": "A no-rinse coat spray for the days in between. Apply, leave it on, get back to the sofa.",
         "summary": "A full bath is a big job: the tub, the towels, the drying, and a pet who would rather be anywhere else. So the gaps between baths get long. GAILC Waterless Bath Spray is a no-rinse coat spray for the days in between. Apply it to the coat as the can directs, keep it away from the eyes and mouth, and leave it on.",
         "benefits": "No rinsing: apply to the coat and leave it on\nA 200 mL can for the days between baths\nFor cats and dogs\nKeep it away from the eyes and mouth",
         "packs": "One 200 mL pressurized can of coat spray.",
-        "safety": "Follow the coat-care directions on the can. Keep the spray away from the eyes and mouth."
+        "safety": "Follow the coat-care directions on the can. Keep the spray away from the eyes and mouth.",
+        "plan_name": "Between-Baths Plan",
+        "plan_every": 8,
+        "plan_ships": "A 200 mL spray",
+        "plan_why": "The next can arrives before this one is empty, so the gaps between baths stay fresh.",
+        "plan_perks": "Subscriber price on every delivery\nSkip, pause, change or cancel from your account\nA reminder email before each delivery ships",
+        "plan_todo": "uses per can, which sets the rhythm; subscriptions app and selling plans (gate 5); account portal supports skip, pause and cancel"
       },
       "blocks": {
         "assure-1": {
@@ -515,11 +521,11 @@
       "type": "gailc-sp-offer",
       "settings": {
         "sp": "16",
-        "heading": "Keep a can for the days between",
+        "heading": "The Between-Baths Fresh Kit",
         "surface": "page",
         "eyebrow": "The offer",
-        "lead": "One 200 mL can, ready on the shelf.",
-        "body": "<p>Keep it where you keep the lead or the brush, so the refresh happens when you notice the coat, not on bath day. The price you see is the price you pay, with no made-up discount.</p>",
+        "lead": "One 200 mL no-rinse spray for the days a full bath is too much.",
+        "body": "<p>A fresh coat on an ordinary evening: no tub, no towels, no wet-dog chase. The price you see is the price you pay, with no made-up discount.</p>",
         "packs": "One 200 mL pressurized can of coat spray.",
         "urgency": "The next muddy walk is never far away. Order today and the can can be on the shelf the day it arrives.",
         "urgency_todo": "US delivery time and daily dispatch cut-off",
@@ -527,8 +533,38 @@
         "cta_label": "Add the spray",
         "scarcity": "We do not run countdown timers or fake low-stock warnings. If an option is out of stock, this page says so and the button switches off. When stock is tracked and running low, the real number shows here, and nothing else.",
         "scarcity_todo": "batch size or restock lead time, if supply is limited in practice",
-        "show_stock": true
-      }
+        "show_stock": true,
+        "offer_name": "The Between-Baths Fresh Kit",
+        "plan_name": "Between-Baths Plan",
+        "plan_every": 8,
+        "plan_ships": "A 200 mL spray",
+        "plan_why": "The next can arrives before this one is empty, so the gaps between baths stay fresh.",
+        "plan_perks": "Subscriber price on every delivery\nSkip, pause, change or cancel from your account\nA reminder email before each delivery ships",
+        "plan_todo": "uses per can, which sets the rhythm; subscriptions app and selling plans (gate 5); account portal supports skip, pause and cancel"
+      },
+      "blocks": {
+        "item-1": {
+          "type": "item",
+          "settings": {
+            "kind": "included",
+            "title": "Waterless Bath Spray, 200 mL",
+            "text": "Apply to the coat as the can directs and leave it on."
+          }
+        },
+        "item-2": {
+          "type": "item",
+          "settings": {
+            "kind": "perk",
+            "title": "The GAILC Promise",
+            "text": "If it is not right for your pet, email us within 30 days and we refund you. No need to send it back.",
+            "todo": "The GAILC Promise: 30 days, refund without a return (proposal, A10)"
+          }
+        }
+      },
+      "block_order": [
+        "item-1",
+        "item-2"
+      ]
     },
     "sp18": {
       "type": "gailc-reviews",

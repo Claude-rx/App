@@ -34,9 +34,9 @@ The gallery shows the real product: studio cut-outs on the GAILC plate first, th
 
 ## 02 · Headline
 
-### A proper wash for the bowl your pet eats from every day
+### They eat from it every day. Give it a real wash.
 
-A pump-dispensed foam for pet bowls. Wipe, rinse thoroughly, refill.
+One pump of dense foam, a wipe, a thorough rinse. A proper routine for the bowl your pet uses most.
 
 ## 03 · Summary
 
@@ -56,6 +56,7 @@ Most pet bowls get a quick rinse and a refill, and the greasy film stays. Pet Bo
 ## 05 · Call to Action with Offer
 
 [OFFER: 300 mL pump | [CONFIRM: price] | | One 300 mL pump bottle of bowl-washing mousse. | ]
+[PLAN: Bowl Refill Plan | 12 | Mousse for your pump | Refills arrive before the pump runs dry; the supplier adds a fresh foam pump head to repeat refill orders. | Subscriber price on every delivery; Skip, pause, change or cancel from your account; A reminder email before each delivery ships | [CONFIRM: subscriptions app and selling plans (gate 5); account portal supports skip, pause and cancel]]
 [CTA: Add to cart]
 
 Rinse the bowl thoroughly with clean water before refilling it with food or drinking water.
@@ -246,7 +247,7 @@ Store the closed bottle in a cool, dry spot out of direct sunlight. This is a bo
 
 Every home and every pet is different, and some take a few days to settle into something new. If Pet Bowl Cleaning Mousse is not right for your pet, email support@gailcpet.com with your order number. A person reads every message and will put it right. We would rather fix a problem than keep a sale.
 
-[GUARANTEE: [CONFIRM: guarantee name, number of days and refund terms (A10). The money-back heading above switches on when the days are set]]
+[GUARANTEE: [CONFIRM: guarantee terms (A10). Proposal: The GAILC Promise, 30 days, refund without a return. The money-back heading above switches on when the days are set]]
 
 [CTA: Add Pet Bowl Cleaning Mousse]
 
@@ -254,14 +255,21 @@ Every home and every pet is different, and some take a few days to settle into s
 
 <!-- @eyebrow The offer -->
 <!-- @surface page -->
+<!-- @offer_name The Clean Bowl Ritual -->
 
-### Give the bowl its own routine
+### The Clean Bowl Ritual
 
-One 300 mL pump bottle by the sink.
+The mousse, a loofah scrubber, and a routine you will keep.
 
-Keep it next to the tap where you wash the bowls. A pump of foam per wash, so a bottle lasts many feeding times. The price you see is the price you pay, with no made-up discount.
+Feeding time with nothing nagging at you: a bowl as properly washed as your own plate. The price you see is the price you pay, with no made-up discount.
+
+[STACK: included | Bowl Cleaning Mousse, 300 mL | One pump of foam on a damp pad, wipe, rinse thoroughly.]
+[STACK: bonus | A loofah scrubber | The supplier packs one with every mousse bottle.]
+[STACK: perk | The GAILC Promise | If it is not right for your pet, email us within 30 days and we refund you. No need to send it back. [CONFIRM: The GAILC Promise: 30 days, refund without a return (proposal, A10)]]
 
 [OFFER: 300 mL pump | [CONFIRM: price] | | One 300 mL pump bottle of bowl-washing mousse. | ]
+
+[PLAN: Bowl Refill Plan | 12 | Mousse for your pump | Refills arrive before the pump runs dry; the supplier adds a fresh foam pump head to repeat refill orders. | Subscriber price on every delivery; Skip, pause, change or cancel from your account; A reminder email before each delivery ships | [CONFIRM: subscriptions app and selling plans (gate 5); account portal supports skip, pause and cancel]]
 
 Urgency: The next meal is a few hours away. Order today and the bottle can be by the sink the day it arrives.
 
@@ -320,6 +328,9 @@ They are real reviews from buyers on GAILC's own store listings in China, transl
 
 **Q: How do I get help with an order?**
 Email support@gailcpet.com with your order number. A person reads every message.
+
+**Q: Can I stop the subscription?**
+Yes. Skip, pause or cancel from your account before the next delivery ships.
 
 ## 20 · Highlight Customer Service Options
 

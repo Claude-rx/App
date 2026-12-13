@@ -189,6 +189,7 @@
                 </select>
               </noscript>
             {%- endif -%}
+            {%- render 'gailc-plan', product: product, variant: v, s: s, mode: 'form' -%}
             <div class="g-pdp__atc" data-g-atc-anchor>
               <div class="g-qty" data-g-qty>
                 <button class="g-qty__btn" type="button" data-g-qty-minus aria-label="Decrease quantity">{% render 'gailc-icon', name: 'minus', class: 'g-icon--sm' %}</button>
@@ -213,7 +214,7 @@
     </div>
   </div>
 
-  <script type="application/json" data-g-product-json>[{%- for va in product.variants -%}{"id":{{ va.id }},"title":{{ va.title | json }},"price":{{ va.price }},"compare_at_price":{{ va.compare_at_price | default: 0 }},"available":{{ va.available }},"media_id":{% if va.featured_media %}{{ va.featured_media.id }}{% else %}null{% endif %}}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}]</script>
+  <script type="application/json" data-g-product-json>[{%- for va in product.variants -%}{"id":{{ va.id }},"title":{{ va.title | json }},"price":{{ va.price }},"compare_at_price":{{ va.compare_at_price | default: 0 }},"available":{{ va.available }},"media_id":{% if va.featured_media %}{{ va.featured_media.id }}{% else %}null{% endif %},"plans":{ {%- for pa in va.selling_plan_allocations -%}"{{ pa.selling_plan_id }}":[{{ pa.price }},{{ pa.compare_at_price | default: 0 }}]{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%} }}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}]</script>
 </section>
 
 {%- if s.show_details -%}
@@ -304,6 +305,14 @@
     { "type": "text", "id": "cta_label", "label": "Button label", "default": "Add to cart" },
     { "type": "checkbox", "id": "pack_notes", "label": "Show pack notes under each option", "default": true },
     { "type": "textarea", "id": "packs", "label": "Pack notes", "info": "One line per variant, in variant order. Blank: the notes on file." },
+    { "type": "header", "content": "Subscribe and save" },
+    { "type": "text", "id": "plan_name", "label": "Plan name", "info": "The picker shows only when the product has selling plans (a subscriptions app). Preview themes show the copy before that." },
+    { "type": "number", "id": "plan_every", "label": "Delivery every (weeks)" },
+    { "type": "text", "id": "plan_ships", "label": "What ships" },
+    { "type": "text", "id": "plan_why", "label": "Why this rhythm" },
+    { "type": "textarea", "id": "plan_perks", "label": "Plan perks, one per line" },
+    { "type": "text", "id": "plan_todo", "label": "Open point on the plan (preview only)" },
+   
     { "type": "text", "id": "safety", "label": "Use note under the button" },
     { "type": "checkbox", "id": "show_details", "label": "Show the product description below", "default": true }
   ],

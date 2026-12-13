@@ -4,13 +4,13 @@
     "main": {
       "type": "gailc-pdp",
       "settings": {
-        "headline": "A small brush head, so you can see what you are brushing",
+        "headline": "A brush small enough to finish before they mind",
         "cta_label": "Add to cart",
         "pack_notes": true,
         "show_details": false,
         "guarantee_days": 0,
         "gallery": "g-tb-cut\ng-tb-replaceable",
-        "subhead": "A slim-handled pet toothbrush with a replaceable head, for dogs and cats.",
+        "subhead": "A small shaped head on a slim handle, so you can see what you are brushing and keep it short.",
         "summary": "A big brush fills a small mouth, hides the teeth and makes every session longer. The GAILC Pet Toothbrush has a small, shaped head on a slim handle, so you can see the teeth you are working on and keep sessions short. The head comes off, and the brush guide recommends a fresh one every month.",
         "benefits": "A small, shaped head for small mouths\nA slim handle that keeps the teeth in view\nA replaceable head: the guide recommends a new one monthly\nFor dogs and cats",
         "packs": "A slim handle with a removable brush head.",
@@ -506,11 +506,11 @@
       "type": "gailc-sp-offer",
       "settings": {
         "sp": "16",
-        "heading": "One brush, made to last",
+        "heading": "Add a fresh brush",
         "surface": "page",
         "eyebrow": "The offer",
-        "lead": "A slim handle you keep, with a head you refresh.",
-        "body": "<p>Pair it with GAILC Pet Toothpaste for a complete routine. The handle stays; the head is the part you replace. The price you see is the price you pay, with no made-up discount.</p>",
+        "lead": "Best added to a toothpaste order: the guide recommends a fresh head every month.",
+        "body": "<p>A session short enough that your pet barely minds, with teeth you can actually see. The price you see is the price you pay, with no made-up discount.</p>",
         "packs": "A slim handle with a removable brush head.",
         "urgency": "Habits start small. Order today and your first short session can happen the day it arrives.",
         "urgency_todo": "US delivery time and daily dispatch cut-off",
@@ -518,8 +518,32 @@
         "cta_label": "Add the toothbrush",
         "scarcity": "We do not run countdown timers or fake low-stock warnings. If an option is out of stock, this page says so and the button switches off. When stock is tracked and running low, the real number shows here, and nothing else.",
         "scarcity_todo": "batch size or restock lead time, if supply is limited in practice",
-        "show_stock": true
-      }
+        "show_stock": true,
+        "offer_name": "Add a fresh brush"
+      },
+      "blocks": {
+        "item-1": {
+          "type": "item",
+          "settings": {
+            "kind": "included",
+            "title": "GAILC Pet Toothbrush",
+            "text": "Small shaped head, slim handle, replaceable head."
+          }
+        },
+        "item-2": {
+          "type": "item",
+          "settings": {
+            "kind": "perk",
+            "title": "The GAILC Promise",
+            "text": "If it is not right for your pet, email us within 30 days and we refund you. No need to send it back.",
+            "todo": "The GAILC Promise: 30 days, refund without a return (proposal, A10)"
+          }
+        }
+      },
+      "block_order": [
+        "item-1",
+        "item-2"
+      ]
     },
     "sp18": {
       "type": "gailc-reviews",
@@ -600,6 +624,13 @@
             "q": "How do I get help with an order?",
             "a": "<p>Email support@gailcpet.com with your order number. A person reads every message.</p>"
           }
+        },
+        "qa-9": {
+          "type": "qa",
+          "settings": {
+            "q": "Why is it sold as an add-on?",
+            "a": "<p>Shipping one brush on its own costs more than the brush. Added to a paste order or the Fresh Breath System, it rides in the same parcel.</p>"
+          }
         }
       },
       "block_order": [
@@ -610,7 +641,8 @@
         "qa-5",
         "qa-6",
         "qa-7",
-        "qa-8"
+        "qa-8",
+        "qa-9"
       ]
     },
     "sp20": {

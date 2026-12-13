@@ -153,7 +153,18 @@
     var sticky = $('[data-g-sticky-atc]');
 
     function find(id) { return variants.filter(function (v) { return String(v.id) === String(id); })[0]; }
+    var planInput = form && $('[data-g-plan-input]', form);
+    function planOf(v) {
+      var id = planInput && planInput.value;
+      return id && v && v.plans && v.plans[id] ? v.plans[id] : null;
+    }
     function priceHtml(v) {
+      var pl = planOf(v);
+      if (pl && pl[0] > 0) {
+        var ph = '<span class="g-price__now">' + money(pl[0]) + '</span><span class="g-price__per">per delivery</span>';
+        if (pl[1] > pl[0]) ph += '<s class="g-price__was">' + money(pl[1]) + '</s><span class="g-badge g-badge--yellow g-price__save">Save ' + Math.round((pl[1] - pl[0]) * 100 / pl[1]) + '%</span>';
+        return ph;
+      }
       if (!v || !(v.price > 0)) return G.preview ? '<span class="g-todo">[CONFIRM: price]</span>' : '';
       var sale = v.compare_at_price && v.compare_at_price > v.price;
       var h = '<span class="g-price__now">' + money(v.price) + '</span>';
@@ -169,6 +180,11 @@
       if (idInput) idInput.value = v.id;
       $$('[data-g-price-live]', root).concat(sticky ? $$('[data-g-price-live]', sticky) : []).forEach(function (el) { el.innerHTML = priceHtml(v); });
       $$('[data-g-variant-name]', root).forEach(function (el) { el.textContent = v.title; });
+      $$('[data-g-plan-once]', root).forEach(function (el) { el.textContent = v.price > 0 ? money(v.price) : ''; });
+      $$('[data-g-plan-price]', root).forEach(function (el) {
+        var pp = v.plans && v.plans[el.getAttribute('data-g-plan-price')];
+        el.textContent = pp && pp[0] > 0 ? money(pp[0]) : '';
+      });
       var blocked = !v.available || (!(v.price > 0) && !G.preview);
       $$('[data-g-atc]').forEach(function (b) {
         b.disabled = blocked;
@@ -188,6 +204,8 @@
     root.addEventListener('change', function (e) {
       var r = e.target.closest('[data-g-variant-input]');
       if (r) select(find(r.value));
+      var pc = e.target.closest('[data-g-plan-choice]');
+      if (pc && planInput) { planInput.value = pc.value; select(find(idInput.value)); }
     });
 
     // Gallery

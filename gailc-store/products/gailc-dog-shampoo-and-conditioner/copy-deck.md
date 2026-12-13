@@ -34,9 +34,9 @@ The gallery shows the real product: studio cut-outs on the GAILC plate first, th
 
 ## 02 · Headline
 
-### Bath day in two proper steps
+### Bath day, done properly in two steps
 
-A wash, then a conditioner. A matching pair in pump bottles for your dog's coat.
+Wash, then condition. Pump bottles made for dogs, so bath day is a routine, not a race.
 
 ## 03 · Summary
 
@@ -58,6 +58,7 @@ A quick wash with whatever is under the sink leaves the coat hard to brush and b
 [OFFER: The pair | [CONFIRM: price] | | One 350 mL shampoo and one 250 mL conditioner. The photos show the long-coat pair. | ]
 [OFFER: Shampoo · 350 mL | [CONFIRM: price] | | 350 mL shampoo. The photos show the long-coat formula. | ]
 [OFFER: Conditioner · 250 mL | [CONFIRM: price] | | 250 mL conditioner. The photos show the long-coat formula. | ]
+[PLAN: Bath Day Plan | 8 | Your shampoo | Bath day keeps its rhythm when the bottle is never empty. | Subscriber price on every delivery; Skip, pause, change or cancel from your account; A reminder email before each delivery ships | [CONFIRM: subscriptions app and selling plans (gate 5); account portal supports skip, pause and cancel]]
 [CTA: Add to cart]
 
 Rinse thoroughly after each step. Keep it away from your dog's eyes.
@@ -248,7 +249,7 @@ Keep both products away from your dog's eyes. If your dog has a skin concern, as
 
 Every home and every pet is different, and some take a few days to settle into something new. If Dog Shampoo & Conditioner is not right for your dog, email support@gailcpet.com with your order number. A person reads every message and will put it right. We would rather fix a problem than keep a sale.
 
-[GUARANTEE: [CONFIRM: guarantee name, number of days and refund terms (A10). The money-back heading above switches on when the days are set]]
+[GUARANTEE: [CONFIRM: guarantee terms (A10). Proposal: The GAILC Promise, 30 days, refund without a return. The money-back heading above switches on when the days are set]]
 
 [CTA: Add Dog Shampoo & Conditioner]
 
@@ -256,16 +257,23 @@ Every home and every pet is different, and some take a few days to settle into s
 
 <!-- @eyebrow The offer -->
 <!-- @surface page -->
+<!-- @offer_name The Two-Step Bath Day Set -->
 
-### Choose your bath-day kit
+### The Two-Step Bath Day Set
 
-The matching pair, or either bottle on its own.
+The matching pair: 350 mL shampoo and 250 mL conditioner.
 
-The pair gives you both steps in one order. If you already have one, add the other on its own. The price you see is the price you pay, with no made-up discount.
+A bath day you do not dread: two proper steps, and a dog you want to bury your face in afterwards. The price you see is the price you pay, with no made-up discount.
+
+[STACK: included | Shampoo, 350 mL | Lather, massage 3 to 5 minutes, rinse.]
+[STACK: included | Conditioner, 250 mL | Work through the coat for 5 minutes, rinse and dry.]
+[STACK: perk | The GAILC Promise | If it is not right for your pet, email us within 30 days and we refund you. No need to send it back. [CONFIRM: The GAILC Promise: 30 days, refund without a return (proposal, A10)]]
 
 [OFFER: The pair | [CONFIRM: price] | | One 350 mL shampoo and one 250 mL conditioner. The photos show the long-coat pair. | ]
 [OFFER: Shampoo · 350 mL | [CONFIRM: price] | | 350 mL shampoo. The photos show the long-coat formula. | ]
 [OFFER: Conditioner · 250 mL | [CONFIRM: price] | | 250 mL conditioner. The photos show the long-coat formula. | ]
+
+[PLAN: Bath Day Plan | 8 | Your shampoo | Bath day keeps its rhythm when the bottle is never empty. | Subscriber price on every delivery; Skip, pause, change or cancel from your account; A reminder email before each delivery ships | [CONFIRM: subscriptions app and selling plans (gate 5); account portal supports skip, pause and cancel]]
 
 Urgency: The next bath is probably closer than you think. Order today and the bottles can be by the tub the day they arrive.
 
@@ -329,6 +337,9 @@ They are real reviews from buyers on GAILC's own store listings in China, transl
 
 **Q: How do I get help with an order?**
 Email support@gailcpet.com with your order number. A person reads every message.
+
+**Q: Can I stop the subscription?**
+Yes. Skip, pause or cancel from your account before the next delivery ships.
 
 ## 20 · Highlight Customer Service Options
 

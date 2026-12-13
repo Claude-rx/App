@@ -4,18 +4,23 @@
     "main": {
       "type": "gailc-pdp",
       "settings": {
-        "headline": "One sachet, every time you change the litter",
+        "headline": "One sachet per change. Nothing to measure.",
         "cta_label": "Add to cart",
         "pack_notes": true,
         "show_details": false,
         "guarantee_days": 0,
-        "gallery": "g-clc-cut",
         "badge": "gailc-badge-environment",
-        "subhead": "A premeasured blend of probiotics, baking soda and enzymes for the litter tray.",
+        "subhead": "Premeasured 100 g sachets of probiotics, baking soda and enzymes. Tip one in, mix, done.",
         "summary": "Loose litter powders are messy to measure and easy to forget. GAILC Cat Litter Companion comes in premeasured 100 g sachets. When you change the whole tray, fill it with fresh litter, empty one sachet in and mix it evenly through. Each sachet holds a blend of probiotics, baking soda and enzymes. Five sachets per box.",
         "benefits": "Premeasured 100 g sachets: no scoops, no guessing\nA blend of probiotics, baking soda and enzymes\nOne sachet per full litter change\nFive sachets per box (500 g)",
         "packs": "One box contains five 100 g sachets (500 g total).",
-        "safety": "Add one sachet each time you replace all the litter. Keep unused sachets sealed."
+        "safety": "Add one sachet each time you replace all the litter. Keep unused sachets sealed.",
+        "plan_name": "Fresh Change Plan",
+        "plan_every": 4,
+        "plan_ships": "A box of 5 sachets",
+        "plan_why": "One sachet per full litter change, five in a box, a new box every four weeks.",
+        "plan_perks": "Subscriber price on every delivery\nSkip, pause, change or cancel from your account\nA reminder email before each delivery ships",
+        "plan_todo": "change rhythm; subscriptions app and selling plans (gate 5); account portal supports skip, pause and cancel"
       },
       "blocks": {
         "assure-1": {
@@ -501,11 +506,11 @@
       "type": "gailc-sp-offer",
       "settings": {
         "sp": "16",
-        "heading": "Five litter changes in one box",
+        "heading": "The Fresh Change Box",
         "surface": "page",
         "eyebrow": "The offer",
-        "lead": "Five sealed 100 g sachets.",
-        "body": "<p>Keep the box beside the litter bags so the sachet goes in at every full change. The price you see is the price you pay, with no made-up discount.</p>",
+        "lead": "Five premeasured sachets: one for each full litter change.",
+        "body": "<p>A litter change with one extra step that never gets forgotten, because it is already measured. The price you see is the price you pay, with no made-up discount.</p>",
         "packs": "One box contains five 100 g sachets (500 g total).",
         "urgency": "Your next full change is the moment to start. Order today and the box can be beside the litter the day it arrives.",
         "urgency_todo": "US delivery time and daily dispatch cut-off",
@@ -513,8 +518,38 @@
         "cta_label": "Add the box",
         "scarcity": "We do not run countdown timers or fake low-stock warnings. If an option is out of stock, this page says so and the button switches off. When stock is tracked and running low, the real number shows here, and nothing else.",
         "scarcity_todo": "batch size or restock lead time, if supply is limited in practice",
-        "show_stock": true
-      }
+        "show_stock": true,
+        "offer_name": "The Fresh Change Box",
+        "plan_name": "Fresh Change Plan",
+        "plan_every": 4,
+        "plan_ships": "A box of 5 sachets",
+        "plan_why": "One sachet per full litter change, five in a box, a new box every four weeks.",
+        "plan_perks": "Subscriber price on every delivery\nSkip, pause, change or cancel from your account\nA reminder email before each delivery ships",
+        "plan_todo": "change rhythm; subscriptions app and selling plans (gate 5); account portal supports skip, pause and cancel"
+      },
+      "blocks": {
+        "item-1": {
+          "type": "item",
+          "settings": {
+            "kind": "included",
+            "title": "5 × 100 g sachets",
+            "text": "A blend of probiotics, baking soda and enzymes."
+          }
+        },
+        "item-2": {
+          "type": "item",
+          "settings": {
+            "kind": "perk",
+            "title": "The GAILC Promise",
+            "text": "If it is not right for your pet, email us within 30 days and we refund you. No need to send it back.",
+            "todo": "The GAILC Promise: 30 days, refund without a return (proposal, A10)"
+          }
+        }
+      },
+      "block_order": [
+        "item-1",
+        "item-2"
+      ]
     },
     "sp18": {
       "type": "gailc-reviews",
@@ -596,6 +631,13 @@
             "q": "How do I get help with an order?",
             "a": "<p>Email support@gailcpet.com with your order number. A person reads every message.</p>"
           }
+        },
+        "qa-9": {
+          "type": "qa",
+          "settings": {
+            "q": "Can I stop the subscription?",
+            "a": "<p>Yes. Skip, pause or cancel from your account before the next delivery ships.</p>"
+          }
         }
       },
       "block_order": [
@@ -606,7 +648,8 @@
         "qa-5",
         "qa-6",
         "qa-7",
-        "qa-8"
+        "qa-8",
+        "qa-9"
       ]
     },
     "sp20": {

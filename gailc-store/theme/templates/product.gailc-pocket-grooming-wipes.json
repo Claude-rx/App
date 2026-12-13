@@ -4,18 +4,24 @@
     "main": {
       "type": "gailc-pdp",
       "settings": {
-        "headline": "A wipe-down that stays on your hand",
+        "headline": "From the front door to the sofa, no bathroom detour",
         "cta_label": "Add to cart",
         "pack_notes": true,
         "show_details": false,
         "guarantee_days": 0,
         "gallery": "g-wipe-cut\ng-wipe-ugc-3\ng-wipe-ugc-2",
         "badge": "gailc-badge-skin",
-        "subhead": "Glove-shaped grooming wipes in a pocket pack. Ten per pack, for quick cleanups between baths.",
+        "subhead": "A glove-shaped wipe that stays on your hand. Wipe the coat, toss it, done.",
         "summary": "After a walk or a roll in the garden, a full wash is too much and a flat wipe slips and tears. GAILC Pocket Grooming Wipes are glove-shaped. Slip one over your hand, gently wipe the coat, and discard it. Reseal the pack to keep the rest moist. Buyers use them on dogs after walks and on cats who refuse a bath.",
         "benefits": "A glove shape that stays on your hand\nTen wipes in a pocket-sized pack\nReseal to keep the rest moist\nBuyers say there is plenty of moisture and a light fragrance",
         "packs": "One pocket pack containing ten glove wipes.",
-        "safety": "Reseal the pack after each use. Store it in a cool place out of direct sunlight."
+        "safety": "Reseal the pack after each use. Store it in a cool place out of direct sunlight.",
+        "plan_name": "Walk Wipes Plan",
+        "plan_every": 4,
+        "plan_ships": "Your glove wipes",
+        "plan_why": "A pack by the door and one in the car, refilled every four weeks.",
+        "plan_perks": "Subscriber price on every delivery\nSkip, pause, change or cancel from your account\nA reminder email before each delivery ships",
+        "plan_todo": "subscriptions app and selling plans (gate 5); account portal supports skip, pause and cancel"
       },
       "blocks": {
         "assure-1": {
@@ -501,11 +507,11 @@
       "type": "gailc-sp-offer",
       "settings": {
         "sp": "16",
-        "heading": "Keep a pack by the door",
+        "heading": "The Door-to-Sofa Wipe Pack",
         "surface": "page",
         "eyebrow": "The offer",
-        "lead": "Ten glove wipes in a pocket pack.",
-        "body": "<p>Keep one by the lead and one in the car or your bag. A quick wipe-down is there whenever your pet needs it. The price you see is the price you pay, with no made-up discount.</p>",
+        "lead": "Glove wipes in resealable pocket packs, so there is always one by the door and one in the car.",
+        "body": "<p>The walk ends at the door: one glove wipe, a quick wipe-down, and straight onto the sofa. The price you see is the price you pay, with no made-up discount.</p>",
         "packs": "One pocket pack containing ten glove wipes.",
         "urgency": "The next muddy walk is coming. Order today and the pack can be by the door the day it arrives.",
         "urgency_todo": "US delivery time and daily dispatch cut-off",
@@ -513,8 +519,38 @@
         "cta_label": "Add the wipes",
         "scarcity": "We do not run countdown timers or fake low-stock warnings. If an option is out of stock, this page says so and the button switches off. When stock is tracked and running low, the real number shows here, and nothing else.",
         "scarcity_todo": "batch size or restock lead time, if supply is limited in practice",
-        "show_stock": true
-      }
+        "show_stock": true,
+        "offer_name": "The Door-to-Sofa Wipe Pack",
+        "plan_name": "Walk Wipes Plan",
+        "plan_every": 4,
+        "plan_ships": "Your glove wipes",
+        "plan_why": "A pack by the door and one in the car, refilled every four weeks.",
+        "plan_perks": "Subscriber price on every delivery\nSkip, pause, change or cancel from your account\nA reminder email before each delivery ships",
+        "plan_todo": "subscriptions app and selling plans (gate 5); account portal supports skip, pause and cancel"
+      },
+      "blocks": {
+        "item-1": {
+          "type": "item",
+          "settings": {
+            "kind": "included",
+            "title": "Glove wipes, 10 per pack",
+            "text": "Slip one on, wipe, discard. Reseal to keep the rest moist."
+          }
+        },
+        "item-2": {
+          "type": "item",
+          "settings": {
+            "kind": "perk",
+            "title": "The GAILC Promise",
+            "text": "If it is not right for your pet, email us within 30 days and we refund you. No need to send it back.",
+            "todo": "The GAILC Promise: 30 days, refund without a return (proposal, A10)"
+          }
+        }
+      },
+      "block_order": [
+        "item-1",
+        "item-2"
+      ]
     },
     "sp18": {
       "type": "gailc-reviews",
@@ -633,6 +669,20 @@
             "q": "How do I get help with an order?",
             "a": "<p>Email support@gailcpet.com with your order number. A person reads every message.</p>"
           }
+        },
+        "qa-9": {
+          "type": "qa",
+          "settings": {
+            "q": "Why buy the 3-pack plan instead of one pack?",
+            "a": "<p>One pack covers about ten walks. Three packs a month keeps one by the door, one in the car and one spare, and a single parcel keeps the price per wipe down.</p>"
+          }
+        },
+        "qa-10": {
+          "type": "qa",
+          "settings": {
+            "q": "Can I stop the subscription?",
+            "a": "<p>Yes. Skip, pause or cancel from your account before the next delivery ships.</p>"
+          }
         }
       },
       "block_order": [
@@ -643,7 +693,9 @@
         "qa-5",
         "qa-6",
         "qa-7",
-        "qa-8"
+        "qa-8",
+        "qa-9",
+        "qa-10"
       ]
     },
     "sp20": {

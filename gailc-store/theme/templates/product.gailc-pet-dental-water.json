@@ -4,18 +4,24 @@
     "main": {
       "type": "gailc-pdp",
       "settings": {
-        "headline": "A 300 mL bottle of mouth care for the water bowl",
+        "headline": "Fill the bowl. Mouth care done.",
         "cta_label": "Add to cart",
         "pack_notes": true,
         "show_details": false,
         "guarantee_days": 0,
         "gallery": "g-pdw-cut-dog\ng-pdw-cut-cat\ng-pdw-ugc-13\ng-pdw-ugc-9\ng-pdw-ugc-10",
         "badge": "gailc-badge-stomach",
-        "subhead": "Separate formulas for cats and dogs. Measure, mix, and let them drink.",
+        "subhead": "10 mL in every 100 mL of water, in a formula made for your cat or your dog. Nothing to hold, nothing to chase.",
         "summary": "Pet Dental Water is a 300 mL water additive with a cat formula and a dog formula. Measure 10 mL into every 100 mL of drinking water and your pet's mouth-care routine happens while they drink. No brush and no struggle. Pick the bottle marked for your pet, and keep a bowl of plain water nearby.",
         "benefits": "A cat formula and a dog formula, each clearly marked\nMeasured in millilitres: 10 mL per 100 mL of water\nA 300 mL bottle for daily use\nRides on drinking, so there is nothing to hold or brush",
         "packs": "One 300 mL bottle of the cat formula.\nOne 300 mL bottle of the dog formula.",
-        "safety": "Choose the bottle marked for your pet. Keep a bowl of plain fresh water available."
+        "safety": "Choose the bottle marked for your pet. Keep a bowl of plain fresh water available.",
+        "plan_name": "Fresh Bowl Plan",
+        "plan_every": 8,
+        "plan_ships": "The formula you choose",
+        "plan_why": "The bowl routine only works if the bottle never runs dry.",
+        "plan_perks": "Subscriber price on every delivery\nSkip, pause, change or cancel from your account\nA reminder email before each delivery ships",
+        "plan_todo": "subscriptions app and selling plans (gate 5); account portal supports skip, pause and cancel"
       },
       "blocks": {
         "assure-1": {
@@ -411,10 +417,10 @@
       "type": "gailc-sp-story",
       "settings": {
         "sp": "13",
-        "heading": "Fresh-water days, every day",
+        "heading": "One more step in filling the bowl, and that is all",
         "surface": "dark",
         "eyebrow": "The outcome",
-        "lead": "Imagine mouth care as one more step in filling the bowl.",
+        "lead": "Imagine mouth care as easy as pouring water: measure, mix, set the bowl down. No brush, no struggle, no second person.",
         "body": "<p>You measure the water, add the formula and put the bowl down. No struggle before it, no guilt after it. Your pet does the rest, every time they drink, and you get the close moments back without the battle.</p>",
         "layout": "promise",
         "asset": "g-pdw-ugc-5.webp",
@@ -522,11 +528,11 @@
       "type": "gailc-sp-offer",
       "settings": {
         "sp": "16",
-        "heading": "Choose your formula",
+        "heading": "The Fresh Bowl Starter",
         "surface": "page",
         "eyebrow": "The offer",
-        "lead": "One 300 mL bottle, in the formula made for your pet.",
-        "body": "<p>Pick the cat formula or the dog formula. Homes with both a cat and a dog can keep one of each, because each species has its own bottle and label. The price you see is the price you pay, with no made-up discount.</p>",
+        "lead": "A full 300 mL bottle in the formula for your pet, with the measure printed so it is right every time.",
+        "body": "<p>Fill the bowl, measure once, done. Mouth care that rides on something your pet already does every day. The price you see is the price you pay, with no made-up discount.</p>",
         "packs": "One 300 mL bottle of the cat formula.\nOne 300 mL bottle of the dog formula.",
         "urgency": "A routine only works once it starts. Order today and the first bowl can be down the day your bottle arrives.",
         "urgency_todo": "US delivery time and daily dispatch cut-off",
@@ -534,8 +540,47 @@
         "cta_label": "Choose your formula",
         "scarcity": "We do not run countdown timers or fake low-stock warnings. If an option is out of stock, this page says so and the button switches off. When stock is tracked and running low, the real number shows here, and nothing else.",
         "scarcity_todo": "batch size or restock lead time, if supply is limited in practice",
-        "show_stock": true
-      }
+        "show_stock": true,
+        "offer_name": "The Fresh Bowl Starter",
+        "plan_name": "Fresh Bowl Plan",
+        "plan_every": 8,
+        "plan_ships": "The formula you choose",
+        "plan_why": "The bowl routine only works if the bottle never runs dry.",
+        "plan_perks": "Subscriber price on every delivery\nSkip, pause, change or cancel from your account\nA reminder email before each delivery ships",
+        "plan_todo": "subscriptions app and selling plans (gate 5); account portal supports skip, pause and cancel"
+      },
+      "blocks": {
+        "item-1": {
+          "type": "item",
+          "settings": {
+            "kind": "included",
+            "title": "Pet Dental Water, 300 mL",
+            "text": "A cat formula and a dog formula, each clearly marked."
+          }
+        },
+        "item-2": {
+          "type": "item",
+          "settings": {
+            "kind": "included",
+            "title": "A millilitre measure",
+            "text": "10 mL per 100 mL of drinking water. No pump counting."
+          }
+        },
+        "item-3": {
+          "type": "item",
+          "settings": {
+            "kind": "perk",
+            "title": "The GAILC Promise",
+            "text": "If it is not right for your pet, email us within 30 days and we refund you. No need to send it back.",
+            "todo": "The GAILC Promise: 30 days, refund without a return (proposal, A10)"
+          }
+        }
+      },
+      "block_order": [
+        "item-1",
+        "item-2",
+        "item-3"
+      ]
     },
     "sp18": {
       "type": "gailc-reviews",
@@ -678,6 +723,20 @@
             "q": "How do I get help with an order?",
             "a": "<p>Email support@gailcpet.com with your order number. A person reads every message.</p>"
           }
+        },
+        "qa-9": {
+          "type": "qa",
+          "settings": {
+            "q": "Is it worth more than a basic water additive?",
+            "a": "<p>It is made in separate cat and dog formulas, measured in millilitres, by a brand that answers your email. If it is not right, you get your money back.</p>"
+          }
+        },
+        "qa-10": {
+          "type": "qa",
+          "settings": {
+            "q": "Can I stop the subscription?",
+            "a": "<p>Yes. Skip, pause or cancel from your account before the next delivery ships.</p>"
+          }
         }
       },
       "block_order": [
@@ -688,7 +747,9 @@
         "qa-5",
         "qa-6",
         "qa-7",
-        "qa-8"
+        "qa-8",
+        "qa-9",
+        "qa-10"
       ]
     },
     "sp20": {

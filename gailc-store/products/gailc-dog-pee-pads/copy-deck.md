@@ -33,9 +33,9 @@ The gallery shows the real product: studio cut-outs on the GAILC plate first, th
 
 ## 02 · Headline
 
-### One spot for your dog, not the whole floor
+### Come home and say hello before you check the floor
 
-Absorbent indoor potty pads that lie flat and lift away.
+Extra-thick pads that lie flat and give your dog one consistent spot to learn.
 
 ## 03 · Summary
 
@@ -56,6 +56,7 @@ A puppy, a small dog or an older dog without a set spot will choose its own, and
 
 [OFFER: Trial pack · 5 medium pads | [CONFIRM: price] | | Five medium pads. Labelled size 45 × 60 cm (about 18 × 24 in). US measurements pending. | ]
 [OFFER: Standard pack | [CONFIRM: price] | | GAILC lists 40 medium pads or 20 large pads. [CONFIRM: US pack size] | ]
+[PLAN: Pad Drop | 4 | Your pads | Running out is how accidents restart. Pads arrive every four weeks. | Subscriber price on every delivery; Skip, pause, change or cancel from your account; A reminder email before each delivery ships | [CONFIRM: subscriptions app and selling plans (gate 5); account portal supports skip, pause and cancel]]
 [CTA: Add to cart]
 
 Lay the pad flat in a consistent spot. Reward your dog promptly after they use it.
@@ -246,7 +247,7 @@ The five-pad bag and GAILC's size chart say 45 × 60 cm. If you need an exact fi
 
 Every home and every pet is different, and some take a few days to settle into something new. If Dog Pee Pads is not right for your dog, email support@gailcpet.com with your order number. A person reads every message and will put it right. We would rather fix a problem than keep a sale.
 
-[GUARANTEE: [CONFIRM: guarantee name, number of days and refund terms (A10). The money-back heading above switches on when the days are set]]
+[GUARANTEE: [CONFIRM: guarantee terms (A10). Proposal: The GAILC Promise, 30 days, refund without a return. The money-back heading above switches on when the days are set]]
 
 [CTA: Add Dog Pee Pads]
 
@@ -254,15 +255,22 @@ Every home and every pet is different, and some take a few days to settle into s
 
 <!-- @eyebrow The offer -->
 <!-- @surface page -->
+<!-- @offer_name The New Puppy Floor-Saver Kit -->
 
-### Start with the trial pack
+### The New Puppy Floor-Saver Kit
 
-Five pads to see how your dog takes to them.
+A full pack of extra-thick pads, and a 5-pad trial pack if you want to test the spot first.
 
-The trial pack is the low-commitment way to begin. When the routine sticks, the standard pack keeps you stocked. The price you see is the price you pay, with no made-up discount.
+Coming home and greeting your dog first, because the floor is not a worry any more. The price you see is the price you pay, with no made-up discount.
+
+[STACK: included | 40 extra-thick pads, size M | An absorbent top over a backing that lies flat.]
+[STACK: included | A three-step training routine | Lay it flat, guide your dog to it, reward straight away.]
+[STACK: perk | The GAILC Promise | If it is not right for your pet, email us within 30 days and we refund you. No need to send it back. [CONFIRM: The GAILC Promise: 30 days, refund without a return (proposal, A10)]]
 
 [OFFER: Trial pack · 5 medium pads | [CONFIRM: price] | | Five medium pads. Labelled size 45 × 60 cm (about 18 × 24 in). US measurements pending. | ]
 [OFFER: Standard pack | [CONFIRM: price] | | GAILC lists 40 medium pads or 20 large pads. [CONFIRM: US pack size] | ]
+
+[PLAN: Pad Drop | 4 | Your pads | Running out is how accidents restart. Pads arrive every four weeks. | Subscriber price on every delivery; Skip, pause, change or cancel from your account; A reminder email before each delivery ships | [CONFIRM: subscriptions app and selling plans (gate 5); account portal supports skip, pause and cancel]]
 
 Urgency: Training works best from day one. Order today and the first pad can be down the day it arrives.
 
@@ -321,6 +329,12 @@ They are real reviews from buyers on GAILC's own store listings in China, transl
 
 **Q: How do I get help with an order?**
 Email support@gailcpet.com with your order number. A person reads every message.
+
+**Q: Can I change the delivery rhythm as my dog learns?**
+Yes. Change, skip or pause from your account.
+
+**Q: Can I stop the subscription?**
+Yes. Cancel from your account before the next delivery ships.
 
 ## 20 · Highlight Customer Service Options
 

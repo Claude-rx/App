@@ -4,18 +4,24 @@
     "main": {
       "type": "gailc-pdp",
       "settings": {
-        "headline": "Two presses for fresher moments, wherever you are",
+        "headline": "Two presses after dinner, wherever you are",
         "cta_label": "Add to cart",
         "pack_notes": true,
         "show_details": false,
         "guarantee_days": 0,
         "gallery": "g-oral-cut\ng-oral-cut-duo\ng-oral-how\ng-oral-when\ng-oral-ugc-5",
         "badge": "gailc-badge-stomach",
-        "subhead": "A 10 mL twist-and-press oral spray for dogs and cats, small enough for a pocket.",
+        "subhead": "A 10 mL twist-and-press spray for dogs and cats. Small enough for a pocket, quick enough for every day.",
         "summary": "Pet Oral Care Spray is a 10 mL dispenser for the moments you notice your pet's breath: after meals, when breath smells and before bed. Twist it open, aim toward the mouth and press two to three times, then twist it closed. It fits in a pocket or a bag, so it is there when you need it.",
         "benefits": "Twist to open, press to spray, twist to close\nTwo to three presses per use, as shown in the guide\nA 10 mL dispenser that fits a pocket\nFor dogs and cats",
         "packs": "One 10 mL twist-and-press oral spray.",
-        "safety": "Aim toward your pet's mouth and press two to three times. Close the dispenser after use."
+        "safety": "Aim toward your pet's mouth and press two to three times. Close the dispenser after use.",
+        "plan_name": "Pocket Spray Plan",
+        "plan_every": 4,
+        "plan_ships": "A fresh 10 mL spray",
+        "plan_why": "A spare is already in the drawer when the one in your pocket runs low.",
+        "plan_perks": "Subscriber price on every delivery\nSkip, pause, change or cancel from your account\nA reminder email before each delivery ships",
+        "plan_todo": "presses per bottle, which sets the rhythm; supplier cost, which sets the price; subscriptions app and selling plans (gate 5); account portal supports skip, pause and cancel"
       },
       "blocks": {
         "assure-1": {
@@ -520,11 +526,11 @@
       "type": "gailc-sp-offer",
       "settings": {
         "sp": "16",
-        "heading": "Keep one where you need it",
+        "heading": "The Pocket Fresh Spray",
         "surface": "page",
         "eyebrow": "The offer",
-        "lead": "One 10 mL spray. One in the bag, one by the sofa, if you like.",
-        "body": "<p>The spray is small on purpose, so it can live where the moments happen: by the door, in the car or in your coat pocket. The price you see is the price you pay, with no made-up discount.</p>",
+        "lead": "One 10 mL spray that lives in your pocket or bag.",
+        "body": "<p>A quick press after dinner, in your pocket wherever you go, so close moments stay easy. The price you see is the price you pay, with no made-up discount.</p>",
         "packs": "One 10 mL twist-and-press oral spray.",
         "urgency": "The next \"after dinner\" is tonight. Order today and the spray can be in your pocket the day it arrives.",
         "urgency_todo": "US delivery time and daily dispatch cut-off",
@@ -532,8 +538,38 @@
         "cta_label": "Add the spray",
         "scarcity": "We do not run countdown timers or fake low-stock warnings. If an option is out of stock, this page says so and the button switches off. When stock is tracked and running low, the real number shows here, and nothing else.",
         "scarcity_todo": "batch size or restock lead time, if supply is limited in practice",
-        "show_stock": true
-      }
+        "show_stock": true,
+        "offer_name": "The Pocket Fresh Spray",
+        "plan_name": "Pocket Spray Plan",
+        "plan_every": 4,
+        "plan_ships": "A fresh 10 mL spray",
+        "plan_why": "A spare is already in the drawer when the one in your pocket runs low.",
+        "plan_perks": "Subscriber price on every delivery\nSkip, pause, change or cancel from your account\nA reminder email before each delivery ships",
+        "plan_todo": "presses per bottle, which sets the rhythm; supplier cost, which sets the price; subscriptions app and selling plans (gate 5); account portal supports skip, pause and cancel"
+      },
+      "blocks": {
+        "item-1": {
+          "type": "item",
+          "settings": {
+            "kind": "included",
+            "title": "Pet Oral Care Spray, 10 mL",
+            "text": "Twist, press two or three times, twist closed."
+          }
+        },
+        "item-2": {
+          "type": "item",
+          "settings": {
+            "kind": "perk",
+            "title": "The GAILC Promise",
+            "text": "If it is not right for your pet, email us within 30 days and we refund you. No need to send it back.",
+            "todo": "The GAILC Promise: 30 days, refund without a return (proposal, A10)"
+          }
+        }
+      },
+      "block_order": [
+        "item-1",
+        "item-2"
+      ]
     },
     "sp18": {
       "type": "gailc-reviews",
@@ -675,6 +711,13 @@
             "q": "How do I get help with an order?",
             "a": "<p>Email support@gailcpet.com with your order number. A person reads every message.</p>"
           }
+        },
+        "qa-9": {
+          "type": "qa",
+          "settings": {
+            "q": "Is it a replacement for brushing or dental water?",
+            "a": "<p>No. It is a quick step for after meals. Brushing and dental water are separate routines in the GAILC range.</p>"
+          }
         }
       },
       "block_order": [
@@ -685,7 +728,8 @@
         "qa-5",
         "qa-6",
         "qa-7",
-        "qa-8"
+        "qa-8",
+        "qa-9"
       ]
     },
     "sp20": {

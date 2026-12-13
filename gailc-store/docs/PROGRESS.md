@@ -101,6 +101,9 @@ Live theme: `GAILC Brand v2 (build) — 2026-12-11` (ID 187774828621), published
 - [x] `docs/PRICING.xlsx`: 61 variants, formulas for cost → rule price → charm price → margin → per-unit, SKU plan, 4 bundles. **Gate 2:** needs supplier costs (O-3)
 - [x] Collections fixed (D-41); missing tags added to Pet Dental Water
 - [ ] Write SKUs, weights, HS codes once the sheet is approved (D-40); media order, feeds
+- [x] Pricing from real costs (D-62): 1688 supplier costs, shipping by weight at (85 ¥ × kg) + 20 ¥, CPA, card and fixed costs, 30% profit floor, landed-cost cap; 43 sell units, 17 subscription plans, 7 systems, 61 variants; 1,179 formulas, 0 errors. **Gate 2**
+- [x] Offers and subscriptions on every product page (D-63): named offer, "What you get" card, subscribe-and-save plan (live once a subscriptions app exists, gate 5), dream-outcome headlines, the GAILC Promise proposal; `docs/OFFERS.md`
+- [x] Home (D-64): white hero back, calmer bands, dream-outcome subhead, FAQ answers refunds and refills
 - [ ] Full QA, final report → **gate 1**
 
 ## Open approvals
@@ -110,7 +113,9 @@ Live theme: `GAILC Brand v2 (build) — 2026-12-11` (ID 187774828621), published
 | — | **Were the publishes of `GAILC Brand v2 — 2026-12-11` (11 Dec, 16:22 UTC) and `GAILC Brand v2 (build) — 2026-12-11` (12 Dec, about 04:58 UTC) intended?** | **Needs Zed** (D-25, D-39, Z-17, Z-19) |
 | Checkpoint 1 | Brand System | No answer yet; work continued on the recommended defaults |
 | Checkpoint 2 | Dog Dental Water sales page | **Waiting** |
-| Gate 2 | Prices: every variant is 0.00 | `PRICING.xlsx` ready: type supplier costs in column I, then approve |
+| Gate 2 | Prices: launch, 17 plans, 7 systems (`PRICING.xlsx`, `OFFERS.md`). Every variant is still 0.00 in Shopify | **Needs Zed** |
+| Gate 5 | Subscriptions app to create selling plans (Z-27) | Needs Zed |
+| A10 | The GAILC Promise terms (Z-3) | Needs Zed |
 | Store setting | US shipping zone and rates. Today: Hong Kong only | Needs Zed |
 | Gate 3 | Remove 4 Chamomile variants; merge 5 legacy dental-water listings; redirects | Rows marked red in `PRICING.xlsx` |
 | Gate 3 | Cat Litter Companion: remove 3 flagged product photos, add the clean sachet first (Z-24) | Needs Zed |

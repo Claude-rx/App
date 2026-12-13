@@ -4,18 +4,24 @@
     "main": {
       "type": "gailc-pdp",
       "settings": {
-        "headline": "A proper wash for the bowl your pet eats from every day",
+        "headline": "They eat from it every day. Give it a real wash.",
         "cta_label": "Add to cart",
         "pack_notes": true,
         "show_details": false,
         "guarantee_days": 0,
         "gallery": "g-mou-cut\ng-mou-cut-trio\ng-mou-ugc-4\ng-mou-ugc-2",
         "badge": "gailc-badge-environment",
-        "subhead": "A pump-dispensed foam for pet bowls. Wipe, rinse thoroughly, refill.",
+        "subhead": "One pump of dense foam, a wipe, a thorough rinse. A proper routine for the bowl your pet uses most.",
         "summary": "Most pet bowls get a quick rinse and a refill, and the greasy film stays. Pet Bowl Cleaning Mousse gives the bowl its own routine. One pump puts dense foam on a damp pad. Wipe the inside and the rim, rinse the bowl thoroughly with clean water, and refill. Buyers say it rinses off easily, with no harsh smell.",
         "benefits": "Dense foam from a pump, right where you wash\nWipe the inside and rim, then rinse thoroughly\nBuyers say it rinses off in one go\nA 300 mL pump bottle",
         "packs": "One 300 mL pump bottle of bowl-washing mousse.",
-        "safety": "Rinse the bowl thoroughly with clean water before refilling it with food or drinking water."
+        "safety": "Rinse the bowl thoroughly with clean water before refilling it with food or drinking water.",
+        "plan_name": "Bowl Refill Plan",
+        "plan_every": 12,
+        "plan_ships": "Mousse for your pump",
+        "plan_why": "Refills arrive before the pump runs dry; the supplier adds a fresh foam pump head to repeat refill orders.",
+        "plan_perks": "Subscriber price on every delivery\nSkip, pause, change or cancel from your account\nA reminder email before each delivery ships",
+        "plan_todo": "subscriptions app and selling plans (gate 5); account portal supports skip, pause and cancel"
       },
       "blocks": {
         "assure-1": {
@@ -507,11 +513,11 @@
       "type": "gailc-sp-offer",
       "settings": {
         "sp": "16",
-        "heading": "Give the bowl its own routine",
+        "heading": "The Clean Bowl Ritual",
         "surface": "page",
         "eyebrow": "The offer",
-        "lead": "One 300 mL pump bottle by the sink.",
-        "body": "<p>Keep it next to the tap where you wash the bowls. A pump of foam per wash, so a bottle lasts many feeding times. The price you see is the price you pay, with no made-up discount.</p>",
+        "lead": "The mousse, a loofah scrubber, and a routine you will keep.",
+        "body": "<p>Feeding time with nothing nagging at you: a bowl as properly washed as your own plate. The price you see is the price you pay, with no made-up discount.</p>",
         "packs": "One 300 mL pump bottle of bowl-washing mousse.",
         "urgency": "The next meal is a few hours away. Order today and the bottle can be by the sink the day it arrives.",
         "urgency_todo": "US delivery time and daily dispatch cut-off",
@@ -519,8 +525,47 @@
         "cta_label": "Add the mousse",
         "scarcity": "We do not run countdown timers or fake low-stock warnings. If an option is out of stock, this page says so and the button switches off. When stock is tracked and running low, the real number shows here, and nothing else.",
         "scarcity_todo": "batch size or restock lead time, if supply is limited in practice",
-        "show_stock": true
-      }
+        "show_stock": true,
+        "offer_name": "The Clean Bowl Ritual",
+        "plan_name": "Bowl Refill Plan",
+        "plan_every": 12,
+        "plan_ships": "Mousse for your pump",
+        "plan_why": "Refills arrive before the pump runs dry; the supplier adds a fresh foam pump head to repeat refill orders.",
+        "plan_perks": "Subscriber price on every delivery\nSkip, pause, change or cancel from your account\nA reminder email before each delivery ships",
+        "plan_todo": "subscriptions app and selling plans (gate 5); account portal supports skip, pause and cancel"
+      },
+      "blocks": {
+        "item-1": {
+          "type": "item",
+          "settings": {
+            "kind": "included",
+            "title": "Bowl Cleaning Mousse, 300 mL",
+            "text": "One pump of foam on a damp pad, wipe, rinse thoroughly."
+          }
+        },
+        "item-2": {
+          "type": "item",
+          "settings": {
+            "kind": "bonus",
+            "title": "A loofah scrubber",
+            "text": "The supplier packs one with every mousse bottle."
+          }
+        },
+        "item-3": {
+          "type": "item",
+          "settings": {
+            "kind": "perk",
+            "title": "The GAILC Promise",
+            "text": "If it is not right for your pet, email us within 30 days and we refund you. No need to send it back.",
+            "todo": "The GAILC Promise: 30 days, refund without a return (proposal, A10)"
+          }
+        }
+      },
+      "block_order": [
+        "item-1",
+        "item-2",
+        "item-3"
+      ]
     },
     "sp18": {
       "type": "gailc-reviews",
@@ -647,6 +692,13 @@
             "q": "How do I get help with an order?",
             "a": "<p>Email support@gailcpet.com with your order number. A person reads every message.</p>"
           }
+        },
+        "qa-9": {
+          "type": "qa",
+          "settings": {
+            "q": "Can I stop the subscription?",
+            "a": "<p>Yes. Skip, pause or cancel from your account before the next delivery ships.</p>"
+          }
         }
       },
       "block_order": [
@@ -657,7 +709,8 @@
         "qa-5",
         "qa-6",
         "qa-7",
-        "qa-8"
+        "qa-8",
+        "qa-9"
       ]
     },
     "sp20": {

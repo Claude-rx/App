@@ -18,6 +18,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import offer_deck  # noqa: E402  (offers, plans and objection FAQs from offer_specs.py)
 
 DISCLAIMER = "Not intended to diagnose, treat, cure or prevent any disease. Ask your veterinarian about health concerns."
 CARE = "Mist surfaces, not pets. Keep pets away until the area is dry."
@@ -215,7 +216,7 @@ We only show what is on file. Where proof is still missing, we say nothing rathe
 
 Every home and every pet is different, and some take a few days to settle into something new. If {name} is not right for {pet_words}, email support@gailcpet.com with your order number. A person reads every message and will put it right. We would rather fix a problem than keep a sale.
 
-[GUARANTEE: [CONFIRM: guarantee name, number of days and refund terms (A10). The money-back heading above switches on when the days are set]]
+[GUARANTEE: [CONFIRM: guarantee terms (A10). Proposal: The GAILC Promise, 30 days, refund without a return. The money-back heading above switches on when the days are set]]
 
 [CTA: Add {name}]
 """)
@@ -305,7 +306,7 @@ def main(argv):
             continue
         dest = ROOT / "products" / sp["handle"] / "copy-deck.md"
         dest.parent.mkdir(parents=True, exist_ok=True)
-        dest.write_text(deck(sp), encoding="utf-8")
+        dest.write_text(offer_deck.apply(deck(sp), sp["handle"]), encoding="utf-8")
         n += 1
         print("wrote", dest.relative_to(ROOT))
     print(n, "decks")

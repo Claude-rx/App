@@ -4,18 +4,24 @@
     "main": {
       "type": "gailc-pdp",
       "settings": {
-        "headline": "Bath day in two proper steps",
+        "headline": "Bath day, done properly in two steps",
         "cta_label": "Add to cart",
         "pack_notes": true,
         "show_details": false,
         "guarantee_days": 0,
         "gallery": "g-sh-cut\ng-sh-cut-shampoo\ng-sh-cut-conditioner",
         "badge": "gailc-badge-skin",
-        "subhead": "A wash, then a conditioner. A matching pair in pump bottles for your dog's coat.",
+        "subhead": "Wash, then condition. Pump bottles made for dogs, so bath day is a routine, not a race.",
         "summary": "A quick wash with whatever is under the sink leaves the coat hard to brush and bath day feeling rushed. GAILC Dog Shampoo & Conditioner gives bath day two clear steps. Lather the shampoo and massage for 3 to 5 minutes, then rinse. Work the conditioner through the coat for 5 minutes, then rinse and dry.",
         "benefits": "Two clear steps: wash, then condition\nPump bottles: 350 mL shampoo, 250 mL conditioner\nA matching pair, or either bottle on its own\nSeparate formulas for different coat types in the GAILC range",
         "packs": "One 350 mL shampoo and one 250 mL conditioner. The photos show the long-coat pair.\n350 mL shampoo. The photos show the long-coat formula.\n250 mL conditioner. The photos show the long-coat formula.",
-        "safety": "Rinse thoroughly after each step. Keep it away from your dog's eyes."
+        "safety": "Rinse thoroughly after each step. Keep it away from your dog's eyes.",
+        "plan_name": "Bath Day Plan",
+        "plan_every": 8,
+        "plan_ships": "Your shampoo",
+        "plan_why": "Bath day keeps its rhythm when the bottle is never empty.",
+        "plan_perks": "Subscriber price on every delivery\nSkip, pause, change or cancel from your account\nA reminder email before each delivery ships",
+        "plan_todo": "subscriptions app and selling plans (gate 5); account portal supports skip, pause and cancel"
       },
       "blocks": {
         "assure-1": {
@@ -515,11 +521,11 @@
       "type": "gailc-sp-offer",
       "settings": {
         "sp": "16",
-        "heading": "Choose your bath-day kit",
+        "heading": "The Two-Step Bath Day Set",
         "surface": "page",
         "eyebrow": "The offer",
-        "lead": "The matching pair, or either bottle on its own.",
-        "body": "<p>The pair gives you both steps in one order. If you already have one, add the other on its own. The price you see is the price you pay, with no made-up discount.</p>",
+        "lead": "The matching pair: 350 mL shampoo and 250 mL conditioner.",
+        "body": "<p>A bath day you do not dread: two proper steps, and a dog you want to bury your face in afterwards. The price you see is the price you pay, with no made-up discount.</p>",
         "packs": "One 350 mL shampoo and one 250 mL conditioner. The photos show the long-coat pair.\n350 mL shampoo. The photos show the long-coat formula.\n250 mL conditioner. The photos show the long-coat formula.",
         "urgency": "The next bath is probably closer than you think. Order today and the bottles can be by the tub the day they arrive.",
         "urgency_todo": "US delivery time and daily dispatch cut-off",
@@ -527,8 +533,47 @@
         "cta_label": "Choose your kit",
         "scarcity": "We do not run countdown timers or fake low-stock warnings. If an option is out of stock, this page says so and the button switches off. When stock is tracked and running low, the real number shows here, and nothing else.",
         "scarcity_todo": "batch size or restock lead time, if supply is limited in practice",
-        "show_stock": true
-      }
+        "show_stock": true,
+        "offer_name": "The Two-Step Bath Day Set",
+        "plan_name": "Bath Day Plan",
+        "plan_every": 8,
+        "plan_ships": "Your shampoo",
+        "plan_why": "Bath day keeps its rhythm when the bottle is never empty.",
+        "plan_perks": "Subscriber price on every delivery\nSkip, pause, change or cancel from your account\nA reminder email before each delivery ships",
+        "plan_todo": "subscriptions app and selling plans (gate 5); account portal supports skip, pause and cancel"
+      },
+      "blocks": {
+        "item-1": {
+          "type": "item",
+          "settings": {
+            "kind": "included",
+            "title": "Shampoo, 350 mL",
+            "text": "Lather, massage 3 to 5 minutes, rinse."
+          }
+        },
+        "item-2": {
+          "type": "item",
+          "settings": {
+            "kind": "included",
+            "title": "Conditioner, 250 mL",
+            "text": "Work through the coat for 5 minutes, rinse and dry."
+          }
+        },
+        "item-3": {
+          "type": "item",
+          "settings": {
+            "kind": "perk",
+            "title": "The GAILC Promise",
+            "text": "If it is not right for your pet, email us within 30 days and we refund you. No need to send it back.",
+            "todo": "The GAILC Promise: 30 days, refund without a return (proposal, A10)"
+          }
+        }
+      },
+      "block_order": [
+        "item-1",
+        "item-2",
+        "item-3"
+      ]
     },
     "sp18": {
       "type": "gailc-reviews",
@@ -610,6 +655,13 @@
             "q": "How do I get help with an order?",
             "a": "<p>Email support@gailcpet.com with your order number. A person reads every message.</p>"
           }
+        },
+        "qa-9": {
+          "type": "qa",
+          "settings": {
+            "q": "Can I stop the subscription?",
+            "a": "<p>Yes. Skip, pause or cancel from your account before the next delivery ships.</p>"
+          }
         }
       },
       "block_order": [
@@ -620,7 +672,8 @@
         "qa-5",
         "qa-6",
         "qa-7",
-        "qa-8"
+        "qa-8",
+        "qa-9"
       ]
     },
     "sp20": {

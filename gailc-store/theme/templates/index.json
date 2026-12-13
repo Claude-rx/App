@@ -6,7 +6,7 @@
       "settings": {
         "eyebrow": "Probiotic products for pets",
         "heading": "The baby-grade standard for pets.",
-        "text": "Start with the GAILC Mist Gun: a powered sprayer and 150 ml probiotic refills for the places pet smells settle. Floors, beds, sofas, litter corners. Press, mist the surface, let it dry.",
+        "text": "For homes where the dog gets the sofa and the cat gets the bed. The GAILC Mist Gun mists a probiotic refill onto the spots smells settle: floors, beds, sofas, litter corners. Press, mist, let it dry.",
         "btn_label": "Shop the Mist Gun for dogs",
         "btn_to": "dog-odor",
         "btn2_label": "For cats",
@@ -20,8 +20,8 @@
         "tick1": "",
         "tick2": "",
         "tick3": "",
-        "band": "yellow",
-        "spin_text": "The baby-grade standard · for pets ·"
+        "band": "none",
+        "spin_text": ""
       }
     },
     "pets": {
@@ -137,7 +137,7 @@
         "eyebrow": "How it works",
         "heading": "Three steps. [No pumping.]",
         "care": "Mist surfaces, not pets. Keep pets away until the area is dry.",
-        "band": "yellow"
+        "band": "none"
       },
       "blocks": {
         "s1": {
@@ -197,7 +197,7 @@
         "eyebrow": "The Probiotic System",
         "heading": "Three places [care starts]",
         "text": "GAILC sorts its range the way its packs do: the home around your pet, the skin and coat, and the mouth.",
-        "band": "ink"
+        "band": "none"
       },
       "blocks": {
         "c1": {
@@ -373,7 +373,7 @@
           "type": "qa",
           "settings": {
             "q": "What does GAILC make?",
-            "a": "<p>Everyday care for dogs and cats: odor care for the home, oral care, grooming, litter and treats. The Dog Odor Sprayer is where most homes start.</p>"
+            "a": "<p>Everyday care for dogs and cats: odor care for the home, oral care, grooming, litter and treats. New to GAILC? Start with the Mist Gun for your dog or cat.</p>"
           }
         },
         "qa-2": {
@@ -404,10 +404,28 @@
             "q": "How do I get help with an order?",
             "a": "<p>Email support@gailcpet.com with your order number and we will look it up.</p>"
           }
+        },
+        "q-promise": {
+          "type": "qa",
+          "settings": {
+            "q": "What if it is not right for my pet?",
+            "a": "<p>Email support@gailcpet.com within 30 days and we refund you. No need to send it back. A person reads every message.</p>",
+            "todo": "The GAILC Promise: 30 days, refund without a return (proposal, A10)"
+          }
+        },
+        "q-plan": {
+          "type": "qa",
+          "settings": {
+            "q": "Can refills arrive on a schedule?",
+            "a": "<p>Yes. Choose a plan on the product page and the next refill ships before the last one runs out, at the subscriber price. Skip, pause or cancel from your account.</p>",
+            "todo": "subscriptions app and selling plans (gate 5)"
+          }
         }
       },
       "block_order": [
         "qa-1",
+        "q-promise",
+        "q-plan",
         "qa-2",
         "qa-3",
         "qa-4",
@@ -418,7 +436,7 @@
       "type": "gailc-marquee",
       "settings": {
         "style": "wordmark",
-        "band": "yellow",
+        "band": "white",
         "speed": 36
       }
     },

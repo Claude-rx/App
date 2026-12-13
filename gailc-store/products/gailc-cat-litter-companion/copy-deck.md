@@ -25,18 +25,17 @@ accent_color: "#FFCC00"
 
 ## 01 · Hero Image or GIF
 
-<!-- @gallery g-clc-cut -->
 <!-- @badge environment -->
 
-[IMAGE: real GAILC product photo | the litter companion sachet on the GAILC plate, cropped from the supplier render. The carton shots are held back: they print certification marks and a claim the page cannot use (see LAUNCH_TODO L-12). IMAGE NEEDED: US-unit carton photo (C-14)]
+[IMAGE: real GAILC product photos from the product library | the litter companion carton and sachet (product photos from the store)]
 
 The gallery shows the real product: studio cut-outs on the GAILC plate first, then the pack details and buyer photos.
 
 ## 02 · Headline
 
-### One sachet, every time you change the litter
+### One sachet per change. Nothing to measure.
 
-A premeasured blend of probiotics, baking soda and enzymes for the litter tray.
+Premeasured 100 g sachets of probiotics, baking soda and enzymes. Tip one in, mix, done.
 
 ## 03 · Summary
 
@@ -56,6 +55,7 @@ Loose litter powders are messy to measure and easy to forget. GAILC Cat Litter C
 ## 05 · Call to Action with Offer
 
 [OFFER: Box · 5 × 100 g sachets | [CONFIRM: price] | | One box contains five 100 g sachets (500 g total). | ]
+[PLAN: Fresh Change Plan | 4 | A box of 5 sachets | One sachet per full litter change, five in a box, a new box every four weeks. [CONFIRM: change rhythm] | Subscriber price on every delivery; Skip, pause, change or cancel from your account; A reminder email before each delivery ships | [CONFIRM: subscriptions app and selling plans (gate 5); account portal supports skip, pause and cancel]]
 [CTA: Add to cart]
 
 Add one sachet each time you replace all the litter. Keep unused sachets sealed.
@@ -241,7 +241,7 @@ Add the next sachet when you replace the litter again. The directions give no fi
 
 Every home and every pet is different, and some take a few days to settle into something new. If Cat Litter Companion is not right for your cat, email support@gailcpet.com with your order number. A person reads every message and will put it right. We would rather fix a problem than keep a sale.
 
-[GUARANTEE: [CONFIRM: guarantee name, number of days and refund terms (A10). The money-back heading above switches on when the days are set]]
+[GUARANTEE: [CONFIRM: guarantee terms (A10). Proposal: The GAILC Promise, 30 days, refund without a return. The money-back heading above switches on when the days are set]]
 
 [CTA: Add Cat Litter Companion]
 
@@ -249,14 +249,20 @@ Every home and every pet is different, and some take a few days to settle into s
 
 <!-- @eyebrow The offer -->
 <!-- @surface page -->
+<!-- @offer_name The Fresh Change Box -->
 
-### Five litter changes in one box
+### The Fresh Change Box
 
-Five sealed 100 g sachets.
+Five premeasured sachets: one for each full litter change.
 
-Keep the box beside the litter bags so the sachet goes in at every full change. The price you see is the price you pay, with no made-up discount.
+A litter change with one extra step that never gets forgotten, because it is already measured. The price you see is the price you pay, with no made-up discount.
+
+[STACK: included | 5 × 100 g sachets | A blend of probiotics, baking soda and enzymes.]
+[STACK: perk | The GAILC Promise | If it is not right for your pet, email us within 30 days and we refund you. No need to send it back. [CONFIRM: The GAILC Promise: 30 days, refund without a return (proposal, A10)]]
 
 [OFFER: Box · 5 × 100 g sachets | [CONFIRM: price] | | One box contains five 100 g sachets (500 g total). | ]
+
+[PLAN: Fresh Change Plan | 4 | A box of 5 sachets | One sachet per full litter change, five in a box, a new box every four weeks. [CONFIRM: change rhythm] | Subscriber price on every delivery; Skip, pause, change or cancel from your account; A reminder email before each delivery ships | [CONFIRM: subscriptions app and selling plans (gate 5); account portal supports skip, pause and cancel]]
 
 Urgency: Your next full change is the moment to start. Order today and the box can be beside the litter the day it arrives.
 
@@ -320,6 +326,9 @@ They are real reviews from buyers on GAILC's own store listings in China, transl
 
 **Q: How do I get help with an order?**
 Email support@gailcpet.com with your order number. A person reads every message.
+
+**Q: Can I stop the subscription?**
+Yes. Skip, pause or cancel from your account before the next delivery ships.
 
 ## 20 · Highlight Customer Service Options
 

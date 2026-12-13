@@ -4,13 +4,13 @@
     "main": {
       "type": "gailc-pdp",
       "settings": {
-        "headline": "A familiar litter tray that folds flat",
+        "headline": "Your cat's corner, set up anywhere in a minute",
         "cta_label": "Add to cart",
         "pack_notes": true,
         "show_details": false,
         "guarantee_days": 0,
         "gallery": "g-flb-cut\ng-flb-pour",
-        "subhead": "Opens into a freestanding tray, folds away between uses. Two sizes, 15 cm sides.",
+        "subhead": "A litter tray that opens into a freestanding box and folds flat again, with a scoop included.",
         "summary": "Travelling with a cat, visiting family or setting up a spare room means a second litter tray, and rigid trays are bulky to carry and store. GAILC Folding Litter Box opens into a freestanding tray and folds flat again. Handles give you a grip on the empty box. Choose 40 × 40 cm or 45 × 45 cm, both with 15 cm sides.",
         "benefits": "Sides fold inward for storage, open into a freestanding tray\nHandles to grip the empty box\nTwo sizes: 40 × 40 cm or 45 × 45 cm, 15 cm sides\nBuyers use it for trips home and as a second tray",
         "packs": "Small tray, 40 × 40 cm open with 15 cm sides (about 15¾ × 15¾ × 6 in).\nLarge tray, 45 × 45 cm open with 15 cm sides (about 17¾ × 17¾ × 6 in).",
@@ -515,11 +515,11 @@
       "type": "gailc-sp-offer",
       "settings": {
         "sp": "16",
-        "heading": "Choose your size",
+        "heading": "The Anywhere Litter Corner",
         "surface": "page",
         "eyebrow": "The offer",
-        "lead": "Small for most cats and trips, large for more room.",
-        "body": "<p>Measure your cat and the spot first. One buyer said the small was just right for a 5 kg cat; another with a larger cat wanted more length. The price you see is the price you pay, with no made-up discount.</p>",
+        "lead": "The folding tray in your size, with the scoop.",
+        "body": "<p>Arriving anywhere and setting up your cat's corner in a minute. The price you see is the price you pay, with no made-up discount.</p>",
         "packs": "Small tray, 40 × 40 cm open with 15 cm sides (about 15¾ × 15¾ × 6 in).\nLarge tray, 45 × 45 cm open with 15 cm sides (about 17¾ × 17¾ × 6 in).",
         "urgency": "The next trip is easier when the tray is already packed. Order today and it can fold into your bag the day it arrives.",
         "urgency_todo": "US delivery time and daily dispatch cut-off",
@@ -527,8 +527,41 @@
         "cta_label": "Choose your size",
         "scarcity": "We do not run countdown timers or fake low-stock warnings. If an option is out of stock, this page says so and the button switches off. When stock is tracked and running low, the real number shows here, and nothing else.",
         "scarcity_todo": "batch size or restock lead time, if supply is limited in practice",
-        "show_stock": true
-      }
+        "show_stock": true,
+        "offer_name": "The Anywhere Litter Corner"
+      },
+      "blocks": {
+        "item-1": {
+          "type": "item",
+          "settings": {
+            "kind": "included",
+            "title": "Folding litter box",
+            "text": "40 × 40 cm or 45 × 45 cm, 15 cm sides."
+          }
+        },
+        "item-2": {
+          "type": "item",
+          "settings": {
+            "kind": "bonus",
+            "title": "A litter scoop",
+            "text": "Included in the box."
+          }
+        },
+        "item-3": {
+          "type": "item",
+          "settings": {
+            "kind": "perk",
+            "title": "The GAILC Promise",
+            "text": "If it is not right for your pet, email us within 30 days and we refund you. No need to send it back.",
+            "todo": "The GAILC Promise: 30 days, refund without a return (proposal, A10)"
+          }
+        }
+      },
+      "block_order": [
+        "item-1",
+        "item-2",
+        "item-3"
+      ]
     },
     "sp18": {
       "type": "gailc-reviews",

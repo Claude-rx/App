@@ -4,18 +4,24 @@
     "main": {
       "type": "gailc-pdp",
       "settings": {
-        "headline": "A probiotic in sealed single vials",
+        "headline": "A daily routine with nothing to measure",
         "cta_label": "Add to cart",
         "pack_notes": true,
         "show_details": false,
         "guarantee_days": 0,
         "gallery": "g-liq-cut\ng-liq-cut-cat\ng-liq-cut-dog",
         "badge": "gailc-badge-stomach",
-        "subhead": "Six vials per box. 3 mL vials for cats, 6 mL vials for dogs.",
+        "subhead": "Sealed single-use vials: 3 mL for cats, 6 mL for dogs. Open one, follow the box, done.",
         "summary": "Open tubs and scoops are hard to portion and easy to leave open on the counter. GAILC Liquid Probiotic for Pets comes in sealed single-use vials, six to a box. Cats get 3 mL vials and dogs get 6 mL vials. GAILC recommends keeping them refrigerated. Check the feeding directions on your box before opening a vial.",
         "benefits": "Sealed single-use vials: one opened at a time\nSpecies-specific sizes: 3 mL for cats, 6 mL for dogs\nSix vials per box\nKeep refrigerated, as GAILC recommends",
         "packs": "Six single-use 3 mL vials of the cat formula (18 mL total).\nSix single-use 6 mL vials of the dog formula (36 mL total).",
-        "safety": "Choose the formula labelled for your pet. Check the feeding directions on the box before opening a vial."
+        "safety": "Choose the formula labelled for your pet. Check the feeding directions on the box before opening a vial.",
+        "plan_name": "Daily Vial Plan",
+        "plan_every": 4,
+        "plan_ships": "The box you choose",
+        "plan_why": "A routine only works if the next box is already in the fridge.",
+        "plan_perks": "Subscriber price on every delivery\nSkip, pause, change or cancel from your account\nA reminder email before each delivery ships",
+        "plan_todo": "serving size, which sets the delivery rhythm; subscriptions app and selling plans (gate 5); account portal supports skip, pause and cancel"
       },
       "blocks": {
         "assure-1": {
@@ -506,11 +512,11 @@
       "type": "gailc-sp-offer",
       "settings": {
         "sp": "16",
-        "heading": "Choose the formula for your pet",
+        "heading": "The Daily Vial Routine",
         "surface": "page",
         "eyebrow": "The offer",
-        "lead": "Six sealed vials per box, for a cat or a dog.",
-        "body": "<p>Pick the cat box of six 3 mL vials or the dog box of six 6 mL vials. Homes with both can order one of each. The price you see is the price you pay, with no made-up discount.</p>",
+        "lead": "Sealed vials in the size made for your pet.",
+        "body": "<p>A routine that is obvious every day: one sealed vial, no measuring, no doubt. The price you see is the price you pay, with no made-up discount.</p>",
         "packs": "Six single-use 3 mL vials of the cat formula (18 mL total).\nSix single-use 6 mL vials of the dog formula (36 mL total).",
         "urgency": "Starting a routine is easier with the box already in the fridge. Order today and it can be there the day it arrives.",
         "urgency_todo": "US delivery time and daily dispatch cut-off",
@@ -518,8 +524,38 @@
         "cta_label": "Choose your formula",
         "scarcity": "We do not run countdown timers or fake low-stock warnings. If an option is out of stock, this page says so and the button switches off. When stock is tracked and running low, the real number shows here, and nothing else.",
         "scarcity_todo": "batch size or restock lead time, if supply is limited in practice",
-        "show_stock": true
-      }
+        "show_stock": true,
+        "offer_name": "The Daily Vial Routine",
+        "plan_name": "Daily Vial Plan",
+        "plan_every": 4,
+        "plan_ships": "The box you choose",
+        "plan_why": "A routine only works if the next box is already in the fridge.",
+        "plan_perks": "Subscriber price on every delivery\nSkip, pause, change or cancel from your account\nA reminder email before each delivery ships",
+        "plan_todo": "serving size, which sets the delivery rhythm; subscriptions app and selling plans (gate 5); account portal supports skip, pause and cancel"
+      },
+      "blocks": {
+        "item-1": {
+          "type": "item",
+          "settings": {
+            "kind": "included",
+            "title": "Sealed single-use vials",
+            "text": "3 mL for cats, 6 mL for dogs."
+          }
+        },
+        "item-2": {
+          "type": "item",
+          "settings": {
+            "kind": "perk",
+            "title": "The GAILC Promise",
+            "text": "If it is not right for your pet, email us within 30 days and we refund you. No need to send it back.",
+            "todo": "The GAILC Promise: 30 days, refund without a return (proposal, A10)"
+          }
+        }
+      },
+      "block_order": [
+        "item-1",
+        "item-2"
+      ]
     },
     "sp18": {
       "type": "gailc-reviews",
@@ -601,6 +637,13 @@
             "q": "How do I get help with an order?",
             "a": "<p>Email support@gailcpet.com with your order number. A person reads every message.</p>"
           }
+        },
+        "qa-9": {
+          "type": "qa",
+          "settings": {
+            "q": "Can I stop the subscription?",
+            "a": "<p>Yes. Skip, pause or cancel from your account before the next delivery ships.</p>"
+          }
         }
       },
       "block_order": [
@@ -611,7 +654,8 @@
         "qa-5",
         "qa-6",
         "qa-7",
-        "qa-8"
+        "qa-8",
+        "qa-9"
       ]
     },
     "sp20": {

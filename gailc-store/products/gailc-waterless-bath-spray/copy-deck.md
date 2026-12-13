@@ -34,9 +34,9 @@ The gallery shows the real product: studio cut-outs on the GAILC plate first, th
 
 ## 02 · Headline
 
-### A coat refresh for the days between baths
+### A fresh coat between baths. No tub, no towels.
 
-A 200 mL no-rinse spray. Apply to the coat, leave it on, no towel marathon.
+A no-rinse coat spray for the days in between. Apply, leave it on, get back to the sofa.
 
 ## 03 · Summary
 
@@ -56,6 +56,7 @@ A full bath is a big job: the tub, the towels, the drying, and a pet who would r
 ## 05 · Call to Action with Offer
 
 [OFFER: 200 mL can | [CONFIRM: price] | | One 200 mL pressurized can of coat spray. | ]
+[PLAN: Between-Baths Plan | 8 | A 200 mL spray | The next can arrives before this one is empty, so the gaps between baths stay fresh. [CONFIRM: uses per can, which sets the rhythm] | Subscriber price on every delivery; Skip, pause, change or cancel from your account; A reminder email before each delivery ships | [CONFIRM: subscriptions app and selling plans (gate 5); account portal supports skip, pause and cancel]]
 [CTA: Add to cart]
 
 Follow the coat-care directions on the can. Keep the spray away from the eyes and mouth.
@@ -248,7 +249,7 @@ Keep the pressurized can intact after use. Do not puncture or burn it, even when
 
 Every home and every pet is different, and some take a few days to settle into something new. If Waterless Bath Spray is not right for your pet, email support@gailcpet.com with your order number. A person reads every message and will put it right. We would rather fix a problem than keep a sale.
 
-[GUARANTEE: [CONFIRM: guarantee name, number of days and refund terms (A10). The money-back heading above switches on when the days are set]]
+[GUARANTEE: [CONFIRM: guarantee terms (A10). Proposal: The GAILC Promise, 30 days, refund without a return. The money-back heading above switches on when the days are set]]
 
 [CTA: Add Waterless Bath Spray]
 
@@ -256,14 +257,20 @@ Every home and every pet is different, and some take a few days to settle into s
 
 <!-- @eyebrow The offer -->
 <!-- @surface page -->
+<!-- @offer_name The Between-Baths Fresh Kit -->
 
-### Keep a can for the days between
+### The Between-Baths Fresh Kit
 
-One 200 mL can, ready on the shelf.
+One 200 mL no-rinse spray for the days a full bath is too much.
 
-Keep it where you keep the lead or the brush, so the refresh happens when you notice the coat, not on bath day. The price you see is the price you pay, with no made-up discount.
+A fresh coat on an ordinary evening: no tub, no towels, no wet-dog chase. The price you see is the price you pay, with no made-up discount.
+
+[STACK: included | Waterless Bath Spray, 200 mL | Apply to the coat as the can directs and leave it on.]
+[STACK: perk | The GAILC Promise | If it is not right for your pet, email us within 30 days and we refund you. No need to send it back. [CONFIRM: The GAILC Promise: 30 days, refund without a return (proposal, A10)]]
 
 [OFFER: 200 mL can | [CONFIRM: price] | | One 200 mL pressurized can of coat spray. | ]
+
+[PLAN: Between-Baths Plan | 8 | A 200 mL spray | The next can arrives before this one is empty, so the gaps between baths stay fresh. [CONFIRM: uses per can, which sets the rhythm] | Subscriber price on every delivery; Skip, pause, change or cancel from your account; A reminder email before each delivery ships | [CONFIRM: subscriptions app and selling plans (gate 5); account portal supports skip, pause and cancel]]
 
 Urgency: The next muddy walk is never far away. Order today and the can can be on the shelf the day it arrives.
 

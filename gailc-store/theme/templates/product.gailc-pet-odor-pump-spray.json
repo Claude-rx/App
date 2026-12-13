@@ -4,18 +4,24 @@
     "main": {
       "type": "gailc-pdp",
       "settings": {
-        "headline": "Odor care for floors and carpet, no batteries needed",
+        "headline": "Treat the spot, not the whole room",
         "cta_label": "Add to cart",
         "pack_notes": true,
         "show_details": false,
         "guarantee_days": 0,
         "gallery": "g-ps-cut-hd\ng-ps-cut",
         "badge": "gailc-badge-environment",
-        "subhead": "A 300 mL pump bottle for the spots pets keep coming back to. Mist surfaces, not pets.",
+        "subhead": "A 300 mL hand pump for floors and carpet, in a cat-home or dog-home bottle. No batteries, no charging.",
         "summary": "Pet accidents soak into floors and carpet, and a fragrance spray only covers them for a while. Pet Odor Pump Spray goes on the spot itself. On tile or sealed wood, pump once or twice, wait 1 to 2 minutes and wipe. On carpet, apply a little, wait about 2 minutes and blot. Choose the cat-home or dog-home bottle.",
         "benefits": "A 300 mL hand pump: no batteries, no charging\nClear surface directions for hard floors and carpet\nSeparate cat-home and dog-home bottles\nMist surfaces, not pets. Keep pets away until the area is dry",
         "packs": "One 300 mL pump bottle of the cat-home formula for household surfaces.\nOne 300 mL pump bottle of the dog-home formula for household surfaces.",
-        "safety": "For household surfaces. Keep it away from pets and from food and water bowls."
+        "safety": "For household surfaces. Keep it away from pets and from food and water bowls.",
+        "plan_name": "Fresh Home Refill Plan",
+        "plan_every": 8,
+        "plan_ships": "The bottle you choose",
+        "plan_why": "A spare bottle is always under the sink when the next spot happens.",
+        "plan_perks": "Subscriber price on every delivery\nSkip, pause, change or cancel from your account\nA reminder email before each delivery ships",
+        "plan_todo": "subscriptions app and selling plans (gate 5); account portal supports skip, pause and cancel"
       },
       "blocks": {
         "assure-1": {
@@ -526,11 +532,11 @@
       "type": "gailc-sp-offer",
       "settings": {
         "sp": "16",
-        "heading": "Choose your bottle",
+        "heading": "The Spot-Free Home Kit",
         "surface": "page",
         "eyebrow": "The offer",
-        "lead": "One 300 mL pump bottle, for a cat home or a dog home.",
-        "body": "<p>Start here if you want odor care without batteries. If you treat spots every day, the electric Mist Gun kits are the step up, with refill bottles you swap in. The price you see is the price you pay, with no made-up discount.</p>",
+        "lead": "The pump spray for the home you have, with clear directions for hard floors and carpet.",
+        "body": "<p>Opening the door and smelling nothing in particular. Just home. The price you see is the price you pay, with no made-up discount.</p>",
         "packs": "One 300 mL pump bottle of the cat-home formula for household surfaces.\nOne 300 mL pump bottle of the dog-home formula for household surfaces.",
         "urgency": "The spot is there today. Order now and the bottle can be by the door the day it arrives.",
         "urgency_todo": "US delivery time and daily dispatch cut-off",
@@ -538,8 +544,47 @@
         "cta_label": "Choose your bottle",
         "scarcity": "We do not run countdown timers or fake low-stock warnings. If an option is out of stock, this page says so and the button switches off. When stock is tracked and running low, the real number shows here, and nothing else.",
         "scarcity_todo": "batch size or restock lead time, if supply is limited in practice",
-        "show_stock": true
-      }
+        "show_stock": true,
+        "offer_name": "The Spot-Free Home Kit",
+        "plan_name": "Fresh Home Refill Plan",
+        "plan_every": 8,
+        "plan_ships": "The bottle you choose",
+        "plan_why": "A spare bottle is always under the sink when the next spot happens.",
+        "plan_perks": "Subscriber price on every delivery\nSkip, pause, change or cancel from your account\nA reminder email before each delivery ships",
+        "plan_todo": "subscriptions app and selling plans (gate 5); account portal supports skip, pause and cancel"
+      },
+      "blocks": {
+        "item-1": {
+          "type": "item",
+          "settings": {
+            "kind": "included",
+            "title": "Pet Odor Pump Spray, 300 mL",
+            "text": "Cat-home or dog-home bottle."
+          }
+        },
+        "item-2": {
+          "type": "item",
+          "settings": {
+            "kind": "included",
+            "title": "Surface directions",
+            "text": "Hard floors: pump, wait 1 to 2 minutes, wipe. Carpet: apply, wait, blot."
+          }
+        },
+        "item-3": {
+          "type": "item",
+          "settings": {
+            "kind": "perk",
+            "title": "The GAILC Promise",
+            "text": "If it is not right for your pet, email us within 30 days and we refund you. No need to send it back.",
+            "todo": "The GAILC Promise: 30 days, refund without a return (proposal, A10)"
+          }
+        }
+      },
+      "block_order": [
+        "item-1",
+        "item-2",
+        "item-3"
+      ]
     },
     "sp18": {
       "type": "gailc-reviews",
@@ -621,6 +666,13 @@
             "q": "How do I get help with an order?",
             "a": "<p>Email support@gailcpet.com with your order number. A person reads every message.</p>"
           }
+        },
+        "qa-9": {
+          "type": "qa",
+          "settings": {
+            "q": "Can I stop the subscription?",
+            "a": "<p>Yes. Skip, pause or cancel from your account before the next delivery ships.</p>"
+          }
         }
       },
       "block_order": [
@@ -631,7 +683,8 @@
         "qa-5",
         "qa-6",
         "qa-7",
-        "qa-8"
+        "qa-8",
+        "qa-9"
       ]
     },
     "sp20": {

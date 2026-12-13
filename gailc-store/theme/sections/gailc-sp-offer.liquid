@@ -22,6 +22,7 @@
     <div class="g-sp-offer">
       {%- render 'gailc-sp-head', s: s, id: section.id -%}
       {%- if s.body != blank -%}<div class="g-sp__body g-rte">{{ s.body }}</div>{%- endif -%}
+      {%- render 'gailc-offer-stack', name: s.offer_name, heading: s.heading, blocks: section.blocks -%}
       <div class="g-sp-offer__rows">
         {%- for variant in product.variants -%}
           <div class="g-sp-offer__row">
@@ -34,6 +35,7 @@
           </div>
         {%- endfor -%}
       </div>
+      {%- render 'gailc-plan', product: product, variant: product.selected_or_first_available_variant, s: s, mode: 'card' -%}
       {%- if deadline_ok and s.deadline_text != blank -%}
         <p class="g-sp-scarcity" data-g-sp-deadline>{% render 'gailc-icon', name: 'calendar' %}<span>{{ s.deadline_text | escape }} <strong>{{ s.deadline | date: '%B %-d, %Y' }}</strong>.</span></p>
       {%- endif -%}
@@ -80,6 +82,12 @@
       "type": "textarea",
       "id": "lead",
       "label": "Lead paragraph"
+    },
+    {
+      "type": "text",
+      "id": "offer_name",
+      "label": "Offer name",
+      "info": "Shown on the ink header of the 'What you get' card."
     },
     {
       "type": "select",
@@ -187,6 +195,54 @@
       "type": "text",
       "id": "reassure",
       "label": "Line under the button"
+    },
+    {
+      "type": "header",
+      "content": "Subscribe and save"
+    },
+    {
+      "type": "text",
+      "id": "plan_name",
+      "label": "Plan name",
+      "info": "Blank: no plan copy. The live picker appears only when the product has selling plans."
+    },
+    {
+      "type": "number",
+      "id": "plan_every",
+      "label": "Delivery every (weeks)"
+    },
+    {
+      "type": "text",
+      "id": "plan_ships",
+      "label": "What ships"
+    },
+    {
+      "type": "text",
+      "id": "plan_why",
+      "label": "Why this rhythm"
+    },
+    {
+      "type": "textarea",
+      "id": "plan_perks",
+      "label": "Plan perks, one per line"
+    },
+    {
+      "type": "text",
+      "id": "plan_todo",
+      "label": "Open point on the plan (preview only)"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Box item",
+      "settings": [
+        { "type": "select", "id": "kind", "label": "Kind", "default": "included", "options": [
+          { "value": "included", "label": "Included" }, { "value": "bonus", "label": "Also in the box (supplier includes it)" }, { "value": "perk", "label": "Our promise or service" } ] },
+        { "type": "text", "id": "title", "label": "Title" },
+        { "type": "text", "id": "text", "label": "What it does for you" },
+        { "type": "text", "id": "todo", "label": "Open point (preview only)" }
+      ]
     }
   ],
   "presets": [

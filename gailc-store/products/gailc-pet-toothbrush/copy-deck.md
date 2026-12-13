@@ -33,9 +33,9 @@ The gallery shows the real product: studio cut-outs on the GAILC plate first, th
 
 ## 02 · Headline
 
-### A small brush head, so you can see what you are brushing
+### A brush small enough to finish before they mind
 
-A slim-handled pet toothbrush with a replaceable head, for dogs and cats.
+A small shaped head on a slim handle, so you can see what you are brushing and keep it short.
 
 ## 03 · Summary
 
@@ -248,7 +248,7 @@ Not intended to diagnose, treat, cure or prevent any disease. Ask your veterinar
 
 Every home and every pet is different, and some take a few days to settle into something new. If Pet Toothbrush is not right for your pet, email support@gailcpet.com with your order number. A person reads every message and will put it right. We would rather fix a problem than keep a sale.
 
-[GUARANTEE: [CONFIRM: guarantee name, number of days and refund terms (A10). The money-back heading above switches on when the days are set]]
+[GUARANTEE: [CONFIRM: guarantee terms (A10). Proposal: The GAILC Promise, 30 days, refund without a return. The money-back heading above switches on when the days are set]]
 
 [CTA: Add Pet Toothbrush]
 
@@ -256,12 +256,16 @@ Every home and every pet is different, and some take a few days to settle into s
 
 <!-- @eyebrow The offer -->
 <!-- @surface page -->
+<!-- @offer_name Add a fresh brush -->
 
-### One brush, made to last
+### Add a fresh brush
 
-A slim handle you keep, with a head you refresh.
+Best added to a toothpaste order: the guide recommends a fresh head every month.
 
-Pair it with GAILC Pet Toothpaste for a complete routine. The handle stays; the head is the part you replace. The price you see is the price you pay, with no made-up discount.
+A session short enough that your pet barely minds, with teeth you can actually see. The price you see is the price you pay, with no made-up discount.
+
+[STACK: included | GAILC Pet Toothbrush | Small shaped head, slim handle, replaceable head.]
+[STACK: perk | The GAILC Promise | If it is not right for your pet, email us within 30 days and we refund you. No need to send it back. [CONFIRM: The GAILC Promise: 30 days, refund without a return (proposal, A10)]]
 
 [OFFER: Toothbrush | [CONFIRM: price] | | A slim handle with a removable brush head. | ]
 
@@ -327,6 +331,9 @@ They are real reviews from buyers on GAILC's own store listings in China, transl
 
 **Q: How do I get help with an order?**
 Email support@gailcpet.com with your order number. A person reads every message.
+
+**Q: Why is it sold as an add-on?**
+Shipping one brush on its own costs more than the brush. Added to a paste order or the Fresh Breath System, it rides in the same parcel.
 
 ## 20 · Highlight Customer Service Options
 

@@ -34,9 +34,9 @@ The gallery shows the real product: studio cut-outs on the GAILC plate first, th
 
 ## 02 · Headline
 
-### Mouth care for cats, mixed into the water bowl
+### Mouth care your cat never has to fight
 
-A cat-only water additive for cats who will never sit still for a toothbrush.
+A few pumps in the water bowl. No brush, no towel wrap, no scratches. A routine that finally happens.
 
 ## 03 · Summary
 
@@ -57,6 +57,7 @@ Cat Dental Water is a water additive made for cats only. Add 3 to 6 pumps to eve
 
 [OFFER: 102 mL | [CONFIRM: price] | | One 102 mL bottle of the cat formula. Use 3 to 6 pumps per 100 mL of water. | ]
 [OFFER: 305 mL | [CONFIRM: price] | | One 305 mL bottle of the cat formula. Use 3 to 6 pumps per 100 mL of water. | ]
+[PLAN: Fresh Bowl Plan | 8 | The bottle size you choose | A new supply lands before the last bottle runs out, so the routine never breaks. | Subscriber price on every delivery; Skip, pause, change or cancel from your account; A reminder email before each delivery ships | [CONFIRM: subscriptions app and selling plans (gate 5); account portal supports skip, pause and cancel]]
 [CTA: Add to cart]
 
 For cats only. Dilute as shown on the label and keep a bowl of plain fresh water available.
@@ -212,9 +213,9 @@ We only show what is on file. Where proof is still missing, we say nothing rathe
 <!-- @ratio 4 / 5 -->
 <!-- @media left -->
 
-### Mouth care that actually happens
+### The guilt goes. The routine stays.
 
-Picture the routine at its simplest. You fill the bowl, press the pump a few times and walk away.
+Picture it: you fill the bowl, press the pump three times and walk away. Your cat drinks. That is the whole routine.
 
 No brush to find, no cat to catch, no scratches on your arms. The job is done at the bowl, every day, by the cat. What you get back is the good part of living with a cat: the slow blink, the pillow, the face-to-face moments.
 
@@ -258,7 +259,7 @@ Not intended to diagnose, treat, cure or prevent any disease. Ask your veterinar
 
 Every home and every pet is different, and some take a few days to settle into something new. If Cat Dental Water is not right for your cat, email support@gailcpet.com with your order number. A person reads every message and will put it right. We would rather fix a problem than keep a sale.
 
-[GUARANTEE: [CONFIRM: guarantee name, number of days and refund terms (A10). The money-back heading above switches on when the days are set]]
+[GUARANTEE: [CONFIRM: guarantee terms (A10). Proposal: The GAILC Promise, 30 days, refund without a return. The money-back heading above switches on when the days are set]]
 
 [CTA: Add Cat Dental Water]
 
@@ -266,15 +267,23 @@ Every home and every pet is different, and some take a few days to settle into s
 
 <!-- @eyebrow The offer -->
 <!-- @surface page -->
+<!-- @offer_name The No-Fight Fresh Bowl Kit -->
 
-### Pick your bottle
+### The No-Fight Fresh Bowl Kit
 
-Two sizes, one cat formula, one mixing ratio.
+Everything you need to make mouth care part of the water bowl, starting with the first refill.
 
-The 102 mL bottle is the simple way to find out whether your cat takes to it. Buyers with one cat often prefer it, because it is used up while fresh. The 305 mL bottle suits a multi-cat home. The price you see is the price you pay, with no made-up discount.
+Mouth care that happens every single day, at the water bowl, without catching your cat, and without the guilt. The price you see is the price you pay, with no made-up discount.
+
+[STACK: included | Cat Dental Water | A cat-only formula with a pump: 3 to 6 pumps per 100 mL of water.]
+[STACK: included | A start-slow plan | Begin at 3 pumps while your cat gets used to the taste, then raise it. It is printed right here, so nobody has to guess.]
+[STACK: perk | The GAILC Promise | If it is not right for your pet, email us within 30 days and we refund you. No need to send it back. [CONFIRM: The GAILC Promise: 30 days, refund without a return (proposal, A10)]]
+[STACK: perk | A person answers your email | Questions about your cat go to support@gailcpet.com, and a person replies.]
 
 [OFFER: 102 mL | [CONFIRM: price] | | One 102 mL bottle of the cat formula. Use 3 to 6 pumps per 100 mL of water. | ]
 [OFFER: 305 mL | [CONFIRM: price] | | One 305 mL bottle of the cat formula. Use 3 to 6 pumps per 100 mL of water. | ]
+
+[PLAN: Fresh Bowl Plan | 8 | The bottle size you choose | A new supply lands before the last bottle runs out, so the routine never breaks. | Subscriber price on every delivery; Skip, pause, change or cancel from your account; A reminder email before each delivery ships | [CONFIRM: subscriptions app and selling plans (gate 5); account portal supports skip, pause and cancel]]
 
 Urgency: A routine only works once it starts. Order today and the first bowl can be down the day your bottle arrives.
 
@@ -336,6 +345,15 @@ They are real reviews from buyers on GAILC's own store listings in China, transl
 
 **Q: How do I get help with an order?**
 Email support@gailcpet.com with your order number. A person reads every message.
+
+**Q: Why not just buy a cheaper bottle at the pet store?**
+You can. GAILC is for people who want a cat-only formula, a clear pump measure and a person to email. If it is not right for your cat, The GAILC Promise covers you.
+
+**Q: What if my cat refuses the bowl?**
+Start at 3 pumps and keep a bowl of plain water beside it. Most of the routine is patience in the first days. If it still does not suit your cat, email us.
+
+**Q: Can I stop the subscription?**
+Yes. Skip, pause or cancel from your account before the next delivery ships.
 
 ## 20 · Highlight Customer Service Options
 

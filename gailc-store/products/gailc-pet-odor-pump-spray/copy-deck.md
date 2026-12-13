@@ -34,9 +34,9 @@ The gallery shows the real product: studio cut-outs on the GAILC plate first, th
 
 ## 02 · Headline
 
-### Odor care for floors and carpet, no batteries needed
+### Treat the spot, not the whole room
 
-A 300 mL pump bottle for the spots pets keep coming back to. Mist surfaces, not pets.
+A 300 mL hand pump for floors and carpet, in a cat-home or dog-home bottle. No batteries, no charging.
 
 ## 03 · Summary
 
@@ -57,6 +57,7 @@ Pet accidents soak into floors and carpet, and a fragrance spray only covers the
 
 [OFFER: Cat home · 300 mL | [CONFIRM: price] | | One 300 mL pump bottle of the cat-home formula for household surfaces. | ]
 [OFFER: Dog home · 300 mL | [CONFIRM: price] | | One 300 mL pump bottle of the dog-home formula for household surfaces. | ]
+[PLAN: Fresh Home Refill Plan | 8 | The bottle you choose | A spare bottle is always under the sink when the next spot happens. | Subscriber price on every delivery; Skip, pause, change or cancel from your account; A reminder email before each delivery ships | [CONFIRM: subscriptions app and selling plans (gate 5); account portal supports skip, pause and cancel]]
 [CTA: Add to cart]
 
 For household surfaces. Keep it away from pets and from food and water bowls.
@@ -248,7 +249,7 @@ Mist surfaces, not pets. Keep pets away until the area is dry. Keep it away from
 
 Every home and every pet is different, and some take a few days to settle into something new. If Pet Odor Pump Spray is not right for your pet, email support@gailcpet.com with your order number. A person reads every message and will put it right. We would rather fix a problem than keep a sale.
 
-[GUARANTEE: [CONFIRM: guarantee name, number of days and refund terms (A10). The money-back heading above switches on when the days are set]]
+[GUARANTEE: [CONFIRM: guarantee terms (A10). Proposal: The GAILC Promise, 30 days, refund without a return. The money-back heading above switches on when the days are set]]
 
 [CTA: Add Pet Odor Pump Spray]
 
@@ -256,15 +257,22 @@ Every home and every pet is different, and some take a few days to settle into s
 
 <!-- @eyebrow The offer -->
 <!-- @surface page -->
+<!-- @offer_name The Spot-Free Home Kit -->
 
-### Choose your bottle
+### The Spot-Free Home Kit
 
-One 300 mL pump bottle, for a cat home or a dog home.
+The pump spray for the home you have, with clear directions for hard floors and carpet.
 
-Start here if you want odor care without batteries. If you treat spots every day, the electric Mist Gun kits are the step up, with refill bottles you swap in. The price you see is the price you pay, with no made-up discount.
+Opening the door and smelling nothing in particular. Just home. The price you see is the price you pay, with no made-up discount.
+
+[STACK: included | Pet Odor Pump Spray, 300 mL | Cat-home or dog-home bottle.]
+[STACK: included | Surface directions | Hard floors: pump, wait 1 to 2 minutes, wipe. Carpet: apply, wait, blot.]
+[STACK: perk | The GAILC Promise | If it is not right for your pet, email us within 30 days and we refund you. No need to send it back. [CONFIRM: The GAILC Promise: 30 days, refund without a return (proposal, A10)]]
 
 [OFFER: Cat home · 300 mL | [CONFIRM: price] | | One 300 mL pump bottle of the cat-home formula for household surfaces. | ]
 [OFFER: Dog home · 300 mL | [CONFIRM: price] | | One 300 mL pump bottle of the dog-home formula for household surfaces. | ]
+
+[PLAN: Fresh Home Refill Plan | 8 | The bottle you choose | A spare bottle is always under the sink when the next spot happens. | Subscriber price on every delivery; Skip, pause, change or cancel from your account; A reminder email before each delivery ships | [CONFIRM: subscriptions app and selling plans (gate 5); account portal supports skip, pause and cancel]]
 
 Urgency: The spot is there today. Order now and the bottle can be by the door the day it arrives.
 
@@ -328,6 +336,9 @@ They are real reviews from buyers on GAILC's own store listings in China, transl
 
 **Q: How do I get help with an order?**
 Email support@gailcpet.com with your order number. A person reads every message.
+
+**Q: Can I stop the subscription?**
+Yes. Skip, pause or cancel from your account before the next delivery ships.
 
 ## 20 · Highlight Customer Service Options
 

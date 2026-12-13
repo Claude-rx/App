@@ -1,0 +1,63 @@
+{%- comment -%}
+  Subscribe and save.
+  Live: shows only when the product has selling plans (a subscriptions app creates them; gate 5). The buyer picks
+  one-time or a plan; the plan id goes to the cart as selling_plan. Prices are Shopify's own allocations.
+  Preview themes, before any plan exists: a muted preview of the plan copy with its open point, never on the live theme.
+  {% render 'gailc-plan', product: product, variant: v, s: s, mode: 'form' %}     inside the product form
+  {% render 'gailc-plan', product: product, variant: v, s: s, mode: 'card' %}     the offer section (no inputs)
+{%- endcomment -%}
+{%- liquid
+  assign has_plans = false
+  if product.selling_plan_groups.size > 0
+    assign has_plans = true
+  endif
+  assign preview = false
+  if theme.role != 'main' or request.design_mode
+    assign preview = true
+  endif
+  assign perks = s.plan_perks | newline_to_br | split: '<br />'
+-%}
+{%- if s.plan_name != blank -%}
+  {%- if has_plans and mode == 'form' -%}
+    {%- assign alloc = variant.selling_plan_allocations.first -%}
+    <fieldset class="g-plan" data-g-plan>
+      <legend class="g-pdp__legend">How would you like it?</legend>
+      <label class="g-pack">
+        <input class="g-pack__input" type="radio" name="g-plan-{{ section.id }}" value="" data-g-plan-choice{% unless product.requires_selling_plan %} checked{% endunless %}{% if product.requires_selling_plan %} disabled{% endif %}>
+        <span class="g-pack__card"><span class="g-pack__dot" aria-hidden="true"></span><span><span class="g-pack__title">One-time purchase</span></span><span class="g-pack__price" data-g-plan-once>{% if variant.price > 0 %}{{ variant.price | money }}{% endif %}</span></span>
+      </label>
+      {%- for group in product.selling_plan_groups -%}
+        {%- for plan in group.selling_plans -%}
+          {%- assign pa = variant.selling_plan_allocations | where: 'selling_plan_id', plan.id | first -%}
+          <label class="g-pack g-plan__sub">
+            <input class="g-pack__input" type="radio" name="g-plan-{{ section.id }}" value="{{ plan.id }}" data-g-plan-choice{% if product.requires_selling_plan and forloop.parentloop.first and forloop.first %} checked{% endif %}>
+            <span class="g-pack__card">
+              <span class="g-pack__dot" aria-hidden="true"></span>
+              <span>
+                <span class="g-pack__title">{{ s.plan_name | escape }} <span class="g-badge g-badge--yellow" data-g-plan-save>{% if pa and pa.compare_at_price > pa.price %}Save {{ pa.compare_at_price | minus: pa.price | times: 100.0 | divided_by: pa.compare_at_price | round }}%{% else %}Subscribe{% endif %}</span></span>
+                <span class="g-pack__meta">{{ plan.name | escape }}</span>
+              </span>
+              <span class="g-pack__price" data-g-plan-price="{{ plan.id }}">{% if pa %}{{ pa.price | money }}{% endif %}</span>
+            </span>
+          </label>
+        {%- endfor -%}
+      {%- endfor -%}
+      <input type="hidden" name="selling_plan" value="{% if product.requires_selling_plan %}{{ product.selling_plan_groups.first.selling_plans.first.id }}{% endif %}" data-g-plan-input>
+      <ul class="g-plan__perks" role="list">
+        {%- for perk in perks -%}{%- assign pk = perk | strip -%}{%- if pk != blank -%}<li>{% render 'gailc-icon', name: 'check', class: 'g-icon--sm' %}<span>{{ pk | escape }}</span></li>{%- endif -%}{%- endfor -%}
+      </ul>
+    </fieldset>
+  {%- elsif has_plans or preview -%}
+    <div class="g-plan-card{% unless has_plans %} g-plan-card--preview{% endunless %}">
+      <div class="g-plan-card__head">
+        {% render 'gailc-icon', name: 'refill' %}
+        <p class="g-plan-card__name">{{ s.plan_name | escape }}{% if s.plan_every > 0 %} <span class="g-plan-card__every">· every {{ s.plan_every }} weeks</span>{% endif %}</p>
+      </div>
+      {%- if s.plan_ships != blank or s.plan_why != blank -%}<p class="g-plan-card__why">{% if s.plan_ships != blank %}<strong>{{ s.plan_ships | escape }}</strong>, on repeat. {% endif %}{{ s.plan_why | escape }}</p>{%- endif -%}
+      <ul class="g-plan__perks" role="list">
+        {%- for perk in perks -%}{%- assign pk = perk | strip -%}{%- if pk != blank -%}<li>{% render 'gailc-icon', name: 'check', class: 'g-icon--sm' %}<span>{{ pk | escape }}</span></li>{%- endif -%}{%- endfor -%}
+      </ul>
+      {%- unless has_plans -%}{%- if s.plan_todo != blank -%}<p>{% render 'gailc-todo', text: s.plan_todo %}</p>{%- endif -%}{%- endunless -%}
+    </div>
+  {%- endif -%}
+{%- endif -%}
