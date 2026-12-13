@@ -119,7 +119,7 @@ Live theme: `GAILC Brand v2 (build) — 2026-12-11` (ID 187774828621), published
 | Gate 2 | Prices: 34 launch prices written 13 Dec (D-71). Open: refill pack price (Z-34) | Done; Z-34 needs Zed |
 | Gate 5 | Shopify Subscriptions approved 13 Dec. Install the app and create the 10 plans (`SUBSCRIPTIONS_SETUP.md`, Z-27) | **Needs Zed (install)** |
 | A10 | The GAILC Promise terms (Z-3) | Needs Zed |
-| Store setting | US shipping zone and rates. Today: Hong Kong only | Needs Zed |
+| Store setting | US shipping. Profile zone added 13 Dec; the United States market itself still has no shipping (market-driven shipping), so products still read "Sold out" in the US | Needs Zed (step 2, D-77) |
 | Gate 3 | Remove 4 Chamomile variants; merge 5 legacy dental-water listings; redirects | Rows marked red in `PRICING.xlsx` |
 | Gate 3 | Cat Litter Companion: remove 3 flagged product photos, add the clean sachet first (Z-24) | Needs Zed |
 | Store setting | Publish the About, Help and Reviews pages | Needs Zed (changes the live site) |
@@ -135,7 +135,7 @@ Live theme: `GAILC Brand v2 (build) — 2026-12-11` (ID 187774828621), published
 - [x] Subscription plan sheet: 10 plans with percentage, rhythm and the exact variants, each checked against the 30% floor (`docs/SUBSCRIPTIONS_SETUP.md`, D-72)
 - [x] Theme: plan picker hides on variants without a plan and falls back to one-time; skip list for kits, trial pack, 102 mL bottles (`gailc-plan-skip`). Pushed to v3, md5 4/4; browser test of the picker PASS; 5 pages re-shot at 390 and 1440 with no errors
 - [ ] Zed: install Shopify Subscriptions, create the plans (Z-27)
-- [ ] Zed: refill pack three or six (Z-34); US shipping zone (Z-4); $0 variants (Z-35)
+- [ ] Zed: refill pack three or six (Z-34); US market shipping (Z-4, step 2); $0 variants (Z-35)
 
 ## 13 Dec: final version on v3
 
