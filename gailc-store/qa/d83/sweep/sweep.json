@@ -1,0 +1,56 @@
+[
+ {
+  "name": "home",
+  "path": "/",
+  "axe": {
+   "390": [],
+   "1440": []
+  },
+  "words": []
+ },
+ {
+  "name": "dog-odor",
+  "path": "/products/gailc-dog-odor-spray",
+  "axe": {
+   "390": [],
+   "1440": []
+  },
+  "words": []
+ },
+ {
+  "name": "cat-odor",
+  "path": "/products/gailc-refillable-pet-odor-sprayer",
+  "axe": {
+   "390": [],
+   "1440": []
+  },
+  "words": []
+ },
+ {
+  "name": "mist-gun",
+  "path": "/products/gailc-dog-odor-spray?view=mist-gun",
+  "axe": {
+   "390": [],
+   "1440": []
+  },
+  "words": []
+ },
+ {
+  "name": "ear-cleaner",
+  "path": "/products/gailc-pet-ear-cleaner",
+  "axe": {
+   "390": [],
+   "1440": []
+  },
+  "words": []
+ },
+ {
+  "name": "cat-litter",
+  "path": "/products/gailc-mineral-clumping-cat-litter",
+  "axe": {
+   "390": [],
+   "1440": []
+  },
+  "words": []
+ }
+]

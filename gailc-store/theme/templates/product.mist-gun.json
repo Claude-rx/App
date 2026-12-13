@@ -24,7 +24,7 @@
         "plan_ships": "Refill bottles for your Mist Gun",
         "plan_why": "The gun is only useful with a full bottle in it. Refills arrive before you run out.",
         "plan_perks": "Subscriber price on every delivery\nSkip, pause, change or cancel from your account\nA reminder email before each delivery ships",
-        "plan_todo": "subscriptions app and selling plans (gate 5); account portal supports skip, pause and cancel"
+        "plan_todo": "refill plan for this product created in the Shopify Subscriptions app (Z-42)"
       },
       "blocks": {
         "assure-1": {
@@ -640,7 +640,7 @@
         "plan_ships": "Refill bottles for your Mist Gun",
         "plan_why": "The gun is only useful with a full bottle in it. Refills arrive before you run out.",
         "plan_perks": "Subscriber price on every delivery\nSkip, pause, change or cancel from your account\nA reminder email before each delivery ships",
-        "plan_todo": "subscriptions app and selling plans (gate 5); account portal supports skip, pause and cancel",
+        "plan_todo": "refill plan for this product created in the Shopify Subscriptions app (Z-42)",
         "hide_variants": "chamomile"
       },
       "blocks": {
@@ -692,7 +692,7 @@
         "heading": "What dog and cat owners say",
         "mode": "picked",
         "per_product": 6,
-        "surface": "soft",
+        "surface": "card",
         "btn_label": "Read reviews for every product",
         "eyebrow": "Real buyers",
         "text": "Real buyers of the Mist Gun, dog owners first, then cat owners, in their own words. Each review shows where it came from and when it was written. The source has no star ratings, so we show none.",
@@ -802,7 +802,7 @@
         "sp": "19",
         "heading": "Questions, answered",
         "schema": true,
-        "surface": "card",
+        "surface": "soft",
         "btn_label": "More help",
         "eyebrow": "Good to know"
       },
@@ -871,8 +871,7 @@
           "type": "qa",
           "settings": {
             "q": "What if it does not work in my home?",
-            "a": "<p>Email support@gailcpet.com with your order number. A person reads every message and will put it right.</p>",
-            "todo": "The GAILC Promise terms (A10)"
+            "a": "<p>Then you should not pay for it. Email support@gailcpet.com within 30 days of delivery and we refund you. No need to send it back. A person reads every message.</p>"
           }
         },
         "qa-10": {
@@ -909,7 +908,7 @@
       "settings": {
         "sp": "20",
         "heading": "A person answers your email",
-        "surface": "soft",
+        "surface": "card",
         "eyebrow": "Help",
         "lead": "Questions before you order and help after it go to the same inbox: support@gailcpet.com. A person reads every message, and pet owners get a straight answer."
       },

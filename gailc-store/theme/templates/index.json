@@ -180,13 +180,13 @@
       "type": "gailc-stage-grid",
       "settings": {
         "eyebrow": "The range",
-        "heading": "Start with [these six]",
-        "text": "Odor care for dogs and cats, oral care and grooming. Litter, treats and the rest of the range are one click away.",
-        "limit": 6,
+        "heading": "Start with [these nine]",
+        "text": "Odor care for dogs and cats, oral care, grooming and litter. Treats and the rest of the range are one click away.",
+        "limit": 9,
         "filters": false,
         "hero_first": false,
         "surface": "white",
-        "order": "gailc-dog-odor-spray,gailc-refillable-pet-odor-sprayer,gailc-dog-dental-water,gailc-cat-dental-water,gailc-pet-toothpaste-and-brush-set,gailc-pocket-grooming-wipes",
+        "order": "gailc-dog-odor-spray,gailc-refillable-pet-odor-sprayer,gailc-dog-dental-water,gailc-cat-dental-water,gailc-pet-toothpaste-and-brush-set,gailc-pocket-grooming-wipes,gailc-pet-ear-cleaner,gailc-waterless-bath-spray,gailc-folding-litter-box",
         "more_label": "See all products",
         "rail": true
       }
@@ -369,14 +369,21 @@
         "surface": "page"
       },
       "blocks": {
-        "qa-1": {
+        "q1": {
           "type": "qa",
           "settings": {
             "q": "What does GAILC make?",
             "a": "<p>Everyday care for dogs and cats: odor care for the home, oral care, grooming, litter and treats. New to GAILC? Start with the Mist Gun for your dog or cat.</p>"
           }
         },
-        "qa-2": {
+        "q2": {
+          "type": "qa",
+          "settings": {
+            "q": "I have a dog and a cat. Where do I start?",
+            "a": "<p>With the Mist Gun. One gun and one refill cover the dog's spots and the cat's spots: the dog bed, the litter corner, rugs, the sofa and hard floors. Keep pets away until the area is dry.</p>"
+          }
+        },
+        "q3": {
           "type": "qa",
           "settings": {
             "q": "What did the lab test measure?",
@@ -384,51 +391,43 @@
             "todo": "English copy of report 2024ZD01151R01 on file (A8)"
           }
         },
-        "qa-3": {
+        "q4": {
           "type": "qa",
           "settings": {
             "q": "Can I spray the odor sprayer on my pet?",
             "a": "<p>No. Mist surfaces, not pets. Keep pets away until the area is dry.</p>"
           }
         },
-        "qa-4": {
+        "q5": {
           "type": "qa",
           "settings": {
-            "q": "Where do the reviews come from?",
-            "a": "<p>They are real reviews from buyers on GAILC's Tmall and 1688 stores in China, translated into English. Each one is labelled with its source. The source has no star ratings, so we show none.</p>"
+            "q": "Do you ship outside the United States?",
+            "a": "<p>Not yet. We ship to every US address our checkout accepts, including Alaska, Hawaii, US territories and APO/FPO/DPO addresses. Deliveries outside the 48 contiguous states can take longer.</p>"
           }
         },
-        "qa-5": {
+        "q6": {
+          "type": "qa",
+          "settings": {
+            "q": "When will my order ship?",
+            "a": "<p>Orders leave the warehouse within 1 to 3 business days, Monday to Friday, not counting public holidays.</p>"
+          }
+        },
+        "q7": {
           "type": "qa",
           "settings": {
             "q": "How do I get help with an order?",
-            "a": "<p>Email support@gailcpet.com with your order number and we will look it up.</p>"
-          }
-        },
-        "q-promise": {
-          "type": "qa",
-          "settings": {
-            "q": "What if it is not right for my pet?",
-            "a": "<p>Email support@gailcpet.com within 30 days of delivery and we refund you. No need to send it back. A person reads every message.</p>"
-          }
-        },
-        "q-plan": {
-          "type": "qa",
-          "settings": {
-            "q": "Can refills arrive on a schedule?",
-            "a": "<p>Yes. Choose a plan on the product page and the next refill ships before the last one runs out, at the subscriber price. Skip, pause or cancel from your account.</p>",
-            "todo": "subscriptions app and selling plans (gate 5)"
+            "a": "<p>Email support@gailcpet.com with your order number. A person replies within one business day.</p>"
           }
         }
       },
       "block_order": [
-        "qa-1",
-        "q-promise",
-        "q-plan",
-        "qa-2",
-        "qa-3",
-        "qa-4",
-        "qa-5"
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "q5",
+        "q6",
+        "q7"
       ]
     },
     "marquee": {
@@ -578,8 +577,8 @@
         "rating_todo": "where the 4.9 comes from (e.g. Tmall store rating) and its date. It shows on the live site once the source is filled in (Z-26)",
         "photo_badge": "Buyer photo",
         "note": "Photos and reviews from GAILC buyers in China; reviews translated from Chinese. Each card pairs a buyer photo and a buyer review of the same product, which may come from different buyers.",
-        "surface": "mist",
-        "band": "yellow"
+        "surface": "white",
+        "band": "none"
       }
     },
     "proof": {
@@ -625,6 +624,13 @@
             "name": "Safety Data Sheets",
             "needed": "an SDS for each liquid: odor refills, dental water, ear cleaner, mousse, bath spray (O-4, Z-25)"
           }
+        },
+        "research1": {
+          "type": "research",
+          "settings": {
+            "title": "University research behind the formulas",
+            "needed": "the university or institute, the study title and year, a link to the paper or the signed research agreement, and written permission to name the institution on a US store (Z-45)"
+          }
         }
       },
       "block_order": [
@@ -632,15 +638,17 @@
         "sgs",
         "iso",
         "fcc",
-        "sds"
+        "sds",
+        "research1"
       ],
       "settings": {
         "eyebrow": "Proof, not badges",
-        "heading": "Tests and [certificates]",
-        "text": "A result is shown here with its report number and exactly what was measured. A certificate is shown with its issuer and number. Nothing else.",
-        "certs_heading": "Certificates",
+        "heading": "Proof you can [check]",
+        "text": "A result is shown with its report number and exactly what was measured. A certificate with its issuer and number. Research with the institution and a link to the paper. Nothing else.",
+        "certs_heading": "Certifications",
         "empty_text": "No borrowed badges. A certificate appears here with its issuer and number as soon as the document is on file.",
-        "ask_text": "Want to see a report before you buy? Ask us:"
+        "ask_text": "Want to see a report before you buy? Ask us:",
+        "research_heading": "University research"
       }
     },
     "ticker": {
@@ -696,19 +704,306 @@
         "t5",
         "t6"
       ]
+    },
+    "press": {
+      "type": "gailc-press",
+      "blocks": {
+        "outlet1": {
+          "type": "outlet",
+          "settings": {
+            "name": "Pet magazine",
+            "needed": "the outlet name, its logo file from the press kit and the link to the published article that names GAILC (Z-44)"
+          }
+        },
+        "outlet2": {
+          "type": "outlet",
+          "settings": {
+            "name": "Lifestyle magazine",
+            "needed": "the outlet name, its logo file and the link to the published article (Z-44)"
+          }
+        },
+        "outlet3": {
+          "type": "outlet",
+          "settings": {
+            "name": "Online publication",
+            "needed": "the site name, its logo file and the link to the published review or article (Z-44)"
+          }
+        },
+        "outlet4": {
+          "type": "outlet",
+          "settings": {
+            "name": "TV, video or podcast",
+            "needed": "the show name, its logo file and the link to the episode that features GAILC (Z-44)"
+          }
+        }
+      },
+      "block_order": [
+        "outlet1",
+        "outlet2",
+        "outlet3",
+        "outlet4"
+      ],
+      "settings": {
+        "heading": "As featured in",
+        "surface": "white"
+      }
+    },
+    "promise": {
+      "type": "gailc-home-promise",
+      "blocks": {
+        "fact1": {
+          "type": "fact",
+          "settings": {
+            "icon": "truck",
+            "title": "Free standard US shipping",
+            "text": "Arrives 7 to 14 business days after dispatch."
+          }
+        },
+        "fact2": {
+          "type": "fact",
+          "settings": {
+            "icon": "timer",
+            "title": "Express for $5.90",
+            "text": "Arrives 4 to 8 business days after dispatch."
+          }
+        },
+        "fact3": {
+          "type": "fact",
+          "settings": {
+            "icon": "returns",
+            "title": "Refund within 5 business days",
+            "text": "Back to your original payment."
+          }
+        },
+        "fact4": {
+          "type": "fact",
+          "settings": {
+            "icon": "package-check",
+            "title": "Arrived damaged or wrong?",
+            "text": "Send a photo within 7 days for a replacement or a refund."
+          }
+        },
+        "fact5": {
+          "type": "fact",
+          "settings": {
+            "icon": "mail",
+            "title": "A person replies",
+            "text": "Within one business day, Monday to Friday."
+          }
+        },
+        "fact6": {
+          "type": "fact",
+          "settings": {
+            "icon": "lock",
+            "title": "Secure checkout",
+            "text": "All transactions are secure and encrypted."
+          }
+        }
+      },
+      "block_order": [
+        "fact1",
+        "fact2",
+        "fact3",
+        "fact4",
+        "fact5",
+        "fact6"
+      ],
+      "settings": {
+        "band": "yellow",
+        "surface": "white",
+        "days": 30,
+        "ring": "No return needed",
+        "eyebrow": "The GAILC Promise",
+        "heading": "Try it at home for 30 days. [No return needed.]",
+        "text": "If it is not right for your pet, email us within 30 days of delivery and we refund you. No need to send it back, and a person reads every message.",
+        "btn_label": "Shop with the Promise",
+        "btn_to": "all",
+        "link_label": "Read the refund policy",
+        "link_to": "refund",
+        "note": "The Promise covers one refund per product per customer. Orders leave the warehouse within 1 to 3 business days. We ship to US addresses only for now."
+      }
+    },
+    "doubts": {
+      "type": "gailc-home-objections",
+      "blocks": {
+        "doubt1": {
+          "type": "doubt",
+          "settings": {
+            "icon": "wind",
+            "q": "Is it just another air freshener?",
+            "a": "No. Air fresheners add perfume to the air. GAILC odor refills are misted onto the surface, where probiotics and protease break down protein residue, the source of the smell. The scent stays light.",
+            "link_label": "How the Mist Gun works",
+            "link_to": "mist-gun"
+          }
+        },
+        "doubt2": {
+          "type": "doubt",
+          "settings": {
+            "icon": "paw",
+            "q": "Is it OK around my dog or cat?",
+            "a": "Mist surfaces, not pets, and keep pets away until the area is dry. Some refills contain essential oils and many cats are sensitive to them, so keep your cat out of the room until it is dry, and ask your vet if you are unsure.",
+            "link_label": "See the Mist Gun",
+            "link_to": "mist-gun",
+            "todo": "Z-6 decision on cat use"
+          }
+        },
+        "doubt3": {
+          "type": "doubt",
+          "settings": {
+            "icon": "returns",
+            "q": "What if it does not work in my home?",
+            "a": "Then you should not pay for it. Email us within 30 days of delivery and we refund you to your original payment. No need to send it back.",
+            "link_label": "Read the refund policy",
+            "link_to": "refund"
+          }
+        },
+        "doubt4": {
+          "type": "doubt",
+          "settings": {
+            "icon": "truck",
+            "q": "How long will it take to arrive?",
+            "a": "Orders ship within 1 to 3 business days. Free standard shipping arrives 7 to 14 business days after dispatch; express is $5.90 and takes 4 to 8. If tracking stops moving for 10 days, email us and we reship or refund.",
+            "link_label": "Read the shipping policy",
+            "link_to": "shipping"
+          }
+        },
+        "doubt5": {
+          "type": "doubt",
+          "settings": {
+            "icon": "refill",
+            "q": "Do I have to subscribe?",
+            "a": "No. Buying once is always an option. A refill plan is there if you want the next bottle to arrive before the last one runs out, and you can skip, pause or cancel from your account before the next delivery ships.",
+            "todo": "refill plans created in the Shopify Subscriptions app (Z-42)"
+          }
+        },
+        "doubt6": {
+          "type": "doubt",
+          "settings": {
+            "icon": "quote",
+            "q": "Are the reviews real?",
+            "a": "Yes. They come from buyers on GAILC's own Tmall and 1688 stores in China, translated into English, each with its source and date. The source has no star ratings, so we show none.",
+            "link_label": "Read the reviews",
+            "link_to": "reviews"
+          }
+        }
+      },
+      "block_order": [
+        "doubt1",
+        "doubt2",
+        "doubt3",
+        "doubt4",
+        "doubt5",
+        "doubt6"
+      ],
+      "settings": {
+        "band": "none",
+        "surface": "mist",
+        "eyebrow": "Before you buy",
+        "heading": "Fair questions, [straight answers]",
+        "text": "The things pet parents ask us before a first order, answered in plain words."
+      }
+    },
+    "compare": {
+      "type": "gailc-sp-compare",
+      "blocks": {
+        "row1": {
+          "type": "row",
+          "settings": {
+            "label": "Works on the residue, not just the air",
+            "us": "yes",
+            "c1": "no",
+            "c1_note": "perfume on top",
+            "c2": "text",
+            "c2_note": "Partly",
+            "c3": "text",
+            "c3_note": "Depends on the formula"
+          }
+        },
+        "row2": {
+          "type": "row",
+          "settings": {
+            "label": "Covers a whole bed or rug lightly",
+            "us": "yes",
+            "c1": "no",
+            "c2": "no",
+            "c2_note": "wet patches",
+            "c3": "no",
+            "c3_note": "one patch at a time"
+          }
+        },
+        "row3": {
+          "type": "row",
+          "settings": {
+            "label": "Light scent, no heavy perfume",
+            "us": "yes",
+            "c1": "no",
+            "c1_note": "strong perfume",
+            "c2": "no",
+            "c2_note": "smells of vinegar",
+            "c3": "text",
+            "c3_note": "Varies"
+          }
+        },
+        "row4": {
+          "type": "row",
+          "settings": {
+            "label": "Ready in seconds, one hand",
+            "us": "yes",
+            "c1": "yes",
+            "c2": "no",
+            "c2_note": "mix it first",
+            "c3": "text",
+            "c3_note": "Sore finger"
+          }
+        },
+        "row5": {
+          "type": "row",
+          "settings": {
+            "label": "Refill the bottle, keep the tool",
+            "us": "yes",
+            "c1": "no",
+            "c2": "yes",
+            "c3": "text",
+            "c3_note": "Varies"
+          }
+        }
+      },
+      "block_order": [
+        "row1",
+        "row2",
+        "row3",
+        "row4",
+        "row5"
+      ],
+      "settings": {
+        "sp": "home",
+        "eyebrow": "How it compares",
+        "heading": "Why the usual fixes keep failing",
+        "lead": "Most pet homes have tried all three. Here is why the smell comes back, and what the Mist Gun does differently.",
+        "us": "GAILC Mist Gun",
+        "col1": "Fragrance sprays and plug-ins",
+        "col2": "Vinegar and DIY mixes",
+        "col3": "Trigger spray bottles",
+        "note": "Categories only, no brands. Test a hidden spot first on any fabric.",
+        "surface": "dark"
+      }
     }
   },
   "order": [
     "hero",
     "ticker",
+    "press",
     "pets",
     "spec",
     "how",
     "grid",
     "system",
-    "ugc",
+    "promise",
     "reviews",
+    "compare",
+    "doubts",
     "proof",
+    "ugc",
     "brand",
     "faq",
     "marquee",

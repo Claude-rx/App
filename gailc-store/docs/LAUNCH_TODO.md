@@ -1,6 +1,6 @@
 # Launch to-do
 
-Everything that is still a placeholder, grouped by who can close it. Updated 13 Dec 2026, evening (shipping and policies set, 30-day Promise everywhere, $0 variants blocked, SKUs).
+Everything that is still a placeholder, grouped by who can close it. Updated 13 Dec 2026, night (home v5: Promise band, objections, proof-gated press and research; odor pages can sell again).
 Placeholders show in yellow on the theme preview and are hidden automatically on a published theme.
 
 ## Zed
@@ -50,6 +50,9 @@ Placeholders show in yellow on the theme preview and are hidden automatically on
 | Z-41 | **Paste the 5 policies** into Settings → Policies (`docs/policies/PASTE_INTO_SHOPIFY.html`, 5 minutes). Until then /policies/refund-policy, shipping-policy and terms-of-service return 404 | Footer, checkout links, ad review |
 | Z-42 | **Create the 10 subscription plans** in the Shopify Subscriptions app (`docs/SUBSCRIPTIONS_SETUP.md`, all 10 ready, about 15 minutes). Then tell Claude: it checks the picker, cart and checkout, and removes the plan markers | Plan picker, "Subscribe & save" on 10 listings |
 | Z-43 | `[CONFIRM]` The policy defaults in D-78 (reply within one business day, dispatch 1 to 3 days, DDP, Arizona law, 12-hour address fix, 10/30-day lost-parcel rule) | Policies, service cards |
+| Z-44 | `[PROOF NEEDED]` **"Featured in" logos (home, D-83).** For each outlet that wrote about GAILC: the outlet name, its logo file (SVG or PNG), and the link to the live article or video that names GAILC. Paste them into the "GAILC featured in" section in the theme editor and tick "I opened the link". Until then the section is hidden from visitors | Home press strip |
+| Z-45 | `[PROOF NEEDED]` **University research (home, D-83).** Institution name, the paper or the research agreement (link or PDF), year, a one-line summary in plain words, and the institution's written permission to use its name (and seal, if wanted). No name or seal shows without the permission box ticked | Home proof section |
+| Z-46 | **URGENT: the live store cannot sell its two lead products.** Checked 13 Dec (read-only, live theme v2 187774828621): `/products/gailc-dog-odor-spray` and `/products/gailc-refillable-pet-odor-sprayer` have no Add to bag and no cart form (same Ouyify-only form that D-84 fixed on v3). Fix: publish v3 (gate 1), or let Claude apply the same D-84 patch to v2 (gate 1, live theme) | Every sale on the two pages ads point to |
 
 ## Ops / Supplier
 

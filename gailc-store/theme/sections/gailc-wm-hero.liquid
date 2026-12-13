@@ -25,7 +25,7 @@
     <div class="g-wm__stage">
       <div class="g-wm__dots g-dots" aria-hidden="true"></div>
       <div class="g-wm__word" aria-hidden="true"><img src="{{ 'gailc-wordmark.svg' | asset_url }}" alt="" width="1200" height="300" loading="eager"></div>
-      {%- render 'gailc-asset', name: s.cut, alt: s.alt, class: 'g-wm__product', eager: true -%}
+      <a class="g-wm__plink" href="{% render 'gailc-links', to: s.btn_to %}">{%- render 'gailc-asset', name: s.cut, alt: s.alt, class: 'g-wm__product', eager: true -%}</a>
       {%- if s.spin_text != blank -%}
         <span class="g-wm__spin" aria-hidden="true"><svg viewBox="0 0 120 120" focusable="false"><defs><path id="g-spin-{{ section.id }}" d="M60,60 m-45,0 a45,45 0 1,1 90,0 a45,45 0 1,1 -90,0"/></defs><circle cx="60" cy="60" r="59" fill="#0E050B"/><text fill="#FFCC00" font-size="10" font-weight="700" letter-spacing="1.6"><textPath href="#g-spin-{{ section.id }}" textLength="280" lengthAdjust="spacing">{{ s.spin_text | upcase | escape }}</textPath></text><g fill="#FFFFFF"><rect x="38.4" y="56" width="2.4" height="8"/><rect x="35.6" y="58.8" width="8" height="2.4"/><circle cx="60" cy="60" r="7"/><rect x="74" y="56" width="8" height="8"/></g></svg></span>
       {%- endif -%}

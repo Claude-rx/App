@@ -571,7 +571,7 @@
         "heading": "What owners say",
         "mode": "product",
         "per_product": 6,
-        "surface": "soft",
+        "surface": "card",
         "btn_label": "Read reviews for every product",
         "eyebrow": "Real buyers",
         "text": "One buyer review is counted on file. Its text appears here, with source and date, once it is copied in."
@@ -583,7 +583,7 @@
         "sp": "19",
         "heading": "Questions, answered",
         "schema": true,
-        "surface": "card",
+        "surface": "soft",
         "btn_label": "More help",
         "eyebrow": "Good to know"
       },
@@ -663,7 +663,7 @@
       "settings": {
         "sp": "20",
         "heading": "A person answers your email",
-        "surface": "soft",
+        "surface": "card",
         "eyebrow": "Help",
         "lead": "Questions before you order and help after it go to the same inbox: support@gailcpet.com. A person reads every message, and cat owners get a straight answer."
       },

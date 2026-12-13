@@ -21,7 +21,7 @@
         "plan_ships": "Mousse for your pump",
         "plan_why": "Refills arrive before the pump runs dry; the supplier adds a fresh foam pump head to repeat refill orders.",
         "plan_perks": "Subscriber price on every delivery\nSkip, pause, change or cancel from your account\nA reminder email before each delivery ships",
-        "plan_todo": "subscriptions app and selling plans (gate 5); account portal supports skip, pause and cancel"
+        "plan_todo": "refill plan for this product created in the Shopify Subscriptions app (Z-42)"
       },
       "blocks": {
         "assure-1": {
@@ -562,7 +562,7 @@
         "plan_ships": "Mousse for your pump",
         "plan_why": "Refills arrive before the pump runs dry; the supplier adds a fresh foam pump head to repeat refill orders.",
         "plan_perks": "Subscriber price on every delivery\nSkip, pause, change or cancel from your account\nA reminder email before each delivery ships",
-        "plan_todo": "subscriptions app and selling plans (gate 5); account portal supports skip, pause and cancel"
+        "plan_todo": "refill plan for this product created in the Shopify Subscriptions app (Z-42)"
       },
       "blocks": {
         "item-1": {
@@ -603,7 +603,7 @@
         "heading": "What owners say",
         "mode": "product",
         "per_product": 6,
-        "surface": "soft",
+        "surface": "card",
         "btn_label": "Read reviews for every product",
         "eyebrow": "Real buyers",
         "text": "Real buyers, in their own words. Each review shows where it came from and when it was written. The source has no star ratings, so we show none."
@@ -660,7 +660,7 @@
         "sp": "19",
         "heading": "Questions, answered",
         "schema": true,
-        "surface": "card",
+        "surface": "soft",
         "btn_label": "More help",
         "eyebrow": "Good to know"
       },
@@ -747,7 +747,7 @@
       "settings": {
         "sp": "20",
         "heading": "A person answers your email",
-        "surface": "soft",
+        "surface": "card",
         "eyebrow": "Help",
         "lead": "Questions before you order and help after it go to the same inbox: support@gailcpet.com. A person reads every message, and pet owners get a straight answer."
       },

@@ -42,6 +42,8 @@
   endfor
 -%}
 <article class="g-stage{% if hero %} g-stage--hero{% endif %}" data-pet="{{ g_pet | default: 'both' }}" data-need="{{ g_need | strip }}">
+  {%- comment -%} Whole-card hit area (D-83): a click anywhere on the card, photo and "View details" included, opens the product. The title link stays the one keyboard stop. {%- endcomment -%}
+  <a class="g-stage__hit" href="{{ product.url | within: collection }}" tabindex="-1" aria-hidden="true"></a>
   <div class="g-stage__top">
     <p class="g-stage__line">{{ g_line | strip | escape }}</p>
     <h3 class="g-stage__name"><a href="{{ product.url | within: collection }}">{{ product.title | escape }}</a></h3>

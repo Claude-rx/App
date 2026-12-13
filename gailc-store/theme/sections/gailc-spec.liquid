@@ -24,7 +24,11 @@
           <p class="g-spec__copy">Copyright © GAILC. All rights reserved</p>
         </div>
         <div class="g-stack" style="display:grid;gap:22px;align-content:start">
-          <div class="g-spec__media">{%- render 'gailc-asset', name: s.cut, alt: s.alt -%}</div>
+          {%- if s.media_to != blank and s.media_to != 'none' -%}
+            <a class="g-spec__media" href="{% render 'gailc-links', to: s.media_to %}">{%- render 'gailc-asset', name: s.cut, alt: s.alt -%}</a>
+          {%- else -%}
+            <div class="g-spec__media">{%- render 'gailc-asset', name: s.cut, alt: s.alt -%}</div>
+          {%- endif -%}
           <div class="g-kits">
             {%- for b in section.blocks -%}{%- if b.type == 'kit' -%}
               <a class="g-kit" href="{% render 'gailc-links', to: b.settings.to %}" {{ b.shopify_attributes }}>
@@ -48,6 +52,7 @@
     { "type": "textarea", "id": "text", "label": "Text" },
     { "type": "text", "id": "cut", "label": "Product cutout (theme asset name)", "default": "g-odor-cut-gun-refills" },
     { "type": "text", "id": "alt", "label": "Image description" },
+    { "type": "select", "id": "media_to", "label": "Image links to", "default": "mist-gun", "options": [ { "value": "mist-gun", "label": "Mist Gun (dogs and cats)" }, { "value": "dog-odor", "label": "Dog Odor Sprayer" }, { "value": "cat-odor", "label": "Cat Odor Sprayer" }, { "value": "none", "label": "No link" } ] },
     { "type": "text", "id": "care", "label": "Care line", "default": "Mist surfaces, not pets. Keep pets away until the area is dry." }
   ],
   "blocks": [

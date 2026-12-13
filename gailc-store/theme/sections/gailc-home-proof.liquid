@@ -3,6 +3,9 @@
   - "test" blocks: a lab result shown with its report number and what exactly was measured.
   - "certificate" blocks: shown on the live theme ONLY when a certificate scan (image) AND its number are set.
     Until then a preview theme shows a dashed [PROOF NEEDED] card naming the missing document; the live theme shows nothing.
+  - "research" blocks (D-83): university or institute research. Shown live ONLY with the institution, the study title,
+    a link to the paper or agreement AND the "written permission" box ticked (master prompt: no university names or
+    seals without proof). Until then, a dashed [PROOF NEEDED] card on a preview only.
   The theme never draws a certification mark, logo or badge on its own.
 {%- endcomment -%}
 {%- liquid
@@ -12,9 +15,17 @@
     assign g_preview = true
   endif
   assign g_live_certs = 0
+  assign g_live_res = 0
+  assign g_has_res = false
   for b in section.blocks
     if b.type == 'certificate' and b.settings.image != blank and b.settings.number != blank
       assign g_live_certs = g_live_certs | plus: 1
+    endif
+    if b.type == 'research'
+      assign g_has_res = true
+      if b.settings.institution != blank and b.settings.title != blank and b.settings.url != blank and b.settings.permission
+        assign g_live_res = g_live_res | plus: 1
+      endif
     endif
   endfor
 -%}
@@ -74,6 +85,35 @@
         {%- if g_live_certs == 0 and s.empty_text != blank -%}<p class="g-hproof__empty">{{ s.empty_text | escape }}</p>{%- endif -%}
         {%- if s.ask_text != blank -%}<p class="g-hproof__ask">{{ s.ask_text | escape }} <a href="mailto:support@gailcpet.com">support@gailcpet.com</a></p>{%- endif -%}
       </div>
+      {%- if g_live_res > 0 or g_preview and g_has_res -%}
+        <div class="g-hproof__certs g-hproof__research">
+          <h3 class="g-hproof__h3">{{ s.research_heading | escape }}</h3>
+          <ul class="g-hproof__list" role="list">
+            {%- for b in section.blocks -%}
+              {%- if b.type != 'research' -%}{%- continue -%}{%- endif -%}
+              {%- assign r = b.settings -%}
+              {%- if r.institution != blank and r.title != blank and r.url != blank and r.permission -%}
+                <li class="g-hproof__cert" {{ b.shopify_attributes }}>
+                  {%- if r.seal != blank -%}<span class="g-hproof__scan">{{ r.seal | image_url: width: 240 | image_tag: loading: 'lazy', alt: '', width: 120 }}</span>{%- endif -%}
+                  <div>
+                    <p class="g-hproof__cname">{{ r.title | escape }}</p>
+                    <p class="g-hproof__cmeta">{{ r.institution | escape }}{% if r.year != blank %} · {{ r.year | escape }}{% endif %}</p>
+                    {%- if r.summary != blank -%}<p class="g-hproof__cmeta">{{ r.summary | escape }}</p>{%- endif -%}
+                    <p><a class="g-link g-small" href="{{ r.url }}" target="_blank" rel="noopener">Read the study<span class="g-sr"> (opens in a new tab)</span></a></p>
+                  </div>
+                </li>
+              {%- elsif g_preview -%}
+                <li class="g-hproof__cert g-hproof__cert--pending" {{ b.shopify_attributes }}>
+                  <div>
+                    <p class="g-hproof__cname">{{ r.title | default: 'University research' | escape }}</p>
+                    <p>{% render 'gailc-todo', kind: 'PROOF NEEDED', text: r.needed %}</p>
+                  </div>
+                </li>
+              {%- endif -%}
+            {%- endfor -%}
+          </ul>
+        </div>
+      {%- endif -%}
     </div>
   </div>
 </section>
@@ -86,7 +126,8 @@
     { "type": "textarea", "id": "text", "label": "Text" },
     { "type": "text", "id": "certs_heading", "label": "Certificates heading", "default": "Certificates" },
     { "type": "textarea", "id": "empty_text", "label": "Shown while no certificate is on file" },
-    { "type": "text", "id": "ask_text", "label": "Ask for a copy line" }
+    { "type": "text", "id": "ask_text", "label": "Ask for a copy line" },
+    { "type": "text", "id": "research_heading", "label": "Research heading", "default": "University research" }
   ],
   "blocks": [
     {
@@ -116,6 +157,22 @@
         { "type": "text", "id": "scope", "label": "What it covers" },
         { "type": "image_picker", "id": "image", "label": "Scan of the certificate" },
         { "type": "url", "id": "file", "label": "Link to the full document (PDF)" },
+        { "type": "text", "id": "needed", "label": "What is missing (preview only)" }
+      ]
+    },
+    {
+      "type": "research",
+      "name": "University research",
+      "limit": 4,
+      "settings": [
+        { "type": "paragraph", "content": "Shows on the live site only with the institution, the study title, a link to the paper or agreement, and the permission box ticked. No university name or seal without written permission." },
+        { "type": "text", "id": "institution", "label": "University or institute" },
+        { "type": "text", "id": "title", "label": "Study or partnership title" },
+        { "type": "text", "id": "year", "label": "Year" },
+        { "type": "text", "id": "summary", "label": "What it found, in one sentence (exact, from the paper)" },
+        { "type": "url", "id": "url", "label": "Link to the paper or the signed agreement" },
+        { "type": "image_picker", "id": "seal", "label": "Seal or logo (only with written permission)" },
+        { "type": "checkbox", "id": "permission", "label": "Written permission to name this institution is on file", "default": false },
         { "type": "text", "id": "needed", "label": "What is missing (preview only)" }
       ]
     }

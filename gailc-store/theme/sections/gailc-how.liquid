@@ -1,4 +1,4 @@
-{%- comment -%} Three steps with real images. Care line is mandatory for sprays (Part 6). {%- endcomment -%}
+{%- comment -%} Three steps with real images. Care line is mandatory for sprays (Part 6). Step images link to the product page (D-83, media_to). {%- endcomment -%}
 {%- assign s = section.settings -%}
 <section class="g-v3-section g-v3-section--mist{% if s.band == 'yellow' or s.band == 'ink' %} g-band g-band--{{ s.band }}{% endif %}" aria-labelledby="how-{{ section.id }}">
   <div class="g-container">
@@ -9,13 +9,13 @@
     <ol data-rv="stagger" class="g-steps3" style="list-style:none;padding:0;margin:0">
       {%- for b in section.blocks -%}
         <li class="g-step3" {{ b.shopify_attributes }}>
-          <div class="g-step3__media g-plate g-plate--white g-dots" style="display:grid;place-items:center">
+          {%- if s.media_to != 'none' -%}<a class="g-step3__media g-step3__plink g-plate g-plate--white g-dots" style="display:grid;place-items:center" href="{% render 'gailc-links', to: s.media_to %}">{%- else -%}<div class="g-step3__media g-plate g-plate--white g-dots" style="display:grid;place-items:center">{%- endif -%}
             {%- if b.settings.photo -%}
               <span class="g-round" style="display:block;width:100%;height:100%">{%- render 'gailc-asset', name: b.settings.cut, alt: b.settings.alt -%}</span>
             {%- else -%}
               {%- render 'gailc-asset', name: b.settings.cut, alt: b.settings.alt, class: 'g-plate__img' -%}
             {%- endif -%}
-          </div>
+          {%- if s.media_to != 'none' -%}</a>{%- else -%}</div>{%- endif -%}
           <span class="g-step3__num">0{{ forloop.index }}</span>
           <h3>{{ b.settings.title | escape }}</h3>
           <p>{{ b.settings.text | escape }}</p>
@@ -31,7 +31,8 @@
   "settings": [ { "type": "select", "id": "band", "label": "Colour band", "default": "none", "info": "Home v4 (D-61): full-width yellow or ink band. None keeps the section's own background.", "options": [ { "value": "none", "label": "None" }, { "value": "yellow", "label": "Yellow" }, { "value": "ink", "label": "Ink" } ] },
     { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "How it works" },
     { "type": "text", "id": "heading", "label": "Heading" },
-    { "type": "text", "id": "care", "label": "Care line" }
+    { "type": "text", "id": "care", "label": "Care line" },
+    { "type": "select", "id": "media_to", "label": "Step images open", "default": "mist-gun", "options": [ { "value": "mist-gun", "label": "Mist Gun page" }, { "value": "dog-odor", "label": "Dog odor page" }, { "value": "cat-odor", "label": "Cat odor page" }, { "value": "none", "label": "Nothing (not clickable)" } ] }
   ],
   "blocks": [ { "type": "step", "name": "Step", "limit": 3, "settings": [
     { "type": "text", "id": "title", "label": "Title" }, { "type": "textarea", "id": "text", "label": "Text" },
