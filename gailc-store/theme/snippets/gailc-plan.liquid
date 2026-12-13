@@ -6,10 +6,19 @@
   {% render 'gailc-plan', product: product, variant: v, s: s, mode: 'form' %}     inside the product form
   {% render 'gailc-plan', product: product, variant: v, s: s, mode: 'card' %}     the offer section (no inputs)
 {%- endcomment -%}
+{%- capture g_skip -%}{% render 'gailc-plan-skip', product: product %}{%- endcapture -%}
 {%- liquid
   assign has_plans = false
   if product.selling_plan_groups.size > 0
     assign has_plans = true
+  endif
+  if g_skip contains '|*|'
+    assign has_plans = false
+  endif
+  assign g_key = '|' | append: variant.title | append: '|'
+  assign v_plans = variant.selling_plan_allocations.size
+  if g_skip contains g_key
+    assign v_plans = 0
   endif
   assign preview = false
   if theme.role != 'main' or request.design_mode
@@ -20,7 +29,8 @@
 {%- if s.plan_name != blank -%}
   {%- if has_plans and mode == 'form' -%}
     {%- assign alloc = variant.selling_plan_allocations.first -%}
-    <fieldset class="g-plan" data-g-plan>
+    {%- comment -%} A plan can cover some variants only (refills, not the gun; not the trial pack). The picker hides where the variant has none, and the script keeps it in step. {%- endcomment -%}
+    <fieldset class="g-plan" data-g-plan{% if v_plans == 0 and product.requires_selling_plan == false %} hidden{% endif %}>
       <legend class="g-pdp__legend">How would you like it?</legend>
       <label class="g-pack">
         <input class="g-pack__input" type="radio" name="g-plan-{{ section.id }}" value="" data-g-plan-choice{% unless product.requires_selling_plan %} checked{% endunless %}{% if product.requires_selling_plan %} disabled{% endif %}>
@@ -28,13 +38,13 @@
       </label>
       {%- for group in product.selling_plan_groups -%}
         {%- for plan in group.selling_plans -%}
-          {%- assign pa = variant.selling_plan_allocations | where: 'selling_plan_id', plan.id | first -%}
-          <label class="g-pack g-plan__sub">
+          {%- assign pa = nil -%}{%- if v_plans > 0 -%}{%- assign pa = variant.selling_plan_allocations | where: 'selling_plan_id', plan.id | first -%}{%- endif -%}
+          <label class="g-pack g-plan__sub" data-g-plan-opt="{{ plan.id }}"{% unless pa %} hidden{% endunless %}>
             <input class="g-pack__input" type="radio" name="g-plan-{{ section.id }}" value="{{ plan.id }}" data-g-plan-choice{% if product.requires_selling_plan and forloop.parentloop.first and forloop.first %} checked{% endif %}>
             <span class="g-pack__card">
               <span class="g-pack__dot" aria-hidden="true"></span>
               <span>
-                <span class="g-pack__title">{{ s.plan_name | escape }} <span class="g-badge g-badge--yellow" data-g-plan-save>{% if pa and pa.compare_at_price > pa.price %}Save {{ pa.compare_at_price | minus: pa.price | times: 100.0 | divided_by: pa.compare_at_price | round }}%{% else %}Subscribe{% endif %}</span></span>
+                <span class="g-pack__title">{{ s.plan_name | escape }} <span class="g-badge g-badge--yellow" data-g-plan-save="{{ plan.id }}">{% if pa and pa.compare_at_price > pa.price %}Save {{ pa.compare_at_price | minus: pa.price | times: 100.0 | divided_by: pa.compare_at_price | round }}%{% else %}Subscribe{% endif %}</span></span>
                 <span class="g-pack__meta">{{ plan.name | escape }}</span>
               </span>
               <span class="g-pack__price" data-g-plan-price="{{ plan.id }}">{% if pa %}{{ pa.price | money }}{% endif %}</span>

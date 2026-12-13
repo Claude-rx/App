@@ -175,9 +175,28 @@
       }
       return h;
     }
+    function syncPlans(v) {
+      // Show only the plans this variant has; fall back to one-time when the chosen plan does not cover it.
+      var fs = $('[data-g-plan]', root);
+      if (!fs || !planInput) return;
+      var ids = v && v.plans ? Object.keys(v.plans) : [];
+      $$('[data-g-plan-opt]', fs).forEach(function (el) { el.hidden = ids.indexOf(el.getAttribute('data-g-plan-opt')) < 0; });
+      fs.hidden = ids.length === 0 && !planInput.value;
+      if (planInput.value && ids.indexOf(planInput.value) < 0) {
+        planInput.value = '';
+        var once = $('[data-g-plan-choice][value=""]', fs);
+        if (once) once.checked = true;
+        fs.hidden = ids.length === 0;
+      }
+      $$('[data-g-plan-save]', fs).forEach(function (el) {
+        var pp = v && v.plans && v.plans[el.getAttribute('data-g-plan-save')];
+        el.textContent = pp && pp[1] > pp[0] ? 'Save ' + Math.round((pp[1] - pp[0]) * 100 / pp[1]) + '%' : 'Subscribe';
+      });
+    }
     function select(v) {
       if (!v) return;
       if (idInput) idInput.value = v.id;
+      syncPlans(v);
       $$('[data-g-price-live]', root).concat(sticky ? $$('[data-g-price-live]', sticky) : []).forEach(function (el) { el.innerHTML = priceHtml(v); });
       $$('[data-g-variant-name]', root).forEach(function (el) { el.textContent = v.title; });
       $$('[data-g-plan-once]', root).forEach(function (el) { el.textContent = v.price > 0 ? money(v.price) : ''; });

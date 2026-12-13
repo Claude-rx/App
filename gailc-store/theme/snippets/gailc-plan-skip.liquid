@@ -1,0 +1,14 @@
+{%- comment -%}
+  Variants that never take a subscription, by listing. A plan covers what runs out (refills, the 305 mL bottle,
+  the standard pad pack), not the gun, the trial pack, the 102 mL bottle or a brush. If the subscriptions app puts a
+  plan on a whole listing, the theme still offers it only on the right variants. Output: |title|title|  (D-72)
+  {%- capture g_skip -%}{% render 'gailc-plan-skip', product: product %}{%- endcapture -%}
+{%- endcomment -%}
+{%- case product.handle -%}
+  {%- when 'gailc-dog-odor-spray', 'gailc-refillable-pet-odor-sprayer' -%}|Sprayer with two reed-scent refills|Sprayer with two chamomile-scent refills|Three chamomile-scent refills|
+  {%- when 'gailc-cat-dental-water', 'gailc-dog-dental-water' -%}|102 mL|
+  {%- when 'gailc-pet-toothpaste-and-brush-set' -%}|Toothpaste & brush|
+  {%- when 'gailc-dog-shampoo-and-conditioner' -%}|Shampoo & conditioner|
+  {%- when 'gailc-dog-pee-pads' -%}|Trial pack|
+  {%- when 'gailc-pet-odor-mist-sprayer', 'gailc-pocket-grooming-wipes', 'gailc-pet-toothbrush', 'gailc-folding-litter-box', 'gailc-mineral-clumping-cat-litter' -%}|*|
+{%- endcase -%}
