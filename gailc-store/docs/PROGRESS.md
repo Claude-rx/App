@@ -75,7 +75,7 @@ Live theme: `GAILC Brand v2 (build) — 2026-12-11` (ID 187774828621), published
 - [x] Banned-word scan of 65 theme files and the deck: 0 real hits (26 raw matches are `preventDefault`, "limited", icon path numbers and notes that say no "Verified" badge exists)
 - [x] axe: 0 serious or critical; 3 minor findings fixed
 - [x] Live page checked after the change: still the old template, unchanged
-- [ ] **Cart to checkout: blocked.** Add-to-cart is refused with "already sold out" on every product (price 0, no US shipping zone). No order was placed or attempted (Z-16)
+- [x] **Cart to checkout reaches the payment step** (13 Dec, after US market shipping): free standard shipping, total $49.99, card / Shop Pay / Apple Pay / PayPal offered. No order placed (`qa/final/checkout-payment-step.png`)
 - [ ] 18 placeholders remain in the deck, all listed in `LAUNCH_TODO.md`
 - [ ] **Zed: approve the page, or send changes**
 
@@ -119,7 +119,7 @@ Live theme: `GAILC Brand v2 (build) — 2026-12-11` (ID 187774828621), published
 | Gate 2 | Prices: 34 launch prices written 13 Dec (D-71). Open: refill pack price (Z-34) | Done; Z-34 needs Zed |
 | Gate 5 | Shopify Subscriptions approved 13 Dec. Install the app and create the 10 plans (`SUBSCRIPTIONS_SETUP.md`, Z-27) | **Needs Zed (install)** |
 | A10 | The GAILC Promise terms (Z-3) | Needs Zed |
-| Store setting | US shipping. Profile zone added 13 Dec; the United States market itself still has no shipping (market-driven shipping), so products still read "Sold out" in the US | Needs Zed (step 2, D-77) |
+| Store setting | US shipping: live 13 Dec, free standard shipping on the United States market (D-77) | Done |
 | Gate 3 | Remove 4 Chamomile variants; merge 5 legacy dental-water listings; redirects | Rows marked red in `PRICING.xlsx` |
 | Gate 3 | Cat Litter Companion: remove 3 flagged product photos, add the clean sachet first (Z-24) | Needs Zed |
 | Store setting | Publish the About, Help and Reviews pages | Needs Zed (changes the live site) |
@@ -135,7 +135,7 @@ Live theme: `GAILC Brand v2 (build) — 2026-12-11` (ID 187774828621), published
 - [x] Subscription plan sheet: 10 plans with percentage, rhythm and the exact variants, each checked against the 30% floor (`docs/SUBSCRIPTIONS_SETUP.md`, D-72)
 - [x] Theme: plan picker hides on variants without a plan and falls back to one-time; skip list for kits, trial pack, 102 mL bottles (`gailc-plan-skip`). Pushed to v3, md5 4/4; browser test of the picker PASS; 5 pages re-shot at 390 and 1440 with no errors
 - [ ] Zed: install Shopify Subscriptions, create the plans (Z-27)
-- [ ] Zed: refill pack three or six (Z-34); US market shipping (Z-4, step 2); $0 variants (Z-35)
+- [ ] Zed: refill pack three or six (Z-34); litter off US checkout (Z-36, now urgent); checkout claim (Z-40); $0 variants (Z-35)
 
 ## 13 Dec: final version on v3
 
@@ -143,6 +143,6 @@ Live theme: `GAILC Brand v2 (build) — 2026-12-11` (ID 187774828621), published
 - [x] v3 fixes: $0 prices never shown, unpriced products off the grids (D-73); legacy odor pages cleaned (D-74); auto-renewal line (D-75). 10 files pushed, md5 10/10
 - [x] Policy drafts (D-76); go-live runbook `docs/LAUNCH_READY.md` with the six approvals
 - [x] Final sweep, 36 pages (`qa/sweep-final/`)
-- [ ] Zed: payments, pixels, Shopify Subscriptions, policy facts (LAUNCH_READY A)
+- [ ] Zed: pixels, Shopify Subscriptions, policy facts (LAUNCH_READY A)
 - [ ] Zed: approvals 1 to 6 (LAUNCH_READY B), then publish
 
