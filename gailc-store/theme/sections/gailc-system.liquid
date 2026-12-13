@@ -13,7 +13,7 @@
     <div class="g-sys" data-rv="stagger">
       {%- for b in section.blocks -%}
         <a class="g-sys__card" href="{% render 'gailc-links', to: b.settings.to %}" {{ b.shopify_attributes }}>
-          {%- render 'gailc-asset', name: b.settings.badge, alt: '' -%}
+          {%- render 'gailc-asset', name: b.settings.badge, alt: '', sizes: '160px' -%}
           <span><h3>{{ b.settings.title | escape }}</h3><p>{{ b.settings.text | escape }}</p><span class="g-sys__go" style="display:block">{{ b.settings.cta | escape }} →</span></span>
         </a>
       {%- endfor -%}

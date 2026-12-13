@@ -20,7 +20,7 @@
   <div class="g-pcard__media{% if g_cut != blank %} g-pcard__media--cut g-dots{% endif %}">
     {%- if g_cut != blank -%}
       {%- comment -%} The GAILC studio cut-out from the Drive library, not the supplier listing photo. {%- endcomment -%}
-      {%- render 'gailc-asset', name: g_cut, alt: product.title, eager: eager -%}
+      {%- render 'gailc-asset', name: g_cut, alt: product.title, eager: eager, sizes: '(min-width: 990px) 22vw, 50vw' -%}
     {%- elsif product.featured_image -%}
       <img src="{{ product.featured_image | image_url: width: 600 }}"
         srcset="{{ product.featured_image | image_url: width: 360 }} 360w, {{ product.featured_image | image_url: width: 600 }} 600w, {{ product.featured_image | image_url: width: 900 }} 900w"

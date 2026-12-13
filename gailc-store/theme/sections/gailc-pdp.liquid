@@ -8,7 +8,8 @@
   assign s = section.settings
   assign v = product.selected_or_first_available_variant
   assign detail = product.metafields.gailc_us.pdp_detail.value
-  assign headline = s.headline | default: product.title
+  assign p_name = s.display_name | default: product.title
+  assign headline = s.headline | default: p_name
   assign summary = s.summary
   if summary == blank
     assign summary = detail.intro
@@ -31,6 +32,16 @@
   elsif product.tags contains 'pet:both'
     assign g_pet = 'Dogs and cats'
   endif
+  if s.pet_label != blank
+    assign g_pet = s.pet_label
+  endif
+  assign hide_v = s.hide_variants | strip
+  assign show_notes = false
+  if s.pack_notes and product.variants.size == pack_list.size
+    assign show_notes = true
+  elsif s.pack_notes and hide_v != blank
+    assign show_notes = true
+  endif
   assign images = product.media | where: 'media_type', 'image'
   assign form_id = 'g-product-form-' | append: section.id
   assign live_block = false
@@ -43,7 +54,7 @@
     <nav class="g-crumbs g-pdp__crumbs" aria-label="Breadcrumb">
       <a href="{{ routes.root_url }}">Home</a> <span aria-hidden="true">/</span>
       {%- if collection -%}<a href="{{ collection.url }}">{{ collection.title | escape }}</a> <span aria-hidden="true">/</span>{%- endif %}
-      <span aria-current="page">{{ product.title | escape }}</span>
+      <span aria-current="page">{{ p_name | escape }}</span>
     </nav>
     <div class="g-pdp__grid">
       {%- liquid
@@ -69,14 +80,14 @@
                 {%- assign g_stem = g_shot | strip -%}
                 {%- if g_stem == blank -%}{%- continue -%}{%- endif -%}
                 {%- assign g_i = g_i | plus: 1 -%}
-                {%- assign g_alt = product.title | append: ', photo ' | append: g_i -%}
+                {%- assign g_alt = p_name | append: ', photo ' | append: g_i -%}
                 <figure class="g-gallery__slide{% if g_stem contains '-cut' %} g-gallery__slide--cut g-dots{% endif %}" data-g-media-id="a{{ g_i }}">
                   {%- if g_i == 1 -%}
-                    {%- render 'gailc-asset', name: g_stem, alt: g_alt, eager: true -%}
+                    {%- render 'gailc-asset', name: g_stem, alt: g_alt, eager: true, sizes: '(min-width: 990px) 46vw, 100vw' -%}
                   {%- else -%}
-                    {%- render 'gailc-asset', name: g_stem, alt: g_alt -%}
+                    {%- render 'gailc-asset', name: g_stem, alt: g_alt, sizes: '(min-width: 990px) 46vw, 100vw' -%}
                   {%- endif -%}
-                  {%- if g_stem contains '-ugc' -%}<span class="g-gallery__src">Buyer photo · Tmall, China</span>{%- endif -%}
+                  {%- if g_stem contains '-ugc' -%}<span class="g-gallery__src">Buyer photo · Tmall, China</span>{%- elsif g_stem contains '-ai-' -%}<span class="g-gallery__src">Dramatization</span>{%- endif -%}
                 </figure>
               {%- endfor -%}
             {%- else -%}
@@ -84,7 +95,7 @@
                 <figure class="g-gallery__slide" data-g-media-id="{{ media.id }}">
                   <img src="{{ media | image_url: width: 1100 }}"
                     srcset="{{ media | image_url: width: 480 }} 480w, {{ media | image_url: width: 750 }} 750w, {{ media | image_url: width: 1100 }} 1100w, {{ media | image_url: width: 1500 }} 1500w"
-                    sizes="(min-width: 990px) 46vw, 100vw" alt="{{ media.alt | default: product.title | escape }}"
+                    sizes="(min-width: 990px) 46vw, 100vw" alt="{{ media.alt | default: p_name | escape }}"
                     width="1100" height="1100" {% if forloop.first %}loading="eager" fetchpriority="high"{% else %}loading="lazy"{% endif %}>
                 </figure>
               {%- else -%}
@@ -93,7 +104,7 @@
             {%- endif -%}
           </div>
           {%- if s.badge != blank and s.badge != 'none' -%}
-            <span class="g-gallery__badge">{%- render 'gailc-asset', name: s.badge, alt: '' -%}</span>
+            <span class="g-gallery__badge">{%- render 'gailc-asset', name: s.badge, alt: '', sizes: '120px' -%}</span>
           {%- endif -%}
           {%- if g_total > 1 -%}
             <div class="g-gallery__thumbs" role="group" aria-label="Choose a photo">
@@ -104,7 +115,7 @@
                   {%- if g_stem == blank -%}{%- continue -%}{%- endif -%}
                   {%- assign g_i = g_i | plus: 1 -%}
                   <button class="g-gallery__thumb{% if g_stem contains '-cut' %} g-gallery__thumb--cut{% endif %}" type="button" data-g-thumb="a{{ g_i }}" aria-current="{% if g_i == 1 %}true{% else %}false{% endif %}" aria-label="Photo {{ g_i }} of {{ g_n }}">
-                    <img src="{{ g_stem | append: '.webp' | asset_url }}" alt="" width="80" height="80" loading="lazy">
+                    <img src="{{ g_stem | append: '.webp' | asset_url }}&width=160" alt="" width="80" height="80" loading="lazy">
                   </button>
                 {%- endfor -%}
               {%- else -%}
@@ -167,6 +178,7 @@
                 <legend class="g-pdp__legend">{{ product.options_with_values.first.name | escape }}{% if product.options.size > 1 %} and {{ product.options_with_values.last.name | downcase | escape }}{% endif %} <span data-g-variant-name>{{ v.title | escape }}</span></legend>
                 <div class="g-packs">
                   {%- for va in product.variants -%}
+                    {%- if hide_v != blank and va.title contains hide_v -%}{%- continue -%}{%- endif -%}
                     {%- assign pack_note = pack_list[forloop.index0] | strip -%}
                     <label class="g-pack">
                       <input class="g-pack__input" type="radio" name="g-variant-{{ section.id }}" value="{{ va.id }}" data-g-variant-input{% if va.id == v.id %} checked{% endif %}{% unless va.available %} disabled{% endunless %}>
@@ -174,7 +186,7 @@
                         <span class="g-pack__dot" aria-hidden="true"></span>
                         <span>
                           <span class="g-pack__title">{{ va.title | escape }}{% unless va.available %} <span class="g-badge g-badge--muted">{% if va.price == 0 %}Coming soon{% else %}Sold out{% endif %}</span>{% endunless %}</span>
-                          {%- if s.pack_notes and pack_note != blank and product.variants.size == pack_list.size -%}<span class="g-pack__meta">{{ pack_note | escape }}</span>{%- endif -%}
+                          {%- if show_notes and pack_note != blank -%}<span class="g-pack__meta">{{ pack_note | escape }}</span>{%- endif -%}
                         </span>
                         <span class="g-pack__price">{% if va.price > 0 %}{% render 'gailc-price', price: va.price, compare_at_price: va.compare_at_price, class: 'g-price--sm' %}{% endif %}</span>
                       </span>
@@ -185,7 +197,7 @@
               <noscript>
                 <label class="g-field__label" for="g-ns-{{ section.id }}">Choose an option</label>
                 <select class="g-input g-select" id="g-ns-{{ section.id }}" name="id">
-                  {%- for va in product.variants -%}<option value="{{ va.id }}"{% if va.id == v.id %} selected{% endif %}{% unless va.available %} disabled{% endunless %}>{{ va.title | escape }}</option>{%- endfor -%}
+                  {%- for va in product.variants -%}{%- if hide_v != blank and va.title contains hide_v -%}{%- continue -%}{%- endif -%}<option value="{{ va.id }}"{% if va.id == v.id %} selected{% endif %}{% unless va.available %} disabled{% endunless %}>{{ va.title | escape }}</option>{%- endfor -%}
                 </select>
               </noscript>
             {%- endif -%}
@@ -246,10 +258,10 @@
 
 <div class="g-sticky-atc" data-g-sticky-atc aria-hidden="true" inert>
   {%- assign g_first = '' -%}{%- for g_shot in g_shots -%}{%- assign g_stem = g_shot | strip -%}{%- if g_stem != blank -%}{%- assign g_first = g_stem -%}{%- break -%}{%- endif -%}{%- endfor -%}
-  {%- if g_first != blank -%}<img class="g-sticky-atc__thumb" src="{{ g_first | append: '.webp' | asset_url }}" alt="" width="48" height="48" loading="lazy"{% if g_first contains '-cut' %} style="object-fit:contain;padding:3px"{% endif %}>
+  {%- if g_first != blank -%}<img class="g-sticky-atc__thumb" src="{{ g_first | append: '.webp' | asset_url }}&width=96" alt="" width="48" height="48" loading="lazy"{% if g_first contains '-cut' %} style="object-fit:contain;padding:3px"{% endif %}>
   {%- elsif product.featured_image -%}<img class="g-sticky-atc__thumb" src="{{ product.featured_image | image_url: width: 96 }}" alt="" width="48" height="48" loading="lazy">{%- else -%}<span></span>{%- endif -%}
   <div>
-    <p class="g-sticky-atc__name">{{ product.title | escape }}</p>
+    <p class="g-sticky-atc__name">{{ p_name | escape }}</p>
     <div class="g-price g-price--sm" data-g-price-live>{% if v.price > 0 %}<span class="g-price__now">{{ v.price | money }}</span>{% endif %}</div>
   </div>
   <button class="g-btn g-btn--primary g-btn--sm" type="button" data-g-sticky-submit data-g-atc data-label="{{ s.cta_label | escape }}"{% if v.available == false or live_block %} disabled{% endif %}><span data-g-atc-label>{% if v.price == 0 and v.available == false %}Available soon{% elsif v.available == false %}Sold out{% elsif live_block %}Available soon{% else %}{{ s.cta_label | escape }}{% endif %}</span></button>
@@ -294,6 +306,9 @@
     { "type": "select", "id": "badge", "label": "Probiotic System badge", "default": "none", "options": [
       { "value": "none", "label": "None" }, { "value": "gailc-badge-environment", "label": "Environment" },
       { "value": "gailc-badge-skin", "label": "Skin" }, { "value": "gailc-badge-stomach", "label": "Stomach" } ] },
+    { "type": "text", "id": "display_name", "label": "Product name on this page", "info": "Shown in the breadcrumb, photo alt text and sticky bar. Blank: the product title." },
+    { "type": "text", "id": "pet_label", "label": "Pet label", "info": "Overrides the label from the pet: tag, e.g. For dogs and cats." },
+    { "type": "text", "id": "hide_variants", "label": "Hide options whose name contains", "info": "e.g. chamomile. Hidden options are not offered on this page." },
     { "type": "text", "id": "headline", "label": "Headline", "info": "Blank: the product title." },
     { "type": "text", "id": "subhead", "label": "Sub-headline" },
     { "type": "textarea", "id": "summary", "label": "Summary", "info": "Blank: the product intro on file." },

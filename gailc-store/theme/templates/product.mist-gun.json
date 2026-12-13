@@ -1,0 +1,961 @@
+{
+  "layout": "gailc",
+  "sections": {
+    "main": {
+      "type": "gailc-pdp",
+      "settings": {
+        "headline": "The dog gets the sofa. The cat gets the bed. Nobody gets the smell.",
+        "cta_label": "Get the Mist Gun",
+        "pack_notes": true,
+        "show_details": false,
+        "guarantee_days": 0,
+        "gallery": "g-mg-ai-hero\ng-odor-cut-gun-refills\ng-mg-ai-dogbed\ng-mg-ai-litter\ng-odor-ugc-cat-6\ng-odor-ugc-dog-2\ng-mg-cut-gun\ng-odor-cut-refills",
+        "badge": "gailc-badge-environment",
+        "display_name": "GAILC Mist Gun",
+        "pet_label": "For dogs and cats",
+        "hide_variants": "chamomile",
+        "subhead": "One powered Mist Gun for every pet spot in your home. A fine probiotic mist breaks down the residue smells come from. Light scent, no heavy perfume.",
+        "summary": "You love them on the furniture. You don't love what your home smells like when a friend walks in. The GAILC Mist Gun is a rechargeable mist sprayer with a refill made of two probiotics and protease, an enzyme that breaks down protein residue. Point it at the dog bed, the litter corner, the rug or the sofa, press, and a fine mist covers the whole spot without puddles. One gun, one refill, every room.",
+        "benefits": "One gun for dogs and cats: dog bed, litter corner, rug and sofa\nA fine powered mist covers the whole spot, no puddles\nTwo probiotics and protease break down protein residue, where smells start\nLight Reed scent, no heavy perfume. Refill the bottle, keep the gun",
+        "packs": "The Mist Gun and two 150 mL Reed refills. Charge it, twist on a bottle, press.\nThree 150 mL Reed refills for the Mist Gun you already have.",
+        "safety": "Mist surfaces, not pets. Keep pets away until the area is dry. The Reed refill contains essential oils, so keep cats out of the room until it is dry.",
+        "plan_name": "Fresh Home Refill Plan",
+        "plan_every": 8,
+        "plan_ships": "Refill bottles for your Mist Gun",
+        "plan_why": "The gun is only useful with a full bottle in it. Refills arrive before you run out.",
+        "plan_perks": "Subscriber price on every delivery\nSkip, pause, change or cancel from your account\nA reminder email before each delivery ships",
+        "plan_todo": "subscriptions app and selling plans (gate 5); account portal supports skip, pause and cancel"
+      },
+      "blocks": {
+        "assure-1": {
+          "type": "assure",
+          "settings": {
+            "icon": "lock",
+            "text": "Secure checkout"
+          }
+        },
+        "assure-2": {
+          "type": "assure",
+          "settings": {
+            "icon": "mail",
+            "text": "Questions? Email support@gailcpet.com"
+          }
+        },
+        "assure-3": {
+          "type": "assure",
+          "settings": {
+            "icon": "truck",
+            "text": "Shipping cost is shown at checkout before you pay",
+            "todo": "US shipping zone, cost and delivery time"
+          }
+        }
+      },
+      "block_order": [
+        "assure-1",
+        "assure-2",
+        "assure-3"
+      ]
+    },
+    "sp06": {
+      "type": "gailc-sp-story",
+      "settings": {
+        "sp": "06",
+        "heading": "You stopped smelling it. Your guests didn't.",
+        "surface": "page",
+        "eyebrow": "The problem",
+        "lead": "Every pet home has a smell its owner can't notice any more.",
+        "body": "<p>You clean. You open windows. You light a candle before people come over. Then a friend steps inside, pauses for half a second, and you know.</p><p>It is never one place. It is the dog bed, the pad corner, the rug by the back door, the litter corner and the end of the sofa they both love. As one owner put it: \"With cats and dogs together the smell is really strong.\"</p>",
+        "layout": "points",
+        "asset": "g-odor-ugc-dog-5.webp",
+        "alt": "Two small dogs asleep in a pen with a pee pad and a dog bed",
+        "caption": "Buyer photo · Tmall, China",
+        "ratio": "3 / 4",
+        "media_right": true
+      },
+      "blocks": {
+        "point-1": {
+          "type": "point",
+          "settings": {
+            "icon": "dog",
+            "title": "The dog's spots",
+            "text": "The bed, the crate, the pad corner."
+          }
+        },
+        "point-2": {
+          "type": "point",
+          "settings": {
+            "icon": "cat",
+            "title": "The cat's spots",
+            "text": "The litter corner, the rug, the floor drain."
+          }
+        },
+        "point-3": {
+          "type": "point",
+          "settings": {
+            "icon": "home",
+            "title": "The spots you share",
+            "text": "The sofa, the bed, the hallway."
+          }
+        }
+      },
+      "block_order": [
+        "point-1",
+        "point-2",
+        "point-3"
+      ]
+    },
+    "sp07": {
+      "type": "gailc-sp-story",
+      "settings": {
+        "sp": "07",
+        "heading": "The smell lives in residue you can't see",
+        "surface": "soft",
+        "eyebrow": "Why it happens",
+        "lead": "Pet smell is not in the air. It comes from what is left in the surface.",
+        "body": "<p>A few drops of urine soak past a pad. Paws, fur and saliva leave protein on bedding and fabric. As that residue sits, it gives off ammonia, the sharp note you smell when you walk in.</p><p>Fragrance sprays add a perfume on top and the residue stays. A trigger bottle wets one patch and misses the rest of the bed. So the smell comes back, usually by the evening.</p>",
+        "layout": "flow",
+        "asset": "g-mg-ai-bluelight.webp",
+        "alt": "A hand points the Mist Gun at a carpet runner, the nozzle light glowing",
+        "ratio": "4 / 5",
+        "dramatization": true,
+        "media_right": false
+      },
+      "blocks": {
+        "point-1": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Residue settles",
+            "text": "In fibres, grout and bedding."
+          }
+        },
+        "point-2": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "It gives off ammonia",
+            "text": "The sharp smell at the door."
+          }
+        },
+        "point-3": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Perfume sits on top",
+            "text": "The residue stays underneath."
+          }
+        },
+        "point-4": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "One wet patch",
+            "text": "The rest of the spot gets missed."
+          }
+        }
+      },
+      "block_order": [
+        "point-1",
+        "point-2",
+        "point-3",
+        "point-4"
+      ]
+    },
+    "sp08": {
+      "type": "gailc-sp-story",
+      "settings": {
+        "sp": "08",
+        "heading": "Mist + Enzyme: cover the whole spot, work on the residue",
+        "surface": "card",
+        "eyebrow": "How it works",
+        "lead": "The Mist Gun does two jobs a spray bottle can't do together.",
+        "body": "<p><strong>The mist covers.</strong> The powered head turns the refill into a fine, even mist. One press covers a whole dog bed or the floor around a litter box lightly, without puddles or a soaked patch.</p><p><strong>The enzyme works.</strong> Each Reed refill holds two probiotics and protease, an enzyme that breaks down protein residue. Breaking down the residue is what neutralizes odor at the source, instead of covering it with perfume.</p>",
+        "layout": "flow",
+        "asset": "g-odor-cut-gun-refills.webp",
+        "alt": "The GAILC Mist Gun with two Reed refill bottles",
+        "ratio": "16 / 11",
+        "todo_kind": "CONFIRM",
+        "todo": "charge time, battery runtime and the two mist settings on a real unit"
+      },
+      "blocks": {
+        "point-1": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Twist on a refill",
+            "text": "150 mL, ready to use, no water to add."
+          }
+        },
+        "point-2": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Press and sweep",
+            "text": "A fine mist over the whole spot."
+          }
+        },
+        "point-3": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Let it dry",
+            "text": "Keep pets away until it is dry."
+          }
+        }
+      },
+      "block_order": [
+        "point-1",
+        "point-2",
+        "point-3"
+      ]
+    },
+    "sp09": {
+      "type": "gailc-sp-compare",
+      "settings": {
+        "sp": "09",
+        "heading": "Why the usual fixes keep failing",
+        "surface": "soft",
+        "eyebrow": "How it compares",
+        "lead": "Most pet homes have tried all three. Here is why the smell comes back.",
+        "note": "Categories only, no brands. Test a hidden spot first on any fabric.",
+        "us": "GAILC Mist Gun",
+        "col1": "Fragrance sprays and plug-ins",
+        "col2": "Vinegar and DIY mixes",
+        "col3": "Trigger spray bottles"
+      },
+      "blocks": {
+        "row-1": {
+          "type": "row",
+          "settings": {
+            "label": "Works on the residue, not just the air",
+            "us": "yes",
+            "c1": "no",
+            "c1_note": "perfume on top",
+            "c2": "text",
+            "c2_note": "Partly",
+            "c3": "text",
+            "c3_note": "Depends on the formula"
+          }
+        },
+        "row-2": {
+          "type": "row",
+          "settings": {
+            "label": "Covers a whole bed or rug lightly",
+            "us": "yes",
+            "c1": "no",
+            "c2": "no",
+            "c2_note": "wet patches",
+            "c3": "no",
+            "c3_note": "one patch at a time"
+          }
+        },
+        "row-3": {
+          "type": "row",
+          "settings": {
+            "label": "Light scent, no heavy perfume",
+            "us": "yes",
+            "c1": "no",
+            "c1_note": "strong perfume",
+            "c2": "no",
+            "c2_note": "smells of vinegar",
+            "c3": "text",
+            "c3_note": "Varies"
+          }
+        },
+        "row-4": {
+          "type": "row",
+          "settings": {
+            "label": "One tool for the dog's and the cat's spots",
+            "us": "yes",
+            "c1": "yes",
+            "c2": "yes",
+            "c3": "yes"
+          }
+        },
+        "row-5": {
+          "type": "row",
+          "settings": {
+            "label": "Ready in seconds, one hand",
+            "us": "yes",
+            "c1": "yes",
+            "c2": "no",
+            "c2_note": "mix it first",
+            "c3": "text",
+            "c3_note": "Sore finger"
+          }
+        },
+        "row-6": {
+          "type": "row",
+          "settings": {
+            "label": "Refill the bottle, keep the tool",
+            "us": "yes",
+            "c1": "no",
+            "c2": "yes",
+            "c3": "text",
+            "c3_note": "Varies"
+          }
+        }
+      },
+      "block_order": [
+        "row-1",
+        "row-2",
+        "row-3",
+        "row-4",
+        "row-5",
+        "row-6"
+      ]
+    },
+    "sp10": {
+      "type": "gailc-sp-story",
+      "settings": {
+        "sp": "10",
+        "heading": "Why it is the one you will actually use",
+        "surface": "page",
+        "eyebrow": "Why owners keep it on the shelf",
+        "lead": "The best odor routine is the one that takes ten seconds.",
+        "layout": "points",
+        "asset": "g-odor-ugc-cat-6.webp",
+        "alt": "A buyer mists a litter box with the Mist Gun, its blue nozzle light on",
+        "caption": "Buyer photo · Tmall, China",
+        "ratio": "3 / 4",
+        "media_right": true,
+        "todo_kind": "CONFIRM",
+        "todo": "what the blue light shows on a real unit"
+      },
+      "blocks": {
+        "point-1": {
+          "type": "point",
+          "settings": {
+            "icon": "spray",
+            "title": "Powered fine mist",
+            "text": "Press, no pumping, no puddles."
+          }
+        },
+        "point-2": {
+          "type": "point",
+          "settings": {
+            "icon": "droplets",
+            "title": "Probiotics and protease",
+            "text": "Breaks down protein residue."
+          }
+        },
+        "point-3": {
+          "type": "point",
+          "settings": {
+            "icon": "leaf",
+            "title": "Light Reed scent",
+            "text": "No heavy perfume to cover anything up."
+          }
+        },
+        "point-4": {
+          "type": "point",
+          "settings": {
+            "icon": "paw",
+            "title": "Dog spots and cat spots",
+            "text": "One gun, one refill, every room."
+          }
+        },
+        "point-5": {
+          "type": "point",
+          "settings": {
+            "icon": "refill",
+            "title": "Refill, keep the gun",
+            "text": "150 mL bottles twist on and off."
+          }
+        },
+        "point-6": {
+          "type": "point",
+          "settings": {
+            "icon": "eye",
+            "title": "A blue light on the nozzle",
+            "text": "It helps you aim in dim corners."
+          }
+        }
+      },
+      "block_order": [
+        "point-1",
+        "point-2",
+        "point-3",
+        "point-4",
+        "point-5",
+        "point-6"
+      ]
+    },
+    "sp11": {
+      "type": "gailc-sp-ba",
+      "settings": {
+        "sp": "11",
+        "heading": "The same evening, two ways",
+        "surface": "card",
+        "eyebrow": "An evening at home",
+        "lead": "A written picture of the routine, not a photo of a result.",
+        "before": "You sniff the sofa before a friend arrives\nA candle, a plug-in and the windows open\nA trigger bottle, a sore finger, a wet patch\nThe smell is back by bedtime",
+        "after": "Ten seconds on the dog bed and the litter corner\nA fine mist, then let it dry\nA light scent, nothing heavy\nYou open the door without thinking about it",
+        "note": "A typical routine, described in words. Every home and every pet is different.",
+        "todo_kind": "IMAGE NEEDED",
+        "todo": "real owner photos of the same spot, if GAILC wants to show a result here"
+      }
+    },
+    "sp12": {
+      "type": "gailc-sp-proof",
+      "settings": {
+        "sp": "12",
+        "heading": "Proof you can check",
+        "surface": "soft",
+        "eyebrow": "What we can show you",
+        "lead": "We only show what is on file, with its source. Where a document is still missing, we say so."
+      },
+      "blocks": {
+        "card-1": {
+          "type": "card",
+          "settings": {
+            "kind": "reviews",
+            "label": "buyer reviews on file",
+            "text": "Real reviews of the Mist Gun and its refills from GAILC's Tmall and 1688 stores, translated from Chinese, critical ones included.",
+            "figure": "539",
+            "source": "Source: GAILC review master sheet"
+          }
+        },
+        "card-2": {
+          "type": "card",
+          "settings": {
+            "kind": "fact",
+            "label": "less ammonia in a lab gas sample",
+            "text": "After 24 hours the treated sample held 0.09 mg/m³ of ammonia against 1.53 mg/m³ before.",
+            "figure": "94%",
+            "source": "Source: independent lab report 2024ZD01151R01"
+          }
+        },
+        "card-3": {
+          "type": "card",
+          "settings": {
+            "kind": "fact",
+            "label": "Two probiotics and protease",
+            "text": "The enzyme breaks down protein residue, which neutralizes odor at the source.",
+            "icon": "droplets",
+            "source": "Source: GAILC formula on file"
+          }
+        },
+        "card-4": {
+          "type": "card",
+          "settings": {
+            "kind": "fact",
+            "label": "per Reed refill",
+            "text": "Ready to use, no water to add. Twist it on, keep the gun.",
+            "figure": "150 mL",
+            "source": "Source: GAILC product guide"
+          }
+        },
+        "card-5": {
+          "type": "card",
+          "settings": {
+            "kind": "pending",
+            "label": "Proof still needed",
+            "text": "the PDF of lab report 2024ZD01151R01 on file before the 94% line goes live"
+          }
+        }
+      },
+      "block_order": [
+        "card-1",
+        "card-2",
+        "card-3",
+        "card-4",
+        "card-5"
+      ]
+    },
+    "sp13": {
+      "type": "gailc-sp-story",
+      "settings": {
+        "sp": "13",
+        "heading": "Let them have the sofa. Keep the home that smells like home.",
+        "surface": "dark",
+        "eyebrow": "The outcome",
+        "lead": "Picture a Friday evening. The doorbell goes and you just open the door.",
+        "body": "<p>The dog is asleep on the rug, the cat has the armrest, and nobody pauses on the way in. You did a ten-second round with the Mist Gun after dinner: the dog bed, the litter corner, the end of the sofa. That is the whole routine. As one buyer wrote: \"Friends who visit can't smell the dog anymore.\"</p>",
+        "layout": "promise",
+        "asset": "g-mg-ai-sofa.webp",
+        "alt": "An owner relaxes on the sofa with a cup of tea, the dog asleep on the rug and the cat on the armrest",
+        "ratio": "4 / 5",
+        "dramatization": true,
+        "media_right": false,
+        "cta_label": "Get the Mist Gun"
+      },
+      "blocks": {
+        "point-1": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Open the door",
+            "text": "Without a candle, a plug-in or an apology."
+          }
+        },
+        "point-2": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Keep them close",
+            "text": "On the sofa, on the bed, wherever they like."
+          }
+        },
+        "point-3": {
+          "type": "point",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Ten seconds",
+            "text": "One gun, every spot, done."
+          }
+        }
+      },
+      "block_order": [
+        "point-1",
+        "point-2",
+        "point-3"
+      ]
+    },
+    "sp14": {
+      "type": "gailc-sp-steps",
+      "settings": {
+        "sp": "14",
+        "heading": "Ten seconds, spot by spot",
+        "surface": "card",
+        "eyebrow": "How to use it",
+        "care": "<p>Mist surfaces, not pets. Keep pets away until the area is dry. The Reed refill contains essential oils (eucalyptus, clove leaf, lemon, tea tree, mugwort). Many cats are sensitive to them, so keep your cat out of the room until it is dry and ask your vet if you are unsure. Store refills upright, away from sunlight and out of reach of children and pets. Not intended to diagnose, treat, cure or prevent any disease. Ask your veterinarian about health concerns.</p>",
+        "asset": "g-mg-ai-dogbed.webp",
+        "alt": "A hand mists an empty dog bed while the dog waits in the doorway",
+        "ratio": "4 / 5",
+        "dramatization": true,
+        "todo_kind": "CONFIRM",
+        "todo": "Z-6 decision on cat use of the Reed refill"
+      },
+      "blocks": {
+        "step-1": {
+          "type": "step",
+          "settings": {
+            "title": "Charge it, then twist on a refill",
+            "text": "Charge fully before the first use; the bottle should sit snugly with the tube inside.",
+            "todo": "charge time and cable"
+          }
+        },
+        "step-2": {
+          "type": "step",
+          "settings": {
+            "title": "Dog beds, blankets, the sofa",
+            "text": "Mist the spot and leave it for an hour, then air-dry or wash as usual. Wash white fabrics after misting."
+          }
+        },
+        "step-3": {
+          "type": "step",
+          "settings": {
+            "title": "Litter corner and pad corner",
+            "text": "Mist 3 to 5 times around the area, then wipe hard floors with a damp cloth after 1 to 2 minutes."
+          }
+        },
+        "step-4": {
+          "type": "step",
+          "settings": {
+            "title": "Rugs and carpet",
+            "text": "Mist lightly, wait about 2 minutes, then blot. Repeat if needed and let it air-dry."
+          }
+        },
+        "step-5": {
+          "type": "step",
+          "settings": {
+            "title": "Set it down standing up",
+            "text": "Always stand the gun upright when you put it down, so the refill can't leak."
+          }
+        }
+      },
+      "block_order": [
+        "step-1",
+        "step-2",
+        "step-3",
+        "step-4",
+        "step-5"
+      ]
+    },
+    "sp15": {
+      "type": "gailc-sp-guarantee",
+      "settings": {
+        "sp": "15",
+        "surface": "soft",
+        "heading": "Try it in your home. If it is not right, you get your money back.",
+        "days": 0,
+        "eyebrow": "Our promise",
+        "heading_pending": "If it is not right for your home, write to us",
+        "body_pending": "<p>Every home and every pet is different. If the Mist Gun is not right for yours, email support@gailcpet.com with your order number and tell us what happened. A person reads every message. If the gun stops misting after a full charge, we will help you fix it or put it right. We would rather keep a customer than keep a sale.</p>",
+        "body": "<p>Every home and every pet is different. If the Mist Gun is not right for yours, email support@gailcpet.com with your order number and tell us what happened. A person reads every message. If the gun stops misting after a full charge, we will help you fix it or put it right. We would rather keep a customer than keep a sale.</p>",
+        "cta_label": "Get the Mist Gun"
+      }
+    },
+    "sp16": {
+      "type": "gailc-sp-offer",
+      "settings": {
+        "sp": "16",
+        "heading": "The Fresh Home Mist Kit",
+        "surface": "page",
+        "eyebrow": "The offer",
+        "lead": "Everything you need for the dog's spots and the cat's spots, in one box.",
+        "body": "<p>Start with the kit. When the bottles run low, add a refill pack, or let the Fresh Home Refill Plan send them before you run out. The price you see is the price you pay, with no made-up discount.</p>",
+        "packs": "The Mist Gun and two 150 mL Reed refills.\nThree 150 mL Reed refills for the gun you already have.",
+        "urgency": "The smell is there tonight. Order now and your first ten-second round can happen the day the kit arrives.",
+        "urgency_todo": "US delivery time and daily dispatch cut-off",
+        "reassure": "Secure checkout. Questions go to support@gailcpet.com, and a person answers.",
+        "cta_label": "Get the Fresh Home Mist Kit",
+        "scarcity": "We do not run countdown timers or fake low-stock warnings. If an option sells out, this page says so and the button switches off. When stock is tracked and running low, the real number shows here, and nothing else.",
+        "scarcity_todo": "batch size or restock lead time, if supply is limited in practice",
+        "show_stock": true,
+        "offer_name": "The Fresh Home Mist Kit",
+        "plan_name": "Fresh Home Refill Plan",
+        "plan_every": 8,
+        "plan_ships": "Refill bottles for your Mist Gun",
+        "plan_why": "The gun is only useful with a full bottle in it. Refills arrive before you run out.",
+        "plan_perks": "Subscriber price on every delivery\nSkip, pause, change or cancel from your account\nA reminder email before each delivery ships",
+        "plan_todo": "subscriptions app and selling plans (gate 5); account portal supports skip, pause and cancel",
+        "hide_variants": "chamomile"
+      },
+      "blocks": {
+        "item-1": {
+          "type": "item",
+          "settings": {
+            "kind": "included",
+            "title": "The GAILC Mist Gun",
+            "text": "Rechargeable, one hand, a fine powered mist. No pumping, no puddles."
+          }
+        },
+        "item-2": {
+          "type": "item",
+          "settings": {
+            "kind": "included",
+            "title": "Two Reed refills, 150 mL each",
+            "text": "Two probiotics and protease. Ready to use, no water to add."
+          }
+        },
+        "item-3": {
+          "type": "item",
+          "settings": {
+            "kind": "included",
+            "title": "The where-to-mist guide",
+            "text": "Dog bed, litter corner, rug, sofa and hard floors, step by step.",
+            "todo": "add the guide to the order confirmation email"
+          }
+        },
+        "item-4": {
+          "type": "item",
+          "settings": {
+            "kind": "perk",
+            "title": "The GAILC Promise",
+            "text": "If it is not right for your pet, email us within 30 days and we refund you. No need to send it back.",
+            "todo": "The GAILC Promise: 30 days, refund without a return (proposal, A10)"
+          }
+        }
+      },
+      "block_order": [
+        "item-1",
+        "item-2",
+        "item-3",
+        "item-4"
+      ]
+    },
+    "sp18": {
+      "type": "gailc-reviews",
+      "settings": {
+        "sp": "18",
+        "heading": "What dog and cat owners say",
+        "mode": "picked",
+        "per_product": 6,
+        "surface": "soft",
+        "btn_label": "Read reviews for every product",
+        "eyebrow": "Real buyers",
+        "text": "Real buyers of the Mist Gun, dog owners first, then cat owners, in their own words. Each review shows where it came from and when it was written. The source has no star ratings, so we show none.",
+        "products": [
+          "gailc-dog-odor-spray",
+          "gailc-refillable-pet-odor-sprayer",
+          "gailc-pet-odor-mist-sprayer"
+        ]
+      }
+    },
+    "sp18p": {
+      "type": "gailc-ugc",
+      "settings": {
+        "eyebrow": "Buyer photos",
+        "heading": "From dog homes and cat homes",
+        "photo_source": "Buyer photos from GAILC's Tmall store, China. Shown as posted; not paired with the reviews above.",
+        "quotes": 0
+      },
+      "blocks": {
+        "photo-1": {
+          "type": "photo",
+          "settings": {
+            "cut": "g-odor-ugc-dog-2",
+            "alt": "A corgi on its dog bed with the Mist Gun beside it"
+          }
+        },
+        "photo-2": {
+          "type": "photo",
+          "settings": {
+            "cut": "g-odor-ugc-cat-8",
+            "alt": "A buyer mists a litter box, the nozzle light on"
+          }
+        },
+        "photo-3": {
+          "type": "photo",
+          "settings": {
+            "cut": "g-odor-ugc-dog-1",
+            "alt": "A white poodle on its bed next to the Mist Gun"
+          }
+        },
+        "photo-4": {
+          "type": "photo",
+          "settings": {
+            "cut": "g-odor-ugc-cat-7",
+            "alt": "A buyer mists the edge of a litter tray"
+          }
+        },
+        "photo-5": {
+          "type": "photo",
+          "settings": {
+            "cut": "g-odor-ugc-home-3",
+            "alt": "The Mist Gun and refill bottles on a table"
+          }
+        },
+        "photo-6": {
+          "type": "photo",
+          "settings": {
+            "cut": "g-odor-ugc-cat-4",
+            "alt": "A white cat beside the Mist Gun on a shelf"
+          }
+        },
+        "photo-7": {
+          "type": "photo",
+          "settings": {
+            "cut": "g-odor-ugc-dog-6",
+            "alt": "A buyer holds the Mist Gun with a refill fitted"
+          }
+        },
+        "photo-8": {
+          "type": "photo",
+          "settings": {
+            "cut": "g-odor-ugc-home-4",
+            "alt": "A buyer points the Mist Gun at a litter tray in a dim room"
+          }
+        },
+        "photo-9": {
+          "type": "photo",
+          "settings": {
+            "cut": "g-odor-ugc-cat-5",
+            "alt": "A cat sits in its covered litter box"
+          }
+        },
+        "photo-10": {
+          "type": "photo",
+          "settings": {
+            "cut": "g-odor-ugc-dog-7",
+            "alt": "A curly dog sitting on a rug"
+          }
+        }
+      },
+      "block_order": [
+        "photo-1",
+        "photo-2",
+        "photo-3",
+        "photo-4",
+        "photo-5",
+        "photo-6",
+        "photo-7",
+        "photo-8",
+        "photo-9",
+        "photo-10"
+      ]
+    },
+    "sp19": {
+      "type": "gailc-faq",
+      "settings": {
+        "sp": "19",
+        "heading": "Questions, answered",
+        "schema": true,
+        "surface": "card",
+        "btn_label": "More help",
+        "eyebrow": "Good to know"
+      },
+      "blocks": {
+        "qa-1": {
+          "type": "qa",
+          "settings": {
+            "q": "I have a dog and a cat. Do I need two products?",
+            "a": "<p>No. One Mist Gun and one Reed refill cover the dog's spots and the cat's spots: the dog bed, the litter corner, rugs, the sofa and hard floors. Keep pets away until the area is dry, and keep cats out of the room until it is dry.</p>"
+          }
+        },
+        "qa-2": {
+          "type": "qa",
+          "settings": {
+            "q": "Is it just an air freshener?",
+            "a": "<p>No. Air fresheners add perfume to the air. The Reed refill goes onto the surface, where two probiotics and protease break down protein residue, which neutralizes odor at the source. The scent is light.</p>"
+          }
+        },
+        "qa-3": {
+          "type": "qa",
+          "settings": {
+            "q": "Can I use it around my cat?",
+            "a": "<p>Mist surfaces, never your cat. The Reed refill contains essential oils (eucalyptus, clove leaf, lemon, tea tree, mugwort), and many cats are sensitive to them. Keep your cat out of the room until the area is dry, and ask your vet if you are unsure.</p>",
+            "todo": "Z-6 decision on cat use"
+          }
+        },
+        "qa-4": {
+          "type": "qa",
+          "settings": {
+            "q": "Do I spray it on my pet?",
+            "a": "<p>No. Mist surfaces, not pets. Keep pets away until the area is dry.</p>"
+          }
+        },
+        "qa-5": {
+          "type": "qa",
+          "settings": {
+            "q": "Will it leak?",
+            "a": "<p>Stand the gun upright whenever you put it down; laid on its side, the refill can leak. Twist the bottle on snugly with the tube inside. If a fully charged gun sputters or drips, email us with your order number.</p>"
+          }
+        },
+        "qa-6": {
+          "type": "qa",
+          "settings": {
+            "q": "How long does a bottle last?",
+            "a": "<p>Each refill holds 150 mL. A litter corner takes a few presses; a whole dog bed takes more. Most owners learn their rhythm in the first week, and the Fresh Home Refill Plan sends bottles before you run out.</p>",
+            "todo": "presses per bottle, measured on a real unit"
+          }
+        },
+        "qa-7": {
+          "type": "qa",
+          "settings": {
+            "q": "How do I charge it?",
+            "a": "<p>Charge it fully before the first use with the cable in the box.</p>",
+            "todo": "charging cable, charge time and runtime"
+          }
+        },
+        "qa-8": {
+          "type": "qa",
+          "settings": {
+            "q": "What does the blue light do?",
+            "a": "<p>A blue light on the nozzle helps you aim in dim corners, like under the sofa or beside the litter box.</p>",
+            "todo": "what the blue light shows on a real unit before saying more"
+          }
+        },
+        "qa-9": {
+          "type": "qa",
+          "settings": {
+            "q": "What if it does not work in my home?",
+            "a": "<p>Email support@gailcpet.com with your order number. A person reads every message and will put it right.</p>",
+            "todo": "The GAILC Promise terms (A10)"
+          }
+        },
+        "qa-10": {
+          "type": "qa",
+          "settings": {
+            "q": "Where do the reviews come from?",
+            "a": "<p>They are real reviews from buyers on GAILC's own Tmall and 1688 stores in China, translated into English. Each one shows its source and date. The source has no star ratings, so we show none.</p>"
+          }
+        },
+        "qa-11": {
+          "type": "qa",
+          "settings": {
+            "q": "Can I stop the subscription?",
+            "a": "<p>Yes. Skip, pause or cancel from your account before the next delivery ships.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "qa-1",
+        "qa-2",
+        "qa-3",
+        "qa-4",
+        "qa-5",
+        "qa-6",
+        "qa-7",
+        "qa-8",
+        "qa-9",
+        "qa-10",
+        "qa-11"
+      ]
+    },
+    "sp20": {
+      "type": "gailc-sp-service",
+      "settings": {
+        "sp": "20",
+        "heading": "A person answers your email",
+        "surface": "soft",
+        "eyebrow": "Help",
+        "lead": "Questions before you order and help after it go to the same inbox: support@gailcpet.com. A person reads every message, and pet owners get a straight answer."
+      },
+      "blocks": {
+        "card-1": {
+          "type": "card",
+          "settings": {
+            "icon": "mail",
+            "title": "Email us",
+            "text": "Write to support@gailcpet.com before or after you order.",
+            "todo": "reply time and support hours",
+            "link_label": "Write to support",
+            "email": "support@gailcpet.com"
+          }
+        },
+        "card-2": {
+          "type": "card",
+          "settings": {
+            "icon": "package-check",
+            "title": "Orders and delivery",
+            "text": "Shipping cost is shown at checkout before you pay.",
+            "todo": "US shipping zone, cost and delivery time",
+            "link_label": "Care and order help",
+            "to": "help"
+          }
+        },
+        "card-3": {
+          "type": "card",
+          "settings": {
+            "icon": "returns",
+            "title": "If it is not right",
+            "text": "Tell us your order number and what went wrong, and we will sort it out.",
+            "todo": "refund policy text",
+            "link_label": "Contact us",
+            "to": "contact"
+          }
+        }
+      },
+      "block_order": [
+        "card-1",
+        "card-2",
+        "card-3"
+      ]
+    },
+    "related": {
+      "type": "gailc-product-grid",
+      "settings": {
+        "eyebrow": "Goes well with",
+        "heading": "More from GAILC",
+        "collection_handle": "shop-all",
+        "limit": 4,
+        "cols": "4",
+        "chips": false,
+        "skip_current": true,
+        "surface": "page"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "sp06",
+    "sp07",
+    "sp08",
+    "sp09",
+    "sp10",
+    "sp11",
+    "sp12",
+    "sp13",
+    "sp14",
+    "sp15",
+    "sp16",
+    "sp18",
+    "sp18p",
+    "sp19",
+    "sp20",
+    "related"
+  ]
+}

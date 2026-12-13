@@ -42,3 +42,18 @@ Logged with the ruling in `DECISIONS.md`: red usage (D-2), page background (D-3)
 | 1688 shop page (`shop405y665368057.1688.com`) | Same: login wall and bot check. Not read |
 
 What is needed instead: an export or screenshots of the two product lists, or the Mac folder `Gailc Products` shared with this session (it was checked again on 11 Dec 2026 and is still not connected). The product list this job can stand behind today is `docs/PRODUCTS.md`, built from the Shopify records.
+
+## Images made for the Mist Gun page (13 Dec 2026)
+
+All from real GAILC product photos; prompts and sources are in `media/manifest.json` (`op: kie-ai` and `kie-hd-cut`).
+
+| File | What | How | Label on the page |
+|---|---|---|---|
+| `g-odor-cut-gun-refills` (1600 × 1101) | Gun + two Reed refills, cut out | 4K faithful re-render of the real photo (Nano Banana), background removed (Recraft). Replaces the 700 × 480 cut | None: product photo |
+| `g-odor-cut-refills` (1400 × 1091) | Two Reed refills, cut out | Same method | None: product photo |
+| `g-mg-cut-gun` (1400 × 1228) | The gun alone, cut out | Same method | None: product photo |
+| `g-mg-ai-hero` | Dog and cat beside the gun on GAILC yellow | Generated from the product photo | "Dramatization" |
+| `g-mg-ai-dogbed`, `g-mg-ai-litter`, `g-mg-ai-sofa`, `g-mg-ai-bluelight` | Misting a dog bed, a litter corner, a calm sofa evening, the gun in a dim hallway | Generated from the product photo | "Dramatization" |
+
+Checked against the real product before use: gun shape, the `+ ● ■` mark (never yellow), hexagonal bottle and label. One re-render that added a stand was rejected.
+

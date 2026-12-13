@@ -12,7 +12,9 @@ Deck conventions
                              layout (points|flow|promise), photo (product photo number), asset, alt, caption, dramatization,
                              media (left|right), ratio, us, cols (Category 1 | Category 2 | Category 3), icon defaults.
                              01: gallery (theme image names, comma separated), badge (environment|skin|stomach).
-                             18: photos (buyer photo names, comma separated), photo_alts (| separated), photo_heading.
+                             18: photos (buyer photo names, comma separated), photo_alts (| separated), photo_heading,
+                                 review_products (handles, comma separated: show those listings' reviews instead of this one's).
+                             01 (page-level): display_name, pet_label, hide_variants (see the gailc-pdp schema).
   ### Heading                the section heading (section 02: the headline).
   first paragraph            the lead (02: sub-headline, 03: summary).  Later paragraphs: the body.
   "Note: ..."                small print under the block.     "Reassure: ..." (16) line under the button.
@@ -36,6 +38,19 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from lsp_deck import TODO_INLINE_RE, TOKEN_LINE_RE, parse, split_fields  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
+
+
+def asset_file(name, where):
+    """Theme asset file name as gailc-img needs it.  A bare stem ("g-odor-ugc-dog-5") gets ".webp" when that file
+    exists: without the extension Shopify answers with its grey "No image" picture and nothing flags it as broken.
+    A name that matches no file in theme/assets stops the build."""
+    name = name.strip()
+    assets = ROOT / "theme" / "assets"
+    if not Path(name).suffix and (assets / f"{name}.webp").exists():
+        name = f"{name}.webp"
+    if not (assets / name).exists():
+        sys.exit(f"{where}: theme asset {name!r} not found in theme/assets")
+    return name
 DISCLAIMER = "Not intended to diagnose, treat, cure or prevent any disease. Ask your veterinarian about health concerns."
 DIRECTIVE_RE = re.compile(r"<!--\s*@(\w+)\s+(.*?)\s*-->")
 SECTION_RE = re.compile(r"^##\s+(\d{1,2})\s*[·\-–—.|:]")
@@ -157,6 +172,8 @@ class Sec:
         for k in ("asset", "alt", "caption", "ratio"):
             if d.get(k):
                 s[k] = d[k]
+        if s.get("asset"):
+            s["asset"] = asset_file(s["asset"], f"section {self.n:02d}")
         if d.get("dramatization", "").lower() in ("yes", "true", "1"):
             s["dramatization"] = True
         if d.get("media"):
@@ -371,6 +388,8 @@ def reviews(sec):
         s["eyebrow"] = sec.d["eyebrow"]
     if sec.paras:
         s["text"] = plain(sec.paras[0])
+    if sec.d.get("review_products"):                  # one page for several listings: show each listing's reviews
+        s["mode"], s["products"] = "picked", [h.strip() for h in sec.d["review_products"].split(",") if h.strip()][:6]
     return "gailc-reviews", s, None
 
 
@@ -431,6 +450,9 @@ def build(deck_path):
         main["gallery"] = "\n".join(x.strip() for x in d1["gallery"].split(",") if x.strip())
     if d1.get("badge"):
         main["badge"] = "gailc-badge-" + d1["badge"].strip()
+    for k in ("display_name", "pet_label", "hide_variants"):
+        if d1.get(k):
+            main[k] = d1[k].strip()
     if S[2].paras:
         main["subhead"] = plain(S[2].paras[0])
     if S[3].paras:
@@ -480,6 +502,10 @@ def build(deck_path):
         ("related", "gailc-product-grid", {"eyebrow": "Goes well with", "heading": "More from GAILC", "collection_handle": "shop-all",
                                            "limit": 4, "cols": "4", "chips": False, "skip_current": True, "surface": "page"}, None),
     ]
+    if main.get("hide_variants"):                     # the offer section lists the same options as the buy box
+        for key, typ, settings, blocks in sections:
+            if typ == "gailc-sp-offer":
+                settings["hide_variants"] = main["hide_variants"]
     out = {"layout": "gailc", "sections": {}, "order": []}
     for key, typ, settings, blocks in sections:
         sec = {"type": typ, "settings": {k: v for k, v in settings.items() if v not in ("", None)}}

@@ -1,0 +1,47 @@
+[
+ {
+  "name": "mistgun",
+  "path": "/products/gailc-dog-odor-spray?view=mist-gun",
+  "axe": {
+   "390": [],
+   "1440": []
+  },
+  "words": []
+ },
+ {
+  "name": "home",
+  "path": "/",
+  "axe": {
+   "390": [],
+   "1440": []
+  },
+  "words": []
+ },
+ {
+  "name": "catdental",
+  "path": "/products/gailc-cat-dental-water",
+  "axe": {
+   "390": [],
+   "1440": []
+  },
+  "words": []
+ },
+ {
+  "name": "all",
+  "path": "/collections/all",
+  "axe": {
+   "390": [],
+   "1440": []
+  },
+  "words": []
+ },
+ {
+  "name": "reviews",
+  "path": "/pages/reviews",
+  "axe": {
+   "390": [],
+   "1440": []
+  },
+  "words": []
+ }
+]

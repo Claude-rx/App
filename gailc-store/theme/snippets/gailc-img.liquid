@@ -16,7 +16,7 @@
 {%- elsif asset != blank and asset contains '.webp' -%}
   {%- comment -%} WebP theme assets cannot go through asset_img_url: serve the file as is, with its real size. {%- endcomment -%}
   {%- assign g_name = asset | remove: '.webp' -%}
-  {%- render 'gailc-asset', name: g_name, alt: alt, class: class, eager: eager -%}
+  {%- render 'gailc-asset', name: g_name, alt: alt, class: class, eager: eager, sizes: g_sizes -%}
 {%- elsif asset != blank -%}
   <img src="{{ asset | asset_img_url: '1100x' }}"
     srcset="{{ asset | asset_img_url: '480x' }} 480w, {{ asset | asset_img_url: '750x' }} 750w, {{ asset | asset_img_url: '1100x' }} 1100w"

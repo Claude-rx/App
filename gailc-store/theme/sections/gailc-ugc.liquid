@@ -13,7 +13,7 @@
     </div>
     <div class="g-ugc{% if section.blocks.size > 8 %} g-ugc--6{% endif %}">
       {%- for b in section.blocks -%}
-        <figure {{ b.shopify_attributes }}>{%- render 'gailc-asset', name: b.settings.cut, alt: b.settings.alt -%}</figure>
+        <figure {{ b.shopify_attributes }}>{%- render 'gailc-asset', name: b.settings.cut, alt: b.settings.alt, sizes: '(min-width: 990px) 16vw, 50vw' -%}</figure>
       {%- endfor -%}
     </div>
     <p class="g-src" style="margin-top:12px">{{ s.photo_source | escape }}</p>

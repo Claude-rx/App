@@ -34,7 +34,7 @@
     render 'gailc-links', to: 'help'
   endcapture
   capture u_dogodor
-    render 'gailc-links', to: 'dog-odor'
+    render 'gailc-links', to: 'mist-gun'
   endcapture
   assign hero = all_products['gailc-dog-odor-spray']
 -%}
@@ -96,7 +96,7 @@
       {%- if hero != blank and hero.featured_image -%}
         <a class="g-tile g-site-mega__tile" href="{{ u_dogodor }}">
           <img src="{{ hero.featured_image | image_url: width: 720 }}" alt="" width="720" height="{{ 720 | divided_by: hero.featured_image.aspect_ratio | round }}" loading="lazy">
-          <span class="g-tile__label">Dog Odor Sprayer {% render 'gailc-icon', name: 'arrow-right', class: 'g-icon--sm' %}</span>
+          <span class="g-tile__label">The Mist Gun, for dogs and cats {% render 'gailc-icon', name: 'arrow-right', class: 'g-icon--sm' %}</span>
         </a>
       {%- endif -%}
     </div>

@@ -76,12 +76,12 @@
           -%}
           <li class="g-hrev__item" {{ b.shopify_attributes }}>
             <figure class="g-hrev__photo">
-              {%- render 'gailc-asset', name: b.settings.photo, alt: b.settings.photo_alt, class: 'g-hrev__pimg' -%}
+              {%- render 'gailc-asset', name: b.settings.photo, alt: b.settings.photo_alt, class: 'g-hrev__pimg', sizes: '(min-width: 990px) 25vw, 80vw' -%}
               <figcaption class="g-hrev__badge">{{ s.photo_badge | default: 'Buyer photo' | escape }}</figcaption>
             </figure>
             <div class="g-hrev__body">
               <a class="g-hrev__product" href="{{ p.url }}">
-                <span class="g-hrev__thumb" aria-hidden="true">{%- if g_cut != blank -%}{%- render 'gailc-asset', name: g_cut, alt: '', class: 'g-hrev__img' -%}{%- endif -%}</span>
+                <span class="g-hrev__thumb" aria-hidden="true">{%- if g_cut != blank -%}{%- render 'gailc-asset', name: g_cut, alt: '', class: 'g-hrev__img', sizes: '160px' -%}{%- endif -%}</span>
                 <span class="g-hrev__meta"><span class="g-hrev__name">{{ p.title | remove_first: 'GAILC ' | escape }}</span><span class="g-hrev__pet">{{ g_petlabel }}{% if g_count > 1 %} · one of {{ g_count }} written reviews{% endif %}</span></span>
               </a>
               {%- render 'gailc-review-card', quote: r.q, owner: r.o, date: r.d, platform: r.p, variant: r.v -%}

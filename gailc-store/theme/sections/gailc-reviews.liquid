@@ -42,8 +42,20 @@
         <p>{% render 'gailc-todo', kind: 'REAL REVIEW NEEDED', text: 'no usable review on file for this product yet' %}</p>
       {%- endif -%}
     {%- else -%}
+      {%- comment -%} Two listings can carry the same buyer review (one source row, both products): show each quote once. {%- endcomment -%}
+      {%- assign g_seen = '' -%}
       <ul class="g-reviews" role="list">
-        {%- for p in list -%}{%- render 'gailc-reviews-list', product: p, limit: s.per_product -%}{%- endfor -%}
+        {%- for p in list -%}
+          {%- assign g_shown = 0 -%}
+          {%- for r in p.metafields.gailc_page.reviews.value -%}
+            {%- if g_shown >= s.per_product -%}{%- break -%}{%- endif -%}
+            {%- assign g_key = r.q | strip | slice: 0, 80 | prepend: '¦' | append: '¦' -%}
+            {%- if g_seen contains g_key -%}{%- continue -%}{%- endif -%}
+            {%- assign g_seen = g_seen | append: g_key -%}
+            {%- assign g_shown = g_shown | plus: 1 -%}
+            <li>{%- render 'gailc-review-card', quote: r.q, owner: r.o, date: r.d, platform: r.p, variant: r.v -%}</li>
+          {%- endfor -%}
+        {%- endfor -%}
       </ul>
     {%- endif -%}
 

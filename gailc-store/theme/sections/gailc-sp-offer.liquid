@@ -4,7 +4,11 @@
   <div class="g-container">
     {%- liquid
       assign priced = false
+      assign hide_v = s.hide_variants | strip
       for variant in product.variants
+        if hide_v != blank and variant.title contains hide_v
+          continue
+        endif
         if variant.price > 0
           assign priced = true
         endif
@@ -25,6 +29,7 @@
       {%- render 'gailc-offer-stack', name: s.offer_name, heading: s.heading, blocks: section.blocks -%}
       <div class="g-sp-offer__rows">
         {%- for variant in product.variants -%}
+          {%- if hide_v != blank and variant.title contains hide_v -%}{%- continue -%}{%- endif -%}
           <div class="g-sp-offer__row">
             <div class="g-stack g-stack--2">
               <p class="g-sp-offer__name">{% if product.has_only_default_variant %}{{ product.title | escape }}{% else %}{{ variant.title | escape }}{% endif %}</p>
@@ -123,6 +128,12 @@
       "id": "packs",
       "label": "One note per option",
       "info": "Line 1 is for the first option, line 2 for the second."
+    },
+    {
+      "type": "text",
+      "id": "hide_variants",
+      "label": "Hide options whose name contains",
+      "info": "e.g. chamomile. Hidden options are not offered on this page."
     },
     {
       "type": "header",

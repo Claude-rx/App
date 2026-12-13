@@ -30,7 +30,7 @@
         <span class="g-wm__spin" aria-hidden="true"><svg viewBox="0 0 120 120" focusable="false"><defs><path id="g-spin-{{ section.id }}" d="M60,60 m-45,0 a45,45 0 1,1 90,0 a45,45 0 1,1 -90,0"/></defs><circle cx="60" cy="60" r="59" fill="#0E050B"/><text fill="#FFCC00" font-size="10" font-weight="700" letter-spacing="1.6"><textPath href="#g-spin-{{ section.id }}" textLength="280" lengthAdjust="spacing">{{ s.spin_text | upcase | escape }}</textPath></text><g fill="#FFFFFF"><rect x="38.4" y="56" width="2.4" height="8"/><rect x="35.6" y="58.8" width="8" height="2.4"/><circle cx="60" cy="60" r="7"/><rect x="74" y="56" width="8" height="8"/></g></svg></span>
       {%- endif -%}
       {%- if s.badge != 'none' -%}
-        <span class="g-wm__badge">{%- render 'gailc-asset', name: s.badge, alt: 'Probiotic System badge', eager: false -%}</span>
+        <span class="g-wm__badge">{%- render 'gailc-asset', name: s.badge, alt: 'Probiotic System badge', eager: false, sizes: '160px' -%}</span>
       {%- endif -%}
     </div>
   </div>
@@ -53,9 +53,9 @@
     { "type": "text", "id": "heading", "label": "Heading", "default": "The baby-grade standard for pets." },
     { "type": "textarea", "id": "text", "label": "Text" },
     { "type": "text", "id": "btn_label", "label": "Yellow button (one per view)" },
-    { "type": "select", "id": "btn_to", "label": "Yellow button goes to", "default": "dog-odor", "options": [ { "value": "dog-odor", "label": "Dog Odor Sprayer" }, { "value": "cat-odor", "label": "Cat Odor Sprayer" }, { "value": "all", "label": "Shop all" }, { "value": "dogs", "label": "Shop dogs" }, { "value": "cats", "label": "Shop cats" } ] },
+    { "type": "select", "id": "btn_to", "label": "Yellow button goes to", "default": "dog-odor", "options": [ { "value": "mist-gun", "label": "Mist Gun (dogs and cats)" }, { "value": "dog-odor", "label": "Dog Odor Sprayer" }, { "value": "cat-odor", "label": "Cat Odor Sprayer" }, { "value": "all", "label": "Shop all" }, { "value": "dogs", "label": "Shop dogs" }, { "value": "cats", "label": "Shop cats" } ] },
     { "type": "text", "id": "btn2_label", "label": "Outline button" },
-    { "type": "select", "id": "btn2_to", "label": "Outline button goes to", "default": "cat-odor", "options": [ { "value": "dog-odor", "label": "Dog Odor Sprayer" }, { "value": "cat-odor", "label": "Cat Odor Sprayer" }, { "value": "all", "label": "Shop all" }, { "value": "dogs", "label": "Shop dogs" }, { "value": "cats", "label": "Shop cats" } ] },
+    { "type": "select", "id": "btn2_to", "label": "Outline button goes to", "default": "cat-odor", "options": [ { "value": "mist-gun", "label": "Mist Gun (dogs and cats)" }, { "value": "dog-odor", "label": "Dog Odor Sprayer" }, { "value": "cat-odor", "label": "Cat Odor Sprayer" }, { "value": "all", "label": "Shop all" }, { "value": "dogs", "label": "Shop dogs" }, { "value": "cats", "label": "Shop cats" } ] },
     { "type": "text", "id": "stat", "label": "Stat number (no %)", "info": "Only a figure with an English report on file (Part 6)." },
     { "type": "text", "id": "stat_text", "label": "Stat meaning" },
     { "type": "text", "id": "stat_note", "label": "Stat footnote (report number)" },

@@ -104,6 +104,9 @@ Live theme: `GAILC Brand v2 (build) — 2026-12-11` (ID 187774828621), published
 - [x] Pricing from real costs (D-62): 1688 supplier costs, shipping by weight at (85 ¥ × kg) + 20 ¥, CPA, card and fixed costs, 30% profit floor, landed-cost cap; 43 sell units, 17 subscription plans, 7 systems, 61 variants; 1,179 formulas, 0 errors. **Gate 2**
 - [x] Offers and subscriptions on every product page (D-63): named offer, "What you get" card, subscribe-and-save plan (live once a subscriptions app exists, gate 5), dream-outcome headlines, the GAILC Promise proposal; `docs/OFFERS.md`
 - [x] Home (D-64): white hero back, calmer bands, dream-outcome subhead, FAQ answers refunds and refills
+- [x] **Mist Gun page for dog and cat owners** (D-65 to D-70): persona from 643 review rows (`products/gailc-mist-gun/persona.md`), 20-section deck (validator PASS), template `product.mist-gun` at `/products/gailc-dog-odor-spray?view=mist-gun`; HD hero cut-outs (700 → 1600 px) and five "Dramatization" scenes made with Kie AI from real photos; header, home hero and empty cart point to it. Checked (`qa/mistgun/`, `qa/mistgun-sweep2/`, `qa/perf-b/`): 1 H1, no horizontal scroll, 0 broken images, 0 Liquid errors, no `$0.00` or `NaN`, 0 console errors at 390 and 1440; axe 0 on Mist Gun, home, cat dental, all products, reviews; banned words 0; care line and disclaimer present; 12 unique reviews; Lighthouse mobile 82 (69–82 over four runs), accessibility 100, SEO 100, layout shift 0.000, LCP 2.9 s
+- [x] Responsive theme images (D-68): `gailc-asset` serves 360–1600 px through the CDN, thumbnails 160 px. Mist Gun page images 472 → 307 KB
+- [ ] **Zed: which listing hosts the Mist Gun page (Z-32, gate 3)**
 - [ ] Full QA, final report → **gate 1**
 
 ## Open approvals
@@ -123,4 +126,5 @@ Live theme: `GAILC Brand v2 (build) — 2026-12-11` (ID 187774828621), published
 | Documents | Certificate scans and numbers for the home page (Z-25) | Needs Zed |
 | Rating | Source and date of the 4.9 shown on the home page (Z-26) | Needs Zed |
 | Gate 5 | Ouyify script: remove or keep | Needs Zed |
+| Gate 3 | Mist Gun page: assign `product.mist-gun` to a listing or create one combined product (Z-32) | Needs Zed |
 | Gate 1 | Publish the build theme | End of job |

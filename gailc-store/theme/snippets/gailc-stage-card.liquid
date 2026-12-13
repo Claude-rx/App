@@ -36,9 +36,9 @@
     {%- render 'gailc-sym', class: 'g-stage__sym' -%}
     {%- if g_cut != blank -%}
       {%- if g_photo contains 'true' -%}
-        {%- render 'gailc-asset', name: g_cut, alt: '', class: 'g-stage__img g-stage__img--photo', eager: eager -%}
+        {%- render 'gailc-asset', name: g_cut, alt: '', class: 'g-stage__img g-stage__img--photo', eager: eager, sizes: '(min-width: 990px) 30vw, 90vw' -%}
       {%- else -%}
-        {%- render 'gailc-asset', name: g_cut, alt: '', class: 'g-stage__img', eager: eager -%}
+        {%- render 'gailc-asset', name: g_cut, alt: '', class: 'g-stage__img', eager: eager, sizes: '(min-width: 990px) 30vw, 90vw' -%}
       {%- endif -%}
     {%- endif -%}
   </div>

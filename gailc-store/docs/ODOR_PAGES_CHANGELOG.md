@@ -87,3 +87,8 @@ The rendered-page scan (visible text, alt text, meta tags, JSON-LD) found five t
 | 6 | **Cat page layout shift 0.496** (Lighthouse mobile; the limit for "good" is 0.1). The "See the sprayer at home" card deck painted as a sideways scroller, then its script (running about 2.8 s in) switched it to one centred card, and everything moved | `gailc-cat-chapters`, `gailc-dog-chapters`, `gailc-pets-chapters`, `gcw23-home`, `dgw15-home`: each deck is rendered in its final state (`data-ready`, first card active, second next, the rest previous), which is exactly what the script sets. Same look; measured shift now 0.000 on both odor pages |
 
 Recheck: `qa/sweep-v3/recheck.txt`: home, both odor pages and three sales pages, 0 axe findings of any level and 0 banned words.
+
+## New: one Mist Gun page for dog and cat owners (13 Dec 2026)
+
+The two odor pages above stay as they are. A third page now sells the gun to both audiences at once: `products/gailc-mist-gun/` (persona and deck), template `product.mist-gun`, reachable at `/products/gailc-dog-odor-spray?view=mist-gun` on the build theme. It follows the 20-section structure and reads reviews from the dog spray, the cat sprayer and the Pet Odor Mist Sprayer listings. Chamomile variants are hidden on this page only. The header's odor tile, the home hero button and both empty-cart buttons link to it. Which listing finally hosts it is gate 3 (Z-32). Details: `DECISIONS.md` D-65 to D-70.
+

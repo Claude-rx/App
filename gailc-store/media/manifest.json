@@ -116,8 +116,8 @@
    388,
    388
   ],
-  "use": "cut",
-  "source": "SHOPIFY:product media gailc-pdp-20-2.jpg (Cat Litter Companion). Sachet cropped from the supplier render; the tiny certification-mark row (incl. an FDA mark) retouched out with nearby litter texture; background removed. No other change (12 Dec 2026)"
+  "source": "SHOPIFY:product media gailc-pdp-20-2.jpg (Cat Litter Companion). Sachet cropped from the supplier render; the tiny certification-mark row (incl. an FDA mark) retouched out with nearby litter texture; background removed. No other change (12 Dec 2026)",
+  "use": "cut"
  },
  "g-ddw-cut-duo.png": {
   "op": "kitcut",
@@ -541,6 +541,72 @@
   "source": "LIB:GAILC_Library_by_Pet/1_CAT/Cat-Litter_Probiotic/1_1688/English_Images/A_gallery_002.jpg",
   "use": "texture"
  },
+ "g-mg-ai-bluelight.jpg": {
+  "dramatization": true,
+  "op": "kie-ai",
+  "product": "mist-gun",
+  "size": [
+   1289,
+   1600
+  ],
+  "source": "AI:Kie AI (Nano Banana 2, edit) from the real Mist Gun photos: the nozzle light on a carpet runner at dusk. Dramatization.",
+  "use": "scene"
+ },
+ "g-mg-ai-dogbed.jpg": {
+  "dramatization": true,
+  "op": "kie-ai",
+  "product": "mist-gun",
+  "size": [
+   1289,
+   1600
+  ],
+  "source": "AI:Kie AI (Nano Banana 2, edit) from the real Mist Gun photos: hand misting an empty dog bed, dog waiting in the doorway. Dramatization.",
+  "use": "scene"
+ },
+ "g-mg-ai-hero.jpg": {
+  "dramatization": true,
+  "op": "kie-ai",
+  "product": "mist-gun",
+  "size": [
+   1600,
+   1600
+  ],
+  "source": "AI:Kie AI (Nano Banana 2, edit) from the real Mist Gun photos: gun on a cream plinth, golden dog and tabby cat, brand-yellow backdrop. Dramatization.",
+  "use": "scene"
+ },
+ "g-mg-ai-litter.jpg": {
+  "dramatization": true,
+  "op": "kie-ai",
+  "product": "mist-gun",
+  "size": [
+   1289,
+   1600
+  ],
+  "source": "AI:Kie AI (Nano Banana 2, edit) from the real Mist Gun photos: hand misting the floor by a litter box, cat on a far windowsill. Dramatization.",
+  "use": "scene"
+ },
+ "g-mg-ai-sofa.jpg": {
+  "dramatization": true,
+  "op": "kie-ai",
+  "product": "mist-gun",
+  "size": [
+   1289,
+   1600
+  ],
+  "source": "AI:Kie AI (Nano Banana 2, edit) from the real Mist Gun photos: owner relaxing, dog asleep on the rug, cat on the sofa, Mist Gun on the side table. Dramatization.",
+  "use": "scene"
+ },
+ "g-mg-cut-gun.png": {
+  "method": "Kie AI 4K faithful re-render of LIB A_gallery_018 (Bioenzyme HERO), Recraft background removal",
+  "op": "kie-hd-cut",
+  "product": "odor",
+  "size": [
+   1400,
+   1228
+  ],
+  "source": "LIB:GAILC_Library_by_Pet 2/3_CAT_and_DOG/Odor-Eliminator-Spray_Probiotic-BioEnzyme/1_1688/Bioenzyme-Deodorizer-HERO_1048964009635/English_Images/A_gallery_018.jpg",
+  "use": "cut"
+ },
  "g-mist-cut.png": {
   "op": "cut",
   "product": "mist",
@@ -622,11 +688,12 @@
   "use": "ugc"
  },
  "g-odor-cut-gun-refills.png": {
-  "op": "cut",
+  "method": "Kie AI 4K faithful re-render of LIB A_gallery_005 (Bioenzyme HERO), Recraft background removal",
+  "op": "kie-hd-cut",
   "product": "odor",
   "size": [
-   700,
-   480
+   1600,
+   1101
   ],
   "source": "LIB:GAILC_Library_by_Pet 2/3_CAT_and_DOG/Odor-Eliminator-Spray_Probiotic-BioEnzyme/1_1688/Bioenzyme-Deodorizer-HERO_1048964009635/English_Images/A_gallery_005.jpg",
   "use": "cut-gun-refills"
@@ -662,11 +729,12 @@
   "use": "cut-refill"
  },
  "g-odor-cut-refills.png": {
-  "op": "cut",
+  "method": "Kie AI 4K faithful re-render of LIB A_gallery_010 (Bioenzyme HERO), Recraft background removal",
+  "op": "kie-hd-cut",
   "product": "odor",
   "size": [
-   661,
-   512
+   1400,
+   1091
   ],
   "source": "LIB:GAILC_Library_by_Pet 2/3_CAT_and_DOG/Odor-Eliminator-Spray_Probiotic-BioEnzyme/1_1688/Bioenzyme-Deodorizer-HERO_1048964009635/English_Images/A_gallery_010.jpg",
   "use": "cut-refills"

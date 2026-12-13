@@ -25,6 +25,10 @@
       echo g_root | append: '/treats-nutrition'
     when 'dog-odor'
       echo routes.root_url | append: 'products/gailc-dog-odor-spray' | replace: '//', '/'
+    when 'mist-gun'
+      # The combined dog + cat Mist Gun sales page (template product.mist-gun) on the Mist Gun listing.
+      # When the template is assigned to a listing (gate 3), drop the view parameter.
+      echo routes.root_url | append: 'products/gailc-dog-odor-spray?view=mist-gun' | replace: '//', '/'
     when 'cat-odor'
       echo routes.root_url | append: 'products/gailc-refillable-pet-odor-sprayer' | replace: '//', '/'
     when 'about'

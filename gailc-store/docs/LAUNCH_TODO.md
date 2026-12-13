@@ -38,6 +38,8 @@ Placeholders show in yellow on the theme preview and are hidden automatically on
 | Z-29 | `[CONFIRM]` **Duties and DDP.** The US ended de minimis in Aug 2025: who pays duties on each parcel, and at what rate? Not in the price model yet | Every price |
 | Z-30 | `[CONFIRM]` **Real CPA** once ads run. The model uses $20 for a new buyer, $3 add-on, $1.50 renewal (sheet "Assumptions") | Every price |
 | Z-31 | **Lead offer for ads:** systems first (Fresh Home Starter $105 instead of $141.98), singles as add-ons. Single items are above premium US brands on price | Ad plan |
+| Z-32 | **Gate 3: which listing hosts the Mist Gun page?** (a) Set the template suffix of `gailc-dog-odor-spray` to `mist-gun`: cleanest, but the live theme then falls back to its default page for that listing until v3 is published; (b) do it at publish time; (c) create one combined "GAILC Mist Gun" product (dog and cat) and point both old listings to it with redirects. Until then the page lives at `/products/gailc-dog-odor-spray?view=mist-gun` and the header, home and cart already link there (D-65). When the template is assigned, drop `?view=mist-gun` in `snippets/gailc-links.liquid` | Ads can point to the view URL today; a clean URL needs this |
+| Z-33 | `[CONFIRM]` Mist Gun facts shown as markers on the page: charge time, cable, battery runtime and the two mist settings; what the blue nozzle light does on a real unit; presses or days per 150 mL bottle; warranty on the gun (goes with Z-23) | Sections 08, 10, 14 and FAQ |
 
 ## Ops / Supplier
 
@@ -64,6 +66,8 @@ Placeholders show in yellow on the theme preview and are hidden automatically on
 | O-19 | Pet Bowl Cleaning Mousse: the 1688 SKU showed 0 stock | Mousse page, SUB-MOUSSE |
 | O-20 | Pet Ear Cleaner: the 1688 listing has a minimum order of 2 | Ear prices |
 | O-21 | Plan rhythms: `[CONFIRM: presses per bottle]` (oral spray), `[CONFIRM: uses per can]` (bath spray), `[CONFIRM: serving size]` (probiotic), `[CONFIRM: rhythm]` (litter companion) | Plan delivery intervals |
+| O-22 | Add the "where-to-mist guide" (dog bed, litter corner, rug, sofa, hard floors) to the order confirmation email, or drop it from the Mist Kit's "What you get" card | Section 16 offer stack |
+| O-23 | Remove 8 leftover upload files `assets/src-mg-*.jpg` from the build theme (Online Store → Themes → v3 → Edit code). They are harmless source photos used for the AI re-render; the connector blocks file deletion | Tidy theme |
 
 ## Legal
 
@@ -100,6 +104,7 @@ Placeholders show in yellow on the theme preview and are hidden automatically on
 | C-12 | Replace the "Dramatization" images with real GAILC photography when it exists (home hero; dental water problem and outcome; two scenes on each treat page and on Pet Finger Wipes, D-51) | Home, section 6, section 13 |
 | C-13 | Replace the older AI-made scenes on the two odor pages (21 on dog, 17 on cat, all labelled "Dramatization" today) with real GAILC photos | Odor pages |
 | C-14 | `[IMAGE NEEDED]` US-unit photos of Cat Litter Companion (a carton with no marks it cannot back, L-12; a sachet cut-out stands in today) and Folding Litter Box. `[PROOF NEEDED]` pad absorbency and litter dust claims before any number is shown | Those sales pages |
+| C-15 | `[IMAGE NEEDED]` Real owner photos for the Mist Gun page: the same spot before and after (section 11), and a real home photo to replace the five "Dramatization" scenes when one exists | Mist Gun page |
 
 ## Markers on the style guide today (15)
 
