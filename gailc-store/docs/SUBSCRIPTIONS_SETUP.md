@@ -1,6 +1,6 @@
 # Shopify Subscriptions: setup sheet
 
-**Status (13 Dec 2026).** Gate 5 is approved for the official **Shopify Subscriptions** app. The connector cannot install apps, so Zed installs it (about 2 minutes), then creates the 10 plans below. Each plan is checked against the price model (`docs/PRICING.xlsx`, same rules as D-62): **at least 30% profit over 4 deliveries, and the first box at $0 or better.** Every row passes.
+**Status (13 Dec 2026, evening).** The official **Shopify Subscriptions** app is installed. No plan exists yet (`sellingPlanGroups` is empty). Zed creates the 10 plans below in the app, about 15 minutes. They must be made in the app: a plan made through the API belongs to the connector, and the Subscriptions app would never bill its renewals. Each plan is checked against the price model (`docs/PRICING.xlsx`, same rules as D-62): **at least 30% profit over 4 deliveries, and the first box at $0 or better.** Every row passes.
 
 The theme is ready. The product form reads the plans Shopify creates (`snippets/gailc-plan.liquid`): one-time or subscribe, the subscriber price, "Save N%", and `selling_plan` sent to the cart. The cart shows the plan name.
 
@@ -17,7 +17,7 @@ In the app: **Plans → Create plan**. For each row: Title, then Products (tick 
 
 | # | Plan title (in the app) | Discount type | Value | Delivery frequency options | Products → tick only these variants | Subscriber price | Status |
 |---|---|---|---|---|---|---|---|
-| 1 | Fresh Home Refill Plan · Mist refills | Percentage off | 26% | every 8 weeks and every 12 weeks (first is the default) | GAILC Dog Odor Spray: **Three reed-scent refills**<br>Cat Odor Sprayer: **Three reed-scent refills** | $62.89 (was $84.99)<br>$62.89 (was $84.99) | Wait: the refill variant is priced as the 6-refill pack (decision below) |
+| 1 | Fresh Home Refill Plan · Mist refills | Percentage off | 26% | every 8 weeks and every 12 weeks (first is the default) | Dog Odor Sprayer: **Three reed-scent refills**<br>Cat Odor Sprayer: **Three reed-scent refills** | $62.89 (was $84.99)<br>$62.89 (was $84.99) | Ready (26% off the approved $84.99 launch price, Z-34 closed) |
 | 2 | Fresh Home Refill Plan · Pump spray | Percentage off | 28% | every 8 weeks and every 4 weeks (first is the default) | Pet Odor Pump Spray: **Cat home**<br>Pet Odor Pump Spray: **Dog home** | $44.63 (was $61.99)<br>$45.35 (was $62.99) | Ready |
 | 3 | Fresh Bowl Plan | Percentage off | 28% | every 8 weeks and every 4 weeks (first is the default) | Cat Dental Water: **305 mL**<br>Dog Dental Water: **305 mL**<br>Pet Dental Water: **Cat**<br>Pet Dental Water: **Dog** | $42.47 (was $58.99)<br>$42.47 (was $58.99)<br>$42.47 (was $58.99)<br>$42.47 (was $58.99) | Ready |
 | 4 | Paste Refill Plan | Percentage off | 32% | every 8 weeks and every 12 weeks (first is the default) | Pet Toothpaste & Brush Set: **Cat toothpaste**<br>Pet Toothpaste & Brush Set: **Dog toothpaste** | $40.79 (was $59.99)<br>$40.79 (was $59.99) | Ready |
@@ -38,7 +38,6 @@ In the app: **Plans → Create plan**. For each row: Title, then Products (tick 
 
 | Plan | Why it waits | What unlocks it |
 |---|---|---|
-| Fresh Home Refill Plan · Mist refills (row 1) | The variant "Three reed-scent refills" is priced at $84.99, the price of the **6-refill** pack (O3). A subscriber would pay $62.89 for three refills | Gate 3: make the variant 6 refills (Z-28), or gate 2: set a 3-refill price, then the plan follows from it (Z-34) |
 | Daily Vial Plan (Liquid Probiotic) | Serving size unknown, so the delivery rhythm is unknown (blocker in OFFERS). Math is ready: 31%, every 2 or 4 weeks, $36.56 cat, $45.53 dog | Serving size [CONFIRM] |
 | Walk Wipes Plan (Pocket Grooming Wipes) | The only variant is one pack of 10 at $18.99; the cheapest plan that passes the floor is $30.45, above the one-time price | 3-pack variant (W2, Z-28) at $51.99 / $34.99 |
 | Pocket Spray, Little Spots, Reward Jar (×3) | No supplier cost, so no price (the variants are still $0.00) | Supplier costs (O-3) |

@@ -27,7 +27,10 @@
     "guarantee": {
       "type": "gailc-guarantee-band",
       "settings": {
-        "surface": "page"
+        "surface": "page",
+        "days": 30,
+        "title": "The GAILC Promise",
+        "text": "Not right for your pet? Email us within 30 days of delivery and we refund you. No need to send it back."
       }
     }
   },

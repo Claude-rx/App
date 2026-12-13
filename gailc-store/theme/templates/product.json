@@ -27,8 +27,7 @@
           "type": "assure",
           "settings": {
             "icon": "truck",
-            "text": "Shipping cost is shown at checkout before you pay",
-            "todo": "US shipping zone, cost and delivery time"
+            "text": "Free standard US shipping, or express for $5.90"
           }
         }
       },
@@ -52,7 +51,10 @@
     "guarantee": {
       "type": "gailc-guarantee-band",
       "settings": {
-        "surface": "page"
+        "surface": "page",
+        "days": 30,
+        "title": "The GAILC Promise",
+        "text": "Not right for your pet? Email us within 30 days of delivery and we refund you. No need to send it back."
       }
     },
     "related": {

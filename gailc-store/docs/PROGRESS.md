@@ -146,3 +146,12 @@ Live theme: `GAILC Brand v2 (build) — 2026-12-11` (ID 187774828621), published
 - [ ] Zed: pixels, Shopify Subscriptions, policy facts (LAUNCH_READY A)
 - [ ] Zed: approvals 1 to 6 (LAUNCH_READY B), then publish
 
+## 13 Dec (evening): shipping, policies, Promise, listings
+
+- [x] US market: express $5.90 (4 to 8 business days) next to free standard (7 to 14); checkout shows both, express total $55.89 on a $49.99 item (D-78)
+- [x] Policies final with defaults (D-78); copy page `docs/policies/PASTE_INTO_SHOPIFY.html`. Writing them from here is denied (`write_legal_policies`), so Zed pastes (Z-41)
+- [x] Listings: pack lines, names, 94% removed from descriptions; SKUs on 43 variants (D-79)
+- [x] v3 theme: 30-day Promise on every page, shipping and reply-time facts, dispatch markers cleared, pee pads and mist sprayer packs, 60-day and lifetime warranty removed from the legacy odor pages (D-80). 33 files via upsert (md5 33/33) and 2 commits for legacy files
+- [x] $0 checkout hole closed: 9 variants tracked at 0 stock; checkout now says "Out of stock" (D-81)
+- [x] QA: string check on 31 pages (no "shipping cost at checkout", 60-day, lifetime or pack markers; 23 guarantee seals at 30 days with 4 terms); axe and banned-word sweep (`qa/sweep-evening/`)
+- [ ] Zed: paste policies (Z-41), create the 10 plans (Z-42), litter off US checkout (Z-36), publish v3 (gate 1)

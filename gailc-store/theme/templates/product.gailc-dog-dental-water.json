@@ -42,8 +42,7 @@
           "type": "assure",
           "settings": {
             "icon": "truck",
-            "text": "Shipping cost is shown at checkout before you pay",
-            "todo": "US shipping zone, cost and delivery time"
+            "text": "Free standard US shipping, or express for $5.90"
           }
         }
       },
@@ -536,14 +535,46 @@
       "settings": {
         "sp": "15",
         "surface": "soft",
-        "heading": "Try it with your own dog. If it is not right, you get your money back.",
-        "days": 0,
+        "heading": "Try it with your own dog for 30 days. If it is not right, you get your money back.",
+        "days": 30,
         "eyebrow": "Our promise",
         "heading_pending": "If it is not right for your dog, write to us",
-        "body_pending": "<p>Some dogs take to it on day one and some need a little time. If Dog Dental Water is not right for your dog, email support@gailcpet.com with your order number. A person reads every message and will put it right.</p>",
-        "body": "<p>Some dogs take to it on day one and some need a little time. If Dog Dental Water is not right for your dog, email support@gailcpet.com with your order number. A person reads every message and will put it right.</p>",
+        "body_pending": "<p>Some dogs take to it on day one and some need a little time. If Dog Dental Water is not right for your dog, email support@gailcpet.com within 30 days of delivery with your order number and we refund you. You do not need to send it back. A person reads every message. The Promise covers one refund per product per customer.</p>",
+        "body": "<p>Some dogs take to it on day one and some need a little time. If Dog Dental Water is not right for your dog, email support@gailcpet.com within 30 days of delivery with your order number and we refund you. You do not need to send it back. A person reads every message. The Promise covers one refund per product per customer.</p>",
         "cta_label": "Add Dog Dental Water"
-      }
+      },
+      "blocks": {
+        "term-1": {
+          "type": "term",
+          "settings": {
+            "text": "30 days from delivery to ask"
+          }
+        },
+        "term-2": {
+          "type": "term",
+          "settings": {
+            "text": "No need to send anything back"
+          }
+        },
+        "term-3": {
+          "type": "term",
+          "settings": {
+            "text": "Refund to your original payment within 5 business days"
+          }
+        },
+        "term-4": {
+          "type": "term",
+          "settings": {
+            "text": "Arrived damaged or wrong? Send a photo within 7 days for a replacement or refund"
+          }
+        }
+      },
+      "block_order": [
+        "term-1",
+        "term-2",
+        "term-3",
+        "term-4"
+      ]
     },
     "sp16": {
       "type": "gailc-sp-offer",
@@ -556,7 +587,7 @@
         "body": "<p>Mouth care that happens every day, at the water bowl, without a wrestle, and without the guilt. The price you see is the price you pay, with no made-up discount.</p>",
         "packs": "The try-it size, with a dosing pump.\nThe daily-use size, with a dosing pump.",
         "urgency": "A routine only works once it starts. Order today and the first bowl can be down the day your bottle arrives.",
-        "urgency_todo": "US delivery time and daily dispatch cut-off; mL per pump, to state how many bowls each bottle makes",
+        "urgency_todo": "mL per pump, to state how many bowls each bottle makes",
         "reassure": "Secure checkout. Questions go to support@gailcpet.com.",
         "cta_label": "Choose your bottle",
         "scarcity": "We do not run countdown timers or fake low-stock warnings. If a size is out of stock, this page says so and the button switches off. When stock is tracked and running low, the real number shows here.",
@@ -592,8 +623,7 @@
           "settings": {
             "kind": "perk",
             "title": "The GAILC Promise",
-            "text": "If it is not right for your pet, email us within 30 days and we refund you. No need to send it back.",
-            "todo": "The GAILC Promise: 30 days, refund without a return (proposal, A10)"
+            "text": "If it is not right for your pet, email us within 30 days of delivery and we refund you. No need to send it back."
           }
         },
         "item-4": {
@@ -837,8 +867,7 @@
           "settings": {
             "icon": "mail",
             "title": "Email us",
-            "text": "Write to support@gailcpet.com before or after you order.",
-            "todo": "reply time and support hours",
+            "text": "Write to support@gailcpet.com before or after you order. We reply within one business day.",
             "link_label": "Write to support",
             "email": "support@gailcpet.com"
           }
@@ -848,8 +877,7 @@
           "settings": {
             "icon": "package-check",
             "title": "Orders and delivery",
-            "text": "Shipping cost is shown at checkout before you pay.",
-            "todo": "US shipping zone, cost and delivery time",
+            "text": "Free standard shipping on every US order, 7 to 14 business days after dispatch. Express is $5.90 and takes 4 to 8 business days.",
             "link_label": "Care and order help",
             "to": "help"
           }
@@ -859,8 +887,7 @@
           "settings": {
             "icon": "returns",
             "title": "If it is not right",
-            "text": "Tell us your order number and what went wrong, and we will sort it out.",
-            "todo": "refund policy text",
+            "text": "The GAILC Promise: email us within 30 days of delivery and we refund you. No need to send it back.",
             "link_label": "Contact us",
             "to": "contact"
           }

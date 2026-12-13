@@ -13,7 +13,7 @@
         "subhead": "Extra-thick pads that lie flat and give your dog one consistent spot to learn.",
         "summary": "A puppy, a small dog or an older dog without a set spot will choose its own, and the floor pays for it. Dog Pee Pads give your dog one consistent place. Lay a pad flat where your dog can reach it, guide them to it, reward them, and lift the used pad away. Start with the five-pad trial pack.",
         "benefits": "An absorbent top over a backing that lies flat\nA defined spot your dog can learn\nLift the used pad away and lay a fresh one\nA five-pad trial pack to start",
-        "packs": "Five medium pads. Labelled size 45 × 60 cm (about 18 × 24 in). US measurements pending.\nGAILC lists 40 medium pads or 20 large pads. [CONFIRM: US pack size]",
+        "packs": "Trial pack: five medium pads, 45 × 60 cm (about 18 × 24 in).\nStandard pack: 40 medium extra-thick pads, 45 × 60 cm.",
         "safety": "Lay the pad flat in a consistent spot. Reward your dog promptly after they use it.",
         "plan_name": "Pad Drop",
         "plan_every": 4,
@@ -41,8 +41,7 @@
           "type": "assure",
           "settings": {
             "icon": "truck",
-            "text": "Shipping cost is shown at checkout before you pay",
-            "todo": "US shipping zone, cost and delivery time"
+            "text": "Free standard US shipping, or express for $5.90"
           }
         }
       },
@@ -507,14 +506,46 @@
       "settings": {
         "sp": "15",
         "surface": "soft",
-        "heading": "Try it at home. If it is not right, you get your money back.",
-        "days": 0,
+        "heading": "Try it at home for 30 days. If it is not right, you get your money back.",
+        "days": 30,
         "eyebrow": "Our promise",
         "heading_pending": "If it is not right for your dog, write to us",
-        "body_pending": "<p>Every home and every pet is different, and some take a few days to settle into something new. If Dog Pee Pads is not right for your dog, email support@gailcpet.com with your order number. A person reads every message and will put it right. We would rather fix a problem than keep a sale.</p>",
-        "body": "<p>Every home and every pet is different, and some take a few days to settle into something new. If Dog Pee Pads is not right for your dog, email support@gailcpet.com with your order number. A person reads every message and will put it right. We would rather fix a problem than keep a sale.</p>",
+        "body_pending": "<p>Every home and every pet is different, and some take a few days to settle into something new. If Dog Pee Pads is not right for your dog, email support@gailcpet.com within 30 days of delivery with your order number and we refund you. You do not need to send it back. A person reads every message. We would rather fix a problem than keep a sale. The Promise covers one refund per product per customer.</p>",
+        "body": "<p>Every home and every pet is different, and some take a few days to settle into something new. If Dog Pee Pads is not right for your dog, email support@gailcpet.com within 30 days of delivery with your order number and we refund you. You do not need to send it back. A person reads every message. We would rather fix a problem than keep a sale. The Promise covers one refund per product per customer.</p>",
         "cta_label": "Add Dog Pee Pads"
-      }
+      },
+      "blocks": {
+        "term-1": {
+          "type": "term",
+          "settings": {
+            "text": "30 days from delivery to ask"
+          }
+        },
+        "term-2": {
+          "type": "term",
+          "settings": {
+            "text": "No need to send anything back"
+          }
+        },
+        "term-3": {
+          "type": "term",
+          "settings": {
+            "text": "Refund to your original payment within 5 business days"
+          }
+        },
+        "term-4": {
+          "type": "term",
+          "settings": {
+            "text": "Arrived damaged or wrong? Send a photo within 7 days for a replacement or refund"
+          }
+        }
+      },
+      "block_order": [
+        "term-1",
+        "term-2",
+        "term-3",
+        "term-4"
+      ]
     },
     "sp16": {
       "type": "gailc-sp-offer",
@@ -525,9 +556,8 @@
         "eyebrow": "The offer",
         "lead": "A full pack of extra-thick pads, and a 5-pad trial pack if you want to test the spot first.",
         "body": "<p>Coming home and greeting your dog first, because the floor is not a worry any more. The price you see is the price you pay, with no made-up discount.</p>",
-        "packs": "Five medium pads. Labelled size 45 × 60 cm (about 18 × 24 in). US measurements pending.\nGAILC lists 40 medium pads or 20 large pads. [CONFIRM: US pack size]",
+        "packs": "Trial pack: five medium pads, 45 × 60 cm (about 18 × 24 in).\nStandard pack: 40 medium extra-thick pads, 45 × 60 cm.",
         "urgency": "Training works best from day one. Order today and the first pad can be down the day it arrives.",
-        "urgency_todo": "US delivery time and daily dispatch cut-off",
         "reassure": "Secure checkout. Questions go to support@gailcpet.com.",
         "cta_label": "Choose your pack",
         "scarcity": "We do not run countdown timers or fake low-stock warnings. If an option is out of stock, this page says so and the button switches off. When stock is tracked and running low, the real number shows here, and nothing else.",
@@ -563,8 +593,7 @@
           "settings": {
             "kind": "perk",
             "title": "The GAILC Promise",
-            "text": "If it is not right for your pet, email us within 30 days and we refund you. No need to send it back.",
-            "todo": "The GAILC Promise: 30 days, refund without a return (proposal, A10)"
+            "text": "If it is not right for your pet, email us within 30 days of delivery and we refund you. No need to send it back."
           }
         }
       },
@@ -719,8 +748,7 @@
           "settings": {
             "icon": "mail",
             "title": "Email us",
-            "text": "Write to support@gailcpet.com before or after you order.",
-            "todo": "reply time and support hours",
+            "text": "Write to support@gailcpet.com before or after you order. We reply within one business day.",
             "link_label": "Write to support",
             "email": "support@gailcpet.com"
           }
@@ -730,8 +758,7 @@
           "settings": {
             "icon": "package-check",
             "title": "Orders and delivery",
-            "text": "Shipping cost is shown at checkout before you pay.",
-            "todo": "US shipping zone, cost and delivery time",
+            "text": "Free standard shipping on every US order, 7 to 14 business days after dispatch. Express is $5.90 and takes 4 to 8 business days.",
             "link_label": "Care and order help",
             "to": "help"
           }
@@ -741,8 +768,7 @@
           "settings": {
             "icon": "returns",
             "title": "If it is not right",
-            "text": "Tell us your order number and what went wrong, and we will sort it out.",
-            "todo": "refund policy text",
+            "text": "The GAILC Promise: email us within 30 days of delivery and we refund you. No need to send it back.",
             "link_label": "Contact us",
             "to": "contact"
           }

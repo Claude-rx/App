@@ -92,3 +92,12 @@ Recheck: `qa/sweep-v3/recheck.txt`: home, both odor pages and three sales pages,
 
 The two odor pages above stay as they are. A third page now sells the gun to both audiences at once: `products/gailc-mist-gun/` (persona and deck), template `product.mist-gun`, reachable at `/products/gailc-dog-odor-spray?view=mist-gun` on the build theme. It follows the 20-section structure and reads reviews from the dog spray, the cat sprayer and the Pet Odor Mist Sprayer listings. Chamomile variants are hidden on this page only. The header's odor tile, the home hero button and both empty-cart buttons link to it. Which listing finally hosts it is gate 3 (Z-32). Details: `DECISIONS.md` D-65 to D-70.
 
+
+## 13 Dec 2026 (evening): one promise on the legacy odor pages (D-80)
+
+Edited on the build theme with `theme_bash` (these files are not in the repo overlay; their server md5 matched the tool's copy before each edit, D-82). Commits 1e97831c, 35053fe9, 3652e6b5.
+
+- `sections/gailc-reed-care.liquid`, `sections/gailc-dog-pdp.liquid`, `sections/gailc-pets-pdp.liquid`: the guarantees grid. "60-Day Money-Back Guarantee" became "30 days, no return needed" (the GAILC Promise) with a new 30-day calendar icon (`assets/gailc-promise-30.svg`); "Limited Lifetime Sprayer Warranty" (never approved) became "Arrived damaged or wrong? Email us a photo within 7 days of delivery and we send a replacement or refund you" with a parcel icon (`assets/gailc-damaged-parcel.svg`). Schema default heading: "The GAILC Promise".
+- `snippets/gailc-dog-footer.liquid`, `gailc-pets-footer.liquid`, `gailc-reed-footer.liquid`: link label "Starter kit guarantee" → "The GAILC Promise".
+- `locales/en.default.json`: kit terms under the buy box now read "30-day GAILC Promise · Free standard US shipping"; `gailc_four.pending/proposed`, `guarantee_sub`, `promise_title/body`, `terms` follow the Promise. The checkout notice (`card_security_notice`) names the Promise instead of "free returns, 24/7, award-winning".
+- Templates `product.cat-odor-spray.json` / `product.dog-odor-spray.json` (repo): heading "Our starter kit guarantee" → "The GAILC Promise".

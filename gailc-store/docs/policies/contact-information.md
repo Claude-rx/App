@@ -1,8 +1,6 @@
 # Contact information
 
 - Trading name: GAILC Pet
-- Legal name: [CONFIRM: legal entity name]
+- Legal name: Gailc Pet
 - Email: support@gailcpet.com
-- Phone: [CONFIRM: phone number, or remove]
-- Business address: [CONFIRM: registered address]
-- Business registration number: [CONFIRM: if required in your country]
+- Business address: 5711 W Novak Way, Laveen, AZ 85339, United States

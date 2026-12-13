@@ -25,24 +25,21 @@
           "type": "qa",
           "settings": {
             "q": "How much is shipping and how long does it take?",
-            "a": "<p>The shipping cost is shown at checkout before you pay.</p>",
-            "todo": "US shipping zone, cost and delivery time (no shipping policy is published)"
+            "a": "<p>Standard shipping is free on every US order and arrives 7 to 14 business days after dispatch. Express shipping is $5.90 and arrives in 4 to 8 business days. Orders leave our warehouse within 1 to 3 business days, Monday to Friday.</p>"
           }
         },
         "qa-2": {
           "type": "qa",
           "settings": {
             "q": "Where is my order?",
-            "a": "<p>Email support@gailcpet.com with your order number and the email you used at checkout. We will check the status and reply.</p>",
-            "todo": "tracking page or carrier link"
+            "a": "<p>We email you a tracking link as soon as your order ships. Orders leave our warehouse within 1 to 3 business days. Cannot find the email? Write to support@gailcpet.com with your order number and we will check for you.</p>"
           }
         },
         "qa-3": {
           "type": "qa",
           "settings": {
             "q": "Can I return a product?",
-            "a": "<p>Write to support@gailcpet.com and tell us what went wrong. We will sort it out with you.</p>",
-            "todo": "return window and refund terms (no refund policy is published)"
+            "a": "<p>You do not need to. Under the GAILC Promise, email support@gailcpet.com within 30 days of delivery and we refund you, with no return needed. If an item arrives damaged or wrong, send us a photo within 7 days and we replace it or refund you.</p>"
           }
         },
         "qa-4": {

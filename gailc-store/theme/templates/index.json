@@ -409,8 +409,7 @@
           "type": "qa",
           "settings": {
             "q": "What if it is not right for my pet?",
-            "a": "<p>Email support@gailcpet.com within 30 days and we refund you. No need to send it back. A person reads every message.</p>",
-            "todo": "The GAILC Promise: 30 days, refund without a return (proposal, A10)"
+            "a": "<p>Email support@gailcpet.com within 30 days of delivery and we refund you. No need to send it back. A person reads every message.</p>"
           }
         },
         "q-plan": {

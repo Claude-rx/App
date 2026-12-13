@@ -1,6 +1,6 @@
 # Launch to-do
 
-Everything that is still a placeholder, grouped by who can close it. Updated 13 Dec 2026 (pricing from real supplier costs, offers and subscription plans on every page, calmer home).
+Everything that is still a placeholder, grouped by who can close it. Updated 13 Dec 2026, evening (shipping and policies set, 30-day Promise everywhere, $0 variants blocked, SKUs).
 Placeholders show in yellow on the theme preview and are hidden automatically on a published theme.
 
 ## Zed
@@ -9,7 +9,7 @@ Placeholders show in yellow on the theme preview and are hidden automatically on
 |---|---|---|
 | Z-1 | **Send the missing attachments:** A5 product specs and supplier costs, A6 buyer personas and VOC banks, A8 lab reports, A10 offer rules | Pricing, SKUs, weights, ingredients, proof sections, guarantee and offer copy |
 | Z-2 | **Share `/Users/user/Downloads/Gailc Pet/Gailc Products`** (Claude desktop app → Settings → Claude Code → Remote Control, or upload a zip) | Review photos, image details, product list |
-| Z-3 | `[CONFIRM: The GAILC Promise: 30 days, refund without a return (proposal, A10)]` Proposed in D-63 and shown on every offer card and in the home FAQ. Confirm or change the days and terms (what is refunded, how to claim) | Offer cards on 21 pages, sections 4, 15, 19, home FAQ |
+| Z-3 | ~~The GAILC Promise~~ **Set** (D-78, D-80): 30 days from delivery, refund without a return, one per product per customer | — |
 | Z-4 | ~~US shipping~~ **Done 13 Dec.** United States market: "Free standard shipping" $0.00 from "Shop location" (plus a matching profile zone). Products buyable; test checkout reached payment (D-77) | — |
 | Z-5 | ~~**Gate 2: approve prices.**~~ **Done 13 Dec (D-71):** the 34 launch prices from sheet "Shopify variants" are in Shopify and live; compare-at left empty. Plan prices follow `docs/SUBSCRIPTIONS_SETUP.md`; the 7 systems are not products yet | Everything that shows a price |
 | Z-6 | **Cat odor page and essential oils.** The Reed refill is reported to contain eucalyptus, clove leaf, lemon, tea tree and mugwort. Choose: pause the cat page, add a clear disclosure, or wait for a cat formula. No new cat-targeted claims until then | Part 8 item 9 |
@@ -40,13 +40,16 @@ Placeholders show in yellow on the theme preview and are hidden automatically on
 | Z-31 | **Lead offer for ads:** systems first (Fresh Home Starter $105 instead of $141.98), singles as add-ons. Single items are above premium US brands on price | Ad plan |
 | Z-32 | **Gate 3: which listing hosts the Mist Gun page?** (a) Set the template suffix of `gailc-dog-odor-spray` to `mist-gun`: cleanest, but the live theme then falls back to its default page for that listing until v3 is published; (b) do it at publish time; (c) create one combined "GAILC Mist Gun" product (dog and cat) and point both old listings to it with redirects. Until then the page lives at `/products/gailc-dog-odor-spray?view=mist-gun` and the header, home and cart already link there (D-65). When the template is assigned, drop `?view=mist-gun` in `snippets/gailc-links.liquid` | Ads can point to the view URL today; a clean URL needs this |
 | Z-33 | `[CONFIRM]` Mist Gun facts shown as markers on the page: charge time, cable, battery runtime and the two mist settings; what the blue nozzle light does on a real unit; presses or days per 150 mL bottle; warranty on the gun (goes with Z-23) | Sections 08, 10, 14 and FAQ |
-| Z-34 | **Refill pack: three or six?** "Three reed-scent refills" (dog spray and cat sprayer) now costs $84.99, the price of the 6-refill pack (O3), and "Sprayer with two reed-scent refills" costs $78.99, the price of gun + 3 refills (O1). Choose: (a) gate 3, make the packs 6 refills and gun + 3 refills (Z-28), the prices then fit; or (b) gate 2, price the packs as they ship today. The Mist refills plan waits for this | Two odor listings, Mist Gun page, plan row 1 |
-| Z-35 | **9 variants on Online Store listings are still $0.00:** 4 Chamomile kits (dog spray, cat sprayer) and Pet Oral Care Spray, 3 baked treats, Pet Finger Wipes (no supplier cost). The theme shows "Available soon" and blocks the button, but the cart would accept them at $0. Gate 3: remove the Chamomile variants; set the others to draft or price them when costs arrive. The 6 $0 variants on `gailc-cat-dental-water-1` / `gailc-dog-dental-water-1` are not on the Online Store | Live store |
+| Z-34 | ~~Refill pack three or six~~ **Closed:** approved prices kept, listings promise three refills (D-79); plan row 1 is ready | — |
+| Z-35 | **$0 variants are blocked** (D-81): 9 variants tracked at 0 stock, "Sold out", checkout refuses them. Still Zed's call (gate 3): remove the 4 Chamomile variants; price or draft oral spray, 3 treats and finger wipes when supplier costs arrive | Live store |
 | Z-36 | **Now urgent: US shipping is live, so the litter can be ordered.** **Mineral clumping litter cannot ship on the 2 kg parcel line** (4 kg and 20 kg bags), and the "20 kg" variant carries the 8 kg price (L2). Put it on a delivery profile with no US rate, or set it to draft, until US stock exists (gate 3) | Litter page, checkout |
-| Z-37 | **Store policies:** fill the `[CONFIRM]` facts in `docs/policies/` (legal name, address, handling time, delivery window, duties, Promise terms), then write refund, shipping, terms and contact to Settings → Policies (D-76) | Footer links, ad review, checkout |
-| Z-38 | **Ad pixels:** install Facebook & Instagram and TikTok sales channels and connect the pixels with purchase events. Only Shopify's own pixels run today | Ads |
+| Z-37 | ~~Policy facts~~ **Set** with defaults (D-78). **Paste the 5 policies:** open `docs/policies/PASTE_INTO_SHOPIFY.html`, Settings → Policies, Copy → paste → Save (Z-41) | Footer links, ad review, checkout |
+| Z-38 | **Ad pixels: later** (Zed, 13 Dec). Facebook & Instagram and TikTok sales channels with purchase events when ads start | Ads |
 | Z-39 | ~~Payments~~ **Active** (13 Dec test checkout: card, Shop Pay, Apple Pay, PayPal, Google Pay, Venmo) | — |
-| Z-40 | **Checkout claim:** the payment box reads "Your order includes free returns and 24/7 access to our award-winning customer service". Set in Settings → Checkout, not the theme. "Award-winning" and "24/7" need proof, else remove; "free returns" must match the refund policy [CONFIRM] | Checkout |
+| Z-40 | ~~Checkout claim~~ **Fixed on v3:** the notice now reads "All transactions are secure and encrypted. Every order is covered by the GAILC Promise: 30 days to ask for a refund, no return needed." Checkout reads it from the published theme, so the old "award-winning, 24/7" line shows until v3 is published | Checkout |
+| Z-41 | **Paste the 5 policies** into Settings → Policies (`docs/policies/PASTE_INTO_SHOPIFY.html`, 5 minutes). Until then /policies/refund-policy, shipping-policy and terms-of-service return 404 | Footer, checkout links, ad review |
+| Z-42 | **Create the 10 subscription plans** in the Shopify Subscriptions app (`docs/SUBSCRIPTIONS_SETUP.md`, all 10 ready, about 15 minutes). Then tell Claude: it checks the picker, cart and checkout, and removes the plan markers | Plan picker, "Subscribe & save" on 10 listings |
+| Z-43 | `[CONFIRM]` The policy defaults in D-78 (reply within one business day, dispatch 1 to 3 days, DDP, Arizona law, 12-hour address fix, 10/30-day lost-parcel rule) | Policies, service cards |
 
 ## Ops / Supplier
 
@@ -75,6 +78,7 @@ Placeholders show in yellow on the theme preview and are hidden automatically on
 | O-21 | Plan rhythms: `[CONFIRM: presses per bottle]` (oral spray), `[CONFIRM: uses per can]` (bath spray), `[CONFIRM: serving size]` (probiotic), `[CONFIRM: rhythm]` (litter companion) | Plan delivery intervals |
 | O-22 | Add the "where-to-mist guide" (dog bed, litter corner, rug, sofa, hard floors) to the order confirmation email, or drop it from the Mist Kit's "What you get" card | Section 16 offer stack |
 | O-23 | Remove 8 leftover upload files `assets/src-mg-*.jpg` from the build theme (Online Store → Themes → v3 → Edit code). They are harmless source photos used for the AI re-render; the connector blocks file deletion | Tidy theme |
+| O-24 | `[CONFIRM]` Three comparison rows are hidden until confirmed (D-80): Cat Litter Companion "Works with your litter" (litter types) and "No heavy perfume" (scent); Pet Odor Pump Spray "No heavy perfume" (scent panel) | Compare tables |
 
 ## Legal
 
