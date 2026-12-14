@@ -1,0 +1,126 @@
+{
+ "pages": [
+  {
+   "name": "dog",
+   "status": 200,
+   "title": "Dog Odor Sprayer: Refillable Enzyme Mist | GAILC",
+   "h1": "The dog keeps the sofa. The smell doesn't.",
+   "sp": "01,02,03,04,05,06,07,08,09,10,11,12,13,14,15,16,17,18,19,20",
+   "spCount": 20,
+   "faqN": 10,
+   "faqSubs": [],
+   "banned": [
+    "cure :: each of children and pets. Not intended to diagnose, treat, cure or prevent any disease. Ask your veteri",
+    "prevent :: children and pets. Not intended to diagnose, treat, cure or prevent any disease. Ask your veterinarian abou"
+   ],
+   "broken": [],
+   "subs": [
+    "Fresh Home Refill Plan · every 8 weeks",
+    "Subscriber price on every delivery",
+    "Skip, pause, change or cancel from your account",
+    "[CONFIRM: refill plan for this product created in the Shopify Subscriptions app (Z-42)]",
+    "Fresh Home Refill Plan · every 8 weeks",
+    "Subscriber price on every delivery",
+    "Skip, pause, change or cancel from your account",
+    "[CONFIRM: refill plan for this product created in the Shopify Subscriptions app (Z-42)]"
+   ],
+   "lds": [
+    "Product",
+    "FAQPage:10"
+   ],
+   "doubt": [],
+   "btn": "GET THE MIST GUN",
+   "prices": [
+    "$78.99",
+    "$84.99",
+    "$5.90",
+    "$49.99",
+    "$70.99",
+    "$12.99"
+   ],
+   "hscroll": false,
+   "errors": [
+    "403 https://shop.app/pay/hop"
+   ],
+   "mobileHscroll": false
+  },
+  {
+   "name": "both",
+   "status": 200,
+   "title": "Dog Odor Sprayer: Refillable Enzyme Mist | GAILC",
+   "h1": "The dog gets the sofa. The cat gets the bed. Nobody gets the smell.",
+   "sp": "01,02,03,04,05,06,07,08,09,10,11,12,13,14,15,16,17,18,19,20",
+   "spCount": 20,
+   "faqN": 10,
+   "faqSubs": [],
+   "banned": [
+    "cure :: each of children and pets. Not intended to diagnose, treat, cure or prevent any disease. Ask your veteri",
+    "prevent :: children and pets. Not intended to diagnose, treat, cure or prevent any disease. Ask your veterinarian abou"
+   ],
+   "broken": [],
+   "subs": [
+    "Fresh Home Refill Plan · every 8 weeks",
+    "Subscriber price on every delivery",
+    "Skip, pause, change or cancel from your account",
+    "[CONFIRM: refill plan for this product created in the Shopify Subscriptions app (Z-42)]",
+    "Fresh Home Refill Plan · every 8 weeks",
+    "Subscriber price on every delivery",
+    "Skip, pause, change or cancel from your account",
+    "[CONFIRM: refill plan for this product created in the Shopify Subscriptions app (Z-42)]"
+   ],
+   "lds": [
+    "Product",
+    "FAQPage:10"
+   ],
+   "doubt": [],
+   "btn": "GET THE MIST GUN",
+   "prices": [
+    "$78.99",
+    "$84.99",
+    "$5.90",
+    "$49.99",
+    "$70.99",
+    "$12.99"
+   ],
+   "hscroll": false,
+   "errors": [],
+   "mobileHscroll": false
+  },
+  {
+   "name": "home",
+   "status": 200,
+   "title": "The baby-grade standard for pets | GAILC",
+   "h1": "The baby-grade standard for pets.",
+   "sp": "home",
+   "spCount": 1,
+   "faqN": 7,
+   "faqSubs": [],
+   "banned": [],
+   "broken": [],
+   "subs": [
+    "Do I have to subscribe?",
+    "No. Every order is a one-time purchase: you pay once, nothing renews and there is nothing to cancel. When the bottles ru"
+   ],
+   "lds": [
+    "Organization",
+    "FAQPage:7"
+   ],
+   "doubt": [
+    "Do I have to subscribe? No. Every order is a one-time purchase: you pay once, nothing renews and there is nothing to cancel. When the bottles run low, order refills whenever you like."
+   ],
+   "btn": null,
+   "prices": [
+    "$78.99",
+    "$49.99",
+    "$59.99",
+    "$18.99",
+    "$56.99",
+    "$58.99"
+   ],
+   "hscroll": false,
+   "errors": []
+  }
+ ],
+ "atc": [],
+ "checkout": {}
+}

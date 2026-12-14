@@ -709,14 +709,16 @@
           "type": "qa",
           "settings": {
             "q": "Can I change the delivery rhythm as my dog learns?",
-            "a": "<p>Yes. Change, skip or pause from your account.</p>"
+            "a": "<p>Yes. Change, skip or pause from your account.</p>",
+            "only_with_plans": true
           }
         },
         "qa-10": {
           "type": "qa",
           "settings": {
             "q": "Can I stop the subscription?",
-            "a": "<p>Yes. Cancel from your account before the next delivery ships.</p>"
+            "a": "<p>Yes. Cancel from your account before the next delivery ships.</p>",
+            "only_with_plans": true
           }
         }
       },

@@ -873,7 +873,8 @@
             "icon": "refill",
             "q": "Do I have to subscribe?",
             "a": "No. Buying once is always an option. A refill plan is there if you want the next bottle to arrive before the last one runs out, and you can skip, pause or cancel from your account before the next delivery ships.",
-            "todo": "refill plans created in the Shopify Subscriptions app (Z-42)"
+            "todo": "refill plans created in the Shopify Subscriptions app (Z-42)",
+            "a_noplan": "No. Every order is a one-time purchase: you pay once, nothing renews and there is nothing to cancel. When the bottles run low, order refills whenever you like."
           }
         },
         "doubt6": {

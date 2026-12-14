@@ -1,0 +1,270 @@
+{
+ "pages": [
+  {
+   "name": "dog",
+   "status": 429,
+   "title": "Just a moment...",
+   "h1": "Your connection needs to be verified before you can proceed",
+   "sp": "",
+   "spCount": 0,
+   "faqN": 0,
+   "faqSubs": [],
+   "banned": [
+    "verified :: Your connection needs to be verified before you can proceed"
+   ],
+   "broken": [],
+   "subs": [],
+   "lds": [],
+   "doubt": [],
+   "btn": null,
+   "prices": [],
+   "hscroll": false,
+   "errors": [
+    "429 https://gailcpet.com/products/gailc-dog-odor-spray"
+   ],
+   "mobileHscroll": false
+  },
+  {
+   "name": "cat",
+   "status": 200,
+   "title": "Cat Odor Sprayer: Refillable Enzyme Mist | GAILC",
+   "h1": "The litter box stays. The smell doesn't have to.",
+   "sp": "01,02,03,04,05,06,07,08,09,10,11,12,13,14,15,16,17,18,19,20",
+   "spCount": 20,
+   "faqN": 11,
+   "faqSubs": [],
+   "banned": [
+    "cure :: each of children and pets. Not intended to diagnose, treat, cure or prevent any disease. Ask your veteri",
+    "prevent :: children and pets. Not intended to diagnose, treat, cure or prevent any disease. Ask your veterinarian abou"
+   ],
+   "broken": [],
+   "subs": [
+    "Fresh Home Refill Plan · every 8 weeks",
+    "Subscriber price on every delivery",
+    "Skip, pause, change or cancel from your account",
+    "[CONFIRM: refill plan for this product created in the Shopify Subscriptions app (Z-42)]",
+    "Fresh Home Refill Plan · every 8 weeks",
+    "Subscriber price on every delivery",
+    "Skip, pause, change or cancel from your account",
+    "[CONFIRM: refill plan for this product created in the Shopify Subscriptions app (Z-42)]"
+   ],
+   "lds": [
+    "Product",
+    "FAQPage:11"
+   ],
+   "doubt": [],
+   "btn": "GET THE MIST GUN",
+   "prices": [
+    "$78.99",
+    "$84.99",
+    "$5.90",
+    "$130.00",
+    "$71.99",
+    "$49.99"
+   ],
+   "hscroll": false,
+   "errors": [
+    "429 pify-custom-pixel@0541/sandbox/modern/products/gailc-refillable-pet-odor-sprayer",
+    "403 https://shop.app/pay/hop",
+    "429 https://gailcpet.com/shopify_pay/accelerated_checkout",
+    "429 1da5p32c70472mbc3c83dd/web-pixel-shopify-app-pixel@0541/sandbox/worker.modern.js"
+   ],
+   "mobileHscroll": false
+  },
+  {
+   "name": "both",
+   "status": 429,
+   "title": "Just a moment...",
+   "h1": "Your connection needs to be verified before you can proceed",
+   "sp": "",
+   "spCount": 0,
+   "faqN": 0,
+   "faqSubs": [],
+   "banned": [
+    "verified :: Your connection needs to be verified before you can proceed"
+   ],
+   "broken": [],
+   "subs": [],
+   "lds": [],
+   "doubt": [],
+   "btn": null,
+   "prices": [],
+   "hscroll": false,
+   "errors": [
+    "429 https://gailcpet.com/products/gailc-dog-odor-spray"
+   ],
+   "mobileHscroll": false
+  },
+  {
+   "name": "home",
+   "status": 429,
+   "title": "Just a moment...",
+   "h1": "Your connection needs to be verified before you can proceed",
+   "sp": "",
+   "spCount": 0,
+   "faqN": 0,
+   "faqSubs": [],
+   "banned": [
+    "verified :: Your connection needs to be verified before you can proceed"
+   ],
+   "broken": [],
+   "subs": [],
+   "lds": [],
+   "doubt": [],
+   "btn": null,
+   "prices": [],
+   "hscroll": false,
+   "errors": [
+    "429 https://gailcpet.com/"
+   ]
+  },
+  {
+   "name": "pads",
+   "status": 200,
+   "title": "Dog Pee Pads | GAILC",
+   "h1": "Come home and say hello before you check the floor",
+   "sp": "01,02,03,04,05,06,07,08,09,10,11,12,13,14,15,16,17,18,19,20",
+   "spCount": 20,
+   "faqN": 8,
+   "faqSubs": [],
+   "banned": [],
+   "broken": [],
+   "subs": [
+    "Subscriber price on every delivery",
+    "Skip, pause, change or cancel from your account",
+    "[CONFIRM: refill plan for this product created in the Shopify Subscriptions app (Z-42)]",
+    "Subscriber price on every delivery",
+    "Skip, pause, change or cancel from your account",
+    "[CONFIRM: refill plan for this product created in the Shopify Subscriptions app (Z-42)]"
+   ],
+   "lds": [
+    "Product",
+    "FAQPage:8"
+   ],
+   "doubt": [],
+   "btn": "ADD TO CART",
+   "prices": [
+    "$12.99",
+    "$73.99",
+    "$5.90",
+    "$49.99",
+    "$70.99",
+    "$59.99"
+   ],
+   "hscroll": false,
+   "errors": [
+    "429 1da5p32c70472mbc3c83dd/web-pixel-shopify-app-pixel@0541/sandbox/worker.modern.js"
+   ]
+  },
+  {
+   "name": "wipes",
+   "status": 200,
+   "title": "Pocket Grooming Wipes | GAILC",
+   "h1": "From the front door to the sofa, no bathroom detour",
+   "sp": "01,02,03,04,05,06,07,08,09,10,11,12,13,14,15,16,17,18,19,20",
+   "spCount": 20,
+   "faqN": 9,
+   "faqSubs": [],
+   "banned": [],
+   "broken": [],
+   "subs": [
+    "Subscriber price on every delivery",
+    "Skip, pause, change or cancel from your account",
+    "[CONFIRM: refill plan for this product created in the Shopify Subscriptions app (Z-42)]",
+    "Subscriber price on every delivery",
+    "Skip, pause, change or cancel from your account",
+    "[CONFIRM: refill plan for this product created in the Shopify Subscriptions app (Z-42)]"
+   ],
+   "lds": [
+    "Product",
+    "FAQPage:9"
+   ],
+   "doubt": [],
+   "btn": "ADD TO CART",
+   "prices": [
+    "$18.99",
+    "$5.90",
+    "$130.00",
+    "$71.99",
+    "$49.99"
+   ],
+   "hscroll": false,
+   "errors": [
+    "429 https://gailcpet.com/web-pixels/strict/app/web-pixel-shopify-app-pixel@0541.js",
+    "429 1da5p32c70472mbc3c83dd/web-pixel-shopify-app-pixel@0541/sandbox/worker.modern.js"
+   ]
+  },
+  {
+   "name": "dental",
+   "status": 200,
+   "title": "Cat Dental Water | GAILC",
+   "h1": "Mouth care your cat never has to fight",
+   "sp": "01,02,03,04,05,06,07,08,09,10,11,12,13,14,15,16,17,18,19,20",
+   "spCount": 20,
+   "faqN": 11,
+   "faqSubs": [],
+   "banned": [
+    "cure :: Not intended to diagnose, treat, cure or prevent any disease. Ask your veteri",
+    "prevent :: Not intended to diagnose, treat, cure or prevent any disease. Ask your veterinarian abou"
+   ],
+   "broken": [],
+   "subs": [
+    "Subscriber price on every delivery",
+    "Skip, pause, change or cancel from your account",
+    "[CONFIRM: refill plan for this product created in the Shopify Subscriptions app (Z-42)]",
+    "Subscriber price on every delivery",
+    "Skip, pause, change or cancel from your account",
+    "[CONFIRM: refill plan for this product created in the Shopify Subscriptions app (Z-42)]"
+   ],
+   "lds": [
+    "Product",
+    "FAQPage:11"
+   ],
+   "doubt": [],
+   "btn": "ADD TO CART",
+   "prices": [
+    "$49.99",
+    "$58.99",
+    "$5.90",
+    "$130.00",
+    "$71.99",
+    "$78.99"
+   ],
+   "hscroll": false,
+   "errors": [
+    "429 https://gailcpet.com/web-pixels/strict/app/web-pixel-shopify-app-pixel@0541.js"
+   ]
+  }
+ ],
+ "atc": [
+  {
+   "name": "dog",
+   "res": {
+    "landed": "/products/gailc-dog-odor-spray",
+    "items": [
+     "Dog Odor Sprayer · Sprayer with two reed-scent refills · $78.99 x1"
+    ],
+    "total": 78.99
+   }
+  },
+  {
+   "name": "cat",
+   "res": {
+    "landed": "/products/gailc-refillable-pet-odor-sprayer",
+    "items": [
+     "Cat Odor Sprayer · Sprayer with two reed-scent refills · $78.99 x1",
+     "Dog Odor Sprayer · Sprayer with two reed-scent refills · $78.99 x1"
+    ],
+    "total": 157.98
+   }
+  }
+ ],
+ "checkout": {
+  "nav": "page.goto: Timeout 90000ms exceeded.\nCall log:\n\u001b[2m  - navigating to \"https://ga",
+  "payment": false,
+  "card": true,
+  "shipping": "Free standard shipping",
+  "express": "$5.90",
+  "subtotal": "Subtotal · 2 items $157.98"
+ }
+}

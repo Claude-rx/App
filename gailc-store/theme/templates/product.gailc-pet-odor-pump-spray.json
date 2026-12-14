@@ -701,7 +701,8 @@
           "type": "qa",
           "settings": {
             "q": "Can I stop the subscription?",
-            "a": "<p>Yes. Skip, pause or cancel from your account before the next delivery ships.</p>"
+            "a": "<p>Yes. Skip, pause or cancel from your account before the next delivery ships.</p>",
+            "only_with_plans": true
           }
         }
       },

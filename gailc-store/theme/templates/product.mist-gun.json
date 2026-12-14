@@ -626,7 +626,7 @@
         "surface": "page",
         "eyebrow": "The offer",
         "lead": "Everything you need for the dog's spots and the cat's spots, in one box.",
-        "body": "<p>Start with the kit. When the bottles run low, add a refill pack, or let the Fresh Home Refill Plan send them before you run out. The price you see is the price you pay, with no made-up discount.</p>",
+        "body": "<p>Start with the kit. When the bottles run low, add a three-pack of refills and keep the same gun. The price you see is the price you pay, with no made-up discount.</p>",
         "packs": "The Mist Gun and two 150 mL Reed refills.\nThree 150 mL Reed refills for the gun you already have.",
         "urgency": "The smell is there tonight. Order now and your first ten-second round can happen the day the kit arrives.",
         "reassure": "Secure checkout. Questions go to support@gailcpet.com, and a person answers.",
@@ -811,7 +811,7 @@
           "type": "qa",
           "settings": {
             "q": "I have a dog and a cat. Do I need two products?",
-            "a": "<p>No. One Mist Gun and one Reed refill cover the dog's spots and the cat's spots: the dog bed, the litter corner, rugs, the sofa and hard floors. Keep pets away until the area is dry, and keep cats out of the room until it is dry.</p>"
+            "a": "<p>No. One Mist Gun and one Reed refill cover the dog's spots and the cat's spots: the dog bed, the litter corner, rugs, the sofa and hard floors. Keep pets away until the area is dry, and keep cats out of the room until it is dry. Only one pet? See the <a href=\"/products/gailc-dog-odor-spray\">dog page</a> or the <a href=\"/products/gailc-refillable-pet-odor-sprayer\">cat page</a>.</p>"
           }
         },
         "qa-2": {
@@ -847,7 +847,7 @@
           "type": "qa",
           "settings": {
             "q": "How long does a bottle last?",
-            "a": "<p>Each refill holds 150 mL. A litter corner takes a few presses; a whole dog bed takes more. Most owners learn their rhythm in the first week, and the Fresh Home Refill Plan sends bottles before you run out.</p>",
+            "a": "<p>Each refill holds 150 mL. A litter corner takes a few presses; a whole dog bed takes more. Most owners learn their rhythm in the first week, and a three-pack of refills keeps you covered.</p>",
             "todo": "presses per bottle, measured on a real unit"
           }
         },
@@ -885,7 +885,8 @@
           "type": "qa",
           "settings": {
             "q": "Can I stop the subscription?",
-            "a": "<p>Yes. Skip, pause or cancel from your account before the next delivery ships.</p>"
+            "a": "<p>Yes. Skip, pause or cancel from your account before the next delivery ships.</p>",
+            "only_with_plans": true
           }
         }
       },

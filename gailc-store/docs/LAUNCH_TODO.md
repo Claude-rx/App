@@ -1,6 +1,6 @@
 # Launch to-do
 
-Everything that is still a placeholder, grouped by who can close it. Updated 13 Dec 2026, night (home v5: Promise band, objections, proof-gated press and research; odor pages can sell again).
+Everything that is still a placeholder, grouped by who can close it. Updated 14 Dec 2026 (v3 live; v4 build: dog and cat odor pages, subscription copy gated until plans exist, D-85).
 Placeholders show in yellow on the theme preview and are hidden automatically on a published theme.
 
 ## Zed
@@ -47,12 +47,14 @@ Placeholders show in yellow on the theme preview and are hidden automatically on
 | Z-38 | **Ad pixels: later** (Zed, 13 Dec). Facebook & Instagram and TikTok sales channels with purchase events when ads start | Ads |
 | Z-39 | ~~Payments~~ **Active** (13 Dec test checkout: card, Shop Pay, Apple Pay, PayPal, Google Pay, Venmo) | — |
 | Z-40 | ~~Checkout claim~~ **Fixed on v3:** the notice now reads "All transactions are secure and encrypted. Every order is covered by the GAILC Promise: 30 days to ask for a refund, no return needed." Checkout reads it from the published theme, so the old "award-winning, 24/7" line shows until v3 is published | Checkout |
-| Z-41 | **Paste the 5 policies** into Settings → Policies (`docs/policies/PASTE_INTO_SHOPIFY.html`, 5 minutes). Until then /policies/refund-policy, shipping-policy and terms-of-service return 404 | Footer, checkout links, ad review |
-| Z-42 | **Create the 10 subscription plans** in the Shopify Subscriptions app (`docs/SUBSCRIPTIONS_SETUP.md`, all 10 ready, about 15 minutes). Then tell Claude: it checks the picker, cart and checkout, and removes the plan markers | Plan picker, "Subscribe & save" on 10 listings |
+| Z-41 | **URGENT (live 404s, checked 14 Dec). Paste the 5 policies** into Settings → Policies (`docs/policies/PASTE_INTO_SHOPIFY.html`, 5 minutes). Until then /policies/refund-policy, shipping-policy and terms-of-service return 404 | Footer, checkout links, ad review |
+| Z-42 | **URGENT: subscriptions do not work until this is done (14 Dec: 0 selling plans). Create the 10 subscription plans** in the Shopify Subscriptions app (`docs/SUBSCRIPTIONS_SETUP.md`, all 10 ready, about 15 minutes). Then tell Claude: it checks the picker, cart and checkout, and removes the plan markers | Plan picker, "Subscribe & save" on 10 listings |
 | Z-43 | `[CONFIRM]` The policy defaults in D-78 (reply within one business day, dispatch 1 to 3 days, DDP, Arizona law, 12-hour address fix, 10/30-day lost-parcel rule) | Policies, service cards |
 | Z-44 | `[PROOF NEEDED]` **"Featured in" logos (home, D-83).** For each outlet that wrote about GAILC: the outlet name, its logo file (SVG or PNG), and the link to the live article or video that names GAILC. Paste them into the "GAILC featured in" section in the theme editor and tick "I opened the link". Until then the section is hidden from visitors | Home press strip |
 | Z-45 | `[PROOF NEEDED]` **University research (home, D-83).** Institution name, the paper or the research agreement (link or PDF), year, a one-line summary in plain words, and the institution's written permission to use its name (and seal, if wanted). No name or seal shows without the permission box ticked | Home proof section |
-| Z-46 | **URGENT: the live store cannot sell its two lead products.** Checked 13 Dec (read-only, live theme v2 187774828621): `/products/gailc-dog-odor-spray` and `/products/gailc-refillable-pet-odor-sprayer` have no Add to bag and no cart form (same Ouyify-only form that D-84 fixed on v3). Fix: publish v3 (gate 1), or let Claude apply the same D-84 patch to v2 (gate 1, live theme) | Every sale on the two pages ads point to |
+| Z-46 | ~~URGENT: the live store cannot sell its two lead products~~ **Closed 14 Dec:** Zed published v3; both odor pages add to cart live (D-84, D-85) | — |
+| Z-47 | **Gate 2/3: what is really in the odor kit and the refill pack?** The price model prices the kit as gun + 3 refills (supplier SKU 蓝光雾化枪+苇丛香喷雾*3) and the refill pack as 6 × 150 mL (苇丛香喷雾补充装 150ML*6). The listings say gun + 2 and 3 refills (D-79). As listed, 3 refills at $84.99 cost more than the gun + 2 refills at $78.99. Confirm what ships; if it is 3 and 6, Claude renames the two variants on the dog and cat listings and updates the pack lines (no price change). If it is 2 and 3, the refill price needs a new look | Refill sales, the refill plan, the offer section of 3 pages |
+| Z-48 | **Publish v4** (`GAILC Brand v4 (build) — 2026-12-14`) after looking at the preview: dog page, cat page, combined page, home | Dog and cat sales pages, honest subscription copy |
 
 ## Ops / Supplier
 

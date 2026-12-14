@@ -4,6 +4,14 @@
   marker on a preview only (gailc-todo), so the live page stays clean while the fact is being confirmed.
 {%- endcomment -%}
 {%- assign s = section.settings -%}
+{%- comment -%} D-85: a card can carry a second answer for while no refill plan exists (no plan sold, no plan promised). {%- endcomment -%}
+{%- liquid
+  assign g_has_plans = false
+  assign g_probe = all_products['gailc-dog-odor-spray']
+  if g_probe.selling_plan_groups.size > 0
+    assign g_has_plans = true
+  endif
+-%}
 <section class="g-v3-section g-hobj{% if s.surface == 'mist' %} g-v3-section--mist{% endif %}{% if s.band == 'yellow' or s.band == 'ink' %} g-band g-band--{{ s.band }}{% endif %}" id="before-you-buy" aria-labelledby="hob-{{ section.id }}">
   <div class="g-container">
     <div class="g-head3" data-rv>
@@ -17,8 +25,10 @@
         <li class="g-hobj__card" {{ b.shopify_attributes }}>
           <span class="g-hobj__icon" aria-hidden="true">{% render 'gailc-icon', name: c.icon %}</span>
           <h3 class="g-hobj__q">{{ c.q | escape }}</h3>
-          <p class="g-hobj__a">{{ c.a | escape }}</p>
-          {%- if c.todo != blank -%}<p class="g-hobj__todo">{% render 'gailc-todo', kind: 'CONFIRM', text: c.todo %}</p>{%- endif -%}
+          {%- assign g_noplan = false -%}
+          {%- if c.a_noplan != blank and g_has_plans == false -%}{%- assign g_noplan = true -%}{%- endif -%}
+          <p class="g-hobj__a">{% if g_noplan %}{{ c.a_noplan | escape }}{% else %}{{ c.a | escape }}{% endif %}</p>
+          {%- if c.todo != blank and g_noplan == false -%}<p class="g-hobj__todo">{% render 'gailc-todo', kind: 'CONFIRM', text: c.todo %}</p>{%- endif -%}
           {%- if c.link_label != blank -%}<a class="g-hobj__go" href="{% render 'gailc-links', to: c.link_to %}">{{ c.link_label | escape }} {% render 'gailc-icon', name: 'arrow-right' %}</a>{%- endif -%}
         </li>
       {%- endfor -%}
@@ -40,6 +50,7 @@
       { "type": "select", "id": "icon", "label": "Icon", "default": "help", "options": [ { "value": "help", "label": "Question" }, { "value": "wind", "label": "Air" }, { "value": "paw", "label": "Paw" }, { "value": "returns", "label": "Refund" }, { "value": "truck", "label": "Truck" }, { "value": "refill", "label": "Refill" }, { "value": "quote", "label": "Quote" }, { "value": "mail", "label": "Mail" }, { "value": "flask", "label": "Flask" } ] },
       { "type": "text", "id": "q", "label": "Question, in the buyer's words" },
       { "type": "textarea", "id": "a", "label": "Answer (two or three sentences)" },
+      { "type": "textarea", "id": "a_noplan", "label": "Answer while no refill plan exists (optional)", "info": "Shown instead of the answer above until the Mist Gun listing has a selling plan." },
       { "type": "text", "id": "link_label", "label": "Link" },
       { "type": "select", "id": "link_to", "label": "Link goes to", "default": "help", "options": [ { "value": "mist-gun", "label": "Mist Gun" }, { "value": "dog-odor", "label": "Dog Odor Sprayer" }, { "value": "cat-odor", "label": "Cat Odor Sprayer" }, { "value": "refund", "label": "Refund policy" }, { "value": "shipping", "label": "Shipping policy" }, { "value": "reviews", "label": "Reviews page" }, { "value": "help", "label": "Help centre" }, { "value": "contact", "label": "Contact" }, { "value": "all", "label": "Shop all" } ] },
       { "type": "text", "id": "todo", "label": "Still to confirm (preview only)" }

@@ -702,15 +702,16 @@
         "qa-9": {
           "type": "qa",
           "settings": {
-            "q": "Why buy the 3-pack plan instead of one pack?",
-            "a": "<p>One pack covers about ten walks. Three packs a month keeps one by the door, one in the car and one spare, and a single parcel keeps the price per wipe down.</p>"
+            "q": "How many packs do I need?",
+            "a": "<p>One pack holds 10 wipes, about ten walks. Many owners keep one by the door and one in the car, so the next muddy paw is never a trip to the bathroom.</p>"
           }
         },
         "qa-10": {
           "type": "qa",
           "settings": {
             "q": "Can I stop the subscription?",
-            "a": "<p>Yes. Skip, pause or cancel from your account before the next delivery ships.</p>"
+            "a": "<p>Yes. Skip, pause or cancel from your account before the next delivery ships.</p>",
+            "only_with_plans": true
           }
         }
       },

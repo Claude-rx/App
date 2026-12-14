@@ -2,6 +2,8 @@
 
 Updated 12 Dec 2026. **Part 8 (odor pages) done on the build theme. Home page now has brand dog and cat drawings on the Shop-by-pet tiles, photo reviews across 12 products under a 4.9 rating block, and a tests-and-certificates section. Pricing and SKU sheet ready for costs. Waiting on Zed for gates 1–3 and certificate documents (Z-25) and the source of the 4.9 (Z-26).**
 
+**14 Dec (D-85).** Zed published v3 (live, 187795144781). Live audit: prices all match the sheet; subscriptions not live (0 plans, Z-42); policies 404 (Z-41). New build theme v4 (187857436749): 20-section dog and cat Mist Gun pages, subscription copy gated until plans exist. Preview: `https://gailcpet.com/products/gailc-dog-odor-spray?preview_theme_id=187857436749`
+
 **13 Dec, night (D-83, D-84).** Home v5 on v3: reviews on white, the GAILC Promise takes the yellow band, new comparison table, "Before you buy" objection cards, proof-gated "Featured in" and University research (hidden from visitors until the documents exist: Z-44, Z-45, Z-25), FAQ rewritten, every product photo and card opens its page. All 23 product templates: reviews and service sections white. The two odor pages can sell again on v3 (native Add to bag, D-84); **the live theme v2 cannot (Z-46)**.
 
 Build theme: `GAILC Brand v3 (build) — 2026-12-12` (unpublished, ID 187795144781). Preview: `https://gailcpet.com/?preview_theme_id=187795144781`

@@ -1,0 +1,869 @@
+{
+ "out": [
+  {
+   "name": "home",
+   "path": "/",
+   "status": 200,
+   "title": "The baby-grade standard for pets | GAILC",
+   "markers": [],
+   "banned": [],
+   "broken": [],
+   "btns": [],
+   "prices": [
+    "$78.99",
+    "$78.99",
+    "$49.99",
+    "$49.99",
+    "$59.99",
+    "$18.99"
+   ],
+   "subs": [
+    "Do I have to subscribe?",
+    "A refill plan is there if you want the next bottle to arrive before the last one runs out, and you can skip, pause or cancel from your accou"
+   ],
+   "h1": "The baby-grade standard for pets.",
+   "errs": [
+    "403 https://shop.app/pay/hop"
+   ]
+  },
+  {
+   "name": "shop-all",
+   "path": "/collections/shop-all",
+   "status": 200,
+   "title": "All GAILC Products for Dogs and Cats | GAILC",
+   "markers": [],
+   "banned": [],
+   "broken": [],
+   "btns": [],
+   "prices": [
+    "$130.00",
+    "$71.99",
+    "$49.99",
+    "$49.99",
+    "$70.99",
+    "$12.99"
+   ],
+   "subs": [],
+   "h1": "All products",
+   "errs": []
+  },
+  {
+   "name": "all",
+   "path": "/collections/all",
+   "status": 200,
+   "title": "Products | GAILC",
+   "markers": [],
+   "banned": [],
+   "broken": [],
+   "btns": [],
+   "prices": [
+    "$49.99",
+    "$57.99",
+    "$78.99",
+    "$49.99",
+    "$78.99",
+    "$12.99"
+   ],
+   "subs": [],
+   "h1": "Products",
+   "errs": []
+  },
+  {
+   "name": "dogs",
+   "path": "/collections/dogs",
+   "status": 200,
+   "title": "Dog Care Products | GAILC",
+   "markers": [],
+   "banned": [],
+   "broken": [],
+   "btns": [],
+   "prices": [
+    "$49.99",
+    "$70.99",
+    "$12.99",
+    "$59.99",
+    "$10.99",
+    "$56.99"
+   ],
+   "subs": [],
+   "h1": "Dogs",
+   "errs": []
+  },
+  {
+   "name": "cats",
+   "path": "/collections/cats",
+   "status": 200,
+   "title": "Cat Care Products | GAILC",
+   "markers": [],
+   "banned": [],
+   "broken": [],
+   "btns": [],
+   "prices": [
+    "$130.00",
+    "$71.99",
+    "$49.99",
+    "$78.99",
+    "$59.99",
+    "$10.99"
+   ],
+   "subs": [],
+   "h1": "Cats",
+   "errs": []
+  },
+  {
+   "name": "home-odor",
+   "path": "/collections/home-odor-care",
+   "status": 200,
+   "title": "Pet Odor Care for the Home | GAILC",
+   "markers": [],
+   "banned": [],
+   "broken": [],
+   "btns": [],
+   "prices": [
+    "$12.99",
+    "$78.99",
+    "$64.99",
+    "$78.99",
+    "$61.99",
+    "$78.99"
+   ],
+   "subs": [],
+   "h1": "Home and odor care",
+   "errs": []
+  },
+  {
+   "name": "cart",
+   "path": "/cart",
+   "status": 200,
+   "title": "Your Shopping Cart | GAILC",
+   "markers": [],
+   "banned": [],
+   "broken": [],
+   "btns": [],
+   "prices": [
+    "$130.00",
+    "$71.99",
+    "$49.99",
+    "$49.99"
+   ],
+   "subs": [],
+   "h1": "Your cart",
+   "errs": []
+  },
+  {
+   "name": "contact",
+   "path": "/pages/contact",
+   "status": 200,
+   "title": "Contact | GAILC",
+   "markers": [],
+   "banned": [],
+   "broken": [],
+   "btns": [],
+   "prices": [],
+   "subs": [],
+   "h1": "We are here to help",
+   "errs": []
+  },
+  {
+   "name": "refund",
+   "path": "/policies/refund-policy",
+   "status": 404,
+   "title": "404 Not Found | GAILC",
+   "markers": [],
+   "banned": [],
+   "broken": [],
+   "btns": [],
+   "prices": [
+    "$130.00",
+    "$71.99",
+    "$49.99",
+    "$49.99"
+   ],
+   "subs": [],
+   "h1": "That page has moved or never existed.",
+   "errs": [
+    "404 https://gailcpet.com/policies/refund-policy"
+   ]
+  },
+  {
+   "name": "shipping",
+   "path": "/policies/shipping-policy",
+   "status": 404,
+   "title": "404 Not Found | GAILC",
+   "markers": [],
+   "banned": [],
+   "broken": [],
+   "btns": [],
+   "prices": [
+    "$130.00",
+    "$71.99",
+    "$49.99",
+    "$49.99"
+   ],
+   "subs": [],
+   "h1": "That page has moved or never existed.",
+   "errs": [
+    "404 https://gailcpet.com/policies/shipping-policy"
+   ]
+  },
+  {
+   "name": "terms",
+   "path": "/policies/terms-of-service",
+   "status": 404,
+   "title": "404 Not Found | GAILC",
+   "markers": [],
+   "banned": [],
+   "broken": [],
+   "btns": [],
+   "prices": [
+    "$130.00",
+    "$71.99",
+    "$49.99",
+    "$49.99"
+   ],
+   "subs": [],
+   "h1": "That page has moved or never existed.",
+   "errs": [
+    "404 https://gailcpet.com/policies/terms-of-service"
+   ]
+  },
+  {
+   "name": "privacy",
+   "path": "/policies/privacy-policy",
+   "status": 200,
+   "title": "Privacy policy | GAILC",
+   "markers": [],
+   "banned": [],
+   "broken": [],
+   "btns": [],
+   "prices": [],
+   "subs": [
+    "We may send you promotional emails, and you may opt out of receiving these at any time by using the unsubscribe option displayed in our emai"
+   ],
+   "h1": "Privacy policy",
+   "errs": []
+  },
+  {
+   "name": "mist-gun",
+   "path": "/products/gailc-dog-odor-spray?view=mist-gun",
+   "status": 200,
+   "title": "Dog Odor Sprayer: Refillable Enzyme Mist | GAILC",
+   "markers": [],
+   "banned": [
+    "cure"
+   ],
+   "broken": [],
+   "btns": [
+    "GET THE MIST GUN"
+   ],
+   "prices": [
+    "$78.99",
+    "$78.99",
+    "$84.99",
+    "$5.90",
+    "$78.99",
+    "$84.99"
+   ],
+   "subs": [
+    "When the bottles run low, add a refill pack, or let the Fresh Home Refill Plan send them before you run out",
+    "Can I stop the subscription?"
+   ],
+   "h1": "The dog gets the sofa. The cat gets the bed. Nobody gets the",
+   "errs": []
+  },
+  {
+   "name": "dog-odor-spray",
+   "path": "/products/gailc-dog-odor-spray",
+   "status": 200,
+   "title": "Dog Odor Sprayer: Refillable Enzyme Mist | GAILC | GAILC",
+   "markers": [],
+   "banned": [],
+   "broken": [],
+   "btns": [
+    "Add to bag"
+   ],
+   "prices": [
+    "$78.99",
+    "$84.99"
+   ],
+   "subs": [],
+   "h1": "Advanced Dog\nOdor Sprayer",
+   "errs": []
+  },
+  {
+   "name": "refillable-pet-odor-sprayer",
+   "path": "/products/gailc-refillable-pet-odor-sprayer",
+   "status": 200,
+   "title": "Advanced Cat Odor Sprayer | GAILC",
+   "markers": [
+    "Translation missing"
+   ],
+   "banned": [],
+   "broken": [],
+   "btns": [
+    "Add to bag"
+   ],
+   "prices": [
+    "$78.99",
+    "$84.99"
+   ],
+   "subs": [],
+   "h1": "Advanced Cat\nOdor Sprayer",
+   "errs": []
+  },
+  {
+   "name": "pet-odor-mist-sprayer",
+   "path": "/products/gailc-pet-odor-mist-sprayer",
+   "status": 200,
+   "title": "Pet Odor Mist Sprayer | GAILC",
+   "markers": [],
+   "banned": [],
+   "broken": [],
+   "btns": [
+    "ADD TO CART"
+   ],
+   "prices": [
+    "$78.99",
+    "$5.90",
+    "$78.99",
+    "$5.90",
+    "$130.00",
+    "$71.99"
+   ],
+   "subs": [
+    "Can I stop the subscription?"
+   ],
+   "h1": "Every spot in the house, in one walk round",
+   "errs": []
+  },
+  {
+   "name": "pet-odor-pump-spray",
+   "path": "/products/gailc-pet-odor-pump-spray",
+   "status": 200,
+   "title": "Pet Odor Pump Spray | GAILC",
+   "markers": [],
+   "banned": [],
+   "broken": [],
+   "btns": [
+    "ADD TO CART"
+   ],
+   "prices": [
+    "$61.99",
+    "$61.99",
+    "$62.99",
+    "$5.90",
+    "$61.99",
+    "$62.99"
+   ],
+   "subs": [
+    "Can I stop the subscription?"
+   ],
+   "h1": "Treat the spot, not the whole room",
+   "errs": []
+  },
+  {
+   "name": "mineral-clumping-cat-litter",
+   "path": "/products/gailc-mineral-clumping-cat-litter",
+   "status": 200,
+   "title": "Mineral Clumping Cat Litter | GAILC",
+   "markers": [],
+   "banned": [],
+   "broken": [],
+   "btns": [
+    "ADD TO CART"
+   ],
+   "prices": [
+    "$130.00",
+    "$130.00",
+    "$215.00",
+    "$5.90",
+    "$130.00",
+    "$215.00"
+   ],
+   "subs": [],
+   "h1": "Clumps that come out whole on the scoop",
+   "errs": []
+  },
+  {
+   "name": "folding-litter-box",
+   "path": "/products/gailc-folding-litter-box",
+   "status": 200,
+   "title": "Folding Litter Box | GAILC",
+   "markers": [],
+   "banned": [],
+   "broken": [],
+   "btns": [
+    "ADD TO CART"
+   ],
+   "prices": [
+    "$71.99",
+    "$71.99",
+    "$78.99",
+    "$5.90",
+    "$71.99",
+    "$78.99"
+   ],
+   "subs": [],
+   "h1": "Your cat's corner, set up anywhere in a minute",
+   "errs": []
+  },
+  {
+   "name": "cat-dental-water",
+   "path": "/products/gailc-cat-dental-water",
+   "status": 200,
+   "title": "Cat Dental Water | GAILC",
+   "markers": [],
+   "banned": [
+    "cure"
+   ],
+   "broken": [],
+   "btns": [
+    "ADD TO CART"
+   ],
+   "prices": [
+    "$49.99",
+    "$49.99",
+    "$58.99",
+    "$5.90",
+    "$49.99",
+    "$58.99"
+   ],
+   "subs": [
+    "Can I stop the subscription?"
+   ],
+   "h1": "Mouth care your cat never has to fight",
+   "errs": []
+  },
+  {
+   "name": "dog-dental-water",
+   "path": "/products/gailc-dog-dental-water",
+   "status": 200,
+   "title": "Dog Dental Water | GAILC",
+   "markers": [],
+   "banned": [
+    "cure"
+   ],
+   "broken": [],
+   "btns": [
+    "ADD TO CART"
+   ],
+   "prices": [
+    "$49.99",
+    "$49.99",
+    "$58.99",
+    "$5.90",
+    "$49.99",
+    "$58.99"
+   ],
+   "subs": [
+    "Can I stop the subscription?"
+   ],
+   "h1": "Mouth care your dog never has to fight",
+   "errs": []
+  },
+  {
+   "name": "dog-shampoo-and-conditioner",
+   "path": "/products/gailc-dog-shampoo-and-conditioner",
+   "status": 200,
+   "title": "Dog Shampoo &amp; Conditioner | GAILC",
+   "markers": [],
+   "banned": [],
+   "broken": [],
+   "btns": [
+    "ADD TO CART"
+   ],
+   "prices": [
+    "$70.99",
+    "$70.99",
+    "$70.99",
+    "$98.99",
+    "$5.90",
+    "$70.99"
+   ],
+   "subs": [
+    "Can I stop the subscription?"
+   ],
+   "h1": "Bath day, done properly in two steps",
+   "errs": []
+  },
+  {
+   "name": "dog-pee-pads",
+   "path": "/products/gailc-dog-pee-pads",
+   "status": 200,
+   "title": "Dog Pee Pads | GAILC",
+   "markers": [],
+   "banned": [],
+   "broken": [],
+   "btns": [
+    "ADD TO CART"
+   ],
+   "prices": [
+    "$12.99",
+    "$12.99",
+    "$73.99",
+    "$5.90",
+    "$12.99",
+    "$73.99"
+   ],
+   "subs": [
+    "Can I stop the subscription?"
+   ],
+   "h1": "Come home and say hello before you check the floor",
+   "errs": []
+  },
+  {
+   "name": "pet-dental-water",
+   "path": "/products/gailc-pet-dental-water",
+   "status": 200,
+   "title": "Pet Dental Water | GAILC",
+   "markers": [],
+   "banned": [
+    "cure"
+   ],
+   "broken": [],
+   "btns": [
+    "ADD TO CART"
+   ],
+   "prices": [
+    "$58.99",
+    "$58.99",
+    "$58.99",
+    "$5.90",
+    "$58.99",
+    "$58.99"
+   ],
+   "subs": [
+    "Can I stop the subscription?"
+   ],
+   "h1": "Fill the bowl. Mouth care done.",
+   "errs": []
+  },
+  {
+   "name": "pet-toothpaste-and-brush-set",
+   "path": "/products/gailc-pet-toothpaste-and-brush-set",
+   "status": 200,
+   "title": "Pet Toothpaste &amp; Brush Set | GAILC",
+   "markers": [],
+   "banned": [
+    "cure"
+   ],
+   "broken": [],
+   "btns": [
+    "ADD TO CART"
+   ],
+   "prices": [
+    "$59.99",
+    "$59.99",
+    "$59.99",
+    "$62.99",
+    "$5.90",
+    "$59.99"
+   ],
+   "subs": [
+    "Can I stop the subscription?"
+   ],
+   "h1": "Brushing that starts with a taste they like, not a fight",
+   "errs": []
+  },
+  {
+   "name": "pet-toothbrush",
+   "path": "/products/gailc-pet-toothbrush",
+   "status": 200,
+   "title": "Pet Toothbrush | GAILC",
+   "markers": [],
+   "banned": [
+    "cure"
+   ],
+   "broken": [],
+   "btns": [
+    "ADD TO CART"
+   ],
+   "prices": [
+    "$10.99",
+    "$5.90",
+    "$10.99",
+    "$5.90",
+    "$130.00",
+    "$71.99"
+   ],
+   "subs": [],
+   "h1": "A brush small enough to finish before they mind",
+   "errs": []
+  },
+  {
+   "name": "pet-oral-care-spray",
+   "path": "/products/gailc-pet-oral-care-spray",
+   "status": 200,
+   "title": "Pet Oral Care Spray | GAILC",
+   "markers": [],
+   "banned": [
+    "cure"
+   ],
+   "broken": [],
+   "btns": [
+    "AVAILABLE SOON(disabled)"
+   ],
+   "prices": [
+    "$5.90",
+    "$5.90",
+    "$130.00",
+    "$71.99",
+    "$49.99",
+    "$49.99"
+   ],
+   "subs": [],
+   "h1": "Two presses after dinner, wherever you are",
+   "errs": []
+  },
+  {
+   "name": "pet-ear-cleaner",
+   "path": "/products/gailc-pet-ear-cleaner",
+   "status": 200,
+   "title": "Pet Ear Cleaner | GAILC",
+   "markers": [],
+   "banned": [
+    "cure"
+   ],
+   "broken": [],
+   "btns": [
+    "ADD TO CART"
+   ],
+   "prices": [
+    "$56.99",
+    "$56.99",
+    "$56.99",
+    "$5.90",
+    "$56.99",
+    "$56.99"
+   ],
+   "subs": [
+    "Can I stop the subscription?"
+   ],
+   "h1": "Ear care in one minute, ending with a shake",
+   "errs": []
+  },
+  {
+   "name": "waterless-bath-spray",
+   "path": "/products/gailc-waterless-bath-spray",
+   "status": 200,
+   "title": "Waterless Bath Spray | GAILC",
+   "markers": [],
+   "banned": [],
+   "broken": [],
+   "btns": [
+    "ADD TO CART"
+   ],
+   "prices": [
+    "$58.99",
+    "$58.99",
+    "$5.90",
+    "$58.99",
+    "$5.90",
+    "$130.00"
+   ],
+   "subs": [],
+   "h1": "A fresh coat between baths. No tub, no towels.",
+   "errs": []
+  },
+  {
+   "name": "pocket-grooming-wipes",
+   "path": "/products/gailc-pocket-grooming-wipes",
+   "status": 200,
+   "title": "Pocket Grooming Wipes | GAILC",
+   "markers": [],
+   "banned": [],
+   "broken": [],
+   "btns": [
+    "ADD TO CART"
+   ],
+   "prices": [
+    "$18.99",
+    "$18.99",
+    "$5.90",
+    "$18.99",
+    "$5.90",
+    "$130.00"
+   ],
+   "subs": [
+    "Can I stop the subscription?"
+   ],
+   "h1": "From the front door to the sofa, no bathroom detour",
+   "errs": []
+  },
+  {
+   "name": "liquid-probiotic-for-pets",
+   "path": "/products/gailc-liquid-probiotic-for-pets",
+   "status": 200,
+   "title": "Liquid Probiotic for Pets | GAILC",
+   "markers": [],
+   "banned": [
+    "cure"
+   ],
+   "broken": [],
+   "btns": [
+    "ADD TO CART"
+   ],
+   "prices": [
+    "$52.99",
+    "$52.99",
+    "$65.99",
+    "$5.90",
+    "$52.99",
+    "$65.99"
+   ],
+   "subs": [
+    "Can I stop the subscription?"
+   ],
+   "h1": "A daily routine with nothing to measure",
+   "errs": []
+  },
+  {
+   "name": "pet-bowl-cleaning-mousse",
+   "path": "/products/gailc-pet-bowl-cleaning-mousse",
+   "status": 200,
+   "title": "Pet Bowl Cleaning Mousse | GAILC",
+   "markers": [],
+   "banned": [],
+   "broken": [],
+   "btns": [
+    "ADD TO CART"
+   ],
+   "prices": [
+    "$64.99",
+    "$64.99",
+    "$5.90",
+    "$64.99",
+    "$5.90",
+    "$130.00"
+   ],
+   "subs": [
+    "Can I stop the subscription?"
+   ],
+   "h1": "They eat from it every day. Give it a real wash.",
+   "errs": []
+  },
+  {
+   "name": "baked-chicken-dog-treats",
+   "path": "/products/gailc-baked-chicken-dog-treats",
+   "status": 200,
+   "title": "Baked Chicken Dog Treats | GAILC",
+   "markers": [],
+   "banned": [],
+   "broken": [],
+   "btns": [
+    "AVAILABLE SOON(disabled)"
+   ],
+   "prices": [
+    "$5.90",
+    "$5.90",
+    "$49.99",
+    "$70.99",
+    "$12.99",
+    "$59.99"
+   ],
+   "subs": [],
+   "h1": "Reward every good moment, and still know the total",
+   "errs": []
+  },
+  {
+   "name": "baked-duck-dog-treats",
+   "path": "/products/gailc-baked-duck-dog-treats",
+   "status": 200,
+   "title": "Baked Duck Dog Treats | GAILC",
+   "markers": [],
+   "banned": [],
+   "broken": [],
+   "btns": [
+    "AVAILABLE SOON(disabled)"
+   ],
+   "prices": [
+    "$5.90",
+    "$5.90",
+    "$49.99",
+    "$70.99",
+    "$12.99",
+    "$59.99"
+   ],
+   "subs": [],
+   "h1": "Reward every good moment, and still know the total",
+   "errs": []
+  },
+  {
+   "name": "baked-duck-and-sweet-potato-dog-treats",
+   "path": "/products/gailc-baked-duck-and-sweet-potato-dog-treats",
+   "status": 200,
+   "title": "Baked Duck &amp; Sweet Potato Dog Treats | GAILC",
+   "markers": [],
+   "banned": [],
+   "broken": [],
+   "btns": [
+    "AVAILABLE SOON(disabled)"
+   ],
+   "prices": [
+    "$5.90",
+    "$5.90",
+    "$49.99",
+    "$70.99",
+    "$12.99",
+    "$59.99"
+   ],
+   "subs": [],
+   "h1": "Reward every good moment, and still know the total",
+   "errs": []
+  },
+  {
+   "name": "pet-finger-wipes",
+   "path": "/products/gailc-pet-finger-wipes",
+   "status": 200,
+   "title": "Pet Finger Wipes | GAILC",
+   "markers": [],
+   "banned": [],
+   "broken": [],
+   "btns": [
+    "AVAILABLE SOON(disabled)"
+   ],
+   "prices": [
+    "$5.90",
+    "$5.90",
+    "$130.00",
+    "$71.99",
+    "$49.99",
+    "$49.99"
+   ],
+   "subs": [],
+   "h1": "The small spots, finally cared for",
+   "errs": []
+  },
+  {
+   "name": "cat-litter-companion",
+   "path": "/products/gailc-cat-litter-companion",
+   "status": 200,
+   "title": "Cat Litter Companion | GAILC",
+   "markers": [],
+   "banned": [],
+   "broken": [],
+   "btns": [
+    "ADD TO CART"
+   ],
+   "prices": [
+    "$57.99",
+    "$5.90",
+    "$57.99",
+    "$5.90",
+    "$130.00",
+    "$71.99"
+   ],
+   "subs": [
+    "Can I stop the subscription?"
+   ],
+   "h1": "One sachet per change. Nothing to measure.",
+   "errs": []
+  }
+ ],
+ "links": 145,
+ "bad": [
+  "406 /customer_authentication/redirect?locale=en&region_country=US",
+  "404 /policies/refund-policy",
+  "404 /policies/shipping-policy"
+ ]
+}
